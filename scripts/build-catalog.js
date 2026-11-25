@@ -7,6 +7,10 @@
  *   partials/footer.html           the Forms links                      <!-- catalog:footer -->
  *   index.html                     the "What do you need to file?" grid <!-- catalog:home -->
  *   Pages/forms.html               category filters, coming-soon forms  <!-- catalog:filters|soon -->
+ *   data/packets.json              each live interview's blank forms and flowchart, for the cards'
+ *                                  "View Form Packet Details" button (js/packet-details.js): the
+ *                                  blank PDFs in public/Forms/<folder>/, the flowchart at
+ *                                  /flowchart/<project> (server.js sends it on to the tools server)
  *
  * then runs sync-layout.js so every page has the new header and footer.
  *
@@ -110,6 +114,70 @@ ${liveCats.concat(soonCats).map(catCard).join('\n')}
 </div>`;
 edit('index.html', (t) => replaceBlock(t, 'home', homeGrid));
 
+/* ---- Packet details (the button above Start) ------------------------------------------------- */
+// data/packets.json, one entry per published interview: its blank forms and its flowchart. The card's
+// "View Form Packet Details" button opens them (js/packet-details.js).
+//   forms     one row per form the interview fills, copies folded together (NC-110 for "your name"
+//             and children 1-4 is one blank NC-110), read from the page's __PROJECT_FORMS__, with
+//             MC-025 when the card says the packet uses it for more space
+//   flowchart /flowchart/<project id>; the website forwards that to the tools server's read-only view
+const FORMS_DIR = path.join(PUBLIC, 'Forms');
+const folderOf = (form) => ((form.url || '').match(/^\/Forms\/([^/]+)\//) || [])[1] || '';
+/** A JSON value assigned in a page's script (`window.NAME = [...]`), read without running the page. */
+function pageValue(html, name) {
+  const m = new RegExp(`${name}\\s*=\\s*`).exec(html);
+  if (!m) return null;
+  let i = m.index + m[0].length, depth = 0, str = false;
+  const start = i;
+  for (; i < html.length; i++) {
+    const ch = html[i];
+    if (str) { if (ch === '\\') i++; else if (ch === '"') str = false; continue; }
+    if (ch === '"') str = true;
+    else if (ch === '[' || ch === '{') depth++;
+    else if (ch === ']' || ch === '}') { if (--depth === 0) break; }
+  }
+  try { return JSON.parse(html.slice(start, i + 1)); } catch (e) { return null; }
+}
+// "(child 2)", "(children 4 and 5)", "- witness 2": which copy, not which form.
+const COPY_NOTE = /\s*(?:\((?:your name|child(?:ren)?\b|more children|witness\b)[^)]*\)|-\s*witness\s*\d+)\s*$/i;
+const MC025 = { code: 'MC-025', title: 'Attachment (for more space)', file: '/blank-forms/mc025.pdf', pages: 1 };
+function packetOf(form) {
+  const folder = folderOf(form);
+  const dir = path.join(FORMS_DIR, folder);
+  if (!folder || !fs.existsSync(path.join(dir, 'live-site.json'))) return null;
+  const site = JSON.parse(fs.readFileSync(path.join(dir, 'live-site.json'), 'utf8'));
+  const page = ['question.html', 'section.html'].map((f) => path.join(dir, f)).find((f) => fs.existsSync(f));
+  const listed = (page && pageValue(fs.readFileSync(page, 'utf8'), '__PROJECT_FORMS__')) || [];
+  const forms = [];
+  const seen = new Set();
+  listed.forEach((f) => {
+    const key = String(f.name || '').split(' (')[0].trim();
+    if (!key || seen.has(key) || !f.pdfFile || !fs.existsSync(path.join(dir, f.pdfFile))) return;
+    seen.add(key);
+    const full = String(f.pdfName || f.name);
+    const code = full.split(' ')[0];
+    forms.push({ code, title: full.slice(code.length).replace(COPY_NOTE, '').trim(), file: `/Forms/${folder}/${f.pdfFile}`, pages: f.pdfPages || null });
+  });
+  // A one-form interview names no packet forms: its PDFs are the forms.
+  if (!forms.length) (site.pdfs || []).forEach((pdf) => {
+    if (fs.existsSync(path.join(dir, pdf))) forms.push({ code: form.code, title: form.title, file: `/Forms/${folder}/${pdf}`, pages: null });
+  });
+  if ((form.includes || []).some((t) => /\bMC-025\b/.test(t)) && !seen.has('MC-025')) forms.push(MC025);
+  return { code: form.code, title: form.title, flowchart: site.projectId ? `/flowchart/${encodeURIComponent(site.projectId)}` : '', forms };
+}
+const packets = {};
+cats.forEach((cat) => cat.forms.forEach((form) => {
+  if (form.status !== 'live' || !form.url) return;
+  const p = packetOf(form);
+  if (p && (p.forms.length || p.flowchart)) packets[folderOf(form)] = p;
+}));
+{
+  const file = path.join(PUBLIC, 'data', 'packets.json');
+  const text = JSON.stringify(packets, null, 1) + '\n';
+  if (!fs.existsSync(file) || fs.readFileSync(file, 'utf8') !== text) { fs.writeFileSync(file, text); console.log(`updated: data/packets.json (${Object.keys(packets).length} packets)`); }
+}
+const PACKET_SCRIPT = '<script src="/js/packet-details.js" defer></script>';
+
 /* ---- Form cards ------------------------------------------------------------------------------ */
 function formCard(form, cat) {
   const live = form.status === 'live' && !!form.url;
@@ -121,8 +189,11 @@ function formCard(form, cat) {
   const meta = form.who ? `\n  <ul class="fs-form-card__meta"><li>${icon('i-check')}${esc(form.who)}</li></ul>` : '';
   // Each form code stays on one line ("DV-110", never "DV-" / "110").
   const includes = form.includes ? `\n  <p class="fs-form-card__includes"><strong>Includes</strong> ${form.includes.map((c) => (/^[A-Z0-9()-]+$/.test(c) ? `<span class="fs-nowrap">${esc(c)}</span>` : esc(c))).join(', ')}</p>` : '';
+  const details = live && packets[folderOf(form)]
+    ? `<button class="fs-btn fs-btn--secondary fs-btn--block fs-packet-btn" type="button" data-packet="${esc(folderOf(form))}">View Form Packet Details</button>\n    `
+    : '';
   const foot = live
-    ? `<a class="fs-btn fs-btn--block" href="${esc(form.url)}">Start ${esc(form.code)} ${icon('i-arrow')}</a>`
+    ? `${details}<a class="fs-btn fs-btn--block" href="${esc(form.url)}">Start ${esc(form.code)} ${icon('i-arrow')}</a>`
     : `<p class="fs-form-card__soon">${icon('i-clock')}Coming soon</p>`;
   return `<li class="fs-form-card fs-accent-${cat.color}${live ? '' : ' is-soon'}" data-category="${cat.id}">
   <div class="fs-form-card__head"><span class="fs-icon-tile fs-icon-tile--accent">${icon(cat.icon)}</span><span class="fs-form-card__code">${esc(form.code)}</span><span class="fs-form-card__pills">${pills}</span></div>
@@ -198,9 +269,10 @@ ${others.map(soonItem).join('\n').replace(/^/gm, '          ')}
         }).catch(function () { list.innerHTML = '<li class="fs-empty">We couldn\\u2019t load the forms. Please refresh the page.</li>'; });
     })();
     </script>` : '';
-  const startScripts = false ? `
+  const startScripts = (false ? `
     <script src="/CountyLookup/zipData.js"></script>
-    <script src="/js/start-form.js"></script>` : '';
+    <script src="/js/start-form.js"></script>` : '') + (cat.forms.some((f) => packets[folderOf(f)]) ? `
+    ${PACKET_SCRIPT}` : '');
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -264,7 +336,9 @@ ${filterCats.map((c) => `  <li><button class="fs-filter fs-accent-${c.color}" ty
 const liveForms = filterCats.flatMap((c) => c.forms.filter((f) => f.status === 'live' && f.url).map((f) => formCard(f, c))).join('\n');
 const soonForms = filterCats.flatMap((c) => c.forms.filter((f) => !(f.status === 'live' && f.url)).map((f) => formCard(f, c))).join('\n');
 edit('Pages/forms.html', (t) => replaceBlock(replaceBlock(replaceBlock(t, 'filters', filters), 'soon', `<ul class="fs-form-grid" id="soon-forms-list">\n${soonForms}\n</ul>`),
-  'live', `<ul class="fs-form-grid" id="live-forms-list">\n${liveForms || '<li class="fs-empty">The first forms are on their way. See what\u2019s coming below.</li>'}\n</ul>`));
+  'live', `<ul class="fs-form-grid" id="live-forms-list">\n${liveForms || '<li class="fs-empty">The first forms are on their way. See what\u2019s coming below.</li>'}\n</ul>`)
+  // The live cards' "View Form Packet Details" buttons need the dialog's script.
+  .replace(/(<!-- \/fs:scripts -->)(?![\s\S]*packet-details\.js)/, `$1\n    ${PACKET_SCRIPT}`));
 
 /* ---- Then copy the header and footer into every page ---------------------------------------- */
 execFileSync(process.execPath, [path.join(__dirname, 'sync-layout.js')], { stdio: 'inherit' });

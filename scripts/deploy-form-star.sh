@@ -61,6 +61,10 @@ if n != 1:
 open(path, "w").write(src)
 PY
 
+# Which FormStar commit the site runs, served at /version.json: the wait below knows this deploy from
+# the one before (checking that the site was public passed at once on every deploy after the first).
+printf '{"formstar":"%s","deployedFrom":"github.com/Adam01140114/FormStar"}\n' "$SHA" > "$CLONE/public/version.json"
+
 cd "$CLONE"
 git add -A
 if git diff --cached --quiet; then
@@ -98,8 +102,9 @@ PY
 git push -q origin main
 echo "Pushed $(git rev-parse --short HEAD) to adam01140/blue main. Waiting for $SITE to serve it (Docker builds take several minutes)..."
 for i in $(seq 1 60); do
-  if curl -fsS --max-time 20 "$SITE/auth.js" 2>/dev/null | grep -q "FormStar is public"; then
-    echo "$SITE serves the new site."
+  if curl -fsS --max-time 20 "$SITE/version.json?t=$(date +%s)" 2>/dev/null | grep -q "$SHA" \
+    && curl -fsS --max-time 20 "$SITE/auth.js" 2>/dev/null | grep -q "FormStar is public"; then
+    echo "$SITE serves FormStar $(git -C "$ROOT" rev-parse --short "$SHA"), public."
     exit 0
   fi
   sleep 30

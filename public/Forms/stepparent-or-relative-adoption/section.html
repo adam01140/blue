@@ -1034,10 +1034,6 @@ function dropdownMirror(selectEl, baseName){
                 <span class="fs-menu__icon fs-menu__icon--accent"><svg aria-hidden="true"><use href="#i-car"/></svg></span>
                 <span><span class="fs-menu__title">Traffic tickets</span><span class="fs-menu__desc">Contest a ticket, or ask to pay less</span></span>
               </a>
-              <a class="fs-menu__item fs-accent-slate" href="/Pages/Other.html">
-                <span class="fs-menu__icon fs-menu__icon--accent"><svg aria-hidden="true"><use href="#i-folder"/></svg></span>
-                <span><span class="fs-menu__title">Any case</span><span class="fs-menu__desc">Declarations, proofs of service, dismissals</span></span>
-              </a>
               <a class="fs-menu__item fs-accent-teal" href="/Pages/name-change.html">
                 <span class="fs-menu__icon fs-menu__icon--accent"><svg aria-hidden="true"><use href="#i-id-card"/></svg></span>
                 <span><span class="fs-menu__title">Name changes</span><span class="fs-menu__desc">Change your name, or your child's</span></span>
@@ -1053,6 +1049,10 @@ function dropdownMirror(selectEl, baseName){
               <a class="fs-menu__item fs-accent-blue" href="/Pages/court-help.html">
                 <span class="fs-menu__icon fs-menu__icon--accent"><svg aria-hidden="true"><use href="#i-languages"/></svg></span>
                 <span><span class="fs-menu__title">Help at court</span><span class="fs-menu__desc">An interpreter, an accommodation, or more fee waivers</span></span>
+              </a>
+              <a class="fs-menu__item fs-accent-slate" href="/Pages/Other.html">
+                <span class="fs-menu__icon fs-menu__icon--accent"><svg aria-hidden="true"><use href="#i-folder"/></svg></span>
+                <span><span class="fs-menu__title">Miscellaneous</span><span class="fs-menu__desc">Declarations, proofs of service, dismissals</span></span>
               </a>
             </div>
             <a class="fs-menu__all" href="/Pages/forms.html"><span>Go to My Forms</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -1120,10 +1120,6 @@ function dropdownMirror(selectEl, baseName){
           <span class="fs-menu__icon fs-menu__icon--accent"><svg aria-hidden="true"><use href="#i-car"/></svg></span>
           <span><span class="fs-menu__title">Traffic tickets</span><span class="fs-menu__desc">Contest a ticket, or ask to pay less</span></span>
         </a>
-        <a class="fs-menu__item fs-accent-slate" href="/Pages/Other.html">
-          <span class="fs-menu__icon fs-menu__icon--accent"><svg aria-hidden="true"><use href="#i-folder"/></svg></span>
-          <span><span class="fs-menu__title">Any case</span><span class="fs-menu__desc">Declarations, proofs of service, dismissals</span></span>
-        </a>
         <a class="fs-menu__item fs-accent-teal" href="/Pages/name-change.html">
           <span class="fs-menu__icon fs-menu__icon--accent"><svg aria-hidden="true"><use href="#i-id-card"/></svg></span>
           <span><span class="fs-menu__title">Name changes</span><span class="fs-menu__desc">Change your name, or your child's</span></span>
@@ -1139,6 +1135,10 @@ function dropdownMirror(selectEl, baseName){
         <a class="fs-menu__item fs-accent-blue" href="/Pages/court-help.html">
           <span class="fs-menu__icon fs-menu__icon--accent"><svg aria-hidden="true"><use href="#i-languages"/></svg></span>
           <span><span class="fs-menu__title">Help at court</span><span class="fs-menu__desc">An interpreter, an accommodation, or more fee waivers</span></span>
+        </a>
+        <a class="fs-menu__item fs-accent-slate" href="/Pages/Other.html">
+          <span class="fs-menu__icon fs-menu__icon--accent"><svg aria-hidden="true"><use href="#i-folder"/></svg></span>
+          <span><span class="fs-menu__title">Miscellaneous</span><span class="fs-menu__desc">Declarations, proofs of service, dismissals</span></span>
         </a>
         <a class="fs-menu__all" href="/Pages/forms.html"><span>Go to My Forms</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
@@ -5427,11 +5427,11 @@ document.addEventListener("DOMContentLoaded", function() {
             <li><a href="/Pages/debt.html">Debt lawsuits</a></li>
             <li><a href="/Pages/smallclaims.html">Small claims</a></li>
             <li><a href="/Pages/traffic.html">Traffic tickets</a></li>
-            <li><a href="/Pages/Other.html">Any case</a></li>
             <li><a href="/Pages/name-change.html">Name changes</a></li>
             <li><a href="/Pages/records.html">Records and background checks</a></li>
             <li><a href="/Pages/Probate.html">Wills and estates</a></li>
             <li><a href="/Pages/court-help.html">Help at court</a></li>
+            <li><a href="/Pages/Other.html">Miscellaneous</a></li>
             <li><a href="/Pages/forms.html">All forms</a></li>
             <!-- /catalog:footer -->
           </ul>
@@ -40182,7 +40182,8 @@ async function getAllPdfsList() {
     for (const att of attachmentPageList()) {
         if (!attachmentInUse(att) || processedPdfs.has(att.name)) continue;
         processedPdfs.add(att.name);
-        pdfsList.push({ baseName: att.name, displayName: attachmentTitle(att), type: 'form' });
+        const owner = (typeof attachmentOwnerForm === 'function') ? attachmentOwnerForm(att) : null;
+        pdfsList.push({ baseName: att.name, displayName: attachmentTitle(att), type: 'form', attachmentPage: true, parent: (owner && owner.name) || att.form || '' });
     }
     // Process main PDF
     if (!listedPacketForms && pdfOutputFileName) {
@@ -40460,6 +40461,28 @@ async function getAllPdfsList() {
         }
     }
 
+    // Main forms first, then what is added to them: forms attached to another form (FL-341 to
+    // FL-180), then the pages the interview draws for more space (MC-025), then anything else (an
+    // upload, a preview). Read in the order the sources come, FW-001's own form was listed after its
+    // ten "Financial Information" pages (the owner, November 25, 2026). Each entry keeps the form it
+    // goes with (parent) for the list to say so.
+    const noPdf = function (s) { s = String(s || ''); return s.toLowerCase().slice(-4) === '.pdf' ? s.slice(0, -4) : s; };
+    const ownFormOf = function (pdf) {
+        const key = noPdf(pdf.baseName).toLowerCase();
+        return packetForms.find(function (f) { return noPdf(f.pdfFile).toLowerCase() === key; }) || null;
+    };
+    pdfsList.forEach(function (pdf, i) {
+        const own = ownFormOf(pdf);
+        if (pdf.attachmentPage) pdf.tier = 3;
+        else if (pdf.type === 'form' || pdf.type === 'main') {
+            pdf.tier = own && own.attachedTo ? 2 : 1;
+            if (own && own.attachedTo) pdf.parent = own.attachedTo;
+        }
+        else if (pdf.type === 'conditional' || pdf.type === 'pdfLogic' || pdf.type === 'checkbox') pdf.tier = 2;
+        else pdf.tier = 4;
+        pdf.order = i;
+    });
+    pdfsList.sort(function (a, b) { return (a.tier - b.tier) || (a.order - b.order); });
     return pdfsList;
     } catch (err) {
 
@@ -40496,7 +40519,19 @@ async function showPreviewPdfsModal() {
 
         let listHTML = '<style>.pdf-preview-item { padding: 15px; background: #f8f9fa; border: 1px solid #dee2e6; border-radius: 8px; cursor: pointer; transition: all 0.3s; } .pdf-preview-item:hover { background: #e9ecef; border-color: #2980b9; }</style>';
         listHTML += '<div style="display: flex; flex-direction: column; gap: 10px;">';
+        // Grouped the way getAllPdfsList orders them: the main forms, then what is added to them.
+        const groupOf = function (pdf) { return pdf.tier === 1 ? 'main' : (pdf.tier === 4 ? 'other' : 'added'); };
+        const groupTitles = { main: 'Main forms', added: 'Attachments and added forms', other: 'Other files' };
+        const groupsUsed = pdfsList.reduce(function (seen, pdf) { seen[groupOf(pdf)] = true; return seen; }, {});
+        const grouped = Object.keys(groupsUsed).length > 1;
+        let lastGroup = '';
+        const escText = function (s) { return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
         pdfsList.forEach((pdf, index) => {
+            if (grouped && groupOf(pdf) !== lastGroup) {
+                lastGroup = groupOf(pdf);
+                listHTML += '<p class="pdf-preview-group" style="margin: ' + (index ? '12px' : '0') + ' 0 0; color: #44546a; font-size: 0.8em; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;">' + groupTitles[lastGroup] + '</p>';
+            }
+            const goesWith = (pdf.tier === 2 || pdf.tier === 3) && pdf.parent ? 'Goes with ' + escText(pdf.parent) + ' &middot; ' : '';
             const escapedBaseName = pdf.baseName.replace(/'/g, "\'").replace(/"/g, '&quot;');
             const escapedDisplayName = pdf.displayName.replace(/"/g, '&quot;').replace(/'/g, '&#39;');
             // Use data attributes to store PDF info (including type and file object for uploaded/LaTeX PDFs)
@@ -40509,7 +40544,7 @@ async function showPreviewPdfsModal() {
             const fileIndex = pdf.fileIndex !== undefined ? pdf.fileIndex : '';
             listHTML += '<div class="pdf-preview-item" data-pdf-name="' + escapedBaseName.replace(/"/g, '&quot;') + '" data-is-uploaded="' + isUploaded + '" data-is-latex="' + isLatex + '" data-is-pdf-preview="' + isPdfPreview + '" data-question-id="' + questionId + '" data-pdf-file="' + (pdfFile ? pdfFile.replace(/"/g, '&quot;') : '') + '" data-file-index="' + fileIndex + '">' +
                     '<strong style="color: #2c3e50; font-size: 1.1em;">' + escapedDisplayName + '</strong>' +
-                    '<span style="color: #6c757d; font-size: 0.9em; display: block; margin-top: 5px;">Click to preview</span>' +
+                    '<span style="color: #6c757d; font-size: 0.9em; display: block; margin-top: 5px;">' + goesWith + 'Click to preview</span>' +
                 '</div>';
         });
         listHTML += '</div>';
@@ -47002,22 +47037,52 @@ function solveFillPath(options) {
       if (!model[qid]) return;
       (tickedBy[String(c.nodeId)] = tickedBy[String(c.nodeId)] || []).push({ qid: qid, slug: slug(c.trigger) });
     });
-    // The answers a rule stands for (any one switches the form on), or null when the model can't
-    // tell. Read the way isActivationOptionChosen reads the page.
-    const ruleChoice = function (rule) {
-      const box = rule.optionNameId ? String(rule.optionNameId) : '';
+    // Boxes the page ticks from other boxes (computedFields' tickWhen): the divorce judgment's
+    // "fl341_needs_a", which switches on FL-341(A), is ticked with "fl341_9_pick_d", item 9
+    // answered supervised visitation. Read as unknown, FL-341(A) counted as on whatever item 9
+    // said, and the widest path never took supervised visitation (November 25, 2026).
+    const computedTicks = {};
+    const cfRules = (typeof computedFields !== 'undefined' && computedFields)
+      ? computedFields : ((typeof window !== 'undefined' && window.computedFields) || []);
+    (Array.isArray(cfRules) ? cfRules : []).forEach(function (r) {
+      if (r && r.nameId && r.tickWhen && typeof r.tickWhen === 'object') computedTicks[String(r.nameId)] = r.tickWhen;
+    });
+    const picked = function (pick, ans, vis) {
+      if (!vis[pick.qid]) return false;
+      const given = ans[pick.qid];
+      return (given && given.has)
+        ? Array.from(given).some(function (g) { return slug(g) === pick.slug; })
+        : slug(given) === pick.slug;
+    };
+    // Whether the answers tick a box: true, false, or null when the model can't tell. Read the way
+    // the page ticks it: a question's own box for an answer ("nc100_kids_count_2"), a box hidden
+    // logic ticks for an answer (hiddenLogicConfigs), or a box ticked from other boxes (tickWhen).
+    const boxOn = function (box, ans, vis, depth) {
+      box = String(box || '');
+      if (!box || depth > 8) return null;
       for (let cut = box.lastIndexOf('_'); cut > 0; cut = box.lastIndexOf('_', cut - 1)) {
         const qid = byName[box.slice(0, cut)];
         if (qid === undefined) continue;
         const want = box.slice(cut + 1);
-        const opts = model[qid].options || [];
-        if (opts.some(function (o) { return slug(o) === want; })) return [{ qid: qid, slug: want }];
+        if ((model[qid].options || []).some(function (o) { return slug(o) === want; })) return picked({ qid: qid, slug: want }, ans, vis);
         break;
       }
-      if (box && tickedBy[box]) return tickedBy[box];
-      const qid = String(rule.questionId == null ? '' : rule.questionId);
-      if (qid && model[qid] && norm(rule.optionLabel)) return [{ qid: qid, slug: slug(rule.optionLabel) }];
-      // Only the answer's words: the one question in the form the rule comes from that offers them.
+      if (tickedBy[box]) return tickedBy[box].some(function (p) { return picked(p, ans, vis); });
+      const tw = computedTicks[box];
+      if (!tw) return null;
+      const read = function (list) { return (Array.isArray(list) ? list : []).map(function (b) { return boxOn(b, ans, vis, depth + 1); }); };
+      const all = read(tw.all), any = read(tw.any), none = read(tw.none);
+      if (all.indexOf(false) !== -1 || none.indexOf(true) !== -1) return false;
+      if (any.length && any.every(function (v) { return v === false; })) return false;
+      if (all.indexOf(null) !== -1 || none.indexOf(null) !== -1 || (any.length && any.indexOf(true) === -1)) return null;
+      return true;
+    };
+    // A rule with only the answer's words: the one question in the form the rule comes from that
+    // offers them. Worked out once per rule.
+    const wordsPick = new Map();
+    const pickByWords = function (rule) {
+      if (wordsPick.has(rule)) return wordsPick.get(rule);
+      let pick = null;
       if (norm(rule.optionLabel)) {
         const from = (rule.fromForm && typeof projectFormNamed === 'function') ? projectFormNamed(rule.fromForm) : null;
         const want = slug(rule.optionLabel);
@@ -47025,9 +47090,20 @@ function solveFillPath(options) {
           if (from && formOf[q] !== from) return false;
           return (model[q].options || []).some(function (o) { return slug(o) === want; });
         });
-        if (offering.length === 1) return [{ qid: offering[0], slug: want }];
+        if (offering.length === 1) pick = { qid: offering[0], slug: want };
       }
-      return null;
+      wordsPick.set(rule, pick);
+      return pick;
+    };
+    // Whether a rule fires on these answers: true, false, or null when the model can't tell. Read
+    // the way isActivationOptionChosen reads the page: the box it names first.
+    const ruleOn = function (rule, ans, vis) {
+      const byBox = rule.optionNameId ? boxOn(rule.optionNameId, ans, vis, 0) : null;
+      if (byBox !== null) return byBox;
+      const qid = String(rule.questionId == null ? '' : rule.questionId);
+      if (qid && model[qid] && norm(rule.optionLabel)) return picked({ qid: qid, slug: slug(rule.optionLabel) }, ans, vis);
+      const pick = pickByWords(rule);
+      return pick ? picked(pick, ans, vis) : null;
     };
     // isFormActivatedAt, over the answers being tried instead of the page. A rule the model cannot
     // read (a box the page ticks on its own) counts as on: leaving a form out on a guess made the
@@ -47041,16 +47117,9 @@ function solveFillPath(options) {
       for (let i = 0; i < rules.length; i++) {
         const rule = rules[i];
         if (rule.unconditional) return true;
-        const picks = ruleChoice(rule);
-        if (!picks) { unknown = true; continue; }
-        const chosen = picks.some(function (pick) {
-          if (!vis[pick.qid]) return false;
-          const given = ans[pick.qid];
-          return (given && given.has)
-            ? Array.from(given).some(function (g) { return slug(g) === pick.slug; })
-            : slug(given) === pick.slug;
-        });
-        if (!chosen) continue;
+        const on = ruleOn(rule, ans, vis);
+        if (on === null) { unknown = true; continue; }
+        if (!on) continue;
         const from = (rule.fromForm && typeof projectFormNamed === 'function') ? projectFormNamed(rule.fromForm) : null;
         if (from && from !== form && !formOn(from, ans, vis, depth + 1)) continue;
         return true;

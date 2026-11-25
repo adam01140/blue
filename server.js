@@ -155,6 +155,32 @@ app.post('/edit_pdf', (req, res, next) => {
   req.pipe(upstream);
 });
 
+// A published interview's flowchart: the tools server's read-only view (/flowchart/<project>, which
+// tools/dev-server.js answers on a public host too). Form cards link here ("View Form Packet Details",
+// js/packet-details.js), and so does the interview's debug menu ("View flowchart"), which opens
+// /flowchart/<project> on whatever site the interview is on. The browser is sent to the tools server
+// at an address it can reach:
+//   - behind the share gate (~/Desktop/formstar-share/gate.js, which reaches this server over loopback
+//     and passes X-Forwarded-Host "<host>/formstar"): the gate's own /formstar/tools
+//   - PUBLIC_TOOLS_URL when it is set
+//   - a TOOLS_URL on this machine: the same port on the host the browser used (localhost:8080)
+//   - otherwise TOOLS_URL itself (on Render, https://formstar-dochelper.onrender.com)
+function toolsAddressFor(req) {
+  const loopback = /^(?:::1|127\.0\.0\.1|::ffff:127\.0\.0\.1)$/.test(String(req.socket.remoteAddress || ''));
+  const forwarded = String(req.get('x-forwarded-host') || '');
+  if (loopback && /^[A-Za-z0-9.-]+(?::\d+)?\/[A-Za-z0-9_-]+$/.test(forwarded)) return 'https://' + forwarded + '/tools';
+  if (process.env.PUBLIC_TOOLS_URL) return String(process.env.PUBLIC_TOOLS_URL).replace(/\/+$/, '');
+  if (/^(?:localhost|127\.0\.0\.1|\[::1\])$/.test(TOOLS_URL.hostname)) {
+    return TOOLS_URL.protocol + '//' + (/^[A-Za-z0-9.-]+$/.test(req.hostname) ? req.hostname : 'localhost') + (TOOLS_URL.port ? ':' + TOOLS_URL.port : '');
+  }
+  return TOOLS_URL.origin;
+}
+app.get('/flowchart/:project', (req, res) => {
+  const project = String(req.params.project || '');
+  if (!/^[A-Za-z0-9_-]{1,80}$/.test(project)) return res.status(404).type('text/plain').send('No such flowchart.');
+  res.redirect(302, toolsAddressFor(req) + '/flowchart/' + encodeURIComponent(project));
+});
+
 // Auto-form and AI generation routes accept larger JSON payloads (configs, extraction text).
 const AUTO_FORM_BODY_LIMIT = '50mb';
 app.use('/api/auto-form', bodyParser.json({ limit: AUTO_FORM_BODY_LIMIT }));
