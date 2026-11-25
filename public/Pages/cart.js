@@ -392,18 +392,18 @@ class CartManager {
                       .split(/\s+/)
                       .map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
                       .join(' ');
-                    defendantDisplay = `<div style='font-weight:bold;color:#e74c3c;'>Defendant: ${capName}</div>`;
+                    defendantDisplay = `<div class="cart-item-meta">Other party: ${escapeHtml(capName)}</div>`;
                 }
                 html += `
                     <div class="cart-item">
                         <div class="cart-item-content">
                             <div style="flex:1;display:flex;flex-direction:column;">
-                                <div class="cart-item-title">${item.title}</div>
+                                <div class="cart-item-title">${escapeHtml(item.title || 'Form')}</div>
                                 ${defendantDisplay}
-                                ${item.countyName ? `<div class='cart-item-county' style='font-size:0.98em;color:#153a5b;margin-bottom:2px;'>${item.countyName}${item.countyName.toLowerCase().includes('county') ? '' : ' County'}</div>` : ''}
-                                <div class="cart-item-price">${display}</div>
+                                ${item.countyName ? `<div class="cart-item-meta">${escapeHtml(item.countyName)}${item.countyName.toLowerCase().includes('county') ? '' : ' County'}</div>` : ''}
                             </div>
-                            <button class="remove-item" onclick="cartManager.removeFromCart('${item.cartItemId}')">Remove</button>
+                            <div class="cart-item-price">${display === '$0.00' ? 'Free' : display}</div>
+                            <button class="remove-item" type="button" aria-label="Remove ${escapeHtml(item.title || 'form')}" onclick="cartManager.removeFromCart('${escapeHtml(item.cartItemId)}')">Remove</button>
                         </div>
                     </div>
                 `;
@@ -577,7 +577,7 @@ class CartManager {
                 align-items: center;
                 z-index: 10000;
                 color: white;
-                font-family: 'Montserrat', sans-serif;
+                font-family: inherit;
             `;
             
             const loadingContent = document.createElement('div');

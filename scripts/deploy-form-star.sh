@@ -1,0 +1,108 @@
+#!/bin/bash
+# Put the website from FormStar's main on www.form-star.com.
+#
+# form-star.com runs on a paid Render service (blue-9tnf.onrender.com, in a Render login other than the
+# one that holds formstar-dochelper). That service builds github.com/adam01140/blue, branch main, from the
+# Dockerfile at its root, and deploys every push. Until the service is pointed at FormStar itself (README,
+# "Deploying the website"), deploying means making that repository's main hold FormStar's website/.
+#
+# The two settings the new site needs that the old one didn't are not secrets, so they ride in the
+# Dockerfile (Render's own environment settings override them):
+#   PREVIEW_GATE=off  no passcode page (website/server.js answers /auth.js with a no-op)
+#   TOOLS_URL         the PDF fill engine, formstar-dochelper (deploys itself from FormStar main, rootDir tools)
+# Everything secret (Firebase, Stripe, OpenAI, email, ADMIN_PASSWORD) is already set on the service under
+# the same names the old site used.
+#
+#   website/scripts/deploy-form-star.sh           prepare the deploy commit and show it
+#   website/scripts/deploy-form-star.sh --push    then push it and wait for form-star.com to serve it
+set -euo pipefail
+
+TOOLS_URL_DEFAULT="https://formstar-dochelper.onrender.com"
+SITE="https://www.form-star.com"
+DEPLOY_REPO="https://github.com/adam01140/blue.git"
+ROOT=$(git -C "$(dirname "$0")" rev-parse --show-toplevel)
+CLONE="${FORMSTAR_DEPLOY_DIR:-$HOME/.formstar-deploy/blue}"
+PUSH=0; [ "${1:-}" = "--push" ] && PUSH=1
+
+cd "$ROOT"
+git fetch -q origin main
+SHA=$(git rev-parse HEAD)
+if [ "$SHA" != "$(git rev-parse origin/main)" ]; then
+  echo "HEAD ($(git rev-parse --short HEAD)) is not origin/main ($(git rev-parse --short origin/main)): push FormStar first, so the site matches main." >&2
+  exit 1
+fi
+if [ -n "$(git status --porcelain -- website)" ]; then
+  echo "website/ has uncommitted changes; the deploy takes the committed tree only. Commit or stash them first." >&2
+  exit 1
+fi
+
+if [ ! -d "$CLONE/.git" ]; then
+  mkdir -p "$(dirname "$CLONE")"
+  git clone -q --depth 1 "$DEPLOY_REPO" "$CLONE"
+fi
+git -C "$CLONE" fetch -q --depth 1 origin main
+git -C "$CLONE" checkout -q -B main origin/main
+git -C "$CLONE" rm -rq --cached . >/dev/null
+find "$CLONE" -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+
+# Exactly the committed website/, at the repository's root.
+git archive "$SHA" website | tar -x --strip-components=1 -C "$CLONE"
+
+python3 - "$CLONE/Dockerfile" "$TOOLS_URL_DEFAULT" <<'PY'
+import re, sys
+path, tools = sys.argv[1], sys.argv[2]
+src = open(path).read()
+block = ("\n# www.form-star.com (website/scripts/deploy-form-star.sh): public, and PDFs filled by formstar-dochelper.\n"
+         "# Render's environment settings override these.\n"
+         "ENV PREVIEW_GATE=off TOOLS_URL=" + tools + "\n")
+src, n = re.subn(r"^(FROM [^\n]*\n)", lambda m: m.group(1) + block, src, count=1, flags=re.M)
+if n != 1:
+    sys.exit("Dockerfile has no FROM line")
+open(path, "w").write(src)
+PY
+
+cd "$CLONE"
+git add -A
+if git diff --cached --quiet; then
+  echo "form-star.com's repository already holds FormStar $(git -C "$ROOT" rev-parse --short "$SHA")'s website."
+else
+  git -c user.name="$(git -C "$ROOT" config user.name)" -c user.email="$(git -C "$ROOT" config user.email)" \
+    commit -q -m "Deploy FormStar $(git -C "$ROOT" rev-parse --short "$SHA") (website/) to www.form-star.com" \
+    -m "Made by website/scripts/deploy-form-star.sh in github.com/Adam01140114/FormStar."
+  git show --stat --oneline HEAD | tail -1
+fi
+# No secret the deployed repository doesn't already show. That repository is public. The Firebase web keys
+# every page sends to the browser are flagged too, and they are public by design and already there.
+if ! command -v gitleaks >/dev/null; then echo "gitleaks is not installed; not deploying without the secret scan." >&2; exit 1; fi
+REPORT=$(mktemp); trap 'rm -f "$REPORT"' EXIT
+gitleaks dir --no-banner --report-format json --report-path "$REPORT" "$CLONE" >/dev/null 2>&1 || true
+python3 - "$REPORT" "$CLONE" <<'PY' || { echo "Not deploying: the tree above would put a new secret in a public repository." >&2; exit 1; }
+import json, subprocess, sys
+findings, clone = json.load(open(sys.argv[1])), sys.argv[2]
+known, new = {}, []
+for f in findings:
+    s = f["Secret"]
+    if s not in known:
+        known[s] = subprocess.run(["git", "-C", clone, "grep", "-qF", "-e", s, "origin/main", "--"]).returncode == 0
+    if not known[s]:
+        new.append(f)
+for f in new[:20]:
+    print("  new secret? %s  %s:%s" % (f["RuleID"], f["File"].replace(clone + "/", ""), f["StartLine"]), file=sys.stderr)
+print("secret scan: %d findings, %d distinct, all already public in the deployed repository" % (len(findings), len(known))
+      if not new else "secret scan: %d new" % len(new))
+sys.exit(1 if new else 0)
+PY
+
+[ "$PUSH" = 1 ] || { echo "Prepared in $CLONE. Run again with --push to deploy."; exit 0; }
+
+git push -q origin main
+echo "Pushed $(git rev-parse --short HEAD) to adam01140/blue main. Waiting for $SITE to serve it (Docker builds take several minutes)..."
+for i in $(seq 1 60); do
+  if curl -fsS --max-time 20 "$SITE/auth.js" 2>/dev/null | grep -q "FormStar is public"; then
+    echo "$SITE serves the new site."
+    exit 0
+  fi
+  sleep 30
+done
+echo "$SITE still serves the old site after 30 minutes: check the service's deploy log on Render." >&2
+exit 1

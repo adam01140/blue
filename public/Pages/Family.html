@@ -2,987 +2,516 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FormStar - Simplify Your Paperwork</title>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
-    <style>
-        html, body {
-            height: 100%;
-            margin: 0;
-            display: flex;
-            flex-direction: column;
-            font-family: 'Montserrat', sans-serif;
-            color: #333;
-            background-color: #eaf1f8;
-            zoom: 0.90;
-            min-height: 100vh;
-        }
-        body {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
-        header {
-            background-color: #2c3e50;
-            padding: 20px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            position: relative;
-        }
-        header img {
-            cursor: pointer;
-        }
-        nav {
-            position: absolute;
-            left: 50%;
-            transform: translateX(-50%);
-            display: flex;
-            gap: 38px;
-            z-index: 2;
-        }
-        nav a {
-            color: #fff;
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 1.18em;
-            letter-spacing: 0.02em;
-            padding: 2px 8px;
-            transition: color 0.2s, background 0.2s, box-shadow 0.2s;
-            border-radius: 6px;
-            display: flex;
-            align-items: center;
-        }
-        nav a:hover {
-            color: #ff7043;
-            background: rgba(255,255,255,0.08);
-            box-shadow: 0 2px 8px rgba(44,62,80,0.10);
-        }
-        .nav-chevron {
-            display: inline-block;
-            margin-left: 6px;
-            width: 14px;
-            height: 14px;
-            vertical-align: middle;
-        }
-        .nav-chevron svg {
-            display: block;
-            width: 100%;
-            height: 100%;
-        }
-        .header-actions {
-            display: flex;
-            align-items: center;
-            gap: 18px;
-            margin-left: auto;
-        }
-        .sign-in-btn {
-            background: #fff;
-            color: #222;
-            font-weight: 700;
-            font-size: 1.08em;
-            border: none;
-            border-radius: 22px;
-            padding: 8px 28px;
-            margin-left: 18px;
-            cursor: pointer;
-            box-shadow: 0 2px 8px rgba(44,62,80,0.10);
-            transition: background 0.2s, color 0.2s, box-shadow 0.2s;
-            text-decoration: none;
-            outline: none;
-        }
-        .sign-in-btn:hover {
-            background: #f4f4f4;
-            color: #2980b9;
-            box-shadow: 0 4px 16px rgba(44,62,80,0.13);
-        }
-        .btn {
-            background-color: #2980b9;
-            color: #ffffff;
-            padding: 15px 50px;
-            font-size: 1.2em;
-            text-decoration: none;
-            font-weight: bold;
-            border-radius: 5px;
-            transition: background-color 0.3s ease;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            margin: 20px auto;
-            flex-direction: column;
-        }
-        .tiny-click-here {
-            font-size: 0.8em;
-            color: #d6e6f7;
-            font-weight: 400;
-            margin-top: 2px;
-            letter-spacing: 0.5px;
-        }
-        .btn:hover {
-            background-color: #1c598a;
-        }
-        footer {
-            text-align: center;
-            padding: 20px;
-            background-color: #374656;
-            color: white;
-        }
-        .nav-dropdown-wrapper {
-            position: relative;
-            display: inline-block;
-        }
-        .dropdown-menu {
-            display: none;
-            position: absolute;
-            left: 0;
-            top: 38px;
-            background: #fff;
-            min-width: 210px;
-            box-shadow: 0 4px 24px rgba(44,62,80,0.13);
-            border-radius: 10px;
-            z-index: 10;
-            padding: 12px 0;
-            flex-direction: column;
-            gap: 0;
-        }
-        .dropdown-menu a {
-            color: #222;
-            padding: 12px 28px;
-            text-decoration: none;
-            display: block;
-            font-weight: 600;
-            font-size: 1.08em;
-            border-radius: 0;
-            transition: background 0.18s, color 0.18s;
-        }
-        .dropdown-menu a:hover {
-            background: #eaf1f8;
-            color: #2980b9;
-        }
-        .nav-dropdown-wrapper.open .dropdown-menu {
-            display: flex;
-            animation: dropdownFadeIn 0.22s cubic-bezier(0.4,0,0.2,1);
-        }
-        @keyframes dropdownFadeIn {
-            from { opacity: 0; transform: translateY(-10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .forms-chevron {
-            transition: transform 0.28s cubic-bezier(0.4,0,0.2,1);
-        }
-        .nav-dropdown-wrapper.open .forms-chevron {
-            transform: rotate(-90deg);
-        }
-        @media (max-width: 768px) {
-            header {
-                flex-direction: column;
-                padding: 10px;
-            }
-            nav {
-                position: static;
-                transform: none;
-                margin-top: 10px;
-            }
-            .dropdown-menu {
-                left: 0;
-                right: 0;
-                min-width: unset;
-                width: 100vw;
-                border-radius: 0 0 10px 10px;
-            }
-        }
-        .pro-footer {
-            background: #2c3e50;
-            color: #f3f7f8;
-            display: flex;
-            justify-content: center;
-            align-items: flex-start;
-            gap: 60px;
-            padding: 48px 10vw 32px 10vw;
-            border-top: 2px solid #2c3e50;
-            font-family: 'Montserrat', sans-serif;
-            font-size: 1.18em;
-            margin-top: 0;
-        }
-        .pro-footer-col {
-            flex: 1 1 320px;
-            min-width: 220px;
-            max-width: 420px;
-            display: flex;
-            flex-direction: column;
-            gap: 18px;
-        }
-        .address-col {
-            border-right: 1.5px solid #2c7a7d;
-            padding-right: 48px;
-            align-items: flex-start;
-        }
-        .nav-col {
-            align-items: flex-start;
-            padding-left: 32px;
-            padding-right: 32px;
-            border-right: 1.5px solid #2c7a7d;
-        }
-        .company-col {
-            align-items: flex-start;
-            padding-left: 48px;
-        }
-        .pro-footer-title {
-            font-weight: 700;
-            font-size: 1.25em;
-            margin-bottom: 6px;
-            color: #fff;
-            letter-spacing: 0.02em;
-        }
-        .company-title {
-            margin-top: 8px;
-            margin-bottom: 0;
-        }
-        .pro-footer-contact a {
-            color: #b6e2e6;
-            text-decoration: underline;
-            font-weight: 500;
-            margin-right: 18px;
-            transition: color 0.2s;
-        }
-        .pro-footer-contact a:hover, .pro-footer-col.nav-col a:hover {
-            color: #ff7043;
-        }
-        .pro-footer-logo {
-            margin-bottom: 8px;
-        }
-        .pro-footer-desc {
-            color: #e0e6ea;
-            font-size: 1em;
-            margin-top: 0;
-            line-height: 1.5;
-        }
-        .pro-footer-col.nav-col a {
-            color: #b6e2e6;
-            text-decoration: none;
-            font-weight: 500;
-            margin-bottom: 6px;
-            transition: color 0.2s;
-            font-size: 1em;
-        }
-        .pro-footer-col.nav-col a:not(:last-child) {
-            margin-bottom: 8px;
-        }
-        @media (max-width: 900px) {
-            .pro-footer {
-                flex-direction: column;
-                gap: 32px;
-                padding: 32px 4vw 18px 4vw;
-            }
-            .address-col, .company-col, .nav-col {
-                border: none;
-                padding: 0;
-                min-width: unset;
-                max-width: unset;
-            }
-            .company-col, .nav-col {
-                align-items: flex-start;
-            }
-        }
-        .pro-footer, footer {
-            flex-shrink: 0;
-        }
-        .freeform-card {
-            background: #fff;
-            border-radius: 18px;
-            box-shadow: 0 2px 12px rgba(44,62,80,0.08);
-            padding: 32px 28px 28px 28px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-            transition: box-shadow 0.22s cubic-bezier(0.4,0,0.2,1), transform 0.22s cubic-bezier(0.4,0,0.2,1);
-            cursor: pointer;
-        }
-        .freeform-card:hover {
-            box-shadow: 0 8px 32px rgba(44,62,80,0.18);
-            transform: translateY(-6px) scale(1.035);
-            border: 1.5px solid #2980b9;
-        }
-        .freeform-card img {
-            transition: transform 0.22s cubic-bezier(0.4,0,0.2,1);
-        }
-        .freeform-card:hover img {
-            transform: scale(1.08) rotate(-2deg);
-        }
-        .freeform-card .btn {
-            transition: background 0.18s, color 0.18s, box-shadow 0.18s;
-        }
-        .freeform-card:hover .btn {
-            background: #1c598a;
-            color: #fff;
-            box-shadow: 0 2px 12px rgba(44,62,80,0.13);
-        }
-        .cart-signup-btn:hover {
-            background: #1c598a;
-        }
-        @media (max-width: 480px) {
-            .cart-side-menu {
-                width: 90% !important;
-                max-width: 380px !important;
-                right: -100%;
-            }
-            .cart-content {
-                padding: 20px;
-            }
-            .cart-message {
-                font-size: 1.1em;
-            }
-        }
-        #cart-icon-link .cart-circle {
-            width: 54px !important;
-            height: 54px !important;
-            background: #2980b9;
-            border-radius: 50%;
-            box-shadow: 0 2px 8px rgba(44,62,80,0.10);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-        }
-        #cart-icon {
-            width: 32px !important;
-            height: 32px !important;
-            display: block;
-        }
-
-        .cart-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.5);
-            z-index: 9999;
-            opacity: 0;
-            visibility: hidden;
-            transition: opacity 0.3s ease, visibility 0.3s ease;
-        }
-        .cart-overlay.active {
-            opacity: 1;
-            visibility: visible;
-        }
-        .cart-side-menu {
-            position: fixed;
-            top: 0;
-            right: -400px;
-            width: 400px;
-            height: 100%;
-            background: #fff;
-            box-shadow: -4px 0 20px rgba(0, 0, 0, 0.15);
-            z-index: 10000;
-            transition: right 0.3s ease;
-            display: flex;
-            flex-direction: column;
-        }
-        .cart-side-menu.active {
-            right: 0;
-        }
-        .cart-header {
-            background: #2c3e50;
-            color: #fff;
-            padding: 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .cart-header h2 {
-            margin: 0;
-            font-size: 1.5em;
-            font-weight: 700;
-        }
-        .cart-close-btn {
-            background: none;
-            border: none;
-            color: #fff;
-            font-size: 1.5em;
-            cursor: pointer;
-            padding: 0;
-            width: 30px;
-            height: 30px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 50%;
-            transition: background 0.2s;
-        }
-        .cart-close-btn:hover {
-            background: rgba(255, 255, 255, 0.1);
-        }
-        .cart-content {
-            flex: 1;
-            padding: 30px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-        }
-        .cart-icon-large {
-            font-size: 4em;
-            margin-bottom: 32px;
-            color: #bdc3c7;
-        }
-        .cart-items-list {
-            width: 100%;
-            max-width: 320px;
-            margin: 0 auto 18px auto;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 18px;
-        }
-        .cart-item {
-            background: #f8faff;
-            border-radius: 18px;
-            box-shadow: 0 2px 12px rgba(44,62,80,0.08);
-            padding: 18px 18px 14px 18px;
-            width: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 0;
-            transition: box-shadow 0.18s, background 0.18s;
-        }
-        .cart-item-info {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            gap: 2px;
-            align-items: flex-start;
-        }
-        .cart-item-title {
-            font-weight: 700;
-            color: #22334a;
-            font-size: 1.13em;
-            margin-bottom: 2px;
-        }
-        .cart-item-price {
-            color: #38d39f;
-            font-weight: 700;
-            font-size: 1.08em;
-        }
-        .remove-item {
-            background: #ff5a5f;
-            color: #fff;
-            border: none;
-            padding: 7px 13px 7px 11px;
-            border-radius: 50px;
-            cursor: pointer;
-            font-size: 1em;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            transition: background 0.18s, box-shadow 0.18s;
-            box-shadow: 0 2px 8px rgba(255,90,95,0.10);
-        }
-        .remove-item:hover {
-            background: #d32f2f;
-        }
-        .remove-item svg {
-            margin-right: 4px;
-        }
-        .cart-summary {
-            margin-top: 18px;
-            background: linear-gradient(90deg, #38d39f 0%, #4f8cff 100%);
-            color: #fff;
-            border-radius: 16px;
-            box-shadow: 0 2px 8px rgba(44,62,80,0.10);
-            padding: 24px 0 16px 0;
-            text-align: center;
-            width: 100%;
-            max-width: 320px;
-        }
-        .summary-label {
-            font-size: 1.18em;
-            font-weight: 600;
-            letter-spacing: 0.01em;
-        }
-        .total-amount {
-            font-size: 2.1em;
-            font-weight: 800;
-            margin: 10px 0 0 0;
-            letter-spacing: 0.01em;
-        }
-        .cart-checkout-btn {
-            background: linear-gradient(90deg, #2980b9 0%, #38d39f 100%);
-            color: #fff;
-            border: none;
-            border-radius: 12px;
-            padding: 16px 0;
-            font-size: 1.18em;
-            font-weight: 700;
-            cursor: pointer;
-            margin: 24px auto 0 auto;
-            width: 100%;
-            max-width: 220px;
-            box-shadow: 0 2px 8px rgba(44,62,80,0.10);
-            transition: background 0.18s, box-shadow 0.18s, transform 0.18s;
-            display: block;
-        }
-        .cart-checkout-btn:hover {
-            background: linear-gradient(90deg, #38d39f 0%, #2980b9 100%);
-            transform: translateY(-2px) scale(1.03);
-        }
-        .cart-message {
-            font-size: 1.3em;
-            color: #2c3e50;
-            margin-bottom: 15px;
-            font-weight: 600;
-            line-height: 1.4;
-        }
-        .cart-description {
-            font-size: 1em;
-            color: #7f8c8d;
-            margin-bottom: 30px;
-            line-height: 1.5;
-        }
-        .cart-signup-btn {
-            background: #2980b9;
-            color: #fff;
-            border: none;
-            border-radius: 8px;
-            padding: 15px 40px;
-            font-size: 1.1em;
-            font-weight: 700;
-            cursor: pointer;
-            transition: background 0.2s;
-            text-decoration: none;
-            display: inline-block;
-        }
-        .cart-signup-btn:hover {
-            background: #1c598a;
-        }
-        @media (max-width: 480px) {
-            .cart-side-menu {
-                width: 90% !important;
-                max-width: 380px !important;
-                right: -100%;
-            }
-            .cart-content {
-                padding: 20px;
-            }
-            .cart-message {
-                font-size: 1.1em;
-            }
-        }
-    </style>
-    <link rel="stylesheet" href="sidecart-unified.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Divorce and family | FormStar</title>
+    <meta name="description" content="Forms for ending a marriage or domestic partnership, asking the court to make or change custody and support orders, and caring for a child who isn't your own.">
+    <meta property="og:title" content="Divorce and family | FormStar">
+    <meta property="og:image" content="/Images/photos/family-1600.webp">
+    <!-- fs:head -->
+    <meta name="theme-color" content="#0b2447">
+    <link rel="icon" href="/Images/brand/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/Images/brand/favicon-32.png" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="/Images/brand/apple-touch-icon.png">
+    <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/css/tokens.css">
+    <link rel="stylesheet" href="/css/formstar.css">
+    <script>try{if(localStorage.getItem('fs_auth')==='in')document.documentElement.setAttribute('data-auth','in')}catch(e){}</script>
+    <script src="/auth.js"></script>
+    <!-- /fs:head -->
 </head>
-<body>
-    <header>
-        <img src="logo.png" alt="FormStar Logo" width="130" height="80" onclick="location.href='../index.html';">
-        <nav>
-            <a href="../index.html">Home
-                <span class="nav-chevron"><svg viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1L5 5L9 1" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            </a>
-            <div class="nav-dropdown-wrapper" id="forms-dropdown-wrapper">
-                <a href="#" id="forms-nav-link">Forms
-                    <span class="nav-chevron forms-chevron"><svg viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1L5 5L9 1" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<body class="fs" data-page="forms">
+    <!-- generated by scripts/build-catalog.js from data/catalog.json: edit those, not this page -->
+    <!-- fs:header -->
+    <a class="fs-skip" href="#main">Skip to main content</a>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <symbol id="i-scale" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></symbol>
+      <symbol id="i-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z"/><circle cx="7.5" cy="7.5" r="1.2" fill="currentColor"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+      <symbol id="i-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.7-.9l-.8-1.2A2 2 0 0 0 7.9 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol>
+      <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></symbol>
+      <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+      <symbol id="i-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2 2h2.1l2.6 12.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6L22 7H5.1"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+      <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+      <symbol id="i-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.7 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+      <symbol id="i-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.9 4.2A10 10 0 0 1 12 4c6.5 0 10 8 10 8a17 17 0 0 1-2.2 3.3"/><path d="M6.6 6.6A17 17 0 0 0 2 12s3.5 8 10 8a10 10 0 0 0 5.4-1.6"/><path d="M14.1 14.1a3 3 0 1 1-4.2-4.2"/><path d="m2 2 20 20"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+      <symbol id="i-receipt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/></symbol>
+      <symbol id="i-car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></symbol>
+      <symbol id="i-id-card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6.17 15a3 3 0 0 1 5.66 0"/><path d="M15 10h3"/><path d="M15 14h3"/></symbol>
+      <symbol id="i-scroll" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 12h-5"/><path d="M15 8h-5"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/></symbol>
+      <symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.6 17.4A2 2 0 0 0 2 18.8V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.2a2 2 0 0 0 1.4-.6l.8-.8a6.5 6.5 0 1 0-4-4Z"/><circle cx="16.5" cy="7.5" r="1" fill="currentColor"/></symbol>
+      <symbol id="i-languages" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></symbol>
+      <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></symbol>
+      <symbol id="i-logo" viewBox="4 2 44 44"><mask id="fs-logo-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="48" height="48"><rect width="48" height="48" fill="#fff"/><path d="M35.40 25.00 L38.28 32.04 L45.86 32.60 L40.06 37.51 L41.87 44.90 L35.40 40.90 L28.93 44.90 L30.74 37.51 L24.94 32.60 L32.52 32.04Z" fill="#000" stroke="#000" stroke-width="6.6" stroke-linejoin="round"/><rect x="27" y="40" width="21" height="8" fill="#000"/></mask><g mask="url(#fs-logo-cut)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 4.5H25.5L37.5 16.5V38.5a5 5 0 0 1-5 5H12.5a5 5 0 0 1-5-5V9.5a5 5 0 0 1 5-5Z" style="stroke:var(--fs-logo-ink, #0b2447)" stroke-width="4.6"/><path d="M25.5 4.5V13a3.5 3.5 0 0 0 3.5 3.5h8.5" style="stroke:var(--fs-logo-ink, #0b2447)" stroke-width="4.6"/><path d="M13.6 17.5H28.4" style="stroke:var(--fs-logo-lines, #1d5bdb)" stroke-width="4.2"/><path d="M13.6 24H28.4" style="stroke:var(--fs-logo-lines, #1d5bdb)" stroke-width="4.2"/><path d="M13.6 30.5H20.2" style="stroke:var(--fs-logo-lines, #1d5bdb)" stroke-width="4.2"/></g><path d="M35.40 25.00 L38.28 32.04 L45.86 32.60 L40.06 37.51 L41.87 44.90 L35.40 40.90 L28.93 44.90 L30.74 37.51 L24.94 32.60 L32.52 32.04Z" style="fill:var(--fs-logo-star, #f2b21b);stroke:var(--fs-logo-star, #f2b21b)" stroke-width="2.2" stroke-linejoin="round"/></symbol>
+    </svg>
+
+    <header class="fs-header">
+      <div class="fs-container fs-header__inner">
+        <a class="fs-logo" href="/index.html" aria-label="FormStar home">
+          <svg class="fs-logo__mark" aria-hidden="true"><use href="#i-logo"/></svg>
+          <span class="fs-logo__word">Form<span>Star</span></span>
+        </a>
+
+        <nav class="fs-nav" aria-label="Main">
+          <a class="fs-nav__link" href="/index.html" data-nav="home">Home</a>
+          <div class="fs-nav__item" data-fs-dropdown>
+            <button class="fs-nav__link" type="button" aria-expanded="false" aria-controls="fs-forms-menu" data-nav="forms">
+              Forms <svg class="fs-nav__chev" aria-hidden="true"><use href="#i-chev"/></svg>
+            </button>
+            <!-- catalog:menu -->
+            <div class="fs-menu fs-menu--mega" id="fs-forms-menu">
+              <div class="fs-menu__cols fs-menu__cols--all">
+                <a class="fs-menu__item fs-accent-green" href="/Pages/FreeForm.html">
+                  <span class="fs-menu__icon fs-menu__icon--accent"><svg aria-hidden="true"><use href="#i-tag"/></svg></span>
+                  <span><span class="fs-menu__title">Court fee waivers</span><span class="fs-menu__desc">Ask the court to waive its filing fees</span></span>
                 </a>
-                <div class="dropdown-menu" id="forms-dropdown-menu">
-                    <a href="forms.html" class="auth-required" style="display: none;">My Forms</a>
-                    <a href="FreeForm.html">Free Form</a>
-                    <a href="Immigration.html">Immigration</a>
-                    <a href="smallclaims.html">Small Claims</a>
-                    <a href="Other.html">Other</a>
-                </div>
+                <a class="fs-menu__item fs-accent-purple" href="/Pages/restraining-orders.html">
+                  <span class="fs-menu__icon fs-menu__icon--accent"><svg aria-hidden="true"><use href="#i-shield"/></svg></span>
+                  <span><span class="fs-menu__title">Restraining orders</span><span class="fs-menu__desc">Protection from abuse or harassment</span></span>
+                </a>
+                <a class="fs-menu__item fs-accent-rose" href="/Pages/Family.html">
+                  <span class="fs-menu__icon fs-menu__icon--accent"><svg aria-hidden="true"><use href="#i-users"/></svg></span>
+                  <span><span class="fs-menu__title">Divorce and family</span><span class="fs-menu__desc">Divorce, custody and support, guardianship</span></span>
+                </a>
+                <a class="fs-menu__item fs-accent-orange" href="/Pages/housing.html">
+                  <span class="fs-menu__icon fs-menu__icon--accent"><svg aria-hidden="true"><use href="#i-home"/></svg></span>
+                  <span><span class="fs-menu__title">Evictions and housing</span><span class="fs-menu__desc">Respond to an eviction case</span></span>
+                </a>
+                <a class="fs-menu__item fs-accent-rose" href="/Pages/debt.html">
+                  <span class="fs-menu__icon fs-menu__icon--accent"><svg aria-hidden="true"><use href="#i-receipt"/></svg></span>
+                  <span><span class="fs-menu__title">Debt lawsuits</span><span class="fs-menu__desc">Respond when you're sued for a debt</span></span>
+                </a>
+                <a class="fs-menu__item fs-accent-blue" href="/Pages/smallclaims.html">
+                  <span class="fs-menu__icon fs-menu__icon--accent"><svg aria-hidden="true"><use href="#i-scale"/></svg></span>
+                  <span><span class="fs-menu__title">Small claims</span><span class="fs-menu__desc">Sue for money, or answer a claim against you</span></span>
+                </a>
+                <a class="fs-menu__item fs-accent-indigo" href="/Pages/traffic.html">
+                  <span class="fs-menu__icon fs-menu__icon--accent"><svg aria-hidden="true"><use href="#i-car"/></svg></span>
+                  <span><span class="fs-menu__title">Traffic tickets</span><span class="fs-menu__desc">Contest a ticket, or ask to pay less</span></span>
+                </a>
+                <a class="fs-menu__item fs-accent-slate" href="/Pages/Other.html">
+                  <span class="fs-menu__icon fs-menu__icon--accent"><svg aria-hidden="true"><use href="#i-folder"/></svg></span>
+                  <span><span class="fs-menu__title">Any case</span><span class="fs-menu__desc">Declarations, proofs of service, dismissals</span></span>
+                </a>
+                <a class="fs-menu__item fs-accent-teal" href="/Pages/name-change.html">
+                  <span class="fs-menu__icon fs-menu__icon--accent"><svg aria-hidden="true"><use href="#i-id-card"/></svg></span>
+                  <span><span class="fs-menu__title">Name changes</span><span class="fs-menu__desc">Change your name, or your child's</span></span>
+                </a>
+                <a class="fs-menu__item fs-accent-indigo" href="/Pages/records.html">
+                  <span class="fs-menu__icon fs-menu__icon--accent"><svg aria-hidden="true"><use href="#i-search"/></svg></span>
+                  <span><span class="fs-menu__title">Records and background checks</span><span class="fs-menu__desc">Clear a past conviction, or request a background check</span></span>
+                </a>
+                <a class="fs-menu__item fs-accent-brown" href="/Pages/Probate.html">
+                  <span class="fs-menu__icon fs-menu__icon--accent"><svg aria-hidden="true"><use href="#i-scroll"/></svg></span>
+                  <span><span class="fs-menu__title">Wills and estates</span><span class="fs-menu__desc">Probate, small estates and conservatorship</span></span>
+                </a>
+                <a class="fs-menu__item fs-accent-blue" href="/Pages/court-help.html">
+                  <span class="fs-menu__icon fs-menu__icon--accent"><svg aria-hidden="true"><use href="#i-languages"/></svg></span>
+                  <span><span class="fs-menu__title">Help at court</span><span class="fs-menu__desc">An interpreter, an accommodation, or more fee waivers</span></span>
+                </a>
+              </div>
+              <a class="fs-menu__all" href="/Pages/forms.html"><span>Go to My Forms</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
             </div>
-            <a href="about.html">About Us
-                <span class="nav-chevron"><svg viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1L5 5L9 1" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            </a>
-            <a href="contact.html">Contact Us
-                <span class="nav-chevron"><svg viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1L5 5L9 1" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            </a>
-            <a href="FAQ.html">FAQ
-                <span class="nav-chevron"><svg viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1L5 5L9 1" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            </a>
+            <!-- /catalog:menu -->
+          </div>
+          <a class="fs-nav__link" href="/Pages/about.html" data-nav="about">About</a>
+          <a class="fs-nav__link" href="/Pages/FAQ.html" data-nav="faq">FAQ</a>
+          <a class="fs-nav__link" href="/Pages/contact.html" data-nav="contact">Contact</a>
         </nav>
-        <div class="header-actions">
-            <a href="account.html" class="sign-in-btn" id="sign-in-btn">Sign In</a>
-            <a href="#" class="sign-in-btn" id="logout-btn" style="display:none;">Log Out</a>
-            <a href="#" id="cart-icon-link" style="margin-left: -10px; display: inline-flex; align-items: center; text-decoration: none; position: relative;">
-                <span class="cart-circle">
-                    <svg id="cart-icon" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="10" cy="21" r="1.5"/>
-                        <circle cx="18" cy="21" r="1.5"/>
-                        <path d="M2.5 4H5l2.68 13.39a2 2 0 0 0 2 1.61h7.72a2 2 0 0 0 2-1.61L21.5 7H6.16"/>
-                    </svg>
-                    <span id="cart-count-badge" style="display: none; position: absolute; top: -8px; right: -8px; width: 24px; height: 24px; background: #e74c3c; color: #fff; border-radius: 50%; font-size: 1em; font-weight: bold; align-items: center; justify-content: center; box-shadow: 0 1px 4px rgba(44,62,80,0.13); z-index: 2; text-align: center;"></span>
-                </span>
-            </a>
+
+        <div class="fs-header__actions">
+          <a class="fs-btn fs-btn--secondary fs-btn--sm fs-auth-desktop" href="/Pages/account.html"  data-show="signed-out">Sign in</a>
+          <div class="fs-nav__item fs-account fs-auth-desktop" data-fs-dropdown data-show="signed-in">
+            <button class="fs-account__btn" type="button" aria-expanded="false" aria-controls="fs-account-menu" aria-label="Your account">
+              <span class="fs-avatar" data-fs-initials aria-hidden="true"></span><svg class="fs-nav__chev" aria-hidden="true"><use href="#i-chev"/></svg>
+            </button>
+            <div class="fs-menu fs-menu--account" id="fs-account-menu">
+              <p class="fs-menu__who"><strong data-fs-name>Your account</strong><span data-fs-email></span></p>
+              <a class="fs-menu__link" href="/Pages/forms.html#portfolio-section"><svg aria-hidden="true"><use href="#i-file"/></svg>Your forms</a>
+              <a class="fs-menu__link" href="/Pages/forms.html#documents-section"><svg aria-hidden="true"><use href="#i-download"/></svg>Your documents</a>
+              <a class="fs-menu__link" href="/Pages/forms.html#settings"><svg aria-hidden="true"><use href="#i-users"/></svg>Account settings</a>
+              <div class="fs-menu__sep" role="presentation"></div>
+              <button class="fs-menu__link" type="button" data-fs-signout><svg aria-hidden="true"><use href="#i-lock"/></svg>Sign out</button>
+            </div>
+          </div>
+          <!-- The cart returns when forms have prices (js/site.js and the drawer styles still support it). -->
+          <button class="fs-iconbtn fs-menu-toggle" type="button" aria-label="Open menu" aria-controls="fs-mobile" aria-expanded="false" data-fs-menu-toggle>
+            <svg aria-hidden="true"><use href="#i-menu"/></svg>
+          </button>
         </div>
+      </div>
     </header>
 
-    <main style="min-height:60vh;background:#eaf1f8;flex:1 0 auto;">
-        <!-- Banner Section -->
-        <section style="width:100%;background:#fff;border-radius:0 0 32px 32px;box-shadow:0 4px 32px rgba(44,62,80,0.07);margin-bottom:40px;padding:48px 0 32px 0;display:flex;flex-direction:column;align-items:center;">
-            <div style="display:flex;flex-direction:row;align-items:center;gap:48px;max-width:1100px;width:95vw;">
-                <div style="flex:1;min-width:260px;max-width:420px;display:flex;align-items:center;justify-content:center;">
-                    <img src="../Images/family.jpg" alt="Family Banner" style="width:100%;max-width:340px;height:auto;border-radius:18px;box-shadow:0 2px 12px rgba(44,62,80,0.10);object-fit:cover;background:#eaf1f8;" />
-                </div>
-                <div style="flex:2;min-width:260px;">
-                    <h1 style="font-size:2.6em;color:#2c3e50;font-family:'Montserrat',serif;font-weight:700;margin-bottom:18px;">Family</h1>
-                    <p style="font-size:1.35em;color:#444;margin-bottom:0;font-weight:500;">Family: Need to handle guardianship, marriage, or divorce? Fill out the paperwork fast and hassle-free — we’ve got you covered!</p>
-                </div>
-            </div><br><br>
-        </section>
-        <!-- Forms Collection Section -->
-        <section style="width:100%;max-width:1200px;margin:0 auto 80px auto;display:flex;flex-direction:column;align-items:center;">
-            <h2 style="font-size:2em;color:#2c3e50;font-family:'Montserrat',serif;font-weight:700;margin-bottom:32px;text-align:center;">Choose a Family Form</h2>
-            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:32px;width:100%;">
-                <!-- Guardianship / Conservatorship Card -->
-                <div class="freeform-card">
-                    <svg width="100" height="100" viewBox="0 0 100 100" role="img" aria-label="Guardianship / Conservatorship Icon" style="margin-bottom:18px;display:block;">
-                      <circle cx="50" cy="50" r="45" fill="#eaf1f8" stroke="#2980b9" stroke-width="2"/>
-                      <text x="50%" y="56%" text-anchor="middle" dy="0" font-family="Montserrat, sans-serif" font-size="1.7em" font-weight="bold" fill="#2980b9">G/C</text>
-                    </svg>
-                    <div style="font-size:1.25em;font-weight:700;color:#2c3e50;margin-bottom:8px;">Guardianship / Conservatorship</div>
-                    <div style="font-size:1.05em;color:#555;margin-bottom:16px;">Establish or modify legal guardianship or conservatorship for a minor or adult.</div>
-                    <div style="font-size:1.1em;color:#2980b9;font-weight:700;margin-bottom:10px;">Free</div>
-                    <a href="#" class="btn" style="padding:10px 36px;font-size:1.08em;">Get Started</a>
-                </div>
-                <!-- Marriage / Divorce Card -->
-                <div class="freeform-card">
-                    <svg width="100" height="100" viewBox="0 0 100 100" role="img" aria-label="Marriage / Divorce Icon" style="margin-bottom:18px;display:block;">
-                      <circle cx="50" cy="50" r="45" fill="#eaf1f8" stroke="#2980b9" stroke-width="2"/>
-                      <text x="50%" y="56%" text-anchor="middle" dy="0" font-family="Montserrat, sans-serif" font-size="1.7em" font-weight="bold" fill="#2980b9">M/D</text>
-                    </svg>
-                    <div style="font-size:1.25em;font-weight:700;color:#2c3e50;margin-bottom:8px;">Marriage / Divorce</div>
-                    <div style="font-size:1.05em;color:#555;margin-bottom:16px;">File for marriage, divorce, or legal separation with the appropriate forms.</div>
-                    <div style="font-size:1.1em;color:#2980b9;font-weight:700;margin-bottom:10px;">Free</div>
-                    <a href="#" class="btn" style="padding:10px 36px;font-size:1.08em;">Get Started</a>
-                </div>
-                <!-- SC-104 Proof of Service Card -->
-                <div class="freeform-card">
-                    <svg width="100" height="100" viewBox="0 0 100 100" role="img" aria-label="SC-104 Proof of Service Icon" style="margin-bottom:18px;display:block;">
-                      <circle cx="50" cy="50" r="45" fill="#eaf1f8" stroke="#2980b9" stroke-width="2"/>
-                      <text x="50%" y="56%" text-anchor="middle" dy="0" font-family="Montserrat, sans-serif" font-size="1.4em" font-weight="bold" fill="#2980b9">SC-104</text>
-                    </svg>
-                    <div style="font-size:1.25em;font-weight:700;color:#2c3e50;margin-bottom:8px;">SC-104 Proof of Service</div>
-                    <div style="font-size:1.05em;color:#555;margin-bottom:16px;">Show the court that the required documents were properly served.</div>
-                    <div style="font-size:1.1em;color:#2980b9;font-weight:700;margin-bottom:10px;">Free</div>
-                    <a href="#" class="btn" style="padding:10px 36px;font-size:1.08em;">Get Started</a>
-                </div>
-            </div>
-        </section>
+    <nav class="fs-mobile" id="fs-mobile" aria-label="Menu">
+        <a class="fs-mobile__link" href="/index.html">Home</a>
+        <!-- catalog:mobile -->
+        <div class="fs-mobile__group">
+          <p class="fs-mobile__label">Forms</p>
+          <a class="fs-menu__item fs-accent-green" href="/Pages/FreeForm.html">
+            <span class="fs-menu__icon fs-menu__icon--accent"><svg aria-hidden="true"><use href="#i-tag"/></svg></span>
+            <span><span class="fs-menu__title">Court fee waivers</span><span class="fs-menu__desc">Ask the court to waive its filing fees</span></span>
+          </a>
+          <a class="fs-menu__item fs-accent-purple" href="/Pages/restraining-orders.html">
+            <span class="fs-menu__icon fs-menu__icon--accent"><svg aria-hidden="true"><use href="#i-shield"/></svg></span>
+            <span><span class="fs-menu__title">Restraining orders</span><span class="fs-menu__desc">Protection from abuse or harassment</span></span>
+          </a>
+          <a class="fs-menu__item fs-accent-rose" href="/Pages/Family.html">
+            <span class="fs-menu__icon fs-menu__icon--accent"><svg aria-hidden="true"><use href="#i-users"/></svg></span>
+            <span><span class="fs-menu__title">Divorce and family</span><span class="fs-menu__desc">Divorce, custody and support, guardianship</span></span>
+          </a>
+          <a class="fs-menu__item fs-accent-orange" href="/Pages/housing.html">
+            <span class="fs-menu__icon fs-menu__icon--accent"><svg aria-hidden="true"><use href="#i-home"/></svg></span>
+            <span><span class="fs-menu__title">Evictions and housing</span><span class="fs-menu__desc">Respond to an eviction case</span></span>
+          </a>
+          <a class="fs-menu__item fs-accent-rose" href="/Pages/debt.html">
+            <span class="fs-menu__icon fs-menu__icon--accent"><svg aria-hidden="true"><use href="#i-receipt"/></svg></span>
+            <span><span class="fs-menu__title">Debt lawsuits</span><span class="fs-menu__desc">Respond when you're sued for a debt</span></span>
+          </a>
+          <a class="fs-menu__item fs-accent-blue" href="/Pages/smallclaims.html">
+            <span class="fs-menu__icon fs-menu__icon--accent"><svg aria-hidden="true"><use href="#i-scale"/></svg></span>
+            <span><span class="fs-menu__title">Small claims</span><span class="fs-menu__desc">Sue for money, or answer a claim against you</span></span>
+          </a>
+          <a class="fs-menu__item fs-accent-indigo" href="/Pages/traffic.html">
+            <span class="fs-menu__icon fs-menu__icon--accent"><svg aria-hidden="true"><use href="#i-car"/></svg></span>
+            <span><span class="fs-menu__title">Traffic tickets</span><span class="fs-menu__desc">Contest a ticket, or ask to pay less</span></span>
+          </a>
+          <a class="fs-menu__item fs-accent-slate" href="/Pages/Other.html">
+            <span class="fs-menu__icon fs-menu__icon--accent"><svg aria-hidden="true"><use href="#i-folder"/></svg></span>
+            <span><span class="fs-menu__title">Any case</span><span class="fs-menu__desc">Declarations, proofs of service, dismissals</span></span>
+          </a>
+          <a class="fs-menu__item fs-accent-teal" href="/Pages/name-change.html">
+            <span class="fs-menu__icon fs-menu__icon--accent"><svg aria-hidden="true"><use href="#i-id-card"/></svg></span>
+            <span><span class="fs-menu__title">Name changes</span><span class="fs-menu__desc">Change your name, or your child's</span></span>
+          </a>
+          <a class="fs-menu__item fs-accent-indigo" href="/Pages/records.html">
+            <span class="fs-menu__icon fs-menu__icon--accent"><svg aria-hidden="true"><use href="#i-search"/></svg></span>
+            <span><span class="fs-menu__title">Records and background checks</span><span class="fs-menu__desc">Clear a past conviction, or request a background check</span></span>
+          </a>
+          <a class="fs-menu__item fs-accent-brown" href="/Pages/Probate.html">
+            <span class="fs-menu__icon fs-menu__icon--accent"><svg aria-hidden="true"><use href="#i-scroll"/></svg></span>
+            <span><span class="fs-menu__title">Wills and estates</span><span class="fs-menu__desc">Probate, small estates and conservatorship</span></span>
+          </a>
+          <a class="fs-menu__item fs-accent-blue" href="/Pages/court-help.html">
+            <span class="fs-menu__icon fs-menu__icon--accent"><svg aria-hidden="true"><use href="#i-languages"/></svg></span>
+            <span><span class="fs-menu__title">Help at court</span><span class="fs-menu__desc">An interpreter, an accommodation, or more fee waivers</span></span>
+          </a>
+          <a class="fs-menu__all" href="/Pages/forms.html"><span>Go to My Forms</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+        <!-- /catalog:mobile -->
+        <a class="fs-mobile__link" href="/Pages/about.html">About</a>
+        <a class="fs-mobile__link" href="/Pages/FAQ.html">FAQ</a>
+        <a class="fs-mobile__link" href="/Pages/contact.html">Contact</a>
+        <div class="fs-mobile__actions">
+          <a class="fs-btn fs-btn--block" href="/Pages/account.html" data-show="signed-out">Sign in</a>
+          <a class="fs-btn fs-btn--secondary fs-btn--block" href="/Pages/account.html?mode=signup" data-show="signed-out">Create a free account</a>
+          <a class="fs-btn fs-btn--block" href="/Pages/forms.html#portfolio-section" data-show="signed-in">Your forms</a>
+          <a class="fs-btn fs-btn--secondary fs-btn--block" href="/Pages/forms.html#settings" data-show="signed-in">Account settings</a>
+          <button class="fs-btn fs-btn--secondary fs-btn--block" type="button" data-show="signed-in" data-fs-signout>Sign out</button>
+        </div>
+    </nav>
+    <!-- /fs:header -->
+
+    <main id="main">
+    <section class="fs-page-head fs-accent-rose">
+      <div class="fs-container fs-page-head__grid">
+        <div>
+          <ol class="fs-crumbs"><li><a href="/index.html">Home</a></li><li><a href="/Pages/forms.html">Forms</a></li><li aria-current="page">Divorce and family</li></ol>
+          <h1>Divorce and family</h1>
+          <p>Forms for ending a marriage or domestic partnership, asking the court to make or change custody and support orders, and caring for a child who isn't your own.</p>
+        </div>
+        <div class="fs-photo"><img src="/Images/photos/family-800.webp" srcset="/Images/photos/family-800.webp 800w, /Images/photos/family-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 460px" alt="A father reading while his son does homework at the table" width="800" height="600"></div>
+      </div>
+    </section>
+
+    <section class="fs-section" aria-labelledby="forms-title">
+      <div class="fs-container">
+        <div class="fs-catalog__grouphead"><h2 id="forms-title" class="fs-mb-0">Choose a form</h2></div>
+        <ul class="fs-form-grid">
+        <li class="fs-form-card fs-accent-rose" data-category="family">
+          <div class="fs-form-card__head"><span class="fs-icon-tile fs-icon-tile--accent"><svg aria-hidden="true"><use href="#i-users"/></svg></span><span class="fs-form-card__code">FL-100</span><span class="fs-form-card__pills"></span></div>
+          <h3>Divorce or legal separation</h3>
+          <p>Start a divorce or legal separation, with the forms that go with it.</p>
+          <p class="fs-form-card__includes"><strong>Includes</strong> <span class="fs-nowrap">FL-100</span>, <span class="fs-nowrap">FL-110</span>, FL-105 and FL-105(A) when there are children, FL-311, FL-312, FL-341(C), (D), (E) if you choose them, <span class="fs-nowrap">FL-140</span>, <span class="fs-nowrap">FL-142</span>, <span class="fs-nowrap">FL-150</span>, <span class="fs-nowrap">FL-141</span>, MC-025 for more space</p>
+          <div class="fs-form-card__foot">
+            <a class="fs-btn fs-btn--block" href="/Forms/divorce-or-legal-separation-starting-the-case/section.html">Start FL-100 <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </li>
+        <li class="fs-form-card fs-accent-rose" data-category="family">
+          <div class="fs-form-card__head"><span class="fs-icon-tile fs-icon-tile--accent"><svg aria-hidden="true"><use href="#i-users"/></svg></span><span class="fs-form-card__code">FL-120</span><span class="fs-form-card__pills"></span></div>
+          <h3>Response to a divorce or legal separation</h3>
+          <p>Respond to a petition for divorce, legal separation or nullity, and say what orders you want.</p>
+          <ul class="fs-form-card__meta"><li><svg aria-hidden="true"><use href="#i-check"/></svg>For the spouse or partner who was served</li></ul>
+          <p class="fs-form-card__includes"><strong>Includes</strong> <span class="fs-nowrap">FL-120</span>, FL-105 and FL-105(A) when there are children, FL-311, FL-312, FL-341(C), (D), (E) if you choose them, <span class="fs-nowrap">FL-140</span>, <span class="fs-nowrap">FL-142</span>, <span class="fs-nowrap">FL-150</span>, FL-141 once the disclosure is served, FW-001 to ask for a fee waiver, MC-025 for more space</p>
+          <div class="fs-form-card__foot">
+            <a class="fs-btn fs-btn--block" href="/Forms/response-to-a-divorce-or-legal-separation/section.html">Start FL-120 <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </li>
+        <li class="fs-form-card fs-accent-rose" data-category="family">
+          <div class="fs-form-card__head"><span class="fs-icon-tile fs-icon-tile--accent"><svg aria-hidden="true"><use href="#i-users"/></svg></span><span class="fs-form-card__code">FL-300</span><span class="fs-form-card__pills"></span></div>
+          <h3>Request for Order: custody, visitation or support</h3>
+          <p>Ask the court to make or change orders about custody, visitation or support in a family case.</p>
+          <p class="fs-form-card__includes"><strong>Includes</strong> <span class="fs-nowrap">FL-300</span>, <span class="fs-nowrap">FL-311</span>, <span class="fs-nowrap">FL-150</span>, FL-305 for emergency orders, FL-312 and FL-341(A)-(E) custody attachments, FL-319 and FL-158 for attorney's fees, FL-157 for spousal support factors</p>
+          <div class="fs-form-card__foot">
+            <a class="fs-btn fs-btn--block" href="/Forms/request-for-order/section.html">Start FL-300 <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </li>
+        <li class="fs-form-card fs-accent-rose" data-category="family">
+          <div class="fs-form-card__head"><span class="fs-icon-tile fs-icon-tile--accent"><svg aria-hidden="true"><use href="#i-users"/></svg></span><span class="fs-form-card__code">GC-210(P)</span><span class="fs-form-card__pills"></span></div>
+          <h3>Guardianship of a child</h3>
+          <p>Ask the court to make you the guardian of a child whose parents can’t care for them (guardian of the person).</p>
+          <p class="fs-form-card__includes"><strong>Includes</strong> <span class="fs-nowrap">GC-210(P)</span>, <span class="fs-nowrap">GC-210(CA)</span>, <span class="fs-nowrap">ICWA-010(A)</span>, FL-105/GC-120, FL-105(A)/GC-120(A), <span class="fs-nowrap">GC-211</span>, <span class="fs-nowrap">GC-212</span>, <span class="fs-nowrap">GC-110(P)</span>, <span class="fs-nowrap">GC-020</span>, <span class="fs-nowrap">GC-020(P)</span>, <span class="fs-nowrap">GC-140</span>, <span class="fs-nowrap">GC-150</span>, <span class="fs-nowrap">GC-220</span>, FL-357/GC-224/JV-357, <span class="fs-nowrap">GC-240</span>, <span class="fs-nowrap">GC-250</span></p>
+          <div class="fs-form-card__foot">
+            <a class="fs-btn fs-btn--block" href="/Forms/guardianship-of-a-child/section.html">Start GC-210(P) <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </li>
+        <li class="fs-form-card fs-accent-rose" data-category="family">
+          <div class="fs-form-card__head"><span class="fs-icon-tile fs-icon-tile--accent"><svg aria-hidden="true"><use href="#i-users"/></svg></span><span class="fs-form-card__code">GC-210</span><span class="fs-form-card__pills"></span></div>
+          <h3>Guardianship of a child’s estate</h3>
+          <p>Ask the court to appoint a guardian of a child’s money and property (guardian of the estate), alone or with a guardian of the person.</p>
+          <p class="fs-form-card__includes"><strong>Includes</strong> <span class="fs-nowrap">GC-210</span>, <span class="fs-nowrap">GC-210(CA)</span>, <span class="fs-nowrap">ICWA-010(A)</span>, FL-105/GC-120, FL-105(A)/GC-120(A), <span class="fs-nowrap">GC-211</span>, <span class="fs-nowrap">GC-212</span>, <span class="fs-nowrap">GC-110</span>, <span class="fs-nowrap">GC-020</span>, <span class="fs-nowrap">GC-020(P)</span>, <span class="fs-nowrap">GC-140</span>, <span class="fs-nowrap">GC-150</span>, <span class="fs-nowrap">GC-220</span>, FL-357/GC-224/JV-357, <span class="fs-nowrap">GC-240</span>, <span class="fs-nowrap">GC-250</span></p>
+          <div class="fs-form-card__foot">
+            <a class="fs-btn fs-btn--block" href="/Forms/guardianship-of-a-child-s-estate/section.html">Start GC-210 <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </li>
+        <li class="fs-form-card fs-accent-rose" data-category="family">
+          <div class="fs-form-card__head"><span class="fs-icon-tile fs-icon-tile--accent"><svg aria-hidden="true"><use href="#i-users"/></svg></span><span class="fs-form-card__code">GC-255</span><span class="fs-form-card__pills"></span></div>
+          <h3>End a guardianship</h3>
+          <p>Ask the court to end a guardianship of a child, for example when a parent can care for the child again.</p>
+          <p class="fs-form-card__includes"><strong>Includes</strong> <span class="fs-nowrap">GC-255</span>, <span class="fs-nowrap">GC-260</span>, <span class="fs-nowrap">GC-020</span>, <span class="fs-nowrap">GC-020(P)</span>, FL-105/GC-120, FL-105(A)/GC-120(A)</p>
+          <div class="fs-form-card__foot">
+            <a class="fs-btn fs-btn--block" href="/Forms/end-a-guardianship/section.html">Start GC-255 <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </li>
+        <li class="fs-form-card fs-accent-rose" data-category="family">
+          <div class="fs-form-card__head"><span class="fs-icon-tile fs-icon-tile--accent"><svg aria-hidden="true"><use href="#i-users"/></svg></span><span class="fs-form-card__code">FL-320</span><span class="fs-form-card__pills"></span></div>
+          <h3>Response to a Request for Order</h3>
+          <p>Agree or disagree, in writing, with the orders the other party asked for in their Request for Order.</p>
+          <ul class="fs-form-card__meta"><li><svg aria-hidden="true"><use href="#i-check"/></svg>For the party who received a Request for Order</li></ul>
+          <p class="fs-form-card__includes"><strong>Includes</strong> <span class="fs-nowrap">FL-320</span>, and as your answers need: FL-311, <span class="fs-nowrap">FL-312</span>, <span class="fs-nowrap">FL-341(C)</span>, <span class="fs-nowrap">FL-341(D)</span>, <span class="fs-nowrap">FL-341(E)</span>, <span class="fs-nowrap">FL-105</span>, <span class="fs-nowrap">FL-105(A)</span>, <span class="fs-nowrap">FL-150</span>, <span class="fs-nowrap">FL-158</span>, <span class="fs-nowrap">FW-001</span>, <span class="fs-nowrap">MC-025</span></p>
+          <div class="fs-form-card__foot">
+            <a class="fs-btn fs-btn--block" href="/Forms/responsive-declaration-to-request-for-order/section.html">Start FL-320 <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </li>
+        <li class="fs-form-card fs-accent-rose" data-category="family">
+          <div class="fs-form-card__head"><span class="fs-icon-tile fs-icon-tile--accent"><svg aria-hidden="true"><use href="#i-users"/></svg></span><span class="fs-form-card__code">FL-200</span><span class="fs-form-card__pills"></span></div>
+          <h3>Petition to establish parentage</h3>
+          <p>Ask the court to decide who a child’s legal parents are, and to make custody, visitation and support orders.</p>
+          <p class="fs-form-card__includes"><strong>Includes</strong> <span class="fs-nowrap">FL-200</span>, <span class="fs-nowrap">FL-210</span>, FL-220 (blank, to serve), <span class="fs-nowrap">FL-105</span>, <span class="fs-nowrap">FL-105(A)</span>, and as your answers need: FL-311, <span class="fs-nowrap">FL-312</span>, <span class="fs-nowrap">FL-341(C)</span>, <span class="fs-nowrap">FL-341(D)</span>, <span class="fs-nowrap">FL-341(E)</span>, <span class="fs-nowrap">FL-150</span></p>
+          <div class="fs-form-card__foot">
+            <a class="fs-btn fs-btn--block" href="/Forms/petition-to-determine-parental-relationship/section.html">Start FL-200 <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </li>
+        <li class="fs-form-card fs-accent-rose" data-category="family">
+          <div class="fs-form-card__head"><span class="fs-icon-tile fs-icon-tile--accent"><svg aria-hidden="true"><use href="#i-users"/></svg></span><span class="fs-form-card__code">FL-260</span><span class="fs-form-card__pills"></span></div>
+          <h3>Petition for custody and support of minor children</h3>
+          <p>Ask for custody, visitation and child support orders when the parents are married or registered partners but aren’t divorcing, or parentage is already established.</p>
+          <p class="fs-form-card__includes"><strong>Includes</strong> <span class="fs-nowrap">FL-260</span>, <span class="fs-nowrap">FL-210</span>, FL-270 (blank, to serve), <span class="fs-nowrap">FL-105</span>, <span class="fs-nowrap">FL-105(A)</span>, and as your answers need: FL-311, <span class="fs-nowrap">FL-312</span>, <span class="fs-nowrap">FL-341(C)</span>, <span class="fs-nowrap">FL-341(D)</span>, <span class="fs-nowrap">FL-341(E)</span>, <span class="fs-nowrap">FL-150</span></p>
+          <div class="fs-form-card__foot">
+            <a class="fs-btn fs-btn--block" href="/Forms/petition-for-custody-and-support-of-minor-children/section.html">Start FL-260 <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </li>
+        <li class="fs-form-card fs-accent-rose" data-category="family">
+          <div class="fs-form-card__head"><span class="fs-icon-tile fs-icon-tile--accent"><svg aria-hidden="true"><use href="#i-users"/></svg></span><span class="fs-form-card__code">FL-180</span><span class="fs-form-card__pills"></span></div>
+          <h3>Finish your divorce (judgment)</h3>
+          <p>Ask the court for the final judgment in a divorce or legal separation, by default or by agreement.</p>
+          <p class="fs-form-card__includes"><strong>Includes</strong> <span class="fs-nowrap">FL-180</span>, <span class="fs-nowrap">FL-170</span>, <span class="fs-nowrap">FL-190</span>, and as your answers need: FL-165, FL-130 and FL-130(A), FL-341 with FL-341(A)-(E), <span class="fs-nowrap">FL-342</span>, <span class="fs-nowrap">FL-343</span>, <span class="fs-nowrap">FL-345</span>, <span class="fs-nowrap">FL-346</span>, <span class="fs-nowrap">FL-348</span>, <span class="fs-nowrap">FL-160</span>, FL-105 and FL-105(A), FL-140, FL-141, FL-142 or FL-144, <span class="fs-nowrap">FL-150</span>, FL-191 and FL-192, FL-195 or FL-435, <span class="fs-nowrap">FL-182</span>, <span class="fs-nowrap">MC-025</span></p>
+          <div class="fs-form-card__foot">
+            <a class="fs-btn fs-btn--block" href="/Forms/divorce-or-legal-separation-finishing-the-case-judgment/section.html">Start FL-180 <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </li>
+        <li class="fs-form-card fs-accent-rose" data-category="family">
+          <div class="fs-form-card__head"><span class="fs-icon-tile fs-icon-tile--accent"><svg aria-hidden="true"><use href="#i-users"/></svg></span><span class="fs-form-card__code">FL-800</span><span class="fs-form-card__pills"></span></div>
+          <h3>Summary dissolution (short, simple divorce)</h3>
+          <p>End a short marriage or partnership with no children and little property, filed together by both spouses or partners.</p>
+          <p class="fs-form-card__includes"><strong>Includes</strong> <span class="fs-nowrap">FL-800</span>, FL-825 with the property settlement agreement (on MC-025) when you have community property or debts, FL-810 worksheets (pages 7, 9 and 11) or each of your FL-140 and FL-142, whichever you choose, FL-150 for each of you, FW-001 for each of you who asks for a fee waiver, MC-025 for more space</p>
+          <div class="fs-form-card__foot">
+            <a class="fs-btn fs-btn--block" href="/Forms/summary-dissolution-short-simple-divorce/section.html">Start FL-800 <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </li>
+        <li class="fs-form-card fs-accent-rose" data-category="family">
+          <div class="fs-form-card__head"><span class="fs-icon-tile fs-icon-tile--accent"><svg aria-hidden="true"><use href="#i-users"/></svg></span><span class="fs-form-card__code">FL-830</span><span class="fs-form-card__pills"></span></div>
+          <h3>Stop a summary dissolution (revoke the joint petition)</h3>
+          <p>Either spouse or partner can stop a joint petition for summary dissolution before its effective date.</p>
+          <p class="fs-form-card__includes"><strong>Includes</strong> <span class="fs-nowrap">FL-830</span></p>
+          <div class="fs-form-card__foot">
+            <a class="fs-btn fs-btn--block" href="/Forms/stop-a-summary-dissolution-notice-of-revocation/section.html">Start FL-830 <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </li>
+        <li class="fs-form-card fs-accent-rose" data-category="family">
+          <div class="fs-form-card__head"><span class="fs-icon-tile fs-icon-tile--accent"><svg aria-hidden="true"><use href="#i-users"/></svg></span><span class="fs-form-card__code">FL-820</span><span class="fs-form-card__pills"></span></div>
+          <h3>Judgment on a summary dissolution filed before 2011</h3>
+          <p>Ask for the judgment on a joint petition for summary dissolution filed before January 1, 2011.</p>
+          <p class="fs-form-card__includes"><strong>Includes</strong> <span class="fs-nowrap">FL-820</span>, MC-025 for more space</p>
+          <div class="fs-form-card__foot">
+            <a class="fs-btn fs-btn--block" href="/Forms/judgment-on-a-summary-dissolution-filed-before-2011/section.html">Start FL-820 <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </li>
+        <li class="fs-form-card fs-accent-rose" data-category="family">
+          <div class="fs-form-card__head"><span class="fs-icon-tile fs-icon-tile--accent"><svg aria-hidden="true"><use href="#i-users"/></svg></span><span class="fs-form-card__code">FL-330</span><span class="fs-form-card__pills"></span></div>
+          <h3>Proof of service in a family case</h3>
+          <p>Fill in the proof that papers in your family case were served: the summons and petition, or other papers handed over in person or mailed.</p>
+          <p class="fs-form-card__includes"><strong>Includes</strong> FL-115, FL-330 or FL-335, whichever fits how the papers were served, and as your answers need: MC-031, <span class="fs-nowrap">MC-025</span></p>
+          <div class="fs-form-card__foot">
+            <a class="fs-btn fs-btn--block" href="/Forms/proof-of-service-in-a-family-case/section.html">Start FL-330 <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </li>
+        <li class="fs-form-card fs-accent-rose" data-category="family">
+          <div class="fs-form-card__head"><span class="fs-icon-tile fs-icon-tile--accent"><svg aria-hidden="true"><use href="#i-users"/></svg></span><span class="fs-form-card__code">FL-390</span><span class="fs-form-card__pills"></span></div>
+          <h3>Change child or spousal support (simplified)</h3>
+          <p>Ask the court to change a child or spousal support order using the simplified process, with your income and expense declaration.</p>
+          <p class="fs-form-card__includes"><strong>Includes</strong> <span class="fs-nowrap">FL-390</span>, FL-155 or FL-150, FL-392, FL-150 and FL-393 to serve, and as your answers need: a blank FL-155 to serve, <span class="fs-nowrap">FW-001</span>, <span class="fs-nowrap">MC-025</span></p>
+          <div class="fs-form-card__foot">
+            <a class="fs-btn fs-btn--block" href="/Forms/change-child-or-spousal-support-simplified/section.html">Start FL-390 <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </li>
+        <li class="fs-form-card fs-accent-rose" data-category="family">
+          <div class="fs-form-card__head"><span class="fs-icon-tile fs-icon-tile--accent"><svg aria-hidden="true"><use href="#i-users"/></svg></span><span class="fs-form-card__code">ADOPT-203</span><span class="fs-form-card__pills"></span></div>
+          <h3>Stepparent or relative adoption</h3>
+          <p>Ask the court to approve the adoption of a child by a stepparent, domestic partner or relative.</p>
+          <p class="fs-form-card__includes"><strong>Includes</strong> ADOPT-203 (stepparent) or ADOPT-200 (relative), <span class="fs-nowrap">ADOPT-210</span>, <span class="fs-nowrap">ADOPT-215</span>, <span class="fs-nowrap">ICWA-010(A)</span>, <span class="fs-nowrap">ICWA-020</span>, and as your answers need: ADOPT-205 or ADOPT-206, <span class="fs-nowrap">ADOPT-230</span>, <span class="fs-nowrap">ADOPT-310</span>, ICWA-030, ADOPT-220 and ADOPT-225, <span class="fs-nowrap">FW-001</span>, <span class="fs-nowrap">MC-025</span></p>
+          <div class="fs-form-card__foot">
+            <a class="fs-btn fs-btn--block" href="/Forms/stepparent-or-relative-adoption/section.html">Start ADOPT-203 <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </li>
+        </ul>
+        <div class="fs-notice fs-mt-4"><svg aria-hidden="true"><use href="#i-info"/></svg><div>FormStar can’t tell you which form to use or what to write. For free help deciding, visit the <a href="https://selfhelp.courts.ca.gov/" target="_blank" rel="noopener">California Courts Self-Help Guide</a> or your court’s self-help center.</div></div>
+      </div>
+    </section>
+    <section class="fs-section" aria-labelledby="more-title">
+      <div class="fs-container">
+        <div class="fs-catalog__grouphead"><h2 id="more-title" class="fs-mb-0">Other kinds of forms</h2><p><a href="/Pages/forms.html">See all forms &rarr;</a></p></div>
+        <ul class="fs-soon-list">
+          <li><a class="fs-soon-item fs-accent-green" href="/Pages/FreeForm.html">
+            <span class="fs-icon-tile fs-icon-tile--accent"><svg aria-hidden="true"><use href="#i-tag"/></svg></span>
+            <span><strong>Court fee waivers</strong><span>Ask the court to waive its filing fees</span></span>
+          </a></li>
+          <li><a class="fs-soon-item fs-accent-purple" href="/Pages/restraining-orders.html">
+            <span class="fs-icon-tile fs-icon-tile--accent"><svg aria-hidden="true"><use href="#i-shield"/></svg></span>
+            <span><strong>Restraining orders</strong><span>Protection from abuse or harassment</span></span>
+          </a></li>
+          <li><a class="fs-soon-item fs-accent-orange" href="/Pages/housing.html">
+            <span class="fs-icon-tile fs-icon-tile--accent"><svg aria-hidden="true"><use href="#i-home"/></svg></span>
+            <span><strong>Evictions and housing</strong><span>Respond to an eviction case</span></span>
+          </a></li>
+          <li><a class="fs-soon-item fs-accent-rose" href="/Pages/debt.html">
+            <span class="fs-icon-tile fs-icon-tile--accent"><svg aria-hidden="true"><use href="#i-receipt"/></svg></span>
+            <span><strong>Debt lawsuits</strong><span>Respond when you're sued for a debt</span></span>
+          </a></li>
+          <li><a class="fs-soon-item fs-accent-blue" href="/Pages/smallclaims.html">
+            <span class="fs-icon-tile fs-icon-tile--accent"><svg aria-hidden="true"><use href="#i-scale"/></svg></span>
+            <span><strong>Small claims</strong><span>Sue for money, or answer a claim against you</span></span>
+          </a></li>
+          <li><a class="fs-soon-item fs-accent-indigo" href="/Pages/traffic.html">
+            <span class="fs-icon-tile fs-icon-tile--accent"><svg aria-hidden="true"><use href="#i-car"/></svg></span>
+            <span><strong>Traffic tickets</strong><span>Contest a ticket, or ask to pay less</span></span>
+          </a></li>
+          <li><a class="fs-soon-item fs-accent-slate" href="/Pages/Other.html">
+            <span class="fs-icon-tile fs-icon-tile--accent"><svg aria-hidden="true"><use href="#i-folder"/></svg></span>
+            <span><strong>Any case</strong><span>Declarations, proofs of service, dismissals</span></span>
+          </a></li>
+          <li><a class="fs-soon-item fs-accent-teal" href="/Pages/name-change.html">
+            <span class="fs-icon-tile fs-icon-tile--accent"><svg aria-hidden="true"><use href="#i-id-card"/></svg></span>
+            <span><strong>Name changes</strong><span>Change your name, or your child's</span></span>
+          </a></li>
+          <li><a class="fs-soon-item fs-accent-indigo" href="/Pages/records.html">
+            <span class="fs-icon-tile fs-icon-tile--accent"><svg aria-hidden="true"><use href="#i-search"/></svg></span>
+            <span><strong>Records and background checks</strong><span>Clear a past conviction, or request a background check</span></span>
+          </a></li>
+          <li><a class="fs-soon-item fs-accent-brown" href="/Pages/Probate.html">
+            <span class="fs-icon-tile fs-icon-tile--accent"><svg aria-hidden="true"><use href="#i-scroll"/></svg></span>
+            <span><strong>Wills and estates</strong><span>Probate, small estates and conservatorship</span></span>
+          </a></li>
+          <li><a class="fs-soon-item fs-accent-blue" href="/Pages/court-help.html">
+            <span class="fs-icon-tile fs-icon-tile--accent"><svg aria-hidden="true"><use href="#i-languages"/></svg></span>
+            <span><strong>Help at court</strong><span>An interpreter, an accommodation, or more fee waivers</span></span>
+          </a></li>
+        </ul>
+      </div>
+    </section>
     </main>
-    <!-- PROFESSIONAL FOOTER SECTION -->
-    <div class="pro-footer">
-        <div class="pro-footer-col address-col">
-            <div class="pro-footer-logo">
-                <img src="logo.png" alt="FormStar Logo" style="max-width:120px;max-height:80px;">
-            </div>
-            <div class="pro-footer-title">Form-Star</div>
-            <div class="pro-footer-contact">
-                <a href="mailto:formstarhelpdesk@gmail.com">formstarhelpdesk@gmail.com</a>
-            </div>
+
+    <!-- fs:footer -->
+    <footer class="fs-footer">
+      <div class="fs-container">
+        <div class="fs-footer__top">
+          <div class="fs-footer__brand">
+            <a class="fs-logo" href="/index.html" aria-label="FormStar home">
+              <svg class="fs-logo__mark" aria-hidden="true"><use href="#i-logo"/></svg>
+              <span class="fs-logo__word">Form<span>Star</span></span>
+            </a>
+            <p>Plain-language questions, one at a time, that fill out California's official court forms for you.</p>
+          </div>
+          <div>
+            <h2>Forms</h2>
+            <ul>
+              <!-- catalog:footer -->
+              <li><a href="/Pages/FreeForm.html">Court fee waivers</a></li>
+              <li><a href="/Pages/restraining-orders.html">Restraining orders</a></li>
+              <li><a href="/Pages/Family.html">Divorce and family</a></li>
+              <li><a href="/Pages/housing.html">Evictions and housing</a></li>
+              <li><a href="/Pages/debt.html">Debt lawsuits</a></li>
+              <li><a href="/Pages/smallclaims.html">Small claims</a></li>
+              <li><a href="/Pages/traffic.html">Traffic tickets</a></li>
+              <li><a href="/Pages/Other.html">Any case</a></li>
+              <li><a href="/Pages/name-change.html">Name changes</a></li>
+              <li><a href="/Pages/records.html">Records and background checks</a></li>
+              <li><a href="/Pages/Probate.html">Wills and estates</a></li>
+              <li><a href="/Pages/court-help.html">Help at court</a></li>
+              <li><a href="/Pages/forms.html">All forms</a></li>
+              <!-- /catalog:footer -->
+            </ul>
+          </div>
+          <div>
+            <h2>FormStar</h2>
+            <ul>
+              <li><a href="/index.html#how-it-works">How it works</a></li>
+              <li><a href="/Pages/about.html">About</a></li>
+              <li><a href="/Pages/FAQ.html">FAQ</a></li>
+              <li><a href="/Pages/contact.html">Contact</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Help</h2>
+            <ul>
+              <li><a href="https://selfhelp.courts.ca.gov/" target="_blank" rel="noopener">California Courts Self-Help</a></li>
+              <li><a href="/Pages/disclaimer.html">Disclaimer</a></li>
+              <li data-show="signed-out"><a href="/Pages/account.html">Sign in</a></li>
+              <li data-show="signed-in"><a href="/Pages/forms.html">Your forms</a></li>
+            </ul>
+          </div>
         </div>
-        <div class="pro-footer-col nav-col">
-            <div class="pro-footer-title">Navigation</div>
-            <a href="../index.html">Home</a>
-            <a href="FreeForm.html">Forms</a>
-            <a href="FAQ.html">FAQ</a>
-            <a href="about.html">About Us</a>
-            <a href="contact.html">Contact Us</a>
+        <div class="fs-footer__legal">
+          <p><strong>FormStar is not a law firm and does not give legal advice.</strong> We fill in the official forms you choose, using your own answers. For advice about your situation, talk to a lawyer or your court's free self-help center.</p>
+          <div class="fs-footer__bottom">
+            <span>&copy; 2026 FormStar. All rights reserved.</span>
+            <span>Made for Californians representing themselves.</span>
+          </div>
         </div>
-        <div class="pro-footer-col company-col">
-            <div class="pro-footer-title company-title">About Form-Star</div>
-            <div class="pro-footer-desc">Form-Star consists of a group of proven professionals with over 70 years of combined <strong>legal</strong>, technical, operational and administrative service experience within the non-profit, private, and public sectors. We simplify paperwork for everyone.</div>
-        </div>
-    </div>
-    <footer>
-        &copy; 2026 Form-Star. All rights reserved.
+      </div>
     </footer>
-    <div class="cart-overlay" id="cart-overlay">
-        <div class="cart-side-menu" id="cart-side-menu">
-            <div class="cart-header">
-                <h2>🛒 Cart</h2>
-                <button class="cart-close-btn" id="cart-close-btn">&times;</button>
-            </div>
-            <div class="cart-content" id="cart-content">
-                <div class="cart-icon-large">🛒</div>
-                <div class="cart-message" id="cart-message">Create an account to start shopping!</div>
-                <div class="cart-description" id="cart-description">
-                    To add forms to your cart and make purchases, you'll need to create a FormStar account. 
-                    Sign up now to access our complete library of legal forms and start simplifying your paperwork.
-                </div>
-                <a href="account.html" class="cart-signup-btn" id="cart-signup-btn">Sign Up</a>
-                <div class="cart-items-list" id="cart-items-list" style="display:none;"></div>
-                <button class="cart-checkout-btn" id="cart-checkout-btn" style="display:none;margin-top:24px;background:#2980b9;color:#fff;padding:15px 40px;font-size:1.1em;font-weight:700;border:none;border-radius:8px;cursor:pointer;">Checkout</button>
-            </div>
-        </div>
-    </div>
-    <script src="Pages/cart.js"></script>
-
-    <!-- Cart badge update function -->
-    <script>
-        // Update cart count badge in header
-        function updateCartCountBadge() {
-            const cartCountElement = document.getElementById('cart-count-badge');
-            if (cartCountElement && typeof getCartCount === 'function') {
-                const count = getCartCount();
-                if (count > 0) {
-                    cartCountElement.textContent = count;
-                    cartCountElement.style.display = 'flex';
-                } else {
-                    cartCountElement.style.display = 'none';
-                }
-            }
-        }
-        document.addEventListener('DOMContentLoaded', function() {
-            updateCartCountBadge();
-            setInterval(updateCartCountBadge, 5000);
-        });
-    </script>
-
+    <!-- /fs:footer -->
+    <!-- fs:scripts -->
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            // Firebase Configuration
-            const firebaseConfig = {
-                apiKey: "AIzaSyDS-tSSn7fdLBgwzfHQ_1MPG1w8S_4qb04",
-                authDomain: "formwiz-3f4fd.firebaseapp.com",
-                projectId: "formwiz-3f4fd",
-                storageBucket: "formwiz-3f4fd.firebasestorage.app",
-                messagingSenderId: "404259212529",
-                appId: "1:404259212529:web:15a33bce82383b21cfed50",
-                measurementId: "G-P07YEN0HPD"
-            };
-
-            // Initialize Firebase
-            if (!firebase.apps.length) {
-                firebase.initializeApp(firebaseConfig);
-            }
-            const auth = firebase.auth();
-            const signInBtn = document.getElementById('sign-in-btn');
-            const logoutBtn = document.getElementById('logout-btn');
-            
-            // Auth state management - match forms.html exactly
-            auth.onAuthStateChanged(function(user) {
-                // Get all "My Forms" links that require authentication
-                const myFormsLinks = document.querySelectorAll('.auth-required');
-                
-                if (user) {
-                    if (signInBtn) signInBtn.style.display = 'none';
-                    if (logoutBtn) logoutBtn.style.display = 'inline-block';
-                    
-                    // Show "My Forms" links
-                    myFormsLinks.forEach(link => {
-                        link.style.display = 'block';
-                    });
-                } else {
-                    if (signInBtn) signInBtn.style.display = 'inline-block';
-                    if (logoutBtn) logoutBtn.style.display = 'none';
-                    
-                    // Hide "My Forms" links
-                    myFormsLinks.forEach(link => {
-                        link.style.display = 'none';
-                    });
-                }
-            });
-            
-            if (logoutBtn) {
-                logoutBtn.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    auth.signOut().then(() => {
-                        window.location.href = '../index.html';
-                    }).catch((error) => {
-                        alert('Sign Out Error: ' + error.message);
-                    });
-                });
-            }
-
-            // Dropdown for Forms nav
-            const formsWrapper = document.getElementById('forms-dropdown-wrapper');
-            const formsLink = document.getElementById('forms-nav-link');
-            const dropdownMenu = document.getElementById('forms-dropdown-menu');
-            let dropdownOpen = false;
-
-            function openDropdown() {
-                formsWrapper.classList.add('open');
-                dropdownOpen = true;
-            }
-            function closeDropdown() {
-                formsWrapper.classList.remove('open');
-                dropdownOpen = false;
-            }
-            formsLink.addEventListener('click', function(e) {
-                e.preventDefault();
-                dropdownOpen ? closeDropdown() : openDropdown();
-            });
-            document.addEventListener('mousedown', function(e) {
-                if (!formsWrapper.contains(e.target)) {
-                    closeDropdown();
-                }
-            });
-            // Keyboard accessibility
-            formsLink.addEventListener('keydown', function(e) {
-                if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    dropdownOpen ? closeDropdown() : openDropdown();
-                }
-            });
-
-            // Cart side menu functionality
-            const cartIconLink = document.getElementById('cart-icon-link');
-            const cartOverlay = document.getElementById('cart-overlay');
-            const cartSideMenu = document.getElementById('cart-side-menu');
-            const cartCloseBtn = document.getElementById('cart-close-btn');
-            const cartContent = document.getElementById('cart-content');
-            const cartMessage = document.getElementById('cart-message');
-            const cartDescription = document.getElementById('cart-description');
-            const cartSignupBtn = document.getElementById('cart-signup-btn');
-            const cartItemsList = document.getElementById('cart-items-list');
-            const cartCheckoutBtn = document.getElementById('cart-checkout-btn');
-
-            function openCartSideMenu() {
-                cartOverlay.classList.add('active');
-                cartSideMenu.classList.add('active');
-                cartOverlay.style.opacity = '1';
-                cartOverlay.style.visibility = 'visible';
-                document.body.style.overflow = 'hidden';
-            }
-
-            function closeCartSideMenu() {
-                cartOverlay.classList.remove('active');
-                cartSideMenu.classList.remove('active');
-                cartOverlay.style.opacity = '0';
-                cartOverlay.style.visibility = 'hidden';
-                document.body.style.overflow = '';
-            }
-
-            if (cartIconLink) {
-                cartIconLink.addEventListener('click', async function(e) {
-                    e.preventDefault();
-                    if (auth.currentUser) {
-                        openCartSideMenu();
-                        cartMessage.style.display = 'none';
-                        cartDescription.style.display = 'none';
-                        cartSignupBtn.style.display = 'none';
-                        cartItemsList.style.display = 'block';
-                        cartCheckoutBtn.style.display = 'none';
-                        cartItemsList.innerHTML = '';
-                        // --- Use formwiz_cart cookie for cart data (like cart.html) ---
-                        function getCookie(name) {
-                            const eq = name + '=';
-                            const parts = document.cookie.split(';');
-                            for (let c of parts) {
-                                while (c.charAt(0) === ' ') c = c.slice(1);
-                                if (c.indexOf(eq) === 0) return c.slice(eq.length);
-                            }
-                            return null;
-                        }
-                        let cart = [];
-                        try {
-                            const cartData = getCookie('formwiz_cart');
-                            if (cartData) cart = JSON.parse(cartData);
-                        } catch (e) { cart = []; }
-                        if (!Array.isArray(cart) || cart.length === 0) {
-                            cartItemsList.innerHTML = '<div style="color:#7f8c8d;font-size:1.1em;margin-top:18px;">Your cart is empty.</div>';
-                            cartCheckoutBtn.style.display = 'none';
-                            return;
-                        }
-                        let total = 0;
-                        // Fetch prices for all items (simulate fetchStripePrice)
-                        async function fetchStripePrice(priceId) {
-                            try {
-                                const res = await fetch(`/stripe-price/${priceId}`, { mode: 'cors' });
-                                if (!res.ok) return null;
-                                const data = await res.json();
-                                return data;
-                            } catch {
-                                return null;
-                            }
-                        }
-                        // Render cart items with price fetch
-                        cartItemsList.innerHTML = '<div style="color:#7f8c8d;font-size:1.1em;margin-top:18px;">Loading cart...</div>';
-                        let html = '';
-                        let totalAmount = 0;
-                        let itemCount = 0;
-                        for (const item of cart) {
-                            const priceInfo = await fetchStripePrice(item.priceId);
-                            let display = '...';
-                            let priceVal = 0;
-                            if (priceInfo && priceInfo.unit_amount != null) {
-                                display = `$${(priceInfo.unit_amount / 100).toFixed(2)}`;
-                                priceVal = priceInfo.unit_amount / 100;
-                                totalAmount += priceVal;
-                            }
-                            // Capitalize defendant's name if present
-                            let defendantDisplay = '';
-                            if (item.defendantName) {
-                                const capName = String(item.defendantName)
-                                  .split(/\s+/)
-                                  .map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
-                                  .join(' ');
-                                defendantDisplay = `<div style='font-weight:bold;color:#e74c3c;'>Defendant: ${capName}</div>`;
-                            }
-                            html += `
-                                <div class="cart-item">
-                                    <div class="cart-item-info">
-                                        <div class="cart-item-title">${item.title || 'Form'}</div>
-                                        ${defendantDisplay}
-                                        ${item.countyName ? `<div class='cart-item-county' style='font-size:0.98em;color:#153a5b;margin-bottom:2px;'>${item.countyName}</div>` : ''}
-                                        <div class="cart-item-price">${display}</div>
-                                    </div>
-                                    <button class="remove-item" title="Remove" onclick="(function(){const cart=JSON.parse(decodeURIComponent(document.cookie.split('; ').find(row=>row.startsWith('formwiz_cart='))?.split('=')[1]||'[]'));cart.splice(${itemCount},1);document.cookie='formwiz_cart='+encodeURIComponent(JSON.stringify(cart))+';path=/;max-age=2592000';window.location.reload();})()">
-                                        <svg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 20 20' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='3 6 5 6 21 6'></polyline><path d='M19 6l-2 14H7L5 6'></path><path d='M10 11v6'></path><path d='M14 11v6'></path><path d='M5 6V4a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2'></path></svg>
-                                    </button>
-                                </div>
-                            `;
-                            itemCount++;
-                        }
-                        // Total and checkout
-                        html += `<div class="cart-summary">
-                            <div class="summary-label">Total:</div>
-                            <div class="total-amount">$${totalAmount.toFixed(2)}</div>
-                        </div>`;
-                        cartItemsList.innerHTML = html;
-                        cartCheckoutBtn.style.display = 'block';
-                    } else {
-                        // User is not logged in, show signup prompt
-                        openCartSideMenu();
-                        cartMessage.style.display = 'block';
-                        cartDescription.style.display = 'block';
-                        cartSignupBtn.style.display = 'inline-block';
-                        cartItemsList.style.display = 'none';
-                        cartCheckoutBtn.style.display = 'none';
-                    }
-                });
-            }
-
-            if (cartCloseBtn) {
-                cartCloseBtn.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    closeCartSideMenu();
-                });
-            }
-
-            if (cartOverlay) {
-                cartOverlay.addEventListener('click', function(e) {
-                    if (e.target === cartOverlay) {
-                        closeCartSideMenu();
-                    }
-                });
-            }
-
-            document.addEventListener('keydown', function(e) {
-                if (e.key === 'Escape') {
-                    closeCartSideMenu();
-                }
-            });
-        });
-    </script>
-    <!-- Authentication Script -->
-    <script src="../auth.js"></script>
+    <script src="/js/firebase-init.js"></script>
+    <script src="/Pages/cart.js"></script>
+    <script src="/js/site.js"></script>
+    <!-- /fs:scripts -->
 </body>
 </html>

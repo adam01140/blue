@@ -55,6 +55,106 @@ const execAsync      = promisify(exec);
 dotenv.config();
 
 const app = express();
+const crypto = require('crypto');
+
+// ────────────────────────────────────────────────────────────
+// Admin sign-in, checked on the server (November 21, 2026)
+// ────────────────────────────────────────────────────────────
+// The admin consoles, the Auto-Form-Creator, the bot, the catalog editor and the LaTeX and email
+// routes are tools for the owner, not the public. Signing in at /Admin/AdminConsole.html
+// (POST /api/admin-login) sets an HttpOnly cookie signed with a key made from ADMIN_PASSWORD; every
+// route in ADMIN_ONLY answers 401 without it. SameSite=Strict keeps other sites from using it.
+const ADMIN_COOKIE = 'fs_admin';
+const ADMIN_SESSION_MS = 12 * 60 * 60 * 1000;
+const adminKey = crypto.createHash('sha256').update('formstar-admin-session\n' + ADMIN_PASSWORD).digest();
+const signAdmin = (expires) => expires + '.' + crypto.createHmac('sha256', adminKey).update(String(expires)).digest('base64url');
+function sameText(a, b) {
+  const x = Buffer.from(String(a));
+  const y = Buffer.from(String(b));
+  return x.length === y.length && crypto.timingSafeEqual(x, y);
+}
+function readCookie(req, name) {
+  for (const part of String(req.headers.cookie || '').split(';')) {
+    const i = part.indexOf('=');
+    if (i > 0 && part.slice(0, i).trim() === name) return decodeURIComponent(part.slice(i + 1).trim());
+  }
+  return '';
+}
+function isAdmin(req) {
+  const value = readCookie(req, ADMIN_COOKIE);
+  const expires = Number(value.split('.')[0]);
+  return Boolean(value) && expires > Date.now() && sameText(value, signAdmin(expires));
+}
+function requireAdmin(req, res, next) {
+  if (isAdmin(req)) return next();
+  res.status(401).json({ success: false, error: 'Admin sign-in required: sign in at /Admin/AdminConsole.html, then try again.' });
+}
+function setAdminCookie(req, res) {
+  const secure = req.secure || req.get('x-forwarded-proto') === 'https';
+  res.setHeader('Set-Cookie', ADMIN_COOKIE + '=' + encodeURIComponent(signAdmin(Date.now() + ADMIN_SESSION_MS)) +
+    '; Path=/; HttpOnly; SameSite=Strict; Max-Age=' + (ADMIN_SESSION_MS / 1000) + (secure ? '; Secure' : ''));
+}
+// Wrong passwords: at most 10 per address in 15 minutes, then 429 until they age out. Right ones never
+// count. Behind a proxy on this machine or a private network (the preview share, the host's load
+// balancer), the address is the one that proxy added last to X-Forwarded-For.
+const wrongPasswords = new Map();
+const WRONG_WINDOW_MS = 15 * 60 * 1000;
+function clientAddress(req) {
+  const peer = String((req.socket && req.socket.remoteAddress) || '').replace(/^::ffff:/, '');
+  const viaProxy = /^(127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|::1$|f[cd])/i.test(peer);
+  const forwarded = String(req.get('x-forwarded-for') || '').split(',').map((s) => s.trim()).filter(Boolean);
+  return (viaProxy && forwarded.length ? forwarded[forwarded.length - 1] : peer) || 'unknown';
+}
+function recentWrong(req) {
+  const now = Date.now();
+  const key = clientAddress(req);
+  const recent = (wrongPasswords.get(key) || []).filter((t) => now - t < WRONG_WINDOW_MS);
+  wrongPasswords.set(key, recent);
+  return { key, recent };
+}
+function tooManyTries(req) { return recentWrong(req).recent.length >= 10; }
+function noteWrongPassword(req) {
+  const { key, recent } = recentWrong(req);
+  recent.push(Date.now());
+  wrongPasswords.set(key, recent);
+  if (wrongPasswords.size > 5000) wrongPasswords.clear();
+}
+const ADMIN_ONLY = [
+  '/api/admin-forms', '/api/admin-save-forms', '/api/admin-save-form', '/api/admin-delete-form', '/api/debug-forms',
+  '/api/transfer-forms-data', '/api/transfer-forms',
+  '/api/unlock-pdf', '/api/prepare-pdf-fields', '/api/sanitize-pdf', '/api/enrich-autopopulate',
+  '/api/generate-field-config', '/api/generate-form-config', '/api/generate-form-html',
+  '/api/auto-form', '/api/demo-hub', '/api/chat',
+  '/latex_to_pdf', '/email-pdf'
+];
+app.use(ADMIN_ONLY, requireAdmin);
+
+// Interviews published from the tools pipeline (public/Forms/<name>/live-site.json, see
+// scripts/publish-interview.js) fill their PDFs with the tools fill engine, the one the pipeline's
+// audits check. Their POST /edit_pdf requests go straight there, before any body parser reads them.
+// TOOLS_URL is that service (tools/dev-server.js); locally it runs on port 8080.
+const TOOLS_URL = new URL(process.env.TOOLS_URL || 'http://127.0.0.1:8080');
+app.post('/edit_pdf', (req, res, next) => {
+  // The interview names its folder in a header (public/js/interview.js); the Referer is the fallback,
+  // since some browsers and extensions strip it.
+  const named = String(req.get('x-formstar-interview') || '');
+  const folder = /^[A-Za-z0-9_-]+$/.test(named) ? named
+    : ((req.get('referer') || '').match(/\/Forms\/([A-Za-z0-9_-]+)\//) || [])[1];
+  if (!folder || !fs.existsSync(path.join(__dirname, 'public', 'Forms', folder, 'live-site.json'))) return next();
+  const client = TOOLS_URL.protocol === 'https:' ? require('https') : require('http');
+  const headers = { ...req.headers, host: TOOLS_URL.host };
+  delete headers.cookie;
+  const upstream = client.request({ protocol: TOOLS_URL.protocol, hostname: TOOLS_URL.hostname, port: TOOLS_URL.port, method: 'POST', path: req.originalUrl, headers }, (out) => {
+    res.writeHead(out.statusCode, out.headers);
+    out.pipe(res);
+  });
+  upstream.on('error', (err) => {
+    console.error('[edit_pdf] fill service unavailable:', err.message);
+    if (!res.headersSent) res.status(502).send('The form filler is not available right now. Please try again in a minute.');
+  });
+  req.pipe(upstream);
+});
+
 // Auto-form and AI generation routes accept larger JSON payloads (configs, extraction text).
 const AUTO_FORM_BODY_LIMIT = '50mb';
 app.use('/api/auto-form', bodyParser.json({ limit: AUTO_FORM_BODY_LIMIT }));
@@ -71,7 +171,10 @@ app.use(fileUpload({
   defCharset: 'utf8',
   defParamCharset: 'utf8',
 }));          // parses multipart/form‑data (fields ➜ req.body, files ➜ req.files)
-app.use(cors());
+// CORS only for origins listed in CORS_ORIGINS (comma-separated). The site's own pages are same-origin and
+// need none; before November 21, 2026 every website could call every route here.
+const CORS_ORIGINS = String(process.env.CORS_ORIGINS || '').split(',').map((s) => s.trim()).filter(Boolean);
+app.use(cors({ origin: (origin, done) => done(null, Boolean(origin) && CORS_ORIGINS.includes(origin)) }));
 
 // ────────────────────────────────────────────────────────────
 // Firebase
@@ -114,6 +217,16 @@ try {
 // ────────────────────────────────────────────────────────────
 // Static files
 // ────────────────────────────────────────────────────────────
+// The preview passcode (public/auth.js, loaded by every page's head) stays on until the site
+// launches. PREVIEW_GATE=off is the launch switch: auth.js is answered with a script that does
+// nothing, so no page sends anyone to login.html. Set on the public host (form-star.com); a
+// preview copy without it keeps its passcode. Ahead of express.static, which would serve the gate.
+if (String(process.env.PREVIEW_GATE || '').toLowerCase() === 'off') {
+  app.get('/auth.js', (req, res) => {
+    res.type('application/javascript').set('Cache-Control', 'no-cache')
+      .send('/* FormStar is public: no preview passcode. */\nwindow.logout = function () { location.href = "/"; };\n');
+  });
+}
 app.use(express.static(path.join(__dirname, 'public')));
 app.use('/vendor/pdfjs', express.static(path.join(__dirname, 'node_modules', 'pdfjs-dist', 'build')));
 app.use('/vendor/pdfjs-legacy', express.static(path.join(__dirname, 'node_modules', 'pdfjs-dist', 'legacy', 'build')));
@@ -168,17 +281,18 @@ app.post('/api/verify-password', (req, res) => {
       });
     }
 
-    // Debug logging (remove in production)
-    console.log('Password verification attempt - Received:', password, 'Expected:', ADMIN_PASSWORD);
-    console.log('Password match:', password === ADMIN_PASSWORD);
-    console.log('Password lengths - Received:', password.length, 'Expected:', ADMIN_PASSWORD ? ADMIN_PASSWORD.length : 'undefined');
-
-    if (password === ADMIN_PASSWORD) {
+    if (tooManyTries(req)) {
+      return res.status(429).json({ success: false, error: 'Too many tries. Please wait 15 minutes.' });
+    }
+    // The preview gate (public/auth.js) checks PREVIEW_PASSWORD when it is set, so the preview's password
+    // need not be the admin password. Passwords are never logged.
+    if (sameText(password, process.env.PREVIEW_PASSWORD || ADMIN_PASSWORD)) {
       res.json({ 
         success: true, 
         message: 'Authentication successful' 
       });
     } else {
+      noteWrongPassword(req);
       res.status(401).json({ 
         success: false, 
         error: 'Invalid password' 
@@ -265,12 +379,17 @@ app.post('/api/admin-login', (req, res) => {
       });
     }
 
-    if (password === ADMIN_PASSWORD) {
+    if (tooManyTries(req)) {
+      return res.status(429).json({ success: false, error: 'Too many tries. Please wait 15 minutes.' });
+    }
+    if (sameText(password, ADMIN_PASSWORD)) {
+      setAdminCookie(req, res);
       res.json({ 
         success: true, 
         message: 'Authentication successful' 
       });
     } else {
+      noteWrongPassword(req);
       res.status(401).json({ 
         success: false, 
         error: 'Invalid password' 
@@ -785,7 +904,7 @@ function mapRadioValue(field, value) {
     );
     if (partialMatch) return partialMatch;
     
-    console.log(`Could not map radio value "${valueStr}" to any option in field ${field.getName()}. Available options: ${options.join(', ')}`);
+    console.log(`Could not map a radio answer to any option in field ${field.getName()}.`); // never the value
     return null;
     
   } catch (error) {
@@ -882,41 +1001,26 @@ app.post('/edit_pdf', async (req, res) => {
   const form   = pdfDoc.getForm();
   const helv   = await pdfDoc.embedFont(StandardFonts.Helvetica);
 
-  // Debug: Log all available PDF fields
-  console.log('Available PDF fields:');
-  form.getFields().forEach(field => {
-    console.log(`- ${field.getName()} (${field.constructor.name})`);
-  });
-
-  // Debug: Log all form data received
-  console.log('Form data received:');
-  Object.keys(req.body).forEach(key => {
-    console.log(`- ${key}: ${req.body[key]}`);
-  });
+  // Answers are never logged (November 21, 2026): this filler used to print every field and value.
 
   form.getFields().forEach(field => {
     const key   = field.getName();
     const value = req.body[key];
 
     if (value === undefined) {
-      console.log(`No data for field: ${key}`);
       return;            // nothing sent for this field
     }
-
-    console.log(`Processing field: ${key} = ${value} (${field.constructor.name})`);
 
     try {
       switch (field.constructor.name) {
         case 'PDFCheckBox':
           const shouldBeChecked = shouldCheck(value);
-          console.log(`Checkbox ${key}: shouldCheck(${value}) = ${shouldBeChecked}`);
           shouldBeChecked ? field.check() : field.uncheck();
           break;
 
         case 'PDFRadioGroup':
           // Handle radio groups with proper option mapping
           const radioValue = mapRadioValue(field, value);
-          console.log(`Radio ${key}: mapped "${value}" to "${radioValue}"`);
           if (radioValue) {
             field.select(radioValue);
           }
@@ -949,7 +1053,7 @@ app.post('/edit_pdf', async (req, res) => {
           break;
       }
     } catch (error) {
-      console.error(`Error processing field ${key} of type ${field.constructor.name}:`, error.message);
+      console.error(`Error processing field ${key} of type ${field.constructor.name}`); // never the value
       // Continue processing other fields even if one fails
     }
   });
@@ -1002,15 +1106,7 @@ app.post('/latex_to_pdf', async (req, res) => {
     delete formData.latex; // Remove latex field itself
     delete formData.latexContent; // Remove latexContent field if present
     
-    console.log('[LATEX SERVER] Form data after removing latex fields:');
-    console.log('[LATEX SERVER]   Keys:', Object.keys(formData));
-    console.log('[LATEX SERVER]   Values:', JSON.stringify(formData, null, 2).substring(0, 1000));
-    console.log('[LATEX SERVER]   Checking for user_fullname:', 'user_fullname' in formData);
-    if (formData['user_fullname']) {
-      console.log('[LATEX SERVER]   user_fullname value:', formData['user_fullname']);
-    } else {
-      console.warn('[LATEX SERVER]   WARNING: user_fullname not found in formData!');
-    }
+    // Answers are never logged (November 21, 2026).
     
     // Create a regex pattern that matches all form field names as placeholders
     // Only replace [field_name] if field_name exists in formData
@@ -1354,8 +1450,7 @@ app.post('/create-checkout-session', async (req, res) => {
 
 // Add a new route for creating a Cart Checkout Session
 app.post('/create-cart-checkout-session', async (req, res) => {
-    console.log('Cart checkout session requested');
-    console.log('Request body:', req.body);
+    console.log('Cart checkout session requested'); // the cart can hold answers: never log the body
     
     const { cartItems, totalAmount } = req.body;
     // Get the domain dynamically from the request
@@ -1548,6 +1643,14 @@ async function checkLaTeXInstallation() {
     console.error('[STARTUP] =====================================');
   }
 }
+
+// Anything no route above answered: the site's own 404 page for people, JSON for scripts.
+app.use((req, res) => {
+  if (req.method === 'GET' && req.accepts('html')) {
+    return res.status(404).sendFile(path.join(__dirname, 'public', '404.html'));
+  }
+  res.status(404).json({ error: 'Not found' });
+});
 
 const PORT = process.env.PORT || 3000;
 rehydratePdfStore();

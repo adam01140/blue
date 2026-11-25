@@ -10,7 +10,8 @@ const firebaseConfig = {
 };
 
 // Initialize Firebase
-const app = firebase.initializeApp(firebaseConfig);
+// js/firebase-init.js usually starts Firebase first; never start it twice.
+const app = firebase.apps.length ? firebase.app() : firebase.initializeApp(firebaseConfig);
 const auth = firebase.auth();
 const db = firebase.firestore();
 
@@ -115,6 +116,8 @@ function hideSavingOverlay() {
 
 function renderMyForms(forms) {
     myFormsList.innerHTML = '';
+    // Only forms whose interview is still on the site (the old interviews were retired).
+    forms = forms.filter((f) => { const e = fsCatalogEntry(f.originalFormId || f.formId); return e.form && e.form.status === 'live' && e.form.url; });
     if (forms.length === 0) {
         noFormsMessage.style.display = 'block';
         removeSelectedButton.style.display = 'none';
@@ -227,8 +230,6 @@ function renderMyForms(forms) {
                         correctedUrl = '../Forms/' + correctedUrl;
                     }
                     let url = correctedUrl + separator + 'county=' + encodeURIComponent(form.countyName || '') + '&portfolioId=' + encodeURIComponent(form.id);
-                    if (form.defendantName) url += '&defendantName=' + encodeURIComponent(form.defendantName);
-                    if (form.zipCode) url += '&zipCode=' + encodeURIComponent(form.zipCode);
                     url = appendCourtAddress(url, form.countyName);
                     window.location.href = url;
                 } catch (err) {
@@ -249,7 +250,7 @@ function renderMyForms(forms) {
 
 function updateRemoveSelectedButton() {
     if (selectedForms.size > 0) {
-        removeSelectedButton.style.display = 'block';
+        removeSelectedButton.style.display = 'inline-flex';
     } else {
         removeSelectedButton.style.display = 'none';
     }
@@ -390,16 +391,33 @@ async function loadCountyZipMap() {
 // Pagination logic for available forms
 let availableFormsData = [];
 let currentFormsPage = 0;
-const FORMS_PER_PAGE = 5;
+// Titles, categories, colors and icons for the cards come from data/catalog.json (the same file
+// that builds the category pages); Firestore says which forms can be started, and where.
+let FS_CATALOG = null;
+const fsCatalogReady = fetch('../data/catalog.json').then((r) => r.json()).then((data) => {
+    FS_CATALOG = { byStart: {}, cats: {} };
+    data.categories.forEach((cat) => {
+        FS_CATALOG.cats[cat.id] = cat;
+        cat.forms.forEach((form) => { [form.start, form.id].filter(Boolean).forEach((k) => { FS_CATALOG.byStart[k] = { form, cat }; }); });
+    });
+    FS_CATALOG.other = FS_CATALOG.cats.other || { id: 'other', color: 'slate', icon: 'i-folder' };
+}).catch(() => { FS_CATALOG = { byStart: {}, cats: {}, other: { id: 'other', color: 'slate', icon: 'i-folder' } }; });
+function fsCatalogEntry(formId) {
+    return (FS_CATALOG && FS_CATALOG.byStart[formId]) || { form: {}, cat: (FS_CATALOG && FS_CATALOG.other) || { id: 'other', color: 'slate', icon: 'i-folder' } };
+}
+const FORMS_PER_PAGE = 500; // every form on one page; the search narrows it
 let showArchivedForms = false;
 
 // Update renderAvailableForms to use county-based zip search
 async function renderAvailableForms(page = 0, searchFilter = '', zipFilter = '') {
+    if (window.FS_STATIC_CATALOG) return; // the forms page lists forms from data/catalog.json now
     try {
         if (!availableFormsData.length) {
             availableFormsData = await loadAvailableForms();
         }
+        await fsCatalogReady;
         let forms = availableFormsData.filter(form => showArchivedForms || normalizeFormStatus(form.status) !== 'Archived');
+        if (window.FS_CATEGORY_FILTER) forms = forms.filter(form => fsCatalogEntry(form.id).cat.id === window.FS_CATEGORY_FILTER);
         if (searchFilter) {
             const searchTerm = searchFilter.toLowerCase();
             // Create a prioritized list: title matches first, then description matches
@@ -433,65 +451,53 @@ async function renderAvailableForms(page = 0, searchFilter = '', zipFilter = '')
         availableFormsList.classList.add('fade-out');
         setTimeout(() => {
             availableFormsList.innerHTML = '';
+            if (!formsToShow.length) {
+                const empty = document.createElement('li');
+                empty.className = 'fs-empty';
+                empty.textContent = (searchFilter || zipFilter)
+                    ? 'No forms match that search. Try a different name, number or ZIP code.'
+                    : (window.FS_CATEGORY_FILTER ? 'None of these forms are available yet. See what\u2019s coming soon below.' : 'No forms are available right now.');
+                availableFormsList.appendChild(empty);
+            }
+            const svg = (id) => { const ns = 'http://www.w3.org/2000/svg'; const el = document.createElementNS(ns, 'svg'); el.setAttribute('aria-hidden', 'true'); const use = document.createElementNS(ns, 'use'); use.setAttribute('href', '#' + id); el.appendChild(use); return el; };
+            const make = (tag, cls, text) => { const el = document.createElement(tag); if (cls) el.className = cls; if (text != null) el.textContent = text; return el; };
             formsToShow.forEach(form => {
-                const li = document.createElement('li');
-                
-                // Create form info container
-                const formInfo = document.createElement('div');
-                formInfo.style.display = 'flex';
-                formInfo.style.flexDirection = 'column';
-                formInfo.style.gap = '4px';
-                formInfo.style.flex = '1';
-                
-                // Create form name anchor
-                const anchor = document.createElement('a');
-                anchor.href = '#';
-                anchor.setAttribute('data-form-id', form.id);
-                anchor.setAttribute('data-form-url', form.url);
-                anchor.textContent = form.name;
-                anchor.style.fontWeight = 'bold';
-                anchor.style.fontSize = '1.1em';
-                anchor.style.color = '#2c3e50';
-                anchor.style.textDecoration = 'none';
-                // Fix: Make anchor trigger addFormToPortfolio
-                anchor.addEventListener('click', (e) => {
-                    e.preventDefault();
-                    addFormToPortfolio(form.id, form.url, form.name);
-                });
-                
-                // Create form description
-                const description = document.createElement('div');
-                description.textContent = form.description || 'No description available';
-                description.style.fontSize = '0.9em';
-                description.style.color = '#7f8c8d';
-                description.style.lineHeight = '1.4';
-                description.style.marginTop = '0px';
-                description.style.marginBottom = '10px';
-                
-                // Add description to form info
-                formInfo.appendChild(anchor);
-                formInfo.appendChild(description);
-                
-                if (showArchivedForms && normalizeFormStatus(form.status) === 'Archived') {
-                    const archivedBadge = document.createElement('div');
-                    archivedBadge.textContent = 'Archived';
-                    archivedBadge.style.display = 'inline-block';
-                    archivedBadge.style.alignSelf = 'flex-start';
-                    archivedBadge.style.background = '#f6e5e5';
-                    archivedBadge.style.color = '#c0392b';
-                    archivedBadge.style.border = '1px solid #e0b4b4';
-                    archivedBadge.style.borderRadius = '8px';
-                    archivedBadge.style.padding = '2px 8px';
-                    archivedBadge.style.fontSize = '0.78em';
-                    archivedBadge.style.fontWeight = '600';
-                    archivedBadge.style.marginTop = '6px';
-                    formInfo.appendChild(archivedBadge);
+                const { form: info, cat } = fsCatalogEntry(form.id);
+                const free = !!(info.free || cat.free);
+                const code = info.code || (String(form.name || '').match(/\b([A-Z]{1,5}-\d{2,4}[A-Z]?)\b/) || [])[1] || 'Court form';
+
+                const li = make('li', 'fs-form-card fs-accent-' + (cat.color || 'slate'));
+                li.dataset.category = cat.id;
+
+                const head = make('div', 'fs-form-card__head');
+                const tile = make('span', 'fs-icon-tile fs-icon-tile--accent');
+                tile.appendChild(svg(cat.icon || 'i-file'));
+                head.appendChild(tile);
+                head.appendChild(make('span', 'fs-form-card__code', code));
+                const pills = make('span', 'fs-form-card__pills');
+                pills.appendChild(make('span', 'fs-pill fs-pill--live', 'Available'));
+                if (free) pills.appendChild(make('span', 'fs-pill fs-pill--free', 'Free'));
+                if (showArchivedForms && normalizeFormStatus(form.status) === 'Archived') pills.appendChild(make('span', 'fs-pill fs-pill--soon', 'Archived'));
+                head.appendChild(pills);
+
+                li.appendChild(head);
+                li.appendChild(make('h3', '', info.title || form.name));
+                li.appendChild(make('p', '', info.summary || form.description || 'Official California court form.'));
+                if (info.who) {
+                    const meta = make('ul', 'fs-form-card__meta');
+                    const item = make('li');
+                    item.appendChild(svg('i-check'));
+                    item.appendChild(document.createTextNode(info.who));
+                    meta.appendChild(item);
+                    li.appendChild(meta);
                 }
-                
-                // Create Click Here button
-                const addButton = document.createElement('button');
-                addButton.textContent = 'Click Here';
-                addButton.classList.add('form-action-button');
+
+                const foot = make('div', 'fs-form-card__foot');
+                if (!free) foot.appendChild(make('p', 'fs-form-card__price', 'You\u2019ll see the price before you pay'));
+                const addButton = make('button', 'fs-btn fs-btn--block form-action-button', 'Start ' + code + ' ');
+                addButton.type = 'button';
+                addButton.appendChild(svg('i-arrow'));
+                addButton.setAttribute('aria-label', 'Start ' + (info.title || form.name));
                 addButton.dataset.formId = form.id;
                 addButton.dataset.formUrl = form.url;
                 addButton.dataset.formName = form.name;
@@ -499,10 +505,8 @@ async function renderAvailableForms(page = 0, searchFilter = '', zipFilter = '')
                     e.preventDefault();
                     addFormToPortfolio(form.id, form.url, form.name);
                 });
-                
-                // Add elements to list item
-                li.appendChild(formInfo);
-                li.appendChild(addButton);
+                foot.appendChild(addButton);
+                li.appendChild(foot);
                 availableFormsList.appendChild(li);
             });
             // Animate in
@@ -655,15 +659,11 @@ async function addFormToPortfolioInternal(formId, formUrl, formName, countyName,
                 countyName: countyName,
                 isDuplicate: true
             };
-            if (zipCode) formData.zipCode = zipCode;
-            if (defendantName) formData.defendantName = defendantName.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join(' ');
             await newFormRef.set(formData);
             // No need to call fetchMyForms, real-time listener will update
             // Append county information to the URL for autosave separation
             const separator = formUrl.includes('?') ? '&' : '?';
             let url = formUrl + separator + 'county=' + encodeURIComponent(countyName);
-            if (defendantName) url += '&defendantName=' + encodeURIComponent(defendantName);
-            if (zipCode) url += '&zipCode=' + encodeURIComponent(zipCode);
             url = appendCourtAddress(url, countyName);
             window.location.href = url;
         } else {
@@ -685,14 +685,10 @@ async function addFormToPortfolioInternal(formId, formUrl, formName, countyName,
                     lastOpened: firebase.firestore.FieldValue.serverTimestamp(),
                     countyName: countyName
                 };
-                if (zipCode) updateData.zipCode = zipCode;
-                if (defendantName) updateData.defendantName = defendantName.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join(' ');
                 await existingFormDoc.ref.update(updateData);
                 // Append county information to the URL for autosave separation
                 const separator = formUrl.includes('?') ? '&' : '?';
                 let url = formUrl + separator + 'county=' + encodeURIComponent(countyName);
-                if (defendantName) url += '&defendantName=' + encodeURIComponent(defendantName);
-                if (zipCode) url += '&zipCode=' + encodeURIComponent(zipCode);
                 url = appendCourtAddress(url, countyName);
                 window.location.href = url;
             } else {
@@ -706,15 +702,11 @@ async function addFormToPortfolioInternal(formId, formUrl, formName, countyName,
                     lastOpened: firebase.firestore.FieldValue.serverTimestamp(),
                     countyName: countyName
                 };
-                if (zipCode) formData.zipCode = zipCode;
-                if (defendantName) formData.defendantName = defendantName.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join(' ');
                 await newFormRef.set(formData);
                 // No need to call fetchMyForms, real-time listener will update
                 // Append county information to the URL for autosave separation
                 const separator = formUrl.includes('?') ? '&' : '?';
                 let url = formUrl + separator + 'county=' + encodeURIComponent(countyName);
-                if (defendantName) url += '&defendantName=' + encodeURIComponent(defendantName);
-                if (zipCode) url += '&zipCode=' + encodeURIComponent(zipCode);
                 url = appendCourtAddress(url, countyName);
                 window.location.href = url;
             }
@@ -783,18 +775,10 @@ addFormToPortfolioInternal = async function(formId, formUrl, formName, countyNam
                 addedAt: firebase.firestore.FieldValue.serverTimestamp(),
                 lastOpened: firebase.firestore.FieldValue.serverTimestamp(),
                 countyName: countyName,
-                isDuplicate: true,
-                defendantName: defendantName ? defendantName.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join(' ') : null,
-                zipCode: (pendingCountyData && pendingCountyData.zipCode) || (pendingDefendantData && pendingDefendantData.zipCode) ? (pendingCountyData ? pendingCountyData.zipCode : pendingDefendantData.zipCode) : null
+                isDuplicate: true
             });
             const separator = formUrl.includes('?') ? '&' : '?';
             let url = formUrl + separator + 'county=' + encodeURIComponent(countyName);
-            if (defendantName) url += '&defendantName=' + encodeURIComponent(defendantName);
-            // Include zip code in URL if available
-            const zipCode = (pendingCountyData && pendingCountyData.zipCode) || (pendingDefendantData && pendingDefendantData.zipCode);
-            if (zipCode) {
-                url += '&zipCode=' + encodeURIComponent(zipCode);
-            }
             url = appendCourtAddress(url, countyName);
             window.location.href = url;
         } else {
@@ -810,17 +794,11 @@ addFormToPortfolioInternal = async function(formId, formUrl, formName, countyNam
                 await existingFormDoc.ref.update({
                     lastOpened: firebase.firestore.FieldValue.serverTimestamp(),
                     countyName: countyName,
-                    defendantName: defendantName ? defendantName.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join(' ') : null,
-                    zipCode: (pendingCountyData && pendingCountyData.zipCode) || (pendingDefendantData && pendingDefendantData.zipCode) ? (pendingCountyData ? pendingCountyData.zipCode : pendingDefendantData.zipCode) : null
+                    defendantName: null,
+                    zipCode: null
                 });
                 const separator = formUrl.includes('?') ? '&' : '?';
                 let url = formUrl + separator + 'county=' + encodeURIComponent(countyName);
-                if (defendantName) url += '&defendantName=' + encodeURIComponent(defendantName);
-                // Include zip code in URL if available
-                const zipCode = (pendingCountyData && pendingCountyData.zipCode) || (pendingDefendantData && pendingDefendantData.zipCode);
-                if (zipCode) {
-                    url += '&zipCode=' + encodeURIComponent(zipCode);
-                }
                 url = appendCourtAddress(url, countyName);
                 window.location.href = url;
             } else {
@@ -831,18 +809,10 @@ addFormToPortfolioInternal = async function(formId, formUrl, formName, countyNam
                     url: formUrl,
                     addedAt: firebase.firestore.FieldValue.serverTimestamp(),
                     lastOpened: firebase.firestore.FieldValue.serverTimestamp(),
-                    countyName: countyName,
-                    defendantName: defendantName ? defendantName.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join(' ') : null,
-                    zipCode: (pendingCountyData && pendingCountyData.zipCode) || (pendingDefendantData && pendingDefendantData.zipCode) ? (pendingCountyData ? pendingCountyData.zipCode : pendingDefendantData.zipCode) : null
+                    countyName: countyName
                 });
                 const separator = formUrl.includes('?') ? '&' : '?';
                 let url = formUrl + separator + 'county=' + encodeURIComponent(countyName);
-                if (defendantName) url += '&defendantName=' + encodeURIComponent(defendantName);
-                // Include zip code in URL if available
-                const zipCode = (pendingCountyData && pendingCountyData.zipCode) || (pendingDefendantData && pendingDefendantData.zipCode);
-                if (zipCode) {
-                    url += '&zipCode=' + encodeURIComponent(zipCode);
-                }
                 url = appendCourtAddress(url, countyName);
                 window.location.href = url;
             }
@@ -853,137 +823,113 @@ addFormToPortfolioInternal = async function(formId, formUrl, formName, countyNam
 };
 
 // Patch renderMyForms to show defendant name if present
+
+// One card design for "Your forms" and "Your documents" (styles: .fs-saved in css/formstar.css).
+function fsSavedCard(opts) {
+    const { form: info, cat } = fsCatalogEntry(opts.formId);
+    const ns = 'http://www.w3.org/2000/svg';
+    const svg = (id) => { const el = document.createElementNS(ns, 'svg'); el.setAttribute('aria-hidden', 'true'); const u = document.createElementNS(ns, 'use'); u.setAttribute('href', '#' + id); el.appendChild(u); return el; };
+    const make = (tag, cls, text) => { const el = document.createElement(tag); if (cls) el.className = cls; if (text != null) el.textContent = text; return el; };
+    const titleText = info.title || opts.title || 'Court form';
+    const code = info.code || (String(opts.title || '').match(/\b([A-Z]{1,5}-\d{2,4}[A-Z]?)\b/) || [])[1] || '';
+
+    const li = make('li', 'fs-saved fs-accent-' + (cat.color || 'slate'));
+    const top = make('div', 'fs-saved__top');
+    const select = make('label', 'fs-saved__select');
+    const checkbox = make('input', 'form-checkbox');
+    checkbox.type = 'checkbox';
+    checkbox.setAttribute('aria-label', 'Select ' + titleText);
+    if (opts.dataset) Object.assign(checkbox.dataset, opts.dataset);
+    checkbox.addEventListener('change', (e) => { opts.onSelect(checkbox.checked); e.stopPropagation(); });
+    checkbox.addEventListener('click', (e) => e.stopPropagation());
+    select.addEventListener('click', (e) => e.stopPropagation());
+    select.appendChild(checkbox);
+    const tile = make('span', 'fs-icon-tile fs-icon-tile--accent');
+    tile.appendChild(svg(cat.icon || 'i-file'));
+    top.appendChild(tile);
+    top.appendChild(make('span', 'fs-saved__time', opts.time));
+    top.appendChild(select);
+    li.appendChild(top);
+
+    if (code) li.appendChild(make('p', 'fs-saved__code', code));
+    li.appendChild(make('h3', 'fs-saved__title', titleText));
+
+    const meta = make('ul', 'fs-saved__meta');
+    const addMeta = (icon, text) => { const m = make('li'); m.appendChild(svg(icon)); m.appendChild(document.createTextNode(text)); meta.appendChild(m); };
+    if (opts.county) addMeta('i-map', /county$/i.test(opts.county.trim()) ? opts.county.trim() : opts.county.trim() + ' County');
+    if (opts.party) addMeta('i-users', 'Other party: ' + opts.party.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join(' '));
+    if (opts.files > 1) addMeta('i-file', opts.files + ' files');
+    if (meta.children.length) li.appendChild(meta);
+
+    const actions = make('div', 'fs-saved__actions');
+    const button = make('button', 'fs-btn fs-btn--block', opts.buttonText + ' ');
+    button.type = 'button';
+    button.appendChild(svg(opts.buttonIcon || 'i-arrow'));
+    button.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); opts.onOpen(); });
+    actions.appendChild(button);
+    li.appendChild(actions);
+    li.addEventListener('click', () => opts.onOpen());
+    return li;
+}
+
 const originalRenderMyForms = renderMyForms;
 renderMyForms = function(forms) {
+    if (!FS_CATALOG) { fsCatalogReady.then(() => renderMyForms(forms)); return; }
     myFormsList.innerHTML = '';
     if (forms.length === 0) {
         noFormsMessage.style.display = 'block';
         removeSelectedButton.style.display = 'none';
-    } else {
-        noFormsMessage.style.display = 'none';
-        forms.sort((a, b) => {
-            if (!a.lastOpened && !b.lastOpened) return 0;
-            if (!a.lastOpened) return 1;
-            if (!b.lastOpened) return -1;
-            const aDate = a.lastOpened?.toDate ? a.lastOpened.toDate() : new Date(a.lastOpened);
-            const bDate = b.lastOpened?.toDate ? b.lastOpened.toDate() : new Date(b.lastOpened);
-            return bDate - aDate;
-        });
-        forms.forEach((form) => {
-            const li = document.createElement('li');
-            li.style.cursor = 'pointer';
-            const lastOpenedDiv = document.createElement('div');
-            lastOpenedDiv.className = 'last-opened';
-            if (form.lastOpened) {
-                const date = form.lastOpened.toDate ? form.lastOpened.toDate() : new Date(form.lastOpened);
-                lastOpenedDiv.textContent = timeAgo(date);
-            } else {
-                lastOpenedDiv.textContent = 'Never opened';
-            }
-            li.appendChild(lastOpenedDiv);
-            const checkbox = document.createElement('input');
-            checkbox.type = 'checkbox';
-            checkbox.classList.add('form-checkbox');
-            checkbox.dataset.formId = form.id;
-            checkbox.style.position = 'absolute';
-            checkbox.style.top = '20px';
-            checkbox.style.left = '20px';
-            checkbox.style.width = '24px';
-            checkbox.style.height = '24px';
-            checkbox.style.cursor = 'pointer';
-            checkbox.style.zIndex = '1';
-            checkbox.addEventListener('change', function(e) {
-                if (this.checked) {
-                    selectedForms.add(form.id);
-                } else {
-                    selectedForms.delete(form.id);
-                }
-                updateRemoveSelectedButton();
-                e.stopPropagation();
-            });
-            checkbox.addEventListener('click', function(e) {
-                e.stopPropagation();
-            });
-            const a = document.createElement('a');
-            a.href = '#';
-            a.textContent = form.name;
-            a.style.display = 'block';
-            a.style.textAlign = 'center';
-            a.addEventListener('click', function(e) { e.preventDefault(); });
-            let defendantDiv = null;
-            if (form.defendantName) {
-                let capName = form.defendantName.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join(' ');
-                defendantDiv = document.createElement('div');
-                defendantDiv.className = 'form-county';
-                defendantDiv.style.fontWeight = 'bold';
-                defendantDiv.style.color = '#e74c3c';
-                defendantDiv.textContent = 'Defendant: ' + capName;
-            }
-            let countyDiv = null;
-            if (form.countyName) {
-                countyDiv = document.createElement('div');
-                countyDiv.className = 'form-county';
-                let countyText = form.countyName.trim();
-                if (!countyText.toLowerCase().endsWith('county')) {
-                    countyText += ' County';
-                }
-                countyDiv.textContent = countyText;
-            }
-            const openButton = document.createElement('button');
-            openButton.textContent = 'Open';
-            openButton.classList.add('form-action-button');
-            openButton.style.maxWidth = '220px';
-            openButton.style.width = '100%';
-            openButton.style.margin = '12px auto 0 auto';
-            openButton.style.display = 'block';
-            openButton.tabIndex = -1;
-            openButton.addEventListener('click', function(e) { e.preventDefault(); });
-            li.addEventListener('click', async function(e) {
-                if (e.target === checkbox) return;
-                showSavingOverlay('Saving...', false);
-                const userId = auth.currentUser.uid;
-                const formRef = db.collection('users').doc(userId).collection('forms').doc(form.id);
-                try {
-                    await formRef.set({ lastOpened: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true });
-                    // Always fetch the latest data
-                    const doc = await formRef.get();
-                    let defendantName = '';
-                    if (doc.exists) {
-                        defendantName = doc.data().defendantName;
-                    }
-                    hideSavingOverlay();
-                    const separator = form.url.includes('?') ? '&' : '?';
-                    // Fix URL path to always point to ../Forms/ directory
-                    let correctedUrl = form.url;
-                    if (correctedUrl.includes('Pages/Forms/')) {
-                        correctedUrl = correctedUrl.replace('Pages/Forms/', '../Forms/');
-                    } else if (correctedUrl.startsWith('Pages/')) {
-                        correctedUrl = correctedUrl.replace('Pages/', '../Forms/');
-                    } else if (!correctedUrl.startsWith('../') && !correctedUrl.startsWith('http')) {
-                        // If URL is just a filename or relative path, prefix with ../Forms/
-                        correctedUrl = '../Forms/' + correctedUrl;
-                    }
-                    let url = correctedUrl + separator + 'county=' + encodeURIComponent(form.countyName || '') + '&portfolioId=' + encodeURIComponent(form.id);
-                    if (defendantName) url += '&defendantName=' + encodeURIComponent(defendantName);
-                    // Include zip code in URL if available
-                    if (form.zipCode) {
-                        url += '&zipCode=' + encodeURIComponent(form.zipCode);
-                    }
-                    url = appendCourtAddress(url, form.countyName);
-                    window.location.href = url;
-                } catch (err) {
-                    hideSavingOverlay();
-                    alert('Failed to save last opened timestamp. Please try again.');
-                }
-            });
-            li.appendChild(checkbox);
-            li.appendChild(a);
-            if (defendantDiv) li.appendChild(defendantDiv);
-            if (countyDiv) li.appendChild(countyDiv);
-            li.appendChild(openButton);
-            myFormsList.appendChild(li);
-        });
+        return;
     }
+    noFormsMessage.style.display = 'none';
+    updateRemoveSelectedButton();
+    const when = (v) => v && v.toDate ? v.toDate() : new Date(v);
+    forms.sort((a, b) => {
+        if (!a.lastOpened && !b.lastOpened) return 0;
+        if (!a.lastOpened) return 1;
+        if (!b.lastOpened) return -1;
+        return when(b.lastOpened) - when(a.lastOpened);
+    });
+    forms.forEach((form) => {
+        const open = async () => {
+            showSavingOverlay('Opening your form…', false);
+            const userId = auth.currentUser.uid;
+            const formRef = db.collection('users').doc(userId).collection('forms').doc(form.id);
+            try {
+                await formRef.set({ lastOpened: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true });
+                const doc = await formRef.get();
+                const defendantName = doc.exists ? doc.data().defendantName : '';
+                hideSavingOverlay();
+                const separator = form.url.includes('?') ? '&' : '?';
+                // Always point at the ../Forms/ folder
+                let correctedUrl = form.url;
+                if (correctedUrl.includes('Pages/Forms/')) {
+                    correctedUrl = correctedUrl.replace('Pages/Forms/', '../Forms/');
+                } else if (correctedUrl.startsWith('Pages/')) {
+                    correctedUrl = correctedUrl.replace('Pages/', '../Forms/');
+                } else if (!correctedUrl.startsWith('../') && !correctedUrl.startsWith('http')) {
+                    correctedUrl = '../Forms/' + correctedUrl;
+                }
+                let url = correctedUrl + separator + 'county=' + encodeURIComponent(form.countyName || '') + '&portfolioId=' + encodeURIComponent(form.id);
+                url = appendCourtAddress(url, form.countyName);
+                window.location.href = url;
+            } catch (err) {
+                hideSavingOverlay();
+                alert('We couldn’t open that form. Please try again.');
+            }
+        };
+        myFormsList.appendChild(fsSavedCard({
+            formId: form.originalFormId || form.formId || '',
+            title: form.name,
+            time: form.lastOpened ? 'Last opened ' + timeAgo(when(form.lastOpened)) : 'Not opened yet',
+            county: form.countyName,
+            party: form.defendantName,
+            buttonText: 'Continue',
+            dataset: { formId: form.id },
+            onSelect: (on) => { if (on) selectedForms.add(form.id); else selectedForms.delete(form.id); updateRemoveSelectedButton(); },
+            onOpen: open
+        }));
+    });
 };
 
 function showDuplicateFormModal(formName, countyName, formId, formUrl, newCountyName) {
@@ -1197,6 +1143,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const formsWrapper = document.getElementById('forms-dropdown-wrapper');
     const formsLink = document.getElementById('forms-nav-link');
     const dropdownMenu = document.getElementById('forms-dropdown-menu');
+    if (!formsWrapper || !formsLink) return; // the shared header (js/site.js) runs its own menu
     let dropdownOpen = false;
     function openDropdown() {
         formsWrapper.classList.add('open');
@@ -1537,18 +1484,27 @@ document.addEventListener('DOMContentLoaded', function() {
             const user = auth.currentUser;
             if (!user) return;
             try {
-                // Delete user Firestore data
-                await db.collection('users').doc(user.uid).delete();
-                // Delete all forms subcollection
-                const formsSnap = await db.collection('users').doc(user.uid).collection('forms').get();
-                const batch = db.batch();
-                formsSnap.forEach(doc => batch.delete(doc.ref));
-                await batch.commit();
-                // Delete all formAnswers subcollection
-                const answersSnap = await db.collection('users').doc(user.uid).collection('formAnswers').get();
-                const batch2 = db.batch();
-                answersSnap.forEach(doc => batch2.delete(doc.ref));
-                await batch2.commit();
+                // Everything the account holds goes: its forms list, saved answers and saved documents
+                // (Firestore), the documents' PDFs (Storage), then the profile and the sign-in. Saved
+                // documents and their PDFs were left behind before November 21, 2026.
+                const userRef = db.collection('users').doc(user.uid);
+                const deleteAll = async (name) => {
+                    const docs = (await userRef.collection(name).get()).docs;
+                    for (let i = 0; i < docs.length; i += 400) {
+                        const batch = db.batch();
+                        docs.slice(i, i + 400).forEach(doc => batch.delete(doc.ref));
+                        await batch.commit();
+                    }
+                };
+                await deleteAll('forms');
+                await deleteAll('formAnswers');
+                await deleteAll('documents');
+                if (typeof firebase.storage === 'function') {
+                    const folder = firebase.storage().ref().child('users/' + user.uid + '/documents');
+                    const listed = await folder.listAll();
+                    await Promise.all(listed.items.map(item => item.delete()));
+                }
+                await userRef.delete();
                 // Delete the auth user
                 await user.delete();
                 window.location.href = 'index.html';
@@ -1572,16 +1528,11 @@ if (!deleteDocumentsBtn) {
     deleteDocumentsBtn.className = 'remove-button';
     deleteDocumentsBtn.textContent = 'Delete Documents';
     deleteDocumentsBtn.style.display = 'none';
-    deleteDocumentsBtn.style.background = '#e74c3c';
-    deleteDocumentsBtn.style.color = '#fff';
-    deleteDocumentsBtn.style.maxWidth = '180px';
-    deleteDocumentsBtn.style.width = '100%';
-    deleteDocumentsBtn.style.margin = '32px auto 0 auto';
-    deleteDocumentsBtn.style.display = 'block';
     myDocumentsList.parentNode.insertBefore(deleteDocumentsBtn, myDocumentsList.nextSibling);
 }
 
 function renderMyDocuments(docs) {
+    if (!FS_CATALOG) { fsCatalogReady.then(() => renderMyDocuments(docs)); return; }
     myDocumentsList.innerHTML = '';
     if (docs.length === 0) {
         noDocumentsMessage.style.display = 'block';
@@ -1657,284 +1608,41 @@ function groupDocumentsByFormAndTime(docs) {
 }
 
 function renderSingleDocument(doc) {
-            const li = document.createElement('li');
-            li.style.cursor = 'pointer';
-            // Match My Form Portfolio card width and style
-            li.style.width = '90%';
-            li.style.maxWidth = '600px';
-            li.style.minWidth = '600px';
-            li.style.padding = '18px 32px 14px 32px';
-            li.style.borderRadius = '18px';
-            li.style.boxShadow = '0 2px 16px rgba(44,62,80,0.10)';
-            li.style.margin = '0 auto';
-            li.style.height = 'auto';
-            li.style.display = 'flex';
-            li.style.flexDirection = 'column';
-            li.style.alignItems = 'center';
-            // Add checkbox for selection (top left)
-            const checkbox = document.createElement('input');
-            checkbox.type = 'checkbox';
-            checkbox.classList.add('form-checkbox');
-            checkbox.dataset.docId = doc.id;
-            checkbox.style.position = 'absolute';
-            checkbox.style.top = '20px';
-            checkbox.style.left = '20px';
-            checkbox.style.width = '24px';
-            checkbox.style.height = '24px';
-            checkbox.style.cursor = 'pointer';
-            checkbox.style.zIndex = '1';
-            checkbox.addEventListener('change', function(e) {
-                if (this.checked) {
-                    selectedDocuments.add(doc.id);
-                } else {
-                    selectedDocuments.delete(doc.id);
-                }
-                updateDeleteDocumentsButton();
-                e.stopPropagation();
-            });
-            checkbox.addEventListener('click', function(e) {
-                e.stopPropagation();
-            });
-            // Add purchase date timestamp (top right) using same class as portfolio
-            const purchaseDateDiv = document.createElement('div');
-            purchaseDateDiv.className = 'last-opened';
-            // No inline style overrides here, let CSS handle it
-            if (doc.purchaseDate) {
-                const date = doc.purchaseDate.toDate ? doc.purchaseDate.toDate() : new Date(doc.purchaseDate);
-                purchaseDateDiv.textContent = timeAgo(date);
-            } else {
-                purchaseDateDiv.textContent = 'Unknown date';
-            }
-            li.style.position = 'relative';
-            li.appendChild(checkbox);
-            li.appendChild(purchaseDateDiv);
-            // Add document name as a link (styled like portfolio)
-            const a = document.createElement('a');
-            a.href = '#';
-            a.textContent = doc.name || doc.title || 'Document';
-            a.style.display = 'block';
-            a.style.textAlign = 'center';
-            a.addEventListener('click', function(e) { e.preventDefault(); });
-    // Add defendant name under document name if present (styled like portfolio)
-    let defendantDiv = null;
-    console.log('🔍 [DOCUMENTS DEBUG] renderSingleDocument - doc.defendantName:', doc.defendantName);
-    if (doc.defendantName) {
-        let capName = doc.defendantName.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join(' ');
-        defendantDiv = document.createElement('div');
-        defendantDiv.className = 'form-county';
-        defendantDiv.style.fontWeight = 'bold';
-        defendantDiv.style.color = '#e74c3c';
-        defendantDiv.textContent = 'Defendant: ' + capName;
-        console.log('🔍 [DOCUMENTS DEBUG] renderSingleDocument - Created defendant div with text:', defendantDiv.textContent);
-    } else {
-        console.log('🔍 [DOCUMENTS DEBUG] renderSingleDocument - No defendant name found in doc');
-    }
-            // Add county name under document name if present
-            let countyDiv = null;
-            if (doc.countyName) {
-                countyDiv = document.createElement('div');
-                countyDiv.className = 'form-county';
-                let countyText = doc.countyName.trim();
-                if (!countyText.toLowerCase().endsWith('county')) {
-                    countyText += ' County';
-                }
-                countyDiv.textContent = countyText;
-            }
-            // Download button (styled like Open button)
-            const downloadBtn = document.createElement('button');
-            downloadBtn.textContent = 'Download';
-            downloadBtn.classList.add('form-action-button');
-            downloadBtn.style.maxWidth = '220px';
-            downloadBtn.style.width = '100%';
-            downloadBtn.style.margin = '12px auto 0 auto';
-            downloadBtn.style.display = 'block';
-            downloadBtn.tabIndex = -1;
-            downloadBtn.addEventListener('click', function(e) {
-                e.preventDefault();
-                if (doc.downloadUrl) {
-                    window.open(doc.downloadUrl, '_blank');
-                } else {
-                    alert('No download available for this document.');
-                }
-            });
-            // Make the whole li clickable except for the button
-            li.addEventListener('click', function(e) {
-                if (e.target === downloadBtn || e.target === checkbox) return;
-                if (doc.downloadUrl) {
-                    window.open(doc.downloadUrl, '_blank');
-                }
-            });
-            li.appendChild(a);
-    if (defendantDiv) li.appendChild(defendantDiv);
-            if (countyDiv) li.appendChild(countyDiv);
-            li.appendChild(downloadBtn);
-            myDocumentsList.appendChild(li);
+    renderDocumentGroup([doc]);
 }
 
 function getFormDisplayName(formId) {
-    // Convert form ID to display name
-    const formNameMap = {
-        'sc100': 'SC-100',
-        'sc500': 'SC-500',
-        'sc120': 'SC-120',
-        'custom-form': 'Custom Form'
-    };
-    return formNameMap[formId] || formId.toUpperCase();
+    const formNameMap = { sc100: 'SC-100', sc500: 'SC-500', sc120: 'SC-120', 'custom-form': 'Custom Form' };
+    return formNameMap[formId] || String(formId || '').toUpperCase();
 }
 
-function renderDocumentGroup(docs, groupIndex) {
-    // Create a single portfolio-style entry for the group
-    const li = document.createElement('li');
-    li.style.cursor = 'pointer';
-    // Match My Form Portfolio card width and style exactly
-    li.style.width = '90%';
-    li.style.maxWidth = '600px';
-    li.style.minWidth = '600px';
-    li.style.padding = '18px 32px 14px 32px';
-    li.style.borderRadius = '18px';
-    li.style.boxShadow = '0 2px 16px rgba(44,62,80,0.10)';
-    li.style.margin = '0 auto';
-    li.style.height = 'auto';
-    li.style.display = 'flex';
-    li.style.flexDirection = 'column';
-    li.style.alignItems = 'center';
-    li.style.position = 'relative';
-    
-    // Add checkbox for selection (top left) - same as portfolio
-    const checkbox = document.createElement('input');
-    checkbox.type = 'checkbox';
-    checkbox.classList.add('form-checkbox');
-    // Store all document IDs for this group
-    docs.forEach(doc => {
-        checkbox.dataset.docId = doc.id;
-    });
-    checkbox.style.position = 'absolute';
-    checkbox.style.top = '20px';
-    checkbox.style.left = '20px';
-    checkbox.style.width = '24px';
-    checkbox.style.height = '24px';
-    checkbox.style.cursor = 'pointer';
-    checkbox.style.zIndex = '1';
-    checkbox.addEventListener('change', function(e) {
-        const isChecked = this.checked;
-        docs.forEach(doc => {
-            if (isChecked) {
-                selectedDocuments.add(doc.id);
-            } else {
-                selectedDocuments.delete(doc.id);
-            }
-        });
-        updateDeleteDocumentsButton();
-        e.stopPropagation();
-    });
-    checkbox.addEventListener('click', function(e) {
-        e.stopPropagation();
-    });
-    
-    // Add purchase date timestamp (top right) - same as portfolio
-    const purchaseDateDiv = document.createElement('div');
-    purchaseDateDiv.className = 'last-opened';
-    // Use the most recent purchase date from the group
-    const mostRecentDate = docs.reduce((latest, doc) => {
-        const docDate = doc.purchaseDate?.toDate ? doc.purchaseDate.toDate() : new Date(doc.purchaseDate || 0);
-        return docDate > latest ? docDate : latest;
-    }, new Date(0));
-    purchaseDateDiv.textContent = timeAgo(mostRecentDate);
-    
-    // Get the original form name from the first document
-    const originalFormId = docs[0].originalFormId || docs[0].formId;
-    const originalFormName = getFormDisplayName(originalFormId);
-    
-    // Add document name as a link (styled like portfolio)
-    const a = document.createElement('a');
-    a.href = '#';
-            a.textContent = originalFormName;
-    a.style.display = 'block';
-    a.style.textAlign = 'center';
-    a.style.fontWeight = 'bold';
-    a.style.fontSize = '18px';
-    a.style.color = '#2980b9';
-    a.addEventListener('click', function(e) { e.preventDefault(); });
-    
-    // Add defendant name if available (from first document)
-    let defendantDiv = null;
-    console.log('🔍 [DOCUMENTS DEBUG] renderDocumentGroup - docs[0].defendantName:', docs[0].defendantName);
-    if (docs[0].defendantName) {
-        defendantDiv = document.createElement('div');
-        defendantDiv.className = 'form-county';
-        defendantDiv.style.fontSize = '14px';
-        defendantDiv.style.fontWeight = 'bold';
-        defendantDiv.style.color = '#e74c3c';
-        defendantDiv.style.marginTop = '4px';
-        let capName = docs[0].defendantName.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join(' ');
-        defendantDiv.textContent = 'Defendant: ' + capName;
-        console.log('🔍 [DOCUMENTS DEBUG] renderDocumentGroup - Created defendant div with text:', defendantDiv.textContent);
-    } else {
-        console.log('🔍 [DOCUMENTS DEBUG] renderDocumentGroup - No defendant name found in docs[0]');
-    }
-    
-    // Add county info if available (from first document)
-    let countyDiv = null;
-    if (docs[0].countyName) {
-        countyDiv = document.createElement('div');
-        countyDiv.className = 'form-county';
-        countyDiv.style.fontSize = '14px';
-        countyDiv.style.color = '#153a5b';
-        countyDiv.style.marginTop = '4px';
-        let countyText = docs[0].countyName.trim();
-        if (!countyText.toLowerCase().endsWith('county')) {
-            countyText += ' County';
-        }
-        countyDiv.textContent = countyText;
-    }
-    
-    // Download All button (styled like portfolio Open button)
-    const downloadAllBtn = document.createElement('button');
-    downloadAllBtn.textContent = 'Download All';
-    downloadAllBtn.classList.add('form-action-button');
-    downloadAllBtn.style.maxWidth = '220px';
-    downloadAllBtn.style.width = '100%';
-    downloadAllBtn.style.margin = '12px auto 0 auto';
-    downloadAllBtn.style.display = 'block';
-    downloadAllBtn.tabIndex = -1;
-    downloadAllBtn.addEventListener('click', function(e) {
-        e.preventDefault();
-        e.stopPropagation();
-        // Download all documents in the group
-        docs.forEach((doc, index) => {
-            setTimeout(() => {
-                if (doc.downloadUrl) {
-                    window.open(doc.downloadUrl, '_blank');
-                }
-            }, index * 500); // Stagger downloads by 500ms
-        });
-    });
-    
-    // Make the whole li clickable except for the button
-    li.addEventListener('click', function(e) {
-        if (e.target === downloadAllBtn || e.target === checkbox) return;
-        // Download all documents when clicking the card
-        docs.forEach((doc, index) => {
-            setTimeout(() => {
-                if (doc.downloadUrl) {
-                    window.open(doc.downloadUrl, '_blank');
-                }
-            }, index * 500);
-        });
-    });
-    
-    li.appendChild(checkbox);
-    li.appendChild(purchaseDateDiv);
-    li.appendChild(a);
-    if (defendantDiv) li.appendChild(defendantDiv);
-    if (countyDiv) li.appendChild(countyDiv);
-    li.appendChild(downloadAllBtn);
-    
-    myDocumentsList.appendChild(li);
+function renderDocumentGroup(docs) {
+    const when = (v) => v && v.toDate ? v.toDate() : new Date(v || 0);
+    const latest = docs.reduce((d, doc) => (when(doc.purchaseDate) > d ? when(doc.purchaseDate) : d), new Date(0));
+    const first = docs[0];
+    const formId = first.originalFormId || first.formId;
+    const download = () => {
+        const files = docs.filter((d) => d.downloadUrl);
+        if (!files.length) { alert('This document isn’t ready to download yet.'); return; }
+        files.forEach((d, i) => setTimeout(() => window.open(d.downloadUrl, '_blank'), i * 500));
+    };
+    myDocumentsList.appendChild(fsSavedCard({
+        formId,
+        title: docs.length > 1 ? getFormDisplayName(formId) : (first.name || first.title || getFormDisplayName(formId)),
+        time: latest.getTime() ? 'Purchased ' + timeAgo(latest) : 'Purchase date unknown',
+        county: first.countyName,
+        party: first.defendantName,
+        files: docs.length,
+        buttonText: docs.length > 1 ? 'Download all' : 'Download',
+        buttonIcon: 'i-download',
+        dataset: { docId: docs.map((d) => d.id).join(',') },
+        onSelect: (on) => { docs.forEach((d) => { if (on) selectedDocuments.add(d.id); else selectedDocuments.delete(d.id); }); updateDeleteDocumentsButton(); },
+        onOpen: download
+    }));
 }
 function updateDeleteDocumentsButton() {
     if (selectedDocuments.size > 0) {
-        deleteDocumentsBtn.style.display = 'block';
+        deleteDocumentsBtn.style.display = 'inline-flex';
     } else {
         deleteDocumentsBtn.style.display = 'none';
     }
@@ -2354,6 +2062,10 @@ function showCountyModal(formId, formUrl, formName) {
 let pendingDefendantData = null;
 
 function showDefendantModal(formObj, formId, formUrl, formName, countyName, isDuplicate = false) {
+    // The other party's name is never asked here (November 21, 2026): it was saved to the account and put
+    // in the interview's address, where browser history keeps it, a risk for anyone hiding from an abuser.
+    // The interview asks for it on its own page, and nothing keeps it.
+    return addFormToPortfolioInternal(formId, formUrl, formName, countyName, isDuplicate);
     const modal = document.getElementById('defendant-modal');
     const closeBtn = document.getElementById('defendant-modal-close');
     const submitBtn = document.getElementById('defendant-modal-submit');

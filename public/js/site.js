@@ -1,0 +1,270 @@
+/* FormStar site chrome: the header menus, the cart drawer and badge, and sign-in state.
+   Shared by every public page. Page-specific behavior stays in each page. */
+(function () {
+  'use strict';
+
+  var html = document.documentElement;
+  var body = document.body;
+  var $ = function (sel, root) { return (root || document).querySelector(sel); };
+  var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+  var esc = function (s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  };
+
+  /* ---- Sign-in state ------------------------------------------------------------------- */
+  function setAuth(signedIn) {
+    if (signedIn) html.setAttribute('data-auth', 'in'); else html.removeAttribute('data-auth');
+    try { localStorage.setItem('fs_auth', signedIn ? 'in' : 'out'); } catch (e) {}
+  }
+  // The account menu in the header: initials, name and email of whoever is signed in.
+  function showAccount(user) {
+    var name = (user && (user.displayName || (user.email || '').split('@')[0])) || '';
+    var initials = name.split(/[\s._-]+/).filter(Boolean).slice(0, 2).map(function (w) { return w.charAt(0).toUpperCase(); }).join('') || '•';
+    $$('[data-fs-initials]').forEach(function (el) { el.textContent = initials; });
+    $$('[data-fs-name]').forEach(function (el) { el.textContent = (user && user.displayName) || 'Your account'; });
+    $$('[data-fs-email]').forEach(function (el) { el.textContent = (user && user.email) || ''; });
+  }
+  // Who is signed in, remembered for the pages that run without Firebase: the form interviews are
+  // built without it, so their header showed "Sign in" to someone who had just signed in on the home
+  // page. Only the name and email the header shows are kept, in this browser.
+  function rememberUser(user) {
+    try {
+      if (user) localStorage.setItem('fs_user', JSON.stringify({ n: user.displayName || '', e: user.email || '' }));
+      else localStorage.removeItem('fs_user');
+    } catch (e) {}
+  }
+  // Whoever signed in last in this browser: the account menu shows them at once, and Firebase
+  // (where the page has it) corrects it when it answers.
+  var known = null;
+  try { if (localStorage.getItem('fs_auth') === 'in') known = JSON.parse(localStorage.getItem('fs_user') || 'null') || {}; } catch (e) {}
+  if (known) showAccount({ displayName: known.n, email: known.e });
+  var auth = null;
+  if (typeof firebase !== 'undefined' && firebase.apps && firebase.apps.length && firebase.auth) {
+    auth = firebase.auth();
+    auth.onAuthStateChanged(function (user) { setAuth(!!user); showAccount(user); rememberUser(user); });
+    // "Sign out" on a page without Firebase comes here as ?signout=1.
+    if (/[?&]signout=1\b/.test(location.search)) {
+      auth.signOut().then(function () {
+        setAuth(false); rememberUser(null);
+        history.replaceState(null, '', location.pathname + location.hash);
+      });
+    }
+  } else if (known) {
+    setAuth(true);
+  }
+  $$('[data-fs-signout]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      if (!auth) { window.location.href = '/index.html?signout=1'; return; }
+      auth.signOut().then(function () {
+        rememberUser(null);
+        setAuth(false);
+        window.location.href = '/index.html';
+      }).catch(function (err) { alert('We couldn’t sign you out: ' + err.message); });
+    });
+  });
+
+  /* ---- Current page in the menu ------------------------------------------------------- */
+  var page = body.getAttribute('data-page');
+  if (page) $$('[data-nav="' + page + '"]').forEach(function (a) { a.setAttribute('aria-current', 'page'); });
+
+  /* ---- Forms dropdown ------------------------------------------------------------------ */
+  $$('[data-fs-dropdown]').forEach(function (item) {
+    var btn = $('button', item);
+    var closeTimer = null;
+    var byHover = false; // opened by the pointer arriving, not by a click
+    function open() { clearTimeout(closeTimer); item.classList.add('is-open'); btn.setAttribute('aria-expanded', 'true'); }
+    function close() { byHover = false; item.classList.remove('is-open'); btn.setAttribute('aria-expanded', 'false'); }
+    // With a mouse, hovering has already opened the menu by the time the click lands, so that click
+    // keeps it open; it used to toggle it shut, and the menu seemed not to answer until a second click.
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (item.classList.contains('is-open') && !byHover) close(); else { byHover = false; open(); }
+    });
+    if (window.matchMedia('(hover: hover)').matches) {
+      item.addEventListener('mouseenter', function () { if (!item.classList.contains('is-open')) byHover = true; open(); });
+      item.addEventListener('mouseleave', function () { closeTimer = setTimeout(close, 180); });
+    }
+    document.addEventListener('click', function (e) { if (!item.contains(e.target)) close(); });
+    item.addEventListener('keydown', function (e) { if (e.key === 'Escape') { close(); btn.focus(); } });
+    item.addEventListener('focusout', function (e) { if (!item.contains(e.relatedTarget)) close(); });
+  });
+
+  /* ---- Mobile menu ---------------------------------------------------------------------- */
+  var menuBtn = $('[data-fs-menu-toggle]');
+  var mobile = $('#fs-mobile');
+  function setMenu(open) {
+    if (!menuBtn || !mobile) return;
+    mobile.classList.toggle('is-open', open);
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    var use = $('use', menuBtn);
+    if (use) use.setAttribute('href', open ? '#i-close' : '#i-menu');
+    body.classList.toggle('fs-locked', open);
+  }
+  if (menuBtn && mobile) {
+    menuBtn.addEventListener('click', function () { setMenu(!mobile.classList.contains('is-open')); });
+    mobile.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+    window.addEventListener('resize', function () { if (window.innerWidth > 960) setMenu(false); });
+  }
+
+  /* ---- Cart ------------------------------------------------------------------------------- */
+  function readCookie(name) {
+    var parts = document.cookie.split(';');
+    for (var i = 0; i < parts.length; i++) {
+      var c = parts[i].replace(/^\s+/, '');
+      if (c.indexOf(name + '=') === 0) return c.slice(name.length + 1);
+    }
+    return null;
+  }
+  function manager() { return (typeof cartManager !== 'undefined' && cartManager) ? cartManager : null; }
+  function readCart() {
+    var m = manager();
+    if (m && Array.isArray(m.cart)) return m.cart;
+    var raw = readCookie('formwiz_cart');
+    try { if (!raw) raw = localStorage.getItem('formwiz_cart'); } catch (e) {}
+    if (!raw) return [];
+    try {
+      if (raw.charAt(0) === '%') raw = decodeURIComponent(raw);
+      var cart = JSON.parse(raw);
+      return Array.isArray(cart) ? cart : [];
+    } catch (e) { return []; }
+  }
+  function writeCart(cart) {
+    document.cookie = 'formwiz_cart=' + encodeURIComponent(JSON.stringify(cart)) + ';path=/;max-age=2592000';
+    try { localStorage.setItem('formwiz_cart', JSON.stringify(cart)); } catch (e) {}
+  }
+
+  var badge = $('#fs-cart-badge');
+  function updateBadge() {
+    if (!badge) return;
+    var n = readCart().length;
+    badge.textContent = n > 99 ? '99+' : String(n);
+    badge.style.display = n > 0 ? 'inline-flex' : 'none';
+    var openBtn = $('[data-fs-cart-open]');
+    if (openBtn) openBtn.setAttribute('aria-label', n ? 'Open cart, ' + n + (n === 1 ? ' item' : ' items') : 'Open cart');
+  }
+  window.updateCartCountBadge = updateBadge;
+
+  var prices = {};
+  function price(priceId) {
+    if (!priceId) return Promise.resolve(null);
+    if (!prices[priceId]) {
+      prices[priceId] = fetch('/stripe-price/' + encodeURIComponent(priceId))
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .catch(function () { return null; });
+    }
+    return prices[priceId];
+  }
+  var money = function (cents) { return '$' + (cents / 100).toFixed(2); };
+  var titleCase = function (s) { return String(s).split(/\s+/).map(function (w) { return w.charAt(0).toUpperCase() + w.slice(1).toLowerCase(); }).join(' '); };
+
+  var drawer = $('#fs-cart');
+  var overlay = $('.fs-drawer-overlay');
+  var cartBody = $('#fs-cart-body');
+  var cartFoot = $('#fs-cart-foot');
+  var lastFocus = null;
+
+  function renderCart() {
+    if (!cartBody) return;
+    var cart = readCart();
+    if (!cart.length) {
+      cartFoot.hidden = true;
+      cartBody.innerHTML =
+        '<div class="fs-drawer__empty"><svg aria-hidden="true"><use href="#i-cart"/></svg>' +
+        '<h3>Your cart is empty</h3><p>Every form on FormStar is free to fill out and download.</p>' +
+        '<a class="fs-btn" href="/Pages/forms.html">Browse forms</a></div>';
+      return;
+    }
+    var groups = [];
+    var byKey = {};
+    cart.forEach(function (item, index) {
+      var key = item && item.portfolioId ? String(item.portfolioId) : '_';
+      if (!byKey[key]) { byKey[key] = { items: [] }; groups.push(byKey[key]); }
+      byKey[key].items.push({ item: item, index: index });
+    });
+    var total = 0;
+    var htmlOut = '';
+    var jobs = [];
+    groups.forEach(function (g, gi) {
+      var named = g.items.filter(function (e) { return e.item && e.item.formData && e.item.formData.formName; })[0];
+      var name = named ? named.item.formData.formName : (g.items[0].item.title || 'Forms');
+      htmlOut += '<section class="fs-cart-group"><h3 class="fs-cart-group__name">' + esc(name) + '</h3>';
+      g.items.forEach(function (e) {
+        var it = e.item || {};
+        var meta = [];
+        if (it.countyName) meta.push(esc(it.countyName) + (/county/i.test(it.countyName) ? '' : ' County'));
+        if (it.defendantName) meta.push('Other party: ' + esc(titleCase(it.defendantName)));
+        htmlOut += '<div class="fs-cart-line"><div class="fs-cart-line__main"><div class="fs-cart-line__title">' + esc(it.title || 'Form') + '</div>' +
+          (meta.length ? '<div class="fs-cart-line__meta">' + meta.join(' · ') + '</div>' : '') +
+          '</div><div class="fs-cart-line__price" data-price-for="' + e.index + '">…</div>' +
+          '<button class="fs-iconbtn" type="button" aria-label="Remove ' + esc(it.title || 'form') + '" data-remove="' + e.index + '"><svg aria-hidden="true"><use href="#i-trash"/></svg></button></div>';
+        jobs.push(price(it.priceId).then(function (p) {
+          var cell = cartBody.querySelector('[data-price-for="' + e.index + '"]');
+          if (p && p.unit_amount != null) { total += p.unit_amount; if (cell) cell.textContent = p.unit_amount === 0 ? 'Free' : money(p.unit_amount); }
+          else if (cell) cell.textContent = '';
+        }));
+      });
+      htmlOut += '</section>';
+    });
+    cartBody.innerHTML = htmlOut;
+    cartFoot.hidden = false;
+    $('#fs-cart-total').textContent = '…';
+    Promise.all(jobs).then(function () { $('#fs-cart-total').textContent = money(total); });
+    $$('[data-remove]', cartBody).forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var i = parseInt(btn.getAttribute('data-remove'), 10);
+        var current = readCart();
+        var it = current[i];
+        var m = manager();
+        var done = (m && it && it.cartItemId) ? Promise.resolve(m.removeFromCart(it.cartItemId)) : Promise.resolve().then(function () {
+          current.splice(i, 1);
+          writeCart(current);
+        });
+        done.then(function () { updateBadge(); renderCart(); });
+      });
+    });
+  }
+
+  function openCart() {
+    if (!drawer) return;
+    lastFocus = document.activeElement;
+    renderCart();
+    drawer.classList.add('is-open');
+    overlay.classList.add('is-open');
+    body.classList.add('fs-locked');
+    $$('[data-fs-cart-open]').forEach(function (b) { b.setAttribute('aria-expanded', 'true'); });
+    var closeBtn = $('.fs-drawer__head [data-fs-cart-close]');
+    if (closeBtn) closeBtn.focus();
+  }
+  function closeCart() {
+    if (!drawer || !drawer.classList.contains('is-open')) return;
+    drawer.classList.remove('is-open');
+    overlay.classList.remove('is-open');
+    body.classList.remove('fs-locked');
+    $$('[data-fs-cart-open]').forEach(function (b) { b.setAttribute('aria-expanded', 'false'); });
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  window.FormStar = { openCart: openCart, closeCart: closeCart, updateCartBadge: updateBadge };
+
+  $$('[data-fs-cart-open]').forEach(function (b) { b.addEventListener('click', function (e) { e.preventDefault(); openCart(); }); });
+  $$('[data-fs-cart-close]').forEach(function (b) { b.addEventListener('click', closeCart); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    closeCart();
+    if (mobile && mobile.classList.contains('is-open')) { setMenu(false); if (menuBtn) menuBtn.focus(); }
+  });
+  if (drawer) drawer.addEventListener('keydown', function (e) {
+    if (e.key !== 'Tab') return;
+    var f = $$('a[href], button:not([disabled])', drawer).filter(function (el) { return el.offsetParent !== null; });
+    if (!f.length) return;
+    if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+    else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+  });
+
+  updateBadge();
+  setInterval(updateBadge, 3000);
+  window.addEventListener('storage', updateBadge);
+  document.addEventListener('DOMContentLoaded', updateBadge);
+})();

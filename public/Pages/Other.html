@@ -2,2689 +2,424 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FormStar - Simplify Your Paperwork</title>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
-    <style>
-        html, body {
-            height: 100%;
-            margin: 0;
-            display: flex;
-            flex-direction: column;
-            font-family: 'Montserrat', sans-serif;
-            color: #333;
-            background-color: #eaf1f8;
-            zoom: 0.90;
-            min-height: 100vh;
-        }
-        body {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
-        header {
-            background-color: #2c3e50;
-            padding: 20px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            position: relative;
-        }
-        header img {
-            cursor: pointer;
-        }
-        nav {
-            position: absolute;
-            left: 50%;
-            transform: translateX(-50%);
-            display: flex;
-            gap: 38px;
-            z-index: 2;
-        }
-        nav a {
-            color: #fff;
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 1.18em;
-            letter-spacing: 0.02em;
-            padding: 2px 8px;
-            transition: color 0.2s, background 0.2s, box-shadow 0.2s;
-            border-radius: 6px;
-            display: flex;
-            align-items: center;
-        }
-        nav a:hover {
-            color: #ff7043;
-            background: rgba(255,255,255,0.08);
-            box-shadow: 0 2px 8px rgba(44,62,80,0.10);
-        }
-        .nav-chevron {
-            display: inline-block;
-            margin-left: 6px;
-            width: 14px;
-            height: 14px;
-            vertical-align: middle;
-        }
-        .nav-chevron svg {
-            display: block;
-            width: 100%;
-            height: 100%;
-        }
-        .header-actions {
-            display: flex;
-            align-items: center;
-            gap: 18px;
-            margin-left: auto;
-        }
-        .sign-in-btn {
-            background: #fff;
-            color: #222;
-            font-weight: 700;
-            font-size: 1.08em;
-            border: none;
-            border-radius: 22px;
-            padding: 8px 28px;
-            margin-left: 18px;
-            cursor: pointer;
-            box-shadow: 0 2px 8px rgba(44,62,80,0.10);
-            transition: background 0.2s, color 0.2s, box-shadow 0.2s;
-            text-decoration: none;
-            outline: none;
-        }
-        .sign-in-btn:hover {
-            background: #f4f4f4;
-            color: #2980b9;
-            box-shadow: 0 4px 16px rgba(44,62,80,0.13);
-        }
-        .btn {
-            background-color: #2980b9;
-            color: #ffffff;
-            padding: 15px 50px;
-            font-size: 1.2em;
-            text-decoration: none;
-            font-weight: bold;
-            border-radius: 5px;
-            transition: background-color 0.3s ease;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            margin: 20px auto;
-            flex-direction: column;
-        }
-        .tiny-click-here {
-            font-size: 0.8em;
-            color: #d6e6f7;
-            font-weight: 400;
-            margin-top: 2px;
-            letter-spacing: 0.5px;
-        }
-        .btn:hover {
-            background-color: #1c598a;
-        }
-        footer {
-            text-align: center;
-            padding: 20px;
-            background-color: #374656;
-            color: white;
-        }
-        .nav-dropdown-wrapper {
-            position: relative;
-            display: inline-block;
-        }
-        .dropdown-menu {
-            display: none;
-            position: absolute;
-            left: 0;
-            top: 38px;
-            background: #fff;
-            min-width: 210px;
-            box-shadow: 0 4px 24px rgba(44,62,80,0.13);
-            border-radius: 10px;
-            z-index: 10;
-            padding: 12px 0;
-            flex-direction: column;
-            gap: 0;
-        }
-        .dropdown-menu a {
-            color: #222;
-            padding: 12px 28px;
-            text-decoration: none;
-            display: block;
-            font-weight: 600;
-            font-size: 1.08em;
-            border-radius: 0;
-            transition: background 0.18s, color 0.18s;
-        }
-        .dropdown-menu a:hover {
-            background: #eaf1f8;
-            color: #2980b9;
-        }
-        .nav-dropdown-wrapper.open .dropdown-menu {
-            display: flex;
-            animation: dropdownFadeIn 0.22s cubic-bezier(0.4,0,0.2,1);
-        }
-        @keyframes dropdownFadeIn {
-            from { opacity: 0; transform: translateY(-10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .forms-chevron {
-            transition: transform 0.28s cubic-bezier(0.4,0,0.2,1);
-        }
-        .nav-dropdown-wrapper.open .forms-chevron {
-            transform: rotate(-90deg);
-        }
-        .desktop-nav {
-            display: flex;
-        }
-        /* Mobile Menu Toggle (Hamburger Button) */
-        .mobile-menu-toggle {
-            display: none;
-            flex-direction: column;
-            justify-content: space-around;
-            width: 30px;
-            height: 30px;
-            background: transparent;
-            border: none;
-            cursor: pointer;
-            padding: 0;
-            z-index: 1001;
-            position: absolute;
-            left: 15px;
-            top: 50%;
-            transform: translateY(-50%);
-        }
-        .mobile-menu-toggle span {
-            width: 25px;
-            height: 3px;
-            background: #fff;
-            border-radius: 3px;
-            transition: all 0.3s ease;
-            transform-origin: 1px;
-        }
-        .mobile-menu-toggle.active span:first-child {
-            transform: rotate(45deg);
-        }
-        .mobile-menu-toggle.active span:nth-child(2) {
-            opacity: 0;
-        }
-        .mobile-menu-toggle.active span:last-child {
-            transform: rotate(-45deg);
-        }
-        /* Mobile Navigation Menu */
-        .mobile-nav {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: -100%;
-            width: 85%;
-            max-width: 300px;
-            height: 100vh;
-            background: #2c3e50;
-            flex-direction: column;
-            gap: 0;
-            padding: 140px 20px 20px 20px !important;
-            transition: left 0.3s ease;
-            z-index: 1000;
-            box-shadow: 2px 0 10px rgba(0,0,0,0.3);
-            overflow-y: auto;
-            -webkit-overflow-scrolling: touch;
-        }
-        .mobile-nav.active {
-            left: 0 !important;
-            display: flex !important;
-        }
-        .mobile-nav a {
-            color: #fff !important;
-            text-decoration: none;
-            padding: 12px 0 12px 25px;
-            border-bottom: 1px solid #34495e;
-            font-size: 1.1em;
-            font-weight: 600;
-            line-height: 1.1;
-            min-height: 50px;
-            display: flex;
-            align-items: center;
-            margin-top: 0 !important;
-        }
-        .mobile-nav-section {
-            border-bottom: 1px solid #34495e;
-        }
-        .mobile-nav-toggle {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            color: #fff;
-            text-decoration: none;
-            padding: 15px 0;
-            padding-left: 25px;
-            font-size: 1.1em;
-            font-weight: 600;
-            cursor: pointer;
-        }
-        .mobile-nav-submenu {
-            display: none;
-            padding-left: 20px;
-        }
-        .mobile-nav-submenu.active {
-            display: block;
-        }
-        .mobile-nav-submenu a {
-            padding: 10px 0 10px 45px;
-            font-size: 1em;
-            border-bottom: 1px solid #34495e;
-            line-height: 1.1;
-            min-height: 45px;
-            display: flex;
-            align-items: center;
-        }
-        .mobile-nav-submenu a:first-child {
-            border-top: 1px solid #34495e;
-            margin-top: 0px;
-            padding-top: 30px;
-            padding-bottom: 0;
-        }
-        .mobile-nav-logout,
-        .mobile-nav-logout a,
-        #mobile-logout-btn {
-            color: #ff7043 !important;
-            font-weight: 700 !important;
-        }
-
-        /* Cart side menu mobile width override (keep drawer narrower on phones) */
-        @media (max-width: 768px) {
-            .cart-side-menu {
-                width: 90% !important;
-                max-width: 380px !important;
-                right: -90% !important;
-            }
-            .cart-side-menu.active {
-                right: 0 !important;
-            }
-        }
-        .mobile-nav-toggle span {
-            transition: transform 0.3s ease;
-        }
-        .mobile-nav-toggle.active span {
-            transform: rotate(180deg);
-        }
-        /* Cart Icon Styles */
-        #cart-icon-link .cart-circle {
-            width: 54px !important;
-            height: 54px !important;
-            background: #2980b9;
-            border-radius: 50%;
-            box-shadow: 0 2px 8px rgba(44,62,80,0.10);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-        }
-        #cart-icon {
-            width: 32px !important;
-            height: 32px !important;
-            display: block;
-        }
-        @media (max-width: 768px) {
-            /* Show mobile menu toggle */
-            .mobile-menu-toggle {
-                display: flex !important;
-                position: absolute !important;
-                left: 15px !important;
-                top: 50% !important;
-                transform: translateY(-50%) !important;
-                z-index: 1001 !important;
-            }
-            /* Hide desktop nav */
-            .desktop-nav {
-                display: none !important;
-            }
-            /* Show mobile nav structure */
-            .mobile-nav {
-                display: flex;
-            }
-            /* Typography adjustments */
-            html {
-                font-size: 14px !important;
-            }
-            body {
-                overflow-x: hidden;
-            }
-            /* Header mobile optimization */
-            header {
-                padding: 16px 15px !important;
-                min-height: 80px;
-                flex-wrap: wrap;
-                gap: 12px;
-                box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-                position: relative;
-            }
-            header img {
-                width: 119px;
-                height: 73px;
-                position: absolute;
-                left: 50%;
-                transform: translateX(-50%);
-            }
-            /* Header actions mobile */
-            .header-actions {
-                gap: 10px;
-                margin-left: auto;
-                margin-right: 15px;
-            }
-            .sign-in-btn {
-                font-size: 0.9em;
-                padding: 6px 20px;
-                margin-left: 0;
-            }
-            #logout-btn {
-                display: none !important;
-            }
-            #cart-icon-link .cart-circle {
-                width: 55px !important;
-                height: 55px !important;
-            }
-            #cart-icon {
-                width: 30px !important;
-                height: 30px !important;
-            }
-            /* Footer mobile - hide navigation column */
-            .pro-footer-col.nav-col {
-                display: none !important;
-            }
-            /* Footer mobile - reduce spacing */
-            .pro-footer {
-                gap: 20px !important;
-                padding: 30px 20px 15px 20px !important;
-            }
-            .pro-footer-col.address-col {
-                padding-right: 0 !important;
-            }
-            .pro-footer-col.company-col {
-                padding-left: 20px !important;
-            }
-            .pro-footer-contact {
-                display: flex;
-                flex-direction: column;
-                gap: 8px;
-            }
-            .pro-footer-contact a {
-                margin-right: 0;
-            }
-            html, body {
-                margin-bottom: 0 !important;
-                padding-bottom: 0 !important;
-            }
-            footer {
-                padding-bottom: 30px !important;
-                margin-bottom: 0 !important;
-            }
-            
-            /* Banner/Hero section mobile - "Find the Right Form" */
-            main > section:first-child {
-                margin: 0 20px 24px 20px !important;
-                padding: 25px 20px !important;
-                max-width: calc(100% - 40px) !important;
-                width: calc(100% - 40px) !important;
-                box-sizing: border-box !important;
-                border-radius: 20px !important;
-            }
-            main > section:first-child > div {
-                flex-direction: column !important;
-                gap: 20px !important;
-                width: 100% !important;
-            }
-            main > section:first-child img {
-                width: 100% !important;
-                max-width: 100% !important;
-                margin: 0 auto !important;
-            }
-            main > section:first-child h1 {
-                font-size: 1.8em !important;
-                text-align: center !important;
-                margin-bottom: 12px !important;
-            }
-            main > section:first-child p {
-                font-size: 1.1em !important;
-                text-align: center !important;
-                margin-bottom: 0 !important;
-            }
-            
-            /* Main forms wrapper mobile - add side margins */
-            .main-forms-wrapper {
-                margin: 8px auto 32px auto !important;
-                gap: 32px !important;
-                padding: 0 15px !important;
-                box-sizing: border-box !important;
-                width: 100% !important;
-            }
-            
-            /* Available Forms section mobile - match forms.html */
-            .forms-card {
-                padding: 24px 20px 20px 20px !important;
-                margin: 0 auto !important;
-                border-radius: 18px !important;
-                box-sizing: border-box !important;
-                width: 100% !important;
-                max-width: 100% !important;
-            }
-            .forms-card h1 {
-                font-size: 1.6em !important;
-            }
-            .forms-card .subtitle {
-                font-size: 0.95em !important;
-                margin-bottom: 20px !important;
-            }
-            
-            /* Forms list mobile - Available Forms 2x2 grid - match forms.html */
-            #available-forms-list {
-                display: grid !important;
-                grid-template-columns: repeat(2, 1fr) !important;
-                column-gap: 40px !important;
-                row-gap: 32px !important;
-                gap: 32px 40px !important;
-                justify-items: center !important;
-                max-width: 500px !important;
-                margin: 0 auto !important;
-                padding: 0 20px !important;
-                flex-direction: unset !important;
-                flex-wrap: unset !important;
-            }
-            #available-forms-list li {
-                width: auto !important;
-                max-width: 200px !important;
-                min-width: 160px !important;
-                padding: 24px 18px 18px 18px !important;
-                box-shadow: 0 4px 16px rgba(44,62,80,0.15) !important;
-                border: 1px solid rgba(44,62,80,0.08) !important;
-            }
-            /* Center the last item if it's odd (spans both columns and centers) */
-            #available-forms-list li:last-child:nth-child(odd) {
-                grid-column: 1 / -1 !important;
-                justify-self: center !important;
-                max-width: 200px !important;
-            }
-            
-            /* Available forms search mobile */
-            #available-forms-search {
-                width: 80% !important;
-                max-width: 320px !important;
-                padding: 14px !important;
-                font-size: 1em !important;
-                margin: 0 auto 12px auto !important;
-                display: block !important;
-            }
-            #available-forms-zip {
-                width: 80% !important;
-                max-width: 176px !important;
-                padding: 14px !important;
-                font-size: 1em !important;
-                margin: 0 auto 18px auto !important;
-                display: block !important;
-            }
-            
-            /* Pagination mobile */
-            .forms-pagination {
-                gap: 24px !important;
-                margin-top: 28px !important;
-            }
-            .circle-arrow-btn {
-                width: 44px !important;
-                height: 44px !important;
-            }
-            .circle-arrow-btn svg {
-                width: 24px !important;
-                height: 24px !important;
-            }
-            
-            .form-action-button {
-                padding: 8px 20px !important;
-                font-size: 0.95em !important;
-                max-width: 140px !important;
-            }
-        }
-        
-        /* Very small screens - match forms.html */
-        @media (max-width: 480px) {
-            .forms-card h1 {
-                font-size: 1.4em !important;
-            }
-            .forms-card .subtitle {
-                font-size: 0.9em !important;
-            }
-            
-            /* Available Forms small mobile - keep 2x2 like forms.html */
-            #available-forms-list {
-                column-gap: 32px !important;
-                row-gap: 28px !important;
-                gap: 28px 32px !important;
-                padding: 0 15px !important;
-            }
-            #available-forms-list li {
-                max-width: 100% !important;
-                min-width: 140px !important;
-                padding: 20px 14px 16px 14px !important;
-                box-shadow: 0 4px 16px rgba(44,62,80,0.15) !important;
-                border: 1px solid rgba(44,62,80,0.08) !important;
-            }
-            /* Center the last item if it's odd on very small screens */
-            #available-forms-list li:last-child:nth-child(odd) {
-                grid-column: 1 / -1 !important;
-                justify-self: center !important;
-                max-width: 100% !important;
-            }
-            
-            /* Adjust hero section for very small screens */
-            main > section:first-child {
-                margin: 0 15px 20px 15px !important;
-                padding: 20px 15px !important;
-                width: calc(100% - 30px) !important;
-            }
-            main > section:first-child h1 {
-                font-size: 1.5em !important;
-            }
-            main > section:first-child p {
-                font-size: 1em !important;
-            }
-        }
-        
-        .pro-footer {
-            background: #2c3e50 !important;
-            color: #f3f7f8 !important;
-            display: flex !important;
-            justify-content: center !important;
-            align-items: flex-start !important;
-            gap: 60px !important;
-            padding: 48px 10vw 20px 10vw !important;
-            border-top: 2px solid #2c3e50 !important;
-            font-family: 'Montserrat', sans-serif !important;
-            font-size: 1.18em !important;
-            margin-top: 0 !important;
-            flex-direction: row !important;
-        }
-        .pro-footer-col {
-            flex: 1 1 320px;
-            min-width: 220px;
-            max-width: 420px;
-            display: flex;
-            flex-direction: column;
-            gap: 18px;
-        }
-        .address-col {
-            border-right: 1.5px solid #2c7a7d !important;
-            padding-right: 48px !important;
-            align-items: flex-start;
-        }
-        .nav-col {
-            align-items: flex-start;
-            padding-left: 32px !important;
-            padding-right: 32px !important;
-            border-right: 1.5px solid #2c7a7d !important;
-        }
-        .company-col {
-            align-items: flex-start;
-            padding-left: 48px !important;
-        }
-        .pro-footer-title {
-            font-weight: 700;
-            font-size: 1.25em;
-            margin-bottom: 6px;
-            color: #fff;
-            letter-spacing: 0.02em;
-        }
-        .company-title {
-            margin-top: 8px;
-            margin-bottom: 0;
-        }
-        .pro-footer-contact a {
-            color: #b6e2e6;
-            text-decoration: underline;
-            font-weight: 500;
-            margin-right: 18px;
-            transition: color 0.2s;
-        }
-        .pro-footer-contact a:hover, .pro-footer-col.nav-col a:hover {
-            color: #ff7043;
-        }
-        .pro-footer-logo {
-            margin-bottom: 8px;
-        }
-        .pro-footer-desc {
-            color: #e0e6ea;
-            font-size: 1em;
-            margin-top: 0;
-            line-height: 1.5;
-        }
-        .pro-footer-col.nav-col a {
-            color: #b6e2e6;
-            text-decoration: none;
-            font-weight: 500;
-            margin-bottom: 6px;
-            transition: color 0.2s;
-            font-size: 1em;
-        }
-        .pro-footer-col.nav-col a:not(:last-child) {
-            margin-bottom: 8px;
-        }
-        @media (max-width: 900px) {
-            .pro-footer {
-                flex-direction: column;
-                gap: 32px;
-                padding: 32px 4vw 18px 4vw;
-            }
-            .address-col, .company-col, .nav-col {
-                border: none;
-                padding: 0;
-                min-width: unset;
-                max-width: unset;
-            }
-            .company-col, .nav-col {
-                align-items: flex-start;
-            }
-        }
-        .pro-footer, footer {
-            flex-shrink: 0;
-        }
-        .freeform-card {
-            background: #fff;
-            border-radius: 18px;
-            box-shadow: 0 2px 12px rgba(44,62,80,0.08);
-            padding: 32px 28px 28px 28px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-            transition: box-shadow 0.22s cubic-bezier(0.4,0,0.2,1), transform 0.22s cubic-bezier(0.4,0,0.2,1);
-            cursor: pointer;
-        }
-        .freeform-card:hover {
-            box-shadow: 0 8px 32px rgba(44,62,80,0.18);
-            transform: translateY(-6px) scale(1.035);
-            border: 1.5px solid #2980b9;
-        }
-        .freeform-card img {
-            transition: transform 0.22s cubic-bezier(0.4,0,0.2,1);
-        }
-        .freeform-card:hover img {
-            transform: scale(1.08) rotate(-2deg);
-        }
-        .freeform-card .btn {
-            transition: background 0.18s, color 0.18s, box-shadow 0.18s;
-        }
-        .freeform-card:hover .btn {
-            background: #1c598a;
-            color: #fff;
-            box-shadow: 0 2px 12px rgba(44,62,80,0.13);
-        }
-        /* --- Add/override styles for forms-section, forms-list, and form-action-button to match forms.html --- */
-        .forms-section {
-            border: 4px solid lightblue;
-            border-radius: 10px;
-            padding: 20px;
-            margin: 20px auto;
-            padding-left: 200px;
-            padding-right: 200px;
-            max-width: 780px;
-            background: #fff;
-        }
-        .forms-list {
-            list-style: none;
-            padding: 0;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 20px;
-        }
-        .forms-list li {
-            margin: 10px;
-            width: 220px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            border: 2px solid #2980b9;
-            border-radius: 5px;
-            background-color: #EBE7D9;
-            transition: all 0.3s ease;
-            box-sizing: border-box;
-            padding: 15px;
-            padding-top: 25px;
-            padding-left: 20px;
-            padding-right: 20px;
-            text-align: center;
-            position: relative;
-        }
-        .forms-list li:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-        }
-        .forms-list li a {
-            color: #2980b9;
-            text-decoration: none;
-            font-weight: bold;
-            width: 100%;
-            margin-bottom: 10px;
-            font-size: 0.95em;
-        }
-        .form-action-button {
-            background-color: #2980b9;
-            color: #ffffff;
-            border: none;
-            padding: 5px 10px;
-            cursor: pointer;
-            border-radius: 3px;
-            width: 100px;
-            margin-top: 10px;
-            font-weight: 500;
-            transition: background-color 0.3s ease;
-        }
-        .form-action-button:hover {
-            background-color: #1c598a;
-        }
-
-        :root {
-            --primary-color: #2980b9;
-            --hover-color: #1c598a;
-            --background-color: #f8f9fa;
-            --text-color: #2c3e50;
-            --header-color: #2c3e50;
-            --error-color: #e74c3c;
-        }
-
-        html, body {
-            height: 100%;
-            margin: 0;
-            display: flex;
-            flex-direction: column;
-            font-family: 'Montserrat', sans-serif;
-            color: #333;
-            background-color: #eaf1f8;
-            zoom: 0.90;
-            min-height: 100vh;
-        }
-        body {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
-        header {
-            background-color: #2c3e50;
-            padding: 20px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            position: relative;
-        }
-        header img {
-            cursor: pointer;
-        }
-        nav {
-            position: absolute;
-            left: 50%;
-            transform: translateX(-50%);
-            display: flex;
-            gap: 38px;
-            z-index: 2;
-        }
-        nav a {
-            color: #fff;
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 1.18em;
-            letter-spacing: 0.02em;
-            padding: 2px 8px;
-            transition: color 0.2s, background 0.2s, box-shadow 0.2s;
-            border-radius: 6px;
-            display: flex;
-            align-items: center;
-        }
-        nav a:hover {
-            color: #ff7043;
-            background: rgba(255,255,255,0.08);
-            box-shadow: 0 2px 8px rgba(44,62,80,0.10);
-        }
-        .nav-chevron {
-            display: inline-block;
-            margin-left: 6px;
-            width: 14px;
-            height: 14px;
-            vertical-align: middle;
-        }
-        .nav-chevron svg {
-            display: block;
-            width: 100%;
-            height: 100%;
-        }
-        .header-actions {
-            display: flex;
-            align-items: center;
-            gap: 18px;
-            margin-left: auto;
-        }
-        .sign-in-btn {
-            background: #fff;
-            color: #222;
-            font-weight: 700;
-            font-size: 1.08em;
-            border: none;
-            border-radius: 22px;
-            padding: 8px 28px;
-            margin-left: 18px;
-            cursor: pointer;
-            box-shadow: 0 2px 8px rgba(44,62,80,0.10);
-            transition: background 0.2s, color 0.2s, box-shadow 0.2s;
-            text-decoration: none;
-            outline: none;
-        }
-        .sign-in-btn:hover {
-            background: #f4f4f4;
-            color: #2980b9;
-            box-shadow: 0 4px 16px rgba(44,62,80,0.13);
-        }
-        .nav-dropdown-wrapper {
-            position: relative;
-            display: inline-block;
-        }
-        .dropdown-menu {
-            display: none;
-            position: absolute;
-            left: 0;
-            top: 38px;
-            background: #fff;
-            min-width: 210px;
-            box-shadow: 0 4px 24px rgba(44,62,80,0.13);
-            border-radius: 10px;
-            z-index: 10;
-            padding: 12px 0;
-            flex-direction: column;
-            gap: 0;
-        }
-        .dropdown-menu a {
-            color: #222;
-            padding: 12px 28px;
-            text-decoration: none;
-            display: block;
-            font-weight: 600;
-            font-size: 1.08em;
-            border-radius: 0;
-            transition: background 0.18s, color 0.18s;
-        }
-        .dropdown-menu a:hover {
-            background: #eaf1f8;
-            color: #2980b9;
-        }
-        .nav-dropdown-wrapper.open .dropdown-menu {
-            display: flex;
-            animation: dropdownFadeIn 0.22s cubic-bezier(0.4,0,0.2,1);
-        }
-        @keyframes dropdownFadeIn {
-            from { opacity: 0; transform: translateY(-10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .forms-chevron {
-            transition: transform 0.28s cubic-bezier(0.4,0,0.2,1);
-        }
-        .nav-dropdown-wrapper.open .forms-chevron {
-            transform: rotate(-90deg);
-        }
-        @media (max-width: 768px) {
-            header {
-                flex-direction: column;
-                padding: 10px;
-            }
-            nav {
-                position: static;
-                transform: none;
-                margin-top: 10px;
-            }
-        }
-        main {
-            flex: 1 0 auto;
-        }
-        .pro-footer, footer {
-            flex-shrink: 0;
-        }
-        .user-info {
-            position: absolute;
-            right: 70px;
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-
-        .welcome-message {
-            color: #ffffff;
-            font-weight: 500;
-            font-size: 1.5em;
-        }
-
-        .settings-button {
-            background-color: var(--primary-color);
-            color: #ffffff;
-            border: none;
-            padding: 8px 15px;
-            border-radius: 5px;
-            cursor: pointer;
-            transition: background-color 0.3s ease;
-            font-weight: 600;
-        }
-
-        .settings-button:hover {
-            background-color: var(--hover-color);
-        }
-
-        .logout-button {
-            background-color: var(--error-color);
-            color: #ffffff;
-            border: none;
-            padding: 10px 15px;
-            cursor: pointer;
-            border-radius: 5px;
-            font-weight: 600;
-            transition: background-color 0.3s ease;
-            width: 100px;
-        }
-
-        .logout-button:hover {
-            background-color: #c0392b;
-        }
-
-        section {
-            padding: 30px;
-            text-align: center;
-            flex: 1;
-        }
-
-        section h1 {
-            color: var(--primary-color);
-            margin-bottom: 30px;
-        }
-
-        .forms-section {
-            border: 4px solid lightblue;
-            border-radius: 10px;
-            padding: 20px;
-            margin: 20px auto;
-            padding-left: 200px;
-            padding-right: 200px;
-       
-            max-width: 780px;
-            
-        }
-
-        .forms-list {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 28px;
-            list-style: none;
-            padding: 0;
-            margin: 0;
-            justify-items: center;
-        }
-
-        .forms-list li {
-            background: #ffffff;
-            border-radius: 14px;
-            box-shadow: 0 4px 20px rgba(44,62,80,0.15);
-            padding: 28px 22px 22px 22px;
-            min-width: 220px;
-            max-width: 340px;
-            width: 100%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            transition: box-shadow 0.2s, background 0.2s, border-color 0.2s;
-            border: 2px solid #b3e0ff;
-            position: relative;
-        }
-
-        .forms-list li:hover {
-            background: #f0f7ff;
-            box-shadow: 0 6px 24px rgba(44,62,80,0.20);
-            border-color: #2980b9;
-            transform: translateY(-2px) scale(1.03);
-        }
-
-        .forms-list li a {
-            color: #2980b9;
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 1.1em;
-            margin-bottom: 12px;
-            width: 100%;
-            text-align: center;
-        }
-
-        .remove-button {
-            background-color: var(--error-color);
-            color: #ffffff;
-            border: none;
-            padding: 5px 10px;
-            cursor: pointer;
-            border-radius: 3px;
-            width: 100px;
-            margin-top: 10px;
-            font-weight: 500;
-            transition: background-color 0.3s ease;
-        }
-
-        .remove-button:hover {
-            background-color: #c0392b;
-        }
-
-        .no-forms-message {
-            color: #7f8c8d;
-            font-size: 18px;
-            margin-top: 20px;
-        }
-
-        /* Modal Styles */
-        .modal {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0,0,0,0.5);
-            z-index: 1000;
-            overflow: auto;
-        }
-
-        .modal-content {
-            background-color: white;
-            margin: 5% auto;
-            padding: 30px;
-            width: 90%;
-            max-width: 600px;
-            border-radius: 10px;
-            position: relative;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
-        }
-
-        .close-modal {
-            position: absolute;
-            right: 20px;
-            top: 15px;
-            font-size: 28px;
-            cursor: pointer;
-            color: #7f8c8d;
-            transition: color 0.3s ease;
-        }
-
-        .close-modal:hover {
-            color: var(--error-color);
-        }
-
-        /* Form Styles */
-        .form-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 20px;
-        }
-
-        .form-group {
-            margin-bottom: 20px;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: 600;
-            font-size: 0.9em;
-            color: #4a5568;
-            text-align: left;
-        }
-
-        .form-group input, 
-        .form-group select {
-            width: 100%;
-            padding: 12px;
-            border: 2px solid #e2e8f0;
-            border-radius: 6px;
-            font-size: 1em;
-            transition: border-color 0.3s ease;
-            box-sizing: border-box;
-        }
-
-        .form-group input:focus, 
-        .form-group select:focus {
-            outline: none;
-            border-color: var(--primary-color);
-            box-shadow: 0 0 0 3px rgba(41, 128, 185, 0.1);
-        }
-
-        .btn {
-            width: 100%;
-            padding: 14px;
-            background-color: var(--primary-color);
-            color: white;
-            border: none;
-            border-radius: 6px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background-color 0.3s ease;
-            font-size: 1em;
-            margin-top: 10px;
-        }
-
-        .btn:hover {
-            background-color: var(--hover-color);
-        }
-
-        .address-row {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 15px;
-        }
-
-        .city-state-zip {
-            display: grid;
-            grid-template-columns: 2fr 1fr 1fr;
-            gap: 15px;
-        }
-
-        .error-message {
-            color: var(--error-color);
-            margin-top: 10px;
-            text-align: center;
-            font-size: 0.9em;
-            font-weight: 500;
-        }
-
-        /* New styles for form checkboxes and buttons */
-        .form-checkbox {
-            position: absolute;
-            top: 5px;
-            left: 3px;
-            width: 15px;
-            height: 15px;
-            cursor: pointer;
-            z-index: 1;
-            margin-bottom: 5px;
-        }
-
-        .form-action-button {
-            background-color: var(--primary-color);
-            color: #ffffff;
-            border: none;
-            padding: 5px 10px;
-            cursor: pointer;
-            border-radius: 3px;
-            width: 100px;
-            margin-top: 10px;
-            font-weight: 500;
-            transition: background-color 0.3s ease;
-        }
-
-        .form-action-button:hover {
-            background-color: var(--hover-color);
-        }
-
-        #remove-selected-button {
-            background-color: var(--error-color);
-            color: #ffffff;
-            border: none;
-            padding: 8px 15px;
-            cursor: pointer;
-            border-radius: 5px;
-            font-weight: 600;
-            margin-top: 20px;
-            transition: background-color 0.3s ease;
-            display: none;
-            width:100%;
-            height:40px;
-        }
-
-        #remove-selected-button:hover {
-            background-color: #c0392b;
-        }
-
-        .main-forms-wrapper {
-            max-width: 1200px;
-            margin: 48px auto 48px auto;
-            display: flex;
-            flex-direction: column;
-            gap: 48px;
-            align-items: center;
-        }
-
-        .forms-card {
-            background: #fff;
-            border-radius: 24px;
-            box-shadow: 0 4px 32px rgba(44,62,80,0.10);
-            padding: 40px 38px 32px 38px;
-            width: 100%;
-            max-width: 800px;
-            margin: 0 auto;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        .forms-card h1 {
-            color: #2c3e50;
-            font-size: 2.2em;
-            font-family: 'Montserrat', serif;
-            font-weight: 700;
-            margin-bottom: 10px;
-        }
-
-        .forms-card .subtitle {
-            color: #555;
-            font-size: 1.1em;
-            margin-bottom: 28px;
-            text-align: center;
-        }
-
-        .forms-list {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 28px;
-            justify-items: center;
-        }
-
-        .forms-list li {
-            background: #ffffff;
-            border-radius: 14px;
-            box-shadow: 0 4px 20px rgba(44,62,80,0.15);
-            border: 2px solid #b3e0ff;
-            padding: 28px 22px 22px 22px;
-            min-width: 220px;
-            max-width: 340px;
-            width: 100%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            transition: box-shadow 0.2s, background 0.2s, border-color 0.2s;
-            position: relative;
-        }
-
-        .forms-list li:hover {
-            background: #f0f7ff;
-            box-shadow: 0 6px 24px rgba(44,62,80,0.20);
-            border-color: #2980b9;
-            transform: translateY(-2px) scale(1.03);
-        }
-
-        .forms-list li a {
-            color: #2980b9;
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 1.1em;
-            margin-bottom: 12px;
-            width: 100%;
-            text-align: center;
-        }
-
-        .remove-button, .form-action-button, .logout-button {
-            background-color: #2980b9;
-            color: #fff;
-            border: none;
-            border-radius: 7px;
-            padding: 10px 0;
-            width: 100%;
-            font-size: 1em;
-            font-weight: 700;
-            cursor: pointer;
-            margin-top: 10px;
-            box-shadow: 0 2px 8px rgba(44,62,80,0.08);
-            transition: background 0.2s;
-        }
-
-        .remove-button:hover, .form-action-button:hover, .logout-button:hover {
-            background-color: #1c598a;
-        }
-
-        .no-forms-message {
-            color: #7f8c8d;
-            font-size: 1.1em;
-            margin-top: 18px;
-            text-align: center;
-            background: #eaf6ff;
-            border: 2px solid #b3e0ff;
-            border-radius: 16px;
-            padding: 18px 24px;
-            display: inline-block;
-            box-shadow: 0 2px 8px rgba(44,62,80,0.04);
-        }
-
-        @media (max-width: 1100px) {
-            .forms-list {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-        @media (max-width: 700px) {
-            .forms-list {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        #portfolio-welcome-message {
-            font-size: 2em;
-            font-weight: 700;
-            color: var(--text-color);
-        }
-
-        #portfolio-section {
-            display: none;
-        }
-
-        .pro-footer {
-            background: #2c3e50;
-            color: #f3f7f8;
-            display: flex;
-            justify-content: center;
-            align-items: flex-start;
-            gap: 60px;
-            padding: 48px 10vw 32px 10vw;
-            border-top: 2px solid #2c3e50;
-            font-family: 'Montserrat', sans-serif;
-            font-size: 1.18em;
-            margin-top: 0;
-        }
-        .pro-footer-col {
-            flex: 1 1 320px;
-            min-width: 220px;
-            max-width: 420px;
-            display: flex;
-            flex-direction: column;
-            gap: 18px;
-        }
-        .address-col {
-            border-right: 1.5px solid #2c7a7d;
-            padding-right: 48px;
-            align-items: flex-start;
-        }
-        .nav-col {
-            align-items: flex-start;
-            padding-left: 32px;
-            padding-right: 32px;
-            border-right: 1.5px solid #2c7a7d;
-        }
-        .company-col {
-            align-items: flex-start;
-            padding-left: 48px;
-        }
-        .pro-footer-title {
-            font-weight: 700;
-            font-size: 1.25em;
-            margin-bottom: 6px;
-            color: #fff;
-            letter-spacing: 0.02em;
-        }
-        .company-title {
-            margin-top: 8px;
-            margin-bottom: 0;
-        }
-        .pro-footer-contact a {
-            color: #b6e2e6;
-            text-decoration: underline;
-            font-weight: 500;
-            margin-right: 18px;
-            transition: color 0.2s;
-        }
-        .pro-footer-contact a:hover, .pro-footer-col.nav-col a:hover {
-            color: #ff7043;
-        }
-        .pro-footer-logo {
-            margin-bottom: 8px;
-        }
-        .pro-footer-desc {
-            color: #e0e6ea;
-            font-size: 1em;
-            margin-top: 0;
-            line-height: 1.5;
-        }
-        .pro-footer-col.nav-col a {
-            color: #b6e2e6;
-            text-decoration: none;
-            font-weight: 500;
-            margin-bottom: 6px;
-            transition: color 0.2s;
-            font-size: 1em;
-        }
-        .pro-footer-col.nav-col a:not(:last-child) {
-            margin-bottom: 8px;
-        }
-        @media (max-width: 900px) {
-            .pro-footer {
-                flex-direction: column;
-                gap: 32px;
-                padding: 32px 4vw 18px 4vw;
-            }
-            .address-col, .company-col, .nav-col {
-                border: none;
-                padding: 0;
-                min-width: unset;
-                max-width: unset;
-            }
-            .company-col, .nav-col {
-                align-items: flex-start;
-            }
-        }
-        footer {
-            text-align: center;
-            padding: 20px;
-            background-color: #374656;
-            color: white;
-        }
-        .user-actions-row {
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            gap: 14px;
-            margin-bottom: 18px;
-            width: 100%;
-            max-width: 320px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-        .settings-button, .logout-button {
-            height: 44px !important;
-            min-width: 120px;
-            max-width: 320px;
-            width: 100%;
-            margin: 0;
-            font-size: 1em;
-            border-radius: 7px;
-            box-shadow: 0 2px 8px rgba(44,62,80,0.08);
-        }
-        .forms-pagination {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 32px;
-            margin-top: 38px;
-        }
-        .circle-arrow-btn {
-            width: 48px;
-            height: 48px;
-            border-radius: 50%;
-            background: #2980b9;
-            border: none;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 2px 8px rgba(44,62,80,0.10);
-            cursor: pointer;
-            transition: background 0.18s, box-shadow 0.18s, transform 0.18s;
-            outline: none;
-            position: relative;
-        }
-        .circle-arrow-btn:disabled {
-            background: #b3cbe6;
-            cursor: not-allowed;
-            box-shadow: none;
-        }
-        .circle-arrow-btn svg {
-            width: 28px;
-            height: 28px;
-            display: block;
-        }
-        .forms-list {
-            transition: opacity 0.35s cubic-bezier(0.4,0,0.2,1), transform 0.35s cubic-bezier(0.4,0,0.2,1);
-        }
-        .forms-list.fade-out {
-            opacity: 0;
-            transform: translateX(-30px);
-        }
-        .forms-list.fade-in {
-            opacity: 1;
-            transform: translateX(0);
-        }
-        .cart-signup-btn:hover {
-            background: #1c598a;
-        }
-        @media (max-width: 480px) {
-            .cart-side-menu {
-                width: 100%;
-                right: -100%;
-            }
-            .cart-content {
-                padding: 20px;
-            }
-            .cart-message {
-                font-size: 1.1em;
-            }
-        }
-        #cart-icon-link .cart-circle {
-            width: 54px !important;
-            height: 54px !important;
-            background: #2980b9;
-            border-radius: 50%;
-            box-shadow: 0 2px 8px rgba(44,62,80,0.10);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-        }
-        #cart-icon {
-            width: 32px !important;
-            height: 32px !important;
-            display: block;
-        }
-
-        .cart-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.5);
-            z-index: 9999;
-            opacity: 0;
-            visibility: hidden;
-            transition: opacity 0.3s ease, visibility 0.3s ease;
-        }
-        .cart-overlay.active {
-            opacity: 1;
-            visibility: visible;
-        }
-        .cart-side-menu {
-            position: fixed;
-            top: 0;
-            right: -400px;
-            width: 400px;
-            height: 100%;
-            background: #fff;
-            box-shadow: -4px 0 20px rgba(0, 0, 0, 0.15);
-            z-index: 10000;
-            transition: right 0.3s ease;
-            display: flex;
-            flex-direction: column;
-        }
-        .cart-side-menu.active {
-            right: 0;
-        }
-        .cart-header {
-            background: #2c3e50;
-            color: #fff;
-            padding: 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .cart-header h2 {
-            margin: 0;
-            font-size: 1.5em;
-            font-weight: 700;
-        }
-        .cart-close-btn {
-            background: none;
-            border: none;
-            color: #fff;
-            font-size: 1.5em;
-            cursor: pointer;
-            padding: 0;
-            width: 30px;
-            height: 30px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 50%;
-            transition: background 0.2s;
-        }
-        .cart-close-btn:hover {
-            background: rgba(255, 255, 255, 0.1);
-        }
-        .cart-content {
-            flex: 1;
-            padding: 30px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-        }
-        .cart-icon-large {
-            font-size: 4em;
-            margin-bottom: 32px;
-            color: #bdc3c7;
-        }
-        .cart-items-list {
-            width: 100%;
-            max-width: 320px;
-            margin: 0 auto 18px auto;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 18px;
-        }
-        .cart-item {
-            background: #f8faff;
-            border-radius: 18px;
-            box-shadow: 0 2px 12px rgba(44,62,80,0.08);
-            padding: 18px 18px 14px 18px;
-            width: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 0;
-            transition: box-shadow 0.18s, background 0.18s;
-        }
-        .cart-item-info {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            gap: 2px;
-            align-items: flex-start;
-        }
-        .cart-item-title {
-            font-weight: 700;
-            color: #22334a;
-            font-size: 1.13em;
-            margin-bottom: 2px;
-        }
-        .cart-item-price {
-            color: #38d39f;
-            font-weight: 700;
-            font-size: 1.08em;
-        }
-        .remove-item {
-            background: #ff5a5f;
-            color: #fff;
-            border: none;
-            padding: 7px 13px 7px 11px;
-            border-radius: 50px;
-            cursor: pointer;
-            font-size: 1em;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            transition: background 0.18s, box-shadow 0.18s;
-            box-shadow: 0 2px 8px rgba(255,90,95,0.10);
-        }
-        .remove-item:hover {
-            background: #d32f2f;
-        }
-        .remove-item svg {
-            margin-right: 4px;
-        }
-        .cart-summary {
-            margin-top: 18px;
-            background: linear-gradient(90deg, #38d39f 0%, #4f8cff 100%);
-            color: #fff;
-            border-radius: 16px;
-            box-shadow: 0 2px 8px rgba(44,62,80,0.10);
-            padding: 24px 0 16px 0;
-            text-align: center;
-            width: 100%;
-            max-width: 320px;
-        }
-        .summary-label {
-            font-size: 1.18em;
-            font-weight: 600;
-            letter-spacing: 0.01em;
-        }
-        .total-amount {
-            font-size: 2.1em;
-            font-weight: 800;
-            margin: 10px 0 0 0;
-            letter-spacing: 0.01em;
-        }
-        .cart-checkout-btn {
-            background: linear-gradient(90deg, #2980b9 0%, #38d39f 100%);
-            color: #fff;
-            border: none;
-            border-radius: 12px;
-            padding: 16px 0;
-            font-size: 1.18em;
-            font-weight: 700;
-            cursor: pointer;
-            margin: 24px auto 0 auto;
-            width: 100%;
-            max-width: 220px;
-            box-shadow: 0 2px 8px rgba(44,62,80,0.10);
-            transition: background 0.18s, box-shadow 0.18s, transform 0.18s;
-            display: block;
-        }
-        .cart-checkout-btn:hover {
-            background: linear-gradient(90deg, #38d39f 0%, #2980b9 100%);
-            transform: translateY(-2px) scale(1.03);
-        }
-        .cart-message {
-            font-size: 1.3em;
-            color: #2c3e50;
-            margin-bottom: 15px;
-            font-weight: 600;
-            line-height: 1.4;
-        }
-        .cart-description {
-            font-size: 1em;
-            color: #7f8c8d;
-            margin-bottom: 30px;
-            line-height: 1.5;
-        }
-        .cart-signup-btn {
-            background: #2980b9;
-            color: #fff;
-            border: none;
-            border-radius: 8px;
-            padding: 15px 40px;
-            font-size: 1.1em;
-            font-weight: 700;
-            cursor: pointer;
-            transition: background 0.2s;
-            text-decoration: none;
-            display: inline-block;
-        }
-        .cart-signup-btn:hover {
-            background: #1c598a;
-        }
-        @media (max-width: 480px) {
-            .cart-side-menu {
-                width: 100%;
-                right: -100%;
-            }
-            .cart-content {
-                padding: 20px;
-            }
-            .cart-message {
-                font-size: 1.1em;
-            }
-        }
-    </style>
-    <link rel="stylesheet" href="sidecart-unified.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Forms for any case | FormStar</title>
+    <meta name="description" content="Forms that work in many kinds of civil cases: a sworn statement, a proof that papers were served, or a request to dismiss your case.">
+    <meta property="og:title" content="Forms for any case | FormStar">
+    <meta property="og:image" content="/Images/photos/at-home-1600.webp">
+    <!-- fs:head -->
+    <meta name="theme-color" content="#0b2447">
+    <link rel="icon" href="/Images/brand/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/Images/brand/favicon-32.png" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="/Images/brand/apple-touch-icon.png">
+    <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/css/tokens.css">
+    <link rel="stylesheet" href="/css/formstar.css">
+    <script>try{if(localStorage.getItem('fs_auth')==='in')document.documentElement.setAttribute('data-auth','in')}catch(e){}</script>
+    <script src="/auth.js"></script>
+    <!-- /fs:head -->
 </head>
-<body>
-    <header>
-        <!-- Mobile hamburger menu button -->
-        <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle mobile menu">
-            <span></span>
-            <span></span>
-            <span></span>
-        </button>
-        
-        <img src="../Images/logo.png" alt="Form-Star Logo" width="130" height="80" onclick="location.href='../index.html';">
-        
-        <nav class="desktop-nav">
-            <a href="../index.html">Home
-                <span class="nav-chevron"><svg viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1L5 5L9 1" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            </a>
-            <div class="nav-dropdown-wrapper" id="forms-dropdown-wrapper">
-                <a href="#" id="forms-nav-link">Forms
-                    <span class="nav-chevron forms-chevron"><svg viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1L5 5L9 1" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+<body class="fs" data-page="forms">
+    <!-- generated by scripts/build-catalog.js from data/catalog.json: edit those, not this page -->
+    <!-- fs:header -->
+    <a class="fs-skip" href="#main">Skip to main content</a>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <symbol id="i-scale" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></symbol>
+      <symbol id="i-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z"/><circle cx="7.5" cy="7.5" r="1.2" fill="currentColor"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+      <symbol id="i-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.7-.9l-.8-1.2A2 2 0 0 0 7.9 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol>
+      <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></symbol>
+      <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+      <symbol id="i-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2 2h2.1l2.6 12.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6L22 7H5.1"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+      <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+      <symbol id="i-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.7 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+      <symbol id="i-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.9 4.2A10 10 0 0 1 12 4c6.5 0 10 8 10 8a17 17 0 0 1-2.2 3.3"/><path d="M6.6 6.6A17 17 0 0 0 2 12s3.5 8 10 8a10 10 0 0 0 5.4-1.6"/><path d="M14.1 14.1a3 3 0 1 1-4.2-4.2"/><path d="m2 2 20 20"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+      <symbol id="i-receipt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/></symbol>
+      <symbol id="i-car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></symbol>
+      <symbol id="i-id-card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6.17 15a3 3 0 0 1 5.66 0"/><path d="M15 10h3"/><path d="M15 14h3"/></symbol>
+      <symbol id="i-scroll" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 12h-5"/><path d="M15 8h-5"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/></symbol>
+      <symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.6 17.4A2 2 0 0 0 2 18.8V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.2a2 2 0 0 0 1.4-.6l.8-.8a6.5 6.5 0 1 0-4-4Z"/><circle cx="16.5" cy="7.5" r="1" fill="currentColor"/></symbol>
+      <symbol id="i-languages" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></symbol>
+      <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></symbol>
+      <symbol id="i-logo" viewBox="4 2 44 44"><mask id="fs-logo-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="48" height="48"><rect width="48" height="48" fill="#fff"/><path d="M35.40 25.00 L38.28 32.04 L45.86 32.60 L40.06 37.51 L41.87 44.90 L35.40 40.90 L28.93 44.90 L30.74 37.51 L24.94 32.60 L32.52 32.04Z" fill="#000" stroke="#000" stroke-width="6.6" stroke-linejoin="round"/><rect x="27" y="40" width="21" height="8" fill="#000"/></mask><g mask="url(#fs-logo-cut)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 4.5H25.5L37.5 16.5V38.5a5 5 0 0 1-5 5H12.5a5 5 0 0 1-5-5V9.5a5 5 0 0 1 5-5Z" style="stroke:var(--fs-logo-ink, #0b2447)" stroke-width="4.6"/><path d="M25.5 4.5V13a3.5 3.5 0 0 0 3.5 3.5h8.5" style="stroke:var(--fs-logo-ink, #0b2447)" stroke-width="4.6"/><path d="M13.6 17.5H28.4" style="stroke:var(--fs-logo-lines, #1d5bdb)" stroke-width="4.2"/><path d="M13.6 24H28.4" style="stroke:var(--fs-logo-lines, #1d5bdb)" stroke-width="4.2"/><path d="M13.6 30.5H20.2" style="stroke:var(--fs-logo-lines, #1d5bdb)" stroke-width="4.2"/></g><path d="M35.40 25.00 L38.28 32.04 L45.86 32.60 L40.06 37.51 L41.87 44.90 L35.40 40.90 L28.93 44.90 L30.74 37.51 L24.94 32.60 L32.52 32.04Z" style="fill:var(--fs-logo-star, #f2b21b);stroke:var(--fs-logo-star, #f2b21b)" stroke-width="2.2" stroke-linejoin="round"/></symbol>
+    </svg>
+
+    <header class="fs-header">
+      <div class="fs-container fs-header__inner">
+        <a class="fs-logo" href="/index.html" aria-label="FormStar home">
+          <svg class="fs-logo__mark" aria-hidden="true"><use href="#i-logo"/></svg>
+          <span class="fs-logo__word">Form<span>Star</span></span>
+        </a>
+
+        <nav class="fs-nav" aria-label="Main">
+          <a class="fs-nav__link" href="/index.html" data-nav="home">Home</a>
+          <div class="fs-nav__item" data-fs-dropdown>
+            <button class="fs-nav__link" type="button" aria-expanded="false" aria-controls="fs-forms-menu" data-nav="forms">
+              Forms <svg class="fs-nav__chev" aria-hidden="true"><use href="#i-chev"/></svg>
+            </button>
+            <!-- catalog:menu -->
+            <div class="fs-menu fs-menu--mega" id="fs-forms-menu">
+              <div class="fs-menu__cols fs-menu__cols--all">
+                <a class="fs-menu__item fs-accent-green" href="/Pages/FreeForm.html">
+                  <span class="fs-menu__icon fs-menu__icon--accent"><svg aria-hidden="true"><use href="#i-tag"/></svg></span>
+                  <span><span class="fs-menu__title">Court fee waivers</span><span class="fs-menu__desc">Ask the court to waive its filing fees</span></span>
                 </a>
-                <div class="dropdown-menu" id="forms-dropdown-menu">
-                    <a href="forms.html" class="auth-required" style="display: none;">My Forms</a>
-                    <a href="FreeForm.html">Free Form</a>
-                    <a href="Immigration.html">Immigration</a>
-                    <a href="smallclaims.html">Small Claims</a>
-                    <a href="Other.html">Other</a>
-                </div>
+                <a class="fs-menu__item fs-accent-purple" href="/Pages/restraining-orders.html">
+                  <span class="fs-menu__icon fs-menu__icon--accent"><svg aria-hidden="true"><use href="#i-shield"/></svg></span>
+                  <span><span class="fs-menu__title">Restraining orders</span><span class="fs-menu__desc">Protection from abuse or harassment</span></span>
+                </a>
+                <a class="fs-menu__item fs-accent-rose" href="/Pages/Family.html">
+                  <span class="fs-menu__icon fs-menu__icon--accent"><svg aria-hidden="true"><use href="#i-users"/></svg></span>
+                  <span><span class="fs-menu__title">Divorce and family</span><span class="fs-menu__desc">Divorce, custody and support, guardianship</span></span>
+                </a>
+                <a class="fs-menu__item fs-accent-orange" href="/Pages/housing.html">
+                  <span class="fs-menu__icon fs-menu__icon--accent"><svg aria-hidden="true"><use href="#i-home"/></svg></span>
+                  <span><span class="fs-menu__title">Evictions and housing</span><span class="fs-menu__desc">Respond to an eviction case</span></span>
+                </a>
+                <a class="fs-menu__item fs-accent-rose" href="/Pages/debt.html">
+                  <span class="fs-menu__icon fs-menu__icon--accent"><svg aria-hidden="true"><use href="#i-receipt"/></svg></span>
+                  <span><span class="fs-menu__title">Debt lawsuits</span><span class="fs-menu__desc">Respond when you're sued for a debt</span></span>
+                </a>
+                <a class="fs-menu__item fs-accent-blue" href="/Pages/smallclaims.html">
+                  <span class="fs-menu__icon fs-menu__icon--accent"><svg aria-hidden="true"><use href="#i-scale"/></svg></span>
+                  <span><span class="fs-menu__title">Small claims</span><span class="fs-menu__desc">Sue for money, or answer a claim against you</span></span>
+                </a>
+                <a class="fs-menu__item fs-accent-indigo" href="/Pages/traffic.html">
+                  <span class="fs-menu__icon fs-menu__icon--accent"><svg aria-hidden="true"><use href="#i-car"/></svg></span>
+                  <span><span class="fs-menu__title">Traffic tickets</span><span class="fs-menu__desc">Contest a ticket, or ask to pay less</span></span>
+                </a>
+                <a class="fs-menu__item fs-accent-slate" href="/Pages/Other.html">
+                  <span class="fs-menu__icon fs-menu__icon--accent"><svg aria-hidden="true"><use href="#i-folder"/></svg></span>
+                  <span><span class="fs-menu__title">Any case</span><span class="fs-menu__desc">Declarations, proofs of service, dismissals</span></span>
+                </a>
+                <a class="fs-menu__item fs-accent-teal" href="/Pages/name-change.html">
+                  <span class="fs-menu__icon fs-menu__icon--accent"><svg aria-hidden="true"><use href="#i-id-card"/></svg></span>
+                  <span><span class="fs-menu__title">Name changes</span><span class="fs-menu__desc">Change your name, or your child's</span></span>
+                </a>
+                <a class="fs-menu__item fs-accent-indigo" href="/Pages/records.html">
+                  <span class="fs-menu__icon fs-menu__icon--accent"><svg aria-hidden="true"><use href="#i-search"/></svg></span>
+                  <span><span class="fs-menu__title">Records and background checks</span><span class="fs-menu__desc">Clear a past conviction, or request a background check</span></span>
+                </a>
+                <a class="fs-menu__item fs-accent-brown" href="/Pages/Probate.html">
+                  <span class="fs-menu__icon fs-menu__icon--accent"><svg aria-hidden="true"><use href="#i-scroll"/></svg></span>
+                  <span><span class="fs-menu__title">Wills and estates</span><span class="fs-menu__desc">Probate, small estates and conservatorship</span></span>
+                </a>
+                <a class="fs-menu__item fs-accent-blue" href="/Pages/court-help.html">
+                  <span class="fs-menu__icon fs-menu__icon--accent"><svg aria-hidden="true"><use href="#i-languages"/></svg></span>
+                  <span><span class="fs-menu__title">Help at court</span><span class="fs-menu__desc">An interpreter, an accommodation, or more fee waivers</span></span>
+                </a>
+              </div>
+              <a class="fs-menu__all" href="/Pages/forms.html"><span>Go to My Forms</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
             </div>
-            <a href="about.html">About Us
-                <span class="nav-chevron"><svg viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1L5 5L9 1" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            </a>
-            <a href="contact.html">Contact Us
-                <span class="nav-chevron"><svg viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1L5 5L9 1" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            </a>
-            <a href="FAQ.html">FAQ
-                <span class="nav-chevron"><svg viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1L5 5L9 1" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            </a>
+            <!-- /catalog:menu -->
+          </div>
+          <a class="fs-nav__link" href="/Pages/about.html" data-nav="about">About</a>
+          <a class="fs-nav__link" href="/Pages/FAQ.html" data-nav="faq">FAQ</a>
+          <a class="fs-nav__link" href="/Pages/contact.html" data-nav="contact">Contact</a>
         </nav>
-        
-        <!-- Mobile navigation menu -->
-        <nav class="mobile-nav" id="mobile-nav">
-            <a href="../index.html">Home</a>
-            <div class="mobile-nav-section">
-                <a href="#" class="mobile-nav-toggle" id="mobile-forms-toggle">Forms <span>▼</span></a>
-                <div class="mobile-nav-submenu" id="mobile-forms-menu">
-                    <a href="forms.html" class="auth-required" style="display: none;">My Forms</a>
-                    <a href="FreeForm.html">Free Form</a>
-                    <a href="Immigration.html">Immigration</a>
-                    <a href="smallclaims.html">Small Claims</a>
-                    <a href="Other.html">Other</a>
-                </div>
+
+        <div class="fs-header__actions">
+          <a class="fs-btn fs-btn--secondary fs-btn--sm fs-auth-desktop" href="/Pages/account.html"  data-show="signed-out">Sign in</a>
+          <div class="fs-nav__item fs-account fs-auth-desktop" data-fs-dropdown data-show="signed-in">
+            <button class="fs-account__btn" type="button" aria-expanded="false" aria-controls="fs-account-menu" aria-label="Your account">
+              <span class="fs-avatar" data-fs-initials aria-hidden="true"></span><svg class="fs-nav__chev" aria-hidden="true"><use href="#i-chev"/></svg>
+            </button>
+            <div class="fs-menu fs-menu--account" id="fs-account-menu">
+              <p class="fs-menu__who"><strong data-fs-name>Your account</strong><span data-fs-email></span></p>
+              <a class="fs-menu__link" href="/Pages/forms.html#portfolio-section"><svg aria-hidden="true"><use href="#i-file"/></svg>Your forms</a>
+              <a class="fs-menu__link" href="/Pages/forms.html#documents-section"><svg aria-hidden="true"><use href="#i-download"/></svg>Your documents</a>
+              <a class="fs-menu__link" href="/Pages/forms.html#settings"><svg aria-hidden="true"><use href="#i-users"/></svg>Account settings</a>
+              <div class="fs-menu__sep" role="presentation"></div>
+              <button class="fs-menu__link" type="button" data-fs-signout><svg aria-hidden="true"><use href="#i-lock"/></svg>Sign out</button>
             </div>
-            <a href="about.html">About Us</a>
-            <a href="contact.html">Contact Us</a>
-            <a href="FAQ.html">FAQ</a>
-            <div class="mobile-nav-section" id="mobile-auth-section" style="display: none;">
-                <a href="#" id="mobile-logout-btn" class="mobile-nav-logout">Log Out</a>
-            </div>
-        </nav>
-        
-        <!-- Header Actions (Sign In Button and Cart) -->
-        <div class="header-actions">
-            <a href="account.html" class="sign-in-btn" id="sign-in-btn">Sign In</a>
-            <a href="#" class="sign-in-btn" id="logout-btn" style="display:none;">Log Out</a>
-            <a href="#" id="cart-icon-link" style="display: inline-flex; align-items: center; text-decoration: none; position: relative;">
-                <span class="cart-circle">
-                    <svg id="cart-icon" xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="10" cy="21" r="1.5"/>
-                        <circle cx="18" cy="21" r="1.5"/>
-                        <path d="M2.5 4H5l2.68 13.39a2 2 0 0 0 2 1.61h7.72a2 2 0 0 0 2-1.61L21.5 7H6.16"/>
-                    </svg>
-                    <span id="cart-count-badge" style="display: none; position: absolute; top: -8px; right: -8px; width: 24px; height: 24px; background: #e74c3c; color: #fff; border-radius: 50%; font-size: 1em; font-weight: bold; align-items: center; justify-content: center; box-shadow: 0 1px 4px rgba(44,62,80,0.13); z-index: 2; text-align: center;"></span>
-                </span>
-            </a>
+          </div>
+          <!-- The cart returns when forms have prices (js/site.js and the drawer styles still support it). -->
+          <button class="fs-iconbtn fs-menu-toggle" type="button" aria-label="Open menu" aria-controls="fs-mobile" aria-expanded="false" data-fs-menu-toggle>
+            <svg aria-hidden="true"><use href="#i-menu"/></svg>
+          </button>
         </div>
+      </div>
     </header>
 
-    <main style="min-height:60vh;background:#eaf1f8;flex:1 0 auto;">
-        <!-- Banner Section -->
-        <section style="width:100%;background:#fff;border-radius:0 0 32px 32px;box-shadow:0 4px 32px rgba(44,62,80,0.07);margin-bottom:40px;padding:48px 0 32px 0;display:flex;flex-direction:column;align-items:center;">
-            <div style="display:flex;flex-direction:row;align-items:center;gap:48px;max-width:1100px;width:95vw;">
-                <div style="flex:1;min-width:260px;max-width:420px;display:flex;align-items:center;justify-content:center;">
-                    <img src="../Images/other.jpg" alt="Other Services Banner" style="width:100%;max-width:340px;height:auto;border-radius:18px;box-shadow:0 2px 12px rgba(44,62,80,0.10);object-fit:cover;background:#eaf1f8;" />
-                </div>
-                <div style="flex:2;min-width:260px;">
-                    <h1 style="font-size:2.6em;color:#2c3e50;font-family:'Montserrat',serif;font-weight:700;margin-bottom:18px;">Find the Right Form</h1>
-                    <p style="font-size:1.35em;color:#444;margin-bottom:0;font-weight:500;">Easily search and discover forms that fit your needs—whether it's for family, legal, or other paperwork. Get started quickly and hassle-free!</p>
-                </div>
-            </div><br><br>
-        </section>
-       
-      
+    <nav class="fs-mobile" id="fs-mobile" aria-label="Menu">
+        <a class="fs-mobile__link" href="/index.html">Home</a>
+        <!-- catalog:mobile -->
+        <div class="fs-mobile__group">
+          <p class="fs-mobile__label">Forms</p>
+          <a class="fs-menu__item fs-accent-green" href="/Pages/FreeForm.html">
+            <span class="fs-menu__icon fs-menu__icon--accent"><svg aria-hidden="true"><use href="#i-tag"/></svg></span>
+            <span><span class="fs-menu__title">Court fee waivers</span><span class="fs-menu__desc">Ask the court to waive its filing fees</span></span>
+          </a>
+          <a class="fs-menu__item fs-accent-purple" href="/Pages/restraining-orders.html">
+            <span class="fs-menu__icon fs-menu__icon--accent"><svg aria-hidden="true"><use href="#i-shield"/></svg></span>
+            <span><span class="fs-menu__title">Restraining orders</span><span class="fs-menu__desc">Protection from abuse or harassment</span></span>
+          </a>
+          <a class="fs-menu__item fs-accent-rose" href="/Pages/Family.html">
+            <span class="fs-menu__icon fs-menu__icon--accent"><svg aria-hidden="true"><use href="#i-users"/></svg></span>
+            <span><span class="fs-menu__title">Divorce and family</span><span class="fs-menu__desc">Divorce, custody and support, guardianship</span></span>
+          </a>
+          <a class="fs-menu__item fs-accent-orange" href="/Pages/housing.html">
+            <span class="fs-menu__icon fs-menu__icon--accent"><svg aria-hidden="true"><use href="#i-home"/></svg></span>
+            <span><span class="fs-menu__title">Evictions and housing</span><span class="fs-menu__desc">Respond to an eviction case</span></span>
+          </a>
+          <a class="fs-menu__item fs-accent-rose" href="/Pages/debt.html">
+            <span class="fs-menu__icon fs-menu__icon--accent"><svg aria-hidden="true"><use href="#i-receipt"/></svg></span>
+            <span><span class="fs-menu__title">Debt lawsuits</span><span class="fs-menu__desc">Respond when you're sued for a debt</span></span>
+          </a>
+          <a class="fs-menu__item fs-accent-blue" href="/Pages/smallclaims.html">
+            <span class="fs-menu__icon fs-menu__icon--accent"><svg aria-hidden="true"><use href="#i-scale"/></svg></span>
+            <span><span class="fs-menu__title">Small claims</span><span class="fs-menu__desc">Sue for money, or answer a claim against you</span></span>
+          </a>
+          <a class="fs-menu__item fs-accent-indigo" href="/Pages/traffic.html">
+            <span class="fs-menu__icon fs-menu__icon--accent"><svg aria-hidden="true"><use href="#i-car"/></svg></span>
+            <span><span class="fs-menu__title">Traffic tickets</span><span class="fs-menu__desc">Contest a ticket, or ask to pay less</span></span>
+          </a>
+          <a class="fs-menu__item fs-accent-slate" href="/Pages/Other.html">
+            <span class="fs-menu__icon fs-menu__icon--accent"><svg aria-hidden="true"><use href="#i-folder"/></svg></span>
+            <span><span class="fs-menu__title">Any case</span><span class="fs-menu__desc">Declarations, proofs of service, dismissals</span></span>
+          </a>
+          <a class="fs-menu__item fs-accent-teal" href="/Pages/name-change.html">
+            <span class="fs-menu__icon fs-menu__icon--accent"><svg aria-hidden="true"><use href="#i-id-card"/></svg></span>
+            <span><span class="fs-menu__title">Name changes</span><span class="fs-menu__desc">Change your name, or your child's</span></span>
+          </a>
+          <a class="fs-menu__item fs-accent-indigo" href="/Pages/records.html">
+            <span class="fs-menu__icon fs-menu__icon--accent"><svg aria-hidden="true"><use href="#i-search"/></svg></span>
+            <span><span class="fs-menu__title">Records and background checks</span><span class="fs-menu__desc">Clear a past conviction, or request a background check</span></span>
+          </a>
+          <a class="fs-menu__item fs-accent-brown" href="/Pages/Probate.html">
+            <span class="fs-menu__icon fs-menu__icon--accent"><svg aria-hidden="true"><use href="#i-scroll"/></svg></span>
+            <span><span class="fs-menu__title">Wills and estates</span><span class="fs-menu__desc">Probate, small estates and conservatorship</span></span>
+          </a>
+          <a class="fs-menu__item fs-accent-blue" href="/Pages/court-help.html">
+            <span class="fs-menu__icon fs-menu__icon--accent"><svg aria-hidden="true"><use href="#i-languages"/></svg></span>
+            <span><span class="fs-menu__title">Help at court</span><span class="fs-menu__desc">An interpreter, an accommodation, or more fee waivers</span></span>
+          </a>
+          <a class="fs-menu__all" href="/Pages/forms.html"><span>Go to My Forms</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+        <!-- /catalog:mobile -->
+        <a class="fs-mobile__link" href="/Pages/about.html">About</a>
+        <a class="fs-mobile__link" href="/Pages/FAQ.html">FAQ</a>
+        <a class="fs-mobile__link" href="/Pages/contact.html">Contact</a>
+        <div class="fs-mobile__actions">
+          <a class="fs-btn fs-btn--block" href="/Pages/account.html" data-show="signed-out">Sign in</a>
+          <a class="fs-btn fs-btn--secondary fs-btn--block" href="/Pages/account.html?mode=signup" data-show="signed-out">Create a free account</a>
+          <a class="fs-btn fs-btn--block" href="/Pages/forms.html#portfolio-section" data-show="signed-in">Your forms</a>
+          <a class="fs-btn fs-btn--secondary fs-btn--block" href="/Pages/forms.html#settings" data-show="signed-in">Account settings</a>
+          <button class="fs-btn fs-btn--secondary fs-btn--block" type="button" data-show="signed-in" data-fs-signout>Sign out</button>
+        </div>
+    </nav>
+    <!-- /fs:header -->
 
+    <main id="main">
+    <section class="fs-page-head fs-accent-slate">
+      <div class="fs-container fs-page-head__grid">
+        <div>
+          <ol class="fs-crumbs"><li><a href="/index.html">Home</a></li><li><a href="/Pages/forms.html">Forms</a></li><li aria-current="page">Any case</li></ol>
+          <h1>Forms for any case</h1>
+          <p>Forms that work in many kinds of civil cases: a sworn statement, a proof that papers were served, or a request to dismiss your case.</p>
+        </div>
+        <div class="fs-photo"><img src="/Images/photos/at-home-800.webp" srcset="/Images/photos/at-home-800.webp 800w, /Images/photos/at-home-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 460px" alt="A woman smiling at her laptop with a cup of tea" width="800" height="600"></div>
+      </div>
+    </section>
 
-
-
-        <div class="main-forms-wrapper">
-            <div class="forms-card">
-                <h1>Available Forms</h1><br>
-                <div class="subtitle">Browse and add new forms to your portfolio. Click a form to add it below.</div>
-                <!-- Search Bar for Available Forms -->
-                <input type="text" id="available-forms-search" placeholder="Search By Form Name " style="width: 80%; max-width: 320px; margin: 0 auto 18px auto; display: block; padding: 12px; font-size: 1.1em; border-radius: 6px; border: 3px solid #2980b9; text-align: center;">
-                <div id="archived-forms-indicator" style="display: none; margin: 0 auto 14px auto; font-size: 0.95em; color: #c0392b; font-weight: 600;">
-                    Archived forms are hidden (Ctrl/Cmd + CapsLock to show)
-                </div>
-                <input type="text" id="available-forms-zip" placeholder="Search By ZIP Code" maxlength="5" style="width: 80%; max-width: 176px; margin: 0 auto 18px auto; display: block; padding: 12px; font-size: 1.1em; border-radius: 6px; border: 2px solid #b3e0ff; background: #f8fbff; text-align: center; box-shadow: 0 1px 4px rgba(44,62,80,0.06);">
-                <br><br>
-                <ul id="available-forms-list" class="forms-list">
-                    <!-- Available forms will be dynamically loaded here -->
-                </ul>
-                <div class="forms-pagination">
-                    <button id="forms-prev-btn" class="circle-arrow-btn" aria-label="Previous" disabled>
-                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M15.5 19L8.5 12L15.5 5" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                    </button>
-                    <button id="forms-next-btn" class="circle-arrow-btn" aria-label="Next">
-                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M8.5 5L15.5 12L8.5 19" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                    </button>
-                </div>
-                <br>
-            </div>
-
-
-
+    <section class="fs-section" aria-labelledby="forms-title">
+      <div class="fs-container">
+        <div class="fs-catalog__grouphead"><h2 id="forms-title" class="fs-mb-0">Choose a form</h2></div>
+        <ul class="fs-form-grid">
+        <li class="fs-form-card fs-accent-slate" data-category="other">
+          <div class="fs-form-card__head"><span class="fs-icon-tile fs-icon-tile--accent"><svg aria-hidden="true"><use href="#i-folder"/></svg></span><span class="fs-form-card__code">MC-030</span><span class="fs-form-card__pills"></span></div>
+          <h3>Declaration</h3>
+          <p>Write a statement under penalty of perjury to file in a court case.</p>
+          <p class="fs-form-card__includes"><strong>Includes</strong> <span class="fs-nowrap">MC-030</span>, MC-025 if the statement needs more space</p>
+          <div class="fs-form-card__foot">
+            <a class="fs-btn fs-btn--block" href="/Forms/declaration/section.html">Start MC-030 <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </li>
+        <li class="fs-form-card fs-accent-slate" data-category="other">
+          <div class="fs-form-card__head"><span class="fs-icon-tile fs-icon-tile--accent"><svg aria-hidden="true"><use href="#i-folder"/></svg></span><span class="fs-form-card__code">MC-031</span><span class="fs-form-card__pills"></span></div>
+          <h3>Attached declaration</h3>
+          <p>Write a statement under penalty of perjury to attach to another court form.</p>
+          <p class="fs-form-card__includes"><strong>Includes</strong> <span class="fs-nowrap">MC-031</span>, MC-025 if the statement needs more space</p>
+          <div class="fs-form-card__foot">
+            <a class="fs-btn fs-btn--block" href="/Forms/attached-declaration/section.html">Start MC-031 <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </li>
+        <li class="fs-form-card fs-accent-slate" data-category="other">
+          <div class="fs-form-card__head"><span class="fs-icon-tile fs-icon-tile--accent"><svg aria-hidden="true"><use href="#i-folder"/></svg></span><span class="fs-form-card__code">POS-040</span><span class="fs-form-card__pills"></span></div>
+          <h3>Proof of service (civil)</h3>
+          <p>Prove that papers in a civil case were served on the other parties.</p>
+          <p class="fs-form-card__includes"><strong>Includes</strong> <span class="fs-nowrap">POS-040</span>, POS-040(D) when more than one document was served, POS-040(P) when more than one person was served</p>
+          <div class="fs-form-card__foot">
+            <a class="fs-btn fs-btn--block" href="/Forms/proof-of-service-civil/section.html">Start POS-040 <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </li>
+        <li class="fs-form-card fs-accent-slate" data-category="other">
+          <div class="fs-form-card__head"><span class="fs-icon-tile fs-icon-tile--accent"><svg aria-hidden="true"><use href="#i-folder"/></svg></span><span class="fs-form-card__code">POS-030</span><span class="fs-form-card__pills"></span></div>
+          <h3>Proof of service by first-class mail (civil)</h3>
+          <p>Prove that papers in a civil case were served by mail.</p>
+          <p class="fs-form-card__includes"><strong>Includes</strong> <span class="fs-nowrap">POS-030</span>, POS-030(D) when more than one document was mailed, POS-030(P) when more than one person was served</p>
+          <div class="fs-form-card__foot">
+            <a class="fs-btn fs-btn--block" href="/Forms/proof-of-service-by-first-class-mail-civil/section.html">Start POS-030 <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </li>
+        <li class="fs-form-card fs-accent-slate" data-category="other">
+          <div class="fs-form-card__head"><span class="fs-icon-tile fs-icon-tile--accent"><svg aria-hidden="true"><use href="#i-folder"/></svg></span><span class="fs-form-card__code">CIV-110</span><span class="fs-form-card__pills"></span></div>
+          <h3>Request for dismissal</h3>
+          <p>Ask the court to dismiss all or part of a civil case you filed.</p>
+          <p class="fs-form-card__includes"><strong>Includes</strong> <span class="fs-nowrap">CIV-110</span>, CIV-120 Notice of Entry of Dismissal (the second step, once the clerk has entered the dismissal), MC-025 for more space or more consent signatures</p>
+          <div class="fs-form-card__foot">
+            <a class="fs-btn fs-btn--block" href="/Forms/request-for-dismissal/section.html">Start CIV-110 <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </li>
+        <li class="fs-form-card fs-accent-slate" data-category="other">
+          <div class="fs-form-card__head"><span class="fs-icon-tile fs-icon-tile--accent"><svg aria-hidden="true"><use href="#i-folder"/></svg></span><span class="fs-form-card__code">EJ-125</span><span class="fs-form-card__pills"></span></div>
+          <h3>Ask the court to question a debtor</h3>
+          <p>After you win a civil case, ask the court to order the person who owes you, or someone holding their property, to come to court and answer questions under oath. Covers consumer-debt judgments (EJ-141) too.</p>
+          <p class="fs-form-card__includes"><strong>Includes</strong> AT-138/EJ-125, or EJ-141 for a consumer-debt judgment, and as your answers need: MC-030 (declarations), <span class="fs-nowrap">EJ-001</span>, EJ-143 and EJ-144 to serve, with EJ-155, EJ-156 and EJ-140-INFO, <span class="fs-nowrap">MC-025</span></p>
+          <div class="fs-form-card__foot">
+            <a class="fs-btn fs-btn--block" href="/Forms/application-and-order-for-appearance-and-examination/section.html">Start EJ-125 <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </li>
+        </ul>
+        <div class="fs-notice fs-mt-4"><svg aria-hidden="true"><use href="#i-info"/></svg><div>FormStar can’t tell you which form to use or what to write. For free help deciding, visit the <a href="https://selfhelp.courts.ca.gov/" target="_blank" rel="noopener">California Courts Self-Help Guide</a> or your court’s self-help center.</div></div>
+      </div>
+    </section>
+    <section class="fs-section" aria-labelledby="more-title">
+      <div class="fs-container">
+        <div class="fs-catalog__grouphead"><h2 id="more-title" class="fs-mb-0">Other kinds of forms</h2><p><a href="/Pages/forms.html">See all forms &rarr;</a></p></div>
+        <ul class="fs-soon-list">
+          <li><a class="fs-soon-item fs-accent-green" href="/Pages/FreeForm.html">
+            <span class="fs-icon-tile fs-icon-tile--accent"><svg aria-hidden="true"><use href="#i-tag"/></svg></span>
+            <span><strong>Court fee waivers</strong><span>Ask the court to waive its filing fees</span></span>
+          </a></li>
+          <li><a class="fs-soon-item fs-accent-purple" href="/Pages/restraining-orders.html">
+            <span class="fs-icon-tile fs-icon-tile--accent"><svg aria-hidden="true"><use href="#i-shield"/></svg></span>
+            <span><strong>Restraining orders</strong><span>Protection from abuse or harassment</span></span>
+          </a></li>
+          <li><a class="fs-soon-item fs-accent-rose" href="/Pages/Family.html">
+            <span class="fs-icon-tile fs-icon-tile--accent"><svg aria-hidden="true"><use href="#i-users"/></svg></span>
+            <span><strong>Divorce and family</strong><span>Divorce, custody and support, guardianship</span></span>
+          </a></li>
+          <li><a class="fs-soon-item fs-accent-orange" href="/Pages/housing.html">
+            <span class="fs-icon-tile fs-icon-tile--accent"><svg aria-hidden="true"><use href="#i-home"/></svg></span>
+            <span><strong>Evictions and housing</strong><span>Respond to an eviction case</span></span>
+          </a></li>
+          <li><a class="fs-soon-item fs-accent-rose" href="/Pages/debt.html">
+            <span class="fs-icon-tile fs-icon-tile--accent"><svg aria-hidden="true"><use href="#i-receipt"/></svg></span>
+            <span><strong>Debt lawsuits</strong><span>Respond when you're sued for a debt</span></span>
+          </a></li>
+          <li><a class="fs-soon-item fs-accent-blue" href="/Pages/smallclaims.html">
+            <span class="fs-icon-tile fs-icon-tile--accent"><svg aria-hidden="true"><use href="#i-scale"/></svg></span>
+            <span><strong>Small claims</strong><span>Sue for money, or answer a claim against you</span></span>
+          </a></li>
+          <li><a class="fs-soon-item fs-accent-indigo" href="/Pages/traffic.html">
+            <span class="fs-icon-tile fs-icon-tile--accent"><svg aria-hidden="true"><use href="#i-car"/></svg></span>
+            <span><strong>Traffic tickets</strong><span>Contest a ticket, or ask to pay less</span></span>
+          </a></li>
+          <li><a class="fs-soon-item fs-accent-teal" href="/Pages/name-change.html">
+            <span class="fs-icon-tile fs-icon-tile--accent"><svg aria-hidden="true"><use href="#i-id-card"/></svg></span>
+            <span><strong>Name changes</strong><span>Change your name, or your child's</span></span>
+          </a></li>
+          <li><a class="fs-soon-item fs-accent-indigo" href="/Pages/records.html">
+            <span class="fs-icon-tile fs-icon-tile--accent"><svg aria-hidden="true"><use href="#i-search"/></svg></span>
+            <span><strong>Records and background checks</strong><span>Clear a past conviction, or request a background check</span></span>
+          </a></li>
+          <li><a class="fs-soon-item fs-accent-brown" href="/Pages/Probate.html">
+            <span class="fs-icon-tile fs-icon-tile--accent"><svg aria-hidden="true"><use href="#i-scroll"/></svg></span>
+            <span><strong>Wills and estates</strong><span>Probate, small estates and conservatorship</span></span>
+          </a></li>
+          <li><a class="fs-soon-item fs-accent-blue" href="/Pages/court-help.html">
+            <span class="fs-icon-tile fs-icon-tile--accent"><svg aria-hidden="true"><use href="#i-languages"/></svg></span>
+            <span><strong>Help at court</strong><span>An interpreter, an accommodation, or more fee waivers</span></span>
+          </a></li>
+        </ul>
+      </div>
+    </section>
     </main>
-    <div class="cart-overlay" id="cart-overlay">
-        <div class="cart-side-menu" id="cart-side-menu">
-            <div class="cart-header">
-                <h2>🛒 Cart</h2>
-                <button class="cart-close-btn" id="cart-close-btn">&times;</button>
-            </div>
-            <div class="cart-content" id="cart-content">
-                <div class="cart-icon-large">🛒</div>
-                <div class="cart-message" id="cart-message">Create an account to start shopping!</div>
-                <div class="cart-description" id="cart-description">
-                    To add forms to your cart and make purchases, you'll need to create a FormStar account. 
-                    Sign up now to access our complete library of legal forms and start simplifying your paperwork.
-                </div>
-                <a href="account.html" class="cart-signup-btn" id="cart-signup-btn">Sign Up</a>
-                <div class="cart-items-list" id="cart-items-list" style="display:none;"></div>
-                <button class="cart-checkout-btn" id="cart-checkout-btn" style="display:none;margin-top:24px;background:#2980b9;color:#fff;padding:15px 40px;font-size:1.1em;font-weight:700;border:none;border-radius:8px;cursor:pointer;">Checkout</button>
-            </div>
+
+    <!-- fs:footer -->
+    <footer class="fs-footer">
+      <div class="fs-container">
+        <div class="fs-footer__top">
+          <div class="fs-footer__brand">
+            <a class="fs-logo" href="/index.html" aria-label="FormStar home">
+              <svg class="fs-logo__mark" aria-hidden="true"><use href="#i-logo"/></svg>
+              <span class="fs-logo__word">Form<span>Star</span></span>
+            </a>
+            <p>Plain-language questions, one at a time, that fill out California's official court forms for you.</p>
+          </div>
+          <div>
+            <h2>Forms</h2>
+            <ul>
+              <!-- catalog:footer -->
+              <li><a href="/Pages/FreeForm.html">Court fee waivers</a></li>
+              <li><a href="/Pages/restraining-orders.html">Restraining orders</a></li>
+              <li><a href="/Pages/Family.html">Divorce and family</a></li>
+              <li><a href="/Pages/housing.html">Evictions and housing</a></li>
+              <li><a href="/Pages/debt.html">Debt lawsuits</a></li>
+              <li><a href="/Pages/smallclaims.html">Small claims</a></li>
+              <li><a href="/Pages/traffic.html">Traffic tickets</a></li>
+              <li><a href="/Pages/Other.html">Any case</a></li>
+              <li><a href="/Pages/name-change.html">Name changes</a></li>
+              <li><a href="/Pages/records.html">Records and background checks</a></li>
+              <li><a href="/Pages/Probate.html">Wills and estates</a></li>
+              <li><a href="/Pages/court-help.html">Help at court</a></li>
+              <li><a href="/Pages/forms.html">All forms</a></li>
+              <!-- /catalog:footer -->
+            </ul>
+          </div>
+          <div>
+            <h2>FormStar</h2>
+            <ul>
+              <li><a href="/index.html#how-it-works">How it works</a></li>
+              <li><a href="/Pages/about.html">About</a></li>
+              <li><a href="/Pages/FAQ.html">FAQ</a></li>
+              <li><a href="/Pages/contact.html">Contact</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2>Help</h2>
+            <ul>
+              <li><a href="https://selfhelp.courts.ca.gov/" target="_blank" rel="noopener">California Courts Self-Help</a></li>
+              <li><a href="/Pages/disclaimer.html">Disclaimer</a></li>
+              <li data-show="signed-out"><a href="/Pages/account.html">Sign in</a></li>
+              <li data-show="signed-in"><a href="/Pages/forms.html">Your forms</a></li>
+            </ul>
+          </div>
         </div>
-    </div>
-    <!-- PROFESSIONAL FOOTER SECTION -->
-    <!-- Professional Footer Section -->
-    <div class="pro-footer">
-        <div class="pro-footer-col address-col">
-            <div class="pro-footer-logo">
-                <img src="../Images/logo.png" alt="Form-Star Logo" style="max-width:120px;max-height:80px;">
-            </div>
-            <div class="pro-footer-title">Form-Star</div>
-            <div class="pro-footer-contact">
-                <a href="mailto:formstarhelpdesk@gmail.com">formstarhelpdesk@gmail.com</a>
-            </div>
+        <div class="fs-footer__legal">
+          <p><strong>FormStar is not a law firm and does not give legal advice.</strong> We fill in the official forms you choose, using your own answers. For advice about your situation, talk to a lawyer or your court's free self-help center.</p>
+          <div class="fs-footer__bottom">
+            <span>&copy; 2026 FormStar. All rights reserved.</span>
+            <span>Made for Californians representing themselves.</span>
+          </div>
         </div>
-        <div class="pro-footer-col nav-col">
-            <div class="pro-footer-title">Navigation</div>
-            <a href="../index.html">Home</a>
-            <a href="FreeForm.html">Forms</a>
-            <a href="FAQ.html">FAQ</a>
-            <a href="about.html">About Us</a>
-            <a href="contact.html">Contact Us</a>
-        </div>
-        <div class="pro-footer-col company-col">
-            <div class="pro-footer-title company-title">About Form-Star</div>
-            <div class="pro-footer-desc">Form-Star consists of a group of proven professionals with over 70 years of combined <strong>legal</strong>, technical, operational and administrative service experience within the non-profit, private, and public sectors. We simplify paperwork for everyone.</div>
-        </div>
-    </div>
-    <footer>
-        &copy; 2026 Form-Star. All rights reserved.
+      </div>
     </footer>
-    <script src="cart.js"></script>
-
-    <!-- Cart badge update function -->
-    <script>
-        // Update cart count badge in header
-        function updateCartCountBadge() {
-            const cartCountElement = document.getElementById('cart-count-badge');
-            if (cartCountElement && typeof getCartCount === 'function') {
-                const count = getCartCount();
-                if (count > 0) {
-                    cartCountElement.textContent = count;
-                    cartCountElement.style.display = 'flex';
-                } else {
-                    cartCountElement.style.display = 'none';
-                }
-            }
-        }
-        document.addEventListener('DOMContentLoaded', function() {
-            updateCartCountBadge();
-            setInterval(updateCartCountBadge, 5000);
-        });
-    </script>
-
+    <!-- /fs:footer -->
+    <!-- fs:scripts -->
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            // Firebase Configuration
-            const firebaseConfig = {
-                apiKey: "AIzaSyDS-tSSn7fdLBgwzfHQ_1MPG1w8S_4qb04",
-                authDomain: "formwiz-3f4fd.firebaseapp.com",
-                projectId: "formwiz-3f4fd",
-                storageBucket: "formwiz-3f4fd.firebasestorage.app",
-                messagingSenderId: "404259212529",
-                appId: "1:404259212529:web:15a33bce82383b21cfed50",
-                measurementId: "G-P07YEN0HPD"
-            };
-
-            // Initialize Firebase
-            if (!firebase.apps.length) {
-                firebase.initializeApp(firebaseConfig);
-            }
-            const auth = firebase.auth();
-            const db = firebase.firestore();
-            const signInButton = document.getElementById('sign-in-btn');
-            const logoutBtn = document.getElementById('logout-btn');
-            const mobileAuthSection = document.getElementById('mobile-auth-section');
-            const mobileLogoutBtn = document.getElementById('mobile-logout-btn');
-            const headerCartIconLink = document.getElementById('cart-icon-link');
-
-            function applyMobileHeaderAuthState(user) {
-                const isMobile = window.matchMedia('(max-width: 768px)').matches;
-                if (!headerCartIconLink) return;
-                if (isMobile) {
-                    if (user) {
-                        if (signInButton) signInButton.style.display = 'none';
-                        headerCartIconLink.style.display = 'inline-flex';
-                    } else {
-                        if (signInButton) signInButton.style.display = 'inline-block';
-                        headerCartIconLink.style.display = 'none';
-                    }
-                    if (logoutBtn) logoutBtn.style.display = 'none';
-                } else {
-                    headerCartIconLink.style.display = 'inline-flex';
-                }
-            }
-
-            auth.onAuthStateChanged(function(user) {
-                const myFormsLinks = document.querySelectorAll('.auth-required');
-                
-                if (user) {
-                    if (signInButton) signInButton.style.display = 'none';
-                    if (logoutBtn) logoutBtn.style.display = 'inline-block';
-                    if (mobileAuthSection) mobileAuthSection.style.display = 'block';
-                    myFormsLinks.forEach(link => { link.style.display = 'block'; });
-                } else {
-                    if (signInButton) signInButton.style.display = 'inline-block';
-                    if (logoutBtn) logoutBtn.style.display = 'none';
-                    if (mobileAuthSection) mobileAuthSection.style.display = 'none';
-                    myFormsLinks.forEach(link => { link.style.display = 'none'; });
-                }
-                applyMobileHeaderAuthState(user);
-            });
-
-            window.addEventListener('resize', function() {
-                applyMobileHeaderAuthState(auth.currentUser);
-            });
-
-            // Dropdown for Forms nav
-            const formsWrapper = document.getElementById('forms-dropdown-wrapper');
-            const formsLink = document.getElementById('forms-nav-link');
-            const dropdownMenu = document.getElementById('forms-dropdown-menu');
-            let dropdownOpen = false;
-
-            function openDropdown() {
-                formsWrapper.classList.add('open');
-                dropdownOpen = true;
-            }
-            function closeDropdown() {
-                formsWrapper.classList.remove('open');
-                dropdownOpen = false;
-            }
-            formsLink.addEventListener('click', function(e) {
-                e.preventDefault();
-                dropdownOpen ? closeDropdown() : openDropdown();
-            });
-            document.addEventListener('mousedown', function(e) {
-                if (!formsWrapper.contains(e.target)) {
-                    closeDropdown();
-                }
-            });
-            // Keyboard accessibility
-            formsLink.addEventListener('keydown', function(e) {
-                if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    dropdownOpen ? closeDropdown() : openDropdown();
-                }
-            });
-
-            // Mobile menu functionality
-            const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
-            const mobileNav = document.getElementById('mobile-nav');
-            const mobileFormsToggle = document.getElementById('mobile-forms-toggle');
-            const mobileFormsMenu = document.getElementById('mobile-forms-menu');
-            const body = document.body;
-
-            function toggleMobileMenu() {
-                if (mobileMenuToggle && mobileNav) {
-                    mobileMenuToggle.classList.toggle('active');
-                    mobileNav.classList.toggle('active');
-                    body.classList.toggle('menu-open');
-                }
-            }
-
-            function closeMobileMenu() {
-                if (mobileMenuToggle && mobileNav) {
-                    mobileMenuToggle.classList.remove('active');
-                    mobileNav.classList.remove('active');
-                    body.classList.remove('menu-open');
-                }
-            }
-
-            // Toggle mobile menu
-            if (mobileMenuToggle) {
-                mobileMenuToggle.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    toggleMobileMenu();
-                });
-            }
-
-            // Toggle mobile forms submenu
-            if (mobileFormsToggle) {
-                mobileFormsToggle.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    mobileFormsToggle.classList.toggle('active');
-                    if (mobileFormsMenu) {
-                        mobileFormsMenu.classList.toggle('active');
-                    }
-                });
-            }
-
-            // Close mobile menu when clicking on links
-            if (mobileNav) {
-                mobileNav.addEventListener('click', function(e) {
-                    if (e.target.tagName === 'A' && !e.target.classList.contains('mobile-nav-toggle')) {
-                        closeMobileMenu();
-                    }
-                });
-            }
-
-            // Close mobile menu when clicking outside
-            document.addEventListener('click', function(e) {
-                if (mobileNav && !mobileNav.contains(e.target) && mobileMenuToggle && !mobileMenuToggle.contains(e.target)) {
-                    closeMobileMenu();
-                }
-            });
-
-            // Close mobile menu on escape key
-            document.addEventListener('keydown', function(e) {
-                if (e.key === 'Escape' && mobileNav && mobileNav.classList.contains('active')) {
-                    closeMobileMenu();
-                }
-            });
-
-            // Handle mobile logout button click
-            if (mobileLogoutBtn) {
-                mobileLogoutBtn.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    auth.signOut().then(() => {
-                        window.location.reload();
-                    }).catch((error) => {
-                        alert('Sign Out Error: ' + error.message);
-                    });
-                });
-            }
-
-            // Body scroll prevention when menu open
-            const observer = new MutationObserver(function(mutations) {
-                mutations.forEach(function(mutation) {
-                    if (mutation.attributeName === 'class') {
-                        if (body.classList.contains('menu-open')) {
-                            body.style.overflow = 'hidden';
-                        } else {
-                            body.style.overflow = '';
-                        }
-                    }
-                });
-            });
-            observer.observe(body, { attributes: true });
-
-            // --- Available Forms Section Logic (copied from forms.html) ---
-            const availableFormsList = document.getElementById('available-forms-list');
-            const searchInput = document.getElementById('available-forms-search');
-            const zipInput = document.getElementById('available-forms-zip');
-            const prevBtn = document.getElementById('forms-prev-btn');
-            const nextBtn = document.getElementById('forms-next-btn');
-
-            let availableFormsData = [];
-            let currentFormsPage = 0;
-            const FORMS_PER_PAGE = 5;
-            let showArchivedForms = false;
-
-            function normalizeFormStatus(status) {
-                const normalized = String(status || '').trim().toLowerCase();
-                if (normalized === 'archived') {
-                    return 'Archived';
-                }
-                return 'Public';
-            }
-
-            function getAvailableFormsFilters() {
-                return {
-                    search: searchInput ? searchInput.value.trim() : '',
-                    zip: zipInput ? zipInput.value.trim() : ''
-                };
-            }
-
-            function updateArchivedFormsIndicator() {
-                const indicator = document.getElementById('archived-forms-indicator');
-                if (!indicator) return;
-                if (showArchivedForms) {
-                    indicator.textContent = 'Archived forms are visible (Ctrl/Cmd + CapsLock to hide)';
-                    indicator.style.display = 'block';
-                } else {
-                    indicator.textContent = 'Archived forms are hidden (Ctrl/Cmd + CapsLock to show)';
-                    indicator.style.display = 'none';
-                }
-            }
-
-            function toggleArchivedFormsVisibility() {
-                showArchivedForms = !showArchivedForms;
-                updateArchivedFormsIndicator();
-                const filters = getAvailableFormsFilters();
-                renderAvailableForms(0, filters.search, filters.zip);
-            }
-
-            // Generate portfolio ID helper function
-            function generatePortfolioId() {
-                const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
-                let result = '';
-                for (let i = 0; i < 20; i++) {
-                    result += chars.charAt(Math.floor(Math.random() * chars.length));
-                }
-                return result;
-            }
-
-            // Load available forms from Firebase
-            async function loadAvailableForms() {
-                try {
-                    const snapshot = await db.collection('forms').get();
-                    const forms = [];
-                    
-                    snapshot.forEach(doc => {
-                        const formData = doc.data();
-                        formData.status = normalizeFormStatus(formData.status);
-                        formData.id = doc.id;
-                        
-                        // Transform URLs to use the correct format with Forms/ prefix and include portfolio ID
-                        const portfolioId = generatePortfolioId();
-                        
-                        if (formData.url) {
-                            // Respect the admin-configured path but normalize it and inject a fresh portfolioId
-                            let correctedUrl = formData.url;
-
-                            if (correctedUrl.includes('Pages/Forms/')) {
-                                correctedUrl = correctedUrl.replace('Pages/Forms/', '../Forms/');
-                            } else if (correctedUrl.startsWith('Pages/')) {
-                                correctedUrl = correctedUrl.replace('Pages/', '../Forms/');
-                            } else if (!correctedUrl.startsWith('../') && !correctedUrl.startsWith('http')) {
-                                correctedUrl = '../Forms/' + correctedUrl;
-                            }
-
-                            // Ensure the URL has the current portfolioId
-                            if (correctedUrl.includes('portfolioId=')) {
-                                correctedUrl = correctedUrl.replace(/portfolioId=[^&]*/i, `portfolioId=${portfolioId}`);
-                            } else {
-                                const separator = correctedUrl.includes('?') ? '&' : '?';
-                                correctedUrl += `${separator}portfolioId=${portfolioId}`;
-                            }
-
-                            formData.url = correctedUrl;
-                        } else {
-                            // Fallback for legacy forms: infer folder/filename from ID (e.g., sc500 -> SC-500/sc-500.html)
-                            const baseId = formData.id || '';
-                            const lowerId = baseId.toLowerCase();
-                            const hyphenated = lowerId.replace(/^([a-z]+)(\d+)$/, '$1-$2');
-                            const folderName = baseId.replace(/^([a-zA-Z]+)(\d+)$/, (_, letters, numbers) => `${letters.toUpperCase()}-${numbers}`);
-                            formData.url = `../Forms/${folderName}/${hyphenated}.html?formId=${lowerId}&portfolioId=${portfolioId}`;
-                        }
-                        
-                        forms.push(formData);
-                    });
-                    
-                    console.log('Loaded available forms from Firebase:', forms);
-                    return forms;
-                } catch (error) {
-                    console.error('Error loading available forms from Firebase:', error);
-                    return [];
-                }
-            }
-
-            let countyZipMap = null;
-            async function loadCountyZipMap() {
-                if (countyZipMap) return countyZipMap;
-                try {
-                    const response = await fetch('../JSON/county-zips.json');
-                    if (!response.ok) throw new Error('Failed to load county-zips.json');
-                    countyZipMap = await response.json();
-                    return countyZipMap;
-                } catch (e) {
-                    console.error('Error loading county-zips.json:', e);
-                    return {};
-                }
-            }
-
-            async function renderAvailableForms(page = 0, searchFilter = '', zipFilter = '') {
-                try {
-                    if (!availableFormsData.length) {
-                        availableFormsData = await loadAvailableForms();
-                    }
-                    let forms = availableFormsData.filter(form => showArchivedForms || normalizeFormStatus(form.status) !== 'Archived');
-                    if (searchFilter) {
-                        const searchTerm = searchFilter.toLowerCase();
-                        // Create a prioritized list: title matches first, then description matches
-                        const titleMatches = forms.filter(form => form.name.toLowerCase().includes(searchTerm));
-                        const descriptionMatches = forms.filter(form => 
-                            form.description && 
-                            form.description.toLowerCase().includes(searchTerm) && 
-                            !form.name.toLowerCase().includes(searchTerm) // Exclude already matched titles
-                        );
-                        // Combine with title matches first, then description matches
-                        forms = [...titleMatches, ...descriptionMatches];
-                    }
-                    if (zipFilter) {
-                        const countyZipMap = await loadCountyZipMap();
-                        const matchingCounties = Object.entries(countyZipMap)
-                            .filter(([county, zips]) => zips.includes(zipFilter))
-                            .map(([county]) => county);
-                        forms = forms.filter(form => Array.isArray(form.counties) && form.counties.some(c => matchingCounties.includes(c)));
-                    }
-                    const totalPages = Math.ceil(forms.length / FORMS_PER_PAGE);
-                    if (page < 0) page = 0;
-                    if (page >= totalPages) page = totalPages - 1;
-                    currentFormsPage = page;
-                    const start = page * FORMS_PER_PAGE;
-                    const end = start + FORMS_PER_PAGE;
-                    const formsToShow = forms.slice(start, end);
-                    // Animate out
-                    availableFormsList.classList.remove('fade-in');
-                    availableFormsList.classList.add('fade-out');
-                    setTimeout(() => {
-                        availableFormsList.innerHTML = '';
-                        formsToShow.forEach(form => {
-                            const li = document.createElement('li');
-                            const formInfo = document.createElement('div');
-                            formInfo.style.display = 'flex';
-                            formInfo.style.flexDirection = 'column';
-                            formInfo.style.gap = '4px';
-                            formInfo.style.flex = '1';
-
-                            const anchor = document.createElement('a');
-                            anchor.href = '#';
-                            anchor.setAttribute('data-form-id', form.id);
-                            anchor.setAttribute('data-form-url', form.url);
-                            anchor.textContent = form.name;
-                            anchor.style.fontWeight = 'bold';
-                            anchor.style.fontSize = '1.1em';
-                            anchor.style.color = '#2c3e50';
-                            anchor.style.textDecoration = 'none';
-
-                            const description = document.createElement('div');
-                            description.textContent = form.description || 'No description available';
-                            description.style.fontSize = '0.9em';
-                            description.style.color = '#7f8c8d';
-                            description.style.lineHeight = '1.4';
-                            description.style.marginTop = '0px';
-                            description.style.marginBottom = '10px';
-
-                            formInfo.appendChild(anchor);
-                            formInfo.appendChild(description);
-
-                            if (showArchivedForms && normalizeFormStatus(form.status) === 'Archived') {
-                                const archivedBadge = document.createElement('div');
-                                archivedBadge.textContent = 'Archived';
-                                archivedBadge.style.display = 'inline-block';
-                                archivedBadge.style.alignSelf = 'flex-start';
-                                archivedBadge.style.background = '#f6e5e5';
-                                archivedBadge.style.color = '#c0392b';
-                                archivedBadge.style.border = '1px solid #e0b4b4';
-                                archivedBadge.style.borderRadius = '8px';
-                                archivedBadge.style.padding = '2px 8px';
-                                archivedBadge.style.fontSize = '0.78em';
-                                archivedBadge.style.fontWeight = '600';
-                                archivedBadge.style.marginTop = '6px';
-                                formInfo.appendChild(archivedBadge);
-                            }
-                            // Create Click Here button
-                            const addButton = document.createElement('button');
-                            addButton.textContent = 'Click Here';
-                            addButton.classList.add('form-action-button');
-                            addButton.dataset.formId = form.id;
-                            addButton.dataset.formUrl = form.url;
-                            addButton.dataset.formName = form.name;
-                            addButton.addEventListener('click', (e) => {
-                                e.preventDefault();
-                                addFormToPortfolio(form.id, form.url, form.name);
-                            });
-                            li.appendChild(formInfo);
-                            li.appendChild(addButton);
-                            availableFormsList.appendChild(li);
-                        });
-                        // Animate in
-                        availableFormsList.classList.remove('fade-out');
-                        availableFormsList.classList.add('fade-in');
-                    }, 180);
-                    // Update pagination buttons
-                    prevBtn.disabled = (page === 0);
-                    nextBtn.disabled = (page >= totalPages - 1);
-                } catch (error) {
-                    console.error('Error rendering available forms:', error);
-                }
-            }
-
-            async function addFormToPortfolio(formId, formUrl, formName) {
-                const user = auth.currentUser;
-                if (!user) {
-                    // Not signed in, just go to the form
-                    window.location.href = formUrl;
-                    return;
-                }
-                const userId = user.uid;
-                try {
-                    // Check if form exists in user's collection
-                    const formDoc = await db.collection('users').doc(userId).collection('forms').doc(formId).get();
-                    if (formDoc.exists) {
-                        // Instead of alert, redirect to the form page
-                        window.location.href = formUrl;
-                    } else {
-                        // Add new form to user's collection
-                        await db.collection('users').doc(userId).collection('forms').doc(formId).set({
-                            name: formName,
-                            url: formUrl,
-                            addedAt: firebase.firestore.FieldValue.serverTimestamp()
-                        });
-                        // Optionally refresh UI
-                    }
-                } catch (error) {
-                    console.error('Error handling form:', error);
-                }
-            }
-
-            // Event listeners for search and pagination
-            if (prevBtn) {
-                prevBtn.addEventListener('click', function() {
-                    const filters = getAvailableFormsFilters();
-                    renderAvailableForms(currentFormsPage - 1, filters.search, filters.zip);
-                });
-            }
-            if (nextBtn) {
-                nextBtn.addEventListener('click', function() {
-                    const filters = getAvailableFormsFilters();
-                    renderAvailableForms(currentFormsPage + 1, filters.search, filters.zip);
-                });
-            }
-            if (searchInput) {
-                searchInput.addEventListener('input', function() {
-                    const filters = getAvailableFormsFilters();
-                    renderAvailableForms(0, filters.search, filters.zip);
-                });
-            }
-            if (zipInput) {
-                zipInput.addEventListener('input', function(e) {
-                    // Only allow numbers, max 5 digits
-                    let val = zipInput.value.replace(/\D/g, '');
-                    if (val.length > 5) val = val.slice(0, 5);
-                    zipInput.value = val;
-                    const filters = getAvailableFormsFilters();
-                    renderAvailableForms(0, filters.search, filters.zip);
-                });
-            }
-            // Initial render
-            renderAvailableForms(0);
-            updateArchivedFormsIndicator();
-
-            document.addEventListener('keydown', function(e) {
-                const isToggle = (e.ctrlKey || e.metaKey) && (e.key === 'CapsLock' || e.code === 'CapsLock');
-                if (isToggle && !e.repeat) {
-                    e.preventDefault();
-                    toggleArchivedFormsVisibility();
-                }
-            });
-
-
-            
-            // Sliding Cart Menu (auth-aware: signed-in users see cart; others see sign-up prompt)
-            const cartIconLink = document.getElementById('cart-icon-link');
-            const cartOverlay = document.getElementById('cart-overlay');
-            const cartSideMenu = document.getElementById('cart-side-menu');
-            const cartCloseBtn = document.getElementById('cart-close-btn');
-            const cartMessage = document.getElementById('cart-message');
-            const cartDescription = document.getElementById('cart-description');
-            const cartSignupBtn = document.getElementById('cart-signup-btn');
-            const cartItemsList = document.getElementById('cart-items-list');
-            const cartCheckoutBtn = document.getElementById('cart-checkout-btn');
-            const cartContent = document.getElementById('cart-content');
-            const cartIconLarge = cartContent ? cartContent.querySelector('.cart-icon-large') : null;
-
-            function openCart() {
-                cartOverlay.classList.add('active');
-                cartSideMenu.classList.add('active');
-                cartOverlay.style.opacity = '1';
-                cartOverlay.style.visibility = 'visible';
-                document.body.style.overflow = 'hidden';
-                if (cartContent) cartContent.scrollTop = 0;
-            }
-
-            function closeCart() {
-                cartOverlay.classList.remove('active');
-                cartSideMenu.classList.remove('active');
-                cartOverlay.style.opacity = '0';
-                cartOverlay.style.visibility = 'hidden';
-                document.body.style.overflow = '';
-            }
-            function getCookie(name) {
-                const eq = name + '=';
-                const parts = document.cookie.split(';');
-                for (let c of parts) {
-                    while (c.charAt(0) === ' ') c = c.slice(1);
-                    if (c.indexOf(eq) === 0) return c.slice(eq.length);
-                }
-                return null;
-            }
-
-            cartIconLink.addEventListener('click', async function(e) {
-                e.preventDefault();
-                openCart();
-                const user = firebase.auth().currentUser;
-                if (user) {
-                    if (cartContent) cartContent.style.justifyContent = 'flex-start';
-                    if (cartIconLarge) cartIconLarge.style.display = 'block';
-                    cartSignupBtn.style.display = 'none';
-                    cartItemsList.style.display = 'block';
-                    cartCheckoutBtn.style.display = 'none';
-                    cartItemsList.innerHTML = '';
-                    var cartData = getCookie('formwiz_cart') || (typeof localStorage !== 'undefined' ? localStorage.getItem('formwiz_cart') : null);
-                    var cart = [];
-                    try {
-                        if (cartData) {
-                            if (cartData.startsWith('%')) cartData = decodeURIComponent(cartData);
-                            cart = JSON.parse(cartData);
-                        }
-                    } catch (err) {
-                        cart = [];
-                    }
-                    if (!Array.isArray(cart) || cart.length === 0) {
-                        if (cartContent) cartContent.style.justifyContent = 'center';
-                        if (cartIconLarge) cartIconLarge.style.display = 'block';
-                        cartMessage.style.display = 'none';
-                        cartDescription.style.display = 'none';
-                        cartItemsList.innerHTML = '<div style="color:#7f8c8d;font-size:1.1em;margin-top:18px;">Your cart is empty.</div>';
-                        cartCheckoutBtn.style.display = 'none';
-                        return;
-                    }
-                    cartMessage.textContent = 'Your Cart';
-                    cartDescription.textContent = 'Review your selected forms and proceed to checkout.';
-                    cartMessage.style.display = 'block';
-                    cartDescription.style.display = 'block';
-                    cartItemsList.innerHTML = '<div style="color:#7f8c8d;font-size:1.1em;margin-top:18px;text-align:center;width:100%;">Loading cart...</div>';
-
-                    async function fetchStripePrice(priceId) {
-                        try {
-                            const res = await fetch('/stripe-price/' + priceId, { mode: 'cors' });
-                            if (!res.ok) return null;
-                            return await res.json();
-                        } catch (e2) {
-                            return null;
-                        }
-                    }
-
-                    const groupedItems = new Map();
-                    for (let i = 0; i < cart.length; i++) {
-                        const item = cart[i];
-                        const groupKey = item && item.portfolioId ? String(item.portfolioId) : 'NO_PORTFOLIO_ID';
-                        if (!groupedItems.has(groupKey)) groupedItems.set(groupKey, []);
-                        groupedItems.get(groupKey).push({ item, index: i });
-                    }
-
-                    const normalizeFormId = (value) => String(value || '').replace(/\.pdf$/i, '').trim().toLowerCase();
-
-                    let html = '';
-                    let totalAmount = 0;
-                    for (const [groupKey, entries] of groupedItems.entries()) {
-                        let groupName = '';
-                        const withExplicitName = entries.find(entry => entry.item && entry.item.formData && entry.item.formData.formName);
-                        if (withExplicitName) groupName = String(withExplicitName.item.formData.formName).trim();
-
-                        if (!groupName) {
-                            const parentRow = entries.find(entry => {
-                                const fid = normalizeFormId(entry.item && entry.item.formId);
-                                const ofid = normalizeFormId(entry.item && entry.item.originalFormId);
-                                return fid && ofid && fid === ofid;
-                            });
-                            if (parentRow && parentRow.item && parentRow.item.title) groupName = String(parentRow.item.title).trim();
-                        }
-
-                        if (!groupName) {
-                            const titled = entries.find(entry => entry.item && entry.item.title);
-                            if (titled) groupName = String(titled.item.title).trim();
-                        }
-
-                        if (!groupName) {
-                            groupName = groupKey === 'NO_PORTFOLIO_ID' ? 'Ungrouped Forms' : 'Portfolio Group';
-                        }
-
-                        html += '<div class="cart-group"><div class="cart-group-header">' + groupName + ' (' + entries.length + ' item' + (entries.length === 1 ? '' : 's') + ')</div>';
-
-                        for (const entry of entries) {
-                            const item = entry.item;
-                            const priceInfo = await fetchStripePrice(item.priceId);
-                            let display = '...';
-                            if (priceInfo && priceInfo.unit_amount != null) {
-                                display = '$' + (priceInfo.unit_amount / 100).toFixed(2);
-                                totalAmount += (priceInfo.unit_amount / 100);
-                            }
-                            let defendantDisplay = '';
-                            if (item.defendantName) {
-                                const capName = String(item.defendantName)
-                                    .split(/\s+/)
-                                    .map(function(w) { return w.charAt(0).toUpperCase() + w.slice(1).toLowerCase(); })
-                                    .join(' ');
-                                defendantDisplay = '<div style="font-weight:bold;color:#e74c3c;">Defendant: ' + capName + '</div>';
-                            }
-                            html += '<div class="cart-item">' +
-                                '<div class="cart-item-info">' +
-                                '<div class="cart-item-title">' + (item.title || 'Form') + '</div>' +
-                                defendantDisplay +
-                                (item.countyName ? '<div class="cart-item-county" style="font-size:0.98em;color:#153a5b;margin-bottom:2px;">' + item.countyName + '</div>' : '') +
-                                '<div class="cart-item-price">' + display + '</div></div>' +
-                                '<button class="remove-item" title="Remove" data-index="' + entry.index + '"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h10"></path><path d="M8 7V5.8a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1V7"></path><rect x="6.5" y="7" width="7" height="9" rx="1.2"></rect><line x1="9" y1="10" x2="9" y2="14"></line><line x1="11" y1="10" x2="11" y2="14"></line></svg></button></div>';
-                        }
-
-                        html += '</div>';
-                    }
-
-                    html += '<div class="cart-summary"><div class="summary-label">Total:</div><div class="total-amount">$' + totalAmount.toFixed(2) + '</div><button class="cart-summary-checkout-btn" id="cart-summary-checkout-btn">Checkout - $' + totalAmount.toFixed(2) + '</button></div>';
-                    cartItemsList.innerHTML = html;
-                    cartCheckoutBtn.style.display = 'none';
-                    cartItemsList.querySelectorAll('.remove-item').forEach(function(btn) {
-                        btn.addEventListener('click', function() {
-                            const cartIndex = parseInt(btn.getAttribute('data-index'), 10);
-                            if (isNaN(cartIndex) || cartIndex < 0 || cartIndex >= cart.length) return;
-                            cart.splice(cartIndex, 1);
-                            document.cookie = 'formwiz_cart=' + encodeURIComponent(JSON.stringify(cart)) + ';path=/;max-age=2592000';
-                            try { localStorage.setItem('formwiz_cart', JSON.stringify(cart)); } catch (e3) {}
-                            updateCartCountBadge();
-                            cartIconLink.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
-                        });
-                    });
-                    const summaryCheckoutBtn = document.getElementById('cart-summary-checkout-btn');
-                    if (summaryCheckoutBtn) {
-                        summaryCheckoutBtn.onclick = function() { window.location.href = 'cart.html'; };
-                    }
-                } else {
-                    if (cartContent) cartContent.style.justifyContent = 'center';
-                    if (cartIconLarge) cartIconLarge.style.display = 'block';
-                    cartMessage.textContent = 'Create an account to start shopping!';
-                    cartMessage.style.display = 'block';
-                    cartDescription.style.display = 'block';
-                    cartSignupBtn.style.display = 'inline-block';
-                    cartItemsList.style.display = 'none';
-                    cartCheckoutBtn.style.display = 'none';
-                }
-            });
-
-            cartCloseBtn.addEventListener('click', closeCart);
-            cartOverlay.addEventListener('click', function(e) {
-                if (e.target === cartOverlay) {
-                    closeCart();
-                }
-            });
-
-            // Keyboard accessibility for cart menu
-            document.addEventListener('keydown', function(e) {
-                if (e.key === 'Escape') {
-                    closeCart();
-                }
-            });
-
-            if (logoutBtn) {
-                logoutBtn.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    auth.signOut().then(() => {
-                        window.location.href = '../index.html';
-                    }).catch((error) => {
-                        alert('Sign Out Error: ' + error.message);
-                    });
-                });
-            }
-        });
-    </script>
-    <!-- Authentication Script -->
-    <script src="../auth.js"></script>
+    <script src="/js/firebase-init.js"></script>
+    <script src="/Pages/cart.js"></script>
+    <script src="/js/site.js"></script>
+    <!-- /fs:scripts -->
 </body>
 </html>

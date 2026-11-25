@@ -1,6 +1,10 @@
 # Use Node.js LTS as base image
 FROM node:20-slim
 
+# www.form-star.com (website/scripts/deploy-form-star.sh): public, and PDFs filled by formstar-dochelper.
+# Render's environment settings override these.
+ENV PREVIEW_GATE=off TOOLS_URL=https://formstar-dochelper.onrender.com
+
 # Install LaTeX and required packages
 # Using texlive-latex-base for basic LaTeX support
 # texlive-latex-extra for additional packages
