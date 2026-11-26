@@ -3,6 +3,8 @@
 
    - Progress: how much of the form is behind you, and a bar, in place of the
      generator's stepper (one circle per court form: a lone "1 FW-001" on a one-form interview).
+     A back arrow beside it goes one step back in the form, as the form's own Back arrow does
+     (never out of the form: the page head's "Back" does that). Owner's request, Nov 25, 2026.
    - The generator's inline colors: it draws boxes and hover states with inline styles (a sky-blue
      border on every address and table box, set !important inline, which no stylesheet can
      override), so they are cleared here and css/formstar-interview.css styles them.
@@ -47,11 +49,40 @@
   var progress = document.createElement('div');
   progress.className = 'fs-progress';
   progress.setAttribute('aria-live', 'polite');
-  progress.innerHTML = '<div class="fs-progress__row"><span class="fs-progress__name"></span></div>'
+  progress.innerHTML = '<div class="fs-progress__row"><button type="button" class="fs-progress__back" aria-label="Back to the previous step" title="Back">'
+    + '<svg aria-hidden="true"><use href="#i-arrow"/></svg></button><span class="fs-progress__name"></span></div>'
     + '<div class="fs-progress__track" aria-hidden="true"><span class="fs-progress__fill"></span></div>';
   box.insertBefore(progress, box.firstChild);
   var nameEl = progress.querySelector('.fs-progress__name');
   var fillEl = progress.querySelector('.fs-progress__fill');
+  var backEl = progress.querySelector('.fs-progress__back');
+
+  // Back, one step: on the finish screen, back to the last page (the finish screen's own Back);
+  // in the form, whatever the page's own back arrow does on the step showing (the previous
+  // question, or the previous page). Off where there's no step behind you.
+  function finishShowing() {
+    var thanks = document.getElementById('thankYouMessage');
+    return !!(thanks && thanks.offsetParent !== null);
+  }
+  function pageBack() {
+    var sec = form.querySelector('.section.active');
+    var prev = sec && sec.querySelector('.question-prev');
+    if (!prev || prev.disabled) return null;
+    var cs = window.getComputedStyle(prev);
+    if (cs.display === 'none' || cs.visibility === 'hidden') return null;
+    return prev;
+  }
+  function drawBack() {
+    var can = finishShowing() ? typeof window.backFromThankYou === 'function' : !!pageBack();
+    if (backEl.disabled === !can) return;
+    backEl.disabled = !can;
+    backEl.classList.toggle('is-off', !can);
+  }
+  backEl.addEventListener('click', function () {
+    if (finishShowing()) { if (typeof window.backFromThankYou === 'function') window.backFromThankYou(); return; }
+    var prev = pageBack();
+    if (prev) prev.click();
+  });
 
   function sections() { return Array.prototype.slice.call(form.querySelectorAll('.section')); }
 
@@ -77,6 +108,328 @@
     fillEl.style.width = (done ? 100 : Math.max(pct, 3)) + '%';
   }
 
+  /* ---- An answer we filled in, marked with an "i" ------------------------------------------ */
+  // The question's heading gets a small "i"; hovering, focusing or tapping it says where the answer came
+  // from and to check it. The answer's own box points at the note (aria-describedby), so a screen reader
+  // reads it too. Changing the answer makes it the filer's own, and the "i" goes. First used by the court's
+  // county below; the information bank (INFORMATION-BANK.md) is to use it for every answer it fills.
+  var noteSeq = 0;
+  function markFilled(el, text) {
+    var q = el && el.closest('.question-container');
+    var head = q && q.querySelector('.question-text, h3');
+    if (!head || el.getAttribute('data-fs-filled')) return;
+    var id = 'fs-filled-note-' + (++noteSeq);
+    var wrap = document.createElement('span');
+    wrap.className = 'fs-filled';
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'fs-filled__i';
+    btn.setAttribute('aria-label', 'Why this is filled in');
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-controls', id);
+    btn.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>';
+    var note = document.createElement('span');
+    note.className = 'fs-filled__note';
+    note.id = id;
+    note.setAttribute('role', 'tooltip');
+    note.textContent = text;
+    note.hidden = true;
+    wrap.appendChild(btn);
+    head.appendChild(wrap);
+    // The note goes under the heading, not in it: the page names some boxes from the heading's text
+    // (updateHiddenCheckboxes), and the button adds none (its name is an aria-label).
+    head.insertAdjacentElement('afterend', note);
+    el.setAttribute('data-fs-filled', '1');
+    el.setAttribute('aria-describedby', ((el.getAttribute('aria-describedby') || '') + ' ' + id).trim());
+    var pinned = false;
+    var show = function (on) { note.hidden = !on; btn.setAttribute('aria-expanded', on ? 'true' : 'false'); };
+    btn.addEventListener('mouseenter', function () { show(true); });
+    btn.addEventListener('mouseleave', function () { if (!pinned) show(false); });
+    btn.addEventListener('focus', function () { show(true); });
+    btn.addEventListener('blur', function () { pinned = false; show(false); });
+    btn.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); pinned = !pinned || note.hidden; show(pinned); });
+    document.addEventListener('click', function (e) { if (pinned && !wrap.contains(e.target) && !note.contains(e.target)) { pinned = false; show(false); } });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { pinned = false; show(false); } });
+    var filled = el.value;
+    el.addEventListener('change', function clear() {
+      if (el.value === filled) return;   // the page's own events after a fill keep the mark
+      wrap.remove();
+      note.remove();
+      el.removeAttribute('data-fs-filled');
+      el.setAttribute('aria-describedby', (el.getAttribute('aria-describedby') || '').replace(id, '').trim());
+      el.removeEventListener('change', clear);
+    });
+  }
+
+  /* ---- The court's county from your account ---------------------------------------------- */
+  // Owner's request, November 25, 2026: "Which county is the court in?" starts as the county of the
+  // address on the filer's account. js/site.js keeps the account's ZIP in this browser (these pages run
+  // without Firebase), CountyLookup/zipData.js gives its county, and the court lookup then fills the
+  // court's address as if the filer had picked it. Only an empty county, only signed in, only a
+  // California ZIP that lies in one county (a ZIP split between counties picks nothing), and the "i"
+  // says where it came from. Tested by tools/tests/account-county.test.js.
+  function accountCounty() {
+    try {
+      if (localStorage.getItem('fs_auth') !== 'in') return null;
+      var u = JSON.parse(localStorage.getItem('fs_user') || 'null');
+      if (!u || !/^\d{5}$/.test(u.z || '') || (u.s && u.s !== 'CA' && u.s !== 'California')) return null;
+      if (typeof window.getCountyFromZip !== 'function') return null;
+      var county = window.getCountyFromZip(u.z);
+      var parts = typeof window.getCountiesForZip === 'function' ? window.getCountiesForZip(u.z) : [];
+      if (parts.length > 1 && !(parts[0].share >= 0.8)) return null;
+      var d = window.zipCodeDetails && window.zipCodeDetails[u.z];
+      return county ? { county: county, zip: u.z, city: d && d.city } : null;
+    } catch (e) { return null; }
+  }
+  function countyFromAccount() {
+    var lookups = (typeof courtLookups !== 'undefined' && Array.isArray(courtLookups)) ? courtLookups : [];
+    if (!lookups.length) return;
+    var a = accountCounty();
+    if (!a) return;
+    lookups.forEach(function (cfg) {
+      var sel = document.getElementById(cfg.county);
+      if (!sel || sel.tagName !== 'SELECT' || String(sel.value || '').trim()) return;
+      if (!Array.prototype.some.call(sel.options, function (o) { return o.value === a.county; })) return;
+      sel.value = a.county;
+      sel.dispatchEvent(new Event('change', { bubbles: true }));
+      markFilled(sel, 'Filled in from the address on your account: ' + (a.city ? a.city + ', ' : '') + 'ZIP ' + a.zip
+        + ' is in ' + a.county + ' County. If your case is in a different county, choose that one.');
+    });
+  }
+  if (document.readyState === 'complete') setTimeout(countyFromAccount, 300);
+  else window.addEventListener('load', function () { setTimeout(countyFromAccount, 300); });
+
+  /* ---- A document the filer adds: a PDF, or photos of its pages ------------------------------- */
+  // The generator's upload takes PDFs only, and most people have a photo of the paper on their phone.
+  // Photos picked together become one PDF, a page each, letter size, before the page sees them; the
+  // packet then carries them like any form (downloaded with the forms, saved to My Forms). Owner's
+  // request, November 25, 2026 ("a golden portfolio with all the documents"). hint-scripts/attachments.
+  function jpegOf(file) {
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function () {
+        var scale = Math.min(1, 2000 / Math.max(img.naturalWidth, img.naturalHeight));
+        var c = document.createElement('canvas');
+        c.width = Math.max(1, Math.round(img.naturalWidth * scale));
+        c.height = Math.max(1, Math.round(img.naturalHeight * scale));
+        var ctx = c.getContext('2d');
+        ctx.fillStyle = '#fff';
+        ctx.fillRect(0, 0, c.width, c.height);
+        ctx.drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url);
+        c.toBlob(function (b) {
+          if (!b) return reject(new Error('That picture could not be read.'));
+          b.arrayBuffer().then(function (buf) { resolve({ bytes: new Uint8Array(buf), w: c.width, h: c.height }); });
+        }, 'image/jpeg', 0.85);
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('That picture could not be read. Try a JPG or PNG.')); };
+      img.src = url;
+    });
+  }
+  // A plain PDF: one letter-size page per picture, the picture fitted inside half-inch margins.
+  function pdfOfJpegs(pics) {
+    var enc = new TextEncoder();
+    var parts = [];
+    var size = 0;
+    var offsets = [];
+    function put(x) { var b = typeof x === 'string' ? enc.encode(x) : x; parts.push(b); size += b.length; }
+    function obj(n, body) { offsets[n] = size; put(n + ' 0 obj\n'); body(); put('\nendobj\n'); }
+    var n = pics.length;
+    put('%PDF-1.4\n%âãÏÓ\n');
+    obj(1, function () { put('<< /Type /Catalog /Pages 2 0 R >>'); });
+    var kids = [];
+    for (var i = 0; i < n; i++) kids.push((3 + i * 3) + ' 0 R');
+    obj(2, function () { put('<< /Type /Pages /Kids [' + kids.join(' ') + '] /Count ' + n + ' >>'); });
+    pics.forEach(function (p, i) {
+      var page = 3 + i * 3, image = page + 1, content = page + 2;
+      var W = 612, H = 792, m = 36;
+      var k = Math.min((W - 2 * m) / p.w, (H - 2 * m) / p.h);
+      var dw = (p.w * k).toFixed(2), dh = (p.h * k).toFixed(2);
+      var x = ((W - p.w * k) / 2).toFixed(2), y = ((H - p.h * k) / 2).toFixed(2);
+      var draw = 'q ' + dw + ' 0 0 ' + dh + ' ' + x + ' ' + y + ' cm /Im0 Do Q';
+      obj(page, function () { put('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + W + ' ' + H + '] /Resources << /XObject << /Im0 ' + image + ' 0 R >> >> /Contents ' + content + ' 0 R >>'); });
+      obj(image, function () {
+        put('<< /Type /XObject /Subtype /Image /Width ' + p.w + ' /Height ' + p.h + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + p.bytes.length + ' >>\nstream\n');
+        put(p.bytes);
+        put('\nendstream');
+      });
+      obj(content, function () { put('<< /Length ' + draw.length + ' >>\nstream\n' + draw + '\nendstream'); });
+    });
+    var count = 3 + n * 3;
+    var xref = size;
+    put('xref\n0 ' + count + '\n0000000000 65535 f \n');
+    for (var j = 1; j < count; j++) put(String(offsets[j]).padStart(10, '0') + ' 00000 n \n');
+    put('trailer\n<< /Size ' + count + ' /Root 1 0 R >>\nstartxref\n' + xref + '\n%%EOF\n');
+    return new Blob(parts, { type: 'application/pdf' });
+  }
+  // Pages built before the generator freed downloaded files a moment later free them at once, and the
+  // browser could drop the filer's own document from the download: freed later here, on every page.
+  var revokeNow = URL.revokeObjectURL;
+  URL.revokeObjectURL = function (u) { setTimeout(function () { revokeNow.call(URL, u); }, 4000); };
+  function isPicture(f) { return /^image\//.test(f.type) || /\.(jpe?g|png|gif|webp|heic|heif)$/i.test(f.name || ''); }
+  window.FormStarPhotosToPdf = async function (files, name) {
+    var pics = [];
+    for (var i = 0; i < files.length; i++) pics.push(await jpegOf(files[i]));
+    return new File([pdfOfJpegs(pics)], (name || 'Photos') + '.pdf', { type: 'application/pdf' });
+  };
+  function readyUploads() {
+    Array.prototype.forEach.call(document.querySelectorAll('input[type="file"][id^="fileUpload_"]'), function (input) {
+      if (input.getAttribute('data-fs-photos')) return;
+      input.setAttribute('data-fs-photos', '1');
+      input.setAttribute('accept', '.pdf,application/pdf,image/*');
+      input.multiple = true;
+      var zone = input.closest('.file-upload-container');
+      var hint = zone && zone.querySelector('.file-upload-hint');
+      if (hint) hint.textContent = 'A PDF, or photos of the pages (pick several at once to make one file)';
+    });
+  }
+  if (typeof window.handleFileUpload === 'function') {
+    var upload = window.handleFileUpload;
+    window.handleFileUpload = async function (questionId, input) {
+      var files = Array.prototype.slice.call((input && input.files) || []);
+      var pictures = files.filter(isPicture);
+      var pdfs = files.filter(function (f) { return !isPicture(f); });
+      var one = function (file) {
+        var dt = new DataTransfer();
+        dt.items.add(file);
+        try { input.files = dt.files; } catch (e) { return upload.call(this, questionId, { files: [file] }); }
+        return upload.call(this, questionId, input);
+      };
+      try {
+        if (pictures.length) {
+          var titled = (Array.isArray(window.fileUploadQuestions) ? window.fileUploadQuestions : []).filter(function (q) { return String(q.questionId) === String(questionId); })[0];
+          await one(await window.FormStarPhotosToPdf(pictures, (titled && titled.fileTitle) || 'Photos'));
+        }
+        for (var i = 0; i < pdfs.length; i++) await one(pdfs[i]);
+      } catch (err) {
+        window.alert(err && err.message ? err.message : 'That file could not be added. Try a PDF, JPG or PNG.');
+      }
+    };
+  }
+  readyUploads();
+
+  /* ---- Your answers, kept through a reload ---------------------------------------------------- */
+  // Owner's request, November 25, 2026: fill half a form, reload, and pick up where you left off. The
+  // generator's own draft code runs only with Firebase, which these pages don't load, so they kept
+  // nothing. Kept here, in the format the page's recorded fill uses (applyBakedFill: every answer by
+  // box id, and which questions show), with the step you were on:
+  //   - this tab (sessionStorage): a reload puts it all back by itself;
+  //   - this browser (localStorage, 30 days): a later visit is offered it ("Pick up where you left
+  //     off"), never given it unasked, so a shared computer or a new case starts clean;
+  //   - a Quick exit packet (domestic violence and the like) keeps it in this tab only: closing the tab
+  //     leaves nothing behind.
+  // Start over forgets it. Tested by tools/tests/draft-resume.test.js.
+  var DRAFT_KEY = 'fs_draft:' + ((location.pathname.match(/\/Forms\/([^/]+)\//) || [])[1] || location.pathname);
+  // Read when used: the Quick exit link comes after this script on the page.
+  function safety() { return !!document.querySelector('.fs-quick-exit'); }
+  var draftReady = false;
+  var draftTimer = null;
+  // Off in a browser a program drives (the pipeline's checks open, fill and reload pages by the
+  // thousand: a draft carried from one check into the next would change what it sees), unless a test
+  // switches it on (localStorage fs_drafts = "on").
+  var automated = false;
+  try { automated = navigator.webdriver === true && localStorage.getItem('fs_drafts') !== 'on'; } catch (e) { automated = true; }
+  function canDraft() { return !automated && typeof window.bakedControls === 'function' && typeof window.bakedSkip === 'function' && typeof window.applyBakedFill === 'function'; }
+  function draftSnapshot() {
+    var values = {};
+    var n = 0;
+    window.bakedControls().forEach(function (el) {
+      if (window.bakedSkip(el)) return;
+      if (el.type === 'checkbox' || el.type === 'radio') { if (el.checked) { values[el.id] = true; n++; } return; }
+      var v = String(el.value || '');
+      if (v && !(el.tagName === 'SELECT' && el.selectedIndex === 0 && !el.options[0].value)) { values[el.id] = v; n++; }
+    });
+    if (!n) return null;
+    var shown = Array.prototype.map.call(document.querySelectorAll('.question-container:not(.hidden)'), function (c) { return c.id; }).filter(Boolean);
+    var active = form.querySelector('.section.active');
+    return { v: 1, at: Date.now(), values: values, shown: shown, section: active ? Number(active.id.replace(/\D/g, '')) || 1 : 1, count: n };
+  }
+  function saveDraft() {
+    draftTimer = null;
+    if (!draftReady || !canDraft() || window.__MAX_FILL_IN_PROGRESS__) return;
+    try {
+      var snap = draftSnapshot();
+      var text = snap ? JSON.stringify(snap) : null;
+      if (text) sessionStorage.setItem(DRAFT_KEY, text); else sessionStorage.removeItem(DRAFT_KEY);
+      if (!safety()) { if (text) localStorage.setItem(DRAFT_KEY, text); else localStorage.removeItem(DRAFT_KEY); }
+    } catch (e) { /* storage full or blocked: the page works without it */ }
+  }
+  function draftSoon() { if (draftReady && !draftTimer) draftTimer = setTimeout(saveDraft, 600); }
+  function forgetDraft() {
+    // Nothing pending may write the old answers back while the page resets.
+    if (draftTimer) { clearTimeout(draftTimer); draftTimer = null; }
+    draftReady = false;
+    try { sessionStorage.removeItem(DRAFT_KEY); localStorage.removeItem(DRAFT_KEY); } catch (e) {}
+    setTimeout(function () { draftReady = true; }, 1500);
+  }
+  function readDraft(store) {
+    try {
+      var d = JSON.parse(store.getItem(DRAFT_KEY) || 'null');
+      if (!d || d.v !== 1 || !d.values) return null;
+      if (Date.now() - d.at > 30 * 24 * 3600 * 1000) { store.removeItem(DRAFT_KEY); return null; }
+      return d;
+    } catch (e) { return null; }
+  }
+  async function restoreDraft(d) {
+    draftReady = false;
+    try {
+      await window.applyBakedFill({ values: d.values, shown: d.shown });
+      if (typeof window.fwSyncDateFields === 'function') window.fwSyncDateFields();
+      // The boxes the page builds from answers (linked and computed fields), as after any answer.
+      if (typeof window.fwRefreshDerivedFields === 'function') window.fwRefreshDerivedFields();
+      if (d.section > 1 && typeof window.navigateSection === 'function' && document.getElementById('section' + d.section)) window.navigateSection(d.section);
+    } catch (e) { console.error('Restoring your answers failed', e); }
+    draftReady = true;
+    saveDraft();
+  }
+  function offerDraft(d) {
+    var bar = document.createElement('div');
+    bar.className = 'fs-draft-offer';
+    bar.setAttribute('role', 'region');
+    bar.setAttribute('aria-label', 'Saved answers');
+    var when = new Date(d.at);
+    var p = document.createElement('p');
+    p.textContent = 'You started this form on ' + when.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) + ' at '
+      + when.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }) + ' (' + d.count + ' answers). Pick up where you left off?';
+    var yes = document.createElement('button');
+    yes.type = 'button';
+    yes.className = 'fs-btn fs-btn--sm';
+    yes.textContent = 'Pick up where I left off';
+    var no = document.createElement('button');
+    no.type = 'button';
+    no.className = 'fs-btn fs-btn--secondary fs-btn--sm';
+    no.textContent = 'Start fresh';
+    yes.addEventListener('click', function () { bar.remove(); restoreDraft(d); });
+    no.addEventListener('click', function () { bar.remove(); forgetDraft(); draftReady = true; });
+    var row = document.createElement('div');
+    row.className = 'fs-draft-offer__actions';
+    row.appendChild(yes);
+    row.appendChild(no);
+    bar.appendChild(p);
+    bar.appendChild(row);
+    box.insertBefore(bar, progress.nextSibling);
+  }
+  function startDrafts() {
+    if (!canDraft()) return;
+    var here = readDraft(sessionStorage);
+    if (here) { restoreDraft(here); return; }
+    var before = safety() ? null : readDraft(localStorage);
+    if (before) { offerDraft(before); return; }   // saving starts once they choose
+    draftReady = true;
+  }
+  if (typeof window.restartForm === 'function') {
+    var restartDrafts = window.restartForm;
+    window.restartForm = function () { forgetDraft(); return restartDrafts.apply(this, arguments); };
+  }
+  // Kept on what a person does (typing, choosing, Next and Back), not on what the page does by itself.
+  ['input', 'change', 'click'].forEach(function (type) {
+    document.addEventListener(type, function (e) { if (e.isTrusted) draftSoon(); }, true);
+  });
+  window.addEventListener('pagehide', function () { if (draftTimer) { clearTimeout(draftTimer); saveDraft(); } });
+  if (document.readyState === 'complete') setTimeout(startDrafts, 200);
+  else window.addEventListener('load', function () { setTimeout(startDrafts, 200); });
+
   /* ---- The generator's inline colors --------------------------------------------------- */
   var INLINE = ['border', 'border-color', 'border-width', 'border-style', 'background', 'background-color', 'box-shadow', 'color', 'transition', 'text-align'];
   function clean(el) {
@@ -93,7 +446,7 @@
   function soon() {
     if (queued) return;
     queued = true;
-    window.requestAnimationFrame(function () { queued = false; drawProgress(); });
+    window.requestAnimationFrame(function () { queued = false; drawProgress(); drawBack(); });
   }
   new MutationObserver(function (records) {
     records.forEach(function (r) {
@@ -104,6 +457,7 @@
   }).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['class', 'style'] });
   cleanTree(form);
   drawProgress();
+  drawBack();
 
   /* ---- A label over each box of a several-box answer --------------------------------- */
   // An address is four boxes named only by placeholders, which vanish as you type: with a city

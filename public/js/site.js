@@ -31,10 +31,32 @@
   // page. Only the name and email the header shows are kept, in this browser.
   function rememberUser(user) {
     try {
-      if (user) localStorage.setItem('fs_user', JSON.stringify({ n: user.displayName || '', e: user.email || '' }));
-      else localStorage.removeItem('fs_user');
+      if (!user) { localStorage.removeItem('fs_user'); return; }
+      var was = JSON.parse(localStorage.getItem('fs_user') || 'null') || {};
+      var next = { n: user.displayName || '', e: user.email || '' };
+      // The account's ZIP and state, kept for the interviews: they pick the court's county from it
+      // (js/interview.js; owner's request, November 25, 2026). Not the street. Read again from the
+      // account every few hours, and at once when Account settings saves (FormStarAccount.remember).
+      if (was.e === next.e && was.z) { next.z = was.z; next.s = was.s || ''; next.zt = was.zt || 0; }
+      localStorage.setItem('fs_user', JSON.stringify(next));
+      if (!(next.zt > Date.now() - 6 * 3600 * 1000) && window.firebase && firebase.firestore) {
+        firebase.firestore().collection('users').doc(user.uid).get().then(function (doc) {
+          remember((doc.exists && doc.data().address) || {});
+        }).catch(function () {});
+      }
     } catch (e) {}
   }
+  function remember(address) {
+    try {
+      var u = JSON.parse(localStorage.getItem('fs_user') || 'null');
+      if (!u) return;
+      u.z = /^\d{5}$/.test(String(address.zip || '')) ? String(address.zip) : '';
+      u.s = String(address.state || '');
+      u.zt = Date.now();
+      localStorage.setItem('fs_user', JSON.stringify(u));
+    } catch (e) {}
+  }
+  window.FormStarAccount = { remember: remember };
   // Whoever signed in last in this browser: the account menu shows them at once, and Firebase
   // (where the page has it) corrects it when it answers.
   var known = null;

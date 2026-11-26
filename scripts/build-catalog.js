@@ -75,16 +75,19 @@ ${soonCats.map(menuItem).join('\n').replace(/^/gm, '      ')}
   </div>` : `<div class="fs-menu__cols fs-menu__cols--all">
 ${liveCats.map(menuItem).join('\n').replace(/^/gm, '    ')}
   </div>`;
+// "Go to My Forms" leads the menu: the filer's own page comes before the kinds of forms (owner's
+// request, November 25, 2026).
+const myFormsLink = `<a class="fs-menu__all" href="/Pages/forms.html"><span>Go to My Forms</span>${icon('i-arrow')}</a>`;
 const desktopMenu = `<div class="fs-menu fs-menu--mega" id="fs-forms-menu">
+  ${myFormsLink}
   ${desktopCols}
-  <a class="fs-menu__all" href="/Pages/forms.html"><span>Go to My Forms</span>${icon('i-arrow')}</a>
 </div>`;
 const mobileMenu = `<div class="fs-mobile__group">
+  ${myFormsLink}
   <p class="fs-mobile__label">${soonCats.length ? 'Available now' : 'Forms'}</p>
 ${liveCats.map(menuItem).join('\n').replace(/^/gm, '  ')}${soonCats.length ? `
   <p class="fs-mobile__label">Coming soon</p>
 ${soonCats.map(menuItem).join('\n').replace(/^/gm, '  ')}` : ''}
-  <a class="fs-menu__all" href="/Pages/forms.html"><span>Go to My Forms</span>${icon('i-arrow')}</a>
 </div>`;
 edit('partials/header.html', (t) => replaceBlock(replaceBlock(t, 'menu', desktopMenu), 'mobile', mobileMenu));
 

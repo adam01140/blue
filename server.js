@@ -296,6 +296,11 @@ app.get('/healthz', async (req, res) => {
 });
 
 // Site-wide authentication endpoint (uses ADMIN_PASSWORD from env)
+// Form approvals (Adam, then Rob, then Rich): approvals.js. Approvers prove who they are with their
+// FormStar sign-in; everyone else gets nothing.
+const { createApprovals } = require('./approvals');
+app.use(createApprovals({ db, verifyIdToken: (token) => admin.auth().verifyIdToken(token), publicDir: path.join(__dirname, 'public') }));
+
 app.post('/api/verify-password', (req, res) => {
   try {
     const { password } = req.body;

@@ -356,7 +356,9 @@ html[data-auth="in"] [data-show="signed-out"] { display: none !important; }
 .fs-form-card__meta { margin: 0 0 var(--fs-space-5); padding: 0; list-style: none; font-size: var(--fs-text-xs); color: var(--fs-text-muted); display: grid; gap: 6px; }
 .fs-form-card__meta li { display: flex; gap: 8px; align-items: center; margin: 0; }
 .fs-form-card__meta svg { width: 16px; height: 16px; color: var(--fs-gray-500); flex: none; }
-.fs-form-card__foot { margin-top: auto; }
+.fs-form-card__foot { margin-top: var(--fs-space-4); }
+.fs-form-card__foot { padding-top: 0; }
+.fs-form-grid .fs-form-card > :nth-last-child(2) { margin-bottom: 0; }   /* the line before the buttons: no gap of its own on top of the foot's */
 .fs-form-card.is-soon { background: var(--fs-gray-50); box-shadow: none; }
 .fs-form-card.is-soon h3 { color: var(--fs-gray-700); }
 
@@ -389,6 +391,8 @@ html[data-auth="in"] [data-show="signed-out"] { display: none !important; }
 .fs-label { font-size: var(--fs-text-sm); font-weight: 650; color: var(--fs-navy-900); }
 .fs-optional { font-weight: 400; color: var(--fs-text-muted); text-transform: none; letter-spacing: 0; }
 .fs-help { font-size: var(--fs-text-xs); color: var(--fs-text-muted); }
+.fs-zip-place { margin: var(--fs-space-1) 0 0; min-height: 1.2em; }
+.fs-zip-place.is-error { color: var(--fs-red-700, #b42318); }
 .fs-input, .fs-select, .fs-textarea {
   width: 100%; min-height: 50px; padding: 12px 14px;
   border: 1.5px solid var(--fs-border-strong); border-radius: 10px; background: var(--fs-white); color: var(--fs-text);
@@ -486,6 +490,16 @@ html[data-auth="in"] [data-show="signed-out"] { display: none !important; }
 .fs-account-strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--fs-space-4); margin-top: var(--fs-space-6); padding: var(--fs-space-4) var(--fs-space-5); border: 1px solid var(--fs-border); border-radius: var(--fs-radius); background: var(--fs-white); }
 .fs-account-strip__hi { color: var(--fs-text-muted); font-size: var(--fs-text-sm); }
 .fs-account-strip__hi strong { color: var(--fs-navy-900); }
+/* My Forms (Pages/forms.html): Your forms and Your documents read as one personal block, then the finder. */
+.fs-section--joins-next { border-bottom: 0; padding-bottom: var(--fs-space-6); }
+.fs-section--joined { border-top: 0; padding-top: var(--fs-space-6); }
+.fs-catalog__intro { margin-bottom: var(--fs-space-8); }
+.fs-myforms-signin { display: flex; gap: var(--fs-space-5); align-items: flex-start; max-width: 46rem; }
+.fs-panel.fs-myforms-signin h2 { margin: 0 0 var(--fs-space-2); font-size: var(--fs-text-xl); font-weight: 700; text-transform: none; letter-spacing: normal; color: var(--fs-navy-900); }
+.fs-myforms-signin .fs-cluster { margin-top: var(--fs-space-5); }
+.fs-myforms-signin__icon { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: var(--fs-radius-sm); background: var(--fs-gray-50); color: var(--fs-navy-900); }
+.fs-myforms-signin__icon svg { width: 24px; height: 24px; }
+@media (max-width: 560px) { .fs-myforms-signin { flex-direction: column; } }
 .fs-catalog-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--fs-space-5); margin-bottom: var(--fs-space-8); }
 .fs-catalog-head h2 { margin-bottom: var(--fs-space-2); font-size: 1.625rem; }
 .fs-catalog-filters { display: flex; flex-wrap: wrap; gap: var(--fs-space-3); flex: 1 1 420px; justify-content: flex-end; }
@@ -526,7 +540,19 @@ html[data-auth="in"] [data-show="signed-out"] { display: none !important; }
 .fs-packet__option strong { display: block; font-size: var(--fs-text-base); }
 .fs-packet__option > span > span { display: block; margin-top: 2px; color: var(--fs-text-muted); font-size: var(--fs-text-sm); }
 .fs-packet__arrow { flex: none; color: var(--fs-blue-600); font-size: 1.25rem; }
-.fs-packet__back { margin: 0 0 var(--fs-space-3); padding: 0; border: 0; background: none; color: var(--fs-blue-600); font: inherit; font-size: var(--fs-text-sm); font-weight: 650; cursor: pointer; }
+/* The dialog's head: a round Back arrow beside the code and title (js/packet-details.js). */
+.fs-packet__head { display: flex; align-items: center; gap: var(--fs-space-3); padding-right: 40px; }
+.fs-packet__heading { min-width: 0; }
+.fs-packet__back { flex: none; display: inline-grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--fs-border); border-radius: 999px; background: var(--fs-white); color: var(--fs-navy-900); cursor: pointer; transition: background 0.15s ease, border-color 0.15s ease; }
+.fs-packet__back[hidden] { display: none; }
+.fs-packet__back svg { width: 18px; height: 18px; transform: rotate(180deg); }
+.fs-packet__back:hover { background: var(--fs-gray-50); border-color: var(--fs-gray-300); }
+.fs-packet__back:focus-visible { outline: 3px solid var(--fs-blue-200, #bfdbfe); outline-offset: 2px; }
+.fs-packet__icon { flex: none; display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: var(--fs-radius-sm); background: var(--fs-blue-50, #eff6ff); color: var(--fs-blue-700); }
+.fs-packet__icon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.fs-packet__text { flex: 1 1 auto; min-width: 0; }
+.fs-form-grid { align-items: start; }
+.fs-form-grid > .fs-form-card { height: auto; }
 .fs-packet__forms li { display: flex; align-items: center; justify-content: space-between; gap: var(--fs-space-3); padding: var(--fs-space-3) 0; border-bottom: 1px solid var(--fs-border); }
 .fs-packet__forms { gap: 0; }
 .fs-packet__form strong { display: block; color: var(--fs-navy-900); font-size: var(--fs-text-sm); }
@@ -739,8 +765,8 @@ body.fs.fs-gate { background: var(--fs-navy-900) radial-gradient(800px 400px at 
 .fs-menu__cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--fs-space-2) var(--fs-space-4); }
 .fs-menu__heading { margin: var(--fs-space-1) var(--fs-space-3) var(--fs-space-1); font-size: var(--fs-text-xs); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--fs-text-muted); }
 .fs-menu__icon--accent { background: var(--fs-cat-soft); color: var(--fs-cat); }
-.fs-menu__all { display: flex; align-items: center; justify-content: space-between; margin-top: var(--fs-space-3); padding: var(--fs-space-3) var(--fs-space-4); border-radius: var(--fs-radius-sm); background: var(--fs-gray-50); color: var(--fs-navy-900) !important; font-weight: 650; font-size: var(--fs-text-sm); text-decoration: none; }
-.fs-menu__all:hover { background: var(--fs-gray-100); }
+.fs-menu__all { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--fs-space-3); padding: var(--fs-space-3) var(--fs-space-4); border: 1px solid var(--fs-border); border-radius: var(--fs-radius-sm); background: var(--fs-gray-50); color: var(--fs-navy-900) !important; font-weight: 650; font-size: var(--fs-text-sm); text-decoration: none; }
+.fs-menu__all:hover { background: var(--fs-gray-100); border-color: var(--fs-gray-300, #cbd5e1); }
 .fs-menu__all svg { width: 18px; height: 18px; }
 
 /* Forms catalog page: filters beside results */
@@ -790,6 +816,62 @@ body.fs.fs-gate { background: var(--fs-navy-900) radial-gradient(800px 400px at 
 .fs-saved { position: relative; display: flex; flex-direction: column; min-width: 0; margin: 0; padding: var(--fs-space-5) var(--fs-space-6) var(--fs-space-6); border: 1px solid var(--fs-border); border-top: 4px solid var(--fs-cat, var(--fs-primary)); border-radius: var(--fs-radius-lg); background: var(--fs-white); box-shadow: var(--fs-shadow-sm); cursor: pointer; transition: box-shadow 0.15s, transform 0.15s var(--fs-ease), border-color 0.15s; }
 .fs-saved:hover { box-shadow: var(--fs-shadow); transform: translateY(-2px); border-color: var(--fs-border-strong); border-top-color: var(--fs-cat, var(--fs-primary)); }
 .fs-saved:has(.form-checkbox:checked) { outline: 2px solid var(--fs-primary); outline-offset: 2px; }
+/* Form approvals on catalog cards, seen by the three approvers only (js/approvals.js). */
+.fs-approval { position: absolute; z-index: 5; top: -11px; right: -11px; display: inline-grid; place-items: center; width: 30px; height: 30px; padding: 0; border: 2px solid var(--fs-white); border-radius: 999px; font: inherit; font-size: 11px; font-weight: 750; cursor: pointer; box-shadow: var(--fs-shadow-sm); transition: transform 0.15s var(--fs-ease, ease); }
+.fs-approval:hover { transform: scale(1.08); }
+.fs-approval:focus-visible { outline: 3px solid var(--fs-blue-200, #bfdbfe); outline-offset: 2px; }
+.fs-approval svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.fs-approval.is-approved { background: #16803c; color: var(--fs-white); }
+.fs-approval.is-partial { background: #f2b21b; color: var(--fs-navy-900); }
+.fs-approval.is-none { background: var(--fs-white); color: var(--fs-text-muted); border-color: var(--fs-gray-300); }
+.fs-approval.is-mine { box-shadow: 0 0 0 3px var(--fs-blue-600), var(--fs-shadow-sm); }
+.fs-form-card.is-approval-hidden { display: none; }
+.fs-approval-pop { position: absolute; z-index: 40; top: 26px; right: 0; width: min(320px, 86vw); padding: var(--fs-space-4) var(--fs-space-5); border: 1px solid var(--fs-border); border-radius: var(--fs-radius-sm); background: var(--fs-white); box-shadow: var(--fs-shadow-lg, 0 12px 32px rgba(11, 36, 71, 0.18)); text-align: left; }
+.fs-approval-pop__title { margin: 0 28px var(--fs-space-3) 0; font-weight: 700; color: var(--fs-navy-900); }
+.fs-approval-pop__steps { margin: 0 0 var(--fs-space-3); padding: 0; list-style: none; display: grid; gap: 6px; font-size: var(--fs-text-sm); }
+.fs-approval-pop__steps li { display: flex; justify-content: space-between; gap: var(--fs-space-3); }
+.fs-approval-pop__who { font-weight: 600; color: var(--fs-navy-900); }
+.fs-approval-pop__what { color: var(--fs-text-muted); text-align: right; }
+.fs-approval-pop__steps li.is-done .fs-approval-pop__what { color: #16803c; font-weight: 600; }
+.fs-approval-pop__steps li.is-old .fs-approval-pop__what { color: #9a6700; }
+.fs-approval-pop__msg { margin: var(--fs-space-2) 0 0; font-size: var(--fs-text-sm); color: var(--fs-text-muted); }
+.fs-approval-pop__msg:empty { display: none; }
+.fs-approval-pop__close { position: absolute; top: 8px; right: 10px; width: 28px; height: 28px; border: 0; border-radius: 999px; background: transparent; font-size: 20px; line-height: 1; color: var(--fs-text-muted); cursor: pointer; }
+.fs-approval-pop__close:hover { background: var(--fs-gray-50); }
+.fs-approvals-panel { display: flex; flex-wrap: wrap; align-items: center; gap: var(--fs-space-2); margin: 0 0 var(--fs-space-5); padding: var(--fs-space-3) var(--fs-space-4); border: 1px dashed var(--fs-gray-300); border-radius: var(--fs-radius-sm); background: var(--fs-gray-50); }
+.fs-approvals-panel__title { flex: 1 1 100%; margin: 0 0 2px; font-size: var(--fs-text-xs); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--fs-text-muted); }
+.fs-approvals-panel__f { padding: 6px 12px; border: 1px solid var(--fs-border); border-radius: 999px; background: var(--fs-white); font: inherit; font-size: var(--fs-text-sm); font-weight: 600; color: var(--fs-navy-900); cursor: pointer; }
+.fs-approvals-panel__f[aria-pressed="true"] { border-color: var(--fs-navy-900); background: var(--fs-navy-900); color: var(--fs-white); }
+.fs-approvals-panel__f[aria-pressed="true"] .fs-approvals-panel__n { color: #c9d6ea; }
+.fs-approvals-panel__n { color: var(--fs-text-muted); font-weight: 500; }
+
+/* Your forms (My Forms): status on each card, and All / In progress / Finished above the list. */
+.fs-saved__status { display: inline-block; margin-left: var(--fs-space-2); padding: 1px 8px; border-radius: 999px; font-size: var(--fs-text-xs); font-weight: 650; letter-spacing: 0; vertical-align: 1px; }
+.fs-saved__status--progress { background: var(--fs-blue-50, #eff6ff); color: var(--fs-blue-700); }
+.fs-saved__status--finished, .fs-saved__status--purchased { background: #eaf7ef; color: #16803c; }
+.fs-saved-list > .is-filtered-out { display: none; }
+.fs-mine-filter { display: inline-flex; gap: 4px; margin: 0 0 var(--fs-space-5); padding: 4px; border: 1px solid var(--fs-border); border-radius: 999px; background: var(--fs-gray-50); }
+.fs-mine-filter[hidden] { display: none; }
+.fs-mine-filter button { padding: 6px 14px; border: 0; border-radius: 999px; background: transparent; color: var(--fs-text-muted); font: inherit; font-size: var(--fs-text-sm); font-weight: 600; cursor: pointer; transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease; }
+.fs-mine-filter button[aria-pressed="true"] { background: var(--fs-white); color: var(--fs-navy-900); box-shadow: var(--fs-shadow-sm); }
+.fs-mine-filter button:focus-visible { outline: 3px solid var(--fs-blue-200, #bfdbfe); outline-offset: 1px; }
+.fs-mine-count { margin-left: 4px; color: var(--fs-text-muted); font-weight: 500; }
+.fs-anchor { display: block; position: relative; top: -80px; visibility: hidden; }
+
+/* iPhone-style jiggle while any card in the list is ticked (forms.js fsJiggle). --jiggle-amt eases
+   the swing in and out; each card has its own pace (--jiggle-dur) and starting point (--jiggle-delay),
+   and every other card swings the other way first, so no two move in step. */
+@property --jiggle-amt { syntax: '<number>'; inherits: true; initial-value: 0; }
+.fs-saved-list { --jiggle-amt: 0; transition: --jiggle-amt 0.25s cubic-bezier(0.25, 0.1, 0.25, 1); }
+.fs-saved-list.is-jiggling { --jiggle-amt: 1; }
+@keyframes fs-jiggle {
+  from { transform: rotate(calc(var(--jiggle-amt) * -1deg)) translate3d(0, calc(var(--jiggle-amt) * 0.5px), 0); }
+  to { transform: rotate(calc(var(--jiggle-amt) * 1deg)) translate3d(0, calc(var(--jiggle-amt) * -0.5px), 0); }
+}
+.fs-saved-list.is-wiggle > .fs-saved { animation: fs-jiggle var(--jiggle-dur, 0.13s) cubic-bezier(0.45, 0, 0.55, 1) var(--jiggle-delay, 0s) infinite alternate; transform-origin: 50% 50%; will-change: transform; backface-visibility: hidden; }
+.fs-saved-list.is-wiggle > .fs-saved:nth-child(2n) { animation-direction: alternate-reverse; }
+.fs-saved-list.is-wiggle > .fs-saved:hover { box-shadow: var(--fs-shadow-sm); }
+@media (prefers-reduced-motion: reduce) { .fs-saved-list.is-wiggle > .fs-saved { animation: none; } }
 .fs-saved__top { display: flex; align-items: center; gap: var(--fs-space-3); margin-bottom: var(--fs-space-4); }
 .fs-saved__top .fs-icon-tile { width: 40px; height: 40px; margin: 0; flex: none; border-radius: 10px; }
 .fs-saved__top .fs-icon-tile svg { width: 20px; height: 20px; }

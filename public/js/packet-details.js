@@ -32,8 +32,10 @@
     '<div class="modal fs-packet" id="fs-packet-modal" role="dialog" aria-modal="true" aria-labelledby="fs-packet-title">' +
     '<div class="modal-content fs-modal--wide">' +
     '<span class="close-modal" role="button" tabindex="0" aria-label="Close" data-close>&times;</span>' +
-    '<p class="fs-packet__code" id="fs-packet-code"></p>' +
-    '<h2 id="fs-packet-title"></h2>' +
+    '<div class="fs-packet__head">' +
+    '<button class="fs-packet__back" type="button" data-view="menu" aria-label="Back" hidden><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>' +
+    '<div class="fs-packet__heading"><p class="fs-packet__code" id="fs-packet-code"></p>' +
+    '<h2 id="fs-packet-title"></h2></div></div>' +
     '<div id="fs-packet-body"></div>' +
     '</div></div>');
   document.body.appendChild(modal);
@@ -63,27 +65,38 @@
     if (lastFocus && lastFocus.focus) lastFocus.focus();
     lastFocus = null;
   }
+  // A view inside the dialog: its title, and the round Back arrow to its left (owner's request,
+  // November 25, 2026: an icon button beside the title, not a text link above the content).
   function head(title) {
     modal.querySelector('#fs-packet-code').textContent = current.code + ' · ' + current.title;
     modal.querySelector('#fs-packet-title').textContent = title;
+    modal.querySelector('.fs-packet__back').hidden = false;
   }
-  var back = '<button class="fs-packet__back" type="button" data-view="menu">&larr; Back</button>';
+  var back = '';
+  // The options' icons: a page, a flowchart, a keyboard.
+  var ICONS = {
+    forms: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg>',
+    flowchart: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="5" rx="1.2"/><rect x="14" y="10" width="7" height="5" rx="1.2"/><rect x="3" y="16" width="7" height="5" rx="1.2"/><path d="M6.5 8v8"/><path d="M6.5 12.5h7.5"/></svg>',
+    shortcuts: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg>'
+  };
 
   function showMenu() {
     modal.querySelector('#fs-packet-code').textContent = current.code;
     modal.querySelector('#fs-packet-title').textContent = current.title;
+    modal.querySelector('.fs-packet__back').hidden = true;
     var n = current.forms.length;
-    var option = function (tag, attrs, title, desc) {
-      return '<li><' + tag + ' class="fs-packet__option" ' + attrs + '><span><strong>' + title + '</strong><span>' + desc + '</span></span>' +
+    var option = function (tag, attrs, title, desc, icon) {
+      return '<li><' + tag + ' class="fs-packet__option" ' + attrs + '><span class="fs-packet__icon">' + ICONS[icon] + '</span>' +
+        '<span class="fs-packet__text"><strong>' + title + '</strong><span>' + desc + '</span></span>' +
         '<span class="fs-packet__arrow" aria-hidden="true">' + (tag === 'a' ? '&#8599;' : '&rarr;') + '</span></' + tag + '></li>';
     };
     body.innerHTML = '<ul class="fs-packet__options">' +
       (n ? option('button', 'type="button" data-view="forms"', 'View forms tied to packet',
-        'Preview the ' + (n === 1 ? 'blank court form' : n + ' blank court forms') + ' this interview fills in.') : '') +
+        'Preview the ' + (n === 1 ? 'blank court form' : n + ' blank court forms') + ' this interview fills in.', 'forms') : '') +
       (current.flowchart ? option('a', 'href="' + esc(current.flowchart) + '" target="_blank" rel="noopener"', 'View form packet flowchart',
-        'The questions and the logic behind them, as a flowchart. Opens in a new tab.') : '') +
+        'The questions and the logic behind them, as a flowchart. Opens in a new tab.', 'flowchart') : '') +
       option('button', 'type="button" data-view="shortcuts"', 'View developer shortcuts',
-        'Test keys that fill the interview with sample answers: Ctrl+` and Ctrl+.') +
+        'Test keys that fill the interview with sample answers: Ctrl+` and Ctrl+.', 'shortcuts') +
       '</ul>';
     var first = body.querySelector('.fs-packet__option');
     if (first) first.focus();
@@ -152,7 +165,7 @@
     if (view) {
       var v = view.getAttribute('data-view');
       if (v === 'menu') showMenu(); else if (v === 'forms') showForms(); else if (v === 'shortcuts') showShortcuts();
-      var first = body.querySelector('.fs-packet__back');
+      var first = modal.querySelector('.fs-packet__back:not([hidden])');
       if (v !== 'menu' && first) first.focus();
       modal.scrollTop = 0;
       return;

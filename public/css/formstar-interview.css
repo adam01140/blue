@@ -80,6 +80,31 @@ html body.fs-interview #stepperProgressBar { display: none !important; }
 .fs-progress { padding: var(--fs-space-6) var(--fs-space-10) var(--fs-space-5); border-bottom: 1px solid var(--fs-border); }
 .fs-progress__row { display: flex; align-items: baseline; justify-content: space-between; gap: var(--fs-space-4); margin-bottom: var(--fs-space-3); font-size: var(--fs-text-sm); line-height: 1.3; }
 .fs-progress__name { min-width: 0; color: var(--fs-blue-700); font-weight: 700; }
+/* An answer FormStar filled in: an "i" on the question's heading, and its note (js/interview.js markFilled). */
+.fs-filled { position: relative; display: inline-block; margin-left: 6px; vertical-align: middle; line-height: 0; }
+.fs-filled__i { display: inline-grid; place-items: center; width: 22px; height: 22px; padding: 0; border: 0; border-radius: 999px; background: var(--fs-blue-50, #eff6ff); color: var(--fs-blue-700); cursor: help; }
+.fs-filled__i svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.fs-filled__i:hover, .fs-filled__i[aria-expanded="true"] { background: var(--fs-blue-100, #dbeafe); }
+.fs-filled__i:focus-visible { outline: 3px solid var(--fs-blue-200, #bfdbfe); outline-offset: 2px; }
+.fs-filled__note { position: relative; display: block; z-index: 30; margin: 4px 0 10px; width: fit-content; max-width: min(420px, 100%); padding: 10px 12px; border-radius: var(--fs-radius-sm); background: var(--fs-navy-900); color: var(--fs-white); font-size: var(--fs-text-sm); font-weight: 500; line-height: 1.45; text-align: left; white-space: normal; box-shadow: var(--fs-shadow); }
+.fs-filled__note::before { content: ""; position: absolute; top: -5px; left: 18px; width: 10px; height: 10px; background: inherit; transform: rotate(45deg); }
+.fs-filled__note[hidden] { display: none; }
+
+
+/* "Pick up where you left off" (js/interview.js drafts). */
+.fs-draft-offer { margin: var(--fs-space-5) var(--fs-space-10) 0; padding: var(--fs-space-4) var(--fs-space-5); border: 1px solid #bfd3f5; border-radius: var(--fs-radius-sm); background: var(--fs-blue-50, #eff6ff); }
+.fs-draft-offer p { margin: 0 0 var(--fs-space-3); color: var(--fs-navy-900); font-weight: 600; }
+.fs-draft-offer__actions { display: flex; flex-wrap: wrap; gap: var(--fs-space-2); }
+@media (max-width: 560px) { .fs-draft-offer { margin: var(--fs-space-4) var(--fs-space-5) 0; } }
+
+/* Back one step in the form (js/interview.js), left of "17% complete". */
+.fs-progress__row { align-items: center; justify-content: flex-start; gap: var(--fs-space-3); }
+.fs-progress__back { flex: none; display: inline-grid; place-items: center; width: 32px; height: 32px; margin: -4px 0; padding: 0; border: 1px solid var(--fs-border); border-radius: 999px; background: var(--fs-white); color: var(--fs-navy-900); cursor: pointer; transition: background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease; }
+.fs-progress__back svg { width: 16px; height: 16px; transform: rotate(180deg); }
+.fs-progress__back:hover { background: var(--fs-gray-50); border-color: var(--fs-gray-300); }
+.fs-progress__back:focus-visible { outline: 3px solid var(--fs-blue-200, #bfdbfe); outline-offset: 2px; }
+.fs-progress__back.is-off { opacity: 0.35; cursor: default; }
+.fs-progress__back.is-off:hover { background: var(--fs-white); border-color: var(--fs-border); }
 .fs-progress__track { height: 8px; overflow: hidden; border-radius: 999px; background: var(--fs-gray-200); }
 .fs-progress__fill { display: block; width: 0; height: 100%; border-radius: inherit; background: var(--fs-blue-600); transition: width 0.3s ease; }
 .fs-progress.is-done .fs-progress__name { color: var(--fs-green-700); }
@@ -252,6 +277,15 @@ html body.fs-interview .thank-you-message::before {
 }
 html body.fs-interview .thank-you-message span { display: block; max-width: 44ch; margin: var(--fs-space-3) auto 0; color: var(--fs-text-muted) !important; font-size: 1rem !important; font-weight: 500 !important; line-height: 1.5; }
 html body.fs-interview .thank-you-message > br { display: none; }
+/* The finish screen's note about My Forms > Your documents (js/my-documents.js). */
+html body.fs-interview .fs-docs-note { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--fs-space-3); max-width: 34rem; margin: var(--fs-space-5) auto 0; padding: var(--fs-space-4) var(--fs-space-5); border: 1px solid var(--fs-border); border-radius: var(--fs-radius-sm); background: var(--fs-gray-50); text-align: center; }
+html body.fs-interview .fs-docs-note[hidden] { display: none; }
+html body.fs-interview .fs-docs-note__text { margin: 0; flex: 1 1 100%; color: var(--fs-navy-900); font-size: 1rem; font-weight: 600; line-height: 1.5; }
+html body.fs-interview .fs-docs-note__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--fs-space-2); }
+html body.fs-interview .fs-docs-note--done { border-color: #a7d7b8; background: #eefaf2; }
+html body.fs-interview .fs-docs-note--done .fs-docs-note__text::before { content: "\2713  "; color: #16803c; }
+html body.fs-interview .fs-docs-note--error { border-color: #f1b4b4; background: #fdf1f1; }
+html body.fs-interview .fs-docs-note--busy .fs-docs-note__text { color: var(--fs-text-muted); font-weight: 500; }
 html body.fs-interview #pdfDevTools { display: grid !important; gap: var(--fs-space-3); max-width: 360px; margin: var(--fs-space-8) auto 0; }
 html body.fs-interview #pdfDevTools br { display: none; }
 html body.fs-interview #pdfDevTools button { width: 100%; min-height: 52px; margin: 0 !important; border-radius: 12px !important; font-size: 1rem !important; font-weight: 650 !important; cursor: pointer; }

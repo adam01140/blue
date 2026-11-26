@@ -30,6 +30,7 @@ const signInBtn = document.getElementById('sign-in-btn');
 
 // Keep track of selected forms
 const selectedForms = new Set();
+const selectedDocuments = new Set();   // finished documents ticked in the same list
 
 // Generate a unique portfolio ID for form sessions
 function generatePortfolioId() {
@@ -48,7 +49,16 @@ function openSettings() {
 
 function closeSettings() {
     settingsModal.style.display = 'none';
+    // The account menu opens this with forms.html#settings. Left in the address, choosing Account
+    // settings again changed nothing, so nothing opened it (November 25, 2026).
+    if (location.hash === '#settings') history.replaceState(null, '', location.pathname + location.search);
+    const opener = document.getElementById('user-settings-btn');
+    if (opener && opener.offsetParent) opener.focus();
 }
+// Escape closes it, as every dialog should.
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && settingsModal && settingsModal.style.display === 'block') closeSettings();
+});
 
 window.onclick = function(event) {
     if (event.target == settingsModal) {
@@ -249,29 +259,58 @@ function renderMyForms(forms) {
 }
 
 function updateRemoveSelectedButton() {
-    if (selectedForms.size > 0) {
-        removeSelectedButton.style.display = 'inline-flex';
-    } else {
-        removeSelectedButton.style.display = 'none';
+    const n = selectedForms.size + selectedDocuments.size;
+    removeSelectedButton.style.display = n > 0 ? 'inline-flex' : 'none';
+    fsJiggle(document.getElementById('my-forms-list'), n > 0);
+}
+
+/* While any card in a list is ticked, every card in it jiggles, the way iPhone apps do while you
+   arrange them (owner's request, November 25, 2026). Each card gets its own pace and starting point
+   so they never move in step, and the swing eases in and out (--jiggle-amt in css/formstar.css)
+   instead of snapping. Reduced motion: no jiggle, the ticked outline only. */
+function fsJiggle(list, on) {
+    if (!list) return;
+    clearTimeout(list._fsSettle);
+    if (on) {
+        // Starting points spread by the golden ratio, so neighbours never line up, and a little chance
+        // on top so it doesn't look mechanical.
+        list.querySelectorAll(':scope > .fs-saved').forEach((card, i) => {
+            if (card.style.getPropertyValue('--jiggle-dur')) return;
+            const dur = 0.12 + ((i * 0.381966) % 1) * 0.03 + Math.random() * 0.008;
+            const phase = ((i * 0.618034) % 1) * 0.8 + Math.random() * 0.1;
+            card.style.setProperty('--jiggle-dur', dur.toFixed(3) + 's');
+            card.style.setProperty('--jiggle-delay', (-phase * dur).toFixed(3) + 's');
+        });
+        list.classList.add('is-wiggle');
+        // The next frame, so the swing grows from nothing rather than starting full.
+        requestAnimationFrame(() => { if (list.classList.contains('is-wiggle')) list.classList.add('is-jiggling'); });
+    } else if (list.classList.contains('is-wiggle')) {
+        list.classList.remove('is-jiggling');
+        list._fsSettle = setTimeout(() => list.classList.remove('is-wiggle'), 280);
     }
 }
 
 // Remove selected forms
 removeSelectedButton.addEventListener('click', async () => {
-    if (selectedForms.size === 0) return;
-    
+    const forms = Array.from(selectedForms);
+    const docs = Array.from(selectedDocuments);
+    if (!forms.length && !docs.length) return;
+    if (docs.length && !confirm('Delete the selected forms? Finished copies you delete can\u2019t be downloaded again.')) return;
     const userId = auth.currentUser.uid;
-    const batch = db.batch();
-    
-    selectedForms.forEach(formId => {
-        const formRef = db.collection('users').doc(userId).collection('forms').doc(formId);
-        batch.delete(formRef);
-    });
-    
     try {
-        await batch.commit();
+        if (forms.length) {
+            const batch = db.batch();
+            forms.forEach((id) => batch.delete(db.collection('users').doc(userId).collection('forms').doc(id)));
+            await batch.commit();
+        }
+        for (const docId of docs) {
+            await db.collection('users').doc(userId).collection('documents').doc(docId).delete();
+            try { await firebase.storage().ref().child(`users/${userId}/documents/${docId}.pdf`).delete(); } catch (e) { /* already gone */ }
+        }
         selectedForms.clear();
-        // No need to call fetchMyForms - the real-time listener will automatically update
+        selectedDocuments.clear();
+        updateRemoveSelectedButton();
+        // The listeners redraw the list.
     } catch (error) {
         console.error('Error removing selected forms:', error);
     }
@@ -398,7 +437,8 @@ const fsCatalogReady = fetch('../data/catalog.json').then((r) => r.json()).then(
     FS_CATALOG = { byStart: {}, cats: {} };
     data.categories.forEach((cat) => {
         FS_CATALOG.cats[cat.id] = cat;
-        cat.forms.forEach((form) => { [form.start, form.id].filter(Boolean).forEach((k) => { FS_CATALOG.byStart[k] = { form, cat }; }); });
+        // Also by interview folder (/Forms/<folder>/): a finished form in Your documents names its folder.
+        cat.forms.forEach((form) => { [form.start, form.id, ((form.url || '').match(/\/Forms\/([^/]+)\//) || [])[1]].filter(Boolean).forEach((k) => { FS_CATALOG.byStart[k] = { form, cat }; }); });
     });
     FS_CATALOG.other = FS_CATALOG.cats.other || { id: 'other', color: 'slate', icon: 'i-folder' };
 }).catch(() => { FS_CATALOG = { byStart: {}, cats: {}, other: { id: 'other', color: 'slate', icon: 'i-folder' } }; });
@@ -831,7 +871,7 @@ function fsSavedCard(opts) {
     const svg = (id) => { const el = document.createElementNS(ns, 'svg'); el.setAttribute('aria-hidden', 'true'); const u = document.createElementNS(ns, 'use'); u.setAttribute('href', '#' + id); el.appendChild(u); return el; };
     const make = (tag, cls, text) => { const el = document.createElement(tag); if (cls) el.className = cls; if (text != null) el.textContent = text; return el; };
     const titleText = info.title || opts.title || 'Court form';
-    const code = info.code || (String(opts.title || '').match(/\b([A-Z]{1,5}-\d{2,4}[A-Z]?)\b/) || [])[1] || '';
+    const code = info.code || opts.code || (String(opts.title || '').match(/\b([A-Z]{1,5}-\d{2,4}[A-Z]?)\b/) || [])[1] || '';
 
     const li = make('li', 'fs-saved fs-accent-' + (cat.color || 'slate'));
     const top = make('div', 'fs-saved__top');
@@ -851,7 +891,14 @@ function fsSavedCard(opts) {
     top.appendChild(select);
     li.appendChild(top);
 
-    if (code) li.appendChild(make('p', 'fs-saved__code', code));
+    // Where it stands: in progress, finished (saved from the finish screen) or purchased (the old checkout).
+    const STATUS = { progress: 'In progress', finished: 'Finished', purchased: 'Purchased' };
+    if (code || opts.status) {
+        const row = make('p', 'fs-saved__code');
+        if (code) row.appendChild(document.createTextNode(code));
+        if (opts.status) row.appendChild(make('span', 'fs-saved__status fs-saved__status--' + opts.status, STATUS[opts.status]));
+        li.appendChild(row);
+    }
     li.appendChild(make('h3', 'fs-saved__title', titleText));
 
     const meta = make('ul', 'fs-saved__meta');
@@ -874,63 +921,106 @@ function fsSavedCard(opts) {
 
 const originalRenderMyForms = renderMyForms;
 renderMyForms = function(forms) {
-    if (!FS_CATALOG) { fsCatalogReady.then(() => renderMyForms(forms)); return; }
-    myFormsList.innerHTML = '';
-    if (forms.length === 0) {
-        noFormsMessage.style.display = 'block';
-        removeSelectedButton.style.display = 'none';
-        return;
-    }
-    noFormsMessage.style.display = 'none';
-    updateRemoveSelectedButton();
-    const when = (v) => v && v.toDate ? v.toDate() : new Date(v);
-    forms.sort((a, b) => {
-        if (!a.lastOpened && !b.lastOpened) return 0;
-        if (!a.lastOpened) return 1;
-        if (!b.lastOpened) return -1;
-        return when(b.lastOpened) - when(a.lastOpened);
-    });
-    forms.forEach((form) => {
-        const open = async () => {
-            showSavingOverlay('Opening your form…', false);
-            const userId = auth.currentUser.uid;
-            const formRef = db.collection('users').doc(userId).collection('forms').doc(form.id);
-            try {
-                await formRef.set({ lastOpened: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true });
-                const doc = await formRef.get();
-                const defendantName = doc.exists ? doc.data().defendantName : '';
-                hideSavingOverlay();
-                const separator = form.url.includes('?') ? '&' : '?';
-                // Always point at the ../Forms/ folder
-                let correctedUrl = form.url;
-                if (correctedUrl.includes('Pages/Forms/')) {
-                    correctedUrl = correctedUrl.replace('Pages/Forms/', '../Forms/');
-                } else if (correctedUrl.startsWith('Pages/')) {
-                    correctedUrl = correctedUrl.replace('Pages/', '../Forms/');
-                } else if (!correctedUrl.startsWith('../') && !correctedUrl.startsWith('http')) {
-                    correctedUrl = '../Forms/' + correctedUrl;
-                }
-                let url = correctedUrl + separator + 'county=' + encodeURIComponent(form.countyName || '') + '&portfolioId=' + encodeURIComponent(form.id);
-                url = appendCourtAddress(url, form.countyName);
-                window.location.href = url;
-            } catch (err) {
-                hideSavingOverlay();
-                alert('We couldn’t open that form. Please try again.');
-            }
-        };
-        myFormsList.appendChild(fsSavedCard({
-            formId: form.originalFormId || form.formId || '',
-            title: form.name,
-            time: form.lastOpened ? 'Last opened ' + timeAgo(when(form.lastOpened)) : 'Not opened yet',
-            county: form.countyName,
-            party: form.defendantName,
-            buttonText: 'Continue',
-            dataset: { formId: form.id },
-            onSelect: (on) => { if (on) selectedForms.add(form.id); else selectedForms.delete(form.id); updateRemoveSelectedButton(); },
-            onOpen: open
-        }));
-    });
+    fsMine.forms = forms;
+    fsMine.formsIn = true;
+    renderMine();
 };
+function formCard(form) {
+    const when = (v) => v && v.toDate ? v.toDate() : new Date(v);
+    const open = async () => {
+        showSavingOverlay('Opening your form…', false);
+        const userId = auth.currentUser.uid;
+        const formRef = db.collection('users').doc(userId).collection('forms').doc(form.id);
+        try {
+            await formRef.set({ lastOpened: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true });
+            const doc = await formRef.get();
+            const defendantName = doc.exists ? doc.data().defendantName : '';
+            hideSavingOverlay();
+            const separator = form.url.includes('?') ? '&' : '?';
+            // Always point at the ../Forms/ folder
+            let correctedUrl = form.url;
+            if (correctedUrl.includes('Pages/Forms/')) {
+                correctedUrl = correctedUrl.replace('Pages/Forms/', '../Forms/');
+            } else if (correctedUrl.startsWith('Pages/')) {
+                correctedUrl = correctedUrl.replace('Pages/', '../Forms/');
+            } else if (!correctedUrl.startsWith('../') && !correctedUrl.startsWith('http')) {
+                correctedUrl = '../Forms/' + correctedUrl;
+            }
+            let url = correctedUrl + separator + 'county=' + encodeURIComponent(form.countyName || '') + '&portfolioId=' + encodeURIComponent(form.id);
+            url = appendCourtAddress(url, form.countyName);
+            window.location.href = url;
+        } catch (err) {
+            hideSavingOverlay();
+            alert('We couldn’t open that form. Please try again.');
+        }
+    };
+    return fsSavedCard({
+        formId: form.originalFormId || form.formId || '',
+        status: 'progress',
+        title: form.name,
+        time: form.lastOpened ? 'Last opened ' + timeAgo(when(form.lastOpened)) : 'Not opened yet',
+        county: form.countyName,
+        party: form.defendantName,
+        buttonText: 'Continue',
+        dataset: { formId: form.id },
+        onSelect: (on) => { if (on) selectedForms.add(form.id); else selectedForms.delete(form.id); updateRemoveSelectedButton(); },
+        onOpen: open
+    });
+}
+
+/* Your forms: every form in progress and every finished or purchased document, newest first, with a
+   status on each card and All / In progress / Finished above them. */
+const fsMine = { forms: [], docs: [], formsIn: false, docsIn: false, filter: 'all' };
+function renderMine() {
+    if (!FS_CATALOG) { fsCatalogReady.then(renderMine); return; }
+    const when = (v) => (v && v.toDate ? v.toDate() : (v ? new Date(v) : null));
+    const items = [];
+    fsMine.forms.forEach((form) => items.push({ status: 'progress', at: when(form.lastOpened), card: () => formCard(form) }));
+    const docs = fsMine.docs.slice().sort((a, b) => (when(b.purchaseDate) || 0) - (when(a.purchaseDate) || 0));
+    groupDocumentsByFormAndTime(docs).forEach((group) => {
+        const at = group.reduce((d, x) => { const t = when(x.purchaseDate); return t && (!d || t > d) ? t : d; }, null);
+        items.push({ status: 'finished', at: at || new Date(), card: () => renderDocumentGroup(group) });
+    });
+    items.sort((a, b) => (b.at || 0) - (a.at || 0));
+    selectedForms.clear();
+    selectedDocuments.clear();
+    myFormsList.innerHTML = '';
+    items.forEach((it) => { const li = it.card(); li.dataset.status = it.status; myFormsList.appendChild(li); });
+    const counts = { all: items.length, progress: items.filter((i) => i.status === 'progress').length, finished: items.filter((i) => i.status === 'finished').length };
+    const bar = document.getElementById('my-forms-filter');
+    if (bar) {
+        bar.hidden = items.length === 0;
+        bar.querySelectorAll('[data-mine]').forEach((b) => {
+            const k = b.getAttribute('data-mine');
+            b.querySelector('.fs-mine-count').textContent = counts[k];
+            b.setAttribute('aria-pressed', fsMine.filter === k ? 'true' : 'false');
+        });
+    }
+    applyMineFilter();
+    // Nothing in it: no section at all (owner's request, November 25, 2026); My Forms goes straight to
+    // Start a new form. It appears with the first form started or finished.
+    noFormsMessage.style.display = 'none';
+    const section = document.getElementById('portfolio-section');
+    if (section) section.style.display = items.length ? 'block' : 'none';
+    updateRemoveSelectedButton();
+}
+function applyMineFilter() {
+    let shown = 0;
+    myFormsList.querySelectorAll(':scope > li').forEach((li) => {
+        const on = fsMine.filter === 'all' || li.dataset.status === fsMine.filter || (fsMine.filter === 'finished' && li.dataset.status === 'purchased');
+        li.classList.toggle('is-filtered-out', !on);
+        if (on) shown++;
+    });
+    const none = document.getElementById('my-forms-none');
+    if (none) none.hidden = shown > 0 || myFormsList.children.length === 0;
+}
+document.addEventListener('click', (e) => {
+    const b = e.target.closest && e.target.closest('[data-mine]');
+    if (!b) return;
+    fsMine.filter = b.getAttribute('data-mine');
+    document.querySelectorAll('#my-forms-filter [data-mine]').forEach((x) => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+    applyMineFilter();
+});
 
 function showDuplicateFormModal(formName, countyName, formId, formUrl, newCountyName) {
     const modal = document.getElementById('duplicate-form-modal');
@@ -999,6 +1089,12 @@ availableFormsList.addEventListener('click', async (e) => {
 });
 
 // User Settings Form Handler
+// The address is checked before it's saved: every interview's court county starts from it
+// (js/address-check.js; owner's request, November 25, 2026).
+const checkSettingsAddress = window.FormStarAddress ? window.FormStarAddress.attach({
+    street: document.getElementById('settings-street'), city: document.getElementById('settings-city'),
+    state: document.getElementById('settings-state'), zip: document.getElementById('settings-zip'),
+    hint: document.getElementById('settings-zip-place') }) : null;
 userSettingsForm.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (!isSettingsChanged()) {
@@ -1006,6 +1102,10 @@ userSettingsForm.addEventListener('submit', async (e) => {
         return;
     }
     settingsError.textContent = '';
+    if (checkSettingsAddress) {
+        const addressCheck = await checkSettingsAddress();
+        if (!addressCheck.ok) { settingsError.textContent = Object.values(addressCheck.errors)[0]; return; }
+    }
     const userId = auth.currentUser.uid;
     const updatedData = {
         firstName: document.getElementById('settings-first-name').value.trim(),
@@ -1023,15 +1123,14 @@ userSettingsForm.addEventListener('submit', async (e) => {
     try {
         // Update user document (create if doesn't exist)
         await db.collection('users').doc(userId).set(updatedData, { merge: true });
+        // The interviews pick the court's county from this ZIP (js/site.js keeps it for them).
+        if (window.FormStarAccount) window.FormStarAccount.remember(updatedData.address || {});
         // Update welcome message if it exists
         if (welcomeMessage) {
             welcomeMessage.textContent = `Welcome ${updatedData.firstName} ${updatedData.lastName}`;
         }
         // Update portfolio welcome message if it exists
-        const portfolioWelcome = document.getElementById('portfolio-welcome-message');
-        if (portfolioWelcome) {
-            portfolioWelcome.textContent = `Welcome, ${updatedData.firstName} ${updatedData.lastName}`;
-        }
+
         // Update auth email if changed
         if (auth.currentUser.email !== updatedData.email) {
             await auth.currentUser.updateEmail(updatedData.email);
@@ -1060,8 +1159,7 @@ if (phoneInput) {
 // Update the auth state listener in forms.html
 auth.onAuthStateChanged(async (user) => {
     if (user) {
-        const portfolioSection = document.getElementById('portfolio-section');
-        if (portfolioSection) portfolioSection.style.display = 'block';
+        // Your forms shows itself once it has something in it (renderMine).
         if (settingsButton) settingsButton.style.display = 'inline-block';
         if (logoutButton) logoutButton.style.display = 'block';
         if (signInBtn) signInBtn.style.display = 'none';
@@ -1083,8 +1181,7 @@ auth.onAuthStateChanged(async (user) => {
                 const userData = userDoc.data();
                 // Update welcome message with actual name
                 if (welcomeMessage) welcomeMessage.textContent = `${userData.firstName} ${userData.lastName}`;
-                const portfolioWelcome = document.getElementById('portfolio-welcome-message');
-                if (portfolioWelcome) portfolioWelcome.textContent = `Welcome, ${userData.firstName} ${userData.lastName}`;
+
                 // Pre-populate settings form
                 document.getElementById('settings-first-name').value = userData.firstName || '';
                 document.getElementById('settings-last-name').value = userData.lastName || '';
@@ -1434,6 +1531,11 @@ function isSettingsChanged() {
         data.zip !== (originalSettings.zip || '')
     );
 }
+// "Back" (nothing changed) closes without the browser's checks: an account saved before the address
+// was required couldn't be closed with Back, because its empty boxes failed them.
+if (settingsSaveBtn) settingsSaveBtn.addEventListener('click', (e) => {
+    if (!isSettingsChanged()) { e.preventDefault(); closeSettings(); }
+});
 function updateSettingsSaveBtn() {
     if (isSettingsChanged()) {
         settingsSaveBtn.textContent = 'Save Changes';
@@ -1458,6 +1560,8 @@ if (userSettingsBtn) {
 function openSettings() {
     settingsModal.style.display = 'block';
     storeOriginalSettings();
+    const zipBox = document.getElementById('settings-zip');
+    if (zipBox) zipBox.dispatchEvent(new Event('change'));   // the county line under it
 }
 // Listen for changes
 ['settings-first-name','settings-last-name','settings-email','settings-phone','settings-street','settings-city','settings-state','settings-zip'].forEach(id => {
@@ -1515,56 +1619,16 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 });
 
-// --- My Documents Section Logic ---
-const myDocumentsList = document.getElementById('my-documents-list');
-const noDocumentsMessage = document.getElementById('no-documents-message');
-// Track selected documents
-const selectedDocuments = new Set();
-// Add Delete Documents button
-let deleteDocumentsBtn = document.getElementById('delete-documents-button');
-if (!deleteDocumentsBtn) {
-    deleteDocumentsBtn = document.createElement('button');
-    deleteDocumentsBtn.id = 'delete-documents-button';
-    deleteDocumentsBtn.className = 'remove-button';
-    deleteDocumentsBtn.textContent = 'Delete Documents';
-    deleteDocumentsBtn.style.display = 'none';
-    myDocumentsList.parentNode.insertBefore(deleteDocumentsBtn, myDocumentsList.nextSibling);
-}
+// --- Your documents, in the one Your forms list ---
+// What you're working on and what you've finished, in one place (owner's request, November 25, 2026):
+// finished and purchased documents are cards in #my-forms-list beside the forms in progress, and one
+// "Delete selected" removes either kind.
+const myDocumentsList = myFormsList;
 
 function renderMyDocuments(docs) {
-    if (!FS_CATALOG) { fsCatalogReady.then(() => renderMyDocuments(docs)); return; }
-    myDocumentsList.innerHTML = '';
-    if (docs.length === 0) {
-        noDocumentsMessage.style.display = 'block';
-        deleteDocumentsBtn.style.display = 'none';
-    } else {
-        noDocumentsMessage.style.display = 'none';
-        // Sort by purchaseDate descending
-        docs.sort((a, b) => {
-            if (!a.purchaseDate && !b.purchaseDate) return 0;
-            if (!a.purchaseDate) return 1;
-            if (!b.purchaseDate) return -1;
-            const aDate = a.purchaseDate?.toDate ? a.purchaseDate.toDate() : new Date(a.purchaseDate);
-            const bDate = b.purchaseDate?.toDate ? b.purchaseDate.toDate() : new Date(b.purchaseDate);
-            return bDate - aDate;
-        });
-        
-        // Group documents by their base form ID and purchase date (within 1 minute)
-        const documentGroups = groupDocumentsByFormAndTime(docs);
-        
-        // Render each group
-        documentGroups.forEach((group, groupIndex) => {
-            if (group.length === 1) {
-                // Single document - render normally
-                renderSingleDocument(group[0]);
-            } else {
-                // Multiple documents - render as a group
-                renderDocumentGroup(group, groupIndex);
-            }
-        });
-        
-        updateDeleteDocumentsButton();
-    }
+    fsMine.docs = docs;
+    fsMine.docsIn = true;
+    renderMine();
 }
 
 function groupDocumentsByFormAndTime(docs) {
@@ -1608,7 +1672,7 @@ function groupDocumentsByFormAndTime(docs) {
 }
 
 function renderSingleDocument(doc) {
-    renderDocumentGroup([doc]);
+    return renderDocumentGroup([doc]);
 }
 
 function getFormDisplayName(formId) {
@@ -1626,48 +1690,24 @@ function renderDocumentGroup(docs) {
         if (!files.length) { alert('This document isn’t ready to download yet.'); return; }
         files.forEach((d, i) => setTimeout(() => window.open(d.downloadUrl, '_blank'), i * 500));
     };
-    myDocumentsList.appendChild(fsSavedCard({
+    return fsSavedCard({
         formId,
-        title: docs.length > 1 ? getFormDisplayName(formId) : (first.name || first.title || getFormDisplayName(formId)),
-        time: latest.getTime() ? 'Purchased ' + timeAgo(latest) : 'Purchase date unknown',
+        status: first.kind === 'finished' ? 'finished' : 'purchased',
+        // A finished interview (js/my-documents.js) reads as its packet: "FW-001 / Request to Waive Court Fees".
+        code: first.packetCode || '',
+        title: first.packetTitle || (docs.length > 1 ? getFormDisplayName(formId) : (first.name || first.title || getFormDisplayName(formId))),
+        time: latest.getTime() ? (first.kind === 'finished' ? 'Finished ' : 'Purchased ') + timeAgo(latest) : (first.kind === 'finished' ? 'Just finished' : 'Purchase date unknown'),
         county: first.countyName,
         party: first.defendantName,
         files: docs.length,
         buttonText: docs.length > 1 ? 'Download all' : 'Download',
         buttonIcon: 'i-download',
         dataset: { docId: docs.map((d) => d.id).join(',') },
-        onSelect: (on) => { docs.forEach((d) => { if (on) selectedDocuments.add(d.id); else selectedDocuments.delete(d.id); }); updateDeleteDocumentsButton(); },
+        onSelect: (on) => { docs.forEach((d) => { if (on) selectedDocuments.add(d.id); else selectedDocuments.delete(d.id); }); updateRemoveSelectedButton(); },
         onOpen: download
-    }));
+    });
 }
-function updateDeleteDocumentsButton() {
-    if (selectedDocuments.size > 0) {
-        deleteDocumentsBtn.style.display = 'inline-flex';
-    } else {
-        deleteDocumentsBtn.style.display = 'none';
-    }
-}
-// Delete selected documents
-deleteDocumentsBtn.addEventListener('click', async () => {
-    if (selectedDocuments.size === 0) return;
-    if (!confirm('Are you sure you want to delete the selected documents? This cannot be undone.')) return;
-    const userId = auth.currentUser.uid;
-    const db = firebase.firestore();
-    const storage = firebase.storage();
-    for (const docId of selectedDocuments) {
-        // Delete from Firestore
-        await db.collection('users').doc(userId).collection('documents').doc(docId).delete();
-        // Delete from Storage
-        try {
-            const storageRef = storage.ref().child(`users/${userId}/documents/${docId}.pdf`);
-            await storageRef.delete();
-        } catch (e) {
-            // Ignore if not found
-        }
-    }
-    selectedDocuments.clear();
-    updateDeleteDocumentsButton();
-});
+function updateDeleteDocumentsButton() { updateRemoveSelectedButton(); }
 
 let documentsUnsubscribe = null;
 function listenToMyDocuments(userId) {

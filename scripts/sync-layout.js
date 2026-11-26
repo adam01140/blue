@@ -128,7 +128,8 @@ function applyLayout(before, rel) {
     //    (progress, the generator's inline colors), and Quick exit on safety interviews (a category
     //    with "safety" in data/catalog.json).
     const exit = '<a class="fs-quick-exit" href="https://www.google.com/search?q=weather" rel="noreferrer" onclick="event.preventDefault(); window.open(\'https://www.google.com/search?q=weather\', \'_blank\'); window.location.replace(\'https://www.google.com/search?q=weather\');">Quick exit</a>';
-    const tail = ['<script src="/js/site.js"></script>', '<script src="/js/interview.js"></script>'].concat(SAFETY_FOLDERS.has(folder) ? [exit] : []).join('\n');
+    // my-documents.js: a signed-in filer's finished forms are saved to My Forms > Your documents.
+    const tail = ['<script src="/js/site.js"></script>', '<script src="/js/interview.js"></script>', '<script src="/js/my-documents.js"></script>'].concat(SAFETY_FOLDERS.has(folder) ? [exit] : []).join('\n');
     after = after.replace(/<!-- fs:quickexit -->[\s\S]*?<!-- \/fs:quickexit -->\n?/, '');
     after = after.replace(/<!-- fs:interviewscripts -->[\s\S]*?<!-- \/fs:interviewscripts -->\n?/, '');
     after = after.replace(/<\/body>(?![\s\S]*<\/body>)/, `${block('interviewscripts', tail)}\n</body>`);
