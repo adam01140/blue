@@ -41,10 +41,16 @@ function fakeDb() {
   stamp('small-claims', 'v1');
   const db = fakeDb();
   const people = { adam: 'adam@example.test', rob: 'rob@example.test', rich: 'rich@example.test', eve: 'eve@example.test' };
+  // The same accounts before their owners clicked the confirmation link.
+  const unconfirmed = { 'rob-unconfirmed': people.rob, 'eve-unconfirmed': people.eve };
   const app = express();
   app.use(createApprovals({
     db, publicDir: pub,
-    verifyIdToken: async (t) => { if (!people[t]) throw new Error('bad token'); return { email: people[t], email_verified: true }; },
+    verifyIdToken: async (t) => {
+      if (people[t]) return { email: people[t], email_verified: true };
+      if (unconfirmed[t]) return { email: unconfirmed[t], email_verified: false };
+      throw new Error('bad token');
+    },
     approversFromEnv: JSON.stringify([{ name: 'Adam', email: people.adam }, { name: 'Rob', email: people.rob }, { name: 'Rich', email: people.rich }]),
   }));
   const server = app.listen(0);
@@ -58,6 +64,14 @@ function fakeDb() {
   check('no sign-in: refused', (await call(null)).status === 401, '');
   const eve = await call('eve');
   check('a signed-in non-approver sees nothing', eve.status === 403 && !eve.body.forms, JSON.stringify(eve.body));
+  const ru = await call('rob-unconfirmed');
+  check('an approver with an unconfirmed email is asked to confirm it, and sees nothing else', ru.status === 403 && ru.body.verify === true && /Confirm your email/.test(ru.body.error) && !ru.body.forms && !ru.body.approvers, JSON.stringify(ru.body));
+  const ruPost = await call('rob-unconfirmed', { folder: 'fee-waiver', action: 'approve' });
+  check('and can’t approve until it is confirmed', ruPost.status === 403 && ruPost.body.verify === true, JSON.stringify(ruPost.body));
+  const eu = await call('eve-unconfirmed');
+  check('a non-approver with an unconfirmed email isn’t told anything about approvals', eu.status === 403 && !eu.body.verify && /Only the form approvers/.test(eu.body.error), JSON.stringify(eu.body));
+  const meOnly = await fetch(base + '?me=1', { headers: { Authorization: 'Bearer rob' } }).then(async (r) => ({ status: r.status, body: await r.json() }));
+  check('?me=1 says only who is asking (for the flowchart editor)', meOnly.status === 200 && meOnly.body.me.name === 'Rob' && !meOnly.body.forms, JSON.stringify(meOnly.body));
   const g = await call('rob');
   check('an approver sees every published form, none approved yet', g.status === 200 && g.body.me.name === 'Rob' && g.body.forms['fee-waiver'].count === 0 && Object.keys(g.body.forms).length === 2, JSON.stringify(g.body).slice(0, 200));
   const early = await call('rob', { folder: 'fee-waiver', action: 'approve' });

@@ -8,7 +8,8 @@
  *   - Who is an approver: the Firestore doc config/formApprovers, { order: [{ key, name, email }] }
  *     in approval order (the env FORM_APPROVERS, the same list as JSON, overrides it). Approvers are
  *     known by the email of their FormStar account, proved by a Firebase ID token on every request.
- *     Nobody else gets anything: not the list, not the state of any form.
+ *     Nobody else gets anything: not the list, not the state of any form. An approver whose email
+ *     address isn't confirmed yet gets only that: confirm it first (the page sends the link).
  *   - An approval is of one published version: the interview's stamp in
  *     public/Forms/<folder>/live-site.json. Republishing a form (a new stamp) leaves its approvals
  *     standing as "an earlier version", which count for nothing until given again.
@@ -55,10 +56,20 @@ function createApprovals({ db, verifyIdToken, publicDir, now = () => new Date(),
     let token;
     try { token = await verifyIdToken(m[1]); } catch (e) { return { status: 401 }; }
     const email = String(token.email || '').toLowerCase();
-    if (!email || token.email_verified === false) return { status: 403 };
+    if (!email) return { status: 403 };
     const order = await approvers();
     const me = order.find((a) => a.email === email);
-    return me ? { me, order } : { status: 403 };
+    if (!me) return { status: 403 };
+    // An approver's account whose email was never confirmed: anyone can type any address at sign-up,
+    // so the address isn't proof until its owner clicks the link. The page offers to send it
+    // (public/js/approvals.js); only an approver's own address hears that it's the one thing missing.
+    if (token.email_verified !== true) return { status: 403, verify: true };
+    return { me, order };
+  }
+  function refuse(res, w, doing) {
+    if (w.status === 401) return res.status(401).json({ error: 'Sign in first.' });
+    if (w.verify) return res.status(403).json({ error: 'Confirm your email address to ' + doing + '.', verify: true });
+    return res.status(403).json({ error: 'Only the form approvers can ' + doing + '.' });
   }
 
   // A form's state for the page: each approver's approval and whether it's of the current version.
@@ -78,7 +89,10 @@ function createApprovals({ db, verifyIdToken, publicDir, now = () => new Date(),
 
   router.get('/api/approvals', async (req, res) => {
     const w = await who(req);
-    if (w.status) return res.status(w.status).json({ error: w.status === 401 ? 'Sign in first.' : 'Only the form approvers can see approvals.' });
+    if (w.status) return refuse(res, w, 'see approvals');
+    // ?me=1: only who is asking. The flowchart editor's saves (tools/flowchart-edits/routes.js) ask
+    // this server who signed in, so the same three people, proved the same way, can edit.
+    if (req.query.me) return res.set('Cache-Control', 'no-store').json({ me: { key: w.me.key, name: w.me.name } });
     const snaps = await db.collection('formApprovals').get();
     const stored = {};
     snaps.forEach((d) => { stored[d.id] = d.data(); });
@@ -89,7 +103,7 @@ function createApprovals({ db, verifyIdToken, publicDir, now = () => new Date(),
 
   router.post('/api/approvals', express.json({ limit: '4kb' }), async (req, res) => {
     const w = await who(req);
-    if (w.status) return res.status(w.status).json({ error: w.status === 401 ? 'Sign in first.' : 'Only the form approvers can approve forms.' });
+    if (w.status) return refuse(res, w, 'approve forms');
     const folder = String((req.body || {}).folder || '');
     const action = String((req.body || {}).action || '');
     if (!FOLDER.test(folder) || !['approve', 'revoke'].includes(action)) return res.status(400).json({ error: 'Bad request.' });

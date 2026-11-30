@@ -49,7 +49,7 @@
       body: body ? JSON.stringify(body) : undefined
     });
     var data = await r.json().catch(function () { return {}; });
-    if (!r.ok) throw new Error(data.error || 'That didn’t work. Try again.');
+    if (!r.ok) { var err = new Error(data.error || 'That didn’t work. Try again.'); err.verify = !!data.verify; throw err; }
     return data;
   }
 
@@ -181,17 +181,65 @@
     });
   }
 
-  firebase.auth().onAuthStateChanged(async function (u) {
-    user = u;
-    if (!u) return;
+  /* ---- An approver whose email address isn't confirmed yet ------------------------------
+     The server only takes an approval from an address its owner has proved (anyone can type any
+     address at sign-up), and says so only to an approver's own account. The link comes from
+     Firebase; after it's clicked, a fresh sign-in token carries the confirmation. */
+  function drawVerify(note) {
+    if (!panel) {
+      panel = el('div', 'fs-approvals-panel');
+      panel.setAttribute('role', 'group');
+      panel.setAttribute('aria-label', 'Approvals');
+      var host = document.querySelector('.fs-catalog__main, #available-group') || cards[0].parentNode;
+      host.parentNode.insertBefore(panel, host);
+    }
+    panel.innerHTML = '';
+    panel.classList.add('is-verify');
+    panel.appendChild(el('p', 'fs-approvals-panel__title', 'Approvals'));
+    panel.appendChild(el('p', 'fs-approvals-panel__msg', 'Confirm your email address (' + (user.email || '') + ') to see and give approvals.'));
+    var send = el('button', 'fs-approvals-panel__f', 'Send me the link');
+    send.type = 'button';
+    send.addEventListener('click', async function () {
+      send.disabled = true;
+      var back = { url: location.origin + location.pathname };
+      try {
+        try { await user.sendEmailVerification(back); }
+        catch (e) { if (/continue-uri|domain/i.test(String(e && e.code))) await user.sendEmailVerification(); else throw e; }
+        drawVerify('Sent. Open the email, click the link, then come back and press “I’ve confirmed it”.');
+      } catch (e) {
+        send.disabled = false;
+        drawVerify(/too-many/i.test(String(e && e.code)) ? 'A link was sent a moment ago. Check your inbox (and spam), or try again in a few minutes.' : 'That didn’t send. Try again.');
+      }
+    });
+    var done = el('button', 'fs-approvals-panel__f', 'I’ve confirmed it');
+    done.type = 'button';
+    done.addEventListener('click', function () { load(true); });
+    panel.appendChild(send);
+    panel.appendChild(done);
+    if (note) panel.appendChild(el('p', 'fs-approvals-panel__note', note));
+  }
+
+  async function load(fresh) {
+    if (fresh) { try { await user.reload(); await user.getIdToken(true); } catch (e) {} }
     try {
       var data = await api('GET');
       state = data;
       me = data.me;
+      if (panel) panel.classList.remove('is-verify');
       cards.forEach(drawBadge);
       drawPanel();
       applyFilter();
-    } catch (e) { /* not an approver, or offline: the catalog stays as the public sees it */ }
+    } catch (e) {
+      if (!e.verify) return;   /* not an approver, or offline: the catalog stays as the public sees it */
+      if (!fresh) return load('auto');   // confirmed in another tab or on the phone since this token was made
+      drawVerify(fresh === true ? 'Not confirmed yet. Click the link in the email first.' : '');
+    }
+  }
+
+  firebase.auth().onAuthStateChanged(function (u) {
+    user = u;
+    if (!u) return;
+    load(false);
   });
   window.FormStarApprovals = { refresh: function () { return user && api('GET').then(function (d) { state = d; me = d.me; cards.forEach(drawBadge); drawPanel(); applyFilter(); }); } };
 })();

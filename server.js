@@ -1,4 +1,5 @@
 // server.js
+require('./node-compat');   // before firebase-admin: its sign-in checks crash on Node 25 without it
 const dns           = require('dns');
 const express       = require('express');
 const dotenv        = require('dotenv');
