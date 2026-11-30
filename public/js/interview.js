@@ -320,11 +320,46 @@
   //   - a Quick exit packet (domestic violence and the like) keeps it in this tab only: closing the tab
   //     leaves nothing behind.
   // Start over forgets it. Tested by tools/tests/draft-resume.test.js.
-  var DRAFT_KEY = 'fs_draft:' + ((location.pathname.match(/\/Forms\/([^/]+)\//) || [])[1] || location.pathname);
+  //
+  // Which copy (owner's request, November 29, 2026: a form started from the catalog showed the last
+  // one's answers, and "each form instance has to be treated separately"): every start of a form is a
+  // copy of its own, named in the address (?portfolioId=, the name Your forms' Continue links and
+  // my-documents.js already use, and the page's own keys for uploaded files). A start without one gets
+  // a new id from the page head (partials/interview-head.html) before any script reads it. So:
+  //   - Start <form> in the catalog: a new copy, empty. If this browser holds unfinished copies of the
+  //     form, it offers to continue one (never filling anything in unasked);
+  //   - a reload, or the copy's own address (Continue): that copy, its answers put back by themselves;
+  //   - Start over: a new copy; the old one's answers are forgotten.
+  // The answers are kept under fs_draft:<folder>:<copy>. Before this they were kept under
+  // fs_draft:<folder>, one per form, and a later start in the same tab got them back by itself: such a
+  // draft is now one more unfinished copy, offered, never applied.
+  var FOLDER = (location.pathname.match(/\/Forms\/([^/]+)\//) || [])[1] || location.pathname;
+  var DRAFT_PREFIX = 'fs_draft:' + FOLDER + ':';
+  function copyId() { try { return new URLSearchParams(location.search).get('portfolioId') || ''; } catch (e) { return ''; } }
+  function newCopyId() { return 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+  function setCopy(id) {
+    try { var u = new URL(location.href); u.searchParams.set('portfolioId', id); history.replaceState(history.state, '', u.href); } catch (e) {}
+    DRAFT_KEY = DRAFT_PREFIX + id;
+  }
+  if (!copyId()) setCopy(newCopyId());   // the head's script didn't run (an older page)
+  var DRAFT_KEY = DRAFT_PREFIX + copyId();
+  (function oneDraftPerCopy() {
+    try {
+      var old = 'fs_draft:' + FOLDER;
+      sessionStorage.removeItem(old);
+      var kept = localStorage.getItem(old);
+      if (kept) { localStorage.removeItem(old); localStorage.setItem(DRAFT_PREFIX + 'earlier' + Date.now().toString(36), kept); }
+    } catch (e) {}
+  })();
+  window.FormStarCopy = { id: copyId, key: function () { return DRAFT_KEY; } };
   // Read when used: the Quick exit link comes after this script on the page.
   function safety() { return !!document.querySelector('.fs-quick-exit'); }
   var draftReady = false;
   var draftTimer = null;
+  // What a new copy's boxes hold before the person does anything (the page fills a few itself, such as
+  // today's date): a copy still the same as that is not kept, so it is never offered as unfinished.
+  var untouched = null;
+  function valuesNow() { var snap = draftSnapshot(); return JSON.stringify(snap ? snap.values : {}); }
   // Off in a browser a program drives (the pipeline's checks open, fill and reload pages by the
   // thousand: a draft carried from one check into the next would change what it sees), unless a test
   // switches it on (localStorage fs_drafts = "on").
@@ -350,6 +385,7 @@
     if (!draftReady || !canDraft() || window.__MAX_FILL_IN_PROGRESS__) return;
     try {
       var snap = draftSnapshot();
+      if (snap && untouched !== null && JSON.stringify(snap.values) === untouched) snap = null;
       var text = snap ? JSON.stringify(snap) : null;
       if (text) sessionStorage.setItem(DRAFT_KEY, text); else sessionStorage.removeItem(DRAFT_KEY);
       if (!safety()) { if (text) localStorage.setItem(DRAFT_KEY, text); else localStorage.removeItem(DRAFT_KEY); }
@@ -361,15 +397,29 @@
     if (draftTimer) { clearTimeout(draftTimer); draftTimer = null; }
     draftReady = false;
     try { sessionStorage.removeItem(DRAFT_KEY); localStorage.removeItem(DRAFT_KEY); } catch (e) {}
-    setTimeout(function () { draftReady = true; }, 1500);
+    setTimeout(function () { untouched = valuesNow(); draftReady = true; }, 1500);
   }
-  function readDraft(store) {
+  function readDraft(store, key) {
+    key = key || DRAFT_KEY;
     try {
-      var d = JSON.parse(store.getItem(DRAFT_KEY) || 'null');
+      var d = JSON.parse(store.getItem(key) || 'null');
       if (!d || d.v !== 1 || !d.values) return null;
-      if (Date.now() - d.at > 30 * 24 * 3600 * 1000) { store.removeItem(DRAFT_KEY); return null; }
+      if (Date.now() - d.at > 30 * 24 * 3600 * 1000) { store.removeItem(key); return null; }
       return d;
     } catch (e) { return null; }
+  }
+  // This form's other unfinished copies in this browser, newest first.
+  function otherCopies() {
+    var out = [];
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (!k || k.indexOf(DRAFT_PREFIX) !== 0 || k === DRAFT_KEY) continue;
+        var d = readDraft(localStorage, k);
+        if (d) out.push({ id: k.slice(DRAFT_PREFIX.length), key: k, draft: d });
+      }
+    } catch (e) {}
+    return out.sort(function (a, b) { return b.draft.at - a.draft.at; });
   }
   async function restoreDraft(d) {
     draftReady = false;
@@ -383,44 +433,71 @@
     draftReady = true;
     saveDraft();
   }
-  function offerDraft(d) {
+  // A new copy, and this browser holds unfinished ones of the same form: offer to continue one (it
+  // opens at its own address, where its answers come back by themselves). This copy stays empty.
+  function offerCopies(list) {
     var bar = document.createElement('div');
     bar.className = 'fs-draft-offer';
     bar.setAttribute('role', 'region');
-    bar.setAttribute('aria-label', 'Saved answers');
-    var when = new Date(d.at);
+    bar.setAttribute('aria-label', 'Unfinished copies of this form');
     var p = document.createElement('p');
-    p.textContent = 'You started this form on ' + when.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) + ' at '
-      + when.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }) + ' (' + d.count + ' answers). Pick up where you left off?';
-    var yes = document.createElement('button');
-    yes.type = 'button';
-    yes.className = 'fs-btn fs-btn--sm';
-    yes.textContent = 'Pick up where I left off';
-    var no = document.createElement('button');
-    no.type = 'button';
-    no.className = 'fs-btn fs-btn--secondary fs-btn--sm';
-    no.textContent = 'Start fresh';
-    yes.addEventListener('click', function () { bar.remove(); restoreDraft(d); });
-    no.addEventListener('click', function () { bar.remove(); forgetDraft(); draftReady = true; });
+    p.textContent = list.length === 1 ? 'You have an unfinished copy of this form. Continue it, or start a new one?'
+      : 'You have ' + list.length + ' unfinished copies of this form. Continue one, or start a new one?';
     var row = document.createElement('div');
     row.className = 'fs-draft-offer__actions';
-    row.appendChild(yes);
-    row.appendChild(no);
+    list.slice(0, 3).forEach(function (c) {
+      var when = new Date(c.draft.at);
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'fs-btn fs-btn--sm';
+      b.textContent = 'Continue the one from ' + when.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) + ', '
+        + when.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }) + ' (' + c.draft.count + ' answers)';
+      b.addEventListener('click', function () {
+        var u = new URL(location.href);
+        u.searchParams.set('portfolioId', c.id);
+        location.href = u.href;
+      });
+      row.appendChild(b);
+    });
+    var fresh = document.createElement('button');
+    fresh.type = 'button';
+    fresh.className = 'fs-btn fs-btn--secondary fs-btn--sm';
+    fresh.textContent = 'Start a new one';
+    fresh.addEventListener('click', function () { bar.remove(); });
+    var forget = document.createElement('button');
+    forget.type = 'button';
+    forget.className = 'fs-btn fs-btn--secondary fs-btn--sm';
+    forget.textContent = list.length === 1 ? 'Delete the unfinished one' : 'Delete the unfinished ones';
+    forget.addEventListener('click', function () {
+      list.forEach(function (c) { try { localStorage.removeItem(c.key); } catch (e) {} });
+      bar.remove();
+    });
+    row.appendChild(fresh);
+    row.appendChild(forget);
     bar.appendChild(p);
     bar.appendChild(row);
     box.insertBefore(bar, progress.nextSibling);
   }
   function startDrafts() {
     if (!canDraft()) return;
-    var here = readDraft(sessionStorage);
-    if (here) { restoreDraft(here); return; }
-    var before = safety() ? null : readDraft(localStorage);
-    if (before) { offerDraft(before); return; }   // saving starts once they choose
+    // This copy's own answers (a reload, or its address): back by themselves.
+    var mine = readDraft(sessionStorage) || (safety() ? null : readDraft(localStorage));
+    if (mine) { restoreDraft(mine); return; }
+    untouched = valuesNow();
     draftReady = true;
+    var others = safety() ? [] : otherCopies();
+    if (others.length) offerCopies(others);
   }
+  // Start over: this copy's answers forgotten, and a new copy begun.
   if (typeof window.restartForm === 'function') {
     var restartDrafts = window.restartForm;
-    window.restartForm = function () { forgetDraft(); return restartDrafts.apply(this, arguments); };
+    window.restartForm = function () {
+      forgetDraft();
+      setCopy(newCopyId());
+      var offer = document.querySelector('.fs-draft-offer');
+      if (offer) offer.remove();
+      return restartDrafts.apply(this, arguments);
+    };
   }
   // Kept on what a person does (typing, choosing, Next and Back), not on what the page does by itself.
   ['input', 'change', 'click'].forEach(function (type) {
@@ -562,8 +639,9 @@
     sel.selectedIndex = 0;
   });
 
-  /* ---- Ctrl+` fills what is on screen, for testing ------------------------------------ */
-  // The owner's test shortcut (not shown anywhere): every question visible right now that has no
+  /* ---- Ctrl+< fills what is on screen, for testing ------------------------------------ */
+  // The owner's test shortcut (not shown anywhere; Ctrl+` until November 29, 2026, when the owner asked
+  // for Ctrl+<, typed Ctrl+Shift+comma on a US keyboard): every question visible right now that has no
   // answer gets one, chosen the way the debug menu's "Fill maximum path" chooses (the answer that
   // opens the most questions, text up to what each box holds), and anything that answer reveals on
   // this step is filled too. Answers already given are left alone. Press it again on the next step.
@@ -612,15 +690,103 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { t.classList.remove('is-on'); }, 1800);
   }
-  document.addEventListener('keydown', function (e) {
-    if (!e.ctrlKey || e.altKey || e.metaKey || !(e.code === 'Backquote' || e.key === '`')) return;
+  /* ---- Test files for upload questions, in the test fills ------------------------------- */
+  // Owner's request, November 29, 2026: "incorporate test PDFs in the maximum autofill logic". The test
+  // keys, Ctrl+. (the whole interview) and Ctrl+< (the step on screen), also give each upload question
+  // they open, that has no file yet, a test PDF: one page saying it is a sample, named as the upload's
+  // own title. So Download and Preview carry every attachment the interview can take. Only the keys do:
+  // the pipeline's checks call fillMaximumPath themselves and get no file they didn't add.
+  function ascii(t) {
+    return String(t || '').replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/[\u2013\u2014]/g, '-').replace(/[^\x20-\x7e]/g, '?');
+  }
+  function testPdf(title) {
+    var lines = [
+      [24, 'TEST ATTACHMENT'],
+      [14, ascii(title)],
+      [11, ''],
+      [11, 'A sample file the FormStar test fill (Ctrl+. or Ctrl+<) added to this upload question,'],
+      [11, 'so the packet can be tested with every attachment it can take.'],
+      [11, 'It is not a real document. Never file it.'],
+      [11, ''],
+      [11, ascii(document.title) + ', ' + new Date().toLocaleString()]
+    ];
+    var y = 720;
+    var text = 'BT\n' + lines.map(function (l) {
+      var out = '/F1 ' + l[0] + ' Tf 1 0 0 1 72 ' + y + ' Tm (' + l[1].replace(/[\\()]/g, '\\$&') + ') Tj\n';
+      y -= l[0] + 12;
+      return out;
+    }).join('') + 'ET';
+    var objs = [
+      '<< /Type /Catalog /Pages 2 0 R >>',
+      '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
+      '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>',
+      '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>',
+      '<< /Length ' + text.length + ' >>\nstream\n' + text + '\nendstream'
+    ];
+    var pdf = '%PDF-1.4\n';
+    var offsets = [];
+    objs.forEach(function (o, i) { offsets.push(pdf.length); pdf += (i + 1) + ' 0 obj\n' + o + '\nendobj\n'; });
+    var xref = pdf.length;
+    pdf += 'xref\n0 ' + (objs.length + 1) + '\n0000000000 65535 f \n' + offsets.map(function (o) { return String(o).padStart(10, '0') + ' 00000 n \n'; }).join('');
+    pdf += 'trailer\n<< /Size ' + (objs.length + 1) + ' /Root 1 0 R >>\nstartxref\n' + xref + '\n%%EOF\n';
+    return new File([pdf], (ascii(title).replace(/[\\/:*?"<>|]+/g, '-') || 'Test attachment') + '.pdf', { type: 'application/pdf' });
+  }
+  // Each upload question open in where (the whole interview, or the step on screen) with no file yet.
+  async function attachTestFiles(onScreenOnly) {
+    if (typeof window.handleFileUpload !== 'function' || typeof DataTransfer === 'undefined') return 0;
+    var titles = {};
+    (Array.isArray(window.fileUploadQuestions) ? window.fileUploadQuestions : []).forEach(function (q) { if (q && q.fileTitle) titles[String(q.questionId)] = q.fileTitle; });
+    var added = 0;
+    var inputs = Array.prototype.slice.call(document.querySelectorAll('input[type="file"][id^="fileUpload_"]'));
+    for (var i = 0; i < inputs.length; i++) {
+      var input = inputs[i];
+      var qid = input.id.replace(/^fileUpload_/, '');
+      var box = input.closest('.question-container');
+      if (!box || box.classList.contains('hidden') || (box.closest('.hidden'))) continue;
+      if (onScreenOnly && !box.getClientRects().length) continue;
+      if (window.uploadedFiles && window.uploadedFiles[qid] && window.uploadedFiles[qid].length) continue;
+      var h = box.querySelector('h3, label');
+      var dt = new DataTransfer();
+      dt.items.add(testPdf(titles[qid] || (h && h.textContent.trim()) || 'Test attachment'));
+      try { input.files = dt.files; await window.handleFileUpload(qid, input); added++; } catch (e) { console.error('Test fill: no test file for upload ' + qid, e); }
+    }
+    return added;
+  }
+  function filesNote(n) { return n ? ', ' + n + ' test file' + (n === 1 ? '' : 's') : ''; }
+
+  // The page's debug menu opens on any key pressed while Ctrl (or command) and Shift are down, Shift
+  // itself included, so on the way to < it opened before the < was pressed. These run first (on window,
+  // capturing): Ctrl+< is the test fill and nothing else on the page sees it; Ctrl+Shift on its own
+  // opens the debug menu when it is let go, if no other key came between. Tested by
+  // tools/tests/test-keys.test.js.
+  function isFillStepKey(e) { return e.ctrlKey && !e.altKey && !e.metaKey && (e.key === '<' || (e.code === 'Comma' && e.shiftKey)); }
+  function isModifier(e) { return e.key === 'Shift' || e.key === 'Control' || e.key === 'Meta'; }
+  var menuOnRelease = false;
+  window.addEventListener('keydown', function (e) {
+    if (isModifier(e)) {
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey) { menuOnRelease = true; e.stopImmediatePropagation(); }
+      return;
+    }
+    menuOnRelease = false;
+    if (!isFillStepKey(e)) return;
     e.preventDefault();
+    e.stopImmediatePropagation();
     var n = fillVisibleMaximum();
-    toast(n ? 'Test fill: ' + n + ' answer' + (n === 1 ? '' : 's') + ' on this step' : 'Test fill: nothing left to fill here');
-  });
+    attachTestFiles(true).then(function (f) {
+      toast(n || f ? 'Test fill: ' + n + ' answer' + (n === 1 ? '' : 's') + ' on this step' + filesNote(f) : 'Test fill: nothing left to fill here');
+    });
+  }, true);
+  window.addEventListener('keyup', function (e) {
+    if (!menuOnRelease || !isModifier(e)) return;
+    menuOnRelease = false;
+    var open = false;
+    try { open = typeof debugMenuVisible !== 'undefined' && debugMenuVisible; } catch (err) { open = false; }
+    if (!open && typeof window.showDebugMenu === 'function') window.showDebugMenu();
+  }, true);
+  window.addEventListener('blur', function () { menuOnRelease = false; });
 
   /* ---- Ctrl+. fills the whole interview the widest way, for testing ------------------- */
-  // The owner's other test shortcut (not shown anywhere). Ctrl+` answers the step on screen;
+  // The owner's other test shortcut (not shown anywhere). Ctrl+< answers the step on screen;
   // Ctrl+. answers every step of the interview at once, the most complicated way it can be
   // filled - the path recorded for this form and checked on its PDFs (tools/pipeline-max-path.js),
   // the same one the debug menu's "Fill maximum path" puts back. The filer stays on the step they
@@ -636,7 +802,8 @@
     Promise.resolve()
       .then(function () { return window.fillMaximumPath({ markers: true }); })
       .then(function (n) {
-        toast(typeof n === 'number' ? 'Test fill: whole interview, ' + n + ' answers' : 'Test fill: the whole-interview fill failed');
+        if (typeof n !== 'number') { toast('Test fill: the whole-interview fill failed'); return; }
+        return attachTestFiles(false).then(function (f) { toast('Test fill: whole interview, ' + n + ' answers' + filesNote(f)); });
       }, function () { toast('Test fill: the whole-interview fill failed'); })
       .then(function () { wholeFillBusy = false; });
   });

@@ -142,6 +142,8 @@ function createApprovals({ db, verifyIdToken, publicDir, now = () => new Date(),
     }
   });
 
+  // Who is asking, for the other approver-only routes (debug-log.js).
+  router.who = who;
   return router;
 }
 

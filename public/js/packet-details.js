@@ -4,7 +4,7 @@
  *   - the blank forms the interview fills, previewed here or opened in a new tab
  *   - the packet's flowchart, in a new tab (/flowchart/<project>, which server.js forwards to the
  *     tools server's read-only view)
- *   - the developer shortcuts: what Ctrl+` and Ctrl+. do on an interview, and how they differ
+ *   - the developer shortcuts: what Ctrl+< and Ctrl+. do on an interview, and how they differ
  * The packets come from data/packets.json, which the same build script writes.
  */
 (function () {
@@ -96,7 +96,7 @@
       (current.flowchart ? option('a', 'href="' + esc(current.flowchart) + '" target="_blank" rel="noopener"', 'View form packet flowchart',
         'The questions and the logic behind them, as a flowchart. Opens in a new tab.', 'flowchart') : '') +
       option('button', 'type="button" data-view="shortcuts"', 'View developer shortcuts',
-        'Test keys that fill the interview with sample answers: Ctrl+` and Ctrl+.', 'shortcuts') +
+        'Test keys that fill the interview with sample answers: Ctrl+< and Ctrl+.', 'shortcuts') +
       '</ul>';
     var first = body.querySelector('.fs-packet__option');
     if (first) first.focus();
@@ -136,17 +136,18 @@
       '<p>Keys for testing an interview without typing every answer. They fill in sample answers, so never file what they produce. ' +
       'They work on every interview page, in either style (all questions on a page, or one at a time). On a Mac, use the ' + k('control') + ' key, not ' + k('command') + '.</p>' +
       '<div class="fs-packet__keys">' +
-      '<section><h3>' + k('Ctrl') + ' + ' + k('`') + ' <span>Fill this step</span></h3>' +
-      '<p>The backtick key, left of 1. Answers only the questions on the step you’re looking at, choosing for each the answer that opens the most on that step. ' +
+      '<section><h3>' + k('Ctrl') + ' + ' + k('&lt;') + ' <span>Fill this step</span></h3>' +
+      '<p>' + k('Ctrl') + ' + ' + k('Shift') + ' + ' + k(',') + ' on most keyboards (the comma key is the one with &lt; on it). Answers only the questions on the step you’re looking at, choosing for each the answer that opens the most on that step. ' +
       'Steps after it are left alone: press Next and you’ll find them empty, so press it again on each step.</p>' +
       '<p class="fs-packet__use">Use it to test one step at a time, or to fill a step again after you change an answer.</p></section>' +
       '<section><h3>' + k('Ctrl') + ' + ' + k('.') + ' <span>Fill the whole interview</span></h3>' +
       '<p>The period key. Answers every step at once, the most complicated way this interview can be filled: the maximum path saved for this form, ' +
       'checked so it fills the most boxes on its PDFs. You stay on the step you were on, and every step Next leads to is already answered.</p>' +
+      '<p>Every upload question it opens gets a sample PDF marked TEST ATTACHMENT, so the packet goes out with every attachment it can take (' + k('Ctrl') + ' + ' + k('&lt;') + ' does the same for the step on screen).</p>' +
       '<p class="fs-packet__use">Use it to walk the whole interview, or go straight to Download and see every form in the packet at its fullest.</p></section>' +
       '</div>' +
       '<h3 class="fs-packet__subhead">How they differ</h3>' +
-      '<div class="fs-packet__tablewrap"><table class="fs-packet__table"><thead><tr><th scope="col"></th><th scope="col">' + k('Ctrl') + ' + ' + k('`') + '</th><th scope="col">' + k('Ctrl') + ' + ' + k('.') + '</th></tr></thead><tbody>' +
+      '<div class="fs-packet__tablewrap"><table class="fs-packet__table"><thead><tr><th scope="col"></th><th scope="col">' + k('Ctrl') + ' + ' + k('&lt;') + '</th><th scope="col">' + k('Ctrl') + ' + ' + k('.') + '</th></tr></thead><tbody>' +
       '<tr><th scope="row">Answers</th><td>The step on screen</td><td>Every step</td></tr>' +
       '<tr><th scope="row">Chooses</th><td>What opens the most on this step</td><td>What fills the most across the whole interview</td></tr>' +
       '<tr><th scope="row">After Next</th><td>The next step is empty</td><td>The next step is already answered</td></tr>' +
@@ -154,7 +155,7 @@
       '<p>The choice can come out differently. On FW-001, the widest answer to “Do you get public benefits?” on its own step is Yes, which opens ten boxes ' +
       'and skips page 2. The whole-interview path answers No, which leads to page 2’s income, household and expenses.</p>' +
       '<h3 class="fs-packet__subhead">' + k('Ctrl') + ' + ' + k('Shift') + ' <span>Debug menu</span></h3>' +
-      '<p>Opens the interview’s debug menu (' + k('command') + ' + ' + k('Shift') + ' works too). It has Fill maximum path (the same as ' + k('Ctrl') + ' + ' + k('.') + '), ' +
+      '<p>Press both and let go: the interview’s debug menu opens (' + k('command') + ' + ' + k('Shift') + ' works too). It has Fill maximum path (the same as ' + k('Ctrl') + ' + ' + k('.') + '), ' +
       'Fill minimum path (the fewest answers, to check that a No closes what it should), Clear Section and Clear All, a search of every box on the page, and the flowchart.</p>' +
       '<p class="fs-packet__note">If you’re signed in, test answers can be saved like ones you type. Clear them (debug menu, Clear All) before filling in the form for real.</p>';
   }

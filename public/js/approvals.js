@@ -7,8 +7,16 @@
    - Pressing it opens the chain: who approved and when, who it's waiting for, an approval given to an
      earlier version (the form was republished since), and Approve or Take back my approval when it's
      your turn or your approval.
-   - An Approvals panel above the list: how many forms are fully approved, waiting on you, and not yet
-     approved, each one a filter over the cards.
+   - An Approvals panel above the list, each count a filter over the cards. Every form is in exactly one
+     of three (owner's request, November 29, 2026: the form waiting on you is not also "under review"):
+       Waiting on you   it's your turn: everyone before you has approved, and you haven't;
+       Under review     not approved by all, and not your turn (you approved and it waits on someone
+                        after you, or it waits on someone before you);
+       Fully approved   approved by all three.
+     All forms is the three added up.
+   - The debug log switch, under the counts: an approver turns on the debug log in this browser (every
+     FormStar page here then records what happens on it, for the log file on the Mac; debug-log.js
+     beside server.js) and turns it off again.
 
    The server decides everything (approvals.js beside server.js): who is an approver, whose turn it is,
    and what a take-back removes. This page only shows its answer. */
@@ -41,9 +49,9 @@
     return form.count + ' of ' + form.steps.length + ' approved';
   }
 
-  async function api(method, body) {
+  async function api(method, body, where) {
     var token = await user.getIdToken();
-    var r = await fetch('/api/approvals', {
+    var r = await fetch(where || '/api/approvals', {
       method: method,
       headers: Object.assign({ Authorization: 'Bearer ' + token }, body ? { 'Content-Type': 'application/json' } : {}),
       body: body ? JSON.stringify(body) : undefined
@@ -141,14 +149,15 @@
 
   /* ---- The Approvals panel and its filters ----------------------------------------------- */
   var panel = null;
+  // The one group a form is in, for this approver (see the top of this file).
+  function groupOf(f) { return f.approved ? 'done' : myTurn(f) ? 'mine' : 'review'; }
   function counts() {
-    var c = { all: 0, mine: 0, open: 0, done: 0 };
+    var c = { all: 0, mine: 0, review: 0, done: 0 };
     cards.forEach(function (card) {
       var f = state.forms[folderOf(card)];
       if (!f) return;
       c.all++;
-      if (f.approved) c.done++; else c.open++;
-      if (myTurn(f)) c.mine++;
+      c[groupOf(f)]++;
     });
     return c;
   }
@@ -163,7 +172,7 @@
     }
     panel.innerHTML = '';
     panel.appendChild(el('p', 'fs-approvals-panel__title', 'Approvals · signed in as ' + me.name));
-    [['all', 'All forms', c.all], ['mine', 'Waiting on you', c.mine], ['open', 'Not fully approved', c.open], ['done', 'Fully approved', c.done]].forEach(function (f) {
+    [['all', 'All forms', c.all], ['mine', 'Waiting on you', c.mine], ['review', 'Under review', c.review], ['done', 'Fully approved', c.done]].forEach(function (f) {
       var b = el('button', 'fs-approvals-panel__f');
       b.type = 'button';
       b.setAttribute('aria-pressed', filter === f[0] ? 'true' : 'false');
@@ -172,11 +181,48 @@
       b.addEventListener('click', function () { filter = f[0]; drawPanel(); applyFilter(); });
       panel.appendChild(b);
     });
+    drawDebugSwitch();
+  }
+
+  /* ---- The debug log switch ---------------------------------------------------------------- */
+  var DEBUG_KEY = 'fs_debug_log';
+  function debugKey() { try { return localStorage.getItem(DEBUG_KEY); } catch (e) { return null; } }
+  function drawDebugSwitch(msg) {
+    var row = panel.querySelector('.fs-approvals-panel__debug');
+    if (!row) { row = el('p', 'fs-approvals-panel__debug'); panel.appendChild(row); }
+    row.innerHTML = '';
+    var on = !!debugKey();
+    row.appendChild(el('span', '', on ? 'Debug log: on in this browser. Every FormStar page here records what happens on it. ' : 'Debug log: off in this browser. '));
+    var b = el('button', 'fs-approvals-panel__link', on ? 'Turn it off' : 'Turn it on');
+    b.type = 'button';
+    b.addEventListener('click', function () { (on ? debugOff : debugOn)(b); });
+    row.appendChild(b);
+    if (msg) row.appendChild(el('span', 'fs-approvals-panel__note', ' ' + msg));
+  }
+  async function debugOn(b) {
+    b.disabled = true;
+    try {
+      var r = await api('POST', {}, '/api/debug-log/key');
+      localStorage.setItem(DEBUG_KEY, r.key);
+      // This page too, from now on (the next pages start it from their head).
+      if (!window.FormStarDebugLog) { var sc = document.createElement('script'); sc.src = '/js/debug-log.js'; document.head.appendChild(sc); }
+      drawDebugSwitch();
+    } catch (e) { drawDebugSwitch(e.message); }
+  }
+  async function debugOff(b) {
+    b.disabled = true;
+    var k = debugKey();
+    try {
+      if (window.FormStarDebugLog) window.FormStarDebugLog.stop();
+      localStorage.removeItem(DEBUG_KEY);
+      await fetch('/api/debug-log/key', { method: 'DELETE', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ key: k }) });
+      drawDebugSwitch();
+    } catch (e) { drawDebugSwitch('Turned off here; the server didn’t hear it, so the key stays valid until it does.'); }
   }
   function applyFilter() {
     cards.forEach(function (card) {
       var f = state.forms[folderOf(card)];
-      var on = filter === 'all' || (f && ((filter === 'mine' && myTurn(f)) || (filter === 'open' && !f.approved) || (filter === 'done' && f.approved)));
+      var on = filter === 'all' || (!!f && groupOf(f) === filter);
       card.classList.toggle('is-approval-hidden', !on);
     });
   }

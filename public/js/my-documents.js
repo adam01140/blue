@@ -15,8 +15,9 @@
  * would also wake the generator's old account autosave and restore (formAnswers), which the
  * navigation checks never run with.
  *
- * Which copies: one set per case. A case is the "Your forms" entry the interview was opened from
- * (?portfolioId=), else one this page keeps in localStorage until Start over begins a new one.
+ * Which copies: one set per case. A case is the copy of the form in the address (?portfolioId=: every
+ * start of a form is its own copy, interview.js "Which copy"; a "Your forms" entry opens its own), else
+ * one this page keeps in localStorage until Start over begins a new one.
  * Finishing again replaces the case's copies (same ids) and drops any form the answers no longer
  * call for. Loaded by scripts/sync-layout.js on every interview; tested by tests/my-documents.test.js.
  */
@@ -39,18 +40,82 @@
   var anchor = document.getElementById('checklistDisplay') || document.getElementById('pdfDevTools');
   thanks.insertBefore(note, anchor || null);
 
-  function say(kind, text, action) {
+  // Download my forms and Preview my forms: hidden while saving (the page makes one set of forms at a
+  // time), then, once saved, in the note with Open My Forms (owner's request, November 29, 2026). Anywhere
+  // else they stay where the page has them.
+  var downloadBtn = document.getElementById('downloadPdfBtn');
+  var previewBtn = document.getElementById('previewPdfsBtn');
+  var homes = [downloadBtn, previewBtn].filter(Boolean).map(function (b) { return { b: b, parent: b.parentNode, next: b.nextSibling }; });
+  // The finish screen's class while saving. Set only when it changes: this page watches that element's
+  // class (check, below), and setting it, even to what it was, counts as a change, so an unguarded set
+  // there called check again forever and hung the page.
+  function saving(on) { if (thanks.classList.contains('fs-docs-saving') !== on) thanks.classList.toggle('fs-docs-saving', on); }
+  function formButtonsHome() {
+    homes.forEach(function (h) { if (h.b.parentNode !== h.parent) h.parent.insertBefore(h.b, h.next); });
+  }
+  function say(kind, text, action, rowClass) {
     note.hidden = false;
     note.className = 'fs-docs-note fs-docs-note--' + kind;
+    saving(kind === 'busy');
+    formButtonsHome();
     note.innerHTML = '';
     var p = document.createElement('p');
     p.className = 'fs-docs-note__text';
     p.textContent = text;
     note.appendChild(p);
     var row = document.createElement('div');
-    row.className = 'fs-docs-note__actions';
+    row.className = 'fs-docs-note__actions' + (rowClass ? ' ' + rowClass : '');
     [].concat(action || []).forEach(function (a) { row.appendChild(a); });
     if (row.children.length) note.appendChild(row);
+  }
+
+  /* ---- How far saving has got --------------------------------------------------------- */
+  // A bar under "Saving a copy…": each form made, then each one stored, with about how long is left. The
+  // time left is the larger of two guesses: at the pace so far, and what saving this form took last time
+  // in this browser (the first time, a guess from the number of forms). The pace alone guessed far too
+  // little: the packet's main form, made last, takes the longest.
+  var HISTORY = 'fs_docs_save_ms:' + FOLDER;
+  function progress(total) {
+    var wrap = document.createElement('div');
+    wrap.className = 'fs-docs-progress' + (total ? '' : ' is-unknown');
+    wrap.setAttribute('role', 'progressbar');
+    wrap.setAttribute('aria-label', 'Saving to My Forms');
+    wrap.setAttribute('aria-valuemin', '0');
+    wrap.setAttribute('aria-valuemax', '100');
+    var bar = document.createElement('div');
+    bar.className = 'fs-docs-progress__bar';
+    wrap.appendChild(bar);
+    var eta = document.createElement('p');
+    eta.className = 'fs-docs-progress__eta';
+    note.appendChild(wrap);
+    note.appendChild(eta);
+    var last = 0;
+    try { last = Number(localStorage.getItem(HISTORY)) || 0; } catch (e) {}
+    var t0 = Date.now();
+    var state = { done: 0, units: total ? total * 2 : 0, what: 'Making your forms' };
+    function draw() {
+      var elapsed = Date.now() - t0;
+      var frac = state.units ? Math.min(1, state.done / state.units) : 0;
+      if (state.units) { bar.style.width = Math.round(frac * 100) + '%'; wrap.setAttribute('aria-valuenow', String(Math.round(frac * 100))); }
+      var left = state.done && state.units ? (elapsed / state.done) * (state.units - state.done) : 0;
+      // Never less than what it took last time here, or, the first time, about 1.3 s a form (made on the
+      // server, then stored) and 4 s for the packet's main form, made last and much the biggest:
+      // measured on FW-001-GC, 12 forms, November 29, 2026.
+      left = Math.max(left, (last || (total ? total * 1300 + 4000 : 0)) - elapsed);
+      var s = Math.ceil(left / 1000);
+      var when = !left && !state.units ? '' : s <= 3 ? 'Almost done' : s < 60 ? 'About ' + (s > 10 ? Math.ceil(s / 5) * 5 : s) + ' seconds left' : 'About ' + Math.ceil(s / 60) + ' minute' + (s > 60 ? 's' : '') + ' left';
+      eta.textContent = state.what + (state.units ? ': ' + Math.min(state.done, state.units) + ' of ' + state.units + ' steps' : '') + (when ? '. ' + when + '.' : '…');
+    }
+    draw();
+    var tick = setInterval(draw, 1000);
+    return {
+      step: function (what) { state.done++; if (what) state.what = what; if (state.units && state.done > state.units) state.units = state.done; draw(); },
+      grow: function (n) { if (state.units) { state.units = Math.max(state.units, n); draw(); } },
+      end: function (ok) {
+        clearInterval(tick);
+        if (ok) { try { localStorage.setItem(HISTORY, String(Date.now() - t0)); } catch (e) {} }
+      }
+    };
   }
   function link(text, href) {
     var a = document.createElement('a');
@@ -102,7 +167,7 @@
   /* ---- The forms, made the way "Download my forms" makes them, kept instead of downloaded -- */
   // processAllPdfs fills each form on the server and hands each file to a download link. While it
   // runs for this, each file is kept rather than downloaded.
-  async function makeForms() {
+  async function makeForms(onFile) {
     var files = [];
     var blobs = new Map();
     var create = URL.createObjectURL;
@@ -115,6 +180,7 @@
     HTMLAnchorElement.prototype.click = function () {
       if (this.hasAttribute('download') && blobs.has(this.href)) {
         files.push({ name: this.getAttribute('download') || 'form.pdf', blob: blobs.get(this.href) });
+        if (onFile) { try { onFile(files.length); } catch (e) {} }
         return;
       }
       return click.apply(this, arguments);
@@ -128,7 +194,8 @@
 
   /* ---- Which case, which form ------------------------------------------------------------ */
   function caseId() {
-    var p = params.get('portfolioId');
+    // The copy of the form this is (interview.js, "Which copy"): read now, as Start over begins a new one.
+    var p = new URLSearchParams(location.search).get('portfolioId');
     if (p) return p;
     var id = null;
     try { id = localStorage.getItem(CASE_KEY); } catch (e) {}
@@ -193,14 +260,19 @@
     if (hint === 'out' && !force) { signIn(); return; }
     // The page makes one set of forms at a time: Download waits until this set is saved.
     buttons.forEach(function (b) { b.disabled = true; });
+    var bar = null;
     try {
       var fb = await startFirebase();
       var user = await signedInUser(fb);
       if (!user) { signIn(); return; }
       say('busy', 'Saving a copy of your forms to My Forms…');
+      var total = 0;
+      try { if (typeof getAllPdfsList === 'function') total = ((await getAllPdfsList()) || []).length; } catch (e) { total = 0; }
+      bar = progress(total);
       var info = await formInfo();
-      var files = await makeForms();
+      var files = await makeForms(function (n) { bar.grow(n * 2); bar.step(); });
       if (!files.length) throw new Error('no forms were made');
+      bar.grow(files.length * 2);
       var db = fb.firestore();
       var storage = fb.storage();
       var base = caseId();
@@ -231,6 +303,7 @@
           finishedAt: when,
           downloadUrl: await ref.getDownloadURL()
         });
+        bar.step('Saving them to My Forms');
       }
       // A form an earlier finish of this case made that these answers no longer call for.
       var earlier = await docs.where('caseId', '==', base).get();
@@ -240,9 +313,13 @@
         await d.ref.delete();
         try { await storage.ref().child('users/' + user.uid + '/documents/' + d.id + '.pdf').delete(); } catch (e) { /* already gone */ }
       }
+      bar.end(true);
+      var open = link('Open My Forms', '/Pages/forms.html#portfolio-section');
+      open.className = 'fs-docs-open';
       say('done', 'Saved to My Forms. Your finished forms are there, ready to download any time from any device.',
-        link('Open My Forms', '/Pages/forms.html#portfolio-section'));
+        [downloadBtn, previewBtn, open].filter(Boolean), 'fs-docs-note__actions--forms');
     } catch (err) {
+      if (bar) bar.end(false);
       console.error('Saving to Your documents failed', err);
       say('error', 'We couldn’t save a copy to My Forms just now. Your forms are still ready: download them below.',
         button('Try again', function () { run(); }));
@@ -260,7 +337,7 @@
   function check() {
     var shown = thanks.style.display === 'block' || (thanks.style.display !== 'none' && thanks.offsetParent !== null);
     if (shown && !wasShown) run();
-    if (!shown) note.hidden = true;
+    if (!shown) { note.hidden = true; saving(false); formButtonsHome(); }
     wasShown = shown;
   }
   new MutationObserver(check).observe(thanks, { attributes: true, attributeFilter: ['style', 'class'] });

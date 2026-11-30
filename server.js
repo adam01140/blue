@@ -300,7 +300,12 @@ app.get('/healthz', async (req, res) => {
 // Form approvals (Adam, then Rob, then Rich): approvals.js. Approvers prove who they are with their
 // FormStar sign-in; everyone else gets nothing.
 const { createApprovals } = require('./approvals');
-app.use(createApprovals({ db, verifyIdToken: (token) => admin.auth().verifyIdToken(token), publicDir: path.join(__dirname, 'public') }));
+const approvals = createApprovals({ db, verifyIdToken: (token) => admin.auth().verifyIdToken(token), publicDir: path.join(__dirname, 'public') });
+app.use(approvals);
+// The debug log (debug-log.js): pages in a browser an approver switched it on in send what happens on
+// them, queued in Firestore for scripts/debug-log-pull.js to write to a log file on the Mac.
+const { createDebugLog } = require('./debug-log');
+app.use(createDebugLog({ db, who: approvals.who }));
 
 app.post('/api/verify-password', (req, res) => {
   try {
