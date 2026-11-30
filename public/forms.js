@@ -912,10 +912,10 @@ function fsSavedCard(opts) {
     const button = make('button', 'fs-btn fs-btn--block', opts.buttonText + ' ');
     button.type = 'button';
     button.appendChild(svg(opts.buttonIcon || 'i-arrow'));
-    button.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); opts.onOpen(); });
+    button.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); opts.onOpen(button, li); });
     actions.appendChild(button);
     li.appendChild(actions);
-    li.addEventListener('click', () => opts.onOpen());
+    li.addEventListener('click', () => opts.onOpen(button, li));
     return li;
 }
 
@@ -1685,11 +1685,7 @@ function renderDocumentGroup(docs) {
     const latest = docs.reduce((d, doc) => (when(doc.purchaseDate) > d ? when(doc.purchaseDate) : d), new Date(0));
     const first = docs[0];
     const formId = first.originalFormId || first.formId;
-    const download = () => {
-        const files = docs.filter((d) => d.downloadUrl);
-        if (!files.length) { alert('This document isn’t ready to download yet.'); return; }
-        files.forEach((d, i) => setTimeout(() => window.open(d.downloadUrl, '_blank'), i * 500));
-    };
+    const download = (button, card) => fsDownloadDocuments(docs, button, card);
     return fsSavedCard({
         formId,
         status: first.kind === 'finished' ? 'finished' : 'purchased',
@@ -1708,6 +1704,177 @@ function renderDocumentGroup(docs) {
     });
 }
 function updateDeleteDocumentsButton() { updateRemoveSelectedButton(); }
+
+// --- Download and Download all ---
+// Download all opened each file in its own new tab, half a second apart (until November 30, 2026). A
+// click lets a page open one tab, so Chrome's popup blocker stopped every file after the first: a
+// finished case of 13 files gave one, its attachment never among them. Now each file is fetched and
+// saved: one file under its own name, several as one .zip named after the form.
+// Each file comes from this site (/api/my-documents/<id>/file, website/my-documents.js), because the
+// storage bucket lets only the sites on its own list read files from a page, and www.form-star.com
+// isn't on it. If the site can't give it, it's fetched from its download address. If that fails too,
+// nothing half-made is saved: the card lists every file as its own link, each a click (and a tab).
+// Test: tools/tests/download-all.test.js.
+async function fsFetchDocument(d) {
+    try {
+        const user = auth.currentUser;
+        if (user && d.id) {
+            const res = await fetch('/api/my-documents/' + encodeURIComponent(d.id) + '/file', { headers: { Authorization: 'Bearer ' + await user.getIdToken() }, cache: 'no-store' });
+            if (res.ok) return new Uint8Array(await res.arrayBuffer());
+            console.warn('My Forms: the site gave ' + res.status + ' for ' + d.id + '; trying its download address');
+        }
+    } catch (e) { console.warn('My Forms: the site couldn’t give ' + d.id + '; trying its download address', e); }
+    const res = await fetch(d.downloadUrl);
+    if (!res.ok) throw new Error('HTTP ' + res.status + ' for ' + fsDocFileName(d));
+    return new Uint8Array(await res.arrayBuffer());
+}
+function fsCleanName(name) {
+    return String(name || '').replace(/[\\/:*?"<>|\u0000-\u001f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 150);
+}
+function fsDocFileName(d) {
+    const name = fsCleanName(d.fileName || ((d.name || d.title || 'form') + '.pdf')) || 'form.pdf';
+    return /\.pdf$/i.test(name) ? name : name + '.pdf';
+}
+// A .zip of files ({ name, bytes: Uint8Array }), stored as they are: PDFs are compressed already.
+const FS_CRC_TABLE = (() => {
+    const t = new Uint32Array(256);
+    for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; }
+    return t;
+})();
+function fsCrc32(bytes) {
+    let c = 0xffffffff;
+    for (let i = 0; i < bytes.length; i++) c = FS_CRC_TABLE[(c ^ bytes[i]) & 0xff] ^ (c >>> 8);
+    return (c ^ 0xffffffff) >>> 0;
+}
+function fsZip(files, when = new Date()) {
+    const time = (when.getHours() << 11) | (when.getMinutes() << 5) | (when.getSeconds() >> 1);
+    const date = ((Math.max(when.getFullYear(), 1980) - 1980) << 9) | ((when.getMonth() + 1) << 5) | when.getDate();
+    const enc = new TextEncoder();
+    const parts = [];
+    const central = [];
+    let offset = 0;
+    const header = (size) => { const b = new Uint8Array(size); return { b, v: new DataView(b.buffer) }; };
+    files.forEach((f) => {
+        const name = enc.encode(f.name);
+        const crc = fsCrc32(f.bytes);
+        const size = f.bytes.length;
+        const local = header(30 + name.length);
+        local.v.setUint32(0, 0x04034b50, true);
+        local.v.setUint16(4, 20, true);
+        local.v.setUint16(6, 0x0800, true);           // names in UTF-8
+        local.v.setUint16(8, 0, true);                // stored
+        local.v.setUint16(10, time, true);
+        local.v.setUint16(12, date, true);
+        local.v.setUint32(14, crc, true);
+        local.v.setUint32(18, size, true);
+        local.v.setUint32(22, size, true);
+        local.v.setUint16(26, name.length, true);
+        local.b.set(name, 30);
+        const entry = header(46 + name.length);
+        entry.v.setUint32(0, 0x02014b50, true);
+        entry.v.setUint16(4, 20, true);
+        entry.v.setUint16(6, 20, true);
+        entry.v.setUint16(8, 0x0800, true);
+        entry.v.setUint16(12, time, true);
+        entry.v.setUint16(14, date, true);
+        entry.v.setUint32(16, crc, true);
+        entry.v.setUint32(20, size, true);
+        entry.v.setUint32(24, size, true);
+        entry.v.setUint16(28, name.length, true);
+        entry.v.setUint32(42, offset, true);
+        entry.b.set(name, 46);
+        parts.push(local.b, f.bytes);
+        central.push(entry.b);
+        offset += local.b.length + size;
+    });
+    const dirSize = central.reduce((n, b) => n + b.length, 0);
+    const end = header(22);
+    end.v.setUint32(0, 0x06054b50, true);
+    end.v.setUint16(8, files.length, true);
+    end.v.setUint16(10, files.length, true);
+    end.v.setUint32(12, dirSize, true);
+    end.v.setUint32(16, offset, true);
+    return new Blob(parts.concat(central, [end.b]), { type: 'application/zip' });
+}
+function fsSaveBlob(blob, name) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    a.rel = 'noopener';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    // Freed a minute later: freed at once, a browser could drop the download before it began.
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
+// The last resort: every file as its own link on the card.
+function fsShowFileLinks(card, files) {
+    if (!card) return;
+    const old = card.querySelector('.fs-saved__files');
+    if (old) old.remove();
+    const box = document.createElement('div');
+    box.className = 'fs-saved__files';
+    box.setAttribute('role', 'status');
+    box.addEventListener('click', (e) => e.stopPropagation());
+    const p = document.createElement('p');
+    p.textContent = files.length > 1
+        ? 'We couldn’t put your files together just now. Open them one at a time:'
+        : 'We couldn’t download it just now. Open it here:';
+    box.appendChild(p);
+    const list = document.createElement('ul');
+    files.forEach((d) => {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = d.downloadUrl;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.textContent = fsDocFileName(d);
+        li.appendChild(a);
+        list.appendChild(li);
+    });
+    box.appendChild(list);
+    const actions = card.querySelector('.fs-saved__actions');
+    card.insertBefore(box, actions || null);
+}
+async function fsDownloadDocuments(docs, button, card) {
+    const files = docs.filter((d) => d.downloadUrl);
+    if (!files.length) { alert('This document isn’t ready to download yet.'); return; }
+    if (button && button.disabled) return;
+    const label = button ? Array.from(button.childNodes).find((n) => n.nodeType === 3) : null;
+    const was = label ? label.textContent : '';
+    const say = (text) => { if (label) label.textContent = text + ' '; };
+    if (button) { button.disabled = true; button.setAttribute('aria-busy', 'true'); }
+    try {
+        const got = [];
+        for (let i = 0; i < files.length; i++) {
+            say(files.length > 1 ? 'Getting your files: ' + (i + 1) + ' of ' + files.length + '…' : 'Getting your file…');
+            got.push({ name: fsDocFileName(files[i]), bytes: await fsFetchDocument(files[i]) });
+        }
+        if (got.length === 1) {
+            fsSaveBlob(new Blob([got[0].bytes], { type: 'application/pdf' }), got[0].name);
+        } else {
+            // Two files of one name (an old purchase, say) would overwrite each other in the zip.
+            const seen = new Map();
+            got.forEach((f) => {
+                const n = seen.get(f.name.toLowerCase()) || 0;
+                seen.set(f.name.toLowerCase(), n + 1);
+                if (n) f.name = f.name.replace(/(\.pdf)?$/i, ' (' + (n + 1) + ')$1');
+            });
+            const first = files[0];
+            const what = fsCleanName([first.packetCode, first.packetTitle || getFormDisplayName(first.originalFormId || first.formId)].filter(Boolean).join(' ')) || 'My forms';
+            fsSaveBlob(fsZip(got), what + '.zip');
+        }
+        const old = card && card.querySelector('.fs-saved__files');
+        if (old) old.remove();
+    } catch (err) {
+        console.error('Download from My Forms failed; listing each file instead', err);
+        fsShowFileLinks(card, files);
+    } finally {
+        say(was.trim());
+        if (button) { button.disabled = false; button.removeAttribute('aria-busy'); }
+    }
+}
 
 let documentsUnsubscribe = null;
 function listenToMyDocuments(userId) {

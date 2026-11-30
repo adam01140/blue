@@ -306,6 +306,10 @@ app.use(approvals);
 // them, queued in Firestore for scripts/debug-log-pull.js to write to a log file on the Mac.
 const { createDebugLog } = require('./debug-log');
 app.use(createDebugLog({ db, who: approvals.who }));
+// My Forms' Download and Download all fetch each finished form from here (my-documents.js): the storage
+// bucket doesn't let www.form-star.com's pages read its files directly.
+const { createMyDocuments } = require('./my-documents');
+app.use(createMyDocuments({ db, bucket: admin.storage().bucket(), verifyIdToken: (token) => admin.auth().verifyIdToken(token) }));
 
 app.post('/api/verify-password', (req, res) => {
   try {
