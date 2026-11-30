@@ -1107,6 +1107,9 @@ userSettingsForm.addEventListener('submit', async (e) => {
         if (!addressCheck.ok) { settingsError.textContent = Object.values(addressCheck.errors)[0]; return; }
     }
     const userId = auth.currentUser.uid;
+    const signInEmail = auth.currentUser.email || '';
+    const wantedEmail = document.getElementById('settings-email').value.trim();
+    const changingEmail = !!wantedEmail && wantedEmail.toLowerCase() !== signInEmail.toLowerCase();
     const updatedData = {
         firstName: document.getElementById('settings-first-name').value.trim(),
         lastName: document.getElementById('settings-last-name').value.trim(),
@@ -1120,6 +1123,10 @@ userSettingsForm.addEventListener('submit', async (e) => {
         },
         updatedAt: firebase.firestore.FieldValue.serverTimestamp()
     };
+    // The profile keeps the sign-in email until the new one is confirmed (fsSyncProfileEmail): it was
+    // saved first and then refused by Firebase, leaving a profile email nobody could sign in with
+    // (November 30, 2026 audit).
+    if (changingEmail) updatedData.email = signInEmail;
     try {
         // Update user document (create if doesn't exist)
         await db.collection('users').doc(userId).set(updatedData, { merge: true });
@@ -1131,16 +1138,100 @@ userSettingsForm.addEventListener('submit', async (e) => {
         }
         // Update portfolio welcome message if it exists
 
-        // Update auth email if changed
-        if (auth.currentUser.email !== updatedData.email) {
-            await auth.currentUser.updateEmail(updatedData.email);
+        if (changingEmail) {
+            await fsChangeSignInEmail(wantedEmail);
+            return;   // Settings stays open, saying where the link went.
         }
         closeSettings();
     } catch (error) {
-        settingsError.textContent = error.message;
+        settingsError.classList.remove('is-info');
+        settingsError.textContent = fsAccountError(error);
         console.error('Error updating profile:', error);
     }
 });
+
+// --- Confirm it's you ---
+// Firebase deletes an account, or changes its sign-in email, only within about five minutes of signing
+// in ("auth/requires-recent-login"), and sessions here last for days. Before November 30, 2026, Delete
+// my account removed every form and document and was then refused, leaving an empty account; the email
+// change was refused the same way. Both now ask for the password first (#reauth-modal, Pages/forms.html).
+// Resolves once Firebase accepts the password; rejects { cancelled: true } if the person cancels.
+// Test: tools/tests/account-settings.test.js.
+function fsConfirmPassword(message) {
+    return new Promise((resolve, reject) => {
+        const modal = document.getElementById('reauth-modal');
+        const input = document.getElementById('reauth-password');
+        const err = document.getElementById('reauth-error');
+        const ok = document.getElementById('reauth-submit');
+        const cancel = document.getElementById('reauth-cancel');
+        const user = auth.currentUser;
+        if (!modal || !user || !user.email) { reject(new Error('no password check here')); return; }
+        document.getElementById('reauth-message').textContent = message;
+        input.value = '';
+        err.style.display = 'none';
+        modal.style.display = 'block';
+        setTimeout(() => input.focus(), 0);
+        const off = new AbortController();
+        const done = () => { off.abort(); input.value = ''; modal.style.display = 'none'; };
+        const say = (text) => { err.textContent = text; err.style.display = 'block'; };
+        const submit = async () => {
+            if (!input.value) { say('Enter your password.'); return; }
+            ok.disabled = true;
+            try {
+                await user.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(user.email, input.value));
+                done();
+                resolve();
+            } catch (e) {
+                const code = (e && e.code) || '';
+                say(/wrong-password|invalid-credential|invalid-login-credentials/.test(code) ? 'That password isn’t right. Try again.'
+                    : code === 'auth/too-many-requests' ? 'Too many tries. Wait a few minutes, then try again.'
+                    : 'We couldn’t check your password just now. Try again.');
+                input.select();
+            } finally { ok.disabled = false; }
+        };
+        const quit = () => { done(); reject(Object.assign(new Error('cancelled'), { cancelled: true })); };
+        ok.addEventListener('click', submit, { signal: off.signal });
+        cancel.addEventListener('click', quit, { signal: off.signal });
+        input.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') { e.preventDefault(); submit(); } else if (e.key === 'Escape') { e.preventDefault(); quit(); }
+        }, { signal: off.signal });
+    });
+}
+
+// The sign-in email changes only through a link Firebase sends to the new address: the project has
+// email enumeration protection on, which refuses a direct change (updateEmail) every time.
+async function fsChangeSignInEmail(newEmail) {
+    const box = document.getElementById('settings-email');
+    try {
+        await fsConfirmPassword('Enter your password to change your sign-in email to ' + newEmail + '.');
+    } catch (e) {
+        if (box) box.value = auth.currentUser.email || '';
+        settingsError.classList.remove('is-info');
+        settingsError.textContent = 'Your other changes are saved. Your sign-in email wasn’t changed.';
+        return;
+    }
+    await auth.currentUser.verifyBeforeUpdateEmail(newEmail);
+    if (box) box.value = auth.currentUser.email || '';
+    if (typeof storeOriginalSettings === 'function') storeOriginalSettings();
+    settingsError.classList.add('is-info');
+    settingsError.textContent = 'We sent a link to ' + newEmail + '. Your sign-in email changes to it when you open that link. Until then, keep signing in with ' + (auth.currentUser.email || 'your current email') + '.';
+}
+
+// What went wrong, in words a person can act on.
+function fsAccountError(e) {
+    const code = e && e.code;
+    if (code === 'auth/email-already-in-use') return 'That email already has a FormStar account.';
+    if (code === 'auth/invalid-email') return 'That doesn’t look like an email address.';
+    if (code === 'auth/requires-recent-login') return 'For your safety, sign out and back in, then try again.';
+    if (code === 'auth/too-many-requests') return 'Too many tries. Wait a few minutes, then try again.';
+    return (e && e.message) || 'Something went wrong. Try again.';
+}
+
+// After the person opens the link, Firebase's sign-in email is the new one: the profile follows it.
+function fsSyncProfileEmail(user, userData) {
+    if (!user || !user.email || !userData || userData.email === user.email) return;
+    db.collection('users').doc(user.uid).set({ email: user.email }, { merge: true }).catch((e) => console.warn('Profile email not updated', e));
+}
 
 // Phone number auto-formatting for xxx-xxx-xxxx
 const phoneInput = document.getElementById('settings-phone');
@@ -1185,7 +1276,9 @@ auth.onAuthStateChanged(async (user) => {
                 // Pre-populate settings form
                 document.getElementById('settings-first-name').value = userData.firstName || '';
                 document.getElementById('settings-last-name').value = userData.lastName || '';
-                document.getElementById('settings-email').value = userData.email || user.email || '';
+                // The sign-in email, which is the one that works (a change waits for its link).
+                document.getElementById('settings-email').value = user.email || userData.email || '';
+                fsSyncProfileEmail(user, userData);
                 document.getElementById('settings-phone').value = userData.phone || '';
                 document.getElementById('settings-street').value = userData.address?.street || '';
                 document.getElementById('settings-city').value = userData.address?.city || '';
@@ -1317,7 +1410,7 @@ if (userSettingsBtn) {
                     const userData = userDoc.data();
                     document.getElementById('settings-first-name').value = userData.firstName || '';
                     document.getElementById('settings-last-name').value = userData.lastName || '';
-                    document.getElementById('settings-email').value = userData.email || user.email || '';
+                    document.getElementById('settings-email').value = user.email || userData.email || '';
                     document.getElementById('settings-phone').value = userData.phone || '';
                     document.getElementById('settings-street').value = userData.address?.street || '';
                     document.getElementById('settings-city').value = userData.address?.city || '';
@@ -1587,6 +1680,9 @@ document.addEventListener('DOMContentLoaded', function() {
             if (!confirm('Are you sure you want to delete your account? This cannot be undone.')) return;
             const user = auth.currentUser;
             if (!user) return;
+            // The password first: Firebase deletes a sign-in only within minutes of signing in, and the
+            // data below would otherwise be gone before the sign-in was refused (fsConfirmPassword).
+            try { await fsConfirmPassword('Enter your password to delete your account, your forms and your documents.'); } catch (e) { return; }
             try {
                 // Everything the account holds goes: its forms list, saved answers and saved documents
                 // (Firestore), the documents' PDFs (Storage), then the profile and the sign-in. Saved
@@ -1609,8 +1705,12 @@ document.addEventListener('DOMContentLoaded', function() {
                     await Promise.all(listed.items.map(item => item.delete()));
                 }
                 await userRef.delete();
-                // Delete the auth user
-                await user.delete();
+                // The sign-in last. If it took long enough that Firebase wants the password again, ask.
+                try { await user.delete(); } catch (e) {
+                    if (!e || e.code !== 'auth/requires-recent-login') throw e;
+                    await fsConfirmPassword('One more time: enter your password to finish deleting your account.');
+                    await user.delete();
+                }
                 window.location.href = 'index.html';
             } catch (err) {
                 alert('Failed to delete account: ' + (err && err.message ? err.message : err));
@@ -1728,85 +1828,11 @@ async function fsFetchDocument(d) {
     if (!res.ok) throw new Error('HTTP ' + res.status + ' for ' + fsDocFileName(d));
     return new Uint8Array(await res.arrayBuffer());
 }
-function fsCleanName(name) {
-    return String(name || '').replace(/[\\/:*?"<>|\u0000-\u001f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 150);
-}
+// The zip and the saving: js/fs-zip.js (FormStarFiles), shared with the interviews' finish screen.
+function fsCleanName(name) { return window.FormStarFiles.cleanName(name); }
 function fsDocFileName(d) {
     const name = fsCleanName(d.fileName || ((d.name || d.title || 'form') + '.pdf')) || 'form.pdf';
     return /\.pdf$/i.test(name) ? name : name + '.pdf';
-}
-// A .zip of files ({ name, bytes: Uint8Array }), stored as they are: PDFs are compressed already.
-const FS_CRC_TABLE = (() => {
-    const t = new Uint32Array(256);
-    for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; }
-    return t;
-})();
-function fsCrc32(bytes) {
-    let c = 0xffffffff;
-    for (let i = 0; i < bytes.length; i++) c = FS_CRC_TABLE[(c ^ bytes[i]) & 0xff] ^ (c >>> 8);
-    return (c ^ 0xffffffff) >>> 0;
-}
-function fsZip(files, when = new Date()) {
-    const time = (when.getHours() << 11) | (when.getMinutes() << 5) | (when.getSeconds() >> 1);
-    const date = ((Math.max(when.getFullYear(), 1980) - 1980) << 9) | ((when.getMonth() + 1) << 5) | when.getDate();
-    const enc = new TextEncoder();
-    const parts = [];
-    const central = [];
-    let offset = 0;
-    const header = (size) => { const b = new Uint8Array(size); return { b, v: new DataView(b.buffer) }; };
-    files.forEach((f) => {
-        const name = enc.encode(f.name);
-        const crc = fsCrc32(f.bytes);
-        const size = f.bytes.length;
-        const local = header(30 + name.length);
-        local.v.setUint32(0, 0x04034b50, true);
-        local.v.setUint16(4, 20, true);
-        local.v.setUint16(6, 0x0800, true);           // names in UTF-8
-        local.v.setUint16(8, 0, true);                // stored
-        local.v.setUint16(10, time, true);
-        local.v.setUint16(12, date, true);
-        local.v.setUint32(14, crc, true);
-        local.v.setUint32(18, size, true);
-        local.v.setUint32(22, size, true);
-        local.v.setUint16(26, name.length, true);
-        local.b.set(name, 30);
-        const entry = header(46 + name.length);
-        entry.v.setUint32(0, 0x02014b50, true);
-        entry.v.setUint16(4, 20, true);
-        entry.v.setUint16(6, 20, true);
-        entry.v.setUint16(8, 0x0800, true);
-        entry.v.setUint16(12, time, true);
-        entry.v.setUint16(14, date, true);
-        entry.v.setUint32(16, crc, true);
-        entry.v.setUint32(20, size, true);
-        entry.v.setUint32(24, size, true);
-        entry.v.setUint16(28, name.length, true);
-        entry.v.setUint32(42, offset, true);
-        entry.b.set(name, 46);
-        parts.push(local.b, f.bytes);
-        central.push(entry.b);
-        offset += local.b.length + size;
-    });
-    const dirSize = central.reduce((n, b) => n + b.length, 0);
-    const end = header(22);
-    end.v.setUint32(0, 0x06054b50, true);
-    end.v.setUint16(8, files.length, true);
-    end.v.setUint16(10, files.length, true);
-    end.v.setUint32(12, dirSize, true);
-    end.v.setUint32(16, offset, true);
-    return new Blob(parts.concat(central, [end.b]), { type: 'application/zip' });
-}
-function fsSaveBlob(blob, name) {
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = name;
-    a.rel = 'noopener';
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    // Freed a minute later: freed at once, a browser could drop the download before it began.
-    setTimeout(() => URL.revokeObjectURL(url), 60000);
 }
 // The last resort: every file as its own link on the card.
 function fsShowFileLinks(card, files) {
@@ -1851,20 +1877,8 @@ async function fsDownloadDocuments(docs, button, card) {
             say(files.length > 1 ? 'Getting your files: ' + (i + 1) + ' of ' + files.length + '…' : 'Getting your file…');
             got.push({ name: fsDocFileName(files[i]), bytes: await fsFetchDocument(files[i]) });
         }
-        if (got.length === 1) {
-            fsSaveBlob(new Blob([got[0].bytes], { type: 'application/pdf' }), got[0].name);
-        } else {
-            // Two files of one name (an old purchase, say) would overwrite each other in the zip.
-            const seen = new Map();
-            got.forEach((f) => {
-                const n = seen.get(f.name.toLowerCase()) || 0;
-                seen.set(f.name.toLowerCase(), n + 1);
-                if (n) f.name = f.name.replace(/(\.pdf)?$/i, ' (' + (n + 1) + ')$1');
-            });
-            const first = files[0];
-            const what = fsCleanName([first.packetCode, first.packetTitle || getFormDisplayName(first.originalFormId || first.formId)].filter(Boolean).join(' ')) || 'My forms';
-            fsSaveBlob(fsZip(got), what + '.zip');
-        }
+        const first = files[0];
+        await window.FormStarFiles.save(got, [first.packetCode, first.packetTitle || getFormDisplayName(first.originalFormId || first.formId)].filter(Boolean).join(' ') || 'My forms');
         const old = card && card.querySelector('.fs-saved__files');
         if (old) old.remove();
     } catch (err) {

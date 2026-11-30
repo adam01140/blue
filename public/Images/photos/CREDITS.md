@@ -33,7 +33,7 @@ Write the `alt` text for what is actually in the picture, and update this table.
 | family | Divorce and family | https://images.unsplash.com/photo-1758687126441-faf2b924b390 |
 | fee-waiver | Court fee waivers | https://images.unsplash.com/photo-1772588627342-5ec373e236d8 |
 | forms | About page, "Why we built it"; records (unlisted) | https://images.unsplash.com/photo-1554224155-cfa08c2a758f |
-| hero | Home page, top | https://images.unsplash.com/photo-1713946598698-0fe798465d4f |
+| hero-desk | Home page, top (owner's copy of the photo below with the laptop lid cleaned up, November 30, 2026; replaced hero-800/1600) | https://images.unsplash.com/photo-1713946598698-0fe798465d4f |
 | housing | Evictions and housing; property (unlisted) | https://images.unsplash.com/photo-1652900438190-7445bec3fd00 |
 | immigration | Immigration (unlisted) | https://images.unsplash.com/photo-1780329946888-0db2441b249c |
 | laptop | Home page, "How it works" | https://images.unsplash.com/photo-1683534239440-3b741f48a7ea |

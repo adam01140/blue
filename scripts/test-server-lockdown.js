@@ -50,15 +50,19 @@ const check = (ok, label) => { console.log((ok ? 'PASS ' : 'FAIL ') + label); if
   check(old.status === 401, `expired cookie -> ${old.status}`);
 
   // 4. Wrong passwords: 10 allowed per address, then 429 (a test address, so localhost is not locked out).
+  // A fresh test address each run: the one a run locks stays locked for 15 minutes, and a second run
+  // inside that time failed (November 30, 2026).
+  const n = 1 + Math.floor(Math.random() * 250);
+  const IP = '203.0.113.' + n, OTHER = '203.0.113.' + (n === 251 ? 1 : n + 1);
   const tryPw = (pw, ip) => fetch(BASE + '/api/verify-password', { method: 'POST', headers: { 'content-type': 'application/json', 'x-forwarded-for': ip }, body: JSON.stringify({ password: pw }) });
-  const right = await tryPw(process.env.PREVIEW_PASSWORD || ADMIN, '203.0.113.9');
+  const right = await tryPw(process.env.PREVIEW_PASSWORD || ADMIN, IP);
   check(right.status === 200, `preview password right -> ${right.status}`);
   const codes = [];
-  for (let i = 0; i < 11; i++) codes.push((await tryPw('wrong-' + i, '203.0.113.9')).status);
+  for (let i = 0; i < 11; i++) codes.push((await tryPw('wrong-' + i, IP)).status);
   check(codes.slice(0, 10).every((c) => c === 401) && codes[10] === 429, `11 wrong passwords -> ${codes.join(',')}`);
-  const locked2 = await tryPw(process.env.PREVIEW_PASSWORD || ADMIN, '203.0.113.9');
+  const locked2 = await tryPw(process.env.PREVIEW_PASSWORD || ADMIN, IP);
   check(locked2.status === 429, `right password while locked -> ${locked2.status}`);
-  const other = await tryPw(process.env.PREVIEW_PASSWORD || ADMIN, '203.0.113.10');
+  const other = await tryPw(process.env.PREVIEW_PASSWORD || ADMIN, OTHER);
   check(other.status === 200, `another address unaffected -> ${other.status}`);
 
   // 5. Fills: an interview's fill goes to the tools engine by its header even with no Referer.

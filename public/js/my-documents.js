@@ -27,6 +27,10 @@
   if (!thanks || typeof processAllPdfs !== 'function') return;
 
   var SDK = 'https://www.gstatic.com/firebasejs/9.23.0/';
+  // Scripts beside this one, by this one's own address: right on every host, the Tailscale share's
+  // /formstar/ prefix included.
+  var HERE = (document.currentScript && document.currentScript.src) || '';
+  function beside(name) { return HERE ? HERE.replace(/[^/]*(\?.*)?$/, name) : '/js/' + name; }
   var FOLDER = (location.pathname.match(/\/Forms\/([^/]+)\//) || [])[1] || 'form';
   var CASE_KEY = 'fs_case_' + FOLDER;
   var params = new URLSearchParams(location.search);
@@ -221,7 +225,9 @@
       var cat = await (await fetch('/data/catalog.json', { cache: 'no-cache' })).json();
       (cat.categories || []).some(function (c) {
         return (c.forms || []).some(function (f) {
-          if ((f.url || '').indexOf('/Forms/' + FOLDER + '/') === -1) return false;
+          // Without the leading slash: the Tailscale share rewrites '/Forms/' in scripts to
+          // '/formstar/Forms/', and the catalog's addresses aren't rewritten (audit, November 30, 2026).
+          if ((f.url || '').indexOf('Forms/' + FOLDER + '/') === -1) return false;
           catalogEntry = { code: f.code || '', title: f.title || catalogEntry.title };
           return true;
         });
@@ -240,9 +246,65 @@
     return (base + '__' + fileName.replace(/\.pdf$/i, '')).replace(/[^A-Za-z0-9_-]+/g, '-').slice(0, 140);
   }
 
+  /* ---- Download my forms: one PDF, or one .zip ---------------------------------------- */
+  // The page saved each form by clicking a download link in code, one after another (until November
+  // 30, 2026). Chrome lets a click start one download and asks "Download multiple files?" for the rest:
+  // a filer who missed it or picked Block got only the first form, and Chrome remembers Block. An iPhone
+  // asks once per file. And if one form failed, the rest never came and nothing said so. Now one form
+  // is saved as its PDF, several as one .zip named after the packet (js/fs-zip.js, as My Forms' Download
+  // all does), and a failure says so. The forms the save to My Forms just made are used again, so
+  // nothing is made twice. Test: tools/tests/finish-download.test.js.
+  var madeForms = null;   // (save() has its own "made", the ids it stored)
+  var downloading = null;
+  function clearProblem() { var p = document.getElementById('fs-download-problem'); if (p) p.remove(); }
+  function problem(text) {
+    clearProblem();
+    var p = document.createElement('p');
+    p.id = 'fs-download-problem';
+    p.className = 'fs-docs-problem';
+    p.setAttribute('role', 'alert');
+    p.textContent = text;
+    if (downloadBtn && downloadBtn.parentNode) downloadBtn.parentNode.insertBefore(p, downloadBtn.nextSibling);
+    else thanks.appendChild(p);
+  }
+  function downloadForms() {
+    if (downloading) return downloading;
+    var b = downloadBtn;
+    if (b && !b.dataset.label) b.dataset.label = b.textContent;
+    var show = function (t) { if (b) b.textContent = t; };
+    clearProblem();
+    downloading = (async function () {
+      if (b) b.disabled = true;
+      try {
+        if (!window.FormStarFiles) await load(beside('fs-zip.js'));
+        var files = madeForms;
+        if (!files) {
+          var total = 0;
+          try { if (typeof getAllPdfsList === 'function') total = ((await getAllPdfsList()) || []).length; } catch (e) { total = 0; }
+          show('Making your forms…');
+          files = await makeForms(function (n) { show('Making your forms: ' + n + (total ? ' of ' + Math.max(total, n) : '') + '…'); });
+        }
+        if (!files.length) throw new Error('no forms were made');
+        var info = await formInfo();
+        await window.FormStarFiles.save(files, [info.code, info.title].filter(Boolean).join(' '));
+      } catch (err) {
+        console.error('Download my forms failed', err);
+        problem('We couldn’t make your forms just now. Check your connection, then press Download my forms again.');
+      } finally {
+        show(b ? b.dataset.label : '');
+        if (b) b.disabled = false;
+        downloading = null;
+      }
+    })();
+    return downloading;
+  }
+  // The page's button calls downloadAllPdfs() by name.
+  window.downloadAllPdfs = downloadForms;
+
   /* ---- Save ---------------------------------------------------------------------------- */
   var running = null;
   async function save(force) {
+    madeForms = null;
     var buttons = ['downloadPdfBtn', 'previewPdfsBtn', 'restartFormBtn', 'backFromThankYouBtn']
       .map(function (id) { return document.getElementById(id); }).filter(Boolean);
     // The interviews keep no draft, so leaving this page would lose the answers: sign-in opens in a
@@ -272,6 +334,7 @@
       var info = await formInfo();
       var files = await makeForms(function (n) { bar.grow(n * 2); bar.step(); });
       if (!files.length) throw new Error('no forms were made');
+      madeForms = files;   // Download my forms uses these while this finish screen stays open
       bar.grow(files.length * 2);
       var db = fb.firestore();
       var storage = fb.storage();
@@ -337,10 +400,10 @@
   function check() {
     var shown = thanks.style.display === 'block' || (thanks.style.display !== 'none' && thanks.offsetParent !== null);
     if (shown && !wasShown) run();
-    if (!shown) { note.hidden = true; saving(false); formButtonsHome(); }
+    if (!shown) { note.hidden = true; saving(false); formButtonsHome(); madeForms = null; clearProblem(); }
     wasShown = shown;
   }
   new MutationObserver(check).observe(thanks, { attributes: true, attributeFilter: ['style', 'class'] });
   check();
-  window.FormStarDocuments = { save: run, makeForms: makeForms };
+  window.FormStarDocuments = { save: run, makeForms: makeForms, download: downloadForms };
 })();

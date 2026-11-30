@@ -28,13 +28,14 @@
   // read the folder from the Referer header alone, which some browsers and extensions strip; the fill
   // then went to the site's old filler instead. Every /edit_pdf request from this page now names the
   // folder in a header too (server.js reads X-FormStar-Interview first).
-  var ownFolder = (/^\/Forms\/([A-Za-z0-9_-]+)\//.exec(location.pathname) || [])[1];
+  // Not anchored: on the Tailscale share the page is /formstar/Forms/<folder>/ (audit, November 30, 2026).
+  var ownFolder = (/\/Forms\/([A-Za-z0-9_-]+)\//.exec(location.pathname) || [])[1];
   if (ownFolder && typeof window.fetch === 'function') {
     var pageFetch = window.fetch;
     window.fetch = function (input, init) {
       try {
         var target = new URL(typeof input === 'string' ? input : (input && input.url) || '', location.href);
-        if (target.origin === location.origin && target.pathname === '/edit_pdf') {
+        if (target.origin === location.origin && /(^|\/)edit_pdf$/.test(target.pathname)) {
           init = Object.assign({}, init);
           var headers = new Headers(init.headers || (typeof input !== 'string' && input.headers) || undefined);
           headers.set('X-FormStar-Interview', ownFolder);
@@ -380,16 +381,50 @@
     var active = form.querySelector('.section.active');
     return { v: 1, at: Date.now(), values: values, shown: shown, section: active ? Number(active.id.replace(/\D/g, '')) || 1 : 1, count: n };
   }
+  // Whether the answers on screen are kept in this browser (localStorage), so leaving loses nothing:
+  // "Leaving with answers", below, asks before the page goes only when they aren't.
+  var draftKept = false;
+  // Storage full (each uploaded file is kept in localStorage as text, a third bigger than the file,
+  // once per copy of the form): drafts stopped saving and nothing said so (audit, November 30, 2026).
+  // Room is made from what nobody can get back to: uploads kept for a copy of a form with no draft
+  // left in this browser (finished and cleared, or more than 30 days old), largest first.
+  function makeRoom() {
+    var keep = DRAFT_KEY.slice(DRAFT_PREFIX.length);
+    var spare = [];
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        var m = k && /^formwiz_uploadedFiles_(.+?)__(.+)$/.exec(k);
+        if (!m || m[2] === keep) continue;
+        var drafted = false;
+        for (var j = 0; j < localStorage.length && !drafted; j++) {
+          var d = localStorage.key(j);
+          drafted = !!d && d.indexOf('fs_draft:') === 0 && d.slice(d.lastIndexOf(':') + 1) === m[2];
+        }
+        if (!drafted) spare.push({ key: k, size: (localStorage.getItem(k) || '').length });
+      }
+    } catch (e) { return 0; }
+    spare.sort(function (a, b) { return b.size - a.size; });
+    spare.forEach(function (s) { try { localStorage.removeItem(s.key); } catch (e) {} });
+    return spare.length;
+  }
   function saveDraft() {
     draftTimer = null;
     if (!draftReady || !canDraft() || window.__MAX_FILL_IN_PROGRESS__) return;
+    var text = null;
     try {
       var snap = draftSnapshot();
       if (snap && untouched !== null && JSON.stringify(snap.values) === untouched) snap = null;
-      var text = snap ? JSON.stringify(snap) : null;
-      if (text) sessionStorage.setItem(DRAFT_KEY, text); else sessionStorage.removeItem(DRAFT_KEY);
-      if (!safety()) { if (text) localStorage.setItem(DRAFT_KEY, text); else localStorage.removeItem(DRAFT_KEY); }
-    } catch (e) { /* storage full or blocked: the page works without it */ }
+      text = snap ? JSON.stringify(snap) : null;
+      try { if (text) sessionStorage.setItem(DRAFT_KEY, text); else sessionStorage.removeItem(DRAFT_KEY); } catch (e) {}
+      if (safety()) { draftKept = false; return; }   // safety packets keep nothing past the tab
+      if (text) localStorage.setItem(DRAFT_KEY, text); else localStorage.removeItem(DRAFT_KEY);
+      draftKept = true;
+    } catch (e) {
+      draftKept = false;
+      if (text && makeRoom()) { try { localStorage.setItem(DRAFT_KEY, text); draftKept = true; } catch (e2) {} }
+      if (!draftKept) console.warn('FormStar: this browser\'s storage is full or blocked, so your answers are not kept if you leave this page.');
+    }
   }
   function draftSoon() { if (draftReady && !draftTimer) draftTimer = setTimeout(saveDraft, 600); }
   function forgetDraft() {
@@ -844,9 +879,9 @@
   }
 
   /* ---- Leaving with answers ------------------------------------------------------------ */
-  // The answers live only in this page: a reload, Back, or closing the tab loses them (the
-  // interviews keep no draft; checked November 20, 2026). Once the filer has typed or chosen an
-  // answer, the browser asks before the page goes. Only the filer's own input counts (isTrusted):
+  // Until drafts, the answers lived only in this page: a reload, Back, or closing the tab lost them.
+  // Once the filer has typed or chosen an answer that isn't kept, the browser asks before the page
+  // goes. Only the filer's own input counts (isTrusted):
   // the page's start-up sweep sends its own change events to every question, and those must not.
   // Downloads are links with a download name, which never leave the page, so they don't ask.
   var answered = false;
@@ -857,8 +892,15 @@
   }
   document.addEventListener('input', noteAnswer, true);
   document.addEventListener('change', noteAnswer, true);
+  // Since drafts (above, November 26, 2026), answers are kept in this browser as they're given, and the
+  // form offers them again when it's opened: leaving loses nothing, and "Leave site?" only alarmed
+  // people, even right after "Saved to My Forms" (audit, November 30, 2026). It asks now only when the
+  // answers aren't kept: a safety packet (nothing past the tab), storage full or blocked, or a
+  // browser a program drives, where drafts are off.
   window.addEventListener('beforeunload', function (e) {
     if (!answered) return;
+    if (draftTimer) { clearTimeout(draftTimer); saveDraft(); }
+    if (draftKept) return;
     e.preventDefault();
     e.returnValue = '';
   });
@@ -868,6 +910,13 @@
     var t = e.target;
     if (t && t.closest && t.closest('.fs-quick-exit')) answered = false;
   }, true);
+
+  /* ---- No hidden PDF frame ------------------------------------------------------------- */
+  // The page put every form it made into a hidden frame (#pdfFrame in #pdfPreview, never shown), also
+  // while saving to My Forms. A phone without a PDF viewer (Android Chrome) can treat that as a
+  // download nobody asked for (audit, November 30, 2026). Preview my forms has its own window.
+  var hiddenPreview = document.getElementById('pdfPreview');
+  if (hiddenPreview && hiddenPreview.querySelector('#pdfFrame')) hiddenPreview.remove();
 
   /* ---- What happens to the answers ----------------------------------------------------- */
   var note = document.createElement('p');

@@ -100,12 +100,8 @@ function setAdminCookie(req, res) {
 // balancer), the address is the one that proxy added last to X-Forwarded-For.
 const wrongPasswords = new Map();
 const WRONG_WINDOW_MS = 15 * 60 * 1000;
-function clientAddress(req) {
-  const peer = String((req.socket && req.socket.remoteAddress) || '').replace(/^::ffff:/, '');
-  const viaProxy = /^(127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|::1$|f[cd])/i.test(peer);
-  const forwarded = String(req.get('x-forwarded-for') || '').split(',').map((s) => s.trim()).filter(Boolean);
-  return (viaProxy && forwarded.length ? forwarded[forwarded.length - 1] : peer) || 'unknown';
-}
+// Behind Cloudflare (www.form-star.com), the visitor Cloudflare names: request-origin.js.
+const { clientAddress, siteOrigin } = require('./request-origin');
 function recentWrong(req) {
   const now = Date.now();
   const key = clientAddress(req);
@@ -1462,10 +1458,8 @@ app.post('/latex_to_pdf', async (req, res) => {
 // Add a new route for creating a Stripe Checkout Session
 app.post('/create-checkout-session', async (req, res) => {
     const { priceId, formId } = req.body;
-    // Get the domain dynamically from the request
-    const protocol = req.headers['x-forwarded-proto'] || req.protocol || 'http';
-    const host = req.headers['x-forwarded-host'] || req.headers.host || 'localhost:3000';
-    const YOUR_DOMAIN = `${protocol}://${host}`;
+    // Where Stripe sends the buyer back: only the site's own addresses (request-origin.js).
+    const YOUR_DOMAIN = siteOrigin(req);
 
     if (!priceId || !formId) {
         return res.status(400).send({ error: 'Price ID and Form ID are required.' });
@@ -1494,10 +1488,8 @@ app.post('/create-cart-checkout-session', async (req, res) => {
     console.log('Cart checkout session requested'); // the cart can hold answers: never log the body
     
     const { cartItems, totalAmount } = req.body;
-    // Get the domain dynamically from the request
-    const protocol = req.headers['x-forwarded-proto'] || req.protocol || 'http';
-    const host = req.headers['x-forwarded-host'] || req.headers.host || 'localhost:3000';
-    const YOUR_DOMAIN = `${protocol}://${host}`;
+    // Where Stripe sends the buyer back: only the site's own addresses (request-origin.js).
+    const YOUR_DOMAIN = siteOrigin(req);
 
     if (!cartItems || !Array.isArray(cartItems) || cartItems.length === 0) {
         console.log('Error: No cart items provided');

@@ -1377,7 +1377,7 @@
                     <div><label class="fs-label" for="settings-last-name">Last name</label><input class="fs-input" type="text" id="settings-last-name" autocomplete="family-name" required></div>
                 </div>
                 <div class="fs-field"><label class="fs-label" for="settings-email">Email</label><input class="fs-input" type="email" id="settings-email" autocomplete="email" required></div>
-                <div class="fs-field"><label class="fs-label" for="settings-phone">Phone</label><input class="fs-input" type="tel" id="settings-phone" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" placeholder="123-456-7890" autocomplete="tel" required></div>
+                <div class="fs-field"><label class="fs-label" for="settings-phone">Phone <span class="fs-optional">(optional)</span></label><input class="fs-input" type="tel" id="settings-phone" pattern="[0-9]{3}-[0-9]{3}-[0-9]{4}" placeholder="123-456-7890" autocomplete="tel"></div>
                 <div class="fs-field"><label class="fs-label" for="settings-street">Street address</label><input class="fs-input" type="text" id="settings-street" autocomplete="street-address" required></div>
                 <div class="fs-field fs-field--row fs-field--address">
                     <div><label class="fs-label" for="settings-city">City</label><input class="fs-input" type="text" id="settings-city" autocomplete="address-level2" required></div>
@@ -1491,6 +1491,21 @@
         </div>
     </div>
 
+    <!-- Before deleting the account or changing the sign-in email (forms.js, fsConfirmPassword). -->
+    <div id="reauth-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="reauth-title">
+        <div class="modal-content">
+            <h2 id="reauth-title">Enter your password</h2>
+            <p id="reauth-message">Enter your password to continue.</p>
+            <label class="fs-label" for="reauth-password">Password</label>
+            <input class="fs-input" type="password" id="reauth-password" autocomplete="current-password">
+            <div id="reauth-error" class="fs-modal-error" role="alert"></div>
+            <div class="fs-modal-actions">
+                <button type="button" id="reauth-cancel" class="fs-btn fs-btn--secondary">Cancel</button>
+                <button type="button" id="reauth-submit" class="fs-btn">Continue</button>
+            </div>
+        </div>
+    </div>
+
     <div id="saving-overlay" class="fs-saving"><div class="fs-saving__box" id="saving-modal-text">Saving&hellip;</div></div>
 
     <!-- fs:footer -->
@@ -1569,6 +1584,7 @@
     <script src="/CountyLookup/courtData.js"></script>
     <script src="/CountyLookup/courtLookup.js"></script>
     <script src="/js/address-check.js"></script>
+    <script src="/js/fs-zip.js"></script>
     <script src="/forms.js"></script>
     <script>
     (function () {
