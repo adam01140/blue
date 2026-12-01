@@ -135,8 +135,26 @@ one-line menu text), `title`, `intro`, `summary`, `image` (a photo in `Images/ph
 `partials/header.html`), optional `prepare` (what to have ready), `note`, `free`, `safety` (a safety
 notice first and a Quick exit button) and `listed: false` to keep it off the menus.
 
+**A card that asks first** (since December 1, 2026; `business/FINDING-FORMS-PLAN.md`): one card stands
+for several interviews, and its Start opens a page of plain questions that leads to one of them. The first
+is "Ask the court to waive its fees" (FW-001, FW-002, FW-001-GC).
+1. Write the questions in `data/choosers.json`. Each answer leads to the next question, or to one form with
+   `why` (the official form's own words for it), or to forms side by side with attorney-approved words, or
+   to "not on FormStar yet". Every question has `notSure`.
+2. In the catalog, add the card with `"chooser": "<its id>"` and `"url": "/Pages/<page>"`. Mark each form it
+   leads to `"shownIn": "<the card's id>"`. Those forms keep their entries and interviews; they lose only their
+   own card.
+3. Build. `scripts/build-catalog.js` writes `Pages/<page>` (stepped through by `js/chooser.js`) and the
+   card's packet details. It stops if an answer breaks the rule (`scripts/check-choosers.js`).
+4. Test with `node tests/choosers.test.js` (in website/) and `node tests/ask-first.test.js` (in tools/; it
+   covers the fee-waiver card, so extend it for a new one).
+
+The page keeps no answers: no storage, no requests, and a reload starts over.
+
 Card copy says what a form is for and who uses it, never which form someone should choose
-(California's Legal Document Assistant rules; see business/PLAN.md section 3).
+(California's Legal Document Assistant rules; see business/PLAN.md section 3). A card that asks first
+keeps this: the person answers facts, and the page shows the form those facts lead to in the official
+form's own words, or the forms side by side when the law leaves the choice.
 
 ## Photos
 

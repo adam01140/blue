@@ -95,6 +95,11 @@
         'Preview the ' + (n === 1 ? 'blank court form' : n + ' blank court forms') + ' this interview fills in.', 'forms') : '') +
       (current.flowchart ? option('a', 'href="' + esc(current.flowchart) + '" target="_blank" rel="noopener"', 'View form packet flowchart',
         'The questions and the logic behind them, as a flowchart. Opens in a new tab.', 'flowchart') : '') +
+      // A card that asks first leads to several interviews: one flowchart each.
+      (current.flowcharts || []).map(function (f) {
+        return option('a', 'href="' + esc(f.url) + '" target="_blank" rel="noopener"', 'View the ' + esc(f.code) + ' flowchart',
+          esc(f.title) + ': its questions and logic, as a flowchart. Opens in a new tab.', 'flowchart');
+      }).join('') +
       option('button', 'type="button" data-view="shortcuts"', 'View developer shortcuts',
         'Test keys that fill the interview with sample answers: Ctrl+< and Ctrl+.', 'shortcuts') +
       '</ul>';

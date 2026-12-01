@@ -2,6 +2,7 @@
 // Checks the website server's lockdown (November 21, 2026) against a running server:
 //   node scripts/test-server-lockdown.js [http://localhost:3000]
 // - owner-only routes answer 401 without the admin sign-in;
+// - the old AI form picker (/Bot/, /api/chat) is gone;
 // - no CORS for other sites;
 // - the admin cookie works and can't be forged;
 // - the wrong-password limit works;
@@ -20,7 +21,7 @@ const check = (ok, label) => { console.log((ok ? 'PASS ' : 'FAIL ') + label); if
 (async () => {
   // 1. Owner-only routes answer 401 without the admin cookie.
   const locked = [
-    ['POST', '/email-pdf'], ['POST', '/api/chat'], ['GET', '/api/admin-forms'], ['POST', '/api/admin-save-forms'],
+    ['POST', '/email-pdf'], ['GET', '/api/admin-forms'], ['POST', '/api/admin-save-forms'],
     ['POST', '/api/admin-save-form'], ['DELETE', '/api/admin-delete-form/x'], ['GET', '/api/debug-forms'],
     ['POST', '/api/transfer-forms'], ['POST', '/api/transfer-forms-data'], ['POST', '/latex_to_pdf'],
     ['POST', '/api/auto-form/publish'], ['POST', '/api/auto-form/help-answer'], ['POST', '/api/auto-form/fill-pdf/x'],
@@ -30,6 +31,12 @@ const check = (ok, label) => { console.log((ok ? 'PASS ' : 'FAIL ') + label); if
   for (const [method, url] of locked) {
     const r = await fetch(BASE + url, { method, headers: { 'content-type': 'application/json' }, body: method === 'GET' ? undefined : '{}' });
     check(r.status === 401, `${method} ${url} without sign-in -> ${r.status}`);
+  }
+  // 1b. The old AI form picker is gone for good (business/FINDING-FORMS-PLAN.md, November 30, 2026):
+  // FormStar never chooses forms for people, so neither its page nor its chat route may come back.
+  for (const [method, url] of [['GET', '/Bot/'], ['GET', '/Bot/index.html'], ['POST', '/api/chat']]) {
+    const r = await fetch(BASE + url, { method, redirect: 'manual', headers: { 'content-type': 'application/json' }, body: method === 'GET' ? undefined : '{}' });
+    check(r.status === 404, `${method} ${url} (the old form picker) -> ${r.status}`);
   }
   // 2. CORS: another site gets no Access-Control-Allow-Origin.
   const cors = await fetch(BASE + '/stripe-prices', { headers: { Origin: 'https://evil.example' } });

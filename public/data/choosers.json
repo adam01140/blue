@@ -1,0 +1,57 @@
+{
+ "_about": "Cards that ask first (business/FINDING-FORMS-PLAN.md). Each chooser is one catalog card (\"card\", in data/catalog.json, with \"chooser\" set to this id) whose Start opens a page of plain questions, built by scripts/build-catalog.js into Pages/<page> and stepped through by js/chooser.js. The forms it leads to stay their own interviews (catalog entries with \"shownIn\": the card's id), unchanged. The rule for every answer (the build fails one that breaks it): an answer leads to the next question (\"next\"); or to one form (\"form\", a catalog form id) only with \"why\", the court form's own words that make it that form; or, where the law leaves a choice, to the forms side by side (\"choose\", each with attorney-approved words); or to \"none\" (not on FormStar yet). Every question has \"notSure\": the difference in plain words, and the build adds the free self-help link. Answers stay in the page; nothing is saved or sent.",
+ "fee-waivers": {
+  "card": "fee-waivers-ask",
+  "page": "waive-court-fees.html",
+  "first": "whose",
+  "steps": {
+   "whose": {
+    "question": "Who is this fee waiver for?",
+    "help": "The court decides by looking at the money of the person the fees are for.",
+    "answers": [
+     {
+      "label": "Me",
+      "detail": "You're asking for yourself. The court looks at your own income and what you own.",
+      "next": "fees"
+     },
+     {
+      "label": "A child or an adult in a guardianship or conservatorship",
+      "detail": "You're their guardian or conservator, or you're asking the court to appoint one. The court looks at their money instead of yours.",
+      "form": "fw-001-gc",
+      "why": {
+       "form": "FW-001-GC",
+       "quote": "This form must be used by a guardian or conservator, or by a petitioner for the appointment of a guardian or conservator, to request a waiver of court fees in the guardianship or conservatorship court proceeding or in any other civil action in which the guardian or conservator represents the interests of the ward or conservatee as a plaintiff or defendant."
+      }
+     }
+    ],
+    "notSure": "FW-001-GC is the court's form for a guardian or conservator, or someone asking the court to appoint one. They use it to ask for a fee waiver in that case, or in another case where they speak for the child or adult in court. It asks about the child's or adult's money. FW-001 asks about your own."
+   },
+   "fees": {
+    "question": "Which fees do you want waived?",
+    "help": "A fee waiver covers the court's usual fees, such as the fees to file your papers. A few other costs need a second form, FW-002.",
+    "answers": [
+     {
+      "label": "The court's usual fees",
+      "detail": "Such as the fees to file your papers.",
+      "form": "fee-waiver",
+      "why": {
+       "form": "FW-001",
+       "quote": "If you are getting public benefits, are a low-income person, or do not have enough income to pay for your household’s basic needs and your court fees, you may use this form to ask the court to waive your court fees."
+      }
+     },
+     {
+      "label": "Also costs for a jury, experts or witnesses",
+      "detail": "Jury fees and expenses, an interpreter for a witness, a peace officer's fees to testify in court, court-appointed experts, or other costs you name, in a superior court (trial court) case.",
+      "form": "fw-002",
+      "note": "If the court hasn't already waived your fees in this case, the interview fills in FW-001 too, as FW-002 says to.",
+      "why": {
+       "form": "FW-002",
+       "quote": "This form asks the court to waive additional court fees that are not covered in a current order. If you have not already received an order that waived or reduced your court fees, you must complete and file a Request to Waive Court Fees (Superior Court), form FW-001, along with this form."
+      }
+     }
+    ],
+    "notSure": "FW-002 is only for the costs in the second answer: jury fees and expenses, an interpreter for a witness, a peace officer's fees to testify in court, court-appointed experts, or other costs you name. It says it “asks the court to waive additional court fees that are not covered in a current order,” so it can also be filed later in a case, if one of those costs comes up."
+   }
+  }
+ }
+}

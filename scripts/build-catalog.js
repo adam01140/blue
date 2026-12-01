@@ -27,6 +27,12 @@ const { execFileSync } = require('child_process');
 const PUBLIC = path.join(__dirname, '..', 'public');
 const catalog = JSON.parse(fs.readFileSync(path.join(PUBLIC, 'data', 'catalog.json'), 'utf8'));
 const cats = catalog.categories;
+// Cards that ask first (business/FINDING-FORMS-PLAN.md, December 1, 2026). A card with "chooser" opens a
+// page of plain questions (data/choosers.json, built below into Pages/<page>) that leads to one of its
+// forms. Those forms ("shownIn": the card's id) stay their own interviews, unchanged, with their own
+// catalog entries (the interview's page head, My Forms, packet details), but get no card of their own.
+const choosers = JSON.parse(fs.readFileSync(path.join(PUBLIC, 'data', 'choosers.json'), 'utf8'));
+const shown = (cat) => cat.forms.filter((f) => !f.shownIn);
 
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const isLive = (cat) => cat.forms.some((f) => f.status === 'live' && f.url);
@@ -37,7 +43,7 @@ const liveCats = listed.filter(isLive);
 const soonCats = listed.filter((c) => !isLive(c));
 const pageHref = (cat) => `/Pages/${cat.page}`;
 const img = (key, w = 800) => `/Images/photos/${key}-${w}.webp`;
-const codes = (cat) => cat.forms.map((f) => f.code).filter(Boolean).slice(0, 3).join(', ');
+const codes = (cat) => shown(cat).map((f) => f.code).filter(Boolean).join(', ').split(', ').slice(0, 3).join(', ');
 const icon = (id, cls = '') => `<svg${cls ? ` class="${cls}"` : ''} aria-hidden="true"><use href="#${id}"/></svg>`;
 
 function replaceBlock(text, name, body, indent = '') {
@@ -170,10 +176,26 @@ function packetOf(form) {
 }
 const packets = {};
 cats.forEach((cat) => cat.forms.forEach((form) => {
-  if (form.status !== 'live' || !form.url) return;
+  if (form.status !== 'live' || !form.url || form.chooser) return;
   const p = packetOf(form);
   if (p && (p.forms.length || p.flowchart)) packets[folderOf(form)] = p;
 }));
+// A card that asks first: every blank form its interviews fill, once, and each interview's flowchart.
+const allForms = cats.flatMap((c) => c.forms);
+const membersOf = (card) => allForms.filter((f) => f.shownIn === card.id);
+allForms.filter((f) => f.chooser).forEach((card) => {
+  const forms = [];
+  const seen = new Set();
+  const flowcharts = [];
+  membersOf(card).forEach((m) => {
+    const p = packets[folderOf(m)];
+    if (!p) return;
+    p.forms.forEach((x) => { if (!seen.has(x.code)) { seen.add(x.code); forms.push(x); } });
+    if (p.flowchart) flowcharts.push({ code: m.code, title: m.title, url: p.flowchart });
+  });
+  if (forms.length || flowcharts.length) packets[card.id] = { code: card.code, title: card.title, flowchart: '', flowcharts, forms };
+});
+const packetKey = (form) => (form.chooser ? form.id : folderOf(form));
 {
   const file = path.join(PUBLIC, 'data', 'packets.json');
   const text = JSON.stringify(packets, null, 1) + '\n';
@@ -192,11 +214,12 @@ function formCard(form, cat) {
   const meta = form.who ? `\n  <ul class="fs-form-card__meta"><li>${icon('i-check')}${esc(form.who)}</li></ul>` : '';
   // Each form code stays on one line ("DV-110", never "DV-" / "110").
   const includes = form.includes ? `\n  <p class="fs-form-card__includes"><strong>Includes</strong> ${form.includes.map((c) => (/^[A-Z0-9()-]+$/.test(c) ? `<span class="fs-nowrap">${esc(c)}</span>` : esc(c))).join(', ')}</p>` : '';
-  const details = live && packets[folderOf(form)]
-    ? `<button class="fs-btn fs-btn--secondary fs-btn--block fs-packet-btn" type="button" data-packet="${esc(folderOf(form))}">View Form Packet Details</button>\n    `
+  const details = live && packets[packetKey(form)]
+    ? `<button class="fs-btn fs-btn--secondary fs-btn--block fs-packet-btn" type="button" data-packet="${esc(packetKey(form))}">View Form Packet Details</button>\n    `
     : '';
+  // A card that asks first starts with its questions, not one form: "Start", not "Start FW-001".
   const foot = live
-    ? `${details}<a class="fs-btn fs-btn--block" href="${esc(form.url)}">Start ${esc(form.code)} ${icon('i-arrow')}</a>`
+    ? `${details}<a class="fs-btn fs-btn--block" href="${esc(form.url)}">Start${form.chooser ? '' : ` ${esc(form.code)}`} ${icon('i-arrow')}</a>`
     : `<p class="fs-form-card__soon">${icon('i-clock')}Coming soon</p>`;
   return `<li class="fs-form-card fs-accent-${cat.color}${live ? '' : ' is-soon'}" data-category="${cat.id}">
   <div class="fs-form-card__head"><span class="fs-icon-tile fs-icon-tile--accent">${icon(cat.icon)}</span><span class="fs-form-card__code">${esc(form.code)}</span><span class="fs-form-card__pills">${pills}</span></div>
@@ -217,8 +240,8 @@ function categoryPage(cat) {
   const tags = !live ? '<span class="fs-pill fs-pill--soon">Coming soon</span>' : '';
   const forms = cat.dynamic
     ? `<ul class="fs-form-grid" id="more-forms-list"><li class="fs-empty">Loading forms&hellip;</li></ul>`
-    : cat.forms.length
-      ? `<ul class="fs-form-grid">\n${cat.forms.map((f) => formCard(f, cat)).join('\n')}\n</ul>`
+    : shown(cat).length
+      ? `<ul class="fs-form-grid">\n${shown(cat).map((f) => formCard(f, cat)).join('\n')}\n</ul>`
       : `<div class="fs-empty"><p><strong>These forms are on the way.</strong></p><p>In the meantime, see the forms you can start today.</p><a class="fs-btn fs-mt-4" href="/Pages/forms.html">Browse forms</a></div>`;
   const notes = [cat.safety ? null : cat.note, SELF_HELP].filter(Boolean).map((n) => `<div class="fs-notice fs-mt-4">${icon('i-info')}<div>${n}</div></div>`).join('\n');
   // Safety pages (domestic violence): the safety line comes first, and a quick-exit button leaves the site at once.
@@ -274,7 +297,7 @@ ${others.map(soonItem).join('\n').replace(/^/gm, '          ')}
     </script>` : '';
   const startScripts = (false ? `
     <script src="/CountyLookup/zipData.js"></script>
-    <script src="/js/start-form.js"></script>` : '') + (cat.forms.some((f) => packets[folderOf(f)]) ? `
+    <script src="/js/start-form.js"></script>` : '') + (cat.forms.some((f) => packets[packetKey(f)]) ? `
     ${PACKET_SCRIPT}` : '');
   return `<!DOCTYPE html>
 <html lang="en">
@@ -330,14 +353,125 @@ for (const cat of cats) {
   if (before !== synced()) { fs.writeFileSync(file + '.tmp', html); fs.renameSync(file + '.tmp', file); console.log(`built: Pages/${cat.page}`); }
 }
 
+/* ---- Cards that ask first: one page of plain questions per chooser --------------------------- */
+// The rule every answer keeps (business/FINDING-FORMS-PLAN.md) is checked in scripts/check-choosers.js;
+// the build stops on any problem, so no page can lead somewhere without a reason.
+{
+  const problems = require('./check-choosers').checkChoosers(choosers, catalog);
+  if (problems.length) throw new Error('data/choosers.json breaks the rule for cards that ask first:\n  ' + problems.join('\n  '));
+}
+const SELF_HELP_SHORT = 'For free help deciding, visit the <a href="https://selfhelp.courts.ca.gov/" target="_blank" rel="noopener">California Courts Self-Help Guide</a> or your court’s self-help center.';
+function chooserPage(id, ch) {
+  const card = allForms.find((f) => f.id === ch.card);
+  const cat = cats.find((c) => c.forms.includes(card));
+  const formById = (fid) => allForms.find((f) => f.id === fid);
+  const back = (label, first) => (first ? '' : `<button class="fs-btn fs-btn--secondary fs-ask__back" type="button" data-back>${icon('i-arrow', 'fs-ask__backicon')}${label}</button>`);
+  const start = (f) => `<a class="fs-btn" href="${esc(f.url)}">Start ${esc(f.code)} ${icon('i-arrow')}</a>`;
+  const results = [];
+  const steps = Object.entries(ch.steps).map(([sid, st]) => {
+    const answers = st.answers.map((a, i) => {
+      let go = a.next;
+      if (!a.next) {
+        go = `${sid}-${i + 1}`;
+        let inner;
+        if (a.form) {
+          const f = formById(a.form);
+          inner = `<p class="fs-eyebrow">Based on your answers</p>
+<h2 id="ask-${go}-h" tabindex="-1">${esc(f.title)} <span class="fs-badge fs-badge--code">${esc(f.code)}</span></h2>
+<p class="fs-lead">${esc(f.summary)}</p>${a.note ? `\n<p>${esc(a.note)}</p>` : ''}
+<figure class="fs-ask__quote"><blockquote><p>“${esc(a.why.quote)}”</p></blockquote><figcaption>${esc(a.why.form)}, in the court’s own words</figcaption></figure>
+<div class="fs-ask__nav">${back('Change my answers')}${start(f)}</div>`;
+        } else if (a.choose) {
+          inner = `<p class="fs-eyebrow">Based on your answers</p>
+<h2 id="ask-${go}-h" tabindex="-1">More than one form fits. You choose.</h2>
+<ul class="fs-ask__options">${a.choose.map((c) => { const f = formById(c.form); return `<li class="fs-card"><h3>${esc(f.title)} <span class="fs-badge fs-badge--code">${esc(f.code)}</span></h3><p>${esc(c.approved)}</p>${start(f)}</li>`; }).join('')}</ul>
+<div class="fs-ask__nav">${back('Change my answers')}</div>`;
+        } else {
+          inner = `<p class="fs-eyebrow">Based on your answers</p>
+<h2 id="ask-${go}-h" tabindex="-1">FormStar doesn’t have this form yet</h2>
+<p class="fs-lead">${esc(a.none.text)}</p>
+<div class="fs-ask__nav">${back('Change my answers')}</div>`;
+        }
+        results.push(`<section class="fs-ask__step fs-ask__result" data-step="${go}" aria-labelledby="ask-${go}-h" hidden>
+${inner}
+<p class="fs-help fs-ask__selfhelp">${SELF_HELP_SHORT}</p>
+</section>`);
+      }
+      return `<button class="fs-choice fs-ask__answer" type="button" data-go="${esc(go)}"><span class="fs-ask__text"><span class="fs-ask__label">${esc(a.label)}</span>${a.detail ? `<span class="fs-ask__detail">${esc(a.detail)}</span>` : ''}</span>${icon('i-arrow', 'fs-ask__go')}</button>`;
+    }).join('\n');
+    return `<section class="fs-ask__step" data-step="${sid}" aria-labelledby="ask-${sid}-h" hidden>
+<h2 id="ask-${sid}-h" tabindex="-1">${esc(st.question)}</h2>${st.help ? `\n<p class="fs-ask__help">${esc(st.help)}</p>` : ''}
+<div class="fs-ask__answers">
+${answers}
+</div>
+<details class="fs-ask__unsure"><summary>I’m not sure</summary><div><p>${esc(st.notSure)}</p><p>${SELF_HELP_SHORT}</p></div></details>
+${back('Back', sid === ch.first) ? `<div class="fs-ask__nav">${back('Back')}</div>` : ''}
+</section>`;
+  });
+  // Without scripts, each form is listed with its own Start.
+  const plain = membersOf(card).map((f) => `<li><a href="${esc(f.url)}">${esc(f.code)}: ${esc(f.title)}</a></li>`).join('');
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>${esc(card.title)} | FormStar</title>
+    <meta name="description" content="${esc(card.summary)}">
+    <meta property="og:title" content="${esc(card.title)} | FormStar">
+    <!-- fs:head -->
+    <!-- /fs:head -->
+</head>
+<body class="fs" data-page="forms">
+    <!-- generated by scripts/build-catalog.js from data/choosers.json and data/catalog.json: edit those, not this page -->
+    <!-- fs:header -->
+    <!-- /fs:header -->
+
+    <main id="main">
+    <section class="fs-page-head fs-page-head--ask fs-accent-${cat.color}">
+      <div class="fs-container">
+        <ol class="fs-crumbs"><li><a href="/index.html">Home</a></li><li><a href="/Pages/forms.html">Forms</a></li><li><a href="${pageHref(cat)}">${esc(cat.name)}</a></li><li aria-current="page">${esc(card.title)}</li></ol>
+        <h1>${esc(card.title)}</h1>
+        <p>${esc(card.summary)}</p>
+      </div>
+    </section>
+
+    <section class="fs-section fs-section--tight">
+      <div class="fs-container">
+        <div class="fs-card fs-ask" data-chooser="${esc(id)}" data-first="${esc(ch.first)}" aria-live="polite">
+<noscript><p>Choose the form to start:</p><ul>${plain}</ul></noscript>
+${steps.concat(results).join('\n')}
+        </div>
+        <p class="fs-ask__private">${icon('i-shield')}Your answers here stay on this page. FormStar doesn’t save or send them.</p>
+      </div>
+    </section>
+    </main>
+
+    <!-- fs:footer -->
+    <!-- /fs:footer -->
+    <!-- fs:scripts -->
+    <!-- /fs:scripts -->
+    <script src="/js/chooser.js" defer></script>
+</body>
+</html>
+`;
+}
+Object.entries(choosers).filter(([k]) => !k.startsWith('_')).forEach(([id, ch]) => {
+  const html = chooserPage(id, ch);
+  const rel = path.join('Pages', ch.page);
+  const file = path.join(PUBLIC, rel);
+  const synced = () => { delete require.cache[require.resolve('./sync-layout.js')]; return require('./sync-layout.js').applyLayout(html, rel); };
+  const before = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
+  if (before !== synced()) { fs.writeFileSync(file + '.tmp', html); fs.renameSync(file + '.tmp', file); console.log(`built: ${rel}`); }
+});
+
 /* ---- Forms page: category filters and coming-soon forms ------------------------------------- */
 const filterCats = listed;
 const filters = `<ul class="fs-filter-list">
   <li><button class="fs-filter" type="button" data-filter="" aria-pressed="true"><span class="fs-filter__dot"></span>All forms</button></li>
-${filterCats.map((c) => `  <li><button class="fs-filter fs-accent-${c.color}" type="button" data-filter="${c.id}" aria-pressed="false"><span class="fs-filter__dot"></span>${esc(c.name)}<span class="fs-filter__count">${c.forms.length}</span></button></li>`).join('\n')}
+${filterCats.map((c) => `  <li><button class="fs-filter fs-accent-${c.color}" type="button" data-filter="${c.id}" aria-pressed="false"><span class="fs-filter__dot"></span>${esc(c.name)}<span class="fs-filter__count">${shown(c).length}</span></button></li>`).join('\n')}
 </ul>`;
-const liveForms = filterCats.flatMap((c) => c.forms.filter((f) => f.status === 'live' && f.url).map((f) => formCard(f, c))).join('\n');
-const soonForms = filterCats.flatMap((c) => c.forms.filter((f) => !(f.status === 'live' && f.url)).map((f) => formCard(f, c))).join('\n');
+const liveForms = filterCats.flatMap((c) => shown(c).filter((f) => f.status === 'live' && f.url).map((f) => formCard(f, c))).join('\n');
+const soonForms = filterCats.flatMap((c) => shown(c).filter((f) => !(f.status === 'live' && f.url)).map((f) => formCard(f, c))).join('\n');
 edit('Pages/forms.html', (t) => replaceBlock(replaceBlock(replaceBlock(t, 'filters', filters), 'soon', `<ul class="fs-form-grid" id="soon-forms-list">\n${soonForms}\n</ul>`),
   'live', `<ul class="fs-form-grid" id="live-forms-list">\n${liveForms || '<li class="fs-empty">The first forms are on their way. See what\u2019s coming below.</li>'}\n</ul>`)
   // The live cards' "View Form Packet Details" buttons need the dialog's script.
