@@ -909,6 +909,14 @@ function fsSavedCard(opts) {
     if (meta.children.length) li.appendChild(meta);
 
     const actions = make('div', 'fs-saved__actions');
+    // A finished form's Preview, above its Download (owner's request, November 30, 2026).
+    if (opts.preview) {
+        const look = make('button', 'fs-btn fs-btn--secondary fs-btn--block fs-saved__preview', opts.preview.text + ' ');
+        look.type = 'button';
+        look.appendChild(svg('i-eye'));
+        look.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); opts.preview.onOpen(look, li); });
+        actions.appendChild(look);
+    }
     const button = make('button', 'fs-btn fs-btn--block', opts.buttonText + ' ');
     button.type = 'button';
     button.appendChild(svg(opts.buttonIcon || 'i-arrow'));
@@ -1781,6 +1789,9 @@ function getFormDisplayName(formId) {
 }
 
 function renderDocumentGroup(docs) {
+    // In the order the finish screen made them (main forms first, then what goes with them), when it
+    // says (js/my-documents.js, "order", since November 30, 2026); older entries keep their order.
+    docs = docs.map((d, i) => ({ d, i })).sort((a, b) => ((a.d.order ?? 1e6) - (b.d.order ?? 1e6)) || (a.i - b.i)).map((x) => x.d);
     const when = (v) => v && v.toDate ? v.toDate() : new Date(v || 0);
     const latest = docs.reduce((d, doc) => (when(doc.purchaseDate) > d ? when(doc.purchaseDate) : d), new Date(0));
     const first = docs[0];
@@ -1798,6 +1809,7 @@ function renderDocumentGroup(docs) {
         files: docs.length,
         buttonText: docs.length > 1 ? 'Download all' : 'Download',
         buttonIcon: 'i-download',
+        preview: docs.some((d) => d.downloadUrl) ? { text: docs.length > 1 ? 'Preview all' : 'Preview', onOpen: (button) => fsPreviewDocuments(docs, button) } : null,
         dataset: { docId: docs.map((d) => d.id).join(',') },
         onSelect: (on) => { docs.forEach((d) => { if (on) selectedDocuments.add(d.id); else selectedDocuments.delete(d.id); }); updateRemoveSelectedButton(); },
         onOpen: download
@@ -1888,6 +1900,23 @@ async function fsDownloadDocuments(docs, button, card) {
         say(was.trim());
         if (button) { button.disabled = false; button.removeAttribute('aria-busy'); }
     }
+}
+
+// --- Preview ---
+// Every page of each file, drawn in this page (js/fs-preview.js), one file at a time; each file comes
+// the way Download gets it (fsFetchDocument). Test: tools/tests/my-forms-preview.test.js.
+function fsPreviewDocuments(docs, button) {
+    const files = docs.filter((d) => d.downloadUrl);
+    if (!files.length) { alert('This document isn’t ready to preview yet.'); return; }
+    // The viewer didn't load (a dropped connection): the browser's own viewer, in a tab.
+    if (!window.FormStarPreview) { window.open(files[0].downloadUrl, '_blank', 'noopener'); return; }
+    const first = files[0];
+    window.FormStarPreview.open({
+        code: first.packetCode || '',
+        title: first.packetTitle || (files.length > 1 ? getFormDisplayName(first.originalFormId || first.formId) : (first.name || first.title || getFormDisplayName(first.originalFormId || first.formId))),
+        files: files.map((d) => ({ name: fsDocFileName(d), url: d.downloadUrl, load: () => fsFetchDocument(d) })),
+        from: button
+    });
 }
 
 let documentsUnsubscribe = null;

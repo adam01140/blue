@@ -353,6 +353,7 @@
           kind: 'finished',
           name: f.name.replace(/\.pdf$/i, ''),
           fileName: f.name,
+          order: i,   // My Forms lists, previews and zips them in this order (main forms first)
           caseId: base,
           portfolioId: base,
           formId: FOLDER,
