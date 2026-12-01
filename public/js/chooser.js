@@ -4,8 +4,10 @@
  *
  * - An answer shows the next question, or the form the answers lead to (with the court form's own
  *   words for why), whose Start opens that form's interview, unchanged.
- * - Back (the page's, or the browser's) returns one step: each step is a history entry, named by the
- *   step in the address (#fees). A reload starts over, since the answers before a step aren't kept.
+ * - Back on the first question leaves, to the page of this site the person came from (else the
+ *   category page). Back on a later one (the page's, or the browser's) returns one step: each step is a
+ *   history entry, named by the step in the address (#fees). A reload starts over, since the answers
+ *   before a step aren't kept.
  * - The answers are never saved or sent: they exist only as the steps shown.
  */
 (function () {
@@ -41,6 +43,16 @@
       var id = go.getAttribute('data-go');
       history.pushState({ ask: id }, '', '#' + encodeURIComponent(id));
       show(id, true);
+      return;
+    }
+    // The first question's Back: to the page of this site the person came from, where they were on it,
+    // like an interview's Back; otherwise its link, the card's category page.
+    if (e.target.closest && e.target.closest('[data-leave]')) {
+      var ref = null;
+      try { ref = document.referrer ? new URL(document.referrer) : null; } catch (err) { ref = null; }
+      if (!ref || ref.origin !== location.origin || ref.pathname === location.pathname || history.length < 2) return;
+      e.preventDefault();
+      history.back();
       return;
     }
     if (e.target.closest && e.target.closest('[data-back]')) {

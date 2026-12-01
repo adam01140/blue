@@ -4,7 +4,7 @@
  * enforces on data/choosers.json (scripts/check-choosers.js).
  *   - the real choosers and catalog keep it;
  *   - each way of breaking it is caught: a form with no reason in the court's words, a reason quoting
- *     another form, a choice with no approved words, a question with no "I'm not sure", a dead end, a
+ *     a form that isn't the card's, a choice with none of its form's own words, a question with no "I'm not sure", a dead end, a
  *     question nothing reaches, a loop, a form the card hides that no answer leads to, an answer
  *     leading to a form the card doesn't show, a card whose chooser is missing.
  *
@@ -49,8 +49,26 @@ const broken = (name, change, expect) => {
   check('a chooser that keeps the rule passes', p.length === 0, p.join(' | '));
 }
 broken('a form with no reason in the court\'s words', (t) => { delete t.choosers.x.steps.q1.answers[1].why; }, /needs "why"/);
-broken('a reason quoting another form', (t) => { t.choosers.x.steps.q1.answers[1].why.form = 'BB-2'; }, /quotes BB-2, but the form is AA-1/);
-broken('a choice with no approved words', (t) => { t.choosers.x.steps.q2.answers[1] = { label: 'Four', choose: [{ form: 'a', approved: 'ok' }, { form: 'b' }] }; }, /approved/);
+broken('a reason quoting a form that isn\'t the card\'s', (t) => { t.choosers.x.steps.q1.answers[1].why.form = 'OT-3'; }, /quotes OT-3, which isn't one of this card's forms/);
+{
+  // The line that decides may be printed on another of the card's forms (PLD-050's limits decide when
+  // it's PLD-C-010), or on an information sheet.
+  const t = base();
+  t.choosers.x.steps.q1.answers[1].why.form = 'BB-2';
+  t.choosers.x.steps.q2.answers[0].why.form = 'BB-2-INFO';
+  const p = checkChoosers(t.choosers, t.catalog);
+  check('a reason quoting another of the card\'s forms, or an information sheet, passes', p.length === 0, p.join(' | '));
+}
+const W = { form: 'AA-1', quote: 'w' };
+{
+  // The pilot has no attorney review (owner, December 1, 2026): a choice is its form's own words.
+  const t = base();
+  t.choosers.x.steps.q2.answers[1] = { label: 'Four', choose: [{ form: 'a', why: W }, { form: 'b', why: { form: 'BB-2', quote: 'w' } }] };
+  t.choosers.x.steps.q1.answers[1] = { label: 'Two', none: { text: 't' } };
+  const p = checkChoosers(t.choosers, t.catalog);
+  check('a choice in each form\'s own words passes, with no line of ours', p.length === 0, p.join(' | '));
+}
+broken('a choice with no words of its own form', (t) => { t.choosers.x.steps.q2.answers[1] = { label: 'Four', choose: [{ form: 'a', approved: 'ok', why: W }, { form: 'b', approved: 'ok' }] }; }, /each choice needs "why"/);
 broken('a question with no "I\'m not sure"', (t) => { delete t.choosers.x.steps.q2.notSure; }, /notSure/);
 broken('an answer leading nowhere', (t) => { t.choosers.x.steps.q1.answers[0].next = 'q9'; }, /missing step "q9"/);
 broken('an answer with two destinations', (t) => { t.choosers.x.steps.q1.answers[0].form = 'a'; }, /exactly one of/);
@@ -62,5 +80,16 @@ broken('a card whose chooser is missing', (t) => { delete t.choosers.x; }, /name
 broken('a card starting somewhere else', (t) => { t.catalog.categories[0].forms[0].url = '/Pages/y.html'; }, /must start at \/Pages\/x\.html/);
 broken('a question with one answer', (t) => { t.choosers.x.steps.q2.answers.pop(); }, /two answers or more/);
 
-console.log(failed ? `${failed} failed` : 'all passed');
-process.exit(failed ? 1 : 0);
+// The words: every quote is printed on the court form it names (scripts/check-chooser-quotes.js).
+(async () => {
+  const { checkQuotes } = require('../scripts/check-chooser-quotes');
+  const n = { ok: 0 };
+  const quotes = await checkQuotes({ log: () => { n.ok++; } });
+  check(`every quote is printed on its court form (${n.ok} quotes)`, quotes.length === 0 && n.ok > 0, quotes.join(' | '));
+  const fake = JSON.parse(JSON.stringify(choosers));
+  fake['fee-waivers'].steps.fees.answers[0].why.quote = 'you may use this form to ask the court to waive your parking tickets';
+  const caught = await checkQuotes({ choosers: fake });
+  check('a quote that isn\'t on its form is caught', caught.some((p) => /fees answer 1 \(FW-001\): the quote isn't on/.test(p)), caught);
+  console.log(failed ? `${failed} failed` : 'all passed');
+  process.exit(failed ? 1 : 0);
+})().catch((e) => { console.error(e); process.exit(1); });

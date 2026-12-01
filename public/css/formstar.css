@@ -356,8 +356,9 @@ html[data-auth="in"] [data-show="signed-out"] { display: none !important; }
 .fs-form-card__meta { margin: 0 0 var(--fs-space-5); padding: 0; list-style: none; font-size: var(--fs-text-xs); color: var(--fs-text-muted); display: grid; gap: 6px; }
 .fs-form-card__meta li { display: flex; gap: 8px; align-items: center; margin: 0; }
 .fs-form-card__meta svg { width: 16px; height: 16px; color: var(--fs-gray-500); flex: none; }
-.fs-form-card__foot { margin-top: var(--fs-space-4); }
-.fs-form-card__foot { padding-top: 0; }
+/* Cards in a row are one height, with their buttons on one line at the bottom: the foot takes the
+   room a shorter card has left over, so no row shows a gap under one card (owner, December 1, 2026). */
+.fs-form-card__foot { margin-top: auto; padding-top: var(--fs-space-4); }
 .fs-form-grid .fs-form-card > :nth-last-child(2) { margin-bottom: 0; }   /* the line before the buttons: no gap of its own on top of the foot's */
 .fs-form-card.is-soon { background: var(--fs-gray-50); box-shadow: none; }
 .fs-form-card.is-soon h3 { color: var(--fs-gray-700); }
@@ -401,6 +402,7 @@ html[data-auth="in"] [data-show="signed-out"] { display: none !important; }
 .fs-ask__quote blockquote { margin: 0; }
 .fs-ask__quote blockquote p { margin: 0; }
 .fs-ask__quote figcaption { margin-top: var(--fs-space-2); font-size: var(--fs-text-xs); color: var(--fs-text-muted); }
+.fs-ask__options .fs-card > .fs-btn { margin-top: var(--fs-space-4); }
 .fs-ask__options { display: grid; gap: var(--fs-space-4); padding: 0; margin: var(--fs-space-5) 0 0; list-style: none; }
 .fs-ask__selfhelp { margin: var(--fs-space-6) 0 0; }
 .fs-ask__private { display: flex; gap: 8px; align-items: center; justify-content: center; max-width: 760px; margin: var(--fs-space-4) auto 0; font-size: var(--fs-text-xs); color: var(--fs-text-muted); }
@@ -579,8 +581,6 @@ html[data-auth="in"] [data-show="signed-out"] { display: none !important; }
 .fs-packet__icon { flex: none; display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: var(--fs-radius-sm); background: var(--fs-blue-50, #eff6ff); color: var(--fs-blue-700); }
 .fs-packet__icon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .fs-packet__text { flex: 1 1 auto; min-width: 0; }
-.fs-form-grid { align-items: start; }
-.fs-form-grid > .fs-form-card { height: auto; }
 .fs-packet__forms li { display: flex; align-items: center; justify-content: space-between; gap: var(--fs-space-3); padding: var(--fs-space-3) 0; border-bottom: 1px solid var(--fs-border); }
 .fs-packet__forms { gap: 0; }
 .fs-packet__form strong { display: block; color: var(--fs-navy-900); font-size: var(--fs-text-sm); }
@@ -719,6 +719,10 @@ body.fs.fs-gate { background: var(--fs-navy-900) radial-gradient(800px 400px at 
 .fs-form-card__pills { display: flex; gap: 6px; margin-left: auto; flex-wrap: wrap; justify-content: flex-end; }
 .fs-form-card__includes { margin: 0 0 var(--fs-space-5); font-size: var(--fs-text-xs); color: var(--fs-text-muted); }
 .fs-form-card__includes strong { color: var(--fs-gray-800); }
+/* A form code under "Includes" is a link to that blank form, shown in the preview (js/packet-details.js). */
+.fs-includes__form { white-space: nowrap; color: var(--fs-blue-600); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: rgba(29, 91, 219, 0.4); text-underline-offset: 3px; border-radius: 3px; }
+.fs-includes__form:hover { color: var(--fs-blue-700); text-decoration-color: currentColor; }
+.fs-includes__form:focus-visible { outline: 2px solid var(--fs-blue-600); outline-offset: 2px; }
 .fs-form-card__price { margin: 0 0 var(--fs-space-3); font-size: var(--fs-text-xs); color: var(--fs-text-muted); }
 .fs-form-card.is-soon { background: var(--fs-white); border-top-color: var(--fs-gray-300); }
 .fs-form-card.is-soon .fs-icon-tile { filter: grayscale(0.6); opacity: 0.8; }
@@ -833,7 +837,9 @@ body.fs.fs-gate { background: var(--fs-navy-900) radial-gradient(800px 400px at 
 .fs-howto p { margin: 0; color: var(--fs-text-muted); }
 .fs-filter[data-filter=""] .fs-filter__dot { background: var(--fs-navy-900); }
 /* Quick exit (safety pages): always in reach, leaves the site in one tap */
-.fs-quick-exit { position: fixed; right: 16px; bottom: 16px; z-index: 150; display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: var(--fs-radius-pill); background: var(--fs-red-700); color: var(--fs-white) !important; font-weight: 700; text-decoration: none; box-shadow: var(--fs-shadow-lg); }
+/* Above every dialog the page opens (packet details is 300), so it is always one press away; the preview,
+   a <dialog> above everything, carries its own copy (js/fs-preview.js). */
+.fs-quick-exit { position: fixed; right: 16px; bottom: 16px; z-index: 1000; display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: var(--fs-radius-pill); background: var(--fs-red-700); color: var(--fs-white) !important; font-weight: 700; text-decoration: none; box-shadow: var(--fs-shadow-lg); }
 .fs-quick-exit:hover { background: #911c13; }
 .fs-catalog__side, .fs-catalog__results, .fs-panel { min-width: 0; }
 .fs-catalog__grouphead { flex-wrap: wrap; }
@@ -854,6 +860,14 @@ body.fs.fs-gate { background: var(--fs-navy-900) radial-gradient(800px 400px at 
 .fs-approval.is-none { background: var(--fs-white); color: var(--fs-text-muted); border-color: var(--fs-gray-300); }
 .fs-approval.is-mine { box-shadow: 0 0 0 3px var(--fs-blue-600), var(--fs-shadow-sm); }
 .fs-form-card.is-approval-hidden { display: none; }
+/* A card that asks first: one badge per interview behind it, above the buttons (approvers only). */
+.fs-approval-list { display: flex; flex-wrap: wrap; gap: 6px; margin: var(--fs-space-4) 0 0; padding: var(--fs-space-3); border: 1px dashed var(--fs-gray-300); border-radius: var(--fs-radius-sm); background: var(--fs-gray-50); }
+.fs-approval-list__title { flex: 1 1 100%; margin: 0 0 2px !important; font-size: var(--fs-text-xs) !important; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--fs-text-muted); }
+.fs-approval.fs-approval--inline { position: static; width: auto; height: 30px; gap: 8px; display: inline-flex; align-items: center; padding: 0 10px 0 12px; border-width: 1px; font-size: 12px; box-shadow: none; }
+.fs-approval--inline b { font-weight: 700; }
+.fs-approval--inline.is-none { border-color: var(--fs-gray-300); }
+.fs-approval--inline.is-dim { opacity: 0.4; }
+.fs-approval--inline:hover { transform: none; filter: brightness(0.97); }
 .fs-approval-pop { position: absolute; z-index: 40; top: 26px; right: 0; width: min(320px, 86vw); padding: var(--fs-space-4) var(--fs-space-5); border: 1px solid var(--fs-border); border-radius: var(--fs-radius-sm); background: var(--fs-white); box-shadow: var(--fs-shadow-lg, 0 12px 32px rgba(11, 36, 71, 0.18)); text-align: left; }
 .fs-approval-pop__title { margin: 0 28px var(--fs-space-3) 0; font-weight: 700; color: var(--fs-navy-900); }
 .fs-approval-pop__steps { margin: 0 0 var(--fs-space-3); padding: 0; list-style: none; display: grid; gap: 6px; font-size: var(--fs-text-sm); }

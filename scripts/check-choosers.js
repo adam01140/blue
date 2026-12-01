@@ -3,9 +3,13 @@
  * question that picks forms"). scripts/build-catalog.js stops on any problem this finds, so no page can
  * lead somewhere without a reason. Each answer in data/choosers.json is exactly one of:
  *   next    the next question;
- *   form    one form, with "why": the court form's own words that make it that form;
- *   choose  where the law leaves the choice: the forms side by side, each with attorney-approved words;
- *   none    not on FormStar yet (the page adds the free self-help link).
+ *   form    one form, with "why": the court's own words that make it that form, printed on one of
+ *           the card's forms or its information sheet ("DV-120-INFO");
+ *   choose  where the law leaves the choice: the forms side by side, each in its own words ("why"),
+ *           plus a line of ours ("approved") only if an attorney approves one;
+ *   none    not on FormStar yet, or no form for it ("text", and "title" when "FormStar doesn't have this
+ *           form yet" isn't so); the page adds the free self-help link.
+ * scripts/check-chooser-quotes.js checks that every quote is printed on its form.
  * Every question has "notSure". Every form a card shows ("shownIn") is reachable, and only those.
  *
  *   const { checkChoosers } = require('./check-choosers');
@@ -25,6 +29,9 @@ function checkChoosers(choosers, catalog) {
     if (card.url !== `/Pages/${ch.page}`) fail(`card "${card.id}" must start at /Pages/${ch.page}`);
     if (!ch.steps || !ch.steps[ch.first]) return fail(`first step "${ch.first}" is missing`);
     const members = allForms.filter((f) => f.shownIn === card.id).map((f) => f.id);
+    // A quote comes from one of the card's forms, or its information sheet: the line that decides may be
+    // printed on another of the card's forms (PLD-050's limits decide when it's PLD-C-010).
+    const quotable = allForms.filter((f) => f.shownIn === card.id).flatMap((f) => String(f.code).split(/,\s*/)).flatMap((c) => [c, c + '-INFO']);
     const reached = new Set();
     const used = new Set();
     const walk = (stepId, trail) => {
@@ -50,11 +57,16 @@ function checkChoosers(choosers, catalog) {
         if (a.form) {
           const f = formOk(a.form);
           if (!a.why || !a.why.quote || !a.why.form) fail(`${where}: a form needs "why": { form, quote }, in the form's own words`);
-          else if (f && !String(f.code).split(/,\s*/).includes(a.why.form)) fail(`${where}: "why" quotes ${a.why.form}, but the form is ${f.code}`);
+          else if (f && !quotable.includes(a.why.form)) fail(`${where}: "why" quotes ${a.why.form}, which isn't one of this card's forms (${quotable.filter((c) => !/-INFO$/.test(c)).join(', ')}) or their information sheets`);
         }
         if (a.choose) {
           if (!Array.isArray(a.choose) || a.choose.length < 2) fail(`${where}: "choose" needs two forms or more`);
-          else a.choose.forEach((c) => { formOk(c.form); if (!c.approved) fail(`${where}: each choice needs "approved" words (the attorney review)`); });
+          else a.choose.forEach((c) => {
+            formOk(c.form);
+            if (!c.why || !c.why.quote || !c.why.form) fail(`${where}: each choice needs "why": { form, quote }, in its form's own words`);
+            // "approved": a line of our own beside the form's words, only once an attorney approves it.
+            // The pilot has no attorney review (owner, December 1, 2026): each choice is its form's own words.
+          });
         }
         if (a.none != null && !(a.none && a.none.text)) fail(`${where}: "none" needs "text"`);
         return undefined;

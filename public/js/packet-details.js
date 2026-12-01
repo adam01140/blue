@@ -97,7 +97,7 @@
         'The questions and the logic behind them, as a flowchart. Opens in a new tab.', 'flowchart') : '') +
       // A card that asks first leads to several interviews: one flowchart each.
       (current.flowcharts || []).map(function (f) {
-        return option('a', 'href="' + esc(f.url) + '" target="_blank" rel="noopener"', 'View the ' + esc(f.code) + ' flowchart',
+        return option('a', 'href="' + esc(f.url) + '" target="_blank" rel="noopener"', 'View the ' + esc(f.name || f.code) + ' flowchart',
           esc(f.title) + ': its questions and logic, as a flowchart. Opens in a new tab.', 'flowchart');
       }).join('') +
       option('button', 'type="button" data-view="shortcuts"', 'View developer shortcuts',
@@ -188,5 +188,54 @@
     if (!b) return;
     e.preventDefault();
     open(b.getAttribute('data-packet'));
+  });
+
+  /* ---- A form under "Includes" (owner's request, December 1, 2026) ---------------------------- */
+  // build-catalog.js makes each form code there a link to its blank form (a new tab, when this script
+  // isn't running). Here it opens the preview instead (js/fs-preview.js): every page of that form,
+  // drawn in the page, with arrows to the card's other forms, in the order the card lists them.
+  // A click with a modifier key (a new tab or window) is left to the browser.
+  var HERE = (document.currentScript && document.currentScript.src) || location.href;
+  if (document.querySelector('a[data-form-preview]') && !window.FormStarPreview) {
+    var s = document.createElement('script');
+    s.src = new URL('fs-preview.js', HERE).href;
+    s.defer = true;
+    document.head.appendChild(s);
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-form-preview]');
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (!window.FormStarPreview) return;   // the viewer didn't load: the link opens the form in a new tab
+    var card = a.closest('.fs-form-card') || a.parentNode;
+    var links = [];
+    var seen = {};
+    Array.prototype.forEach.call(card.querySelectorAll('a[data-form-preview]'), function (l) {
+      var c = l.getAttribute('data-code');
+      if (!seen[c]) { seen[c] = true; links.push(l); }
+    });
+    var at = 0;
+    links.forEach(function (l, i) { if (l.getAttribute('data-code') === a.getAttribute('data-code')) at = i; });
+    var text = function (sel) { var x = card.querySelector(sel); return x ? x.textContent.trim() : ''; };
+    e.preventDefault();
+    window.FormStarPreview.open({
+      code: text('.fs-form-card__code'),
+      title: text('h3') || 'Blank forms',
+      noun: 'Form',
+      loading: 'Getting the form…',
+      at: at,
+      from: a,
+      files: links.map(function (l) {
+        return {
+          name: l.getAttribute('data-code') + ': ' + (l.getAttribute('data-title') || ''),
+          url: l.href,
+          load: function () {
+            return fetch(l.href).then(function (r) {
+              if (!r.ok) throw new Error('HTTP ' + r.status);
+              return r.arrayBuffer();
+            }).then(function (b) { return new Uint8Array(b); });
+          }
+        };
+      })
+    });
   });
 })();

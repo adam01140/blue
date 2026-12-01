@@ -137,19 +137,48 @@ notice first and a Quick exit button) and `listed: false` to keep it off the men
 
 **A card that asks first** (since December 1, 2026; `business/FINDING-FORMS-PLAN.md`): one card stands
 for several interviews, and its Start opens a page of plain questions that leads to one of them. The first
-is "Ask the court to waive its fees" (FW-001, FW-002, FW-001-GC).
-1. Write the questions in `data/choosers.json`. Each answer leads to the next question, or to one form with
-   `why` (the official form's own words for it), or to forms side by side with attorney-approved words, or
-   to "not on FormStar yet". Every question has `notSure`.
+was "Ask the court to waive its fees" (FW-001, FW-002, FW-001-GC); thirteen are built (`data/choosers.json`).
+1. Write the questions in `data/choosers.json`. Each answer leads to one of:
+   - the next question;
+   - one form, with `why`: the court's own words for it, printed on one of the card's forms or its
+     information sheet (`"form": "DV-120-INFO"`, from `tools/reference-forms/`);
+   - forms side by side, where the law leaves the choice, each with `why` (its own words; the page adds
+     its card summary). `approved`, a line of ours beside it, is for when an attorney approves one; the
+     pilot has none (owner, December 1, 2026);
+   - `none`: no form here, with `text`, and a `title` when "FormStar doesn't have this form yet" isn't so.
+
+   Every question has `notSure`. Words in “curly quotes” anywhere in it are the forms' own words.
+   `node scripts/pdf-text.js <file.pdf>` prints a form's words.
 2. In the catalog, add the card with `"chooser": "<its id>"` and `"url": "/Pages/<page>"`. Mark each form it
    leads to `"shownIn": "<the card's id>"`. Those forms keep their entries and interviews; they lose only their
    own card.
 3. Build. `scripts/build-catalog.js` writes `Pages/<page>` (stepped through by `js/chooser.js`) and the
-   card's packet details. It stops if an answer breaks the rule (`scripts/check-choosers.js`).
-4. Test with `node tests/choosers.test.js` (in website/) and `node tests/ask-first.test.js` (in tools/; it
-   covers the fee-waiver card, so extend it for a new one).
+   card's packet details. It stops if an answer breaks the rule (`scripts/check-choosers.js`). A card in a
+   safety category (restraining orders) gets Quick exit on its page too.
+4. Test with `node tests/choosers.test.js` (in website/: the rule, and every quote checked against its PDF
+   by `scripts/check-chooser-quotes.js`) and `node tests/ask-first.test.js` (in tools/: every card in the
+   data, every route, in real Chrome; `ONLY=<id>` for one).
 
-The page keeps no answers: no storage, no requests, and a reload starts over.
+Each live card carries `data-forms`, the interviews it stands for (`[{folder, code}]`). `js/approvals.js`
+reads it, not the card's links (the codes under "Includes" link into `/Forms/` too): approvers see one badge
+on a form's own card, and on a card that asks first one badge per interview behind it, above its buttons,
+each opening that interview's approvals.
+
+On the page, one question shows at a time. The first question's Back goes to the page of this site the
+person came from (else the card's category page), like an interview's Back. A later question's Back, and the
+browser's, go one question back. The page keeps no answers: no storage, no requests, and a reload starts
+over.
+
+**Form cards in a row** are one height, with their buttons on one line at the bottom (the foot takes the
+room a shorter card has left; owner, December 1, 2026). `tools/tests/form-cards.test.js` checks every row on
+every category page and the Forms page.
+
+**"Includes"** on a card: each form code whose blank form is in the card's packet is a link to that PDF
+(`linkCodes` in `build-catalog.js`; "WG-007/EJ-165" is one link). `js/packet-details.js` opens it in the
+preview (`js/fs-preview.js`, the viewer My Forms uses) at that form, with arrows and the arrow keys to the
+card's other forms, in the order the card lists them. Without scripts, or with a modifier key, the link
+opens the PDF in a new tab. On a safety page the preview carries its own Quick exit, and the page's own sits
+above every other dialog.
 
 Card copy says what a form is for and who uses it, never which form someone should choose
 (California's Legal Document Assistant rules; see business/PLAN.md section 3). A card that asks first

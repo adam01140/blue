@@ -193,6 +193,8 @@ allForms.filter((f) => f.chooser).forEach((card) => {
     p.forms.forEach((x) => { if (!seen.has(x.code)) { seen.add(x.code); forms.push(x); } });
     if (p.flowchart) flowcharts.push({ code: m.code, title: m.title, url: p.flowchart });
   });
+  // Two interviews with one form number (GC-310, a new or the next conservator): each by its own name.
+  flowcharts.forEach((f) => { f.name = flowcharts.filter((g) => g.code === f.code).length > 1 ? `${f.code} (${f.title})` : f.code; });
   if (forms.length || flowcharts.length) packets[card.id] = { code: card.code, title: card.title, flowchart: '', flowcharts, forms };
 });
 const packetKey = (form) => (form.chooser ? form.id : folderOf(form));
@@ -204,6 +206,30 @@ const packetKey = (form) => (form.chooser ? form.id : folderOf(form));
 const PACKET_SCRIPT = '<script src="/js/packet-details.js" defer></script>';
 
 /* ---- Form cards ------------------------------------------------------------------------------ */
+// One line of a card's "Includes": each form code kept on one line, and a link to its blank form when
+// the card's packet has it. A code is capitals, then dash-parts, maybe a "(A)": never the start of a
+// longer code ("FW-001" inside "FW-001-GC").
+// Two numbers for one form ("WG-007/EJ-165") are one link.
+const CODE_IN_TEXT = /(?<![A-Za-z0-9-])[A-Z]{1,5}(?:-[A-Z0-9]+)+(?:\([A-Z0-9]+\))?(?:\/[A-Z]{1,5}(?:-[A-Z0-9]+)+(?:\([A-Z0-9]+\))?)*(?![A-Za-z0-9(-])/g;
+function linkCodes(text, pk) {
+  // One blank form can carry two numbers ("FL-105/GC-120"): each finds it.
+  const byCode = new Map();
+  (pk ? pk.forms : []).forEach((f) => String(f.code).split('/').forEach((c) => {
+    const k = c.trim().replace(/[,;.]+$/, '');
+    if (k && !byCode.has(k)) byCode.set(k, f);
+  }));
+  let out = '';
+  let last = 0;
+  for (const m of String(text).matchAll(CODE_IN_TEXT)) {
+    out += esc(text.slice(last, m.index));
+    const f = m[0].split('/').map((c) => byCode.get(c)).find(Boolean);
+    out += f
+      ? `<a class="fs-includes__form" href="${esc(f.file)}" target="_blank" rel="noopener" data-form-preview data-code="${esc(String(f.code).replace(/[,;.]+$/, ''))}" data-title="${esc(f.title)}">${esc(m[0])}</a>`
+      : `<span class="fs-nowrap">${esc(m[0])}</span>`;
+    last = m.index + m[0].length;
+  }
+  return out + esc(text.slice(last));
+}
 function formCard(form, cat) {
   const live = form.status === 'live' && !!form.url;
   const free = isFree(form, cat);
@@ -212,8 +238,11 @@ function formCard(form, cat) {
   void free;
   const pills = live ? '' : '<span class="fs-pill fs-pill--soon">Coming soon</span>';
   const meta = form.who ? `\n  <ul class="fs-form-card__meta"><li>${icon('i-check')}${esc(form.who)}</li></ul>` : '';
-  // Each form code stays on one line ("DV-110", never "DV-" / "110").
-  const includes = form.includes ? `\n  <p class="fs-form-card__includes"><strong>Includes</strong> ${form.includes.map((c) => (/^[A-Z0-9()-]+$/.test(c) ? `<span class="fs-nowrap">${esc(c)}</span>` : esc(c))).join(', ')}</p>` : '';
+  // Each form code stays on one line ("DV-110", never "DV-" / "110"). A code whose blank form is in the
+  // card's packet is a link to it, which js/packet-details.js opens in the preview, with arrows to the
+  // card's other forms (owner's request, December 1, 2026).
+  const pk = live ? packets[packetKey(form)] : null;
+  const includes = form.includes ? `\n  <p class="fs-form-card__includes"><strong>Includes</strong> ${form.includes.map((c) => linkCodes(c, pk)).join(', ')}</p>` : '';
   const details = live && packets[packetKey(form)]
     ? `<button class="fs-btn fs-btn--secondary fs-btn--block fs-packet-btn" type="button" data-packet="${esc(packetKey(form))}">View Form Packet Details</button>\n    `
     : '';
@@ -221,7 +250,11 @@ function formCard(form, cat) {
   const foot = live
     ? `${details}<a class="fs-btn fs-btn--block" href="${esc(form.url)}">Start${form.chooser ? '' : ` ${esc(form.code)}`} ${icon('i-arrow')}</a>`
     : `<p class="fs-form-card__soon">${icon('i-clock')}Coming soon</p>`;
-  return `<li class="fs-form-card fs-accent-${cat.color}${live ? '' : ' is-soon'}" data-category="${cat.id}">
+  // The interviews the card stands for, for js/approvals.js (its links can't say: the form numbers under
+  // "Includes" link into /Forms/ too). A card that asks first stands for each interview behind it.
+  const stands = !live ? [] : (form.chooser ? membersOf(form) : [form]).map((m, i, all) => ({ folder: folderOf(m), code: m.code, name: all.filter((x) => x.code === m.code).length > 1 ? m.title : undefined })).filter((x) => x.folder);
+  const dataForms = stands.length ? ` data-forms="${esc(JSON.stringify(stands))}"` : '';
+  return `<li class="fs-form-card fs-accent-${cat.color}${live ? '' : ' is-soon'}" data-category="${cat.id}"${dataForms}>
   <div class="fs-form-card__head"><span class="fs-icon-tile fs-icon-tile--accent">${icon(cat.icon)}</span><span class="fs-form-card__code">${esc(form.code)}</span><span class="fs-form-card__pills">${pills}</span></div>
   <h3>${esc(form.title)}</h3>
   <p>${esc(form.summary)}</p>${meta}${includes}
@@ -233,6 +266,10 @@ function formCard(form, cat) {
 
 /* ---- Category pages -------------------------------------------------------------------------- */
 const SELF_HELP = 'FormStar can’t tell you which form to use or what to write. For free help deciding, visit the <a href="https://selfhelp.courts.ca.gov/" target="_blank" rel="noopener">California Courts Self-Help Guide</a> or your court’s self-help center.';
+// Safety pages (domestic violence): a button that leaves the site at once, on the category page and on
+// its cards that ask first.
+const QUICK_EXIT = `
+    <a class="fs-quick-exit" href="https://www.google.com/search?q=weather" rel="noreferrer" onclick="event.preventDefault(); window.open('https://www.google.com/search?q=weather', '_blank'); window.location.replace('https://www.google.com/search?q=weather');">Quick exit</a>`;
 function categoryPage(cat) {
   const live = isLive(cat) || cat.dynamic;
   // No "Available now" / "Free" tags in the page head (taken off at the owner's request, November 19,
@@ -247,8 +284,7 @@ function categoryPage(cat) {
   // Safety pages (domestic violence): the safety line comes first, and a quick-exit button leaves the site at once.
   const calls = (cat.calls || []).map((c) => `<a class="fs-btn fs-btn--sm ${c.urgent ? 'fs-btn--urgent' : 'fs-btn--secondary'}" href="tel:${esc(c.tel)}">${esc(c.label)}</a>`).join('');
   const safetyNote = cat.safety && cat.note ? `<div class="fs-notice fs-notice--warn fs-mb-8" role="note">${icon('i-shield')}<div><strong>Your safety comes first.</strong> ${cat.note}${calls ? `<div class="fs-notice__actions">${calls}</div>` : ''}</div></div>\n` : '';
-  const quickExit = cat.safety ? `
-    <a class="fs-quick-exit" href="https://www.google.com/search?q=weather" rel="noreferrer" onclick="event.preventDefault(); window.open('https://www.google.com/search?q=weather', '_blank'); window.location.replace('https://www.google.com/search?q=weather');">Quick exit</a>` : '';
+  const quickExit = cat.safety ? QUICK_EXIT : '';
   const prepare = cat.prepare ? `
     <section class="fs-section fs-section--white" aria-labelledby="ready-title">
       <div class="fs-container fs-split fs-split--top">
@@ -365,7 +401,10 @@ function chooserPage(id, ch) {
   const card = allForms.find((f) => f.id === ch.card);
   const cat = cats.find((c) => c.forms.includes(card));
   const formById = (fid) => allForms.find((f) => f.id === fid);
-  const back = (label, first) => (first ? '' : `<button class="fs-btn fs-btn--secondary fs-ask__back" type="button" data-back>${icon('i-arrow', 'fs-ask__backicon')}${label}</button>`);
+  const back = (label) => `<button class="fs-btn fs-btn--secondary fs-ask__back" type="button" data-back>${icon('i-arrow', 'fs-ask__backicon')}${label}</button>`;
+  // The first question's Back leaves the page: to the page of this site the person came from (js/chooser.js),
+  // or else the card's category page (owner's request, December 1, 2026).
+  const leave = `<a class="fs-btn fs-btn--secondary fs-ask__back" href="${pageHref(cat)}" data-leave>${icon('i-arrow', 'fs-ask__backicon')}Back</a>`;
   const start = (f) => `<a class="fs-btn" href="${esc(f.url)}">Start ${esc(f.code)} ${icon('i-arrow')}</a>`;
   const results = [];
   const steps = Object.entries(ch.steps).map(([sid, st]) => {
@@ -382,13 +421,16 @@ function chooserPage(id, ch) {
 <figure class="fs-ask__quote"><blockquote><p>“${esc(a.why.quote)}”</p></blockquote><figcaption>${esc(a.why.form)}, in the court’s own words</figcaption></figure>
 <div class="fs-ask__nav">${back('Change my answers')}${start(f)}</div>`;
         } else if (a.choose) {
+          // Each form side by side, with its card summary and its own words (and an attorney-approved line,
+          // if one is ever given); the person picks.
           inner = `<p class="fs-eyebrow">Based on your answers</p>
 <h2 id="ask-${go}-h" tabindex="-1">More than one form fits. You choose.</h2>
-<ul class="fs-ask__options">${a.choose.map((c) => { const f = formById(c.form); return `<li class="fs-card"><h3>${esc(f.title)} <span class="fs-badge fs-badge--code">${esc(f.code)}</span></h3><p>${esc(c.approved)}</p>${start(f)}</li>`; }).join('')}</ul>
+<ul class="fs-ask__options">${a.choose.map((c) => { const f = formById(c.form); return `<li class="fs-card"><h3>${esc(f.title)} <span class="fs-badge fs-badge--code">${esc(f.code)}</span></h3><p>${esc(f.summary)}</p>${c.approved ? `<p>${esc(c.approved)}</p>` : ''}
+<figure class="fs-ask__quote"><blockquote><p>“${esc(c.why.quote)}”</p></blockquote><figcaption>${esc(c.why.form)}, in the court’s own words</figcaption></figure>${start(f)}</li>`; }).join('')}</ul>
 <div class="fs-ask__nav">${back('Change my answers')}</div>`;
         } else {
           inner = `<p class="fs-eyebrow">Based on your answers</p>
-<h2 id="ask-${go}-h" tabindex="-1">FormStar doesn’t have this form yet</h2>
+<h2 id="ask-${go}-h" tabindex="-1">${esc(a.none.title || 'FormStar doesn’t have this form yet')}</h2>
 <p class="fs-lead">${esc(a.none.text)}</p>
 <div class="fs-ask__nav">${back('Change my answers')}</div>`;
         }
@@ -405,7 +447,7 @@ ${inner}
 ${answers}
 </div>
 <details class="fs-ask__unsure"><summary>I’m not sure</summary><div><p>${esc(st.notSure)}</p><p>${SELF_HELP_SHORT}</p></div></details>
-${back('Back', sid === ch.first) ? `<div class="fs-ask__nav">${back('Back')}</div>` : ''}
+<div class="fs-ask__nav">${sid === ch.first ? leave : back('Back')}</div>
 </section>`;
   });
   // Without scripts, each form is listed with its own Start.
@@ -444,7 +486,7 @@ ${steps.concat(results).join('\n')}
         <p class="fs-ask__private">${icon('i-shield')}Your answers here stay on this page. FormStar doesn’t save or send them.</p>
       </div>
     </section>
-    </main>
+    </main>${cat.safety ? QUICK_EXIT : ''}
 
     <!-- fs:footer -->
     <!-- /fs:footer -->

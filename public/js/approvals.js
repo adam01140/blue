@@ -3,7 +3,10 @@
    showing a form as "not approved" would cost the trust the site runs on (PRODUCT.md, principle 1).
 
    - A badge in the top-right corner of each live form's card: approved by all three, how many of three,
-     or none. A tick, a count, or an empty ring.
+     or none. A tick, a count, or an empty ring. A card that asks first stands for several interviews:
+     it lists one badge per interview, each with its form number (December 1, 2026).
+   - Which interviews a card stands for comes from its data-forms (scripts/build-catalog.js), not from
+     its links: the form numbers under "Includes" link to blank PDFs inside /Forms/ too.
    - Pressing it opens the chain: who approved and when, who it's waiting for, an approval given to an
      earlier version (the form was republished since), and Approve or Take back my approval when it's
      your turn or your approval.
@@ -31,11 +34,15 @@
   var filter = 'all';
   var pop = null;
 
-  function folderOf(card) {
-    var a = card.querySelector('a[href*="/Forms/"]');
+  // The interviews a card stands for: [{ folder, code, name }], one for a form's own card, several for a
+  // card that asks first. A page built before data-forms: the interview its Start opens.
+  function formsOf(card) {
+    try { var l = JSON.parse(card.getAttribute('data-forms') || 'null'); if (l && l.length) return l; } catch (e) {}
+    var a = card.querySelector('.fs-form-card__foot a[href*="/Forms/"]');
     var m = a && a.getAttribute('href').match(/\/Forms\/([^/?#]+)\//);
-    return m ? m[1] : null;
+    return m ? [{ folder: m[1], code: ((card.querySelector('.fs-form-card__code') || {}).textContent || m[1]).trim() }] : [];
   }
+  function foldersOf(card) { return formsOf(card).map(function (f) { return f.folder; }); }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function when(iso) {
     try { return new Date(iso).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }); } catch (e) { return ''; }
@@ -62,35 +69,48 @@
   }
 
   /* ---- Badges ---------------------------------------------------------------------------- */
-  function drawBadge(card) {
-    var folder = folderOf(card);
-    var form = folder && state.forms[folder];
-    var old = card.querySelector('.fs-approval');
-    if (old) old.remove();
-    if (!form) return;
-    var b = el('button', 'fs-approval ' + (form.approved ? 'is-approved' : form.count ? 'is-partial' : 'is-none'));
+  function badge(card, entry, inline) {
+    var form = state.forms[entry.folder];
+    var b = el('button', 'fs-approval ' + (inline ? 'fs-approval--inline ' : '') + (form.approved ? 'is-approved' : form.count ? 'is-partial' : 'is-none'));
     b.type = 'button';
+    b.setAttribute('data-folder', entry.folder);
     b.setAttribute('aria-haspopup', 'dialog');
-    b.setAttribute('aria-label', label(form) + (myTurn(form) ? ', waiting for you' : '') + '. Show approvals.');
-    b.title = label(form);
-    b.innerHTML = form.approved
+    var who = inline ? entry.code + (entry.name ? ' (' + entry.name + ')' : '') + ': ' : '';
+    b.setAttribute('aria-label', who + label(form) + (myTurn(form) ? ', waiting for you' : '') + '. Show approvals.');
+    b.title = who + label(form);
+    var mark = form.approved
       ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>'
       : '<span>' + form.count + '/' + form.steps.length + '</span>';
+    b.innerHTML = inline ? '<b></b>' + mark : mark;
+    if (inline) b.querySelector('b').textContent = entry.code + (entry.name ? ' · ' + entry.name : '');
     if (myTurn(form)) b.classList.add('is-mine');
-    b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); openChain(card, b, folder); });
+    b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); openChain(card, b, entry); });
+    return b;
+  }
+  function drawBadge(card) {
+    Array.prototype.forEach.call(card.querySelectorAll('.fs-approval, .fs-approval-list'), function (x) { x.remove(); });
+    var list = formsOf(card).filter(function (f) { return state.forms[f.folder]; });
+    if (!list.length) return;
     card.classList.add('has-approval');
-    card.appendChild(b);
+    if (list.length === 1 && formsOf(card).length === 1) { card.appendChild(badge(card, list[0], false)); return; }
+    // A card that asks first: one badge per interview behind it, above its buttons.
+    var box = el('div', 'fs-approval-list');
+    box.appendChild(el('p', 'fs-approval-list__title', 'Approvals, one per interview'));
+    list.forEach(function (f) { box.appendChild(badge(card, f, true)); });
+    var foot = card.querySelector('.fs-form-card__foot');
+    card.insertBefore(box, foot || null);
   }
 
   /* ---- The chain, in a small dialog by the badge ----------------------------------------- */
   function closeChain() { if (pop) { pop.remove(); pop = null; } }
-  function openChain(card, badge, folder) {
+  function openChain(card, badge, entry) {
     closeChain();
+    var folder = entry.folder;
     var form = state.forms[folder];
     pop = el('div', 'fs-approval-pop');
     pop.setAttribute('role', 'dialog');
     pop.setAttribute('aria-label', 'Approvals for this form');
-    var code = (card.querySelector('.fs-form-card__code') || {}).textContent || folder;
+    var code = entry.code + (entry.name ? ' (' + entry.name + ')' : '');
     pop.appendChild(el('p', 'fs-approval-pop__title', code + ': ' + label(form)));
     var ol = el('ol', 'fs-approval-pop__steps');
     form.steps.forEach(function (s, i) {
@@ -124,6 +144,14 @@
     close.addEventListener('click', closeChain);
     pop.appendChild(close);
     card.appendChild(pop);
+    // By the badge pressed: a card that asks first lists its badges above its buttons.
+    if (badge.classList.contains('fs-approval--inline')) {
+      var c = card.getBoundingClientRect();
+      var r = badge.getBoundingClientRect();
+      pop.style.top = Math.round(r.bottom - c.top + 6) + 'px';
+      pop.style.right = 'auto';
+      pop.style.left = Math.max(0, Math.min(Math.round(r.left - c.left), Math.round(c.width - pop.offsetWidth))) + 'px';
+    }
     (act || close).focus();
   }
   async function change(folder, action, btn, msg) {
@@ -132,12 +160,12 @@
     try {
       var r = await api('POST', { folder: folder, action: action });
       state.forms[folder] = r.form;
-      var card = cards.find(function (c) { return folderOf(c) === folder; });
+      var card = cards.find(function (c) { return foldersOf(c).indexOf(folder) >= 0; });
       closeChain();
       drawBadge(card);
       drawPanel();
       applyFilter();
-      var b = card.querySelector('.fs-approval');
+      var b = card.querySelector('.fs-approval[data-folder="' + folder + '"]');
       if (b) b.focus();
     } catch (e) {
       msg.textContent = e.message;
@@ -151,13 +179,18 @@
   var panel = null;
   // The one group a form is in, for this approver (see the top of this file).
   function groupOf(f) { return f.approved ? 'done' : myTurn(f) ? 'mine' : 'review'; }
+  // Counted per interview, once each, however many cards on the page show it.
   function counts() {
     var c = { all: 0, mine: 0, review: 0, done: 0 };
+    var seen = {};
     cards.forEach(function (card) {
-      var f = state.forms[folderOf(card)];
-      if (!f) return;
-      c.all++;
-      c[groupOf(f)]++;
+      foldersOf(card).forEach(function (folder) {
+        var f = state.forms[folder];
+        if (!f || seen[folder]) return;
+        seen[folder] = true;
+        c.all++;
+        c[groupOf(f)]++;
+      });
     });
     return c;
   }
@@ -219,10 +252,18 @@
       drawDebugSwitch();
     } catch (e) { drawDebugSwitch('Turned off here; the server didn’t hear it, so the key stays valid until it does.'); }
   }
+  // A card shows when any interview it stands for is in the group; on a card that asks first, the
+  // badges of its other interviews are dimmed.
   function applyFilter() {
     cards.forEach(function (card) {
-      var f = state.forms[folderOf(card)];
-      var on = filter === 'all' || (!!f && groupOf(f) === filter);
+      var on = filter === 'all';
+      foldersOf(card).forEach(function (folder) {
+        var f = state.forms[folder];
+        var mine = filter === 'all' || (!!f && groupOf(f) === filter);
+        if (mine && f) on = true;
+        var b = card.querySelector('.fs-approval--inline[data-folder="' + folder + '"]');
+        if (b) b.classList.toggle('is-dim', !mine);
+      });
       card.classList.toggle('is-approval-hidden', !on);
     });
   }

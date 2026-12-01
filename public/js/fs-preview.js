@@ -11,8 +11,12 @@
  *   FormStarPreview.open({
  *     code: 'FW-002', title: 'Request to Waive Additional Court Fees',
  *     files: [{ name: 'FW-002 ….pdf', load: () => Promise<Uint8Array>, url: '<its download address>' }, …],
- *     from: <the button to give focus back to>
+ *     from: <the button to give focus back to>,
+ *     at: <which file to show first, default 0>,
+ *     noun: 'Form' (default 'File': "File 2 of 5", "Next file"), loading: <what it says while a file comes>
  *   });
+ * The arrows on screen and the left and right arrow keys step between the files.
+ * The blank forms under "Includes" on a form card open it too (js/packet-details.js).
  *
  * If pdf.js can't load (an old browser, no connection) or a file can't be read, the viewer says so and
  * offers that file's own address, which opens in the browser's own viewer.
@@ -116,6 +120,13 @@
     });
     // A browser without <dialog> (before Safari 15.4): Escape closes it all the same.
     if (typeof d.showModal !== 'function') document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && state) shut(); });
+    // The left and right arrow keys step between the files, like the arrows on screen (not while the
+    // file list has the focus, where they change its choice already).
+    d.addEventListener('keydown', function (e) {
+      if (!state || state.files.length < 2 || e.altKey || e.ctrlKey || e.metaKey || e.target === pick) return;
+      if (e.key === 'ArrowLeft' && state.at > 0) { e.preventDefault(); show(state.at - 1); }
+      else if (e.key === 'ArrowRight' && state.at < state.files.length - 1) { e.preventDefault(); show(state.at + 1); }
+    });
     d.addEventListener('close', function () {
       if (state) {
         state.run++;
@@ -182,10 +193,10 @@
     ui.pick.value = String(i);
     ui.prev.disabled = i === 0;
     ui.next.disabled = i === state.files.length - 1;
-    ui.name.textContent = many ? 'File ' + (i + 1) + ' of ' + state.files.length + ': ' + f.name : f.name;
+    ui.name.textContent = many ? state.noun + ' ' + (i + 1) + ' of ' + state.files.length + ': ' + f.name : f.name;
     clearPages();
     ui.pages.scrollTop = 0;
-    say('Getting your file…');
+    say(state.loading);
     var doc = null;
     try {
       var got = await Promise.all([pdfjs(), bytesOf(f)]);
@@ -226,7 +237,7 @@
       say('');
       ui.pages.setAttribute('aria-label', n + (n === 1 ? ' page' : ' pages') + ' of ' + f.name);
       if (many && i < state.files.length - 1) {
-        var more = el('button', 'fs-btn fs-btn--secondary fs-btn--block fs-preview__more', 'Next file: ' + state.files[i + 1].name + ' ');
+        var more = el('button', 'fs-btn fs-btn--secondary fs-btn--block fs-preview__more', 'Next ' + state.noun.toLowerCase() + ': ' + state.files[i + 1].name + ' ');
         more.type = 'button';
         more.appendChild(icon('i-arrow'));
         more.addEventListener('click', function () { show(i + 1); });
@@ -246,7 +257,11 @@
     if (!files.length) return;
     if (!ui) build();
     shut();
-    state = { files: files, at: 0, run: 0, cache: [], from: opts.from || document.activeElement };
+    var noun = opts.noun || 'File';
+    state = { files: files, at: 0, run: 0, cache: [], from: opts.from || document.activeElement, noun: noun, loading: opts.loading || 'Getting your file…' };
+    ui.prev.setAttribute('aria-label', 'Previous ' + noun.toLowerCase());
+    ui.next.setAttribute('aria-label', 'Next ' + noun.toLowerCase());
+    ui.pick.setAttribute('aria-label', 'Which ' + noun.toLowerCase());
     ui.code.textContent = opts.code || '';
     ui.code.hidden = !opts.code;
     ui.title.textContent = opts.title || 'Your forms';
@@ -256,10 +271,14 @@
       o.value = String(i);
       ui.pick.appendChild(o);
     });
+    // A safety page (domestic violence) keeps its Quick exit in reach: the open preview covers the
+    // page's own, so the preview carries a copy, above it.
+    var exit = document.querySelector('.fs-quick-exit');
+    if (exit && !ui.dialog.querySelector('.fs-quick-exit')) ui.dialog.appendChild(exit.cloneNode(true));
     document.documentElement.classList.add('fs-preview-open');
     if (typeof ui.dialog.showModal === 'function') ui.dialog.showModal();
     else ui.dialog.setAttribute('open', '');
-    show(0);
+    show(Math.max(0, Math.min(files.length - 1, Number(opts.at) || 0)));
     pdfjs().catch(function () {});
   }
 
