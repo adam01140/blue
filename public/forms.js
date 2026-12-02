@@ -290,31 +290,96 @@ function fsJiggle(list, on) {
     }
 }
 
-// Remove selected forms
+// Remove selected forms. The ticked cards leave the list at once, before the server answers (owner's
+// request, December 1, 2026: deleting must feel instant, with a visible transition, never a glitch):
+// each fades and shrinks away, then the cards after it slide into their new places (FLIP). The list
+// isn't redrawn while that plays (fsMine.hold; the listeners' own redraw waits for it), and a card being
+// deleted stays out of it until the server has answered for it (fsMine.pending). The deletes run
+// behind it, all at once; any that fails comes back, with a note saying so.
+// Test: tools/tests/delete-selected.test.js.
+function fsAnimateOut(list, going) {
+    return new Promise((done) => {
+        const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!going.length || reduce) { going.forEach((li) => li.remove()); done(); return; }
+        // The jiggle (a transform animation) would fight the slide: off first.
+        list.classList.remove('is-jiggling', 'is-wiggle');
+        going.forEach((li) => { li.classList.add('is-leaving'); li.setAttribute('aria-hidden', 'true'); });
+        setTimeout(() => {
+            const stay = Array.from(list.children).filter((li) => going.indexOf(li) < 0 && li.offsetParent !== null);
+            const before = new Map(stay.map((li) => [li, li.getBoundingClientRect()]));
+            going.forEach((li) => li.remove());
+            stay.forEach((li) => {
+                const was = before.get(li);
+                const now = li.getBoundingClientRect();
+                const dx = was.left - now.left;
+                const dy = was.top - now.top;
+                if (!dx && !dy) return;
+                li.style.transition = 'none';
+                li.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
+            });
+            // The next frame: from where each card was to where it is now.
+            requestAnimationFrame(() => requestAnimationFrame(() => {
+                stay.forEach((li) => { li.style.transition = ''; li.classList.add('is-sliding'); li.style.transform = ''; });
+                setTimeout(() => { stay.forEach((li) => li.classList.remove('is-sliding')); done(); }, 320);
+            }));
+        }, 220);
+    });
+}
 removeSelectedButton.addEventListener('click', async () => {
     const forms = Array.from(selectedForms);
     const docs = Array.from(selectedDocuments);
     if (!forms.length && !docs.length) return;
     if (docs.length && !confirm('Delete the selected forms? Finished copies you delete can\u2019t be downloaded again.')) return;
     const userId = auth.currentUser.uid;
-    try {
-        if (forms.length) {
-            const batch = db.batch();
-            forms.forEach((id) => batch.delete(db.collection('users').doc(userId).collection('forms').doc(id)));
-            await batch.commit();
-        }
-        for (const docId of docs) {
-            await db.collection('users').doc(userId).collection('documents').doc(docId).delete();
-            try { await firebase.storage().ref().child(`users/${userId}/documents/${docId}.pdf`).delete(); } catch (e) { /* already gone */ }
-        }
-        selectedForms.clear();
-        selectedDocuments.clear();
-        updateRemoveSelectedButton();
-        // The listeners redraw the list.
-    } catch (error) {
-        console.error('Error removing selected forms:', error);
+    const going = Array.from(myFormsList.querySelectorAll(':scope > .fs-saved')).filter((li) => li.querySelector('.form-checkbox:checked'));
+    // Hidden from the list until the server has answered for each: a listener's list that still has one
+    // (another delete answered first) must not bring it back for a moment.
+    forms.forEach((id) => fsMine.pending.add('form:' + id));
+    docs.forEach((id) => fsMine.pending.add('doc:' + id));
+    selectedForms.clear();
+    selectedDocuments.clear();
+    updateRemoveSelectedButton();
+    fsMine.hold = true;
+    const shown = fsAnimateOut(myFormsList, going).then(() => {
+        fsMine.hold = false;
+        renderMine();
+    });
+    // Every delete at once; each one that fails comes back.
+    const failed = [];
+    const settle = (key) => (err) => { if (err) { console.error('Error removing a selected form:', err); failed.push(key); } };
+    const work = [];
+    if (forms.length) {
+        const batch = db.batch();
+        forms.forEach((id) => batch.delete(db.collection('users').doc(userId).collection('forms').doc(id)));
+        work.push(batch.commit().then(() => null, (e) => e).then((e) => forms.forEach((id) => settle('form:' + id)(e))));
     }
+    docs.forEach((docId) => {
+        work.push(db.collection('users').doc(userId).collection('documents').doc(docId).delete()
+            .then(() => firebase.storage().ref().child(`users/${userId}/documents/${docId}.pdf`).delete().catch(() => { /* already gone */ }))
+            .then(() => null, (e) => e).then((e) => settle('doc:' + docId)(e)));
+    });
+    await Promise.all(work);
+    await shown;
+    forms.forEach((id) => fsMine.pending.delete('form:' + id));
+    docs.forEach((id) => fsMine.pending.delete('doc:' + id));
+    renderMine();
+    if (failed.length) fsMineNote('We couldn\u2019t delete ' + (failed.length === 1 ? 'one of them' : 'some of them') + '. ' + (failed.length === 1 ? 'It\u2019s' : 'They\u2019re') + ' back in your list; please try again.');
 });
+// A short note above the list (a failed delete).
+function fsMineNote(text) {
+    let note = document.getElementById('my-forms-note');
+    if (!note) {
+        note = document.createElement('p');
+        note.id = 'my-forms-note';
+        note.className = 'fs-notice fs-notice--error';
+        note.setAttribute('role', 'alert');
+        myFormsList.parentNode.insertBefore(note, myFormsList);
+    }
+    note.textContent = text;
+    note.hidden = false;
+    clearTimeout(note._t);
+    note._t = setTimeout(() => { note.hidden = true; }, 8000);
+}
 
 let formsUnsubscribe = null;
 function listenToMyForms(userId) {
@@ -976,20 +1041,89 @@ function formCard(form) {
     });
 }
 
+/* A form finished signed out (owner's request, December 1, 2026: "the moment they sign in/create an account,
+   they will see their form entry in Your forms"). Its finish screen's Continue (js/my-documents.js) left
+   fs_pending_save in this tab and came here by way of signing in. Its card shows at once, "Saving to My Forms",
+   while this tab's copy of the form, its answers kept in this tab (js/interview.js), opens in a hidden frame
+   with ?fs_save=1 and saves itself the way a signed-in finish does; it says when it's done. No PDF is kept in
+   the browser on the way (a safety packet keeps nothing past the tab). If it can't, the card says so and opens
+   the form, whose finish screen saves it. Test: tools/tests/my-documents.test.js. */
+function fsPendingSave() {
+    let job = null;
+    try { job = JSON.parse(sessionStorage.getItem('fs_pending_save') || 'null'); sessionStorage.removeItem('fs_pending_save'); } catch (e) { job = null; }
+    if (!job || !/^[A-Za-z0-9_-]+$/.test(job.folder || '') || !/^[A-Za-z0-9_-]+\.html$/.test(job.page || '') || !/^[A-Za-z0-9_-]+$/.test(job.copy || '')) return;
+    if (Date.now() - (job.at || 0) > 3 * 60 * 60 * 1000) return;   // an old one, from a tab left open
+    const formUrl = '../Forms/' + job.folder + '/' + job.page + '?portfolioId=' + encodeURIComponent(job.copy);
+    fsMine.saving = Object.assign({}, job, { url: formUrl });
+    renderMine();
+    const frame = document.createElement('iframe');
+    frame.title = 'Saving your forms';
+    frame.setAttribute('aria-hidden', 'true');
+    frame.tabIndex = -1;
+    frame.style.cssText = 'position:absolute;left:-10000px;top:0;width:1024px;height:768px;border:0;visibility:hidden;';
+    let over = false;
+    const end = (ok) => {
+        if (over) return;
+        over = true;
+        window.removeEventListener('message', onMessage);
+        clearTimeout(timer);
+        frame.remove();   // it has said it is done; nothing of it is needed
+        if (ok) fsMine.saving = null;
+        else fsMine.saving = Object.assign({}, fsMine.saving, { failed: true });
+        renderMine();
+    };
+    const onMessage = (e) => {
+        if (e.origin !== location.origin || e.source !== frame.contentWindow || !e.data || e.data.type !== 'fs-save') return;
+        if (e.data.copy && e.data.copy !== job.copy) return;
+        end(!!e.data.ok);
+    };
+    window.addEventListener('message', onMessage);
+    const timer = setTimeout(() => end(false), 5 * 60 * 1000);
+    frame.src = formUrl + '&fs_save=1';
+    document.body.appendChild(frame);
+}
+function fsSavingCard(job) {
+    const li = fsSavedCard({
+        formId: job.folder,
+        status: 'finished',
+        title: job.title || getFormDisplayName(job.folder),
+        time: job.failed ? 'Not saved yet' : 'Saving to My Forms…',
+        buttonText: job.failed ? 'Open the form to save it' : 'Saving…',
+        onSelect: () => {},
+        onOpen: () => { if (job.failed) window.location.href = job.url; }
+    });
+    li.classList.add(job.failed ? 'is-save-failed' : 'is-saving');
+    li.setAttribute('aria-busy', job.failed ? 'false' : 'true');
+    li.querySelectorAll('.form-checkbox').forEach((b) => { b.disabled = true; });
+    if (!job.failed) li.querySelectorAll('button').forEach((b) => { b.disabled = true; });
+    else {
+        const note = document.createElement('p');
+        note.className = 'fs-saved__note';
+        note.textContent = 'We couldn\u2019t save it to My Forms just now. Open the form: its finish screen saves it.';
+        li.insertBefore(note, li.querySelector('.fs-saved__actions') || null);
+    }
+    return li;
+}
+
 /* Your forms: every form in progress and every finished or purchased document, newest first, with a
    status on each card and All / In progress / Finished above them. */
-const fsMine = { forms: [], docs: [], formsIn: false, docsIn: false, filter: 'all' };
+const fsMine = { forms: [], docs: [], formsIn: false, docsIn: false, filter: 'all', pending: new Set(), hold: false, saving: null };
 function renderMine() {
     if (!FS_CATALOG) { fsCatalogReady.then(renderMine); return; }
+    if (fsMine.hold) return;   // cards are leaving (Delete selected); it redraws when they're gone
     const when = (v) => (v && v.toDate ? v.toDate() : (v ? new Date(v) : null));
     const items = [];
-    fsMine.forms.forEach((form) => items.push({ status: 'progress', at: when(form.lastOpened), card: () => formCard(form) }));
-    const docs = fsMine.docs.slice().sort((a, b) => (when(b.purchaseDate) || 0) - (when(a.purchaseDate) || 0));
+    // Not the ones being deleted (Delete selected), whatever a listener's list still says.
+    fsMine.forms.filter((form) => !fsMine.pending.has('form:' + form.id)).forEach((form) => items.push({ status: 'progress', at: when(form.lastOpened), card: () => formCard(form) }));
+    const docs = fsMine.docs.filter((d) => !fsMine.pending.has('doc:' + d.id) && !(fsMine.saving && !fsMine.saving.failed && d.caseId === fsMine.saving.copy))
+        .sort((a, b) => (when(b.purchaseDate) || 0) - (when(a.purchaseDate) || 0));
     groupDocumentsByFormAndTime(docs).forEach((group) => {
         const at = group.reduce((d, x) => { const t = when(x.purchaseDate); return t && (!d || t > d) ? t : d; }, null);
         items.push({ status: 'finished', at: at || new Date(), card: () => renderDocumentGroup(group) });
     });
     items.sort((a, b) => (b.at || 0) - (a.at || 0));
+    // The form being saved from the finish screen's Continue (fsPendingSave), first, until it's saved.
+    if (fsMine.saving) items.unshift({ status: 'finished', at: new Date(), card: () => fsSavingCard(fsMine.saving) });
     selectedForms.clear();
     selectedDocuments.clear();
     myFormsList.innerHTML = '';
@@ -1325,6 +1459,8 @@ auth.onAuthStateChanged(async (user) => {
         if (settingsButton) settingsButton.addEventListener('click', openSettings);
         // Listen to My Documents
         listenToMyDocuments(user.uid);
+        // A form just finished signed out, whose finish screen sent them to sign in: saved now.
+        fsPendingSave();
     } else {
         const portfolioSection = document.getElementById('portfolio-section');
         if (portfolioSection) portfolioSection.style.display = 'none';
@@ -1914,7 +2050,11 @@ function fsPreviewDocuments(docs, button) {
     window.FormStarPreview.open({
         code: first.packetCode || '',
         title: first.packetTitle || (files.length > 1 ? getFormDisplayName(first.originalFormId || first.formId) : (first.name || first.title || getFormDisplayName(first.originalFormId || first.formId))),
-        files: files.map((d) => ({ name: fsDocFileName(d), url: d.downloadUrl, load: () => fsFetchDocument(d) })),
+        // Its group and shown name, saved with it since December 1, 2026 (js/my-documents.js); older ones
+        // are placed by their names (js/fs-preview.js arrange). The same list as the finish screen's.
+        files: files.map((d) => ({ name: fsDocFileName(d), label: d.label, group: d.group, goesWith: d.goesWith, note: d.note, order: typeof d.order === 'number' ? d.order : undefined,
+            url: d.downloadUrl, load: () => fsFetchDocument(d) })),
+        view: files.length > 1 ? 'list' : 'file',
         from: button
     });
 }

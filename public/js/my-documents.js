@@ -5,8 +5,9 @@
  * users/<uid>/documents/<id>.pdf and Firestore users/<uid>/documents/<id>, the list My Forms shows
  * under "Your documents" (forms.js renderMyDocuments). The finish screen says what happened:
  * saving, saved (with a link to Your documents), or that it couldn't, with Try again. A filer who
- * isn't signed in can sign in in a new tab (this page keeps no draft, so leaving it would lose the
- * answers) and press Save to My Forms.
+ * isn't signed in is offered "Sign in or create an account today" and Continue: the account page in this
+ * tab, then My Forms, where the case shows at once and saves itself (forms.js fsPendingSave opens this
+ * copy in a hidden frame, which saves it here; owner's request, December 1, 2026).
  *
  * Why it's here (owner's request, November 25, 2026): the finish screen offered Download, Preview
  * and Start over, and nothing was kept. The interviews are free, so the only thing that wrote
@@ -35,37 +36,43 @@
   var CASE_KEY = 'fs_case_' + FOLDER;
   var params = new URLSearchParams(location.search);
 
-  /* ---- The note on the finish screen ------------------------------------------------- */
+  /* ---- One finish screen, signed in or out ----------------------------------------------- */
+  // Owner's request, December 1, 2026: "make this screen more unified ... cohesive", signed in or out.
+  // Top to bottom, the same in every state: the heading; Preview my forms, then Download my forms (both
+  // solid; greyed while a copy saves, since the page makes one set of forms at a time, never moved); one
+  // My Forms card whose words and button follow where things stand (sign in, saving, saved, a problem);
+  // the filing checklist; then Back and Start over, side by side.
+  var downloadBtn = document.getElementById('downloadPdfBtn');
+  var previewBtn = document.getElementById('previewPdfsBtn');
+  var actions = document.getElementById('pdfDevTools');
+  var checklist = document.getElementById('checklistDisplay');
+  if (actions && previewBtn && downloadBtn) actions.insertBefore(previewBtn, downloadBtn);
+  if (actions && checklist) thanks.insertBefore(actions, checklist);
   var note = document.createElement('div');
   note.className = 'fs-docs-note';
   note.setAttribute('role', 'status');
   note.setAttribute('aria-live', 'polite');
   note.hidden = true;
-  var anchor = document.getElementById('checklistDisplay') || document.getElementById('pdfDevTools');
-  thanks.insertBefore(note, anchor || null);
+  thanks.insertBefore(note, checklist || (actions ? actions.nextSibling : null));
+  var more = document.createElement('div');
+  more.className = 'fs-finish-more';
+  ['backFromThankYouBtn', 'restartFormBtn'].forEach(function (id) { var b = document.getElementById(id); if (b) more.appendChild(b); });
+  if (more.children.length) thanks.appendChild(more);
 
-  // Download my forms and Preview my forms: hidden while saving (the page makes one set of forms at a
-  // time), then, once saved, in the note with Open My Forms (owner's request, November 29, 2026). Anywhere
-  // else they stay where the page has them.
-  var downloadBtn = document.getElementById('downloadPdfBtn');
-  var previewBtn = document.getElementById('previewPdfsBtn');
-  var homes = [downloadBtn, previewBtn].filter(Boolean).map(function (b) { return { b: b, parent: b.parentNode, next: b.nextSibling }; });
   // The finish screen's class while saving. Set only when it changes: this page watches that element's
   // class (check, below), and setting it, even to what it was, counts as a change, so an unguarded set
   // there called check again forever and hung the page.
   function saving(on) { if (thanks.classList.contains('fs-docs-saving') !== on) thanks.classList.toggle('fs-docs-saving', on); }
-  function formButtonsHome() {
-    homes.forEach(function (h) { if (h.b.parentNode !== h.parent) h.parent.insertBefore(h.b, h.next); });
-  }
-  function say(kind, text, action, rowClass) {
+  function say(kind, text, action, rowClass, sub) {
     note.hidden = false;
     note.className = 'fs-docs-note fs-docs-note--' + kind;
     saving(kind === 'busy');
-    formButtonsHome();
     note.innerHTML = '';
     var p = document.createElement('p');
     p.className = 'fs-docs-note__text';
     p.textContent = text;
+    // A quieter line under it.
+    if (sub) { var small = document.createElement('span'); small.className = 'fs-docs-note__sub'; small.textContent = sub; p.appendChild(small); }
     note.appendChild(p);
     var row = document.createElement('div');
     row.className = 'fs-docs-note__actions' + (rowClass ? ' ' + rowClass : '');
@@ -128,6 +135,16 @@
     a.textContent = text;
     return a;
   }
+  // The account page, then My Forms' list (account.html takes ?next= a page of /Pages/).
+  function accountHref() {
+    var root = location.pathname.replace(/\/Forms\/.*$/, '/');
+    return root + 'Pages/account.html?next=' + encodeURIComponent('forms.html#portfolio-section');
+  }
+  // In My Forms' hidden frame (js/interview.js SAVE_HERE): say how saving went.
+  function tellParent(ok) {
+    if (!(window.FormStarCopy && window.FormStarCopy.saveHere)) return;
+    try { window.parent.postMessage({ type: 'fs-save', copy: caseId(), ok: ok }, location.origin); } catch (e) {}
+  }
   function button(text, onClick) {
     var b = document.createElement('button');
     b.type = 'button';
@@ -171,6 +188,160 @@
   /* ---- The forms, made the way "Download my forms" makes them, kept instead of downloaded -- */
   // processAllPdfs fills each form on the server and hands each file to a download link. While it
   // runs for this, each file is kept rather than downloaded.
+  /* ---- Your filing checklist ------------------------------------------------------------------ */
+  // Owner's request, December 1, 2026: "all interviews have a 'Your filing checklist' at the end to make it
+  // easy for users to understand what's next in the process. also as part of their form packet, a 'Your
+  // Filing Checklist.pdf' document should be included at the very end so that they always have access."
+  // The steps: this interview's guide (data/checklists.json, built from data/guides/<card>.json by
+  // scripts/build-catalog.js; plain words, official sources, scripts/check-guides.js), each step kept or
+  // left out by the forms this packet has; an interview without one keeps the checklist its own form makes.
+  // Shown on the finish screen, and made into "Your Filing Checklist.pdf", the packet's last document
+  // (makeForms, below: Download, Preview and My Forms all get it).
+  var ROOT = location.pathname.replace(/\/Forms\/.*$/, '/');
+  var guideSteps = null;   // a promise: this interview's guide entry, or null
+  function guide() {
+    if (!guideSteps) {
+      guideSteps = fetch(ROOT + 'data/checklists.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; })
+        .then(function (all) { return all[FOLDER] || null; }, function () { return null; });
+    }
+    return guideSteps;
+  }
+  // The forms this packet has, by their numbers (a form named "FL-105/GC-120" under either), from the page's
+  // own list of its documents; a page drawn for more space counts as MC-025.
+  async function packetHas() {
+    var list = await packetList();
+    var g = await guide();
+    var has = {};
+    var codes = ((g && g.codes) || []).slice();
+    list.forEach(function (e) { var m = String(e.displayName || '').match(/^([A-Z]{1,5}-[A-Z0-9]{2,6}(?:\([A-Z0-9-]+\))?)/); if (m) codes.push(m[1]); });
+    codes.forEach(function (code) {
+      var parts = String(code).split('/');
+      var shown = list.some(function (e) { var n = String(e.displayName || ''); return parts.some(function (c) { return n.indexOf(c) === 0; }); });
+      if (shown) { has[code] = true; parts.forEach(function (c) { has[c] = true; }); }
+    });
+    if (list.some(function (e) { return e.attachmentPage || e.tier === 3 && /,\s/.test(e.displayName || ''); })) has['MC-025'] = true;
+    return has;
+  }
+  // The steps for this packet: a step with "if": { anyForms } only when the packet has one of those forms.
+  async function checklistSteps() {
+    var g = await guide();
+    if (!g) {   // the interview's own (its form's checklist), as the page drew it
+      return Array.prototype.map.call(document.querySelectorAll('#checklistItems label'), function (l) { return l.textContent; }).filter(Boolean);
+    }
+    var has = await packetHas();
+    return g.steps.filter(function (st) {
+      if (!st.if || !st.if.anyForms) return true;
+      return st.if.anyForms.some(function (c) { return has[c] || String(c).split('/').some(function (x) { return has[x]; }); });
+    }).map(function (st) { return st.text; });
+  }
+  async function drawChecklist() {
+    var box = document.getElementById('checklistDisplay');
+    var items = document.getElementById('checklistItems');
+    if (!box || !items) return;
+    var g = await guide();
+    if (!g) return;   // the interview's own stays
+    var steps = await checklistSteps();
+    items.innerHTML = '';
+    steps.forEach(function (text, i) {
+      var row = document.createElement('div');
+      row.className = 'checklist-item';
+      var cb = document.createElement('input');
+      cb.type = 'checkbox';
+      cb.id = 'checklistItem' + i;
+      var label = document.createElement('label');
+      label.htmlFor = cb.id;
+      label.textContent = text;
+      row.appendChild(cb);
+      row.appendChild(label);
+      items.appendChild(row);
+    });
+    var h = box.querySelector('h3');
+    if (h) h.textContent = 'Your filing checklist';
+    // Not shown on the finish screen (owner's request, December 1, 2026: "theres no need to display this ...
+    // since we already include it as a pdf"): the steps live in Your Filing Checklist.pdf, the packet's last
+    // document. They stay in the page, unseen, as the PDF's source.
+    box.style.display = 'none';
+  }
+  // "Your Filing Checklist.pdf": the steps, a box to tick by each, on letter pages (pdf-lib, served by
+  // server.js at /vendor/pdf-lib).
+  var CHECKLIST_NAME = 'Your Filing Checklist.pdf';
+  async function checklistPdf() {
+    var steps = await checklistSteps();
+    if (!steps.length) return null;
+    if (!window.PDFLib) await load(ROOT + 'vendor/pdf-lib/pdf-lib.min.js');
+    var L = window.PDFLib;
+    var info = await formInfo();
+    var doc = await L.PDFDocument.create();
+    doc.setTitle('Your Filing Checklist' + (info.code ? ': ' + info.code : ''));
+    doc.setProducer('FormStar');
+    var font = await doc.embedFont(L.StandardFonts.Helvetica);
+    var bold = await doc.embedFont(L.StandardFonts.HelveticaBold);
+    var W = 612, H = 792, M = 60, size = 11.5, lead = 16, box = 11, gap = 10;
+    var navy = L.rgb(0.06, 0.15, 0.32), gray = L.rgb(0.36, 0.42, 0.5), line = L.rgb(0.8, 0.84, 0.89);
+    // Helvetica draws plain Latin text: anything else becomes its closest plain letter.
+    var safe = function (t) { return String(t).replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, '-').replace(/…/g, '...').replace(/[^\x20-\x7E\xA0-\xFF]/g, ''); };
+    var wrap = function (text, f, sz, width) {
+      var out = [], cur = '';
+      safe(text).split(/\s+/).forEach(function (w) {
+        var tryLine = cur ? cur + ' ' + w : w;
+        if (f.widthOfTextAtSize(tryLine, sz) <= width || !cur) cur = tryLine; else { out.push(cur); cur = w; }
+      });
+      if (cur) out.push(cur);
+      return out;
+    };
+    var page = null, y = 0;
+    var newPage = function () { page = doc.addPage([W, H]); y = H - M; };
+    newPage();
+    page.drawText('Your Filing Checklist', { x: M, y: y - 22, size: 22, font: bold, color: navy });
+    y -= 42;
+    wrap([info.code, info.title].filter(Boolean).join(' - '), font, 12, W - 2 * M).forEach(function (l) { page.drawText(l, { x: M, y: y, size: 12, font: font, color: gray }); y -= 16; });
+    page.drawText(safe('Made ' + new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) + ' by FormStar. What to do next with your forms, step by step.'), { x: M, y: y - 2, size: 10, font: font, color: gray });
+    y -= 24;
+    page.drawLine({ start: { x: M, y: y }, end: { x: W - M, y: y }, thickness: 1, color: line });
+    y -= 24;
+    steps.forEach(function (text, i) {
+      var lines = wrap(text, font, size, W - 2 * M - box - 10 - 26);
+      var need = lines.length * lead + gap;
+      if (y - need < 54) newPage();   // the footer sits at 32
+      // The number right-aligned in its own column (10 and on, two digits, met the box: checked Dec 1, 2026).
+      var num = String(i + 1) + '.';
+      page.drawText(num, { x: M + 20 - bold.widthOfTextAtSize(num, size), y: y - size + 2, size: size, font: bold, color: navy });
+      page.drawRectangle({ x: M + 26, y: y - size + 1, width: box, height: box, borderColor: navy, borderWidth: 1 });
+      lines.forEach(function (l, k) { page.drawText(l, { x: M + 26 + box + 10, y: y - size + 2 - k * lead, size: size, font: font, color: navy }); });
+      y -= need + 4;
+    });
+    var pages = doc.getPages();
+    pages.forEach(function (pg, i) {
+      pg.drawText(safe('FormStar - general information about the process, not legal advice. For help, ask your court\'s free self-help center.'), { x: M, y: 32, size: 8.5, font: font, color: gray });
+      pg.drawText('Page ' + (i + 1) + ' of ' + pages.length, { x: W - M - 50, y: 32, size: 8.5, font: font, color: gray });
+    });
+    return new Blob([await doc.save()], { type: 'application/pdf' });
+  }
+
+  /* ---- Blank forms to serve ---------------------------------------------------------------------- */
+  // Forms and information sheets the papers must be served or handed over with, blank (data/packet-extras.json;
+  // owner's request, December 1, 2026): the packet's download, My Forms and the document list get each, after
+  // the forms FormStar fills and before Your Filing Checklist.pdf. A step with "if": { anyForms } only when the
+  // packet has one of those forms.
+  var extrasList = null;
+  function extras() {
+    if (!extrasList) {
+      extrasList = fetch(ROOT + 'data/packet-extras.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; })
+        .then(async function (all) {
+          var mine = all[FOLDER] || [];
+          if (!mine.some(function (x) { return x.if; })) return mine;
+          var has = await packetHas();
+          return mine.filter(function (x) { return !x.if || (x.if.anyForms || []).some(function (c) { return has[c]; }); });
+        }, function () { return []; });
+    }
+    return extrasList;
+  }
+  var EXTRA_SUFFIX = { 'serve-blank': 'blank copy to serve', 'serve-info': 'serve with your papers', 'for-server': 'for the person who serves' };
+  function extraName(x) { return x.code + ' ' + x.title.replace(/[\\/:*?"<>|]+/g, '') + ' - ' + (EXTRA_SUFFIX[x.kind] || 'blank') + '.pdf'; }
+  function extraOf(name) {
+    return extrasList ? extrasList.then(function (l) { return l.filter(function (x) { return extraName(x) === name; })[0] || null; }) : Promise.resolve(null);
+  }
+
   async function makeForms(onFile) {
     var files = [];
     var blobs = new Map();
@@ -193,6 +364,24 @@
       URL.createObjectURL = create;
       HTMLAnchorElement.prototype.click = click;
     }
+    // No form made (the fill server down): nothing else either, so the blank forms and the checklist are never
+    // handed over alone as if they were the packet (tools/tests/finish-download.test.js).
+    if (!files.length) return files;
+    // Blank forms to serve (above), as the court's own files.
+    try {
+      var xs = await extras();
+      for (var xi = 0; xi < xs.length; xi++) {
+        var r = await fetch(ROOT + xs[xi].file.replace(/^\//, ''));
+        if (!r.ok) throw new Error(xs[xi].file + ': ' + r.status);
+        files.push({ name: extraName(xs[xi]), blob: await r.blob() });
+        if (onFile) { try { onFile(files.length); } catch (e) {} }
+      }
+    } catch (err) { console.error('A blank form to serve couldn’t be added', err); }
+    // The packet's last document: what to do next (Your filing checklist, above).
+    try {
+      var list = await checklistPdf();
+      if (list) { files.push({ name: CHECKLIST_NAME, blob: list }); if (onFile) { try { onFile(files.length); } catch (e) {} } }
+    } catch (err) { console.error('Your Filing Checklist.pdf couldn’t be made', err); }
     return files;
   }
 
@@ -255,6 +444,72 @@
   // all does), and a failure says so. The forms the save to My Forms just made are used again, so
   // nothing is made twice. Test: tools/tests/finish-download.test.js.
   var madeForms = null;   // (save() has its own "made", the ids it stored)
+  // The forms, made once for Preview, Download and saving alike (the page makes one set at a time).
+  var making = null;
+  function formsMade(onFile) {
+    if (madeForms) return Promise.resolve(madeForms);
+    if (!making) {
+      making = makeForms(onFile).then(function (files) { madeForms = files.length ? files : null; making = null; return files; },
+        function (err) { making = null; throw err; });
+    }
+    return making;
+  }
+  // Where each made file sits in the packet: the page's own list of its documents (getAllPdfsList: main
+  // forms first, then attachments and added forms, then other files), matched by name (a page drawn for
+  // more space is made as "MC-025 Attachment, <its name>").
+  function bare(name) { return String(name || '').replace(/\.pdf$/i, '').replace(/^MC-025 Attachment,\s*/i, '').trim().toLowerCase(); }
+  function groupOfTier(t) { return t === 1 ? 'main' : t === 4 ? 'other' : 'added'; }
+  async function packetList() {
+    if (typeof fwTakeBackBeforePosting === 'function') { try { fwTakeBackBeforePosting(); } catch (e) {} }
+    try { return (typeof getAllPdfsList === 'function' ? await getAllPdfsList() : []) || []; } catch (e) { return []; }
+  }
+  function placeOf(list, name) {
+    var key = bare(name);
+    for (var i = 0; i < list.length; i++) {
+      if (bare(list[i].displayName) === key) return { label: list[i].displayName.replace(/\.pdf$/i, ''), group: groupOfTier(list[i].tier), goesWith: list[i].parent || '', order: i };
+    }
+    return null;
+  }
+  // Preview my forms (the page's button calls showPreviewPdfsModal() by name): the packet's documents in
+  // the site's one list (js/fs-preview.js), the same as My Forms' Preview all, made as they're needed.
+  window.showPreviewPdfsModal = async function () {
+    var b = previewBtn;
+    try {
+      if (!window.FormStarPreview) await load(beside('fs-preview.js'));
+      var list = await packetList();
+      var info = await formInfo();
+      var made = formsMade();
+      made.catch(function () {});
+      var bytes = function (match) {
+        return made.then(function (fs) {
+          var f = fs.filter(function (x) { return bare(x.name) === match; })[0];
+          if (!f) throw new Error('not made: ' + match);
+          return f.blob.arrayBuffer();
+        }).then(function (ab) { return new Uint8Array(ab); });
+      };
+      var files = list.map(function (entry, i) {
+        var key = bare(entry.displayName);
+        return { name: entry.displayName, label: entry.displayName.replace(/\.pdf$/i, ''), group: groupOfTier(entry.tier), goesWith: entry.parent || '', order: i,
+          load: function () { return bytes(key); } };
+      });
+      // Blank forms to serve, in their own group.
+      if (files.length) (await extras()).forEach(function (x, k) {
+        var nm = extraName(x);
+        files.push({ name: nm, label: x.code + ' ' + x.title, group: 'serve', note: x.note, order: 50000 + k, load: function () { return bytes(bare(nm)); } });
+      });
+      // The packet's last document, Your Filing Checklist.pdf (made with the forms), when there is a checklist.
+      if (files.length && (await checklistSteps()).length) {
+        files.push({ name: CHECKLIST_NAME, label: 'Your Filing Checklist', group: 'other', order: 100000, load: function () { return bytes(bare(CHECKLIST_NAME)); } });
+      }
+      if (!files.length) {   // the page has no list of its own: the files themselves, once made
+        files = (await made).map(function (f) { var key = bare(f.name); return { name: f.name, load: function () { return bytes(key); } }; });
+      }
+      window.FormStarPreview.open({ code: info.code, title: info.title, files: files, view: 'list', from: b, loading: 'Making your forms…' });
+    } catch (err) {
+      console.error('Preview my forms failed', err);
+      problem('We couldn’t show your forms just now. Check your connection, then press Preview my forms again.');
+    }
+  };
   var downloading = null;
   function clearProblem() { var p = document.getElementById('fs-download-problem'); if (p) p.remove(); }
   function problem(text) {
@@ -282,7 +537,7 @@
           var total = 0;
           try { if (typeof getAllPdfsList === 'function') total = ((await getAllPdfsList()) || []).length; } catch (e) { total = 0; }
           show('Making your forms…');
-          files = await makeForms(function (n) { show('Making your forms: ' + n + (total ? ' of ' + Math.max(total, n) : '') + '…'); });
+          files = await formsMade(function (n) { show('Making your forms: ' + n + (total ? ' of ' + Math.max(total, n) : '') + '…'); });
         }
         if (!files.length) throw new Error('no forms were made');
         var info = await formInfo();
@@ -307,14 +562,20 @@
     madeForms = null;
     var buttons = ['downloadPdfBtn', 'previewPdfsBtn', 'restartFormBtn', 'backFromThankYouBtn']
       .map(function (id) { return document.getElementById(id); }).filter(Boolean);
-    // The interviews keep no draft, so leaving this page would lose the answers: sign-in opens in a
-    // new tab (Firebase shares the sign-in with this one), then Save to My Forms runs this again.
+    // Signed out: Continue opens the account page in this tab, then My Forms once signed in or signed up
+    // (account.html ?next=), where this case shows at once and saves itself (forms.js fsPendingSave, from
+    // the answers this tab keeps, js/interview.js). Nothing to come back here for.
     var signIn = function () {
-      var go = link('Sign in', '/Pages/account.html');
-      go.target = '_blank';
-      go.rel = 'noopener';
-      say('info', 'Want a copy kept in My Forms? Sign in (it opens in a new tab, so your answers stay here), then press Save to My Forms.',
-        [go, button('Save to My Forms', function () { run(true); })]);
+      var go = link('Continue', accountHref());
+      go.className = 'fs-btn fs-btn--sm fs-docs-continue';
+      go.addEventListener('click', function () {
+        if (window.FormStarCopy && window.FormStarCopy.comeBack) window.FormStarCopy.comeBack();
+        var m = location.pathname.match(/\/Forms\/([^/]+)\/([A-Za-z0-9_-]+\.html)$/);
+        var title = '';
+        try { title = (document.getElementById('fs-interview-title') || {}).textContent || ''; } catch (e) {}
+        try { sessionStorage.setItem('fs_pending_save', JSON.stringify({ folder: FOLDER, copy: caseId(), page: m ? m[2] : 'section.html', title: title.trim(), at: Date.now() })); } catch (e) {}
+      });
+      say('info', 'Sign in or create an account today', go);
     };
     // site.js remembers whether this browser is signed in: no need to load Firebase to say "sign in".
     var hint = null;
@@ -326,13 +587,14 @@
     try {
       var fb = await startFirebase();
       var user = await signedInUser(fb);
-      if (!user) { signIn(); return; }
+      if (!user) { signIn(); tellParent(false); return; }
       say('busy', 'Saving a copy of your forms to My Forms…');
       var total = 0;
       try { if (typeof getAllPdfsList === 'function') total = ((await getAllPdfsList()) || []).length; } catch (e) { total = 0; }
       bar = progress(total);
       var info = await formInfo();
-      var files = await makeForms(function (n) { bar.grow(n * 2); bar.step(); });
+      var files = await formsMade(function (n) { bar.grow(n * 2); bar.step(); });
+      var list = await packetList();
       if (!files.length) throw new Error('no forms were made');
       madeForms = files;   // Download my forms uses these while this finish screen stays open
       bar.grow(files.length * 2);
@@ -342,6 +604,8 @@
       var docs = db.collection('users').doc(user.uid).collection('documents');
       var when = fb.firestore.FieldValue.serverTimestamp();
       var made = new Set();
+      var place = null, xplace = null;
+      await extras();
       for (var i = 0; i < files.length; i++) {
         var f = files[i];
         var id = docId(base, f.name);
@@ -353,7 +617,16 @@
           kind: 'finished',
           name: f.name.replace(/\.pdf$/i, ''),
           fileName: f.name,
-          order: i,   // My Forms lists, previews and zips them in this order (main forms first)
+          // Its place in the packet (main forms first, then attachments and added forms, then other files),
+          // its shown name, and the form it goes with: My Forms lists, previews and zips them so, in the site's
+          // one list (js/fs-preview.js). Made order (i) for a file the page's list doesn't name.
+          order: (place = f.name === CHECKLIST_NAME ? { label: 'Your Filing Checklist', group: 'other', goesWith: '', order: 100000 }
+            : (xplace = await extraOf(f.name)) ? { label: xplace.code + ' ' + xplace.title, group: 'serve', goesWith: '', order: 50000 + i, note: xplace.note }
+            : placeOf(list, f.name)) ? place.order : 1000 + i,
+          note: place && place.note ? place.note : null,
+          label: place ? place.label : f.name.replace(/\.pdf$/i, ''),
+          group: place ? place.group : null,
+          goesWith: place ? place.goesWith : null,
           caseId: base,
           portfolioId: base,
           formId: FOLDER,
@@ -379,14 +652,15 @@
       }
       bar.end(true);
       var open = link('Open My Forms', '/Pages/forms.html#portfolio-section');
-      open.className = 'fs-docs-open';
-      say('done', 'Saved to My Forms. Your finished forms are there, ready to download any time from any device.',
-        [downloadBtn, previewBtn, open].filter(Boolean), 'fs-docs-note__actions--forms');
+      open.className = 'fs-btn fs-btn--secondary fs-btn--sm fs-docs-open';
+      say('done', 'Saved to My Forms', open, null, 'Download them again any time, from any device.');
+      tellParent(true);
     } catch (err) {
       if (bar) bar.end(false);
       console.error('Saving to Your documents failed', err);
       say('error', 'We couldn’t save a copy to My Forms just now. Your forms are still ready: download them below.',
         button('Try again', function () { run(); }));
+      tellParent(false);
     } finally {
       buttons.forEach(function (b) { b.disabled = false; });
     }
@@ -400,8 +674,9 @@
   var wasShown = false;
   function check() {
     var shown = thanks.style.display === 'block' || (thanks.style.display !== 'none' && thanks.offsetParent !== null);
-    if (shown && !wasShown) run();
-    if (!shown) { note.hidden = true; saving(false); formButtonsHome(); madeForms = null; clearProblem(); }
+    // In My Forms' hidden frame the person has just signed in: save without asking.
+    if (shown && !wasShown) { drawChecklist().catch(function () {}); run(!!(window.FormStarCopy && window.FormStarCopy.saveHere)); }
+    if (!shown) { note.hidden = true; saving(false); madeForms = null; clearProblem(); }
     wasShown = shown;
   }
   new MutationObserver(check).observe(thanks, { attributes: true, attributeFilter: ['style', 'class'] });

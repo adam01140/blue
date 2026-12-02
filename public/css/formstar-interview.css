@@ -92,10 +92,6 @@ html body.fs-interview #stepperProgressBar { display: none !important; }
 
 
 /* "Pick up where you left off" (js/interview.js drafts). */
-.fs-draft-offer { margin: var(--fs-space-5) var(--fs-space-10) 0; padding: var(--fs-space-4) var(--fs-space-5); border: 1px solid #bfd3f5; border-radius: var(--fs-radius-sm); background: var(--fs-blue-50, #eff6ff); }
-.fs-draft-offer p { margin: 0 0 var(--fs-space-3); color: var(--fs-navy-900); font-weight: 600; }
-.fs-draft-offer__actions { display: flex; flex-wrap: wrap; gap: var(--fs-space-2); }
-@media (max-width: 560px) { .fs-draft-offer { margin: var(--fs-space-4) var(--fs-space-5) 0; } }
 
 /* Back one step in the form (js/interview.js), left of "17% complete". */
 .fs-progress__row { align-items: center; justify-content: flex-start; gap: var(--fs-space-3); }
@@ -104,6 +100,9 @@ html body.fs-interview #stepperProgressBar { display: none !important; }
 .fs-progress__back:hover { background: var(--fs-gray-50); border-color: var(--fs-gray-300); }
 .fs-progress__back:focus-visible { outline: 3px solid var(--fs-blue-200, #bfdbfe); outline-offset: 2px; }
 .fs-progress__back.is-off { opacity: 0.35; cursor: default; }
+/* A phone: easy to tap (screenshot audit, December 1, 2026: 32 px; it also leaves the form at 0%). */
+@media (pointer: coarse), (max-width: 640px) { .fs-progress__back { width: 40px; height: 40px; margin: -8px 0; } }
+
 .fs-progress__back.is-off:hover { background: var(--fs-white); border-color: var(--fs-border); }
 .fs-progress__track { height: 8px; overflow: hidden; border-radius: 999px; background: var(--fs-gray-200); }
 .fs-progress__fill { display: block; width: 0; height: 100%; border-radius: inherit; background: var(--fs-blue-600); transition: width 0.3s ease; }
@@ -275,13 +274,39 @@ html body.fs-interview .thank-you-message::before {
   content: ""; display: block; width: 64px; height: 64px; margin: 0 auto var(--fs-space-5); border-radius: 50%; background: var(--fs-green-50)
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 24 24' fill='none' stroke='%231a8a50' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / 32px no-repeat;
 }
-html body.fs-interview .thank-you-message span { display: block; max-width: 44ch; margin: var(--fs-space-3) auto 0; color: var(--fs-text-muted) !important; font-size: 1rem !important; font-weight: 500 !important; line-height: 1.5; }
+html body.fs-interview .thank-you-message > span { display: block; max-width: none; margin: var(--fs-space-3) auto 0; color: var(--fs-text-muted) !important; font-size: 1rem !important; font-weight: 500 !important; line-height: 1.5; }
 html body.fs-interview .thank-you-message > br { display: none; }
+/* The finish screen's checklist (the generator's #checklistDisplay) isn't shown (owner's request, December 1, 2026:
+   "theres no need to display this ... since we already include it as a pdf"): Your Filing Checklist.pdf, the
+   packet's last document, carries it (js/my-documents.js). The generator shows it with an inline style. */
+html body.fs-interview #checklistDisplay { display: none !important; }
 /* The finish screen's note about My Forms > Your documents (js/my-documents.js). */
-html body.fs-interview .fs-docs-note { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--fs-space-3); max-width: 34rem; margin: var(--fs-space-5) auto 0; padding: var(--fs-space-4) var(--fs-space-5); border: 1px solid var(--fs-border); border-radius: var(--fs-radius-sm); background: var(--fs-gray-50); text-align: center; }
 html body.fs-interview .fs-docs-note[hidden] { display: none; }
-html body.fs-interview .fs-docs-note__text { margin: 0; flex: 1 1 100%; color: var(--fs-navy-900); font-size: 1rem; font-weight: 600; line-height: 1.5; }
-html body.fs-interview .fs-docs-note__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--fs-space-2); }
+/* One finish screen, signed in or out (owner's request, December 1, 2026: "more unified ... cohesive"). One column,
+   the same width all the way down (js/my-documents.js puts the parts in order): Preview my forms over Download my
+   forms, both solid; the My Forms card; the filing checklist; Back and Start over side by side. */
+html body.fs-interview .thank-you-message { --fs-finish-w: 30rem; }
+html body.fs-interview #pdfDevTools { display: grid !important; gap: var(--fs-space-3); max-width: var(--fs-finish-w); margin: var(--fs-space-8) auto 0; }
+html body.fs-interview #pdfDevTools button { width: 100%; min-height: 52px; margin: 0 !important; border: 0 !important; border-radius: 12px !important; background: var(--fs-blue-600) !important; color: var(--fs-white) !important; box-shadow: 0 2px 6px rgba(29, 91, 219, 0.28) !important; font-size: 1rem !important; font-weight: 650 !important; cursor: pointer; }
+html body.fs-interview #pdfDevTools button:hover { background: var(--fs-blue-700) !important; }
+/* While a copy saves the page makes no other set: the two wait, greyed, where they are. */
+html body.fs-interview #pdfDevTools button:disabled { opacity: 0.5; cursor: progress; box-shadow: none !important; }
+html body.fs-interview #pdfDevTools button:disabled:hover { background: var(--fs-blue-600) !important; }
+/* The My Forms card: words on the left, its one button on the right (stacked on a phone). */
+html body.fs-interview .fs-docs-note { display: flex; flex-wrap: wrap; align-items: center; gap: var(--fs-space-3) var(--fs-space-4); max-width: var(--fs-finish-w); margin: var(--fs-space-5) auto 0; padding: var(--fs-space-4) var(--fs-space-5); border: 1px solid var(--fs-border); border-radius: var(--fs-radius); background: var(--fs-gray-50); text-align: left; box-sizing: border-box; }
+html body.fs-interview .fs-docs-note__text { margin: 0; flex: 1 1 14rem; color: var(--fs-navy-900); font-size: 1rem; font-weight: 600; line-height: 1.45; }
+html body.fs-interview .fs-docs-note__sub { display: block; margin-top: 2px; color: var(--fs-text-muted); font-size: var(--fs-text-sm); font-weight: 500; }
+html body.fs-interview .fs-docs-note__actions { display: flex; flex: none; flex-wrap: wrap; gap: var(--fs-space-2); }
+html body.fs-interview .fs-docs-note__actions > .fs-btn { min-height: 44px; padding-inline: var(--fs-space-5); border-radius: 10px; font-size: 0.9375rem; }
+html body.fs-interview .fs-docs-continue { background: var(--fs-navy-900); border-color: var(--fs-navy-900); color: var(--fs-white) !important; }
+html body.fs-interview .fs-docs-continue:hover { background: var(--fs-navy-800, #16305e); }
+/* Back and Start over: the way out, quieter than the forms, side by side. */
+html body.fs-interview .fs-finish-more { display: grid; grid-template-columns: 1fr 1fr; gap: var(--fs-space-3); max-width: var(--fs-finish-w); margin: var(--fs-space-6) auto 0; }
+html body.fs-interview .fs-finish-more button { width: 100%; min-height: 44px; margin: 0 !important; border: 1.5px solid var(--fs-gray-300) !important; border-radius: 10px !important; background: var(--fs-white) !important; color: var(--fs-navy-900) !important; font-size: 0.9375rem !important; font-weight: 600 !important; cursor: pointer; }
+html body.fs-interview .fs-finish-more button:hover { border-color: var(--fs-gray-400) !important; background: var(--fs-gray-50) !important; }
+html body.fs-interview .fs-finish-more button:disabled { opacity: 0.5; cursor: progress; }
+@media (max-width: 480px) { html body.fs-interview .fs-docs-note__actions { flex: 1 1 100%; } html body.fs-interview .fs-docs-note__actions > .fs-btn { flex: 1 1 auto; } }
+
 html body.fs-interview .fs-docs-note--done { border-color: #a7d7b8; background: #eefaf2; }
 html body.fs-interview .fs-docs-note--done .fs-docs-note__text::before { content: "\2713  "; color: #16803c; }
 html body.fs-interview .fs-docs-note--error { border-color: #f1b4b4; background: #fdf1f1; }
@@ -289,30 +314,15 @@ html body.fs-interview .fs-docs-note--busy .fs-docs-note__text { color: var(--fs
 /* Saving to My Forms (js/my-documents.js): Download and Preview wait while it saves (the page makes one set
    of forms at a time), a bar shows how far it has got and about how long is left; once saved, they sit
    with Open My Forms in the note, all three styled as the finish screen's buttons. */
-html body.fs-interview .thank-you-message.fs-docs-saving #downloadPdfBtn,
-html body.fs-interview .thank-you-message.fs-docs-saving #previewPdfsBtn { display: none !important; }
 html body.fs-interview .fs-docs-progress { flex: 1 1 100%; height: 8px; border-radius: 999px; background: var(--fs-gray-200); overflow: hidden; }
 html body.fs-interview .fs-docs-progress__bar { height: 100%; width: 0; border-radius: 999px; background: var(--fs-blue-600); transition: width 0.4s ease; }
 html body.fs-interview .fs-docs-progress.is-unknown .fs-docs-progress__bar { width: 35%; animation: fs-docs-slide 1.2s ease-in-out infinite; }
 @keyframes fs-docs-slide { from { transform: translateX(-100%); } to { transform: translateX(290%); } }
 @media (prefers-reduced-motion: reduce) { html body.fs-interview .fs-docs-progress__bar { transition: none; } html body.fs-interview .fs-docs-progress.is-unknown .fs-docs-progress__bar { animation: none; width: 100%; opacity: 0.4; } }
 html body.fs-interview .fs-docs-progress__eta { flex: 1 1 100%; margin: 0; font-size: var(--fs-text-sm); color: var(--fs-text-muted); }
-html body.fs-interview .fs-docs-note__actions--forms { display: grid; grid-template-columns: 100%; justify-content: stretch; gap: var(--fs-space-3); flex: 1 1 100%; width: 100%; max-width: 360px; margin: var(--fs-space-2) auto 0; }
 /* As Start over and Back below them (10px corners, the rule for every button in #box); two ids, so the
    page's own button rules don't win over these. */
-html body.fs-interview #box #thankYouMessage .fs-docs-note__actions--forms > button,
-html body.fs-interview #box #thankYouMessage .fs-docs-note__actions--forms > a,
-html body.fs-interview .fs-docs-note__actions--forms > button,
-html body.fs-interview .fs-docs-note__actions--forms > a { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 52px; margin: 0 !important; padding: 0 var(--fs-space-4); border-radius: 10px !important; font-size: 1rem !important; font-weight: 650 !important; text-decoration: none; cursor: pointer; }
-html body.fs-interview .fs-docs-open { border: 1.5px solid var(--fs-gray-300) !important; background: var(--fs-white) !important; color: var(--fs-navy-900) !important; }
-html body.fs-interview .fs-docs-open:hover { border-color: var(--fs-gray-400) !important; background: var(--fs-gray-50) !important; }
-html body.fs-interview #pdfDevTools { display: grid !important; gap: var(--fs-space-3); max-width: 360px; margin: var(--fs-space-8) auto 0; }
 html body.fs-interview #pdfDevTools br { display: none; }
-html body.fs-interview #pdfDevTools button { width: 100%; min-height: 52px; margin: 0 !important; border-radius: 12px !important; font-size: 1rem !important; font-weight: 650 !important; cursor: pointer; }
-html body.fs-interview #downloadPdfBtn { border: 0 !important; background: var(--fs-blue-600) !important; color: var(--fs-white) !important; box-shadow: 0 2px 6px rgba(29, 91, 219, 0.28) !important; }
-html body.fs-interview #downloadPdfBtn:hover { background: var(--fs-blue-700) !important; }
-html body.fs-interview #previewPdfsBtn, html body.fs-interview #backFromThankYouBtn, html body.fs-interview #restartFormBtn { border: 1.5px solid var(--fs-gray-300) !important; background: var(--fs-white) !important; color: var(--fs-navy-900) !important; }
-html body.fs-interview #previewPdfsBtn:hover, html body.fs-interview #backFromThankYouBtn:hover, html body.fs-interview #restartFormBtn:hover { border-color: var(--fs-gray-400) !important; background: var(--fs-gray-50) !important; }
 
 /* Quick exit on safety interviews (scripts/sync-layout.js) ------------------- */
 .fs-quick-exit { position: fixed; right: 16px; bottom: 16px; z-index: 10050; display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 999px; background: var(--fs-red-700); color: var(--fs-white) !important; font: 700 1rem/1 var(--fs-font); text-decoration: none; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25); }

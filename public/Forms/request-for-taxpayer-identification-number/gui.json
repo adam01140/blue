@@ -1,0 +1,3486 @@
+{
+  "sections": [
+    {
+      "sectionId": 1,
+      "sectionName": "Who this form is for",
+      "questions": [
+        {
+          "questionId": 1,
+          "text": "Is this form for a U.S. person?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "Yes",
+                "type": "checkbox",
+                "nodeId": "w9_us_person_yes",
+                "textboxText": ""
+              },
+              {
+                "trigger": "No",
+                "type": "checkbox",
+                "nodeId": "w9_us_person_no",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "No",
+                "message": "Form W-9 is only for a U.S. person. Someone who is not a U.S. person gives the requester a Form W-8 or Form 8233 instead (IRS Publication 515 explains which). FormStar does not fill those forms. If this was a mistake, change your answer to Yes."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Form W-9 is only for a U.S. person. That is a U.S. citizen or U.S. resident alien. It is also a partnership, corporation, company or association created in the United States, a U.S. estate, or a U.S. trust. Anyone else uses a Form W-8 or Form 8233 instead."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "labels": [],
+          "nameId": "w9_us_person",
+          "placeholder": ""
+        },
+        {
+          "questionId": 2,
+          "text": "Is this form for a person or for a business?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Yes"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "No"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": true,
+            "conditions": [
+              {
+                "option": "A person: an individual, or someone who runs a business alone (a sole proprietor)",
+                "to": "3"
+              }
+            ]
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "A person: an individual, or someone who runs a business alone (a sole proprietor)",
+                "type": "checkbox",
+                "nodeId": "w9_who_person",
+                "textboxText": ""
+              },
+              {
+                "trigger": "A business, a trust or estate, or another organization",
+                "type": "checkbox",
+                "nodeId": "w9_who_business",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "An LLC (limited liability company) with one owner is usually \"disregarded\": the IRS treats it as part of its owner. If you own one yourself, choose \"A person\". If a business owns it, answer for that business."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "A person: an individual, or someone who runs a business alone (a sole proprietor)",
+            "A business, a trust or estate, or another organization"
+          ],
+          "labels": [],
+          "nameId": "w9_who",
+          "placeholder": ""
+        },
+        {
+          "questionId": 3,
+          "text": "What kind of business or organization is it?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "2",
+                "prevAnswer": "A business, a trust or estate, or another organization"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "A C corporation",
+                "type": "checkbox",
+                "nodeId": "w9_bc_c_corp",
+                "textboxText": ""
+              },
+              {
+                "trigger": "An S corporation",
+                "type": "checkbox",
+                "nodeId": "w9_bc_s_corp",
+                "textboxText": ""
+              },
+              {
+                "trigger": "An LLC taxed as a C corporation",
+                "type": "checkbox",
+                "nodeId": "w9_bc_llc_c",
+                "textboxText": ""
+              },
+              {
+                "trigger": "An LLC taxed as an S corporation",
+                "type": "checkbox",
+                "nodeId": "w9_bc_llc_s",
+                "textboxText": ""
+              },
+              {
+                "trigger": "A partnership, a trust or estate, or an LLC taxed as a partnership",
+                "type": "checkbox",
+                "nodeId": "w9_bc_flow",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Something else",
+                "type": "checkbox",
+                "nodeId": "w9_bc_other",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "This is line 3a, the federal tax classification: the kind of taxpayer the IRS sees. An LLC (limited liability company) with two or more owners is taxed as a partnership. That changes only if it chose to be taxed as a corporation, on IRS Form 8832 or Form 2553. A one-owner LLC that hasn't made that choice is \"disregarded\": answer for its owner instead."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "A C corporation",
+            "An S corporation",
+            "An LLC taxed as a C corporation",
+            "An LLC taxed as an S corporation",
+            "A partnership, a trust or estate, or an LLC taxed as a partnership",
+            "Something else"
+          ],
+          "labels": [],
+          "nameId": "w9_business_class",
+          "placeholder": ""
+        },
+        {
+          "questionId": 4,
+          "text": "Which one is it?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "3",
+                "prevAnswer": "A partnership, a trust or estate, or an LLC taxed as a partnership"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "A partnership",
+                "type": "checkbox",
+                "nodeId": "w9_fk_partnership",
+                "textboxText": ""
+              },
+              {
+                "trigger": "A trust or an estate",
+                "type": "checkbox",
+                "nodeId": "w9_fk_trust_estate",
+                "textboxText": ""
+              },
+              {
+                "trigger": "An LLC taxed as a partnership",
+                "type": "checkbox",
+                "nodeId": "w9_fk_llc_p",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": false,
+            "text": ""
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "A partnership",
+            "A trust or an estate",
+            "An LLC taxed as a partnership"
+          ],
+          "labels": [],
+          "nameId": "w9_flow_kind",
+          "placeholder": ""
+        },
+        {
+          "questionId": 5,
+          "text": "What kind of taxpayer is it?",
+          "type": "text",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "3",
+                "prevAnswer": "Something else"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "In a few words, for example \"nonprofit association\". The IRS instructions for Form W-9 explain the kinds of taxpayers."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "w9_other_type",
+          "placeholder": ""
+        }
+      ]
+    },
+    {
+      "sectionId": 2,
+      "sectionName": "Partners and exemptions",
+      "questions": [
+        {
+          "questionId": 6,
+          "text": "Are you giving this form to a partnership, trust or estate that you own part of?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "4",
+                "prevAnswer": "A partnership"
+              },
+              {
+                "prevQuestion": "4",
+                "prevAnswer": "A trust or an estate"
+              },
+              {
+                "prevQuestion": "4",
+                "prevAnswer": "An LLC taxed as a partnership"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "Yes",
+                "type": "checkbox",
+                "nodeId": "w9_3b_owner_yes",
+                "textboxText": ""
+              },
+              {
+                "trigger": "No",
+                "type": "checkbox",
+                "nodeId": "w9_3b_owner_no",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "This is line 3b, for a partnership, a trust or estate, or an LLC taxed as a partnership."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "labels": [],
+          "nameId": "w9_3b_owner",
+          "placeholder": ""
+        },
+        {
+          "questionId": 7,
+          "text": "Do you have any foreign partners, owners or beneficiaries?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "6",
+                "prevAnswer": "Yes"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "Yes",
+                "type": "checkbox",
+                "nodeId": "w9_3b_foreign_any_yes",
+                "textboxText": ""
+              },
+              {
+                "trigger": "No",
+                "type": "checkbox",
+                "nodeId": "w9_3b_foreign_any_no",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Foreign means not a U.S. person. Count those who own a part directly and those who own it through another business. If any partner, owner or beneficiary gave you a Form W-8, or a Form W-9 with box 3b checked, the answer is Yes."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "labels": [],
+          "nameId": "w9_3b_foreign_any",
+          "placeholder": ""
+        },
+        {
+          "questionId": 8,
+          "text": "Is the business exempt from backup withholding?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "3",
+                "prevAnswer": "A C corporation"
+              },
+              {
+                "prevQuestion": "3",
+                "prevAnswer": "An S corporation"
+              },
+              {
+                "prevQuestion": "3",
+                "prevAnswer": "An LLC taxed as a C corporation"
+              },
+              {
+                "prevQuestion": "3",
+                "prevAnswer": "An LLC taxed as an S corporation"
+              },
+              {
+                "prevQuestion": "7",
+                "prevAnswer": "Yes"
+              },
+              {
+                "prevQuestion": "7",
+                "prevAnswer": "No"
+              },
+              {
+                "prevQuestion": "6",
+                "prevAnswer": "No"
+              },
+              {
+                "prevQuestion": "5",
+                "prevAnswer": "Any Text"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "Yes",
+                "type": "checkbox",
+                "nodeId": "w9_has_exempt_payee_yes",
+                "textboxText": ""
+              },
+              {
+                "trigger": "No",
+                "type": "checkbox",
+                "nodeId": "w9_has_exempt_payee_no",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Backup withholding: when a payer must hold back 24% of a payment for taxes. Only certain payees are exempt, like tax-exempt organizations, government agencies and many corporations, and only for some kinds of payments. Each has a code (line 4). The person who asked for this form can tell you if a code is needed."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "labels": [],
+          "nameId": "w9_has_exempt_payee",
+          "placeholder": ""
+        },
+        {
+          "questionId": 9,
+          "text": "Which exempt payee code is yours?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "8",
+                "prevAnswer": "Yes"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "1: An organization exempt from tax under section 501(a), an IRA, or a qualifying 403(b)(7) custodial account",
+                "type": "checkbox",
+                "nodeId": "w9_exempt_payee_1",
+                "textboxText": ""
+              },
+              {
+                "trigger": "2: The United States or any of its agencies",
+                "type": "checkbox",
+                "nodeId": "w9_exempt_payee_2",
+                "textboxText": ""
+              },
+              {
+                "trigger": "3: A state, the District of Columbia, a U.S. commonwealth or territory, or one of their political subdivisions or agencies",
+                "type": "checkbox",
+                "nodeId": "w9_exempt_payee_3",
+                "textboxText": ""
+              },
+              {
+                "trigger": "4: A foreign government or any of its political subdivisions or agencies",
+                "type": "checkbox",
+                "nodeId": "w9_exempt_payee_4",
+                "textboxText": ""
+              },
+              {
+                "trigger": "5: A corporation",
+                "type": "checkbox",
+                "nodeId": "w9_exempt_payee_5",
+                "textboxText": ""
+              },
+              {
+                "trigger": "6: A dealer in securities or commodities required to register in the United States",
+                "type": "checkbox",
+                "nodeId": "w9_exempt_payee_6",
+                "textboxText": ""
+              },
+              {
+                "trigger": "7: A futures commission merchant registered with the Commodity Futures Trading Commission",
+                "type": "checkbox",
+                "nodeId": "w9_exempt_payee_7",
+                "textboxText": ""
+              },
+              {
+                "trigger": "8: A real estate investment trust",
+                "type": "checkbox",
+                "nodeId": "w9_exempt_payee_8",
+                "textboxText": ""
+              },
+              {
+                "trigger": "9: An entity registered all year under the Investment Company Act of 1940",
+                "type": "checkbox",
+                "nodeId": "w9_exempt_payee_9",
+                "textboxText": ""
+              },
+              {
+                "trigger": "10: A common trust fund operated by a bank under section 584(a)",
+                "type": "checkbox",
+                "nodeId": "w9_exempt_payee_10",
+                "textboxText": ""
+              },
+              {
+                "trigger": "11: A financial institution under section 581",
+                "type": "checkbox",
+                "nodeId": "w9_exempt_payee_11",
+                "textboxText": ""
+              },
+              {
+                "trigger": "12: A middleman known in investing as a nominee or custodian",
+                "type": "checkbox",
+                "nodeId": "w9_exempt_payee_12",
+                "textboxText": ""
+              },
+              {
+                "trigger": "13: A trust exempt from tax under section 664 or described in section 4947",
+                "type": "checkbox",
+                "nodeId": "w9_exempt_payee_13",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "The IRS instructions for Form W-9 have a chart of which codes are exempt for which kinds of payments. For example, an S corporation must not enter a code for broker transactions."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "1: An organization exempt from tax under section 501(a), an IRA, or a qualifying 403(b)(7) custodial account",
+            "2: The United States or any of its agencies",
+            "3: A state, the District of Columbia, a U.S. commonwealth or territory, or one of their political subdivisions or agencies",
+            "4: A foreign government or any of its political subdivisions or agencies",
+            "5: A corporation",
+            "6: A dealer in securities or commodities required to register in the United States",
+            "7: A futures commission merchant registered with the Commodity Futures Trading Commission",
+            "8: A real estate investment trust",
+            "9: An entity registered all year under the Investment Company Act of 1940",
+            "10: A common trust fund operated by a bank under section 584(a)",
+            "11: A financial institution under section 581",
+            "12: A middleman known in investing as a nominee or custodian",
+            "13: A trust exempt from tax under section 664 or described in section 4947"
+          ],
+          "labels": [],
+          "nameId": "w9_exempt_payee",
+          "placeholder": ""
+        },
+        {
+          "questionId": 10,
+          "text": "Does an exemption from FATCA reporting apply?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "9",
+                "prevAnswer": "1: An organization exempt from tax under section 501(a), an IRA, or a qualifying 403(b)(7) custodial account"
+              },
+              {
+                "prevQuestion": "9",
+                "prevAnswer": "2: The United States or any of its agencies"
+              },
+              {
+                "prevQuestion": "9",
+                "prevAnswer": "3: A state, the District of Columbia, a U.S. commonwealth or territory, or one of their political subdivisions or agencies"
+              },
+              {
+                "prevQuestion": "9",
+                "prevAnswer": "4: A foreign government or any of its political subdivisions or agencies"
+              },
+              {
+                "prevQuestion": "9",
+                "prevAnswer": "5: A corporation"
+              },
+              {
+                "prevQuestion": "9",
+                "prevAnswer": "6: A dealer in securities or commodities required to register in the United States"
+              },
+              {
+                "prevQuestion": "9",
+                "prevAnswer": "7: A futures commission merchant registered with the Commodity Futures Trading Commission"
+              },
+              {
+                "prevQuestion": "9",
+                "prevAnswer": "8: A real estate investment trust"
+              },
+              {
+                "prevQuestion": "9",
+                "prevAnswer": "9: An entity registered all year under the Investment Company Act of 1940"
+              },
+              {
+                "prevQuestion": "9",
+                "prevAnswer": "10: A common trust fund operated by a bank under section 584(a)"
+              },
+              {
+                "prevQuestion": "9",
+                "prevAnswer": "11: A financial institution under section 581"
+              },
+              {
+                "prevQuestion": "9",
+                "prevAnswer": "12: A middleman known in investing as a nominee or custodian"
+              },
+              {
+                "prevQuestion": "9",
+                "prevAnswer": "13: A trust exempt from tax under section 664 or described in section 4947"
+              },
+              {
+                "prevQuestion": "8",
+                "prevAnswer": "No"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "Yes",
+                "type": "checkbox",
+                "nodeId": "w9_has_fatca_yes",
+                "textboxText": ""
+              },
+              {
+                "trigger": "No",
+                "type": "checkbox",
+                "nodeId": "w9_has_fatca_no",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "FATCA (the Foreign Account Tax Compliance Act) reporting is about accounts kept outside the United States by certain foreign banks. If this form is only for an account in the United States, you may leave it blank: choose No."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "labels": [],
+          "nameId": "w9_has_fatca",
+          "placeholder": ""
+        },
+        {
+          "questionId": 11,
+          "text": "Which FATCA exemption code is yours?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "10",
+                "prevAnswer": "Yes"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "A: An organization exempt from tax under section 501(a), or an individual retirement plan",
+                "type": "checkbox",
+                "nodeId": "w9_fatca_a",
+                "textboxText": ""
+              },
+              {
+                "trigger": "B: The United States or any of its agencies",
+                "type": "checkbox",
+                "nodeId": "w9_fatca_b",
+                "textboxText": ""
+              },
+              {
+                "trigger": "C: A state, the District of Columbia, a U.S. commonwealth or territory, or one of their political subdivisions or agencies",
+                "type": "checkbox",
+                "nodeId": "w9_fatca_c",
+                "textboxText": ""
+              },
+              {
+                "trigger": "D: A corporation whose stock is regularly traded on an established securities market",
+                "type": "checkbox",
+                "nodeId": "w9_fatca_d",
+                "textboxText": ""
+              },
+              {
+                "trigger": "E: A corporation in the same expanded affiliated group as a corporation in D",
+                "type": "checkbox",
+                "nodeId": "w9_fatca_e",
+                "textboxText": ""
+              },
+              {
+                "trigger": "F: A registered dealer in securities, commodities or derivative financial instruments",
+                "type": "checkbox",
+                "nodeId": "w9_fatca_f",
+                "textboxText": ""
+              },
+              {
+                "trigger": "G: A real estate investment trust",
+                "type": "checkbox",
+                "nodeId": "w9_fatca_g",
+                "textboxText": ""
+              },
+              {
+                "trigger": "H: A regulated investment company (section 851), or an entity registered all year under the Investment Company Act of 1940",
+                "type": "checkbox",
+                "nodeId": "w9_fatca_h",
+                "textboxText": ""
+              },
+              {
+                "trigger": "I: A common trust fund (section 584(a))",
+                "type": "checkbox",
+                "nodeId": "w9_fatca_i",
+                "textboxText": ""
+              },
+              {
+                "trigger": "J: A bank (section 581)",
+                "type": "checkbox",
+                "nodeId": "w9_fatca_j",
+                "textboxText": ""
+              },
+              {
+                "trigger": "K: A broker",
+                "type": "checkbox",
+                "nodeId": "w9_fatca_k",
+                "textboxText": ""
+              },
+              {
+                "trigger": "L: A trust exempt from tax under section 664 or described in section 4947(a)(1)",
+                "type": "checkbox",
+                "nodeId": "w9_fatca_l",
+                "textboxText": ""
+              },
+              {
+                "trigger": "M: A tax-exempt trust under a section 403(b) plan or section 457(g) plan",
+                "type": "checkbox",
+                "nodeId": "w9_fatca_m",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": false,
+            "text": ""
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "A: An organization exempt from tax under section 501(a), or an individual retirement plan",
+            "B: The United States or any of its agencies",
+            "C: A state, the District of Columbia, a U.S. commonwealth or territory, or one of their political subdivisions or agencies",
+            "D: A corporation whose stock is regularly traded on an established securities market",
+            "E: A corporation in the same expanded affiliated group as a corporation in D",
+            "F: A registered dealer in securities, commodities or derivative financial instruments",
+            "G: A real estate investment trust",
+            "H: A regulated investment company (section 851), or an entity registered all year under the Investment Company Act of 1940",
+            "I: A common trust fund (section 584(a))",
+            "J: A bank (section 581)",
+            "K: A broker",
+            "L: A trust exempt from tax under section 664 or described in section 4947(a)(1)",
+            "M: A tax-exempt trust under a section 403(b) plan or section 457(g) plan"
+          ],
+          "labels": [],
+          "nameId": "w9_fatca",
+          "placeholder": ""
+        }
+      ]
+    },
+    {
+      "sectionId": 3,
+      "sectionName": "Name and address",
+      "questions": [
+        {
+          "questionId": 12,
+          "text": "What name goes on line 1?",
+          "type": "text",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "2",
+                "prevAnswer": "A person: an individual, or someone who runs a business alone (a sole proprietor)"
+              },
+              {
+                "prevQuestion": "11",
+                "prevAnswer": "A: An organization exempt from tax under section 501(a), or an individual retirement plan"
+              },
+              {
+                "prevQuestion": "11",
+                "prevAnswer": "B: The United States or any of its agencies"
+              },
+              {
+                "prevQuestion": "11",
+                "prevAnswer": "C: A state, the District of Columbia, a U.S. commonwealth or territory, or one of their political subdivisions or agencies"
+              },
+              {
+                "prevQuestion": "11",
+                "prevAnswer": "D: A corporation whose stock is regularly traded on an established securities market"
+              },
+              {
+                "prevQuestion": "11",
+                "prevAnswer": "E: A corporation in the same expanded affiliated group as a corporation in D"
+              },
+              {
+                "prevQuestion": "11",
+                "prevAnswer": "F: A registered dealer in securities, commodities or derivative financial instruments"
+              },
+              {
+                "prevQuestion": "11",
+                "prevAnswer": "G: A real estate investment trust"
+              },
+              {
+                "prevQuestion": "11",
+                "prevAnswer": "H: A regulated investment company (section 851), or an entity registered all year under the Investment Company Act of 1940"
+              },
+              {
+                "prevQuestion": "11",
+                "prevAnswer": "I: A common trust fund (section 584(a))"
+              },
+              {
+                "prevQuestion": "11",
+                "prevAnswer": "J: A bank (section 581)"
+              },
+              {
+                "prevQuestion": "11",
+                "prevAnswer": "K: A broker"
+              },
+              {
+                "prevQuestion": "11",
+                "prevAnswer": "L: A trust exempt from tax under section 664 or described in section 4947(a)(1)"
+              },
+              {
+                "prevQuestion": "11",
+                "prevAnswer": "M: A tax-exempt trust under a section 403(b) plan or section 457(g) plan"
+              },
+              {
+                "prevQuestion": "10",
+                "prevAnswer": "No"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "A person: your name as it is on your income tax return. Did you change your last name without telling Social Security? Then write your first name, the last name on your Social Security card, and your new last name. A sole proprietor, or the owner of a one-owner LLC: your own name here. The business name goes on line 2. A business, trust or estate: its name as it is on its tax return."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "w9_name",
+          "placeholder": ""
+        },
+        {
+          "questionId": 13,
+          "text": "Is there a business name to put on line 2?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "12",
+                "prevAnswer": "Any Text"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "Yes",
+                "type": "checkbox",
+                "nodeId": "w9_has_business_name_yes",
+                "textboxText": ""
+              },
+              {
+                "trigger": "No",
+                "type": "checkbox",
+                "nodeId": "w9_has_business_name_no",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Line 2 is for a business name, trade name or \"doing business as\" (DBA) name that is different from line 1. It is also for the name of a one-owner LLC whose owner is on line 1."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "labels": [],
+          "nameId": "w9_has_business_name",
+          "placeholder": ""
+        },
+        {
+          "questionId": 14,
+          "text": "What is the business name?",
+          "type": "text",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "13",
+                "prevAnswer": "Yes"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Write it the way the business uses it."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "w9_business_name",
+          "placeholder": ""
+        },
+        {
+          "questionId": 15,
+          "text": "What is your mailing address?",
+          "type": "multipleTextboxes",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "14",
+                "prevAnswer": "Any Text"
+              },
+              {
+                "prevQuestion": "13",
+                "prevAnswer": "No"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "pdfName": "",
+            "pdfDisplayName": "",
+            "stripePriceId": "",
+            "conditions": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "This is where the requester mails your tax forms, like a 1099. Include an apartment or suite number."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "allFieldsInOrder": [
+            {
+              "type": "label",
+              "label": "Street address",
+              "nodeId": "w9_street",
+              "order": 1,
+              "prefill": ""
+            },
+            {
+              "type": "label",
+              "label": "City",
+              "nodeId": "w9_city",
+              "order": 2,
+              "prefill": ""
+            },
+            {
+              "type": "label",
+              "label": "State",
+              "nodeId": "w9_state",
+              "order": 3,
+              "prefill": ""
+            },
+            {
+              "type": "label",
+              "label": "ZIP code",
+              "nodeId": "w9_zip_code",
+              "order": 4,
+              "prefill": ""
+            }
+          ],
+          "textboxes": [
+            {
+              "label": "",
+              "nameId": "w9_street",
+              "placeholder": "w9_street"
+            },
+            {
+              "label": "",
+              "nameId": "w9_city",
+              "placeholder": "w9_city"
+            },
+            {
+              "label": "",
+              "nameId": "w9_state",
+              "placeholder": "w9_state"
+            },
+            {
+              "label": "",
+              "nameId": "w9_zip_code",
+              "placeholder": "w9_zip_code"
+            }
+          ],
+          "amounts": [],
+          "nodeId": "w9_address"
+        },
+        {
+          "questionId": 16,
+          "text": "Is this address different from the one the requester has for you now?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "14",
+                "prevAnswer": "Any Text"
+              },
+              {
+                "prevQuestion": "13",
+                "prevAnswer": "No"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "Yes",
+                "type": "checkbox",
+                "nodeId": "w9_address_new_yes",
+                "textboxText": ""
+              },
+              {
+                "trigger": "No",
+                "type": "checkbox",
+                "nodeId": "w9_address_new_no",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "If it is, the form says NEW at the top, so the requester knows to change their records. If the requester doesn't have an address for you yet, answer No."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "labels": [],
+          "nameId": "w9_address_new",
+          "placeholder": ""
+        },
+        {
+          "questionId": 17,
+          "text": "Who asked you to fill out this form?",
+          "type": "bigParagraph",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "16",
+                "prevAnswer": "Yes"
+              },
+              {
+                "prevQuestion": "16",
+                "prevAnswer": "No"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Their name and address. This is the requester: the person or business you give the form to. You can leave it blank."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "w9_requester",
+          "placeholder": "",
+          "required": false
+        },
+        {
+          "questionId": 18,
+          "text": "Do you want to list any account numbers?",
+          "type": "text",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "16",
+                "prevAnswer": "Yes"
+              },
+              {
+                "prevQuestion": "16",
+                "prevAnswer": "No"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "For example, an account number the requester gave you. You can leave it blank."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "w9_account_numbers",
+          "placeholder": "",
+          "required": false
+        }
+      ]
+    },
+    {
+      "sectionId": 4,
+      "sectionName": "Your taxpayer number",
+      "questions": [
+        {
+          "questionId": 19,
+          "text": "Which number will you give?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "16",
+                "prevAnswer": "Yes"
+              },
+              {
+                "prevQuestion": "16",
+                "prevAnswer": "No"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "A Social Security number (SSN) or an ITIN",
+                "type": "checkbox",
+                "nodeId": "w9_tin_kind_ssn",
+                "textboxText": ""
+              },
+              {
+                "trigger": "An employer identification number (EIN)",
+                "type": "checkbox",
+                "nodeId": "w9_tin_kind_ein",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "This is your taxpayer identification number (TIN), and it must match the name on line 1. A person usually gives their Social Security number. A resident alien who can't get one gives their ITIN (Individual Taxpayer Identification Number) in its place. A sole proprietor, or the owner of a one-owner LLC, may give an EIN instead if they have one; the IRS encourages the SSN. A corporation, a partnership, or an LLC taxed as one gives its own EIN. A trust or estate usually has an EIN of its own."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "A Social Security number (SSN) or an ITIN",
+            "An employer identification number (EIN)"
+          ],
+          "labels": [],
+          "nameId": "w9_tin_kind",
+          "placeholder": ""
+        },
+        {
+          "questionId": 20,
+          "text": "What is the Social Security number (or ITIN)?",
+          "type": "text",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "19",
+                "prevAnswer": "A Social Security number (SSN) or an ITIN"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Nine digits, like 123-45-6789. It must belong to the person named on line 1."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "w9_ssn",
+          "placeholder": ""
+        },
+        {
+          "questionId": 21,
+          "text": "What is the employer identification number (EIN)?",
+          "type": "text",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "19",
+                "prevAnswer": "An employer identification number (EIN)"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Nine digits, like 12-3456789. It must match the name on line 1."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "w9_ein",
+          "placeholder": ""
+        },
+        {
+          "questionId": 22,
+          "text": "Has the IRS told you that you are subject to backup withholding?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "20",
+                "prevAnswer": "Any Text"
+              },
+              {
+                "prevQuestion": "21",
+                "prevAnswer": "Any Text"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": true,
+            "conditions": [
+              {
+                "option": "Yes",
+                "to": "end"
+              },
+              {
+                "option": "No",
+                "to": "end"
+              }
+            ]
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "No"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "Yes",
+                "type": "checkbox",
+                "nodeId": "w9_backup_notified_yes",
+                "textboxText": ""
+              },
+              {
+                "trigger": "No",
+                "type": "checkbox",
+                "nodeId": "w9_backup_notified_no",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "22",
+                "prevAnswer": "Yes",
+                "checklistItems": [
+                  "Before you sign, cross out item 2 in Part II (the sentence that says you are not subject to backup withholding), because the IRS told you that you are.",
+                  "Print the form. Sign it by hand in Part II, on the line \"Signature of U.S. person\". The date beside it is filled in with today's date; change it by hand if you sign on another day.",
+                  "Give the signed form to the person or business that asked for it (the requester). Do not send it to the IRS.",
+                  "Keep a copy for your records."
+                ]
+              },
+              {
+                "prevQuestion": "22",
+                "prevAnswer": "No",
+                "checklistItems": [
+                  "Print the form. Sign it by hand in Part II, on the line \"Signature of U.S. person\". The date beside it is filled in with today's date; change it by hand if you sign on another day.",
+                  "Give the signed form to the person or business that asked for it (the requester). Do not send it to the IRS.",
+                  "Keep a copy for your records."
+                ]
+              }
+            ]
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "The IRS sends a notice like this when someone did not report all their interest and dividends on their tax return. If you got one, and the IRS has not told you it ended, answer Yes. Then you cross out item 2 in Part II before you sign. If the IRS never sent you one, answer No."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "labels": [],
+          "nameId": "w9_backup_notified",
+          "placeholder": ""
+        }
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "groupId": 1,
+      "name": "W-9",
+      "sections": [
+        "Who this form is for",
+        "Partners and exemptions",
+        "Name and address",
+        "Your taxpayer number"
+      ]
+    }
+  ],
+  "hiddenFields": [],
+  "sectionCounter": 5,
+  "questionCounter": 23,
+  "hiddenFieldCounter": 1,
+  "groupCounter": 1,
+  "formName": "Request for Taxpayer Identification Number",
+  "defaultPDFName": "W-9 Request for Taxpayer Identification Number and Certification",
+  "pdfOutputName": "fw9.pdf",
+  "stripePriceId": "0",
+  "additionalPDFs": [],
+  "checklistItems": [],
+  "linkedFields": [
+    {
+      "id": "linkedField0",
+      "linkedFieldId": "w9_signature_date",
+      "fields": [
+        "current_date"
+      ],
+      "join": " "
+    }
+  ],
+  "alertRules": [
+    {
+      "id": "alertRule0",
+      "alertNodeId": "228",
+      "mode": "all",
+      "message": "A corporation, or an LLC taxed as a corporation, gives its own employer identification number (EIN) in Part I, not a Social Security number. Choose \"An employer identification number (EIN)\".",
+      "conditions": [
+        {
+          "questionId": "19",
+          "op": "is",
+          "value": "A Social Security number (SSN) or an ITIN"
+        },
+        {
+          "questionId": "2",
+          "op": "isNot",
+          "value": "A person: an individual, or someone who runs a business alone (a sole proprietor)"
+        },
+        {
+          "questionId": "3",
+          "op": "isNot",
+          "value": "A partnership, a trust or estate, or an LLC taxed as a partnership"
+        },
+        {
+          "questionId": "3",
+          "op": "isNot",
+          "value": "Something else"
+        }
+      ]
+    },
+    {
+      "id": "alertRule1",
+      "alertNodeId": "233",
+      "mode": "all",
+      "message": "A partnership, or an LLC taxed as a partnership, gives its own employer identification number (EIN) in Part I, not a Social Security number. Choose \"An employer identification number (EIN)\".",
+      "conditions": [
+        {
+          "questionId": "19",
+          "op": "is",
+          "value": "A Social Security number (SSN) or an ITIN"
+        },
+        {
+          "questionId": "3",
+          "op": "is",
+          "value": "A partnership, a trust or estate, or an LLC taxed as a partnership"
+        },
+        {
+          "questionId": "4",
+          "op": "isNot",
+          "value": "A trust or an estate"
+        }
+      ]
+    }
+  ],
+  "linkedCheckboxes": [],
+  "inverseCheckboxes": [],
+  "fieldCapacity": {
+    "w9_name": 116,
+    "w9_business_name": 116,
+    "w9_llc_code": 1,
+    "w9_other_type": 64,
+    "w9_exempt_payee_code": 6,
+    "w9_fatca_code": 16,
+    "w9_street": 74,
+    "w9_city_state_zip": 74,
+    "w9_requester": 119,
+    "w9_account_numbers": 116,
+    "w9_ssn_part1": 3,
+    "w9_ssn_part2": 2,
+    "w9_ssn_part3": 4,
+    "w9_ein_part1": 2,
+    "w9_ein_part2": 7,
+    "w9_new_address_mark": 15,
+    "w9_signature_date": 35,
+    "w9_city": 59,
+    "w9_zip_code": 10,
+    "w9_ssn": 11,
+    "w9_ein": 10,
+    "__wraps": {
+      "w9_requester": 3
+    }
+  },
+  "projectId": "p_w9_request_for_taxpayer_identification_number",
+  "projectForms": [
+    {
+      "name": "W-9",
+      "index": 0,
+      "firstSection": 1,
+      "lastSection": 4,
+      "alwaysIncluded": true,
+      "pdfFile": "fw9.pdf",
+      "pdfName": "W-9 Request for Taxpayer Identification Number and Certification",
+      "pdfPages": 6,
+      "attachedTo": ""
+    }
+  ],
+  "overflowLinks": [],
+  "computedFields": [
+    {
+      "nameId": "w9_class_individual",
+      "_why": "Line 3a: Individual/sole proprietor, for a person.",
+      "tickWhen": {
+        "all": [
+          "w9_who_person"
+        ]
+      }
+    },
+    {
+      "nameId": "w9_class_c_corp",
+      "_why": "Line 3a: C corporation.",
+      "tickWhen": {
+        "all": [
+          "w9_bc_c_corp"
+        ]
+      }
+    },
+    {
+      "nameId": "w9_class_s_corp",
+      "_why": "Line 3a: S corporation.",
+      "tickWhen": {
+        "all": [
+          "w9_bc_s_corp"
+        ]
+      }
+    },
+    {
+      "nameId": "w9_class_partnership",
+      "_why": "Line 3a: Partnership.",
+      "tickWhen": {
+        "all": [
+          "w9_fk_partnership"
+        ]
+      }
+    },
+    {
+      "nameId": "w9_class_trust_estate",
+      "_why": "Line 3a: Trust/estate.",
+      "tickWhen": {
+        "all": [
+          "w9_fk_trust_estate"
+        ]
+      }
+    },
+    {
+      "nameId": "w9_class_llc",
+      "_why": "Line 3a: LLC, for an LLC taxed as a C corporation, an S corporation or a partnership (the letter goes in the entry space).",
+      "tickWhen": {
+        "any": [
+          "w9_bc_llc_c",
+          "w9_bc_llc_s",
+          "w9_fk_llc_p"
+        ]
+      }
+    },
+    {
+      "nameId": "w9_class_other",
+      "_why": "Line 3a: Other (what it is goes beside it).",
+      "tickWhen": {
+        "all": [
+          "w9_bc_other"
+        ]
+      }
+    },
+    {
+      "nameId": "w9_llc_code",
+      "_why": "Line 3a's LLC entry space: C, S or P, from how the LLC is taxed.",
+      "wordsWhenTicked": [
+        {
+          "when": "w9_bc_llc_c",
+          "words": "C"
+        },
+        {
+          "when": "w9_bc_llc_s",
+          "words": "S"
+        },
+        {
+          "when": "w9_fk_llc_p",
+          "words": "P"
+        }
+      ]
+    },
+    {
+      "nameId": "w9_3b_foreign",
+      "_why": "Line 3b: checked when they give the form to a partnership, trust or estate they own part of and have a foreign partner, owner or beneficiary.",
+      "tickWhen": {
+        "all": [
+          "w9_3b_owner_yes",
+          "w9_3b_foreign_any_yes"
+        ]
+      }
+    },
+    {
+      "nameId": "w9_exempt_payee_code",
+      "_why": "Line 4: the exempt payee code they chose (1-13).",
+      "wordsWhenTicked": [
+        {
+          "when": "w9_exempt_payee_1",
+          "words": "1"
+        },
+        {
+          "when": "w9_exempt_payee_2",
+          "words": "2"
+        },
+        {
+          "when": "w9_exempt_payee_3",
+          "words": "3"
+        },
+        {
+          "when": "w9_exempt_payee_4",
+          "words": "4"
+        },
+        {
+          "when": "w9_exempt_payee_5",
+          "words": "5"
+        },
+        {
+          "when": "w9_exempt_payee_6",
+          "words": "6"
+        },
+        {
+          "when": "w9_exempt_payee_7",
+          "words": "7"
+        },
+        {
+          "when": "w9_exempt_payee_8",
+          "words": "8"
+        },
+        {
+          "when": "w9_exempt_payee_9",
+          "words": "9"
+        },
+        {
+          "when": "w9_exempt_payee_10",
+          "words": "10"
+        },
+        {
+          "when": "w9_exempt_payee_11",
+          "words": "11"
+        },
+        {
+          "when": "w9_exempt_payee_12",
+          "words": "12"
+        },
+        {
+          "when": "w9_exempt_payee_13",
+          "words": "13"
+        }
+      ]
+    },
+    {
+      "nameId": "w9_fatca_code",
+      "_why": "Line 4: the FATCA exemption code they chose (A-M).",
+      "wordsWhenTicked": [
+        {
+          "when": "w9_fatca_a",
+          "words": "A"
+        },
+        {
+          "when": "w9_fatca_b",
+          "words": "B"
+        },
+        {
+          "when": "w9_fatca_c",
+          "words": "C"
+        },
+        {
+          "when": "w9_fatca_d",
+          "words": "D"
+        },
+        {
+          "when": "w9_fatca_e",
+          "words": "E"
+        },
+        {
+          "when": "w9_fatca_f",
+          "words": "F"
+        },
+        {
+          "when": "w9_fatca_g",
+          "words": "G"
+        },
+        {
+          "when": "w9_fatca_h",
+          "words": "H"
+        },
+        {
+          "when": "w9_fatca_i",
+          "words": "I"
+        },
+        {
+          "when": "w9_fatca_j",
+          "words": "J"
+        },
+        {
+          "when": "w9_fatca_k",
+          "words": "K"
+        },
+        {
+          "when": "w9_fatca_l",
+          "words": "L"
+        },
+        {
+          "when": "w9_fatca_m",
+          "words": "M"
+        }
+      ]
+    },
+    {
+      "nameId": "w9_new_address_mark",
+      "_why": "Line 5 instructions: \"If this address differs from the one the requester already has on file, enter NEW at the top.\"",
+      "wordsWhenTicked": [
+        {
+          "when": "w9_address_new_yes",
+          "words": "NEW"
+        }
+      ]
+    },
+    {
+      "nameId": "w9_state_zip",
+      "_why": "No PDF field of its own: \"CA 94612\", the state as its postal code.",
+      "joinFields": {
+        "fields": [
+          "w9_state_short",
+          "w9_zip_code"
+        ],
+        "separator": " "
+      }
+    },
+    {
+      "nameId": "w9_city_state_zip",
+      "_why": "Line 6: \"Oakland, CA 94612\".",
+      "joinFields": {
+        "fields": [
+          "w9_city",
+          "w9_state_zip"
+        ],
+        "separator": ", "
+      }
+    },
+    {
+      "nameId": "w9_ssn_part1",
+      "_why": "Part I: the SSN's first three digits, in the first box.",
+      "formula": {
+        "expr": "digits(w9_ssn, 1, 3)"
+      }
+    },
+    {
+      "nameId": "w9_ssn_part2",
+      "_why": "Part I: the SSN's middle two digits.",
+      "formula": {
+        "expr": "digits(w9_ssn, 4, 2)"
+      }
+    },
+    {
+      "nameId": "w9_ssn_part3",
+      "_why": "Part I: the SSN's last four digits.",
+      "formula": {
+        "expr": "digits(w9_ssn, 6, 4)"
+      }
+    },
+    {
+      "nameId": "w9_ein_part1",
+      "_why": "Part I: the EIN's first two digits.",
+      "formula": {
+        "expr": "digits(w9_ein, 1, 2)"
+      }
+    },
+    {
+      "nameId": "w9_ein_part2",
+      "_why": "Part I: the EIN's last seven digits.",
+      "formula": {
+        "expr": "digits(w9_ein, 3, 7)"
+      }
+    },
+    {
+      "nameId": "w9_ssn_check",
+      "_why": "An SSN or ITIN has nine digits; the boxes print them three, two and four.",
+      "formula": {
+        "expr": "!blank(w9_ssn) && len(digits(w9_ssn)) != 9"
+      },
+      "holdNext": "A Social Security number or ITIN has 9 digits. Please check the number."
+    },
+    {
+      "nameId": "w9_ein_check",
+      "_why": "An EIN has nine digits; the boxes print them two and seven.",
+      "formula": {
+        "expr": "!blank(w9_ein) && len(digits(w9_ein)) != 9"
+      },
+      "holdNext": "An employer identification number (EIN) has 9 digits. Please check the number."
+    }
+  ],
+  "formActivations": [],
+  "packetMirrors": [],
+  "fillPaths": {
+    "byMode": {
+      "question": {
+        "maximum": {
+          "values": {
+            "w9_us_person": "Yes",
+            "w9_us_person_dropdown": "Yes",
+            "w9_who": "A business, a trust or estate, or another organization",
+            "w9_who_dropdown": "A business, a trust or estate, or another organization",
+            "w9_business_class": "A partnership, a trust or estate, or an LLC taxed as a partnership",
+            "w9_business_class_dropdown": "A partnership, a trust or estate, or an LLC taxed as a partnership",
+            "w9_flow_kind": "An LLC taxed as a partnership",
+            "w9_flow_kind_dropdown": "An LLC taxed as a partnership",
+            "w9_3b_owner": "Yes",
+            "w9_3b_owner_dropdown": "Yes",
+            "w9_3b_foreign_any": "Yes",
+            "w9_3b_foreign_any_dropdown": "Yes",
+            "w9_has_exempt_payee": "Yes",
+            "w9_has_exempt_payee_dropdown": "Yes",
+            "w9_exempt_payee": "8: A real estate investment trust",
+            "w9_exempt_payee_dropdown": "8: A real estate investment trust",
+            "w9_has_fatca": "Yes",
+            "w9_has_fatca_dropdown": "Yes",
+            "w9_fatca": "G: A real estate investment trust",
+            "w9_fatca_dropdown": "G: A real estate investment trust",
+            "w9_name": "w9_name Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to myx[end]",
+            "w9_has_business_name": "Yes",
+            "w9_has_business_name_dropdown": "Yes",
+            "w9_business_name": "w9_business_name Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He ca[end]",
+            "w9_street": "w9_street Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue[end]",
+            "w9_city": "w9_city Maria Elena Rodriguez-Vasquez 1847 North Willo[end]",
+            "w9_state": "Wyoming",
+            "w9_state_wyoming": true,
+            "w9_state_hidden": "Wyoming",
+            "w9_state_short": "WY",
+            "w9_zip_code": "90210",
+            "w9_address_new": "Yes",
+            "w9_address_new_dropdown": "Yes",
+            "w9_requester": "Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and wo[end]",
+            "w9_account_numbers": "w9_account_numbers Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 Hex[end]",
+            "w9_tin_kind": "An employer identification number (EIN)",
+            "w9_tin_kind_dropdown": "An employer identification number (EIN)",
+            "w9_ein": "12-3456789",
+            "w9_backup_notified": "Yes",
+            "w9_backup_notified_dropdown": "Yes",
+            "request_for_taxpayer_identification_number_default_checkbox": true,
+            "__projectId": "p_w9_request_for_taxpayer_identification_number",
+            "w9_class_llc": true,
+            "w9_llc_code": "P",
+            "w9_3b_foreign": true,
+            "w9_exempt_payee_code": "8",
+            "w9_fatca_code": "G",
+            "w9_new_address_mark": "NEW",
+            "w9_state_zip": "WY 90210",
+            "w9_city_state_zip": "w9_city Maria Elena Rodriguez-Vasquez 1847 North Willo[end], WY 90210",
+            "w9_ein_part1": "12",
+            "w9_ein_part2": "3456789",
+            "user_county": "Los Angeles County",
+            "w9_us_person_yes": true,
+            "w9_who_business": true,
+            "w9_bc_flow": true,
+            "w9_fk_llc_p": true,
+            "w9_3b_owner_yes": true,
+            "w9_3b_foreign_any_yes": true,
+            "w9_has_exempt_payee_yes": true,
+            "w9_exempt_payee_8": true,
+            "w9_has_fatca_yes": true,
+            "w9_fatca_g": true,
+            "w9_has_business_name_yes": true,
+            "w9_address_new_yes": true,
+            "w9_tin_kind_ein": true,
+            "w9_backup_notified_yes": true,
+            "user_firstname": "user_firstname",
+            "user_lastname": "user_lastname",
+            "user_email": "test@example.com",
+            "user_phone": "(555) 555-5555",
+            "user_street": "user_street",
+            "user_city": "user_city",
+            "user_state": "Test Value",
+            "user_zip": "90210"
+          },
+          "shown": [
+            "question-container-1",
+            "question-container-2",
+            "question-container-3",
+            "question-container-4",
+            "question-container-6",
+            "question-container-7",
+            "question-container-8",
+            "question-container-9",
+            "question-container-10",
+            "question-container-11",
+            "question-container-12",
+            "question-container-13",
+            "question-container-14",
+            "question-container-15",
+            "question-container-16",
+            "question-container-17",
+            "question-container-18",
+            "question-container-19",
+            "question-container-21",
+            "question-container-22"
+          ],
+          "markers": true,
+          "logic": "8979:frop1o"
+        },
+        "minimum": {
+          "values": {
+            "w9_us_person": "Yes",
+            "w9_us_person_dropdown": "Yes",
+            "w9_who": "A business, a trust or estate, or another organization",
+            "w9_who_dropdown": "A business, a trust or estate, or another organization",
+            "w9_business_class": "Something else",
+            "w9_business_class_dropdown": "Something else",
+            "w9_other_type": "w9_other_type",
+            "w9_has_exempt_payee": "No",
+            "w9_has_exempt_payee_dropdown": "No",
+            "w9_has_fatca": "No",
+            "w9_has_fatca_dropdown": "No",
+            "w9_name": "w9_name",
+            "w9_has_business_name": "No",
+            "w9_has_business_name_dropdown": "No",
+            "w9_street": "w9_street",
+            "w9_city": "w9_city",
+            "w9_state": "Illinois",
+            "w9_state_illinois": true,
+            "w9_state_hidden": "Illinois",
+            "w9_state_short": "IL",
+            "w9_zip_code": "90210",
+            "w9_address_new": "No",
+            "w9_address_new_dropdown": "No",
+            "w9_requester": "w9_requester",
+            "w9_account_numbers": "w9_account_numbers",
+            "w9_tin_kind": "An employer identification number (EIN)",
+            "w9_tin_kind_dropdown": "An employer identification number (EIN)",
+            "w9_ein": "12-3456789",
+            "w9_backup_notified": "No",
+            "w9_backup_notified_dropdown": "No",
+            "__projectId": "p_w9_request_for_taxpayer_identification_number",
+            "w9_class_other": true,
+            "w9_state_zip": "IL 90210",
+            "w9_city_state_zip": "w9_city, IL 90210",
+            "w9_ein_part1": "12",
+            "w9_ein_part2": "3456789",
+            "user_county": "Los Angeles County",
+            "w9_us_person_yes": true,
+            "w9_who_business": true,
+            "w9_bc_other": true,
+            "w9_has_exempt_payee_no": true,
+            "w9_has_fatca_no": true,
+            "w9_has_business_name_no": true,
+            "w9_address_new_no": true,
+            "w9_tin_kind_ein": true,
+            "w9_backup_notified_no": true,
+            "user_firstname": "user_firstname",
+            "user_lastname": "user_lastname",
+            "user_email": "test@example.com",
+            "user_phone": "(555) 555-5555",
+            "user_street": "user_street",
+            "user_city": "user_city",
+            "user_state": "Test Value",
+            "user_zip": "90210"
+          },
+          "shown": [
+            "question-container-1",
+            "question-container-2",
+            "question-container-3",
+            "question-container-5",
+            "question-container-8",
+            "question-container-10",
+            "question-container-12",
+            "question-container-13",
+            "question-container-15",
+            "question-container-16",
+            "question-container-17",
+            "question-container-18",
+            "question-container-19",
+            "question-container-21",
+            "question-container-22"
+          ],
+          "markers": true,
+          "logic": "8979:frop1o"
+        },
+        "bakedAt": "2026-12-01T23:14:21.601Z"
+      },
+      "section": {
+        "maximum": {
+          "values": {
+            "w9_us_person": "Yes",
+            "w9_us_person_dropdown": "Yes",
+            "w9_who": "A business, a trust or estate, or another organization",
+            "w9_who_dropdown": "A business, a trust or estate, or another organization",
+            "w9_business_class": "A partnership, a trust or estate, or an LLC taxed as a partnership",
+            "w9_business_class_dropdown": "A partnership, a trust or estate, or an LLC taxed as a partnership",
+            "w9_flow_kind": "An LLC taxed as a partnership",
+            "w9_flow_kind_dropdown": "An LLC taxed as a partnership",
+            "w9_3b_owner": "Yes",
+            "w9_3b_owner_dropdown": "Yes",
+            "w9_3b_foreign_any": "Yes",
+            "w9_3b_foreign_any_dropdown": "Yes",
+            "w9_has_exempt_payee": "Yes",
+            "w9_has_exempt_payee_dropdown": "Yes",
+            "w9_exempt_payee": "8: A real estate investment trust",
+            "w9_exempt_payee_dropdown": "8: A real estate investment trust",
+            "w9_has_fatca": "Yes",
+            "w9_has_fatca_dropdown": "Yes",
+            "w9_fatca": "G: A real estate investment trust",
+            "w9_fatca_dropdown": "G: A real estate investment trust",
+            "w9_name": "w9_name Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to myx[end]",
+            "w9_has_business_name": "Yes",
+            "w9_has_business_name_dropdown": "Yes",
+            "w9_business_name": "w9_business_name Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He ca[end]",
+            "w9_street": "w9_street Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue[end]",
+            "w9_city": "w9_city Maria Elena Rodriguez-Vasquez 1847 North Willo[end]",
+            "w9_state": "Wyoming",
+            "w9_state_wyoming": true,
+            "w9_state_hidden": "Wyoming",
+            "w9_state_short": "WY",
+            "w9_zip_code": "90210",
+            "w9_address_new": "Yes",
+            "w9_address_new_dropdown": "Yes",
+            "w9_requester": "Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and wo[end]",
+            "w9_account_numbers": "w9_account_numbers Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 Hex[end]",
+            "w9_tin_kind": "An employer identification number (EIN)",
+            "w9_tin_kind_dropdown": "An employer identification number (EIN)",
+            "w9_ein": "12-3456789",
+            "w9_backup_notified": "Yes",
+            "w9_backup_notified_dropdown": "Yes",
+            "request_for_taxpayer_identification_number_default_checkbox": true,
+            "__projectId": "p_w9_request_for_taxpayer_identification_number",
+            "w9_class_llc": true,
+            "w9_llc_code": "P",
+            "w9_3b_foreign": true,
+            "w9_exempt_payee_code": "8",
+            "w9_fatca_code": "G",
+            "w9_new_address_mark": "NEW",
+            "w9_state_zip": "WY 90210",
+            "w9_city_state_zip": "w9_city Maria Elena Rodriguez-Vasquez 1847 North Willo[end], WY 90210",
+            "w9_ein_part1": "12",
+            "w9_ein_part2": "3456789",
+            "user_county": "Los Angeles County",
+            "w9_us_person_yes": true,
+            "w9_who_business": true,
+            "w9_bc_flow": true,
+            "w9_fk_llc_p": true,
+            "w9_3b_owner_yes": true,
+            "w9_3b_foreign_any_yes": true,
+            "w9_has_exempt_payee_yes": true,
+            "w9_exempt_payee_8": true,
+            "w9_has_fatca_yes": true,
+            "w9_fatca_g": true,
+            "w9_has_business_name_yes": true,
+            "w9_address_new_yes": true,
+            "w9_tin_kind_ein": true,
+            "w9_backup_notified_yes": true,
+            "user_firstname": "user_firstname",
+            "user_lastname": "user_lastname",
+            "user_email": "test@example.com",
+            "user_phone": "(555) 555-5555",
+            "user_street": "user_street",
+            "user_city": "user_city",
+            "user_state": "Test Value",
+            "user_zip": "90210"
+          },
+          "shown": [
+            "question-container-1",
+            "question-container-2",
+            "question-container-3",
+            "question-container-4",
+            "question-container-6",
+            "question-container-7",
+            "question-container-8",
+            "question-container-9",
+            "question-container-10",
+            "question-container-11",
+            "question-container-12",
+            "question-container-13",
+            "question-container-14",
+            "question-container-15",
+            "question-container-16",
+            "question-container-17",
+            "question-container-18",
+            "question-container-19",
+            "question-container-21",
+            "question-container-22"
+          ],
+          "markers": true,
+          "logic": "8978:m39c9t"
+        },
+        "minimum": {
+          "values": {
+            "w9_us_person": "Yes",
+            "w9_us_person_dropdown": "Yes",
+            "w9_who": "A business, a trust or estate, or another organization",
+            "w9_who_dropdown": "A business, a trust or estate, or another organization",
+            "w9_business_class": "Something else",
+            "w9_business_class_dropdown": "Something else",
+            "w9_other_type": "w9_other_type",
+            "w9_has_exempt_payee": "No",
+            "w9_has_exempt_payee_dropdown": "No",
+            "w9_has_fatca": "No",
+            "w9_has_fatca_dropdown": "No",
+            "w9_name": "w9_name",
+            "w9_has_business_name": "No",
+            "w9_has_business_name_dropdown": "No",
+            "w9_street": "w9_street",
+            "w9_city": "w9_city",
+            "w9_state": "Illinois",
+            "w9_state_illinois": true,
+            "w9_state_hidden": "Illinois",
+            "w9_state_short": "IL",
+            "w9_zip_code": "90210",
+            "w9_address_new": "No",
+            "w9_address_new_dropdown": "No",
+            "w9_requester": "w9_requester",
+            "w9_account_numbers": "w9_account_numbers",
+            "w9_tin_kind": "An employer identification number (EIN)",
+            "w9_tin_kind_dropdown": "An employer identification number (EIN)",
+            "w9_ein": "12-3456789",
+            "w9_backup_notified": "No",
+            "w9_backup_notified_dropdown": "No",
+            "__projectId": "p_w9_request_for_taxpayer_identification_number",
+            "w9_class_other": true,
+            "w9_state_zip": "IL 90210",
+            "w9_city_state_zip": "w9_city, IL 90210",
+            "w9_ein_part1": "12",
+            "w9_ein_part2": "3456789",
+            "user_county": "Los Angeles County",
+            "w9_us_person_yes": true,
+            "w9_who_business": true,
+            "w9_bc_other": true,
+            "w9_has_exempt_payee_no": true,
+            "w9_has_fatca_no": true,
+            "w9_has_business_name_no": true,
+            "w9_address_new_no": true,
+            "w9_tin_kind_ein": true,
+            "w9_backup_notified_no": true,
+            "user_firstname": "user_firstname",
+            "user_lastname": "user_lastname",
+            "user_email": "test@example.com",
+            "user_phone": "(555) 555-5555",
+            "user_street": "user_street",
+            "user_city": "user_city",
+            "user_state": "Test Value",
+            "user_zip": "90210"
+          },
+          "shown": [
+            "question-container-1",
+            "question-container-2",
+            "question-container-3",
+            "question-container-5",
+            "question-container-8",
+            "question-container-10",
+            "question-container-12",
+            "question-container-13",
+            "question-container-15",
+            "question-container-16",
+            "question-container-17",
+            "question-container-18",
+            "question-container-19",
+            "question-container-21",
+            "question-container-22"
+          ],
+          "markers": true,
+          "logic": "8978:m39c9t"
+        },
+        "bakedAt": "2026-12-01T23:14:35.703Z"
+      }
+    },
+    "bakedAt": "2026-12-01T23:14:35.703Z"
+  }
+}

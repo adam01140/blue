@@ -253,6 +253,8 @@ if (String(process.env.PREVIEW_GATE || '').toLowerCase() === 'off') {
 app.use(express.static(path.join(__dirname, 'public')));
 app.use('/vendor/pdfjs', express.static(path.join(__dirname, 'node_modules', 'pdfjs-dist', 'build')));
 app.use('/vendor/pdfjs-legacy', express.static(path.join(__dirname, 'node_modules', 'pdfjs-dist', 'legacy', 'build')));
+// pdf-lib, for "Your Filing Checklist.pdf", made in the browser from the finish screen's checklist (js/my-documents.js).
+app.use('/vendor/pdf-lib', express.static(path.join(__dirname, 'node_modules', 'pdf-lib', 'dist')));
 
 // ────────────────────────────────────────────────────────────
 // Routes

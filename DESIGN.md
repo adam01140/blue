@@ -38,6 +38,22 @@ pipeline with its own markup, CSS and scripts. `sync-layout.js` makes it a page 
   the page head, left-aligned questions in one column with dividers, labelled fields, cards for
   choices, Back (secondary) and Next (primary, green Finish at the end), and the finish screen.
   It also undoes the generator's styles for bare `header`, `nav`, `section` and `footer`.
+- **The back arrow beside "N% complete"** goes one step back; on the first step (0%) it leaves the form
+  like the page head's Back, to the page the person came from (owner, December 1, 2026).
+- **The finish screen** is one column, the same signed in or out (`js/my-documents.js`; owner, December 1,
+  2026): the heading; Preview my forms over Download my forms, both solid (greyed while a copy saves); one
+  My Forms card (signed out: "Sign in or create an account today" and Continue, to the account page and then
+  My Forms, where the form shows at once and saves itself, `forms.js fsPendingSave`; saving; saved, with Open
+  My Forms; a problem, with Try again); "Your filing checklist"; Back and Start over side by side.
+- **Your filing checklist** comes from the interview's guide (`data/checklists.json`, built from
+  `data/guides/`), each step kept or left out by the forms the packet has; the same steps are the packet's
+  last document, "Your Filing Checklist.pdf" (made in the browser with pdf-lib, `/vendor/pdf-lib`), in
+  Download, Preview and My Forms. An interview without a guide keeps its form's own checklist.
+- **A packet's documents** are one list wherever they show (`js/fs-preview.js`: the finish screen's Preview,
+  My Forms' Preview all, a card's Includes): headed by the form number and name, main forms first, then
+  attachments and added forms ("Goes with FW-001"), then other files, each with a picture of its first page
+  and its page count; pressing one shows its pages, "All forms" goes back. Change it there and it changes
+  everywhere.
 - **`js/interview.js`**: a progress row ("40% complete" and a bar) in place of the generator's
   form-number stepper; labels over each box of a several-box answer (an address), with the
   placeholder hidden and a dropdown's prompt reading "Choose one" so nothing is said twice; a press
@@ -131,9 +147,9 @@ not the page.
 
 **A new category:** add an object with `id`, `page` (its file in `Pages/`), `name`, `menu` (the
 one-line menu text), `title`, `intro`, `summary`, `image` (a photo in `Images/photos/`), `imageAlt`,
-`color` (blue, green, purple, teal, rose, indigo, amber, orange, brown or slate), `icon` (a symbol in
-`partials/header.html`), optional `prepare` (what to have ready), `note`, `free`, `safety` (a safety
-notice first and a Quick exit button) and `listed: false` to keep it off the menus.
+`color` (blue, green, purple, teal, rose, indigo, amber, orange, brown, slate or sky), `icon` (a symbol in
+`partials/header.html`), optional `prepare` (what to have ready), `note`, `free`, `safety` (a Quick exit
+button; the "Your safety comes first" notice was taken off at the owner's request, December 1, 2026) and `listed: false` to keep it off the menus.
 
 **A card that asks first** (since December 1, 2026; `business/FINDING-FORMS-PLAN.md`): one card stands
 for several interviews, and its Start opens a page of plain questions that leads to one of them. The first
@@ -159,10 +175,46 @@ was "Ask the court to waive its fees" (FW-001, FW-002, FW-001-GC); thirteen are 
    by `scripts/check-chooser-quotes.js`) and `node tests/ask-first.test.js` (in tools/: every card in the
    data, every route, in real Chrome; `ONLY=<id>` for one).
 
-Each live card carries `data-forms`, the interviews it stands for (`[{folder, code}]`). `js/approvals.js`
-reads it, not the card's links (the codes under "Includes" link into `/Forms/` too): approvers see one badge
-on a form's own card, and on a card that asks first one badge per interview behind it, above its buttons,
-each opening that interview's approvals.
+Each live card carries `data-forms`, the interviews it stands for (`[{folder, code}]`; behind a card that
+asks first, also each one's `title`, `about`, `includes` and `url`). `js/approvals.js` reads it, not the card's
+links (the codes under "Includes" link into `/Forms/` too). Approvers see one badge in every live card's corner
+(owner, December 1, 2026): on a card that asks first it is stacked and shows the least-approved interview, and
+its menu, "Approvals, one per interview", lists each interview (form number, count; every row starts closed).
+Pressing a row shows its chain; its "i" says what that interview is, with a link that opens it. Approve is a
+centered button; your own approval has a red, centered "Revoke Approval". An approver is a developer: only
+they see "View Form Packet Details" (`html.fs-developer`, set by `js/approvals.js`).
+
+**Start and the intro page** (owner, December 1, 2026): every live card's button says "Start" and opens the
+card's intro page, `Pages/start-<card id>.html`, built from `data/guides/<card id>.json`. Its Ready opens
+the questions (the interview, or a card's questions that ask first); its Back returns to the page the person
+came from (`js/intro.js`).
+
+Every intro page is the one standard template, `"format": 4` (`introPage4` in `build-catalog.js`; owner,
+December 1, 2026: "is this a format we can really standardize on ... we need to build this with scalability in
+mind", approved on the living trust's page and then applied to all). It is written for someone a friend sent
+the link to, with no legal knowledge: what the thing is and why someone would want it come first, then how the
+real process works (the court's or agency's steps, not FormStar's), then what they'll have and do after. The
+slots, always in this order, each left out when empty:
+
+- the Ready box first, so someone who knows what they want needn't scroll ("Ready to ...?": how long, what it
+  costs, who it's for, what to have ready, Back and Ready), and Back and Ready again at the end;
+- `what` (90 words at most, optionally a picture), `why` (optional: one with/without picture, only where it
+  truly helps), `fit` (it fits if / it may not fit if, with the card to use instead), `how` (3 to 5 steps
+  across; titles fit on one line, 25 characters at most), `papers` (what they'll get), `after` (up to 8 steps,
+  from the guide's own checklist), `faq` (closed until opened: words explained, what if I miss a deadline);
+- the official pages it is based on.
+
+`node scripts/check-guides.js` holds every slot to its length and plain words; the page is 64rem wide so the
+step titles fit on one line at every width. The full schema, with each block type (`p`, `list`, `steps`,
+`terms`, `compare`, `flow`, `example`, `cards`), is `living-trust.json` read beside `introPage4` and
+`introBlock`. Formats 1 to 3 still build, for history; no card uses them. A new card needs its guide: `node scripts/check-guides.js` holds every guide to
+the rules (the shape, plain words, official sources, a step's `if.anyForms` naming forms its packet has) and
+fails on any live card without one. `tools/tests/intro-pages.test.js` checks every card, every intro page (a
+phone too) and the way through.
+
+**Plain words** (owner's rule, December 1, 2026): everything a person reads, in short sentences, one step at a
+time, a legal term explained the first time ("serve: give a copy to the other side, by someone else, not you"),
+a form named by what it is with its number after. Court documents keep their own wording.
 
 On the page, one question shows at a time. The first question's Back goes to the page of this site the
 person came from (else the card's category page), like an interview's Back. A later question's Back, and the
@@ -180,10 +232,35 @@ card's other forms, in the order the card lists them. Without scripts, or with a
 opens the PDF in a new tab. On a safety page the preview carries its own Quick exit, and the page's own sits
 above every other dialog.
 
+**Blank forms to serve** (owner, December 1, 2026: "Fix this and do an audit to make sure we didn't miss
+anything else"): the court's own blank forms and information sheets a packet's papers go out with, such as
+the blank DV-120 and the DV-120-INFO a DV-100 request is served with, or the POS-030 the person who serves fills
+in. They live in one list, `data/packet-extras.json` (by interview folder): code, title, file in
+`/blank-forms/`, kind (`serve-blank`, `serve-info`, `for-server`), the note the person reads, the official page
+and words that call for it, and an optional `if.anyForms` (served only when the packet made one of those
+forms). From that list: the download adds each after the filled forms, named "<code> <title> - blank copy to
+serve" (or "- serve with your papers", "- for the person who serves"), before Your Filing Checklist.pdf; the
+document list shows them under "Blank forms to serve"; packet details list them; and the card's "Includes"
+ends "plus blank DV-120 to serve, with DV-120-INFO" (`extrasText` in `build-catalog.js`). To add one: download
+the court's PDF into `public/blank-forms/`, add the entry, run `node scripts/build-catalog.js`, then
+`node scripts/check-extras.js` (the kind, note, official source, that the PDF carries its code, the `if` codes,
+and that every card names its own) and `node tools/tests/packet-extras.test.js --site <folder>` (a real
+download and preview).
+
 Card copy says what a form is for and who uses it, never which form someone should choose
 (California's Legal Document Assistant rules; see business/PLAN.md section 3). A card that asks first
 keeps this: the person answers facts, and the page shows the form those facts lead to in the official
 form's own words, or the forms side by side when the law leaves the choice.
+
+## The screenshot audit
+
+Owner's rule, December 1, 2026: "everything you implement should have a strict css UI/UX screenshot audit."
+Every state of what changed (empty, busy, done, error, signed in and out, open and closed, one item and many)
+at a desktop, a tablet and a phone: `node tests/ui-audit.js [words]` (in tools/) saves the pictures and a sheet
+per state with the three side by side, and runs the layout checks of `tests/ui-check.js` (sideways scroll,
+things sticking out, overlaps, ragged button wraps, clipped words, touch targets under 40 px on a phone). Add
+each new state to it, look at every sheet, and fix what's off before calling it done. A control laid over its
+row on purpose carries `data-ui-overlay`; one kept small with a larger place to press, `data-ui-small`.
 
 ## Photos
 

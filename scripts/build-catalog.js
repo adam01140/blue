@@ -12,6 +12,13 @@
  *                                  blank PDFs in public/Forms/<folder>/, the flowchart at
  *                                  /flowchart/<project> (server.js sends it on to the tools server)
  *
+ *   Pages/start-<card id>.html      a card's intro page (data/guides/<card id>.json): what it does, who it
+ *                                  fits, how the process works, what to have ready, time and cost; its
+ *                                  Ready opens the questions. Every live card's Start opens it (owner's
+ *                                  request, December 1, 2026). Rules: scripts/check-guides.js.
+ *   data/checklists.json           each interview's filing checklist (the same guides), by folder, for the
+ *                                  finish screen and "Your Filing Checklist.pdf" (js/my-documents.js)
+ *
  * then runs sync-layout.js so every page has the new header and footer.
  *
  *   node scripts/build-catalog.js
@@ -32,6 +39,11 @@ const cats = catalog.categories;
 // forms. Those forms ("shownIn": the card's id) stay their own interviews, unchanged, with their own
 // catalog entries (the interview's page head, My Forms, packet details), but get no card of their own.
 const choosers = JSON.parse(fs.readFileSync(path.join(PUBLIC, 'data', 'choosers.json'), 'utf8'));
+// Each card's guide (data/guides/<card id>.json): its intro page and its interviews' filing checklists.
+const GUIDES_DIR = path.join(PUBLIC, 'data', 'guides');
+const guides = {};
+if (fs.existsSync(GUIDES_DIR)) fs.readdirSync(GUIDES_DIR).filter((f) => f.endsWith('.json')).forEach((f) => { guides[f.replace(/\.json$/, '')] = JSON.parse(fs.readFileSync(path.join(GUIDES_DIR, f), 'utf8')); });
+const introHref = (form) => `/Pages/start-${form.id}.html`;
 const shown = (cat) => cat.forms.filter((f) => !f.shownIn);
 
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -84,12 +96,21 @@ ${liveCats.map(menuItem).join('\n').replace(/^/gm, '    ')}
 // "Go to My Forms" leads the menu: the filer's own page comes before the kinds of forms (owner's
 // request, November 25, 2026).
 const myFormsLink = `<a class="fs-menu__all" href="/Pages/forms.html"><span>Go to My Forms</span>${icon('i-arrow')}</a>`;
+// Under it, a search: type a form's name or number, pick one, and go there (owner's request, December 1, 2026;
+// js/site.js "Form search", from data/search.json, written below).
+const formSearch = (k) => `<div class="fs-menu-search" data-fs-form-search>
+    <label class="fs-visually-hidden" for="fs-form-search-${k}">Search forms</label>
+    <div class="fs-menu-search__box">${icon('i-search')}<input id="fs-form-search-${k}" type="search" placeholder="Search forms by name or number" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="fs-form-search-${k}-list"></div>
+    <ul class="fs-menu-search__list" id="fs-form-search-${k}-list" role="listbox" aria-label="Forms" hidden></ul>
+  </div>`;
 const desktopMenu = `<div class="fs-menu fs-menu--mega" id="fs-forms-menu">
   ${myFormsLink}
+  ${formSearch('menu')}
   ${desktopCols}
 </div>`;
 const mobileMenu = `<div class="fs-mobile__group">
   ${myFormsLink}
+  ${formSearch('mobile')}
   <p class="fs-mobile__label">${soonCats.length ? 'Available now' : 'Forms'}</p>
 ${liveCats.map(menuItem).join('\n').replace(/^/gm, '  ')}${soonCats.length ? `
   <p class="fs-mobile__label">Coming soon</p>
@@ -150,6 +171,9 @@ function pageValue(html, name) {
 // "(child 2)", "(children 4 and 5)", "- witness 2": which copy, not which form.
 const COPY_NOTE = /\s*(?:\((?:your name|child(?:ren)?\b|more children|witness\b)[^)]*\)|-\s*witness\s*\d+)\s*$/i;
 const MC025 = { code: 'MC-025', title: 'Attachment (for more space)', file: '/blank-forms/mc025.pdf', pages: 1 };
+// Blank forms and information sheets a packet's papers are served or handed over with (data/packet-extras.json,
+// owner's request, December 1, 2026): in its packet details and Includes links too, marked by their kind.
+const EXTRAS = JSON.parse(fs.readFileSync(path.join(PUBLIC, 'data', 'packet-extras.json'), 'utf8'));
 function packetOf(form) {
   const folder = folderOf(form);
   const dir = path.join(FORMS_DIR, folder);
@@ -172,6 +196,8 @@ function packetOf(form) {
     if (fs.existsSync(path.join(dir, pdf))) forms.push({ code: form.code, title: form.title, file: `/Forms/${folder}/${pdf}`, pages: null });
   });
   if ((form.includes || []).some((t) => /\bMC-025\b/.test(t)) && !seen.has('MC-025')) forms.push(MC025);
+  // A blank copy to serve is its own document, even when the packet fills the same form (the DV packet's FL-150).
+  (EXTRAS[folder] || []).forEach((x) => { forms.push({ code: x.code, title: x.title + ' (blank copy)', file: x.file, pages: null, kind: x.kind }); });
   return { code: form.code, title: form.title, flowchart: site.projectId ? `/flowchart/${encodeURIComponent(site.projectId)}` : '', forms };
 }
 const packets = {};
@@ -230,6 +256,28 @@ function linkCodes(text, pk) {
   }
   return out + esc(text.slice(last));
 }
+// The blank forms a card's packet now carries (data/packet-extras.json), said under "Includes" from that one list,
+// so the card never needs its own copy of them: "blank DV-120 and DV-120-INFO to serve", "POS-030 for the person
+// who serves", and those that depend on the answers after "as your answers need".
+function extrasText(form, pk) {
+  const list = [];
+  (form.chooser ? membersOf(form) : [form]).map(folderOf).filter(Boolean)
+    .forEach((f) => (EXTRAS[f] || []).forEach((x) => { if (!list.some((y) => y.code === x.code)) list.push(x); }));
+  if (!list.length) return '';
+  // Each code links to its blank copy, not to a filled form of the same number.
+  const blanks = { forms: list.map((x) => ({ code: x.code, title: x.title + ' (blank copy)', file: x.file })) };
+  const and = (xs) => xs.length < 2 ? xs.join('') : xs.slice(0, -1).join(', ') + ' and ' + xs[xs.length - 1];
+  // A blank form is "blank"; an information sheet (DV-120-INFO) goes with it; a proof of service is for the server.
+  const say = (xs, tail) => {
+    const codes = (kind) => xs.filter((x) => x.kind === kind).map((x) => x.code);
+    const blank = codes('serve-blank'), info = codes('serve-info'), server = codes('for-server');
+    const serve = [blank.length ? 'blank ' + and(blank) + ' to serve' : '', info.length ? (blank.length ? 'with ' + and(info) : and(info) + ' to serve with your papers') : ''].filter(Boolean);
+    return [serve.length ? serve.join(', ') + (tail && serve.length > 1 ? ',' : '') + tail : '', server.length ? and(server) + ' for the person who serves' + tail : ''].filter(Boolean).join(', ');
+  };
+  const always = list.filter((x) => !x.if);
+  const maybe = list.filter((x) => x.if);
+  return [always.length ? say(always, '') : '', maybe.length ? say(maybe, ' if your answers call for them') : ''].filter(Boolean).map((t, k) => (k ? '' : 'plus ') + linkCodes(t, blanks)).join(', ');
+}
 function formCard(form, cat) {
   const live = form.status === 'live' && !!form.url;
   const free = isFree(form, cat);
@@ -242,17 +290,22 @@ function formCard(form, cat) {
   // card's packet is a link to it, which js/packet-details.js opens in the preview, with arrows to the
   // card's other forms (owner's request, December 1, 2026).
   const pk = live ? packets[packetKey(form)] : null;
-  const includes = form.includes ? `\n  <p class="fs-form-card__includes"><strong>Includes</strong> ${form.includes.map((c) => linkCodes(c, pk)).join(', ')}</p>` : '';
+  const extra = live ? extrasText(form, pk) : '';
+  const includes = form.includes ? `\n  <p class="fs-form-card__includes"><strong>Includes</strong> ${form.includes.map((c) => linkCodes(c, pk)).concat(extra ? [extra] : []).join(', ')}</p>` : '';
   const details = live && packets[packetKey(form)]
     ? `<button class="fs-btn fs-btn--secondary fs-btn--block fs-packet-btn" type="button" data-packet="${esc(packetKey(form))}">View Form Packet Details</button>\n    `
     : '';
-  // A card that asks first starts with its questions, not one form: "Start", not "Start FW-001".
+  // "Start", on every card (owner's request, December 1, 2026: not "Start FS-RLT"), to the card's intro page,
+  // whose Ready opens the questions (or a card that asks first, its questions).
   const foot = live
-    ? `${details}<a class="fs-btn fs-btn--block" href="${esc(form.url)}">Start${form.chooser ? '' : ` ${esc(form.code)}`} ${icon('i-arrow')}</a>`
+    ? `${details}<a class="fs-btn fs-btn--block" href="${esc(guides[form.id] ? introHref(form) : form.url)}">Start ${icon('i-arrow')}</a>`
     : `<p class="fs-form-card__soon">${icon('i-clock')}Coming soon</p>`;
   // The interviews the card stands for, for js/approvals.js (its links can't say: the form numbers under
   // "Includes" link into /Forms/ too). A card that asks first stands for each interview behind it.
-  const stands = !live ? [] : (form.chooser ? membersOf(form) : [form]).map((m, i, all) => ({ folder: folderOf(m), code: m.code, name: all.filter((x) => x.code === m.code).length > 1 ? m.title : undefined })).filter((x) => x.folder);
+  // Behind a card that asks first, each also says what it is, for the approvals menu's "i" (owner's
+  // request, December 1, 2026): its title, summary, forms and address.
+  const stands = !live ? [] : (form.chooser ? membersOf(form) : [form]).map((m, i, all) => Object.assign({ folder: folderOf(m), code: m.code, name: all.filter((x) => x.code === m.code).length > 1 ? m.title : undefined },
+    form.chooser ? { title: m.title, about: m.summary, includes: Array.isArray(m.includes) ? m.includes.join(', ') : (m.includes || undefined), url: m.url } : {})).filter((x) => x.folder);
   const dataForms = stands.length ? ` data-forms="${esc(JSON.stringify(stands))}"` : '';
   return `<li class="fs-form-card fs-accent-${cat.color}${live ? '' : ' is-soon'}" data-category="${cat.id}"${dataForms}>
   <div class="fs-form-card__head"><span class="fs-icon-tile fs-icon-tile--accent">${icon(cat.icon)}</span><span class="fs-form-card__code">${esc(form.code)}</span><span class="fs-form-card__pills">${pills}</span></div>
@@ -281,9 +334,9 @@ function categoryPage(cat) {
       ? `<ul class="fs-form-grid">\n${shown(cat).map((f) => formCard(f, cat)).join('\n')}\n</ul>`
       : `<div class="fs-empty"><p><strong>These forms are on the way.</strong></p><p>In the meantime, see the forms you can start today.</p><a class="fs-btn fs-mt-4" href="/Pages/forms.html">Browse forms</a></div>`;
   const notes = [cat.safety ? null : cat.note, SELF_HELP].filter(Boolean).map((n) => `<div class="fs-notice fs-mt-4">${icon('i-info')}<div>${n}</div></div>`).join('\n');
-  // Safety pages (domestic violence): the safety line comes first, and a quick-exit button leaves the site at once.
-  const calls = (cat.calls || []).map((c) => `<a class="fs-btn fs-btn--sm ${c.urgent ? 'fs-btn--urgent' : 'fs-btn--secondary'}" href="tel:${esc(c.tel)}">${esc(c.label)}</a>`).join('');
-  const safetyNote = cat.safety && cat.note ? `<div class="fs-notice fs-notice--warn fs-mb-8" role="note">${icon('i-shield')}<div><strong>Your safety comes first.</strong> ${cat.note}${calls ? `<div class="fs-notice__actions">${calls}</div>` : ''}</div></div>\n` : '';
+  // Safety pages (domestic violence): a quick-exit button leaves the site at once. The "Your safety comes first"
+  // notice with its call buttons was taken off at the owner's request (December 1, 2026).
+  const safetyNote = '';
   const quickExit = cat.safety ? QUICK_EXIT : '';
   const prepare = cat.prepare ? `
     <section class="fs-section fs-section--white" aria-labelledby="ready-title">
@@ -505,6 +558,373 @@ Object.entries(choosers).filter(([k]) => !k.startsWith('_')).forEach(([id, ch]) 
   const before = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
   if (before !== synced()) { fs.writeFileSync(file + '.tmp', html); fs.renameSync(file + '.tmp', file); console.log(`built: ${rel}`); }
 });
+
+/* ---- Intro pages: what a packet does and how the process goes, before its questions --------- */
+// Owner's request, December 1, 2026: Start "takes them to a page which explains what the process is and how
+// it works and what the user can expect ... confirm that we are on the same page so they don't start
+// something without knowing what's going on. At the bottom of the page will be a Ready button which will
+// lead them into the questions." Words: data/guides/<card id>.json (plain language, official sources;
+// scripts/check-guides.js). Back (js/intro.js) returns to the page the person came from.
+const FEE_CARD = 'fee-waivers-ask';
+function introPage(card, cat, g) {
+  const i = g.intro;
+  const byId = (id) => allForms.find((f) => f.id === id);
+  const not = (i.notForYou || []).map((n) => { const c = n.card && byId(n.card); const live = c && c.status === 'live' && c.url && !c.shownIn;
+    return `<li><span>${esc(n.text)}</span>${live ? ` <a href="${esc(guides[c.id] ? introHref(c) : c.url)}">${esc(c.title)} ${icon('i-arrow')}</a>` : ''}</li>`; }).join('\n');
+  const fee = card.id !== FEE_CARD && /fee waiver|waive/i.test(i.cost) && byId(FEE_CARD) ? ` <a href="${introHref(byId(FEE_CARD))}">Ask the court to waive its fees</a>.` : '';
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>${esc(i.title)} | FormStar</title>
+    <meta name="description" content="${esc(i.lead)}">
+    <meta property="og:title" content="${esc(i.title)} | FormStar">
+    <!-- fs:head -->
+    <!-- /fs:head -->
+</head>
+<body class="fs" data-page="forms">
+    <!-- generated by scripts/build-catalog.js from data/guides/${esc(card.id)}.json and data/catalog.json: edit those, not this page -->
+    <!-- fs:header -->
+    <!-- /fs:header -->
+
+    <main id="main">
+    <section class="fs-page-head fs-page-head--intro fs-accent-${cat.color}">
+      <div class="fs-container">
+        <ol class="fs-crumbs"><li><a href="/index.html">Home</a></li><li><a href="/Pages/forms.html">Forms</a></li><li><a href="${pageHref(cat)}">${esc(cat.name)}</a></li><li aria-current="page">${esc(card.code)}</li></ol>
+        <span class="fs-eyebrow">${esc(card.code)}</span>
+        <h1>${esc(i.title)}</h1>
+        <p>${esc(i.lead)}</p>
+      </div>
+    </section>
+
+    <section class="fs-section fs-section--tight">
+      <div class="fs-container fs-intro">
+        <div class="fs-card fs-intro__card">
+          <div class="fs-intro__fit">
+            <section aria-labelledby="intro-fit"><h2 id="intro-fit">This is for you if</h2>
+              <ul class="fs-checklist">${i.forYou.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></section>
+${not ? `            <section aria-labelledby="intro-not" class="fs-intro__not"><h2 id="intro-not">It’s not the right one if</h2>
+              <ul>${not}</ul></section>` : ''}
+          </div>
+          <section class="fs-intro__how" aria-labelledby="intro-how"><h2 id="intro-how">How it works</h2>
+            <ol class="fs-intro__steps">${i.steps.map((st, k) => `<li><span class="fs-intro__n" aria-hidden="true">${k + 1}</span><div><h3>${esc(st.title)}</h3><p>${esc(st.text)}</p></div></li>`).join('')}</ol></section>
+          <section class="fs-intro__ready" aria-labelledby="intro-have"><h2 id="intro-have">Have these ready</h2>
+            <ul class="fs-checklist">${i.have.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></section>
+          <dl class="fs-intro__facts">
+            <div><dt>${icon('i-clock')}How long</dt><dd>${esc(i.time)}</dd></div>
+            <div><dt>${icon('i-tag')}What it costs</dt><dd>${esc(i.cost)}${fee}</dd></div>
+          </dl>
+          <div class="fs-intro__actions">
+            <a class="fs-btn fs-btn--secondary fs-intro__back" href="${pageHref(cat)}" data-leave>${icon('i-arrow', 'fs-intro__backicon')}Back</a>
+            <a class="fs-btn fs-intro__go" href="${esc(card.url)}">Ready ${icon('i-arrow')}</a>
+          </div>
+        </div>
+        <p class="fs-intro__sources">Based on ${i.sources.map((x) => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>`).join(', ')}. ${SELF_HELP_SHORT}</p>
+      </div>
+    </section>
+    </main>${cat.safety ? QUICK_EXIT : ''}
+
+    <!-- fs:footer -->
+    <!-- /fs:footer -->
+    <!-- fs:scripts -->
+    <!-- /fs:scripts -->
+    <script src="/js/intro.js" defer></script>
+</body>
+</html>
+`;
+}
+// The second format (owner, December 1, 2026, on the living trust's page: "the main goal of this page is to identify
+// what the FS-RLT is for, how it works, and what to expect once you have your paperwork filled out. by how it works
+// i dont mean how formstar works. i mean how does the process of getting a revocable living trust work ... imagine
+// a friend sends me this link"): what it is and does, how the real process goes, the papers you'll get, what to do
+// with them, then one line on who it's for. A guide with "format": 2 gets it; the others keep the first until the
+// owner approves this one for all.
+// Words, escaped, with each form number kept on one line ("BOE-502-A", never "BOE-" / "502-A").
+const keepCodes = (t) => esc(t).replace(/\b([A-Z]{2,6}-[A-Z0-9]+(?:-[A-Z0-9]+)*(?:\([A-Z0-9-]+\))?)/g, '<span class="fs-nowrap">$1</span>');
+function introPage2(card, cat, g) {
+  const i = g.intro;
+  const h = Object.assign({ benefits: 'What it does', process: 'How it works', papers: 'What you’ll get', after: 'Once your papers are ready' }, i.headings || {});
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>${esc(i.title)} | FormStar</title>
+    <meta name="description" content="${esc(i.lead)}">
+    <meta property="og:title" content="${esc(i.title)} | FormStar">
+    <!-- fs:head -->
+    <!-- /fs:head -->
+</head>
+<body class="fs" data-page="forms">
+    <!-- generated by scripts/build-catalog.js from data/guides/${esc(card.id)}.json and data/catalog.json: edit those, not this page -->
+    <!-- fs:header -->
+    <!-- /fs:header -->
+
+    <main id="main">
+    <section class="fs-page-head fs-page-head--intro fs-page-head--intro2 fs-accent-${cat.color}">
+      <div class="fs-container">
+        <ol class="fs-crumbs"><li><a href="/index.html">Home</a></li><li><a href="/Pages/forms.html">Forms</a></li><li><a href="${pageHref(cat)}">${esc(cat.name)}</a></li><li aria-current="page">${esc(card.code)}</li></ol>
+        <span class="fs-eyebrow">${esc(card.code)}</span>
+        <h1>${esc(i.title)}</h1>
+        <p>${keepCodes(i.lead)}</p>
+      </div>
+    </section>
+
+    <section class="fs-section fs-section--tight">
+      <div class="fs-container fs-intro fs-intro--2 fs-accent-${cat.color}">
+        <section class="fs-intro2__does" aria-labelledby="intro-does">
+          <h2 id="intro-does">${esc(h.benefits)}</h2>
+          <ul class="fs-intro2__benefits">${i.benefits.map((b) => `<li class="fs-card"><span class="fs-intro2__tick">${icon('i-check')}</span><h3>${esc(b.title)}</h3><p>${keepCodes(b.text)}</p></li>`).join('')}</ul>
+        </section>
+        <div class="fs-card fs-intro__card fs-intro2__card">
+          <section aria-labelledby="intro-how"><h2 id="intro-how">${esc(h.process)}</h2>
+            <ol class="fs-intro2__flow">${i.process.map((st, k) => `<li><span class="fs-intro__n" aria-hidden="true">${k + 1}</span><h3>${esc(st.title)}</h3><p>${keepCodes(st.text)}</p></li>`).join('')}</ol></section>
+          <section aria-labelledby="intro-papers"><h2 id="intro-papers">${esc(h.papers)}</h2>
+            <ul class="fs-intro2__papers">${i.papers.map((pp) => `<li><span class="fs-intro2__doc">${icon('i-file')}</span><div><h3>${esc(pp.name)}</h3><p>${keepCodes(pp.text)}</p></div></li>`).join('')}</ul></section>
+          <section aria-labelledby="intro-after"><h2 id="intro-after">${esc(h.after)}</h2>
+            <ol class="fs-intro2__after">${i.after.map((st) => `<li><h3>${esc(st.title)}</h3><p>${keepCodes(st.text)}</p></li>`).join('')}</ol></section>
+          <dl class="fs-intro__facts">
+            <div><dt>${icon('i-clock')}How long</dt><dd>${keepCodes(i.time)}</dd></div>
+            <div><dt>${icon('i-tag')}What it costs</dt><dd>${keepCodes(i.cost)}</dd></div>
+          </dl>
+          <p class="fs-intro2__fit">${icon('i-info')}<span>${keepCodes(i.fit)}</span></p>
+          <div class="fs-intro__actions">
+            <a class="fs-btn fs-btn--secondary fs-intro__back" href="${pageHref(cat)}" data-leave>${icon('i-arrow', 'fs-intro__backicon')}Back</a>
+            <a class="fs-btn fs-intro__go" href="${esc(card.url)}">Ready ${icon('i-arrow')}</a>
+          </div>
+        </div>
+        <p class="fs-intro__sources">Based on ${i.sources.map((x) => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>`).join(', ')}. ${SELF_HELP_SHORT}</p>
+      </div>
+    </section>
+    </main>${cat.safety ? QUICK_EXIT : ''}
+
+    <!-- fs:footer -->
+    <!-- /fs:footer -->
+    <!-- fs:scripts -->
+    <!-- /fs:scripts -->
+    <script src="/js/intro.js" defer></script>
+</body>
+</html>
+`;
+}
+// The third format (owner, December 1, 2026, on the living trust's page: "it explains how to create a living trust
+// before it adequately explains why someone would want one ... Someone should be able to arrive at this page with
+// absolutely zero legal knowledge and leave understanding what problem a living trust solves ... i like images like
+// these two"): the page is the questions an ordinary person has, each answered in its own card, with diagrams
+// (with and without, a container, an example, a comparison) where a picture explains it best. Its blocks:
+// p, container, cards, flow, example, compare, two, list, terms, papers, steps. "On this page" leads to each.
+function introBlock(b) {
+  const tone = (t) => (t ? ` is-${t}` : '');
+  switch (b.type) {
+    case 'p': return `<p class="fs-intro3__p">${keepCodes(b.text)}</p>`;
+    case 'container': return `<figure class="fs-intro3__box"><div class="fs-intro3__boxin"><p class="fs-intro3__boxtitle">${icon('i-shield')}${esc(b.title)}</p>
+      <ul class="fs-intro3__boxitems">${b.items.map((x) => `<li><span class="fs-intro3__ico">${icon(x.icon)}</span>${esc(x.label)}</li>`).join('')}</ul></div>
+      <figcaption><span><b>Now</b>${esc(b.now)}</span><span><b>Later</b>${esc(b.later)}</span></figcaption></figure>`;
+    case 'cards': return `${b.title ? `<p class="fs-intro3__label">${esc(b.title)}</p>` : ''}<ul class="fs-intro3__cards">${b.items.map((x) => `<li><h3>${esc(x.title)}</h3><p>${keepCodes(x.text)}</p></li>`).join('')}</ul>`;
+    case 'flow': return `<figure class="fs-intro3__flow"><div class="fs-intro3__flowcols">${b.columns.map((c) => `<div class="fs-intro3__flowcol"><p class="fs-intro3__flowtitle">${esc(c.title)}</p><ol>${c.steps.map((st, k) => `${k ? `<li class="fs-intro3__arrow" aria-hidden="true">${icon('i-arrow')}</li>` : ''}<li class="fs-intro3__node${tone(st.tone)}${st.small ? ' is-small' : ''}">${st.icon ? `<span class="fs-intro3__nodeico">${icon(st.icon)}</span>` : ''}<span class="fs-intro3__nodelabel">${esc(st.label)}</span>${st.items ? `<span class="fs-intro3__nodeitems" aria-hidden="true">${st.items.map((i) => icon(i)).join('')}</span>` : ''}${st.note ? `<span class="fs-intro3__nodenote">${esc(st.note)}</span>` : ''}</li>`).join('')}</ol></div>`).join('')}</div>${b.foot ? `<figcaption>${keepCodes(b.foot)}</figcaption>` : ''}</figure>`;
+    case 'example': return `<div class="fs-intro3__example"><p class="fs-intro3__p">${esc(b.who)}</p><ul class="fs-intro3__assets">${b.assets.map((a) => `<li><span class="fs-intro3__ico">${icon(a.icon)}</span><span><b>${esc(a.value)}</b>${esc(a.label)}</span></li>`).join('')}</ul>
+      <div class="fs-intro3__outcomes">${b.outcomes.map((o) => `<div class="fs-intro3__outcome${tone(o.tone)}"><h3>${icon(o.tone === 'good' ? 'i-check' : 'i-landmark')}${esc(o.title)}</h3><p>${esc(o.text)}</p></div>`).join('')}</div>${b.foot ? `<p class="fs-intro3__foot">${esc(b.foot)}</p>` : ''}</div>`;
+    case 'compare': {
+      // "mark": a column number (1 or 2) to tint as this page's own subject (the living trust beside a will). None by
+      // default: a side-by-side of two choices tints neither, so the page never seems to pick one.
+      const cell = (v) => { const [k, note] = String(v).split('|'); if (k === 'yes') return `<span class="fs-intro3__yes">${icon('i-check')}Yes</span>${note ? `<small>${esc(note)}</small>` : ''}`; if (k === 'no') return `<span class="fs-intro3__no">${icon('i-close')}No</span>`; return esc(v); };
+      return `<div class="fs-intro3__tablewrap"><table class="fs-intro3__compare"><thead><tr>${b.head.map((h, k) => k ? `<th scope="col"${b.mark === k ? ' class="is-mark"' : ''}>${esc(h)}</th>` : '<td></td>').join('')}</tr></thead><tbody>${b.rows.map((r) => `<tr><th scope="row">${esc(r[0])}</th>${r.slice(1).map((c) => `<td>${cell(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${b.note ? `<p class="fs-intro3__foot">${keepCodes(b.note)}</p>` : ''}`;
+    }
+    case 'two': return `<div class="fs-intro3__two">${b.columns.map((c) => `<div class="fs-intro3__col${tone(c.tone)}"><h3>${esc(c.title)}</h3><ul>${c.items.map((x) => `<li>${icon(c.tone === 'good' ? 'i-check' : 'i-arrow')}<span>${keepCodes(x)}</span></li>`).join('')}</ul></div>`).join('')}</div>`;
+    case 'list': return `<ul class="fs-intro3__list${tone(b.tone)}">${b.items.map((x) => `<li>${icon(b.tone === 'muted' ? 'i-info' : 'i-check')}<span>${keepCodes(x)}</span></li>`).join('')}</ul>`;
+    case 'terms': return `<dl class="fs-intro3__terms">${b.items.map((x) => `<div><dt>${esc(x.term)}${x.also ? ` <small>${esc(x.also)}</small>` : ''}</dt><dd>${keepCodes(x.means)}</dd></div>`).join('')}</dl>`;
+    case 'papers': return `<ul class="fs-intro3__papers">${b.items.map((x) => `<li><span class="fs-intro3__ico">${icon('i-file')}</span><div><h3>${esc(x.name)}</h3><p>${keepCodes(x.text)}</p></div></li>`).join('')}</ul>${b.note ? `<p class="fs-intro3__foot">${keepCodes(b.note)}</p>` : ''}`;
+    case 'steps': return `<ol class="fs-intro3__steps">${b.items.map((x) => `<li><h3>${esc(x.title)}</h3><p>${keepCodes(x.text)}</p></li>`).join('')}</ol>${b.foot ? `<p class="fs-intro3__foot">${keepCodes(b.foot)}</p>` : ''}`;
+    default: throw new Error('intro block type ' + b.type);
+  }
+}
+function introPage3(card, cat, g) {
+  const i = g.intro;
+  const r = i.ready;
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>${esc(i.title)} | FormStar</title>
+    <meta name="description" content="${esc(i.lead)}">
+    <meta property="og:title" content="${esc(i.title)} | FormStar">
+    <!-- fs:head -->
+    <!-- /fs:head -->
+</head>
+<body class="fs" data-page="forms">
+    <!-- generated by scripts/build-catalog.js from data/guides/${esc(card.id)}.json and data/catalog.json: edit those, not this page -->
+    <!-- fs:header -->
+    <!-- /fs:header -->
+
+    <main id="main">
+    <section class="fs-page-head fs-page-head--intro fs-page-head--intro3 fs-accent-${cat.color}">
+      <div class="fs-container">
+        <ol class="fs-crumbs"><li><a href="/index.html">Home</a></li><li><a href="/Pages/forms.html">Forms</a></li><li><a href="${pageHref(cat)}">${esc(cat.name)}</a></li><li aria-current="page">${esc(card.code)}</li></ol>
+        <span class="fs-eyebrow">${esc(card.code)}</span>
+        <h1>${esc(i.title)}</h1>
+        <p>${keepCodes(i.lead)}</p>
+      </div>
+    </section>
+
+    <section class="fs-section fs-section--tight">
+      <div class="fs-container fs-intro fs-intro3 fs-accent-${cat.color}">
+        <nav class="fs-intro3__toc" aria-label="On this page"><p>On this page</p><ol>${i.sections.map((x) => `<li><a href="#${esc(x.id)}">${esc(x.q)}</a></li>`).join('')}</ol></nav>
+${i.sections.map((x) => `        <section class="fs-card fs-intro3__sec" id="${esc(x.id)}" aria-labelledby="${esc(x.id)}-h"><h2 id="${esc(x.id)}-h">${esc(x.q)}</h2>
+          ${x.blocks.map(introBlock).join('\n          ')}
+        </section>`).join('\n')}
+        <section class="fs-card fs-intro3__ready" aria-labelledby="ready-h"><h2 id="ready-h">${esc(r.title)}</h2>
+          <dl class="fs-intro__facts">
+            <div><dt>${icon('i-clock')}How long</dt><dd>${keepCodes(r.time)}</dd></div>
+            <div><dt>${icon('i-tag')}What it costs</dt><dd>${keepCodes(r.cost)}</dd></div>
+            <div><dt>${icon('i-users')}Who it's for</dt><dd>${keepCodes(r.fit)}</dd></div>
+          </dl>
+          <div class="fs-intro__actions">
+            <a class="fs-btn fs-btn--secondary fs-intro__back" href="${pageHref(cat)}" data-leave>${icon('i-arrow', 'fs-intro__backicon')}Back</a>
+            <a class="fs-btn fs-intro__go" href="${esc(card.url)}">Ready ${icon('i-arrow')}</a>
+          </div>
+        </section>
+        <p class="fs-intro__sources">Based on ${i.sources.map((x) => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>`).join(', ')}. ${SELF_HELP_SHORT}</p>
+      </div>
+    </section>
+    </main>${cat.safety ? QUICK_EXIT : ''}
+
+    <!-- fs:footer -->
+    <!-- /fs:footer -->
+    <!-- fs:scripts -->
+    <!-- /fs:scripts -->
+    <script src="/js/intro.js" defer></script>
+</body>
+</html>
+`;
+}
+// The standard intro page (format 4; owner, December 1, 2026: "is this a format we can really standardize on for
+// all the other form info pages? we need to build this with scalability in mind", and "it feels like theres a lot
+// of content"). The same slots, in the same order, on every card; a slot without content is left out:
+//   what    What it is: a few sentences and a picture (blocks)
+//   why     Why it matters: a with/without picture (blocks; optional)
+//   fit     Is it right for you? { yes: [...], no: [{ text, card }] }
+//   how     How it works: the real process, 3-5 steps across [{ title, text }]
+//   papers  What you'll get [{ name, text }] (+ papersNote)
+//   after   After your papers are ready [{ title, text }] (+ afterNote)
+//   faq     Common questions, each closed until opened [{ q, blocks }]
+//   ready   time, cost, who, have: [...], then Back and Ready
+// headings may rename a slot ("What is a living trust?"). scripts/check-guides.js holds each slot to its length.
+const SLOTS = { what: 'What it is', why: 'Why it matters', fit: 'Is it right for you?', how: 'How it works', papers: 'What you’ll get', after: 'After your papers are ready', faq: 'Common questions' };
+function introPage4(card, cat, g) {
+  const i = g.intro;
+  const h = Object.assign({}, SLOTS, i.headings || {});
+  const byId = (id) => allForms.find((f) => f.id === id);
+  const sec = (id, body, cls = '') => body ? `        <section class="fs-card fs-intro4__sec${cls}" id="${id}" aria-labelledby="${id}-h"><h2 id="${id}-h">${esc(h[id])}</h2>
+          ${body}
+        </section>` : '';
+  const blocks = (list) => (list || []).map(introBlock).join('\n          ');
+  const fit = i.fit ? `<div class="fs-intro3__two"><div class="fs-intro3__col is-good"><h3>It fits if</h3><ul>${i.fit.yes.map((x) => `<li>${icon('i-check')}<span>${keepCodes(x)}</span></li>`).join('')}</ul></div>
+          <div class="fs-intro3__col is-muted"><h3>It may not fit if</h3><ul>${(i.fit.no || []).map((n) => { const c = n.card && byId(n.card); const go = c && c.status === 'live' && c.url && !c.shownIn;
+            return `<li>${icon('i-arrow')}<span>${keepCodes(n.text)}${go ? ` <a href="${esc(guides[c.id] ? introHref(c) : c.url)}">${esc(c.title)}</a>` : ''}</span></li>`; }).join('')}</ul></div></div>` : '';
+  const how = (i.how || []).length ? `<ol class="fs-intro4__how">${i.how.map((st, k) => `<li><span class="fs-intro__n" aria-hidden="true">${k + 1}</span><h3>${esc(st.title)}</h3><p>${keepCodes(st.text)}</p></li>`).join('')}</ol>` : '';
+  const papers = (i.papers || []).length ? introBlock({ type: 'papers', items: i.papers, note: i.papersNote }) : '';
+  const after = (i.after || []).length ? introBlock({ type: 'steps', items: i.after, foot: i.afterNote }) : '';
+  const faq = (i.faq || []).length ? `<div class="fs-intro4__faq">${i.faq.map((f, k) => `<details${k ? '' : ''}><summary><span>${esc(f.q)}</span>${icon('i-chev')}</summary><div class="fs-intro4__ans">${blocks(f.blocks)}</div></details>`).join('')}</div>` : '';
+  const r = i.ready;
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>${esc(i.title)} | FormStar</title>
+    <meta name="description" content="${esc(i.lead)}">
+    <meta property="og:title" content="${esc(i.title)} | FormStar">
+    <!-- fs:head -->
+    <!-- /fs:head -->
+</head>
+<body class="fs" data-page="forms">
+    <!-- generated by scripts/build-catalog.js from data/guides/${esc(card.id)}.json and data/catalog.json: edit those, not this page -->
+    <!-- fs:header -->
+    <!-- /fs:header -->
+
+    <main id="main">
+    <section class="fs-page-head fs-page-head--intro fs-page-head--intro3 fs-page-head--intro4 fs-accent-${cat.color}">
+      <div class="fs-container">
+        <ol class="fs-crumbs"><li><a href="/index.html">Home</a></li><li><a href="/Pages/forms.html">Forms</a></li><li><a href="${pageHref(cat)}">${esc(cat.name)}</a></li><li aria-current="page">${esc(card.code)}</li></ol>
+        <span class="fs-eyebrow">${esc(card.code)}</span>
+        <h1>${esc(i.title)}</h1>
+        <p>${keepCodes(i.lead)}</p>
+      </div>
+    </section>
+
+    <section class="fs-section fs-section--tight">
+      <div class="fs-container fs-intro fs-intro3 fs-intro4 fs-accent-${cat.color}">
+${'' /* The Ready box first (owner, December 1, 2026: "so an experienced user doesn't have to scroll through a bunch of stuff"); Back and Ready again at the end. */}        <section class="fs-card fs-intro3__ready fs-intro4__ready" aria-labelledby="ready-h"><h2 id="ready-h">${esc(r.title)}</h2>
+          <dl class="fs-intro4__facts">
+            <div><dt>${icon('i-clock')}How long</dt><dd>${keepCodes(r.time)}</dd></div>
+            <div><dt>${icon('i-tag')}What it costs</dt><dd>${keepCodes(r.cost)}</dd></div>
+            <div><dt>${icon('i-users')}Who it’s for</dt><dd>${keepCodes(r.who)}</dd></div>
+          </dl>
+          ${(r.have || []).length ? `<div class="fs-intro4__have"><p class="fs-intro3__label">Have these ready</p>${introBlock({ type: 'list', items: r.have })}</div>` : ''}
+          <div class="fs-intro__actions">
+            <a class="fs-btn fs-btn--secondary fs-intro__back" href="${pageHref(cat)}" data-leave>${icon('i-arrow', 'fs-intro__backicon')}Back</a>
+            <a class="fs-btn fs-intro__go" href="${esc(card.url)}">Ready ${icon('i-arrow')}</a>
+          </div>
+        </section>
+${[sec('what', blocks(i.what)), sec('why', blocks(i.why)), sec('fit', fit), sec('how', how), sec('papers', papers), sec('after', after), sec('faq', faq, ' fs-intro4__faqsec')].filter(Boolean).join('\n')}
+        <div class="fs-intro4__end"><p>${esc(r.title)}</p><div class="fs-intro__actions">
+          <a class="fs-btn fs-btn--secondary fs-intro__back" href="${pageHref(cat)}" data-leave>${icon('i-arrow', 'fs-intro__backicon')}Back</a>
+          <a class="fs-btn fs-intro__go" href="${esc(card.url)}">Ready ${icon('i-arrow')}</a>
+        </div></div>
+        <p class="fs-intro__sources">Based on ${i.sources.map((x) => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>`).join(', ')}. ${SELF_HELP_SHORT}</p>
+      </div>
+    </section>
+    </main>${cat.safety ? QUICK_EXIT : ''}
+
+    <!-- fs:footer -->
+    <!-- /fs:footer -->
+    <!-- fs:scripts -->
+    <!-- /fs:scripts -->
+    <script src="/js/intro.js" defer></script>
+</body>
+</html>
+`;
+}
+const checklistIndex = {};
+cats.forEach((cat) => shown(cat).filter((f) => f.status === 'live' && f.url && guides[f.id]).forEach((card) => {
+  const g = guides[card.id];
+  const html = ({ 4: introPage4, 3: introPage3, 2: introPage2 }[g.intro.format] || introPage)(card, cat, g);
+  const rel = path.join('Pages', 'start-' + card.id + '.html');
+  const file = path.join(PUBLIC, rel);
+  const synced = () => { delete require.cache[require.resolve('./sync-layout.js')]; return require('./sync-layout.js').applyLayout(html, rel); };
+  const before = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
+  if (before !== synced()) { fs.writeFileSync(file + '.tmp', html); fs.renameSync(file + '.tmp', file); console.log(`built: ${rel}`); }
+  Object.entries(g.checklists || {}).forEach(([folder, steps]) => {
+    const f = (card.chooser ? membersOf(card) : [card]).find((m) => folderOf(m) === folder) || card;
+    // The packet's form numbers, to tell which a person's finished packet has (a step's "if": anyForms).
+    const codes = ((packets[folder] || {}).forms || []).map((x) => x.code);
+    checklistIndex[folder] = { card: card.id, code: f.code, title: f.title, codes, steps };
+  });
+}));
+{
+  const rel = path.join('data', 'checklists.json');
+  const text = JSON.stringify(checklistIndex, null, 1) + '\n';
+  const file = path.join(PUBLIC, rel);
+  if (!fs.existsSync(file) || fs.readFileSync(file, 'utf8') !== text) { fs.writeFileSync(file, text); console.log('built: ' + rel); }
+}
+
+/* ---- The menu's form search (js/site.js): every live form, by its name and number ------------------------ */
+// A form behind a card that asks first is found under its own name and number, and goes to that card.
+{
+  const entries = [];
+  cats.forEach((cat) => cat.forms.filter((f) => f.status === 'live' && f.url).forEach((f) => {
+    const card = f.shownIn ? allForms.find((c) => c.id === f.shownIn) : f;
+    if (!card || card.status !== 'live') return;
+    const href = guides[card.id] ? introHref(card) : card.url;
+    entries.push({ code: f.code, title: f.title, cat: cat.name, href, via: f.shownIn ? card.title : undefined, words: [f.summary || '', (f.includes || []).join(' '), (f.chooser ? membersOf(f) : [f]).map(folderOf).map((k) => (EXTRAS[k] || []).map((x) => x.code).join(' ')).join(' ')].join(' ') });
+  }));
+  const rel = path.join('data', 'search.json');
+  const text = JSON.stringify(entries) + '\n';
+  const file = path.join(PUBLIC, rel);
+  if (!fs.existsSync(file) || fs.readFileSync(file, 'utf8') !== text) { fs.writeFileSync(file, text); console.log('built: ' + rel); }
+}
 
 /* ---- Forms page: category filters and coming-soon forms ------------------------------------- */
 const filterCats = listed;

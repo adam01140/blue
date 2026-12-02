@@ -4,7 +4,9 @@
    - Progress: how much of the form is behind you, and a bar, in place of the
      generator's stepper (one circle per court form: a lone "1 FW-001" on a one-form interview).
      A back arrow beside it goes one step back in the form, as the form's own Back arrow does
-     (never out of the form: the page head's "Back" does that). Owner's request, Nov 25, 2026.
+     (owner's request, Nov 25, 2026). On the form's first step (0%), where there's no step behind
+     you, it leaves the form the way the page head's "Back" does: to the page you came from
+     (owner's request, Dec 1, 2026).
    - The generator's inline colors: it draws boxes and hover states with inline styles (a sky-blue
      border on every address and table box, set !important inline, which no stylesheet can
      override), so they are cleared here and css/formstar-interview.css styles them.
@@ -60,7 +62,8 @@
 
   // Back, one step: on the finish screen, back to the last page (the finish screen's own Back);
   // in the form, whatever the page's own back arrow does on the step showing (the previous
-  // question, or the previous page). Off where there's no step behind you.
+  // question, or the previous page). On the first step, out of the form, as the page head's Back
+  // does (leave(), below). Off anywhere else there's no step behind you.
   function finishShowing() {
     var thanks = document.getElementById('thankYouMessage');
     return !!(thanks && thanks.offsetParent !== null);
@@ -73,17 +76,43 @@
     if (cs.display === 'none' || cs.visibility === 'hidden') return null;
     return prev;
   }
+  // The first step: the form's first page, with no step behind it on that page.
+  function atStart() {
+    var active = form.querySelector('.section.active');
+    return !pageBack() && (!active || active === form.querySelector('.section'));
+  }
   function drawBack() {
-    var can = finishShowing() ? typeof window.backFromThankYou === 'function' : !!pageBack();
-    if (backEl.disabled === !can) return;
+    var finish = finishShowing();
+    var out = !finish && atStart() && !!headBack;
+    var can = finish ? typeof window.backFromThankYou === 'function' : (out || !!pageBack());
+    var label = out ? (cameFromHere() ? 'Back to the page you came from' : 'Back to ' + (headBack.textContent || '').replace(/^\s*Back( to)?\s*/i, '').trim() || 'Back')
+      : 'Back to the previous step';
+    if (backEl.disabled === !can && backEl.getAttribute('aria-label') === label) return;
     backEl.disabled = !can;
     backEl.classList.toggle('is-off', !can);
+    backEl.classList.toggle('is-leave', out);
+    backEl.setAttribute('aria-label', label);
   }
   backEl.addEventListener('click', function () {
     if (finishShowing()) { if (typeof window.backFromThankYou === 'function') window.backFromThankYou(); return; }
     var prev = pageBack();
     if (prev) prev.click();
+    else if (atStart()) leave();
   });
+
+  // Out of the form. Its head Back's link is the form's category page; someone who came here from
+  // another page of this site (the home page's grid, the forms page, a category page, a card that asks
+  // first) goes back to exactly that page instead, where they were on it.
+  var headBack = document.querySelector('.fs-interview-back');
+  function cameFromHere() {
+    var ref = null;
+    try { ref = document.referrer ? new URL(document.referrer) : null; } catch (err) { ref = null; }
+    return !!ref && ref.origin === location.origin && ref.pathname !== location.pathname && window.history.length >= 2;
+  }
+  function leave() {
+    if (cameFromHere()) window.history.back();
+    else if (headBack) window.location.href = headBack.href;
+  }
 
   function sections() { return Array.prototype.slice.call(form.querySelectorAll('.section')); }
 
@@ -316,8 +345,8 @@
   // nothing. Kept here, in the format the page's recorded fill uses (applyBakedFill: every answer by
   // box id, and which questions show), with the step you were on:
   //   - this tab (sessionStorage): a reload puts it all back by itself;
-  //   - this browser (localStorage, 30 days): a later visit is offered it ("Pick up where you left
-  //     off"), never given it unasked, so a shared computer or a new case starts clean;
+  //   - this browser (localStorage, 30 days): the copy's own address (Your forms' Continue, a link kept)
+  //     gets it back; a new start never does, so a shared computer or a new case starts clean;
   //   - a Quick exit packet (domestic violence and the like) keeps it in this tab only: closing the tab
   //     leaves nothing behind.
   // Start over forgets it. Tested by tools/tests/draft-resume.test.js.
@@ -327,13 +356,13 @@
   // copy of its own, named in the address (?portfolioId=, the name Your forms' Continue links and
   // my-documents.js already use, and the page's own keys for uploaded files). A start without one gets
   // a new id from the page head (partials/interview-head.html) before any script reads it. So:
-  //   - Start <form> in the catalog: a new copy, empty. If this browser holds unfinished copies of the
-  //     form, it offers to continue one (never filling anything in unasked);
+  //   - Start <form> in the catalog: a new copy, empty, asking nothing about other unfinished copies
+  //     (until December 1, 2026 it offered to continue one; the owner: "we never need to ask");
   //   - a reload, or the copy's own address (Continue): that copy, its answers put back by themselves;
   //   - Start over: a new copy; the old one's answers are forgotten.
   // The answers are kept under fs_draft:<folder>:<copy>. Before this they were kept under
   // fs_draft:<folder>, one per form, and a later start in the same tab got them back by itself: such a
-  // draft is now one more unfinished copy, offered, never applied.
+  // draft is now one more unfinished copy, never applied.
   var FOLDER = (location.pathname.match(/\/Forms\/([^/]+)\//) || [])[1] || location.pathname;
   var DRAFT_PREFIX = 'fs_draft:' + FOLDER + ':';
   function copyId() { try { return new URLSearchParams(location.search).get('portfolioId') || ''; } catch (e) { return ''; } }
@@ -352,13 +381,25 @@
       if (kept) { localStorage.removeItem(old); localStorage.setItem(DRAFT_PREFIX + 'earlier' + Date.now().toString(36), kept); }
     } catch (e) {}
   })();
-  window.FormStarCopy = { id: copyId, key: function () { return DRAFT_KEY; } };
+  // Continue on the finish screen (js/my-documents.js, signed out) keeps this copy's answers (comeBack:
+  // now, and without "Leave site?", since this tab keeps them, safety packets too) and goes to sign in,
+  // then to My Forms. My Forms (forms.js fsPendingSave) opens this copy in a hidden frame with ?fs_save=1:
+  // its answers come back by themselves (this tab's), the finish screen opens (restoreDraft), and it
+  // saves them to My Forms, the way a signed-in finish does (owner's request, December 1, 2026: "the
+  // moment they sign in/create an account, they will see their form entry in Your forms").
+  var SAVE_HERE = /[?&]fs_save=1(&|$)/.test(location.search) && window.parent !== window;
+  window.FormStarCopy = { id: copyId, key: function () { return DRAFT_KEY; }, saveHere: SAVE_HERE, comeBack: function () {
+    if (draftTimer) { clearTimeout(draftTimer); draftTimer = null; }
+    saveDraft();
+    answered = false;
+  } };
+  function tellParent(msg) { try { window.parent.postMessage(Object.assign({ type: 'fs-save', copy: copyId() }, msg), location.origin); } catch (e) {} }
   // Read when used: the Quick exit link comes after this script on the page.
   function safety() { return !!document.querySelector('.fs-quick-exit'); }
   var draftReady = false;
   var draftTimer = null;
   // What a new copy's boxes hold before the person does anything (the page fills a few itself, such as
-  // today's date): a copy still the same as that is not kept, so it is never offered as unfinished.
+  // today's date): a copy still the same as that is not kept.
   var untouched = null;
   function valuesNow() { var snap = draftSnapshot(); return JSON.stringify(snap ? snap.values : {}); }
   // Off in a browser a program drives (the pipeline's checks open, fill and reload pages by the
@@ -444,18 +485,6 @@
     } catch (e) { return null; }
   }
   // This form's other unfinished copies in this browser, newest first.
-  function otherCopies() {
-    var out = [];
-    try {
-      for (var i = 0; i < localStorage.length; i++) {
-        var k = localStorage.key(i);
-        if (!k || k.indexOf(DRAFT_PREFIX) !== 0 || k === DRAFT_KEY) continue;
-        var d = readDraft(localStorage, k);
-        if (d) out.push({ id: k.slice(DRAFT_PREFIX.length), key: k, draft: d });
-      }
-    } catch (e) {}
-    return out.sort(function (a, b) { return b.draft.at - a.draft.at; });
-  }
   async function restoreDraft(d) {
     draftReady = false;
     try {
@@ -467,61 +496,23 @@
     } catch (e) { console.error('Restoring your answers failed', e); }
     draftReady = true;
     saveDraft();
-  }
-  // A new copy, and this browser holds unfinished ones of the same form: offer to continue one (it
-  // opens at its own address, where its answers come back by themselves). This copy stays empty.
-  function offerCopies(list) {
-    var bar = document.createElement('div');
-    bar.className = 'fs-draft-offer';
-    bar.setAttribute('role', 'region');
-    bar.setAttribute('aria-label', 'Unfinished copies of this form');
-    var p = document.createElement('p');
-    p.textContent = list.length === 1 ? 'You have an unfinished copy of this form. Continue it, or start a new one?'
-      : 'You have ' + list.length + ' unfinished copies of this form. Continue one, or start a new one?';
-    var row = document.createElement('div');
-    row.className = 'fs-draft-offer__actions';
-    list.slice(0, 3).forEach(function (c) {
-      var when = new Date(c.draft.at);
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'fs-btn fs-btn--sm';
-      b.textContent = 'Continue the one from ' + when.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) + ', '
-        + when.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' }) + ' (' + c.draft.count + ' answers)';
-      b.addEventListener('click', function () {
-        var u = new URL(location.href);
-        u.searchParams.set('portfolioId', c.id);
-        location.href = u.href;
-      });
-      row.appendChild(b);
-    });
-    var fresh = document.createElement('button');
-    fresh.type = 'button';
-    fresh.className = 'fs-btn fs-btn--secondary fs-btn--sm';
-    fresh.textContent = 'Start a new one';
-    fresh.addEventListener('click', function () { bar.remove(); });
-    var forget = document.createElement('button');
-    forget.type = 'button';
-    forget.className = 'fs-btn fs-btn--secondary fs-btn--sm';
-    forget.textContent = list.length === 1 ? 'Delete the unfinished one' : 'Delete the unfinished ones';
-    forget.addEventListener('click', function () {
-      list.forEach(function (c) { try { localStorage.removeItem(c.key); } catch (e) {} });
-      bar.remove();
-    });
-    row.appendChild(fresh);
-    row.appendChild(forget);
-    bar.appendChild(p);
-    bar.appendChild(row);
-    box.insertBefore(bar, progress.nextSibling);
+    // In My Forms' hidden frame (SAVE_HERE, above): the finish screen, which saves them.
+    if (SAVE_HERE) {
+      if (typeof window.showThankYouMessage === 'function') window.showThankYouMessage();
+      else tellParent({ ok: false, reason: 'no finish screen' });
+    }
   }
   function startDrafts() {
     if (!canDraft()) return;
     // This copy's own answers (a reload, or its address): back by themselves.
     var mine = readDraft(sessionStorage) || (safety() ? null : readDraft(localStorage));
     if (mine) { restoreDraft(mine); return; }
+    if (SAVE_HERE) { tellParent({ ok: false, reason: 'no answers kept' }); return; }
     untouched = valuesNow();
     draftReady = true;
-    var others = safety() ? [] : otherCopies();
-    if (others.length) offerCopies(others);
+    // A new copy starts clean and asks nothing about other unfinished copies (owner's request, December 1,
+    // 2026: "we never need to ask the user this"). Each copy's answers come back at its own address (a
+    // reload, or Your forms' Continue).
   }
   // Start over: this copy's answers forgotten, and a new copy begun.
   if (typeof window.restartForm === 'function') {
@@ -529,8 +520,6 @@
     window.restartForm = function () {
       forgetDraft();
       setCopy(newCopyId());
-      var offer = document.querySelector('.fs-draft-offer');
-      if (offer) offer.remove();
       return restartDrafts.apply(this, arguments);
     };
   }
@@ -864,15 +853,11 @@
   if (listHeading) listHeading.textContent = 'Your forms';
 
   /* ---- Back, beside the crumbs ---------------------------------------------------------- */
-  // Its link is the form's category page. Someone who came here from another page of this site
-  // (the home page's grid, the forms page, the category page) goes back to exactly that page
-  // instead, where they were on it.
-  var back = document.querySelector('.fs-interview-back');
-  if (back) {
-    back.addEventListener('click', function (e) {
-      var ref = null;
-      try { ref = document.referrer ? new URL(document.referrer) : null; } catch (err) { ref = null; }
-      if (!ref || ref.origin !== location.origin || ref.pathname === location.pathname || window.history.length < 2) return;
+  // Out of the form (leave(), above): its link, the category page, unless the person came from
+  // another page of this site, which it goes back to.
+  if (headBack) {
+    headBack.addEventListener('click', function (e) {
+      if (!cameFromHere()) return;
       e.preventDefault();
       window.history.back();
     });

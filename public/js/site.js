@@ -106,11 +106,103 @@
     });
     if (window.matchMedia('(hover: hover)').matches) {
       item.addEventListener('mouseenter', function () { if (!item.classList.contains('is-open')) byHover = true; open(); });
-      item.addEventListener('mouseleave', function () { closeTimer = setTimeout(close, 180); });
+      // Not while someone is typing in its search (the pointer often wanders off while they do).
+      item.addEventListener('mouseleave', function () {
+        var typing = document.activeElement && item.contains(document.activeElement) && document.activeElement.matches('input');
+        if (!typing) closeTimer = setTimeout(close, 180);
+      });
     }
     document.addEventListener('click', function (e) { if (!item.contains(e.target)) close(); });
     item.addEventListener('keydown', function (e) { if (e.key === 'Escape') { close(); btn.focus(); } });
     item.addEventListener('focusout', function (e) { if (!item.contains(e.relatedTarget)) close(); });
+  });
+
+  /* ---- Form search, in the Forms menu ---------------------------------------------------------- */
+  // Owner's request, December 1, 2026: under "Go to My Forms", a search where typing a form's name or number
+  // shows the forms that match, each going to it (its intro page). Every word typed must match the form's
+  // number, name, category or summary; a number match comes first, then a name that starts with it. Up and
+  // down choose, Enter goes, Escape clears. From data/search.json (scripts/build-catalog.js).
+  var searchIndex = null;
+  function formIndex() {
+    if (!searchIndex) {
+      var css = (document.querySelector('link[href*="formstar.css"]') || {}).href || '';
+      var base = css ? css.replace(/css\/formstar\.css.*$/, '') : '/';
+      searchIndex = fetch(base + 'data/search.json').then(function (r) { return r.ok ? r.json() : []; }).catch(function () { searchIndex = null; return []; });
+    }
+    return searchIndex;
+  }
+  function norm(t) { return String(t || '').toLowerCase().replace(/[‘’']/g, '').replace(/\s+/g, ' '); }
+  function compact(t) { return norm(t).replace(/[^a-z0-9]/g, ''); }
+  function findForms(list, q) {
+    var words = norm(q).split(/[\s,]+/).filter(Boolean);
+    if (!words.length) return [];
+    var cq = compact(q);
+    return list.map(function (f) {
+      var hay = norm([f.code, f.title, f.cat, f.via, f.words].join(' '));
+      var hayc = compact(f.code);
+      if (!words.every(function (w) { return hay.indexOf(w) >= 0 || (compact(w) && hayc.indexOf(compact(w)) >= 0); })) return null;
+      var codes = String(f.code).split(/,\s*/).map(compact);
+      var t = norm(f.title), nq = norm(q).trim();
+      var score = codes.some(function (c) { return c === cq; }) ? 0 : codes.some(function (c) { return cq && c.indexOf(cq) === 0; }) ? 1
+        : t.indexOf(nq) === 0 ? 2 : t.indexOf(nq) >= 0 ? 3 : 4;
+      return { f: f, score: score };
+    }).filter(Boolean).sort(function (a, b) { return a.score - b.score || a.f.title.localeCompare(b.f.title); }).slice(0, 8).map(function (x) { return x.f; });
+  }
+  $$('[data-fs-form-search]').forEach(function (box) {
+    var input = $('input', box);
+    var list = $('.fs-menu-search__list', box);
+    var at = -1;
+    function options() { return $$('.fs-menu-search__opt', list); }
+    function choose(i) {
+      var o = options();
+      at = o.length ? (i + o.length) % o.length : -1;
+      o.forEach(function (el, k) { el.setAttribute('aria-selected', k === at ? 'true' : 'false'); });
+      if (at >= 0) { input.setAttribute('aria-activedescendant', o[at].id); o[at].scrollIntoView({ block: 'nearest' }); } else input.removeAttribute('aria-activedescendant');
+    }
+    function show(items, q) {
+      list.textContent = '';
+      at = -1;
+      input.removeAttribute('aria-activedescendant');
+      if (!q.trim()) { list.hidden = true; input.setAttribute('aria-expanded', 'false'); return; }
+      if (!items.length) {
+        var none = document.createElement('li');
+        none.className = 'fs-menu-search__none';
+        none.setAttribute('role', 'presentation');
+        none.innerHTML = 'No forms match “' + esc(q.trim()) + '”. <a href="/Pages/forms.html#available-group">See all forms</a>';
+        list.appendChild(none);
+      }
+      items.forEach(function (f, k) {
+        var li = document.createElement('li');
+        li.setAttribute('role', 'presentation');
+        var a = document.createElement('a');
+        a.className = 'fs-menu-search__opt';
+        a.id = input.id + '-opt-' + k;
+        a.href = f.href;
+        a.setAttribute('role', 'option');
+        a.setAttribute('aria-selected', 'false');
+        a.innerHTML = '<span class="fs-menu-search__code">' + esc(f.code) + '</span><span class="fs-menu-search__text"><span class="fs-menu-search__title">' + esc(f.title) + '</span>'
+          + '<span class="fs-menu-search__cat">' + esc(f.via ? f.cat + ' · in “' + f.via + '”' : f.cat) + '</span></span>';
+        li.appendChild(a);
+        list.appendChild(li);
+      });
+      list.hidden = false;
+      input.setAttribute('aria-expanded', 'true');
+    }
+    var run = 0;
+    input.addEventListener('focus', function () { formIndex(); });
+    input.addEventListener('input', function () {
+      var q = input.value, mine = ++run;
+      formIndex().then(function (all) { if (mine === run) show(findForms(all, q), q); });
+    });
+    input.addEventListener('keydown', function (e) {
+      var o = options();
+      if (e.key === 'ArrowDown' && o.length) { e.preventDefault(); choose(at + 1); }
+      else if (e.key === 'ArrowUp' && o.length) { e.preventDefault(); choose(at - 1); }
+      else if (e.key === 'Enter') {
+        var go = o[at >= 0 ? at : 0];
+        if (go) { e.preventDefault(); window.location.href = go.href; }
+      } else if (e.key === 'Escape' && input.value) { e.stopPropagation(); input.value = ''; show([], ''); }
+    });
   });
 
   /* ---- Mobile menu ---------------------------------------------------------------------- */
