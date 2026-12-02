@@ -99,6 +99,30 @@ PY
 
 [ "$PUSH" = 1 ] || { echo "Prepared in $CLONE. Run again with --push to deploy."; exit 0; }
 
+# The fill engine first. formstar-dochelper deploys itself from FormStar main when tools/ changes, and a new
+# form's PDF lives there: a site that went live first would send fills it can't do yet (December 1, 2026: a
+# live FW-003 fill got a 502 right after a deploy). Wait until it runs the last commit that changed tools/
+# (GET /version, tools/dev-server.js). SKIP_TOOLS_WAIT=1 skips this.
+TOOLS_SHA=$(git -C "$ROOT" log -1 --format=%H "$SHA" -- tools)
+if [ "${SKIP_TOOLS_WAIT:-0}" != 1 ] && [ -n "$TOOLS_SHA" ]; then
+  echo "Waiting for the fill engine ($TOOLS_URL_DEFAULT) to run tools/ from FormStar $(git -C "$ROOT" rev-parse --short "$TOOLS_SHA")..."
+  ready=0
+  for i in $(seq 1 40); do
+    ran=$(curl -fsS --max-time 20 "$TOOLS_URL_DEFAULT/version?t=$(date +%s)" 2>/dev/null | python3 -c 'import json,sys
+try: print(json.load(sys.stdin).get("formstar") or "unknown")
+except Exception: print("")' || true)
+    if [ "$ran" = unknown ]; then echo "  the fill engine doesn't say which commit it runs (RENDER_GIT_COMMIT unset); not waiting."; ready=1; break; fi
+    if [ -n "$ran" ] && git -C "$ROOT" cat-file -e "$ran^{commit}" 2>/dev/null && git -C "$ROOT" merge-base --is-ancestor "$TOOLS_SHA" "$ran"; then
+      echo "  the fill engine runs FormStar $(git -C "$ROOT" rev-parse --short "$ran")."; ready=1; break
+    fi
+    sleep 30
+  done
+  if [ "$ready" != 1 ]; then
+    echo "The fill engine still doesn't run FormStar $(git -C "$ROOT" rev-parse --short "$TOOLS_SHA")'s tools/ after 20 minutes: check formstar-dochelper's deploy on Render. Not deploying the site (SKIP_TOOLS_WAIT=1 to deploy anyway)." >&2
+    exit 1
+  fi
+fi
+
 git push -q origin main
 echo "Pushed $(git rev-parse --short HEAD) to adam01140/blue main. Waiting for $SITE to serve it (Docker builds take several minutes)..."
 for i in $(seq 1 60); do

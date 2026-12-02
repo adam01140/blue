@@ -102,6 +102,7 @@ const wrongPasswords = new Map();
 const WRONG_WINDOW_MS = 15 * 60 * 1000;
 // Behind Cloudflare (www.form-star.com), the visitor Cloudflare names: request-origin.js.
 const { clientAddress, siteOrigin } = require('./request-origin');
+const { forwardFill } = require('./fill-proxy');
 function recentWrong(req) {
   const now = Date.now();
   const key = clientAddress(req);
@@ -138,18 +139,8 @@ app.post('/edit_pdf', (req, res, next) => {
   const folder = /^[A-Za-z0-9_-]+$/.test(named) ? named
     : ((req.get('referer') || '').match(/\/Forms\/([A-Za-z0-9_-]+)\//) || [])[1];
   if (!folder || !fs.existsSync(path.join(__dirname, 'public', 'Forms', folder, 'live-site.json'))) return next();
-  const client = TOOLS_URL.protocol === 'https:' ? require('https') : require('http');
-  const headers = { ...req.headers, host: TOOLS_URL.host };
-  delete headers.cookie;
-  const upstream = client.request({ protocol: TOOLS_URL.protocol, hostname: TOOLS_URL.hostname, port: TOOLS_URL.port, method: 'POST', path: req.originalUrl, headers }, (out) => {
-    res.writeHead(out.statusCode, out.headers);
-    out.pipe(res);
-  });
-  upstream.on('error', (err) => {
-    console.error('[edit_pdf] fill service unavailable:', err.message);
-    if (!res.headersSent) res.status(502).send('The form filler is not available right now. Please try again in a minute.');
-  });
-  req.pipe(upstream);
+  // Tried again while the fill engine restarts after a deploy (fill-proxy.js).
+  forwardFill(req, res, TOOLS_URL);
 });
 
 // A published interview's flowchart: the tools server's read-only view (/flowchart/<project>, which
