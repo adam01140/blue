@@ -4753,6 +4753,98 @@
           "labels": [],
           "nameId": "i90_fee_waiver",
           "placeholder": ""
+        },
+        {
+          "questionId": 103,
+          "text": "How will you pay the filing fee?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "40",
+                "prevAnswer": "No"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "USCIS no longer takes checks or money orders for most applications sent by mail. Paying by card adds Form G-1450 to your packet. Paying from a bank account adds Form G-1650. You add the card or bank account numbers to that form yourself, in ink, after you print it. FormStar never asks for them. The fee is $465. There is no fee if USCIS made a mistake on your card, if USCIS mailed your card and got it back as undeliverable, or if you turned 14 and your card expires after your 16th birthday."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "With a credit, debit, or prepaid card",
+            "From a U.S. bank account",
+            "I don't have to pay a fee"
+          ],
+          "labels": [],
+          "nameId": "i90_pay_method",
+          "placeholder": "",
+          "_why": "USCIS takes a paper I-90's fee by card (Form G-1450) or from a U.S. bank account (Form G-1650) (uscis.gov/forms/filing-fees). Form G-1055 (edition 11/30/26): $465 on paper; $0 for a DHS error, a card returned as undeliverable, and a 14-year-old whose card expires after the 16th birthday."
         }
       ]
     },
@@ -4772,8 +4864,16 @@
                 "prevAnswer": "Yes"
               },
               {
-                "prevQuestion": "40",
-                "prevAnswer": "No"
+                "prevQuestion": "103",
+                "prevAnswer": "With a credit, debit, or prepaid card"
+              },
+              {
+                "prevQuestion": "103",
+                "prevAnswer": "From a U.S. bank account"
+              },
+              {
+                "prevQuestion": "103",
+                "prevAnswer": "I don't have to pay a fee"
               }
             ]
           },
@@ -12024,6 +12124,673 @@
           "placeholder": ""
         }
       ]
+    },
+    {
+      "sectionId": 18,
+      "sectionName": "Paying by Card",
+      "questions": [
+        {
+          "questionId": 104,
+          "text": "Is the card in your name?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "jump": {
+            "enabled": true,
+            "conditions": [
+              {
+                "option": "No, it is someone else's card",
+                "to": "end"
+              }
+            ]
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "No, it is someone else's card"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "Yes",
+                "type": "checkbox",
+                "nodeId": "i90g1450_own_yes",
+                "textboxText": ""
+              },
+              {
+                "trigger": "No, it is someone else's card",
+                "type": "checkbox",
+                "nodeId": "i90g1450_own_no",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Form G-1450 lets USCIS charge the fee to a credit, debit, or prepaid card from a U.S. bank. After you print it, you or the card holder add the card number, security code (CVV), and expiration date in ink, and sign it. FormStar never asks for them. If it is someone else's card, they fill in their own name, address, phone, and email too."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "Yes",
+            "No, it is someone else's card"
+          ],
+          "labels": [],
+          "nameId": "i90g1450_own",
+          "placeholder": ""
+        },
+        {
+          "questionId": 105,
+          "text": "Is the card's billing address your mailing address?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "104",
+                "prevAnswer": "Yes"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "Yes",
+                "type": "checkbox",
+                "nodeId": "i90g1450_bill_same_yes",
+                "textboxText": ""
+              },
+              {
+                "trigger": "No",
+                "type": "checkbox",
+                "nodeId": "i90g1450_bill_same_no",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "The billing address is where the card's statements go. If it is a different address, add it in ink after you print the form."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "labels": [],
+          "nameId": "i90g1450_bill_same",
+          "placeholder": ""
+        },
+        {
+          "questionId": 106,
+          "text": "What kind of card is it?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "105",
+                "prevAnswer": "Yes"
+              },
+              {
+                "prevQuestion": "105",
+                "prevAnswer": "No"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": true,
+            "conditions": [
+              {
+                "option": "Visa",
+                "to": "end"
+              },
+              {
+                "option": "Mastercard",
+                "to": "end"
+              },
+              {
+                "option": "American Express",
+                "to": "end"
+              },
+              {
+                "option": "Discover",
+                "to": "end"
+              }
+            ]
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Discover"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "Visa",
+                "type": "checkbox",
+                "nodeId": "i90g1450_type_visa",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Mastercard",
+                "type": "checkbox",
+                "nodeId": "i90g1450_type_mastercard",
+                "textboxText": ""
+              },
+              {
+                "trigger": "American Express",
+                "type": "checkbox",
+                "nodeId": "i90g1450_type_amex",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Discover",
+                "type": "checkbox",
+                "nodeId": "i90g1450_type_discover",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "USCIS takes these four kinds of cards, and prepaid cards from them."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "Visa",
+            "Mastercard",
+            "American Express",
+            "Discover"
+          ],
+          "labels": [],
+          "nameId": "i90g1450_type",
+          "placeholder": ""
+        }
+      ]
+    },
+    {
+      "sectionId": 19,
+      "sectionName": "Paying From a Bank Account",
+      "questions": [
+        {
+          "questionId": 107,
+          "text": "Whose bank account will the fee come from?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "jump": {
+            "enabled": true,
+            "conditions": [
+              {
+                "option": "Someone else's account, or a business account",
+                "to": "end"
+              }
+            ]
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Someone else's account, or a business account"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "My own personal account",
+                "type": "checkbox",
+                "nodeId": "i90g1650_whose_mine",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Someone else's account, or a business account",
+                "type": "checkbox",
+                "nodeId": "i90g1650_whose_other",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Form G-1650 lets USCIS take the fee from a U.S. bank account. After you print it, the account holder adds the routing number and account number in ink, and signs it. FormStar never asks for them. If it is someone else's account or a business account, the account holder fills in their own part too."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "My own personal account",
+            "Someone else's account, or a business account"
+          ],
+          "labels": [],
+          "nameId": "i90g1650_whose",
+          "placeholder": ""
+        },
+        {
+          "questionId": 108,
+          "text": "Is it a checking account or a savings account?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "107",
+                "prevAnswer": "My own personal account"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "Checking account",
+                "type": "checkbox",
+                "nodeId": "i90g1650_kind_checking",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Savings account",
+                "type": "checkbox",
+                "nodeId": "i90g1650_kind_savings",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": false,
+            "text": ""
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "Checking account",
+            "Savings account"
+          ],
+          "labels": [],
+          "nameId": "i90g1650_kind",
+          "placeholder": ""
+        },
+        {
+          "questionId": 109,
+          "text": "What is the name of your bank?",
+          "type": "text",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "108",
+                "prevAnswer": "Checking account"
+              },
+              {
+                "prevQuestion": "108",
+                "prevAnswer": "Savings account"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": true,
+            "conditions": [
+              {
+                "option": "Any Text",
+                "to": "end"
+              }
+            ]
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Any Text"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "For example, the name on your checks or bank statement. Only the name: the account and routing numbers go on the form in ink, after you print it."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "i90g1650_bank_name",
+          "placeholder": ""
+        }
+      ]
     }
   ],
   "groups": [
@@ -12055,11 +12822,25 @@
         "Household Income",
         "Financial Hardship"
       ]
+    },
+    {
+      "groupId": 3,
+      "name": "G-1450",
+      "sections": [
+        "Paying by Card"
+      ]
+    },
+    {
+      "groupId": 4,
+      "name": "G-1650",
+      "sections": [
+        "Paying From a Bank Account"
+      ]
     }
   ],
   "hiddenFields": [],
-  "sectionCounter": 18,
-  "questionCounter": 103,
+  "sectionCounter": 20,
+  "questionCounter": 110,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Replace or Renew a Green Card",
@@ -12377,7 +13158,37 @@
       "i90i912_p10_b2_text": 4,
       "i90i912_p10_b3_text": 4,
       "i90i912_p10_b4_text": 4
-    }
+    },
+    "i90g1450_barcode": 54,
+    "i90_middle": 28,
+    "i90g1450_holder_middle": 28,
+    "i90g1450_holder_given": 32,
+    "i90g1450_holder_family": 40,
+    "i90g1450_bill_street": 72,
+    "i90g1450_bill_unit_number": 6,
+    "i90g1450_bill_city": 34,
+    "i90g1450_bill_state": 9,
+    "i90g1450_bill_zip": 5,
+    "i90g1450_phone": 15,
+    "i90g1450_email": 61,
+    "i90g1450_card_number_1": 7,
+    "i90g1450_card_number_2": 7,
+    "i90g1450_card_number_3": 7,
+    "i90g1450_card_number_4": 7,
+    "i90g1450_cvv": 4,
+    "i90g1450_expiration": 12,
+    "i90g1450_signature": 1,
+    "i90g1450_amount": 7,
+    "i90g1650_barcode": 54,
+    "i90g1650_holder_given": 32,
+    "i90g1650_holder_middle": 28,
+    "i90g1650_holder_family": 41,
+    "i90g1650_amount": 14,
+    "i90g1650_bank_name": 94,
+    "i90g1650_routing": 9,
+    "i90g1650_account_number": 17,
+    "i90g1650_business_name": 34,
+    "i90g1650_signature": 1
   },
   "projectId": "p_i90_replace_or_renew_a_green_card",
   "projectForms": [
@@ -12401,6 +13212,28 @@
       "pdfFile": "i90i912.pdf",
       "pdfName": "I-912 Request for Fee Waiver",
       "pdfPages": 8,
+      "attachedTo": ""
+    },
+    {
+      "name": "G-1450",
+      "index": 2,
+      "firstSection": 18,
+      "lastSection": 18,
+      "alwaysIncluded": false,
+      "pdfFile": "i90g1450.pdf",
+      "pdfName": "G-1450 Authorization for Credit Card Transactions (card details added by hand)",
+      "pdfPages": 1,
+      "attachedTo": ""
+    },
+    {
+      "name": "G-1650",
+      "index": 3,
+      "firstSection": 19,
+      "lastSection": 19,
+      "alwaysIncluded": false,
+      "pdfFile": "i90g1650.pdf",
+      "pdfName": "G-1650 Authorization for ACH Transactions (bank details added by hand)",
+      "pdfPages": 1,
       "attachedTo": ""
     }
   ],
@@ -13572,6 +14405,195 @@
           "i90i912_asset_9_line"
         ]
       }
+    },
+    {
+      "nameId": "i90g1450_holder_given",
+      "_why": "The card holder is the applicant: the name from the I-90.",
+      "joinWhenTicked": {
+        "when": "i90g1450_own_yes",
+        "fields": [
+          "i90_given"
+        ],
+        "separator": ""
+      }
+    },
+    {
+      "nameId": "i90g1450_holder_middle",
+      "joinWhenTicked": {
+        "when": "i90g1450_own_yes",
+        "fields": [
+          "i90_middle"
+        ],
+        "separator": ""
+      }
+    },
+    {
+      "nameId": "i90g1450_holder_family",
+      "joinWhenTicked": {
+        "when": "i90g1450_own_yes",
+        "fields": [
+          "i90_family"
+        ],
+        "separator": ""
+      }
+    },
+    {
+      "nameId": "i90g1450_phone",
+      "_why": "The card holder's daytime phone: the applicant's, from the I-90.",
+      "joinWhenTicked": {
+        "when": "i90g1450_own_yes",
+        "fields": [
+          "i90_phone"
+        ],
+        "separator": ""
+      }
+    },
+    {
+      "nameId": "i90g1450_email",
+      "joinWhenTicked": {
+        "when": "i90g1450_own_yes",
+        "fields": [
+          "i90_email"
+        ],
+        "separator": ""
+      }
+    },
+    {
+      "nameId": "i90g1450_bill_street",
+      "_why": "The billing address is your mailing address on the I-90.",
+      "joinWhenTicked": {
+        "when": "i90g1450_bill_same_yes",
+        "fields": [
+          "i90_m_street_box"
+        ],
+        "separator": ""
+      }
+    },
+    {
+      "nameId": "i90g1450_bill_apt",
+      "tickWhen": {
+        "all": [
+          "i90g1450_bill_same_yes",
+          "i90_m_ubox_apt"
+        ]
+      }
+    },
+    {
+      "nameId": "i90g1450_bill_ste",
+      "tickWhen": {
+        "all": [
+          "i90g1450_bill_same_yes",
+          "i90_m_ubox_ste"
+        ]
+      }
+    },
+    {
+      "nameId": "i90g1450_bill_flr",
+      "tickWhen": {
+        "all": [
+          "i90g1450_bill_same_yes",
+          "i90_m_ubox_flr"
+        ]
+      }
+    },
+    {
+      "nameId": "i90g1450_bill_unit_number",
+      "joinWhenTicked": {
+        "when": "i90g1450_bill_same_yes",
+        "fields": [
+          "i90_m_unitno"
+        ],
+        "separator": ""
+      }
+    },
+    {
+      "nameId": "i90g1450_bill_city",
+      "joinWhenTicked": {
+        "when": "i90g1450_bill_same_yes",
+        "fields": [
+          "i90_m_city_box"
+        ],
+        "separator": ""
+      }
+    },
+    {
+      "nameId": "i90g1450_bill_state",
+      "joinWhenTicked": {
+        "when": "i90g1450_bill_same_yes",
+        "fields": [
+          "i90_m_state"
+        ],
+        "separator": ""
+      }
+    },
+    {
+      "nameId": "i90g1450_bill_zip",
+      "joinWhenTicked": {
+        "when": "i90g1450_bill_same_yes",
+        "fields": [
+          "i90_m_zip_code"
+        ],
+        "separator": ""
+      }
+    },
+    {
+      "nameId": "i90g1450_amount",
+      "_why": "Form G-1055 (edition 11/30/26): I-90 paper filing $465. The cases with no fee are answered \"I don't have to pay a fee\", which brings no payment form.",
+      "formula": {
+        "expr": "465",
+        "when": "i90_pay_method",
+        "decimals": 0,
+        "plain": true
+      }
+    },
+    {
+      "nameId": "i90g1650_holder_given",
+      "_why": "The account holder is the applicant: the name from the I-90.",
+      "joinWhenTicked": {
+        "when": "i90g1650_whose_mine",
+        "fields": [
+          "i90_given"
+        ],
+        "separator": ""
+      }
+    },
+    {
+      "nameId": "i90g1650_holder_middle",
+      "joinWhenTicked": {
+        "when": "i90g1650_whose_mine",
+        "fields": [
+          "i90_middle"
+        ],
+        "separator": ""
+      }
+    },
+    {
+      "nameId": "i90g1650_holder_family",
+      "joinWhenTicked": {
+        "when": "i90g1650_whose_mine",
+        "fields": [
+          "i90_family"
+        ],
+        "separator": ""
+      }
+    },
+    {
+      "nameId": "i90g1650_personal_account",
+      "tickWhen": {
+        "all": [
+          "i90g1650_whose_mine"
+        ]
+      }
+    },
+    {
+      "nameId": "i90g1650_amount",
+      "_why": "Form G-1055 (edition 11/30/26): I-90 paper filing $465. The cases with no fee are answered \"I don't have to pay a fee\", which brings no payment form.",
+      "formula": {
+        "expr": "465",
+        "when": "i90_pay_method",
+        "decimals": 0,
+        "plain": true
+      }
     }
   ],
   "formActivations": [
@@ -13583,6 +14605,24 @@
       "fromForm": "I-90",
       "questionId": "40",
       "questionNameId": "i90_fee_waiver"
+    },
+    {
+      "targetForm": "G-1450",
+      "unconditional": false,
+      "optionNameId": "532",
+      "optionLabel": "With a credit, debit, or prepaid card",
+      "fromForm": "I-90",
+      "questionId": "103",
+      "questionNameId": "i90_pay_method"
+    },
+    {
+      "targetForm": "G-1650",
+      "unconditional": false,
+      "optionNameId": "535",
+      "optionLabel": "From a U.S. bank account",
+      "fromForm": "I-90",
+      "questionId": "103",
+      "questionNameId": "i90_pay_method"
     }
   ],
   "packetMirrors": [],
@@ -13593,7 +14633,7 @@
           "values": {
             "i90_family": "i90_family Maria Elena Ro[end]",
             "i90_given": "i90_given Mar[end]",
-            "i90_middle": "i90_middle",
+            "i90_middle": "i90_middle Maria Elenax[end]",
             "i90_anumber": "~ber[end]",
             "i90_oan": "i90_oan[end]",
             "i90_namechg": "Yes",
@@ -13846,7 +14886,7 @@
             "replace_or_renew_a_green_card_default_checkbox": true,
             "__projectId": "p_i90_replace_or_renew_a_green_card",
             "i90_na": "N/A",
-            "i90_middle_box": "i90_middle",
+            "i90_middle_box": "i90_middle Maria Elenax[end]",
             "i90_cmiddle_box__a": "i90_cmiddle",
             "i90_cmiddle_box": "i90_cmiddle",
             "i90_m_ubox_apt": true,
@@ -13866,7 +14906,7 @@
             "i90_email_box": "test@example.com",
             "i90_p8_family": "i90_family Maria Elena Ro[end]",
             "i90_p8_given": "i90_given Mar[end]",
-            "i90_p8_middle": "i90_middle",
+            "i90_p8_middle": "i90_middle Maria Elenax[end]",
             "i90_p8_anumber": "~ber[end]",
             "i90_p8_3_page": "3",
             "i90_p8_3_part": "3",
@@ -13886,7 +14926,7 @@
             "i90_p8_7_text": "i90_admit_poe_type",
             "i90i912_family_name": "i90_family Maria Elena Ro[end]",
             "i90i912_given_name": "i90_given Mar[end]",
-            "i90i912_middle_name": "i90_middle",
+            "i90i912_middle_name": "i90_middle Maria Elenax[end]",
             "i90i912_othername_1_family": "i90_cfamily Maria Elena Rodri[end]",
             "i90i912_othername_2_family": "i90i912_on_family",
             "i90i912_othername_1_given": "i90_cgiven Maria Elena Rodr[end]",
@@ -13905,8 +14945,8 @@
             "i90i912_status": "Conditional permanent resident",
             "i90i912_stmt_interpreter": true,
             "i90i912_stmt_preparer": true,
-            "i90i912_p3_self_gm": "i90_given Mar[end] i90_middle",
-            "i90i912_p3_self_name": "i90_given Mar[end] i90_middle i90_family Maria Elena Ro[end]",
+            "i90i912_p3_self_gm": "i90_given Mar[end] i90_middle Maria Elenax[end]",
+            "i90i912_p3_self_name": "i90_given Mar[end] i90_middle Maria Elenax[end] i90_family Maria Elena Ro[end]",
             "i90i912_p3_self_forms": "I-90",
             "i90i912_total_forms": "100",
             "i90i912_guardian": true,
@@ -14080,10 +15120,12 @@
             "question-container-91",
             "question-container-94",
             "question-container-95",
-            "question-container-97"
+            "question-container-97",
+            "question-container-104",
+            "question-container-107"
           ],
           "markers": true,
-          "logic": "26874:15lm4ev"
+          "logic": "28357:t9mn9r"
         },
         "minimum": {
           "values": {
@@ -14124,6 +15166,9 @@
             "i90_reason_b_dropdown": "I believe I was misclassified as a conditional permanent resident, because I was married for two or more years when I obtained conditional permanent residence",
             "i90_fee_waiver": "No",
             "i90_fee_waiver_dropdown": "No",
+            "i90_pay_method": "I don't have to pay a fee",
+            "i90_pay_method_i_don_t_have_to_pay_a_fee": true,
+            "i90_pay_method_dropdown": "I don't have to pay a fee",
             "i90_loc_applied": "i90_loc_applied",
             "i90_loc_granted": "i90_loc_granted",
             "i90_entry": "No",
@@ -14187,6 +15232,8 @@
             "i90i912_p3_self_gm": "i90_given i90_middle",
             "i90i912_p3_self_name": "i90_given i90_middle i90_family",
             "i90i912_p3_self_forms": "I-90",
+            "i90g1450_amount": "465",
+            "i90g1650_amount": "465",
             "user_county": "Los Angeles County",
             "i90_nc_no": true,
             "i90_m_us_no": true,
@@ -14241,6 +15288,7 @@
             "question-container-28",
             "question-container-30",
             "question-container-40",
+            "question-container-103",
             "question-container-41",
             "question-container-42",
             "question-container-43",
@@ -14260,19 +15308,21 @@
             "question-container-68",
             "question-container-69",
             "question-container-70",
-            "question-container-71"
+            "question-container-71",
+            "question-container-104",
+            "question-container-107"
           ],
           "markers": true,
-          "logic": "26874:15lm4ev"
+          "logic": "28357:t9mn9r"
         },
-        "bakedAt": "2026-11-26T04:19:42.518Z"
+        "bakedAt": "2026-12-02T07:53:14.232Z"
       },
       "section": {
         "maximum": {
           "values": {
             "i90_family": "i90_family Maria Elena Ro[end]",
             "i90_given": "i90_given Mar[end]",
-            "i90_middle": "i90_middle",
+            "i90_middle": "i90_middle Maria Elenax[end]",
             "i90_anumber": "~ber[end]",
             "i90_oan": "i90_oan[end]",
             "i90_namechg": "Yes",
@@ -14525,7 +15575,7 @@
             "replace_or_renew_a_green_card_default_checkbox": true,
             "__projectId": "p_i90_replace_or_renew_a_green_card",
             "i90_na": "N/A",
-            "i90_middle_box": "i90_middle",
+            "i90_middle_box": "i90_middle Maria Elenax[end]",
             "i90_cmiddle_box__a": "i90_cmiddle",
             "i90_cmiddle_box": "i90_cmiddle",
             "i90_m_ubox_apt": true,
@@ -14545,7 +15595,7 @@
             "i90_email_box": "test@example.com",
             "i90_p8_family": "i90_family Maria Elena Ro[end]",
             "i90_p8_given": "i90_given Mar[end]",
-            "i90_p8_middle": "i90_middle",
+            "i90_p8_middle": "i90_middle Maria Elenax[end]",
             "i90_p8_anumber": "~ber[end]",
             "i90_p8_3_page": "3",
             "i90_p8_3_part": "3",
@@ -14565,7 +15615,7 @@
             "i90_p8_7_text": "i90_admit_poe_type",
             "i90i912_family_name": "i90_family Maria Elena Ro[end]",
             "i90i912_given_name": "i90_given Mar[end]",
-            "i90i912_middle_name": "i90_middle",
+            "i90i912_middle_name": "i90_middle Maria Elenax[end]",
             "i90i912_othername_1_family": "i90_cfamily Maria Elena Rodri[end]",
             "i90i912_othername_2_family": "i90i912_on_family",
             "i90i912_othername_1_given": "i90_cgiven Maria Elena Rodr[end]",
@@ -14584,8 +15634,8 @@
             "i90i912_status": "Conditional permanent resident",
             "i90i912_stmt_interpreter": true,
             "i90i912_stmt_preparer": true,
-            "i90i912_p3_self_gm": "i90_given Mar[end] i90_middle",
-            "i90i912_p3_self_name": "i90_given Mar[end] i90_middle i90_family Maria Elena Ro[end]",
+            "i90i912_p3_self_gm": "i90_given Mar[end] i90_middle Maria Elenax[end]",
+            "i90i912_p3_self_name": "i90_given Mar[end] i90_middle Maria Elenax[end] i90_family Maria Elena Ro[end]",
             "i90i912_p3_self_forms": "I-90",
             "i90i912_total_forms": "100",
             "i90i912_guardian": true,
@@ -14759,10 +15809,12 @@
             "question-container-91",
             "question-container-94",
             "question-container-95",
-            "question-container-97"
+            "question-container-97",
+            "question-container-104",
+            "question-container-107"
           ],
           "markers": true,
-          "logic": "26867:18dzubu"
+          "logic": "28350:n5mof6"
         },
         "minimum": {
           "values": {
@@ -14803,6 +15855,9 @@
             "i90_reason_b_dropdown": "I believe I was misclassified as a conditional permanent resident, because I was married for two or more years when I obtained conditional permanent residence",
             "i90_fee_waiver": "No",
             "i90_fee_waiver_dropdown": "No",
+            "i90_pay_method": "I don't have to pay a fee",
+            "i90_pay_method_i_don_t_have_to_pay_a_fee": true,
+            "i90_pay_method_dropdown": "I don't have to pay a fee",
             "i90_loc_applied": "i90_loc_applied",
             "i90_loc_granted": "i90_loc_granted",
             "i90_entry": "No",
@@ -14866,6 +15921,8 @@
             "i90i912_p3_self_gm": "i90_given i90_middle",
             "i90i912_p3_self_name": "i90_given i90_middle i90_family",
             "i90i912_p3_self_forms": "I-90",
+            "i90g1450_amount": "465",
+            "i90g1650_amount": "465",
             "user_county": "Los Angeles County",
             "i90_nc_no": true,
             "i90_m_us_no": true,
@@ -14920,6 +15977,7 @@
             "question-container-28",
             "question-container-30",
             "question-container-40",
+            "question-container-103",
             "question-container-41",
             "question-container-42",
             "question-container-43",
@@ -14941,14 +15999,16 @@
             "question-container-70",
             "question-container-71",
             "question-container-72",
-            "question-container-75"
+            "question-container-75",
+            "question-container-104",
+            "question-container-107"
           ],
           "markers": true,
-          "logic": "26867:18dzubu"
+          "logic": "28350:n5mof6"
         },
-        "bakedAt": "2026-11-26T04:19:58.265Z"
+        "bakedAt": "2026-12-02T07:53:34.096Z"
       }
     },
-    "bakedAt": "2026-11-26T04:19:58.265Z"
+    "bakedAt": "2026-12-02T07:53:34.096Z"
   }
 }

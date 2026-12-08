@@ -22,6 +22,7 @@
  *
  * Run after changing a partial or adding an interview:   node scripts/sync-layout.js
  * Check without writing:           node scripts/sync-layout.js --check
+ * Every page but the interviews:   node scripts/sync-layout.js --skip-forms
  */
 const fs = require('fs');
 const path = require('path');
@@ -39,8 +40,28 @@ const escHtml = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').re
 // Which catalog form and category each interview folder is, for the page head above the interview.
 const FORM_OF_FOLDER = new Map(CATALOG.categories.flatMap((cat) => cat.forms
   .map((form) => [((form.url || '').match(/^\/Forms\/([^/]+)\//) || [])[1], { form, cat }]).filter(([folder]) => folder)));
+// Where each interview's forms go: the line under "Your forms are ready" (data/checklists.json, built by
+// scripts/build-catalog.js from each guide's "destination" and data/destinations.json). An interview with no
+// entry gets the line scripts/destination-rules.js gives one without a kind, never the court's by default.
+const RULES = require('./destination-rules');
+const CHECKLISTS = (() => {
+  try { return JSON.parse(fs.readFileSync(path.join(PUBLIC, 'data', 'checklists.json'), 'utf8')); } catch (e) { return {}; }
+})();
+function finishOf(folder) {
+  const entry = CHECKLISTS[folder];
+  if (!entry) return RULES.NEUTRAL;
+  if (entry.finish && entry.finish.line) return entry.finish;
+  // A checklists.json built before "finish": worked out the way build-catalog.js does.
+  try {
+    const guide = JSON.parse(fs.readFileSync(path.join(PUBLIC, 'data', 'guides', entry.card + '.json'), 'utf8'));
+    return RULES.finishFor(RULES.load(PUBLIC), guide, folder, entry.steps);
+  } catch (e) { return RULES.NEUTRAL; }
+}
 const SKIP = new Set(['node_modules', 'partials', 'Admin', 'Auto-Form-Creator', 'Bot', 'tickets', 'CountyLookup']);
 const check = process.argv.includes('--check');
+// --skip-forms: every page but the interviews (public/Forms/), which are left as they are (build-catalog.js
+// --skip-forms, while interviews are being republished; a later full run brings them up to date).
+const skipForms = process.argv.includes('--skip-forms');
 
 const partial = Object.fromEntries(PARTS.map((name) => [name, fs.readFileSync(path.join(PUBLIC, 'partials', `${name}.html`), 'utf8').trimEnd()]));
 
@@ -116,10 +137,14 @@ function applyLayout(before, rel) {
       '<div id="main" tabindex="-1"></div>'].join('\n') : '<div id="main" tabindex="-1"></div>';
     after = after.replace(/[ \t]*<!-- fs:interviewhead -->[\s\S]*?<!-- \/fs:interviewhead -->\n?/, '');
     after = after.replace(/([ \t]*)<div id="questions"/, (m, indent) => `${block('interviewhead', head, indent)}\n${m}`);
-    // 5. The finish screen of a free interview: download, not checkout.
+    // 5. The finish screen of a free interview: download, not checkout. The line under the heading says where
+    //    this interview's forms go (finishOf, above), marked with its kind (data-fs-finish) for
+    //    tools/tests/content-audit.js; it used to say "file them with the court" on every interview.
+    const finish = finishOf(folder);
     after = after
       .replace('Thank you for completing the survey<br>', 'Your forms are ready<br>')
-      .replace('Your paperwork is now ready, please proceed to checkout', 'Download them below, then print, sign and file them with the court.')
+      .replace(/(<div id="thankYouMessage"[^>]*>Your forms are ready<br><span)([^>]*)>[^<]*<\/span>/, (m, open, attrs) =>
+        `${open}${attrs.replace(/\sdata-fs-finish="[^"]*"/, '')} data-fs-finish="${escHtml(finish.kind || '')}">${escHtml(finish.line)}</span>`)
       .replace('>\u{1F4CB} Your Personalized Checklist<', '>Your filing checklist<')
       .replace('onclick="downloadAllPdfs()" style="font-size: 1.2em;">Download PDFs<', 'onclick="downloadAllPdfs()" style="font-size: 1.2em;">Download my forms<')
       .replace('onclick="showPreviewPdfsModal()" style="font-size: 1.2em;">Preview PDFs<', 'onclick="showPreviewPdfsModal()" style="font-size: 1.2em;">Preview my forms<')
@@ -142,8 +167,9 @@ if (require.main !== module) return;
 let changed = 0;
 let stale = 0;
 for (const file of pages(PUBLIC)) {
-  const before = fs.readFileSync(file, 'utf8');
   const rel = path.relative(PUBLIC, file);
+  if (skipForms && rel.split(path.sep)[0] === 'Forms') continue;
+  const before = fs.readFileSync(file, 'utf8');
   const after = applyLayout(before, rel);
   if (after !== before) {
     if (check) { stale++; console.log(`out of date: ${rel}`); }

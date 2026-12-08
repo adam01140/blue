@@ -14,6 +14,11 @@
  *   - Plain words (owner's rule: "accessible to everybody ... not regurgitate legal jargon"): no sentence over
  *     32 words, an average under 20, none of the words on the list below, and a legal term explained.
  *   - Sources are official: the courts', the state's or the federal agency's own sites.
+ *   - Where the forms go ("destination") and who to ask for help ("referral"), kinds from data/destinations.json:
+ *     every live interview has both; the destination's own steps are in its checklist and nothing there
+ *     contradicts it (a court one never says "Nothing is filed with a court", and no step sends the papers
+ *     elsewhere); the referral fits the destination; each finish line fits on one line on a desktop
+ *     (scripts/destination-rules.js).
  *
  *   node scripts/check-guides.js                 the published guides
  *   node scripts/check-guides.js --dir <folder>  guides somewhere else (before they're copied in)
@@ -30,6 +35,8 @@ const PUBLIC = path.join(__dirname, '..', 'public');
 const dirArg = process.argv.indexOf('--dir');
 const DIR = dirArg > 0 ? process.argv[dirArg + 1] : path.join(PUBLIC, 'data', 'guides');
 const catalog = JSON.parse(fs.readFileSync(path.join(PUBLIC, 'data', 'catalog.json'), 'utf8'));
+const rules = require('./destination-rules');
+const destinations = rules.load(PUBLIC);
 const packets = JSON.parse(fs.readFileSync(path.join(PUBLIC, 'data', 'packets.json'), 'utf8'));
 
 const all = [];
@@ -63,6 +70,16 @@ files.forEach((f) => {
   try { guides[f.replace(/\.json$/, '')] = JSON.parse(fs.readFileSync(path.join(DIR, f), 'utf8')); } catch (e) { bad(f, 'is not JSON: ' + e.message); }
 });
 cards.forEach((c) => { if (!guides[c.id]) bad(c.id, 'live card with no guide'); });
+
+// A name on an interview's page: a question, an answer's box, a box of a question, or a box the page works out
+// (its published gui.json says it, in quotes).
+const pageText = {};
+function pageHas(folder, name) {
+  if (!(folder in pageText)) {
+    try { pageText[folder] = fs.readFileSync(path.join(PUBLIC, 'Forms', folder, 'gui.json'), 'utf8'); } catch (e) { pageText[folder] = ''; }
+  }
+  return pageText[folder].indexOf('"' + name + '"') !== -1;
+}
 
 let allWords = 0, allSentences = 0;
 Object.entries(guides).forEach(([id, g]) => {
@@ -164,12 +181,23 @@ Object.entries(guides).forEach(([id, g]) => {
       sentences(s.text || '').forEach((x) => { allWords += words(x); allSentences++; });
       if (s.if) {
         const any = (s.if.anyForms || []);
-        if (!any.length) bad(id, f + '[' + k + '] has an "if" with no forms');
+        const ticked = (s.if.ticked || []);
+        if (!any.length && !ticked.length) bad(id, f + '[' + k + '] has an "if" with no forms');
         any.forEach((c) => { if (codes.size && !codes.has(c) && !String(c).split('/').some((x) => codes.has(x))) bad(id, f + '[' + k + '] names ' + c + ', which isn\'t in its packet'); });
+        // "ticked" (December 2, 2026): boxes of the interview's own page (js/my-documents.js checklistSteps).
+        ticked.forEach((n) => { if (!pageHas(f, n)) bad(id, f + '[' + k + '] "if" ticked names ' + n + ', which its interview\'s page doesn\'t have'); });
       }
+      // "{{name}}" is the person's own answer under that name (js/my-documents.js stepText); the name must be on the page.
+      String(s.text || '').replace(/\{\{([A-Za-z0-9_]+)\}\}/g, (m, n) => { if (!pageHas(f, n)) bad(id, f + '[' + k + '] says {{' + n + '}}, which its interview\'s page doesn\'t have'); return m; });
     });
   });
+  // Where the forms go and who to ask for help (data/destinations.json; scripts/destination-rules.js): every live
+  // interview names both, and neither may contradict its checklist (the finish screen said "file them with the
+  // court" on every interview, the living trust's and the USCIS forms' too: independent review, December 1, 2026).
+  if (g.destination && typeof g.destination === 'object') Object.keys(g.destination).forEach((f) => { if (!want.includes(f)) bad(id, '"destination" names ' + f + ', which isn\'t behind this card'); });
+  want.forEach((f) => rules.problemsFor(destinations, g, f, (g.checklists || {})[f] || []).forEach((p) => bad(id, p)));
 });
+rules.vocabularyProblems(destinations).forEach((p) => bad('data/destinations.json', p));
 const avg = allSentences ? allWords / allSentences : 0;
 if (avg >= 20) { failed++; problems.push('the average sentence is ' + avg.toFixed(1) + ' words (wants under 20)'); }
 problems.forEach((p) => console.log('FAIL  ' + p));

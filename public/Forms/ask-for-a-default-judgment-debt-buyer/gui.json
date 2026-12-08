@@ -1252,9 +1252,9 @@
       "sectionName": "The Plaintiffs",
       "questions": [
         {
-          "questionId": 11,
-          "text": "What is the full name of the debt buyer suing?",
-          "type": "text",
+          "questionId": 149,
+          "text": "Is any plaintiff a corporation, an LLC or another kind of business entity?",
+          "type": "dropdown",
           "logic": {
             "enabled": true,
             "conditions": [
@@ -1265,6 +1265,130 @@
               {
                 "prevQuestion": "10",
                 "prevAnswer": "Yes, it says all of them"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "No, every plaintiff is a person",
+                "type": "checkbox",
+                "nodeId": "fdb_entity_no",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Yes, and a lawyer represents it",
+                "type": "checkbox",
+                "nodeId": "fdb_entity_lawyer",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Yes, and no lawyer represents it",
+                "type": "checkbox",
+                "nodeId": "fdb_entity_no_lawyer",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "149",
+                "prevAnswer": "Yes, and no lawyer represents it",
+                "message": "In superior court, a corporation, an LLC or another business entity must have a lawyer (California Courts Self-Help Guide). Only small claims court lets a business go to court without one. Have a lawyer file the request for the business."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "A person who runs a business under a business name, as its only owner, isn't an entity. In this court, a business entity must have a lawyer. Only small claims court lets a business go to court without one (California Courts Self-Help Guide)."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "No, every plaintiff is a person",
+            "Yes, and a lawyer represents it",
+            "Yes, and no lawyer represents it"
+          ],
+          "labels": [],
+          "nameId": "fdb_entity",
+          "placeholder": ""
+        },
+        {
+          "questionId": 11,
+          "text": "What is the full name of the debt buyer suing?",
+          "type": "text",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "149",
+                "prevAnswer": "No, every plaintiff is a person"
+              },
+              {
+                "prevQuestion": "149",
+                "prevAnswer": "Yes, and a lawyer represents it"
+              },
+              {
+                "prevQuestion": "149",
+                "prevAnswer": "Yes, and no lawyer represents it"
               }
             ]
           },
@@ -14803,7 +14927,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 14,
-  "questionCounter": 149,
+  "questionCounter": 150,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Ask for a Default Judgment (Debt Buyer)",
@@ -43730,6 +43854,8 @@
             "fdb_sol_dropdown": "Yes",
             "fdb_alleges": "Yes, it says all of them",
             "fdb_alleges_dropdown": "Yes, it says all of them",
+            "fdb_entity": "Yes, and a lawyer represents it",
+            "fdb_entity_dropdown": "Yes, and a lawyer represents it",
             "fdb_pl_1_name": "fdb_pl_1_name",
             "fdb_more_pl_1": "Yes",
             "fdb_more_pl_1_dropdown": "Yes",
@@ -43752,16 +43878,9 @@
             "fdb_df_1_atty": "fdb_df_1_atty",
             "fdb_df_1_kind": "A person",
             "fdb_df_1_kind_dropdown": "A person",
-            "fdb_df_1_mil": "No, they are not in the military",
-            "fdb_df_1_mil_dropdown": "No, they are not in the military",
-            "fdb_df_1_milwhy_the_search_results_i_received_from_the_military_status_website_say_so": true,
-            "fdb_df_1_milwhy_i_am_in_regular_communication_with_them_and_know_it": true,
-            "fdb_df_1_milwhy_i_recently_contacted_them_and_they_told_me": true,
-            "fdb_df_1_milwhy_they_were_discharged_from_u_s_military_service": true,
-            "fdb_df_1_milwhy_they_are_incarcerated": true,
-            "fdb_df_1_milwhy_another_reason": true,
-            "fdb_df_1_discharged_date": "2024-06-15",
-            "fdb_df_1_why_other_text": "fdb_df_1_why_other_text",
+            "fdb_df_1_mil": "Yes, they are in the military",
+            "fdb_df_1_mil_dropdown": "Yes, they are in the military",
+            "fdb_df_1_mil_facts_yes": "fdb_df_1_mil_facts_yes",
             "fdb_more_df_1": "Yes",
             "fdb_more_df_1_dropdown": "Yes",
             "fdb_df_2_name": "fdb_df_2_name",
@@ -44006,7 +44125,6 @@
             "ask_for_a_default_judgment_debt_buyer__default_checkbox": true,
             "fdb_cost_other1_desc_more": true,
             "fdb_cost_other2_desc_more": true,
-            "fdb_jud_5a_more": true,
             "__projectId": "p_civ105_debt_buyer_default",
             "fdb_pl_1_on": true,
             "fdb_pl_1_listed": "fdb_pl_1_name",
@@ -44109,55 +44227,33 @@
             "fdb_personal_f": "100",
             "fdb_consumer_f": "100",
             "fdb_df_1_person_in": true,
+            "fdb_df_1_mil_bad": true,
             "fdb_df_2_person_in": true,
             "fdb_df_3_person_in": true,
             "fdb_df_4_person_in": true,
-            "fdb_item9_on": true,
-            "fdb_i9a": true,
-            "fdb_i9b": true,
-            "fdb_i9c": true,
-            "fdb_i9d": true,
-            "fdb_i9e_jail": true,
-            "fdb_i9d_date": "06-15-2024, 06-15-2024, 06-15-2024, 06-15-2024",
-            "fdb_i9e": true,
-            "fdb_df_1_other_line_w1": "-",
-            "fdb_df_1_other_line": "fdb_df_1_name - fdb_df_1_why_other_text",
+            "fdb_mil_bad": true,
             "fdb_df_2_other_line_w3": "-",
             "fdb_df_2_other_line": "fdb_df_2_name - fdb_df_2_why_other_text",
             "fdb_df_3_other_line_w5": "-",
             "fdb_df_3_other_line": "fdb_df_3_name - fdb_df_3_why_other_text",
             "fdb_df_4_other_line_w7": "-",
             "fdb_df_4_other_line": "fdb_df_4_name - fdb_df_4_why_other_text",
-            "fdb_i9f": true,
-            "fdb_i9_earlier": true,
-            "fdb_i9_earlier_words": "The defendants in this declaration are those named in item 1d (default entered earlier).",
-            "fdb_df_1_other_line9": "fdb_df_1_name - fdb_df_1_why_other_text",
-            "fdb_df_2_other_line9": "fdb_df_2_name - fdb_df_2_why_other_text",
-            "fdb_df_3_other_line9": "fdb_df_3_name - fdb_df_3_why_other_text",
-            "fdb_df_4_other_line9": "fdb_df_4_name - fdb_df_4_why_other_text",
-            "fdb_i9f_text": "The defendants in this declaration are those named in item 1d (default entered earlier).\nfdb_df_1_name - fdb_df_1_why_other_text\nfdb_df_2_name - fdb_df_2_why_other_text\nfdb_df_3_name - fdb_df_3_why_other_text\nfdb_df_4_name - fdb_df_4_why_other_text",
+            "fdb_i9_not_made": true,
+            "fdb_i9_not_made_words": "Item 9 is not declared: see the attached military status declaration (form MC-030). The signature below is for item 10 only.",
+            "fdb_i9f_text": "Item 9 is not declared: see the attached military status declaration (form MC-030). The signature below is for item 10 only.",
             "fdb_sign910": true,
             "fdb_decl910_name": "fdb_lawyer_name",
-            "fdb_df_1_dis_on": true,
             "fdb_df_2_dis_on": true,
             "fdb_df_3_dis_on": true,
             "fdb_df_4_dis_on": true,
-            "fdb_df_1_dis9": true,
-            "fdb_df_2_dis9": true,
-            "fdb_df_3_dis9": true,
-            "fdb_df_4_dis9": true,
-            "fdb_df_1_r_w11": "the search results I received from https://scra.dmdc.osd.mil/ say they are not in the U.S. military service",
-            "fdb_df_1_r_w12": "I am in regular communication with them and know that they are not in the U.S. military service",
-            "fdb_df_1_r_w13": "I recently contacted them, and they told me that they are not in the U.S. military service",
-            "fdb_df_1_r_w14": "they are incarcerated",
-            "fdb_df_1_r_dis_t": "they were discharged from U.S. military service on or about 06-15-2024",
-            "fdb_df_1_r_dis": "they were discharged from U.S. military service on or about 06-15-2024",
-            "fdb_df_1_r_oth": "fdb_df_1_why_other_text",
-            "fdb_df_1_reasons": "the search results I received from https://scra.dmdc.osd.mil/ say they are not in the U.S. military service; I am in regular communication with them and know that they are not in the U.S. military service; I recently contacted them, and they told me that they are not in the U.S. military service; they are incarcerated; they were discharged from U.S. military service on or about 06-15-2024; fdb_df_1_why_other_text",
-            "fdb_df_1_rd_w15": ".",
-            "fdb_df_1_reasons_dot": "the search results I received from https://scra.dmdc.osd.mil/ say they are not in the U.S. military service; I am in regular communication with them and know that they are not in the U.S. military service; I recently contacted them, and they told me that they are not in the U.S. military service; they are incarcerated; they were discharged from U.S. military service on or about 06-15-2024; fdb_df_1_why_other_text.",
-            "fdb_df_1_ml_no_w16": "is not in the military service of the United States. I know this because",
-            "fdb_df_1_ml_no": "fdb_df_1_name is not in the military service of the United States. I know this because the search results I received from https://scra.dmdc.osd.mil/ say they are not in the U.S. military service; I am in regular communication with them and know that they are not in the U.S. military service; I recently contacted them, and they told me that they are not in the U.S. military service; they are incarcerated; they were discharged from U.S. military service on or about 06-15-2024; fdb_df_1_why_other_text.",
+            "fdb_milfile": true,
+            "fdb_mil_name_role": "fdb_lawyer_name, the attorney for the plaintiff in this case.",
+            "fdb_mil_intro_w9": "I am",
+            "fdb_mil_intro_w10": "I make this declaration under the Servicemembers Civil Relief Act (50 U.S.C. § 3931(b)(1)) about each defendant against whom judgment is requested in the Request for Entry of Default (Fair Debt Buying Practices Act) (form CIV-105) filed with it.",
+            "fdb_mil_intro": "I am fdb_lawyer_name, the attorney for the plaintiff in this case. I make this declaration under the Servicemembers Civil Relief Act (50 U.S.C. § 3931(b)(1)) about each defendant against whom judgment is requested in the Request for Entry of Default (Fair Debt Buying Practices Act) (form CIV-105) filed with it.",
+            "fdb_df_1_ml_yes_w18": "is in the military service of the United States.",
+            "fdb_df_1_ml_yes": "fdb_df_1_name is in the military service of the United States. fdb_df_1_mil_facts_yes",
+            "fdb_df_1_ml_line": "fdb_df_1_name is in the military service of the United States. fdb_df_1_mil_facts_yes",
             "fdb_df_2_r_w21": "the search results I received from https://scra.dmdc.osd.mil/ say they are not in the U.S. military service",
             "fdb_df_2_r_w22": "I am in regular communication with them and know that they are not in the U.S. military service",
             "fdb_df_2_r_w23": "I recently contacted them, and they told me that they are not in the U.S. military service",
@@ -44170,6 +44266,7 @@
             "fdb_df_2_reasons_dot": "the search results I received from https://scra.dmdc.osd.mil/ say they are not in the U.S. military service; I am in regular communication with them and know that they are not in the U.S. military service; I recently contacted them, and they told me that they are not in the U.S. military service; they are incarcerated; they were discharged from U.S. military service on or about 06-15-2024; fdb_df_2_why_other_text.",
             "fdb_df_2_ml_no_w26": "is not in the military service of the United States. I know this because",
             "fdb_df_2_ml_no": "fdb_df_2_name is not in the military service of the United States. I know this because the search results I received from https://scra.dmdc.osd.mil/ say they are not in the U.S. military service; I am in regular communication with them and know that they are not in the U.S. military service; I recently contacted them, and they told me that they are not in the U.S. military service; they are incarcerated; they were discharged from U.S. military service on or about 06-15-2024; fdb_df_2_why_other_text.",
+            "fdb_df_2_ml_line": "fdb_df_2_name is not in the military service of the United States. I know this because the search results I received from https://scra.dmdc.osd.mil/ say they are not in the U.S. military service; I am in regular communication with them and know that they are not in the U.S. military service; I recently contacted them, and they told me that they are not in the U.S. military service; they are incarcerated; they were discharged from U.S. military service on or about 06-15-2024; fdb_df_2_why_other_text.",
             "fdb_df_3_r_w31": "the search results I received from https://scra.dmdc.osd.mil/ say they are not in the U.S. military service",
             "fdb_df_3_r_w32": "I am in regular communication with them and know that they are not in the U.S. military service",
             "fdb_df_3_r_w33": "I recently contacted them, and they told me that they are not in the U.S. military service",
@@ -44182,6 +44279,7 @@
             "fdb_df_3_reasons_dot": "the search results I received from https://scra.dmdc.osd.mil/ say they are not in the U.S. military service; I am in regular communication with them and know that they are not in the U.S. military service; I recently contacted them, and they told me that they are not in the U.S. military service; they are incarcerated; they were discharged from U.S. military service on or about 06-15-2024; fdb_df_3_why_other_text.",
             "fdb_df_3_ml_no_w36": "is not in the military service of the United States. I know this because",
             "fdb_df_3_ml_no": "fdb_df_3_name is not in the military service of the United States. I know this because the search results I received from https://scra.dmdc.osd.mil/ say they are not in the U.S. military service; I am in regular communication with them and know that they are not in the U.S. military service; I recently contacted them, and they told me that they are not in the U.S. military service; they are incarcerated; they were discharged from U.S. military service on or about 06-15-2024; fdb_df_3_why_other_text.",
+            "fdb_df_3_ml_line": "fdb_df_3_name is not in the military service of the United States. I know this because the search results I received from https://scra.dmdc.osd.mil/ say they are not in the U.S. military service; I am in regular communication with them and know that they are not in the U.S. military service; I recently contacted them, and they told me that they are not in the U.S. military service; they are incarcerated; they were discharged from U.S. military service on or about 06-15-2024; fdb_df_3_why_other_text.",
             "fdb_df_4_r_w41": "the search results I received from https://scra.dmdc.osd.mil/ say they are not in the U.S. military service",
             "fdb_df_4_r_w42": "I am in regular communication with them and know that they are not in the U.S. military service",
             "fdb_df_4_r_w43": "I recently contacted them, and they told me that they are not in the U.S. military service",
@@ -44194,6 +44292,11 @@
             "fdb_df_4_reasons_dot": "the search results I received from https://scra.dmdc.osd.mil/ say they are not in the U.S. military service; I am in regular communication with them and know that they are not in the U.S. military service; I recently contacted them, and they told me that they are not in the U.S. military service; they are incarcerated; they were discharged from U.S. military service on or about 06-15-2024; fdb_df_4_why_other_text.",
             "fdb_df_4_ml_no_w46": "is not in the military service of the United States. I know this because",
             "fdb_df_4_ml_no": "fdb_df_4_name is not in the military service of the United States. I know this because the search results I received from https://scra.dmdc.osd.mil/ say they are not in the U.S. military service; I am in regular communication with them and know that they are not in the U.S. military service; I recently contacted them, and they told me that they are not in the U.S. military service; they are incarcerated; they were discharged from U.S. military service on or about 06-15-2024; fdb_df_4_why_other_text.",
+            "fdb_df_4_ml_line": "fdb_df_4_name is not in the military service of the United States. I know this because the search results I received from https://scra.dmdc.osd.mil/ say they are not in the U.S. military service; I am in regular communication with them and know that they are not in the U.S. military service; I recently contacted them, and they told me that they are not in the U.S. military service; they are incarcerated; they were discharged from U.S. military service on or about 06-15-2024; fdb_df_4_why_other_text.",
+            "fdb_mil_text": "I am fdb_lawyer_name, the attorney for the plaintiff in this case. I make this declaration under the Servicemembers Civil Relief Act (50 U.S.C. § 3931(b)(1)) about each defendant against whom judgment is requested in the Request for Entry of Default (Fair Debt Buying Practices Act) (form CIV-105) filed with it.\n\nfdb_df_1_name is in the military service of the United States. fdb_df_1_mil_facts_yes\n\nfdb_df_2_name is not in the military service of the United States. I know this because the search results I received from https://scra.dmdc.osd.mil/ say they are not in the U.S. military service; I am in regular communication with them and know that they are not in the U.S. military service; I recently contacted them, and they told me that they are not in the U.S. military service; they are incarcerated; they were discharged from U.S. military service on or about 06-15-2024; fdb_df_2_why_other_text.\n\nfdb_df_3_name is not in the military service of the United States. I know this because the search results I received from https://scra.dmdc.osd.mil/ say they are not in the U.S. military service; I am in regular communication with them and know that they are not in the U.S. military service; I recently contacted them, and they told me that they are not in the U.S. military service; they are incarcerated; they were discharged from U.S. military service on or about 06-15-2024; fdb_df_3_why_other_text.\n\nfdb_df_4_name is not in the military service of the United States. I know this because the search results I received from https://scra.dmdc.osd.mil/ say they are not in the U.S. military service; I am in regular communication with them and know that they are not in the U.S. military service; I recently contacted them, and they told me that they are not in the U.S. military service; they are incarcerated; they were discharged from U.S. military service on or about 06-15-2024; fdb_df_4_why_other_text.",
+            "fdb_mil_sig_name": "fdb_lawyer_name",
+            "fdb_mil_sig_atty": true,
+            "fdb_mil_sig_pl": true,
             "fdb_dn_o": "fdb_declarant_name",
             "fdb_decl_name": "fdb_declarant_name",
             "fdb_dr_o_w51": ".",
@@ -44347,6 +44450,7 @@
             "fdb_word_plaintiff": "plaintiff",
             "fdb_pl_2_signer": "fdb_pl_2_name, plaintiff",
             "fdb_pl_3_signer": "fdb_pl_3_name, plaintiff",
+            "fdb_jud_5a_more": true,
             "user_county": "Los Angeles County",
             "fdb_debt_buyer_buyer": true,
             "fdb_has_lawyer_yes": true,
@@ -44357,7 +44461,7 @@
             "fdb_df_1_status_default": true,
             "fdb_df_1_addr_known_yes": true,
             "fdb_df_1_kind_person": true,
-            "fdb_df_1_mil_no": true,
+            "fdb_df_1_mil_yes": true,
             "fdb_more_df_1_yes": true,
             "fdb_df_2_status_default": true,
             "fdb_df_2_addr_known_yes": true,
@@ -44402,6 +44506,7 @@
             "fdb_dismiss_q_yes": true,
             "fdb_prejudice_with": true,
             "fdb_separate_q_yes": true,
+            "fdb_entity_lawyer": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -44422,6 +44527,7 @@
             "question-container-8",
             "question-container-9",
             "question-container-10",
+            "question-container-149",
             "question-container-11",
             "question-container-12",
             "question-container-13",
@@ -44433,9 +44539,7 @@
             "question-container-19",
             "question-container-20",
             "question-container-21",
-            "question-container-22",
-            "question-container-25",
-            "question-container-26",
+            "question-container-23",
             "question-container-27",
             "question-container-28",
             "question-container-29",
@@ -44534,7 +44638,7 @@
             "question-container-128"
           ],
           "markers": true,
-          "logic": "29462:ypb9ia"
+          "logic": "29860:31fv9r"
         },
         "minimum": {
           "values": {
@@ -44565,6 +44669,8 @@
             "fdb_sol_dropdown": "Yes",
             "fdb_alleges": "Yes, it says all of them",
             "fdb_alleges_dropdown": "Yes, it says all of them",
+            "fdb_entity": "No, every plaintiff is a person",
+            "fdb_entity_dropdown": "No, every plaintiff is a person",
             "fdb_pl_1_name": "fdb_pl_1_name",
             "fdb_more_pl_1": "No",
             "fdb_more_pl_1_dropdown": "No",
@@ -44661,6 +44767,7 @@
             "fdb_rees_no": true,
             "fdb_credit395_no": true,
             "fdb_judgment_no": true,
+            "fdb_entity_no": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -44680,6 +44787,7 @@
             "question-container-7",
             "question-container-9",
             "question-container-10",
+            "question-container-149",
             "question-container-11",
             "question-container-12",
             "question-container-16",
@@ -44695,9 +44803,9 @@
             "question-container-69"
           ],
           "markers": true,
-          "logic": "29462:ypb9ia"
+          "logic": "29860:31fv9r"
         },
-        "bakedAt": "2026-11-26T03:19:37.959Z"
+        "bakedAt": "2026-12-02T13:42:45.954Z"
       },
       "section": {
         "maximum": {
@@ -44732,6 +44840,8 @@
             "fdb_sol_dropdown": "Yes",
             "fdb_alleges": "Yes, it says all of them",
             "fdb_alleges_dropdown": "Yes, it says all of them",
+            "fdb_entity": "Yes, and a lawyer represents it",
+            "fdb_entity_dropdown": "Yes, and a lawyer represents it",
             "fdb_pl_1_name": "fdb_pl_1_name",
             "fdb_more_pl_1": "Yes",
             "fdb_more_pl_1_dropdown": "Yes",
@@ -44754,16 +44864,9 @@
             "fdb_df_1_atty": "fdb_df_1_atty",
             "fdb_df_1_kind": "A person",
             "fdb_df_1_kind_dropdown": "A person",
-            "fdb_df_1_mil": "No, they are not in the military",
-            "fdb_df_1_mil_dropdown": "No, they are not in the military",
-            "fdb_df_1_milwhy_the_search_results_i_received_from_the_military_status_website_say_so": true,
-            "fdb_df_1_milwhy_i_am_in_regular_communication_with_them_and_know_it": true,
-            "fdb_df_1_milwhy_i_recently_contacted_them_and_they_told_me": true,
-            "fdb_df_1_milwhy_they_were_discharged_from_u_s_military_service": true,
-            "fdb_df_1_milwhy_they_are_incarcerated": true,
-            "fdb_df_1_milwhy_another_reason": true,
-            "fdb_df_1_discharged_date": "2024-06-15",
-            "fdb_df_1_why_other_text": "fdb_df_1_why_other_text",
+            "fdb_df_1_mil": "Yes, they are in the military",
+            "fdb_df_1_mil_dropdown": "Yes, they are in the military",
+            "fdb_df_1_mil_facts_yes": "fdb_df_1_mil_facts_yes",
             "fdb_more_df_1": "Yes",
             "fdb_more_df_1_dropdown": "Yes",
             "fdb_df_2_name": "fdb_df_2_name",
@@ -45008,7 +45111,6 @@
             "ask_for_a_default_judgment_debt_buyer__default_checkbox": true,
             "fdb_cost_other1_desc_more": true,
             "fdb_cost_other2_desc_more": true,
-            "fdb_jud_5a_more": true,
             "__projectId": "p_civ105_debt_buyer_default",
             "fdb_pl_1_on": true,
             "fdb_pl_1_listed": "fdb_pl_1_name",
@@ -45111,55 +45213,33 @@
             "fdb_personal_f": "100",
             "fdb_consumer_f": "100",
             "fdb_df_1_person_in": true,
+            "fdb_df_1_mil_bad": true,
             "fdb_df_2_person_in": true,
             "fdb_df_3_person_in": true,
             "fdb_df_4_person_in": true,
-            "fdb_item9_on": true,
-            "fdb_i9a": true,
-            "fdb_i9b": true,
-            "fdb_i9c": true,
-            "fdb_i9d": true,
-            "fdb_i9e_jail": true,
-            "fdb_i9d_date": "06-15-2024, 06-15-2024, 06-15-2024, 06-15-2024",
-            "fdb_i9e": true,
-            "fdb_df_1_other_line_w1": "-",
-            "fdb_df_1_other_line": "fdb_df_1_name - fdb_df_1_why_other_text",
+            "fdb_mil_bad": true,
             "fdb_df_2_other_line_w3": "-",
             "fdb_df_2_other_line": "fdb_df_2_name - fdb_df_2_why_other_text",
             "fdb_df_3_other_line_w5": "-",
             "fdb_df_3_other_line": "fdb_df_3_name - fdb_df_3_why_other_text",
             "fdb_df_4_other_line_w7": "-",
             "fdb_df_4_other_line": "fdb_df_4_name - fdb_df_4_why_other_text",
-            "fdb_i9f": true,
-            "fdb_i9_earlier": true,
-            "fdb_i9_earlier_words": "The defendants in this declaration are those named in item 1d (default entered earlier).",
-            "fdb_df_1_other_line9": "fdb_df_1_name - fdb_df_1_why_other_text",
-            "fdb_df_2_other_line9": "fdb_df_2_name - fdb_df_2_why_other_text",
-            "fdb_df_3_other_line9": "fdb_df_3_name - fdb_df_3_why_other_text",
-            "fdb_df_4_other_line9": "fdb_df_4_name - fdb_df_4_why_other_text",
-            "fdb_i9f_text": "The defendants in this declaration are those named in item 1d (default entered earlier).\nfdb_df_1_name - fdb_df_1_why_other_text\nfdb_df_2_name - fdb_df_2_why_other_text\nfdb_df_3_name - fdb_df_3_why_other_text\nfdb_df_4_name - fdb_df_4_why_other_text",
+            "fdb_i9_not_made": true,
+            "fdb_i9_not_made_words": "Item 9 is not declared: see the attached military status declaration (form MC-030). The signature below is for item 10 only.",
+            "fdb_i9f_text": "Item 9 is not declared: see the attached military status declaration (form MC-030). The signature below is for item 10 only.",
             "fdb_sign910": true,
             "fdb_decl910_name": "fdb_lawyer_name",
-            "fdb_df_1_dis_on": true,
             "fdb_df_2_dis_on": true,
             "fdb_df_3_dis_on": true,
             "fdb_df_4_dis_on": true,
-            "fdb_df_1_dis9": true,
-            "fdb_df_2_dis9": true,
-            "fdb_df_3_dis9": true,
-            "fdb_df_4_dis9": true,
-            "fdb_df_1_r_w11": "the search results I received from https://scra.dmdc.osd.mil/ say they are not in the U.S. military service",
-            "fdb_df_1_r_w12": "I am in regular communication with them and know that they are not in the U.S. military service",
-            "fdb_df_1_r_w13": "I recently contacted them, and they told me that they are not in the U.S. military service",
-            "fdb_df_1_r_w14": "they are incarcerated",
-            "fdb_df_1_r_dis_t": "they were discharged from U.S. military service on or about 06-15-2024",
-            "fdb_df_1_r_dis": "they were discharged from U.S. military service on or about 06-15-2024",
-            "fdb_df_1_r_oth": "fdb_df_1_why_other_text",
-            "fdb_df_1_reasons": "the search results I received from https://scra.dmdc.osd.mil/ say they are not in the U.S. military service; I am in regular communication with them and know that they are not in the U.S. military service; I recently contacted them, and they told me that they are not in the U.S. military service; they are incarcerated; they were discharged from U.S. military service on or about 06-15-2024; fdb_df_1_why_other_text",
-            "fdb_df_1_rd_w15": ".",
-            "fdb_df_1_reasons_dot": "the search results I received from https://scra.dmdc.osd.mil/ say they are not in the U.S. military service; I am in regular communication with them and know that they are not in the U.S. military service; I recently contacted them, and they told me that they are not in the U.S. military service; they are incarcerated; they were discharged from U.S. military service on or about 06-15-2024; fdb_df_1_why_other_text.",
-            "fdb_df_1_ml_no_w16": "is not in the military service of the United States. I know this because",
-            "fdb_df_1_ml_no": "fdb_df_1_name is not in the military service of the United States. I know this because the search results I received from https://scra.dmdc.osd.mil/ say they are not in the U.S. military service; I am in regular communication with them and know that they are not in the U.S. military service; I recently contacted them, and they told me that they are not in the U.S. military service; they are incarcerated; they were discharged from U.S. military service on or about 06-15-2024; fdb_df_1_why_other_text.",
+            "fdb_milfile": true,
+            "fdb_mil_name_role": "fdb_lawyer_name, the attorney for the plaintiff in this case.",
+            "fdb_mil_intro_w9": "I am",
+            "fdb_mil_intro_w10": "I make this declaration under the Servicemembers Civil Relief Act (50 U.S.C. § 3931(b)(1)) about each defendant against whom judgment is requested in the Request for Entry of Default (Fair Debt Buying Practices Act) (form CIV-105) filed with it.",
+            "fdb_mil_intro": "I am fdb_lawyer_name, the attorney for the plaintiff in this case. I make this declaration under the Servicemembers Civil Relief Act (50 U.S.C. § 3931(b)(1)) about each defendant against whom judgment is requested in the Request for Entry of Default (Fair Debt Buying Practices Act) (form CIV-105) filed with it.",
+            "fdb_df_1_ml_yes_w18": "is in the military service of the United States.",
+            "fdb_df_1_ml_yes": "fdb_df_1_name is in the military service of the United States. fdb_df_1_mil_facts_yes",
+            "fdb_df_1_ml_line": "fdb_df_1_name is in the military service of the United States. fdb_df_1_mil_facts_yes",
             "fdb_df_2_r_w21": "the search results I received from https://scra.dmdc.osd.mil/ say they are not in the U.S. military service",
             "fdb_df_2_r_w22": "I am in regular communication with them and know that they are not in the U.S. military service",
             "fdb_df_2_r_w23": "I recently contacted them, and they told me that they are not in the U.S. military service",
@@ -45172,6 +45252,7 @@
             "fdb_df_2_reasons_dot": "the search results I received from https://scra.dmdc.osd.mil/ say they are not in the U.S. military service; I am in regular communication with them and know that they are not in the U.S. military service; I recently contacted them, and they told me that they are not in the U.S. military service; they are incarcerated; they were discharged from U.S. military service on or about 06-15-2024; fdb_df_2_why_other_text.",
             "fdb_df_2_ml_no_w26": "is not in the military service of the United States. I know this because",
             "fdb_df_2_ml_no": "fdb_df_2_name is not in the military service of the United States. I know this because the search results I received from https://scra.dmdc.osd.mil/ say they are not in the U.S. military service; I am in regular communication with them and know that they are not in the U.S. military service; I recently contacted them, and they told me that they are not in the U.S. military service; they are incarcerated; they were discharged from U.S. military service on or about 06-15-2024; fdb_df_2_why_other_text.",
+            "fdb_df_2_ml_line": "fdb_df_2_name is not in the military service of the United States. I know this because the search results I received from https://scra.dmdc.osd.mil/ say they are not in the U.S. military service; I am in regular communication with them and know that they are not in the U.S. military service; I recently contacted them, and they told me that they are not in the U.S. military service; they are incarcerated; they were discharged from U.S. military service on or about 06-15-2024; fdb_df_2_why_other_text.",
             "fdb_df_3_r_w31": "the search results I received from https://scra.dmdc.osd.mil/ say they are not in the U.S. military service",
             "fdb_df_3_r_w32": "I am in regular communication with them and know that they are not in the U.S. military service",
             "fdb_df_3_r_w33": "I recently contacted them, and they told me that they are not in the U.S. military service",
@@ -45184,6 +45265,7 @@
             "fdb_df_3_reasons_dot": "the search results I received from https://scra.dmdc.osd.mil/ say they are not in the U.S. military service; I am in regular communication with them and know that they are not in the U.S. military service; I recently contacted them, and they told me that they are not in the U.S. military service; they are incarcerated; they were discharged from U.S. military service on or about 06-15-2024; fdb_df_3_why_other_text.",
             "fdb_df_3_ml_no_w36": "is not in the military service of the United States. I know this because",
             "fdb_df_3_ml_no": "fdb_df_3_name is not in the military service of the United States. I know this because the search results I received from https://scra.dmdc.osd.mil/ say they are not in the U.S. military service; I am in regular communication with them and know that they are not in the U.S. military service; I recently contacted them, and they told me that they are not in the U.S. military service; they are incarcerated; they were discharged from U.S. military service on or about 06-15-2024; fdb_df_3_why_other_text.",
+            "fdb_df_3_ml_line": "fdb_df_3_name is not in the military service of the United States. I know this because the search results I received from https://scra.dmdc.osd.mil/ say they are not in the U.S. military service; I am in regular communication with them and know that they are not in the U.S. military service; I recently contacted them, and they told me that they are not in the U.S. military service; they are incarcerated; they were discharged from U.S. military service on or about 06-15-2024; fdb_df_3_why_other_text.",
             "fdb_df_4_r_w41": "the search results I received from https://scra.dmdc.osd.mil/ say they are not in the U.S. military service",
             "fdb_df_4_r_w42": "I am in regular communication with them and know that they are not in the U.S. military service",
             "fdb_df_4_r_w43": "I recently contacted them, and they told me that they are not in the U.S. military service",
@@ -45196,6 +45278,11 @@
             "fdb_df_4_reasons_dot": "the search results I received from https://scra.dmdc.osd.mil/ say they are not in the U.S. military service; I am in regular communication with them and know that they are not in the U.S. military service; I recently contacted them, and they told me that they are not in the U.S. military service; they are incarcerated; they were discharged from U.S. military service on or about 06-15-2024; fdb_df_4_why_other_text.",
             "fdb_df_4_ml_no_w46": "is not in the military service of the United States. I know this because",
             "fdb_df_4_ml_no": "fdb_df_4_name is not in the military service of the United States. I know this because the search results I received from https://scra.dmdc.osd.mil/ say they are not in the U.S. military service; I am in regular communication with them and know that they are not in the U.S. military service; I recently contacted them, and they told me that they are not in the U.S. military service; they are incarcerated; they were discharged from U.S. military service on or about 06-15-2024; fdb_df_4_why_other_text.",
+            "fdb_df_4_ml_line": "fdb_df_4_name is not in the military service of the United States. I know this because the search results I received from https://scra.dmdc.osd.mil/ say they are not in the U.S. military service; I am in regular communication with them and know that they are not in the U.S. military service; I recently contacted them, and they told me that they are not in the U.S. military service; they are incarcerated; they were discharged from U.S. military service on or about 06-15-2024; fdb_df_4_why_other_text.",
+            "fdb_mil_text": "I am fdb_lawyer_name, the attorney for the plaintiff in this case. I make this declaration under the Servicemembers Civil Relief Act (50 U.S.C. § 3931(b)(1)) about each defendant against whom judgment is requested in the Request for Entry of Default (Fair Debt Buying Practices Act) (form CIV-105) filed with it.\n\nfdb_df_1_name is in the military service of the United States. fdb_df_1_mil_facts_yes\n\nfdb_df_2_name is not in the military service of the United States. I know this because the search results I received from https://scra.dmdc.osd.mil/ say they are not in the U.S. military service; I am in regular communication with them and know that they are not in the U.S. military service; I recently contacted them, and they told me that they are not in the U.S. military service; they are incarcerated; they were discharged from U.S. military service on or about 06-15-2024; fdb_df_2_why_other_text.\n\nfdb_df_3_name is not in the military service of the United States. I know this because the search results I received from https://scra.dmdc.osd.mil/ say they are not in the U.S. military service; I am in regular communication with them and know that they are not in the U.S. military service; I recently contacted them, and they told me that they are not in the U.S. military service; they are incarcerated; they were discharged from U.S. military service on or about 06-15-2024; fdb_df_3_why_other_text.\n\nfdb_df_4_name is not in the military service of the United States. I know this because the search results I received from https://scra.dmdc.osd.mil/ say they are not in the U.S. military service; I am in regular communication with them and know that they are not in the U.S. military service; I recently contacted them, and they told me that they are not in the U.S. military service; they are incarcerated; they were discharged from U.S. military service on or about 06-15-2024; fdb_df_4_why_other_text.",
+            "fdb_mil_sig_name": "fdb_lawyer_name",
+            "fdb_mil_sig_atty": true,
+            "fdb_mil_sig_pl": true,
             "fdb_dn_o": "fdb_declarant_name",
             "fdb_decl_name": "fdb_declarant_name",
             "fdb_dr_o_w51": ".",
@@ -45349,6 +45436,7 @@
             "fdb_word_plaintiff": "plaintiff",
             "fdb_pl_2_signer": "fdb_pl_2_name, plaintiff",
             "fdb_pl_3_signer": "fdb_pl_3_name, plaintiff",
+            "fdb_jud_5a_more": true,
             "user_county": "Los Angeles County",
             "fdb_debt_buyer_buyer": true,
             "fdb_has_lawyer_yes": true,
@@ -45359,7 +45447,7 @@
             "fdb_df_1_status_default": true,
             "fdb_df_1_addr_known_yes": true,
             "fdb_df_1_kind_person": true,
-            "fdb_df_1_mil_no": true,
+            "fdb_df_1_mil_yes": true,
             "fdb_more_df_1_yes": true,
             "fdb_df_2_status_default": true,
             "fdb_df_2_addr_known_yes": true,
@@ -45404,6 +45492,7 @@
             "fdb_dismiss_q_yes": true,
             "fdb_prejudice_with": true,
             "fdb_separate_q_yes": true,
+            "fdb_entity_lawyer": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -45424,6 +45513,7 @@
             "question-container-8",
             "question-container-9",
             "question-container-10",
+            "question-container-149",
             "question-container-11",
             "question-container-12",
             "question-container-13",
@@ -45435,9 +45525,7 @@
             "question-container-19",
             "question-container-20",
             "question-container-21",
-            "question-container-22",
-            "question-container-25",
-            "question-container-26",
+            "question-container-23",
             "question-container-27",
             "question-container-28",
             "question-container-29",
@@ -45536,7 +45624,7 @@
             "question-container-128"
           ],
           "markers": true,
-          "logic": "29453:14bhkxr"
+          "logic": "29850:1bz7izl"
         },
         "minimum": {
           "values": {
@@ -45567,6 +45655,8 @@
             "fdb_sol_dropdown": "Yes",
             "fdb_alleges": "Yes, it says all of them",
             "fdb_alleges_dropdown": "Yes, it says all of them",
+            "fdb_entity": "No, every plaintiff is a person",
+            "fdb_entity_dropdown": "No, every plaintiff is a person",
             "fdb_pl_1_name": "fdb_pl_1_name",
             "fdb_more_pl_1": "No",
             "fdb_more_pl_1_dropdown": "No",
@@ -45663,6 +45753,7 @@
             "fdb_rees_no": true,
             "fdb_credit395_no": true,
             "fdb_judgment_no": true,
+            "fdb_entity_no": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -45682,6 +45773,7 @@
             "question-container-7",
             "question-container-9",
             "question-container-10",
+            "question-container-149",
             "question-container-11",
             "question-container-12",
             "question-container-16",
@@ -45697,11 +45789,11 @@
             "question-container-69"
           ],
           "markers": true,
-          "logic": "29453:14bhkxr"
+          "logic": "29850:1bz7izl"
         },
-        "bakedAt": "2026-11-26T03:19:52.176Z"
+        "bakedAt": "2026-12-02T13:43:00.963Z"
       }
     },
-    "bakedAt": "2026-11-26T03:19:52.176Z"
+    "bakedAt": "2026-12-02T13:43:00.963Z"
   }
 }

@@ -142,15 +142,6 @@
             "Yuba"
           ],
           "labels": [],
-          "linking": {
-            "enabled": false,
-            "targetId": ""
-          },
-          "image": {
-            "url": "",
-            "width": 0,
-            "height": 0
-          },
           "nameId": "psp_court_county",
           "placeholder": ""
         },
@@ -2026,6 +2017,12 @@
                 "type": "checkbox",
                 "nodeId": "psp_nonresident",
                 "textboxText": ""
+              },
+              {
+                "trigger": "They lived in a different California county",
+                "type": "checkbox",
+                "nodeId": "psp_residence_other_county",
+                "textboxText": ""
               }
             ]
           },
@@ -2035,9 +2032,15 @@
             "pdfs": []
           },
           "alertLogic": {
-            "enabled": false,
+            "enabled": true,
             "message": "",
-            "conditions": []
+            "conditions": [
+              {
+                "prevQuestion": "13",
+                "prevAnswer": "They lived in a different California county",
+                "message": "File this petition in the county where your spouse or partner lived when they died. Go back to the first question and choose that county."
+              }
+            ]
           },
           "checklistLogic": {
             "enabled": false,
@@ -2087,7 +2090,8 @@
           },
           "options": [
             "They lived in this county",
-            "They lived outside California and left property in this county"
+            "They lived outside California and left property in this county",
+            "They lived in a different California county"
           ],
           "labels": [],
           "nameId": "psp_residence",
@@ -2506,6 +2510,10 @@
               {
                 "prevQuestion": "13",
                 "prevAnswer": "They lived outside California and left property in this county"
+              },
+              {
+                "prevQuestion": "13",
+                "prevAnswer": "They lived in a different California county"
               }
             ]
           },
@@ -7432,13 +7440,7 @@
         {
           "questionId": 109,
           "text": "Add your copy of the earlier fee waiver request",
-          "subtitle": {
-            "enabled": true,
-            "text": "A PDF, or a photo of each page. It goes into your packet with your other forms. You can also print it and put it with them yourself."
-          },
           "type": "fileUpload",
-          "uploadTitle": "Add your copy of the earlier fee waiver request",
-          "fileTitle": "Earlier fee waiver request",
           "logic": {
             "enabled": true,
             "conditions": [
@@ -7452,8 +7454,86 @@
             "enabled": false,
             "conditions": []
           },
-          "required": false,
-          "_why": "attachments/convert.js: the document the filer said they can include goes into the packet"
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "A PDF, or a photo of each page. It goes into your packet with your other forms. You can also print it and put it with them yourself."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "_why": "attachments/convert.js: the document the filer said they can include goes into the packet",
+          "uploadTitle": "Add your copy of the earlier fee waiver request",
+          "fileTitle": "Earlier fee waiver request",
+          "required": false
         },
         {
           "questionId": 88,
@@ -9930,11 +10010,16 @@
         "Your Money and Property",
         "Your Monthly Expenses"
       ]
+    },
+    {
+      "groupId": 5,
+      "name": "FW-003",
+      "sections": []
     }
   ],
   "hiddenFields": [],
   "sectionCounter": 15,
-  "questionCounter": 109,
+  "questionCounter": 110,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Spousal or Domestic Partner Property Petition",
@@ -9989,7 +10074,7 @@
     "psp_hearing_date": 14,
     "psp_hearing_dept": 11,
     "psp_hearing_time": 10,
-    "psp_pr_1_name": 53,
+    "psp_pr_1_name": 52,
     "psp_survivor_spouse_pr": 55,
     "psp_survivor_spouse_gc": 44,
     "psp_survivor_rdp_pr": 35,
@@ -10056,8 +10141,8 @@
     "psp_caption_line_3": 54,
     "pspfw001_court_name_and_street_address": 153,
     "pspfw001_case_name": 31,
-    "pspfw001_street_address": 41,
-    "pspfw001_city": 30,
+    "pspfw001_street_address": 38,
+    "pspfw001_city": 23,
     "pspfw001_state": 2,
     "pspfw001_zip_code": 9,
     "pspfw001_phone": 40,
@@ -10176,8 +10261,31 @@
       "psp120_served_5_address": 2,
       "psp226_9_text": 2,
       "pspfw001_court_name_and_street_address": 5,
-      "pspfw001_lawyer_details": 2
-    }
+      "pspfw001_lawyer_details": 2,
+      "pspfw003_page1_filltext13": 6,
+      "pspfw003_page2_moreinfo_ft": 5,
+      "pspfw003_page2_filltext63": 4,
+      "pspfw003_page2_filltext13": 5,
+      "pspfw003_page2_bring_ft": 7,
+      "pspfw003_subform_2_hearingdateinfo_gp_hearingadd_gp_hearingcourt_ft": 4
+    },
+    "pspfw003_page1_t29": 17,
+    "pspfw003_page1_filltext17": 55,
+    "pspfw003_page1_area_8_textfield2": 65,
+    "pspfw003_page1_filltext13": 344,
+    "pspfw003_page2_moreinfo_ft": 441,
+    "pspfw003_page2_filltext63": 316,
+    "pspfw003_page2_filltext13": 437,
+    "pspfw003_page2_bring_ft": 615,
+    "pspfw003_subform_2_t55": 21,
+    "pspfw003_subform_2_hearingdateinfo_gp_hearingdate_dt": 16,
+    "pspfw003_subform_2_hearingdateinfo_gp_hearingtime_dt": 8,
+    "pspfw003_subform_2_hearingdateinfo_gp_hearingrm_ft": 8,
+    "pspfw003_subform_2_hearingdateinfo_gp_hearingdept_ft": 16,
+    "pspfw003_subform_2_hearingdateinfo_gp_hearingadd_gp_hearingcourt_ft": 171,
+    "pspfw003_subform_2_t81": 22,
+    "pspfw003_subform_2_filltext53": 29,
+    "pspfw003_subform_2_clerkname_ft": 32
   },
   "projectId": "p_psp_spousal_property",
   "projectForms": [
@@ -10228,6 +10336,18 @@
       "pdfPages": 2,
       "attachedTo": "",
       "asksNothing": false
+    },
+    {
+      "name": "FW-003",
+      "index": 4,
+      "firstSection": 0,
+      "lastSection": -1,
+      "alwaysIncluded": false,
+      "pdfFile": "pspfw003.pdf",
+      "pdfName": "FW-003 Order on Court Fee Waiver (top filled in for the court)",
+      "pdfPages": 3,
+      "attachedTo": "",
+      "asksNothing": true
     }
   ],
   "overflowLinks": [
@@ -18384,6 +18504,15 @@
       "fromForm": "DE-221",
       "questionId": "44",
       "questionNameId": "psp_fee_waiver"
+    },
+    {
+      "targetForm": "FW-003",
+      "unconditional": false,
+      "optionNameId": "psp_fee_waiver_yes",
+      "optionLabel": "Yes",
+      "fromForm": "DE-221",
+      "questionId": "44",
+      "questionNameId": "psp_fee_waiver"
     }
   ],
   "packetMirrors": [
@@ -18670,7 +18799,7 @@
             "psp_trustee_q": "Yes",
             "psp_trustee_q_dropdown": "Yes",
             "psp_trust_persons": "psp_trust_persons",
-            "psp_pr_1_name": "psp_pr_1_name Maria Elena Rodriguez-Vasquez 1847[end]",
+            "psp_pr_1_name": "psp_pr_1_name Maria Elena Rodriguez-Vasquez 184[end]",
             "psp_pr_street": "psp_pr_street",
             "psp_pr_city": "psp_pr_city",
             "psp_pr_state": "Wyoming",
@@ -19348,8 +19477,8 @@
             "psp_name_bar": "psp_lawyer_name, State Bar No. psp_lawyer_bar_number",
             "psp_caption_block": "psp_lawyer_name, State Bar No. psp_lawyer_bar_number\npsp_lawyer_firm\npsp_lawyer_street\npsp_lawyer_city, WY 90210",
             "psp_fax_print": "(555) 555-5555",
-            "psp_attorney_for_who": "psp_pr_1_name Maria Elena Rodriguez-Vasquez 1847[end], Petitioner",
-            "psp_attorney_for": "psp_pr_1_name Maria Elena Rodriguez-Vasquez 1847[end], Petitioner",
+            "psp_attorney_for_who": "psp_pr_1_name Maria Elena Rodriguez-Vasquez 184[end], Petitioner",
+            "psp_attorney_for": "psp_pr_1_name Maria Elena Rodriguez-Vasquez 184[end], Petitioner",
             "psp_decedent_name_print": "psp_decedent_name Maria Elena Rodriguez-Vasquez 1847 North Wil[end]",
             "psp_spouse_title": true,
             "psp_is_spouse_pr": true,
@@ -19721,7 +19850,7 @@
             "psp_lawyer_firm_print": "psp_lawyer_firm",
             "psp_pages_226": "2",
             "psp226_caption_email": "test@example.com",
-            "psp226_attorney_for": "psp_pr_1_name Maria Elena Rodriguez-Vasquez 1847[end], Petitioner",
+            "psp226_attorney_for": "psp_pr_1_name Maria Elena Rodriguez-Vasquez 184[end], Petitioner",
             "psp_hearing_room_print": "~oom[end]",
             "psp_survivor": "psp_survivor_name",
             "psp_att5a_order": "1. psp_p7a_1_desc (Assessor's Parcel Number psp_p7a_1_apn)\n2. psp_p7a_2_desc (Assessor's Parcel Number psp_p7a_2_apn)\n3. psp_p7a_3_desc (Assessor's Parcel Number psp_p7a_3_apn)\n4. psp_p7a_4_desc (Assessor's Parcel Number psp_p7a_4_apn)\n5. psp_p7a_5_desc (Assessor's Parcel Number psp_p7a_5_apn)\n6. psp_p7a_6_desc (Assessor's Parcel Number psp_p7a_6_apn)\n7. psp_p7a_7_desc (Assessor's Parcel Number psp_p7a_7_apn)\n8. psp_p7a_8_desc (Assessor's Parcel Number psp_p7a_8_apn)\n9. psp_p7a_9_desc (Assessor's Parcel Number psp_p7a_9_apn)\n10. psp_p7a_10_desc (Assessor's Parcel Number psp_p7a_10_apn)\n11. psp_p7a_11_desc (Assessor's Parcel Number psp_p7a_11_apn)\n12. psp_p7a_12_desc (Assessor's Parcel Number psp_p7a_12_apn)\n13. psp_p7a_13_desc (Assessor's Parcel Number psp_p7a_13_apn)\n14. psp_p7a_14_desc (Assessor's Parcel Number psp_p7a_14_apn)\n15. psp_p7a_15_desc (Assessor's Parcel Number psp_p7a_15_apn)\n16. psp_p7a_16_desc (Assessor's Parcel Number psp_p7a_16_apn)\n17. psp_p7a_17_desc (Assessor's Parcel Number psp_p7a_17_apn)\n18. psp_p7a_18_desc (Assessor's Parcel Number psp_p7a_18_apn)\n19. psp_p7a_19_desc (Assessor's Parcel Number psp_p7a_19_apn)\n20. psp_p7a_20_desc (Assessor's Parcel Number psp_p7a_20_apn)",
@@ -19871,7 +20000,7 @@
             "question-container-106"
           ],
           "markers": true,
-          "logic": "24117:17iwau2"
+          "logic": "24239:xiyvwx"
         },
         "minimum": {
           "values": {
@@ -19939,7 +20068,6 @@
             "psp_fee_waiver_dropdown": "No",
             "psp120_proof_now": "No, not yet",
             "psp120_proof_now_dropdown": "No, not yet",
-            "psp_person_1_living": true,
             "__projectId": "p_psp_spousal_property",
             "psp_petitioner_word": "Petitioner",
             "case_short_title": "Estate of psp_decedent_name",
@@ -20002,6 +20130,7 @@
             "pspfw001_court_name_and_street_address": "Del Norte, psp_court_street, psp_court_city 90210",
             "pspfw001_case_name": "Estate of psp_decedent_name",
             "pspfw001_waive_superior_court_fees": true,
+            "psp_person_1_living": true,
             "user_county": "Los Angeles County",
             "psp_court_city_zip": "psp_court_city 90210",
             "psp_has_case_number_no": true,
@@ -20060,9 +20189,9 @@
             "question-container-84"
           ],
           "markers": true,
-          "logic": "24117:17iwau2"
+          "logic": "24239:xiyvwx"
         },
-        "bakedAt": "2026-11-26T07:08:59.868Z"
+        "bakedAt": "2026-12-02T10:06:31.212Z"
       },
       "section": {
         "maximum": {
@@ -20098,7 +20227,7 @@
             "psp_trustee_q": "Yes",
             "psp_trustee_q_dropdown": "Yes",
             "psp_trust_persons": "psp_trust_persons",
-            "psp_pr_1_name": "psp_pr_1_name Maria Elena Rodriguez-Vasquez 1847[end]",
+            "psp_pr_1_name": "psp_pr_1_name Maria Elena Rodriguez-Vasquez 184[end]",
             "psp_pr_street": "psp_pr_street",
             "psp_pr_city": "psp_pr_city",
             "psp_pr_state": "Wyoming",
@@ -20776,8 +20905,8 @@
             "psp_name_bar": "psp_lawyer_name, State Bar No. psp_lawyer_bar_number",
             "psp_caption_block": "psp_lawyer_name, State Bar No. psp_lawyer_bar_number\npsp_lawyer_firm\npsp_lawyer_street\npsp_lawyer_city, WY 90210",
             "psp_fax_print": "(555) 555-5555",
-            "psp_attorney_for_who": "psp_pr_1_name Maria Elena Rodriguez-Vasquez 1847[end], Petitioner",
-            "psp_attorney_for": "psp_pr_1_name Maria Elena Rodriguez-Vasquez 1847[end], Petitioner",
+            "psp_attorney_for_who": "psp_pr_1_name Maria Elena Rodriguez-Vasquez 184[end], Petitioner",
+            "psp_attorney_for": "psp_pr_1_name Maria Elena Rodriguez-Vasquez 184[end], Petitioner",
             "psp_decedent_name_print": "psp_decedent_name Maria Elena Rodriguez-Vasquez 1847 North Wil[end]",
             "psp_spouse_title": true,
             "psp_is_spouse_pr": true,
@@ -21149,7 +21278,7 @@
             "psp_lawyer_firm_print": "psp_lawyer_firm",
             "psp_pages_226": "2",
             "psp226_caption_email": "test@example.com",
-            "psp226_attorney_for": "psp_pr_1_name Maria Elena Rodriguez-Vasquez 1847[end], Petitioner",
+            "psp226_attorney_for": "psp_pr_1_name Maria Elena Rodriguez-Vasquez 184[end], Petitioner",
             "psp_hearing_room_print": "~oom[end]",
             "psp_survivor": "psp_survivor_name",
             "psp_att5a_order": "1. psp_p7a_1_desc (Assessor's Parcel Number psp_p7a_1_apn)\n2. psp_p7a_2_desc (Assessor's Parcel Number psp_p7a_2_apn)\n3. psp_p7a_3_desc (Assessor's Parcel Number psp_p7a_3_apn)\n4. psp_p7a_4_desc (Assessor's Parcel Number psp_p7a_4_apn)\n5. psp_p7a_5_desc (Assessor's Parcel Number psp_p7a_5_apn)\n6. psp_p7a_6_desc (Assessor's Parcel Number psp_p7a_6_apn)\n7. psp_p7a_7_desc (Assessor's Parcel Number psp_p7a_7_apn)\n8. psp_p7a_8_desc (Assessor's Parcel Number psp_p7a_8_apn)\n9. psp_p7a_9_desc (Assessor's Parcel Number psp_p7a_9_apn)\n10. psp_p7a_10_desc (Assessor's Parcel Number psp_p7a_10_apn)\n11. psp_p7a_11_desc (Assessor's Parcel Number psp_p7a_11_apn)\n12. psp_p7a_12_desc (Assessor's Parcel Number psp_p7a_12_apn)\n13. psp_p7a_13_desc (Assessor's Parcel Number psp_p7a_13_apn)\n14. psp_p7a_14_desc (Assessor's Parcel Number psp_p7a_14_apn)\n15. psp_p7a_15_desc (Assessor's Parcel Number psp_p7a_15_apn)\n16. psp_p7a_16_desc (Assessor's Parcel Number psp_p7a_16_apn)\n17. psp_p7a_17_desc (Assessor's Parcel Number psp_p7a_17_apn)\n18. psp_p7a_18_desc (Assessor's Parcel Number psp_p7a_18_apn)\n19. psp_p7a_19_desc (Assessor's Parcel Number psp_p7a_19_apn)\n20. psp_p7a_20_desc (Assessor's Parcel Number psp_p7a_20_apn)",
@@ -21299,7 +21428,7 @@
             "question-container-106"
           ],
           "markers": true,
-          "logic": "24111:1rjtuew"
+          "logic": "24233:1mrxgnj"
         },
         "minimum": {
           "values": {
@@ -21367,7 +21496,6 @@
             "psp_fee_waiver_dropdown": "No",
             "psp120_proof_now": "No, not yet",
             "psp120_proof_now_dropdown": "No, not yet",
-            "psp_person_1_living": true,
             "__projectId": "p_psp_spousal_property",
             "psp_petitioner_word": "Petitioner",
             "case_short_title": "Estate of psp_decedent_name",
@@ -21430,6 +21558,7 @@
             "pspfw001_court_name_and_street_address": "Del Norte, psp_court_street, psp_court_city 90210",
             "pspfw001_case_name": "Estate of psp_decedent_name",
             "pspfw001_waive_superior_court_fees": true,
+            "psp_person_1_living": true,
             "user_county": "Los Angeles County",
             "psp_court_city_zip": "psp_court_city 90210",
             "psp_has_case_number_no": true,
@@ -21488,11 +21617,11 @@
             "question-container-84"
           ],
           "markers": true,
-          "logic": "24111:1rjtuew"
+          "logic": "24233:1mrxgnj"
         },
-        "bakedAt": "2026-11-26T07:09:16.341Z"
+        "bakedAt": "2026-12-02T10:06:52.813Z"
       }
     },
-    "bakedAt": "2026-11-26T07:09:16.341Z"
+    "bakedAt": "2026-12-02T10:06:52.814Z"
   }
 }

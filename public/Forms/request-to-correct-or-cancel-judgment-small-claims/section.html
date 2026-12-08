@@ -1189,7 +1189,7 @@ function dropdownMirror(selectEl, baseName){
                     To add forms to your cart and make purchases, you\'ll need to create a FormStar account. 
                     Sign up now to access our complete library of legal forms and start simplifying your paperwork.
                 </div>
-                <a href="../Pages/account.html" class="cart-signup-btn" id="cart-signup-btn">Sign Up</a>
+                <a href="/Pages/account.html" class="cart-signup-btn" id="cart-signup-btn">Sign Up</a>
                 <div class="cart-items-list" id="cart-items-list" style="display:none;"></div>
                 <button class="cart-checkout-btn" id="cart-checkout-btn" style="display:none;margin-top:24px;background:#2980b9;color:#fff;padding:15px 40px;font-size:1.1em;font-weight:700;border:none;border-radius:8px;cursor:pointer;">Checkout</button>
             </div>
@@ -1418,12 +1418,17 @@ document.addEventListener("DOMContentLoaded", function() {
                        <option value="" disabled selected>Select an option</option><option value="I missed the trial">I missed the trial</option><option value="I went to the trial">I went to the trial</option></select><br>
               <div id="dropdowntext_correct_trial"></div>
               <input type="text" id="correct_trial_dropdown" name="correct_trial_dropdown"
-                   readonly style="display:none;"></div><div id="question-container-4" data-question-id="4" class="question-container question-item hidden" data-section="2" data-question-index="2" data-conditional="1"><label class="fw-question-title"><h3 class="question-text">Are you a plaintiff or a defendant in this case?</h3></label><select id="correct_requester_side" name="correct_requester_side" data-question-id="4" data-fw-choice-list="1"
+                   readonly style="display:none;"></div><div id="question-container-24" data-question-id="24" class="question-container question-item hidden" data-section="2" data-question-index="2" data-conditional="1"><label class="fw-question-title"><h3 class="question-text">Did the clerk mail the judgment notice (form SC-130) 30 days ago or less?</h3></label><p class="subtitle-text question-subtitle" style="margin-top: -10px; font-size: 0.9em; color: #666;">This request must be filed no later than 30 days after the clerk mailed the notice (form SC-108). The mailing date is on the clerk's certificate of mailing.</p><select id="correct_in_time" name="correct_in_time" data-question-id="24" data-fw-choice-list="1"
+                      onchange="dropdownMirror(this, 'correct_in_time'); updateHiddenLogic('correct_in_time', this.value); updateLinkedFields(); clearInactiveLinkedFields();">
+                       <option value="" disabled selected>Select an option</option><option value="Yes, 30 days ago or less">Yes, 30 days ago or less</option><option value="No, more than 30 days ago">No, more than 30 days ago</option></select><br>
+              <div id="dropdowntext_correct_in_time"></div>
+              <input type="text" id="correct_in_time_dropdown" name="correct_in_time_dropdown"
+                   readonly style="display:none;"></div><div id="question-container-4" data-question-id="4" class="question-container question-item hidden" data-section="2" data-question-index="3" data-conditional="1"><label class="fw-question-title"><h3 class="question-text">Are you a plaintiff or a defendant in this case?</h3></label><select id="correct_requester_side" name="correct_requester_side" data-question-id="4" data-fw-choice-list="1"
                       onchange="dropdownMirror(this, 'correct_requester_side'); updateHiddenLogic('correct_requester_side', this.value); updateLinkedFields(); clearInactiveLinkedFields();">
                        <option value="" disabled selected>Select an option</option><option value="A defendant">A defendant</option><option value="A plaintiff">A plaintiff</option></select><br>
               <div id="dropdowntext_correct_requester_side"></div>
               <input type="text" id="correct_requester_side_dropdown" name="correct_requester_side_dropdown"
-                   readonly style="display:none;"></div><div id="question-container-6" data-question-id="6" class="question-container question-item hidden" data-section="2" data-question-index="3" data-conditional="1"><label class="fw-question-title"><h3 class="question-text">What is your name and address?</h3></label><div id="labelContainer6"></div><div class="entry-container" style="border-radius: 12px; padding: 20px; margin: 10px auto; background-color: rgb(248, 249, 255); box-shadow: rgba(41, 128, 185, 0.15) 0px 4px 8px; transition: 0.3s; display: inline-block; width: auto; min-width: min(585px, 100%); max-width: 100%; box-sizing: border-box; border: 2px solid rgb(41, 128, 185) !important;"><div class="address-field"><input type="text" id="correct_requester_name" name="correct_requester_name" placeholder="Your full name" class="address-input"></div><div class="address-field"><input type="text" id="correct_requester_address" name="correct_requester_address" placeholder="Mailing address: street, city, state and ZIP code" class="address-input"></div></div><br></div><div id="question-container-10" data-question-id="10" class="question-container question-item hidden" data-section="2" data-question-index="4" data-conditional="1" data-question-type="numberedDropdown"><label class="fw-question-title"><h3 class="question-text">How many other plaintiffs and defendants are in the case?</h3></label><p class="subtitle-text question-subtitle" style="margin-top: -10px; font-size: 0.9em; color: #666;">Everyone in the case besides you, each with their address: street, city, state and ZIP code. The clerk mails each of them a copy of your request.</p><select id="correct_notice" name="correct_notice" data-question-id="10" onchange="showTextboxLabels(10, this.value); updateHiddenCheckboxes(10, this.value); updateHiddenLogic('correct_notice', this.value)">
+                   readonly style="display:none;"></div><div id="question-container-6" data-question-id="6" class="question-container question-item hidden" data-section="2" data-question-index="4" data-conditional="1"><label class="fw-question-title"><h3 class="question-text">What is your name and address?</h3></label><div id="labelContainer6"></div><div class="entry-container" style="border-radius: 12px; padding: 20px; margin: 10px auto; background-color: rgb(248, 249, 255); box-shadow: rgba(41, 128, 185, 0.15) 0px 4px 8px; transition: 0.3s; display: inline-block; width: auto; min-width: min(585px, 100%); max-width: 100%; box-sizing: border-box; border: 2px solid rgb(41, 128, 185) !important;"><div class="address-field"><input type="text" id="correct_requester_name" name="correct_requester_name" placeholder="Your full name" class="address-input"></div><div class="address-field"><input type="text" id="correct_requester_address" name="correct_requester_address" placeholder="Mailing address: street, city, state and ZIP code" class="address-input"></div></div><br></div><div id="question-container-10" data-question-id="10" class="question-container question-item hidden" data-section="2" data-question-index="5" data-conditional="1" data-question-type="numberedDropdown"><label class="fw-question-title"><h3 class="question-text">How many other plaintiffs and defendants are in the case?</h3></label><p class="subtitle-text question-subtitle" style="margin-top: -10px; font-size: 0.9em; color: #666;">Everyone in the case besides you, each with their address: street, city, state and ZIP code. The clerk mails each of them a copy of your request.</p><select id="correct_notice" name="correct_notice" data-question-id="10" onchange="showTextboxLabels(10, this.value); updateHiddenCheckboxes(10, this.value); updateHiddenLogic('correct_notice', this.value)">
                        <option value="" disabled selected>Select an option</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option></select><br><div id="labelContainer10"></div><script>
           window.formatCurrencyInput = window.formatCurrencyInput || function(input) {
             if (!input) return;
@@ -1466,12 +1471,12 @@ document.addEventListener("DOMContentLoaded", function() {
               });
             }
           };
-        </script></div><div id="question-container-14" data-question-id="14" class="question-container question-item hidden" data-section="2" data-question-index="5" data-conditional="1"><label class="fw-question-title"><h3 class="question-text">What are you asking the court to do?</h3></label><p class="subtitle-text question-subtitle" style="margin-top: -10px; font-size: 0.9em; color: #666;">The form says to choose one.</p><select id="correct_ask" name="correct_ask" data-question-id="14" data-fw-choice-list="1"
+        </script></div><div id="question-container-14" data-question-id="14" class="question-container question-item hidden" data-section="2" data-question-index="6" data-conditional="1"><label class="fw-question-title"><h3 class="question-text">What are you asking the court to do?</h3></label><p class="subtitle-text question-subtitle" style="margin-top: -10px; font-size: 0.9em; color: #666;">The form says to choose one.</p><select id="correct_ask" name="correct_ask" data-question-id="14" data-fw-choice-list="1"
                       onchange="dropdownMirror(this, 'correct_ask'); updateHiddenLogic('correct_ask', this.value); updateLinkedFields(); clearInactiveLinkedFields();">
                        <option value="" disabled selected>Select an option</option><option value="Correct a clerical error in the judgment">Correct a clerical error in the judgment</option><option value="Cancel the judgment because the court applied the wrong law to the case">Cancel the judgment because the court applied the wrong law to the case</option></select><br>
               <div id="dropdowntext_correct_ask"></div>
               <input type="text" id="correct_ask_dropdown" name="correct_ask_dropdown"
-                   readonly style="display:none;"></div><div id="question-container-16" data-question-id="16" class="question-container question-item hidden" data-section="2" data-question-index="6" data-conditional="1"><label class="fw-question-title"><h3 class="question-text">What is the error in the judgment?</h3></label><p class="subtitle-text question-subtitle" style="margin-top: -10px; font-size: 0.9em; color: #666;">Write it the way the judgment has it, for example: The judgment says $4,850.</p><div class="text-input-container"><input type="text" id="correct_error" name="correct_error" placeholder=""></div></div><div id="question-container-17" data-question-id="17" class="question-container question-item hidden" data-section="2" data-question-index="7" data-conditional="1"><label class="fw-question-title"><h3 class="question-text">Why do you say the court applied the wrong law to this case?</h3></label><p class="subtitle-text question-subtitle" style="margin-top: -10px; font-size: 0.9em; color: #666;">Give the facts, and the law you say should have been applied.</p>
+                   readonly style="display:none;"></div><div id="question-container-16" data-question-id="16" class="question-container question-item hidden" data-section="2" data-question-index="7" data-conditional="1"><label class="fw-question-title"><h3 class="question-text">What is the error in the judgment?</h3></label><p class="subtitle-text question-subtitle" style="margin-top: -10px; font-size: 0.9em; color: #666;">Write it the way the judgment has it, for example: The judgment says $4,850.</p><div class="text-input-container"><input type="text" id="correct_error" name="correct_error" placeholder=""></div></div><div id="question-container-17" data-question-id="17" class="question-container question-item hidden" data-section="2" data-question-index="8" data-conditional="1"><label class="fw-question-title"><h3 class="question-text">Why do you say the court applied the wrong law to this case?</h3></label><p class="subtitle-text question-subtitle" style="margin-top: -10px; font-size: 0.9em; color: #666;">Give the facts, and the law you say should have been applied.</p>
             <div class="text-input-container">
               <textarea id="correct_cancel_why" name="correct_cancel_why" rows="5" cols="50" placeholder="" oninput="checkParagraphLimit('correct_cancel_why', null);"></textarea>
             </div>
@@ -1512,7 +1517,7 @@ document.addEventListener("DOMContentLoaded", function() {
                 }
               }
             </script>
-          </div><div id="question-container-18" data-question-id="18" class="question-container question-item hidden" data-section="2" data-question-index="8" data-conditional="1"><label class="fw-question-title"><h3 class="question-text">What should it say instead?</h3></label><p class="subtitle-text question-subtitle" style="margin-top: -10px; font-size: 0.9em; color: #666;">For example: $4,580.</p><div class="text-input-container"><input type="text" id="correct_change_to" name="correct_change_to" placeholder=""></div></div><div id="question-container-19" data-question-id="19" class="question-container question-item hidden" data-section="2" data-question-index="9" data-conditional="1"><label class="fw-question-title"><h3 class="question-text">Why is this correction needed?</h3></label><p class="subtitle-text question-subtitle" style="margin-top: -10px; font-size: 0.9em; color: #666;">Give the facts, for example what the court decided at the trial and what the judgment says instead.</p>
+          </div><div id="question-container-18" data-question-id="18" class="question-container question-item hidden" data-section="2" data-question-index="9" data-conditional="1"><label class="fw-question-title"><h3 class="question-text">What should it say instead?</h3></label><p class="subtitle-text question-subtitle" style="margin-top: -10px; font-size: 0.9em; color: #666;">For example: $4,580.</p><div class="text-input-container"><input type="text" id="correct_change_to" name="correct_change_to" placeholder=""></div></div><div id="question-container-19" data-question-id="19" class="question-container question-item hidden" data-section="2" data-question-index="10" data-conditional="1"><label class="fw-question-title"><h3 class="question-text">Why is this correction needed?</h3></label><p class="subtitle-text question-subtitle" style="margin-top: -10px; font-size: 0.9em; color: #666;">Give the facts, for example what the court decided at the trial and what the judgment says instead.</p>
             <div class="text-input-container">
               <textarea id="correct_why" name="correct_why" rows="5" cols="50" placeholder="" oninput="checkParagraphLimit('correct_why', null);"></textarea>
             </div>
@@ -3080,7 +3085,7 @@ document.addEventListener("DOMContentLoaded", function() {
     };
   </script>
   </form>
-<div id="thankYouMessage" class="thank-you-message" style="display: none;">Your forms are ready<br><span style="font-size: 0.75em; color: #666;">Download them below, then print, sign and file them with the court.</span><br><br><div id="checklistDisplay" style="margin: 20px 0; padding: 20px; background: #f8faff; border: 2px solid #2980b9; border-radius: 10px; display: none;"><h3 style="color: #2c3e50; margin-bottom: 15px;">Your filing checklist</h3><div id="checklistItems"></div></div><div id="pdfDevTools" style="display: block;"><button id="downloadPdfBtn" onclick="downloadAllPdfs()" style="font-size: 1.2em;">Download my forms</button><br><br><button id="previewPdfsBtn" onclick="showPreviewPdfsModal()" style="font-size: 1.2em;">Preview my forms</button><br><br><button id="downloadPayloadBtn" onclick="downloadTestPayload()" style="font-size: 1.2em;">Download Payload</button><br><br><button id="restartFormBtn" onclick="restartForm()" style="font-size: 1.2em;">Start over</button><br><br><button id="backFromThankYouBtn" onclick="backFromThankYou()" style="font-size: 1.2em;">Back</button><br><br></div><div id="productionCheckoutTools" style="display: none;"><button onclick="showCartModal()" style="font-size: 1.2em;">Checkout</button><br><br><button onclick="window.location.href='/Pages/forms.html'" style="font-size: 1.2em;">Exit Survey</button></div></div>
+<div id="thankYouMessage" class="thank-you-message" style="display: none;">Your forms are ready<br><span style="font-size: 0.75em; color: #666;" data-fs-finish="court">Download them below, then print, sign and file them with the court.</span><br><br><div id="checklistDisplay" style="margin: 20px 0; padding: 20px; background: #f8faff; border: 2px solid #2980b9; border-radius: 10px; display: none;"><h3 style="color: #2c3e50; margin-bottom: 15px;">Your filing checklist</h3><div id="checklistItems"></div></div><div id="pdfDevTools" style="display: block;"><button id="downloadPdfBtn" onclick="downloadAllPdfs()" style="font-size: 1.2em;">Download my forms</button><br><br><button id="previewPdfsBtn" onclick="showPreviewPdfsModal()" style="font-size: 1.2em;">Preview my forms</button><br><br><button id="downloadPayloadBtn" onclick="downloadTestPayload()" style="font-size: 1.2em;">Download Payload</button><br><br><button id="restartFormBtn" onclick="restartForm()" style="font-size: 1.2em;">Start over</button><br><br><button id="backFromThankYouBtn" onclick="backFromThankYou()" style="font-size: 1.2em;">Back</button><br><br></div><div id="productionCheckoutTools" style="display: none;"><button onclick="showCartModal()" style="font-size: 1.2em;">Checkout</button><br><br><button onclick="window.location.href='/Pages/forms.html'" style="font-size: 1.2em;">Exit Survey</button></div></div>
 </div>
 </section>
 </div>
@@ -3241,10 +3246,10 @@ document.addEventListener("DOMContentLoaded", function() {
   
 <script>
 window.formId = 'SC-108 Request to Correct or Cancel Judgment and Answer';
-var questionSlugMap = {"1":"are_you_asking_the_court_to_correct_or_cancel_a_judgment_or_answering_a_request_someone_else_filed","2":"what_is_your_name_and_address","3":"did_you_go_to_the_trial","4":"are_you_a_plaintiff_or_a_defendant_in_this_case","5":"are_you_a_plaintiff_or_a_defendant_in_this_case","6":"what_is_your_name_and_address","7":"what_does_the_request_ask_the_court_to_do","8":"do_you_agree_to_the_correction_the_request_asks_for","9":"do_you_agree_to_the_cancellation_the_request_asks_for","10":"how_many_other_plaintiffs_and_defendants_are_in_the_case","11":"why_don_t_you_agree_to_the_correction","12":"why_don_t_you_agree_to_cancel_the_judgment","13":"do_you_want_to_ask_the_court_to_have_a_hearing_to_decide_this","14":"what_are_you_asking_the_court_to_do","15":"on_what_date_are_you_mailing_a_copy_of_your_answer_to_the_people_listed_in_items_1_and_2_of_the_request","16":"what_is_the_error_in_the_judgment","17":"why_do_you_say_the_court_applied_the_wrong_law_to_this_case","18":"what_should_it_say_instead","19":"why_is_this_correction_needed","20":"which_county_is_the_court_in","21":"what_is_the_court_s_street_address","22":"what_is_the_case_number","23":"what_is_the_case_name"};
-var questionNameIds = {"1":"correct_role","2":"correct_answerer","3":"correct_trial","4":"correct_requester_side","5":"correct_answerer_side","6":"correct_requester","7":"correct_saw","8":"correct_answer_3a","9":"correct_answer_3b","10":"correct_notice","11":"correct_disagree_3a_why","12":"correct_disagree_3b_why","13":"correct_ask_hearing","14":"correct_ask","15":"correct_answer_mailed_date","16":"correct_error","17":"correct_cancel_why","18":"correct_change_to","19":"correct_why","20":"court_name","21":"court_location","22":"case_number","23":"case_name"};
-window.__FORM_LOGIC__ = {"1":{"type":"dropdown","nameId":"correct_role","logic":[],"alwaysVisibleStacked":false,"options":["I am asking the court to correct or cancel a small claims judgment","I am answering a Request to Correct or Cancel Judgment that someone else filed"]},"2":{"type":"multipleTextboxes","nameId":"correct_answerer","logic":[{"q":"1","a":"I am answering a Request to Correct or Cancel Judgment that someone else filed","t":"dropdown"}],"alwaysVisibleStacked":false,"options":[]},"3":{"type":"dropdown","nameId":"correct_trial","logic":[{"q":"1","a":"I am asking the court to correct or cancel a small claims judgment","t":"dropdown"}],"alwaysVisibleStacked":false,"options":["I missed the trial","I went to the trial"]},"4":{"type":"dropdown","nameId":"correct_requester_side","logic":[{"q":"3","a":"I missed the trial","t":"dropdown"},{"q":"3","a":"I went to the trial","t":"dropdown"}],"alwaysVisibleStacked":false,"options":["A defendant","A plaintiff"]},"5":{"type":"dropdown","nameId":"correct_answerer_side","logic":[{"q":"1","a":"I am answering a Request to Correct or Cancel Judgment that someone else filed","t":"dropdown"}],"alwaysVisibleStacked":false,"options":["A defendant","A plaintiff"]},"6":{"type":"multipleTextboxes","nameId":"correct_requester","logic":[{"q":"4","a":"A defendant","t":"dropdown"},{"q":"4","a":"A plaintiff","t":"dropdown"}],"alwaysVisibleStacked":false,"options":[]},"7":{"type":"dropdown","nameId":"correct_saw","logic":[{"q":"5","a":"A defendant","t":"dropdown"},{"q":"5","a":"A plaintiff","t":"dropdown"}],"alwaysVisibleStacked":false,"options":["Correct a clerical error in the judgment (item 3a)","Cancel the judgment because the court applied the wrong law (item 3b)"]},"8":{"type":"dropdown","nameId":"correct_answer_3a","logic":[{"q":"7","a":"Correct a clerical error in the judgment (item 3a)","t":"dropdown"}],"alwaysVisibleStacked":false,"options":["I agree to the correction","I do not agree to the correction"]},"9":{"type":"dropdown","nameId":"correct_answer_3b","logic":[{"q":"7","a":"Cancel the judgment because the court applied the wrong law (item 3b)","t":"dropdown"}],"alwaysVisibleStacked":false,"options":["I agree to cancel the judgment","I do not agree to cancel the judgment"]},"10":{"type":"numberedDropdown","nameId":"correct_notice","logic":[{"q":"4","a":"A defendant","t":"dropdown"},{"q":"4","a":"A plaintiff","t":"dropdown"}],"alwaysVisibleStacked":false,"options":["1","2","3","4","5","6","7","8","9","10","11","12"]},"11":{"type":"bigParagraph","nameId":"correct_disagree_3a_why","logic":[{"q":"8","a":"I do not agree to the correction","t":"dropdown"}],"alwaysVisibleStacked":false,"options":[]},"12":{"type":"bigParagraph","nameId":"correct_disagree_3b_why","logic":[{"q":"9","a":"I do not agree to cancel the judgment","t":"dropdown"}],"alwaysVisibleStacked":false,"options":[]},"13":{"type":"dropdown","nameId":"correct_ask_hearing","logic":[{"q":"8","a":"I agree to the correction","t":"dropdown"},{"q":"11","a":"Any Text","t":"bigParagraph"},{"q":"9","a":"I agree to cancel the judgment","t":"dropdown"},{"q":"12","a":"Any Text","t":"bigParagraph"}],"alwaysVisibleStacked":false,"options":["Yes","No"]},"14":{"type":"dropdown","nameId":"correct_ask","logic":[{"q":"4","a":"A defendant","t":"dropdown"},{"q":"4","a":"A plaintiff","t":"dropdown"}],"alwaysVisibleStacked":false,"options":["Correct a clerical error in the judgment","Cancel the judgment because the court applied the wrong law to the case"]},"15":{"type":"date","nameId":"correct_answer_mailed_date","logic":[{"q":"13","a":"Yes","t":"dropdown"},{"q":"13","a":"No","t":"dropdown"}],"alwaysVisibleStacked":false,"options":[]},"16":{"type":"text","nameId":"correct_error","logic":[{"q":"14","a":"Correct a clerical error in the judgment","t":"dropdown"}],"alwaysVisibleStacked":false,"options":[]},"17":{"type":"bigParagraph","nameId":"correct_cancel_why","logic":[{"q":"14","a":"Cancel the judgment because the court applied the wrong law to the case","t":"dropdown"}],"alwaysVisibleStacked":false,"options":[]},"18":{"type":"text","nameId":"correct_change_to","logic":[{"q":"16","a":"Any Text","t":"text"}],"alwaysVisibleStacked":false,"options":[]},"19":{"type":"bigParagraph","nameId":"correct_why","logic":[{"q":"18","a":"Any Text","t":"text"}],"alwaysVisibleStacked":false,"options":[]},"20":{"type":"dropdown","nameId":"court_name","logic":[],"alwaysVisibleStacked":false,"options":["Alameda","Alpine","Amador","Butte","Calaveras","Colusa","Contra Costa","Del Norte","El Dorado","Fresno","Glenn","Humboldt","Imperial","Inyo","Kern","Kings","Lake","Lassen","Los Angeles","Madera","Marin","Mariposa","Mendocino","Merced","Modoc","Mono","Monterey","Napa","Nevada","Orange","Placer","Plumas","Riverside","Sacramento","San Benito","San Bernardino","San Diego","San Francisco","San Joaquin","San Luis Obispo","San Mateo","Santa Barbara","Santa Clara","Santa Cruz","Shasta","Sierra","Siskiyou","Solano","Sonoma","Stanislaus","Sutter","Tehama","Trinity","Tulare","Tuolumne","Ventura","Yolo","Yuba"]},"21":{"type":"multipleTextboxes","nameId":"court_location","logic":[{"q":"20","a":"Alameda","t":"dropdown"},{"q":"20","a":"Alpine","t":"dropdown"},{"q":"20","a":"Amador","t":"dropdown"},{"q":"20","a":"Butte","t":"dropdown"},{"q":"20","a":"Calaveras","t":"dropdown"},{"q":"20","a":"Colusa","t":"dropdown"},{"q":"20","a":"Contra Costa","t":"dropdown"},{"q":"20","a":"Del Norte","t":"dropdown"},{"q":"20","a":"El Dorado","t":"dropdown"},{"q":"20","a":"Fresno","t":"dropdown"},{"q":"20","a":"Glenn","t":"dropdown"},{"q":"20","a":"Humboldt","t":"dropdown"},{"q":"20","a":"Imperial","t":"dropdown"},{"q":"20","a":"Inyo","t":"dropdown"},{"q":"20","a":"Kern","t":"dropdown"},{"q":"20","a":"Kings","t":"dropdown"},{"q":"20","a":"Lake","t":"dropdown"},{"q":"20","a":"Lassen","t":"dropdown"},{"q":"20","a":"Los Angeles","t":"dropdown"},{"q":"20","a":"Madera","t":"dropdown"},{"q":"20","a":"Marin","t":"dropdown"},{"q":"20","a":"Mariposa","t":"dropdown"},{"q":"20","a":"Mendocino","t":"dropdown"},{"q":"20","a":"Merced","t":"dropdown"},{"q":"20","a":"Modoc","t":"dropdown"},{"q":"20","a":"Mono","t":"dropdown"},{"q":"20","a":"Monterey","t":"dropdown"},{"q":"20","a":"Napa","t":"dropdown"},{"q":"20","a":"Nevada","t":"dropdown"},{"q":"20","a":"Orange","t":"dropdown"},{"q":"20","a":"Placer","t":"dropdown"},{"q":"20","a":"Plumas","t":"dropdown"},{"q":"20","a":"Riverside","t":"dropdown"},{"q":"20","a":"Sacramento","t":"dropdown"},{"q":"20","a":"San Benito","t":"dropdown"},{"q":"20","a":"San Bernardino","t":"dropdown"},{"q":"20","a":"San Diego","t":"dropdown"},{"q":"20","a":"San Francisco","t":"dropdown"},{"q":"20","a":"San Joaquin","t":"dropdown"},{"q":"20","a":"San Luis Obispo","t":"dropdown"},{"q":"20","a":"San Mateo","t":"dropdown"},{"q":"20","a":"Santa Barbara","t":"dropdown"},{"q":"20","a":"Santa Clara","t":"dropdown"},{"q":"20","a":"Santa Cruz","t":"dropdown"},{"q":"20","a":"Shasta","t":"dropdown"},{"q":"20","a":"Sierra","t":"dropdown"},{"q":"20","a":"Siskiyou","t":"dropdown"},{"q":"20","a":"Solano","t":"dropdown"},{"q":"20","a":"Sonoma","t":"dropdown"},{"q":"20","a":"Stanislaus","t":"dropdown"},{"q":"20","a":"Sutter","t":"dropdown"},{"q":"20","a":"Tehama","t":"dropdown"},{"q":"20","a":"Trinity","t":"dropdown"},{"q":"20","a":"Tulare","t":"dropdown"},{"q":"20","a":"Tuolumne","t":"dropdown"},{"q":"20","a":"Ventura","t":"dropdown"},{"q":"20","a":"Yolo","t":"dropdown"},{"q":"20","a":"Yuba","t":"dropdown"}],"alwaysVisibleStacked":true,"options":[]},"22":{"type":"text","nameId":"case_number","logic":[{"q":"21","a":"Any Text","t":"multipleTextboxes"}],"alwaysVisibleStacked":true,"options":[]},"23":{"type":"bigParagraph","nameId":"case_name","logic":[{"q":"22","a":"Any Text","t":"text"}],"alwaysVisibleStacked":true,"options":[]}};
-window.__BAKED_FILLS__ = {"maximum":{"values":{"correct_role":"I am asking the court to correct or cancel a small claims judgment","correct_role_dropdown":"I am asking the court to correct or cancel a small claims judgment","court_name":"Yuba","court_name_yuba":true,"court_name_dropdown":"Yuba","court_street":"court_street","court_city":"court_city","court_state":"California","court_state_california":true,"court_state_hidden":"California","court_state_short":"CA","court_zip_code":"90210","case_number":"case_number Maria Elena Ro[end]","case_name":"case_name Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Av[end]","correct_trial":"I went to the trial","correct_trial_dropdown":"I went to the trial","correct_requester_side":"A plaintiff","correct_requester_side_dropdown":"A plaintiff","correct_requester_name":"correct_requester_name Maria Elena Rod[end]","correct_requester_address":"correct_requester_address Maria Elena Rodriguez[end]","correct_notice":"12","correct_notice_12":true,"correct_notice_1_name":"correct_notice_1_name Maria Elena R[end]","correct_notice_1_address":"correct_notice_1_address Maria Elena Rodriguez-Vasquezx[end]","correct_notice_2_name":"correct_notice_2_name Maria Elena R[end]","correct_notice_2_address":"correct_notice_2_address Maria Elena Rodriguez-Vasquezx[end]","correct_notice_3_name":"correct_notice_3_name Maria Elena R[end]","correct_notice_3_address":"correct_notice_3_address Maria Elena Rodriguez-Vasquezx[end]","correct_notice_4_name":"correct_notice_4_name Maria Elena R[end]","correct_notice_4_address":"correct_notice_4_address Maria Elena Rodriguez-Vasquezx[end]","correct_notice_5_name":"correct_notice_5_name","correct_notice_5_address":"correct_notice_5_address","correct_notice_6_name":"correct_notice_6_name","correct_notice_6_address":"correct_notice_6_address","correct_notice_7_name":"correct_notice_7_name","correct_notice_7_address":"correct_notice_7_address","correct_notice_8_name":"correct_notice_8_name","correct_notice_8_address":"correct_notice_8_address","correct_notice_9_name":"correct_notice_9_name","correct_notice_9_address":"correct_notice_9_address","correct_notice_10_name":"correct_notice_10_name","correct_notice_10_address":"correct_notice_10_address","correct_notice_11_name":"correct_notice_11_name","correct_notice_11_address":"correct_notice_11_address","correct_notice_12_name":"correct_notice_12_name","correct_notice_12_address":"correct_notice_12_address","correct_ask":"Correct a clerical error in the judgment","correct_ask_dropdown":"Correct a clerical error in the judgment","correct_error":"correct_error Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenu[cont] Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring forx[end]","correct_change_to":"correct_change_to Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Aven[cont] Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring forx[end]","correct_why":"Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only o[cont] Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring forx[end]","request_to_correct_or_cancel_judgment_small_claims__default_checkbox":true,"correct_item3_more_space":true,"correct_notice_more_space":true,"__projectId":"p_sc108_correct_or_cancel_judgment","court_state_zip":"CA 90210","court_street_address":"court_street, court_city, CA 90210","case_short_title":"case_name Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Av[end]","correct_signer_name":"correct_requester_name Maria Elena Rod[end]","user_county":"Los Angeles County","correct_role_request":true,"correct_trial_went":true,"correct_requester_plaintiff":true,"correct_ask_correct":true,"user_firstname":"user_firstname","user_lastname":"user_lastname","user_email":"test@example.com","user_phone":"(555) 555-5555","user_street":"user_street","user_city":"user_city","user_state":"Test Value","user_zip":"90210"},"shown":["question-container-1","question-container-20","question-container-21","question-container-22","question-container-23","question-container-3","question-container-4","question-container-6","question-container-10","question-container-14","question-container-16","question-container-18","question-container-19"],"markers":true,"logic":"7771:1a4sg3w"},"minimum":{"values":{"correct_role":"I am asking the court to correct or cancel a small claims judgment","correct_role_dropdown":"I am asking the court to correct or cancel a small claims judgment","court_name":"Del Norte","court_name_del_norte":true,"court_name_dropdown":"Del Norte","court_street":"court_street","court_city":"court_city","court_state":"California","court_state_california":true,"court_state_hidden":"California","court_state_short":"CA","court_zip_code":"90210","case_number":"case_number","case_name":"case_name","correct_trial":"I went to the trial","correct_trial_dropdown":"I went to the trial","correct_requester_side":"A plaintiff","correct_requester_side_dropdown":"A plaintiff","correct_requester_name":"correct_requester_name","correct_requester_address":"correct_requester_address","correct_notice":"1","correct_notice_1":true,"correct_notice_1_name":"correct_notice_1_name","correct_notice_1_address":"correct_notice_1_address","correct_ask":"Cancel the judgment because the court applied the wrong law to the case","correct_ask_dropdown":"Cancel the judgment because the court applied the wrong law to the case","correct_cancel_why":"correct_cancel_why","__projectId":"p_sc108_correct_or_cancel_judgment","court_state_zip":"CA 90210","court_street_address":"court_street, court_city, CA 90210","case_short_title":"case_name","correct_signer_name":"correct_requester_name","user_county":"Los Angeles County","correct_role_request":true,"correct_trial_went":true,"correct_requester_plaintiff":true,"correct_ask_cancel":true,"user_firstname":"user_firstname","user_lastname":"user_lastname","user_email":"test@example.com","user_phone":"(555) 555-5555","user_street":"user_street","user_city":"user_city","user_state":"Test Value","user_zip":"90210"},"shown":["question-container-1","question-container-20","question-container-21","question-container-22","question-container-23","question-container-3","question-container-4","question-container-6","question-container-10","question-container-14","question-container-17"],"markers":true,"logic":"7771:1a4sg3w"},"bakedAt":"2026-11-26T05:21:59.768Z"};
+var questionSlugMap = {"1":"are_you_asking_the_court_to_correct_or_cancel_a_judgment_or_answering_a_request_someone_else_filed","2":"what_is_your_name_and_address","3":"did_you_go_to_the_trial","4":"are_you_a_plaintiff_or_a_defendant_in_this_case","5":"are_you_a_plaintiff_or_a_defendant_in_this_case","6":"what_is_your_name_and_address","7":"what_does_the_request_ask_the_court_to_do","8":"do_you_agree_to_the_correction_the_request_asks_for","9":"do_you_agree_to_the_cancellation_the_request_asks_for","10":"how_many_other_plaintiffs_and_defendants_are_in_the_case","11":"why_don_t_you_agree_to_the_correction","12":"why_don_t_you_agree_to_cancel_the_judgment","13":"do_you_want_to_ask_the_court_to_have_a_hearing_to_decide_this","14":"what_are_you_asking_the_court_to_do","15":"on_what_date_are_you_mailing_a_copy_of_your_answer_to_the_people_listed_in_items_1_and_2_of_the_request","16":"what_is_the_error_in_the_judgment","17":"why_do_you_say_the_court_applied_the_wrong_law_to_this_case","18":"what_should_it_say_instead","19":"why_is_this_correction_needed","20":"which_county_is_the_court_in","21":"what_is_the_court_s_street_address","22":"what_is_the_case_number","23":"what_is_the_case_name","24":"did_the_clerk_mail_the_judgment_notice_form_sc_130_30_days_ago_or_less"};
+var questionNameIds = {"1":"correct_role","2":"correct_answerer","3":"correct_trial","4":"correct_requester_side","5":"correct_answerer_side","6":"correct_requester","7":"correct_saw","8":"correct_answer_3a","9":"correct_answer_3b","10":"correct_notice","11":"correct_disagree_3a_why","12":"correct_disagree_3b_why","13":"correct_ask_hearing","14":"correct_ask","15":"correct_answer_mailed_date","16":"correct_error","17":"correct_cancel_why","18":"correct_change_to","19":"correct_why","20":"court_name","21":"court_location","22":"case_number","23":"case_name","24":"correct_in_time"};
+window.__FORM_LOGIC__ = {"1":{"type":"dropdown","nameId":"correct_role","logic":[],"alwaysVisibleStacked":false,"options":["I am asking the court to correct or cancel a small claims judgment","I am answering a Request to Correct or Cancel Judgment that someone else filed"]},"2":{"type":"multipleTextboxes","nameId":"correct_answerer","logic":[{"q":"1","a":"I am answering a Request to Correct or Cancel Judgment that someone else filed","t":"dropdown"}],"alwaysVisibleStacked":false,"options":[]},"3":{"type":"dropdown","nameId":"correct_trial","logic":[{"q":"1","a":"I am asking the court to correct or cancel a small claims judgment","t":"dropdown"}],"alwaysVisibleStacked":false,"options":["I missed the trial","I went to the trial"]},"4":{"type":"dropdown","nameId":"correct_requester_side","logic":[{"q":"24","a":"Yes, 30 days ago or less","t":"dropdown"},{"q":"24","a":"No, more than 30 days ago","t":"dropdown"}],"alwaysVisibleStacked":false,"options":["A defendant","A plaintiff"]},"5":{"type":"dropdown","nameId":"correct_answerer_side","logic":[{"q":"1","a":"I am answering a Request to Correct or Cancel Judgment that someone else filed","t":"dropdown"}],"alwaysVisibleStacked":false,"options":["A defendant","A plaintiff"]},"6":{"type":"multipleTextboxes","nameId":"correct_requester","logic":[{"q":"4","a":"A defendant","t":"dropdown"},{"q":"4","a":"A plaintiff","t":"dropdown"}],"alwaysVisibleStacked":false,"options":[]},"7":{"type":"dropdown","nameId":"correct_saw","logic":[{"q":"5","a":"A defendant","t":"dropdown"},{"q":"5","a":"A plaintiff","t":"dropdown"}],"alwaysVisibleStacked":false,"options":["Correct a clerical error in the judgment (item 3a)","Cancel the judgment because the court applied the wrong law (item 3b)"]},"8":{"type":"dropdown","nameId":"correct_answer_3a","logic":[{"q":"7","a":"Correct a clerical error in the judgment (item 3a)","t":"dropdown"}],"alwaysVisibleStacked":false,"options":["I agree to the correction","I do not agree to the correction"]},"9":{"type":"dropdown","nameId":"correct_answer_3b","logic":[{"q":"7","a":"Cancel the judgment because the court applied the wrong law (item 3b)","t":"dropdown"}],"alwaysVisibleStacked":false,"options":["I agree to cancel the judgment","I do not agree to cancel the judgment"]},"10":{"type":"numberedDropdown","nameId":"correct_notice","logic":[{"q":"4","a":"A defendant","t":"dropdown"},{"q":"4","a":"A plaintiff","t":"dropdown"}],"alwaysVisibleStacked":false,"options":["1","2","3","4","5","6","7","8","9","10","11","12"]},"11":{"type":"bigParagraph","nameId":"correct_disagree_3a_why","logic":[{"q":"8","a":"I do not agree to the correction","t":"dropdown"}],"alwaysVisibleStacked":false,"options":[]},"12":{"type":"bigParagraph","nameId":"correct_disagree_3b_why","logic":[{"q":"9","a":"I do not agree to cancel the judgment","t":"dropdown"}],"alwaysVisibleStacked":false,"options":[]},"13":{"type":"dropdown","nameId":"correct_ask_hearing","logic":[{"q":"8","a":"I agree to the correction","t":"dropdown"},{"q":"11","a":"Any Text","t":"bigParagraph"},{"q":"9","a":"I agree to cancel the judgment","t":"dropdown"},{"q":"12","a":"Any Text","t":"bigParagraph"}],"alwaysVisibleStacked":false,"options":["Yes","No"]},"14":{"type":"dropdown","nameId":"correct_ask","logic":[{"q":"4","a":"A defendant","t":"dropdown"},{"q":"4","a":"A plaintiff","t":"dropdown"}],"alwaysVisibleStacked":false,"options":["Correct a clerical error in the judgment","Cancel the judgment because the court applied the wrong law to the case"]},"15":{"type":"date","nameId":"correct_answer_mailed_date","logic":[{"q":"13","a":"Yes","t":"dropdown"},{"q":"13","a":"No","t":"dropdown"}],"alwaysVisibleStacked":false,"options":[]},"16":{"type":"text","nameId":"correct_error","logic":[{"q":"14","a":"Correct a clerical error in the judgment","t":"dropdown"}],"alwaysVisibleStacked":false,"options":[]},"17":{"type":"bigParagraph","nameId":"correct_cancel_why","logic":[{"q":"14","a":"Cancel the judgment because the court applied the wrong law to the case","t":"dropdown"}],"alwaysVisibleStacked":false,"options":[]},"18":{"type":"text","nameId":"correct_change_to","logic":[{"q":"16","a":"Any Text","t":"text"}],"alwaysVisibleStacked":false,"options":[]},"19":{"type":"bigParagraph","nameId":"correct_why","logic":[{"q":"18","a":"Any Text","t":"text"}],"alwaysVisibleStacked":false,"options":[]},"20":{"type":"dropdown","nameId":"court_name","logic":[],"alwaysVisibleStacked":false,"options":["Alameda","Alpine","Amador","Butte","Calaveras","Colusa","Contra Costa","Del Norte","El Dorado","Fresno","Glenn","Humboldt","Imperial","Inyo","Kern","Kings","Lake","Lassen","Los Angeles","Madera","Marin","Mariposa","Mendocino","Merced","Modoc","Mono","Monterey","Napa","Nevada","Orange","Placer","Plumas","Riverside","Sacramento","San Benito","San Bernardino","San Diego","San Francisco","San Joaquin","San Luis Obispo","San Mateo","Santa Barbara","Santa Clara","Santa Cruz","Shasta","Sierra","Siskiyou","Solano","Sonoma","Stanislaus","Sutter","Tehama","Trinity","Tulare","Tuolumne","Ventura","Yolo","Yuba"]},"21":{"type":"multipleTextboxes","nameId":"court_location","logic":[{"q":"20","a":"Alameda","t":"dropdown"},{"q":"20","a":"Alpine","t":"dropdown"},{"q":"20","a":"Amador","t":"dropdown"},{"q":"20","a":"Butte","t":"dropdown"},{"q":"20","a":"Calaveras","t":"dropdown"},{"q":"20","a":"Colusa","t":"dropdown"},{"q":"20","a":"Contra Costa","t":"dropdown"},{"q":"20","a":"Del Norte","t":"dropdown"},{"q":"20","a":"El Dorado","t":"dropdown"},{"q":"20","a":"Fresno","t":"dropdown"},{"q":"20","a":"Glenn","t":"dropdown"},{"q":"20","a":"Humboldt","t":"dropdown"},{"q":"20","a":"Imperial","t":"dropdown"},{"q":"20","a":"Inyo","t":"dropdown"},{"q":"20","a":"Kern","t":"dropdown"},{"q":"20","a":"Kings","t":"dropdown"},{"q":"20","a":"Lake","t":"dropdown"},{"q":"20","a":"Lassen","t":"dropdown"},{"q":"20","a":"Los Angeles","t":"dropdown"},{"q":"20","a":"Madera","t":"dropdown"},{"q":"20","a":"Marin","t":"dropdown"},{"q":"20","a":"Mariposa","t":"dropdown"},{"q":"20","a":"Mendocino","t":"dropdown"},{"q":"20","a":"Merced","t":"dropdown"},{"q":"20","a":"Modoc","t":"dropdown"},{"q":"20","a":"Mono","t":"dropdown"},{"q":"20","a":"Monterey","t":"dropdown"},{"q":"20","a":"Napa","t":"dropdown"},{"q":"20","a":"Nevada","t":"dropdown"},{"q":"20","a":"Orange","t":"dropdown"},{"q":"20","a":"Placer","t":"dropdown"},{"q":"20","a":"Plumas","t":"dropdown"},{"q":"20","a":"Riverside","t":"dropdown"},{"q":"20","a":"Sacramento","t":"dropdown"},{"q":"20","a":"San Benito","t":"dropdown"},{"q":"20","a":"San Bernardino","t":"dropdown"},{"q":"20","a":"San Diego","t":"dropdown"},{"q":"20","a":"San Francisco","t":"dropdown"},{"q":"20","a":"San Joaquin","t":"dropdown"},{"q":"20","a":"San Luis Obispo","t":"dropdown"},{"q":"20","a":"San Mateo","t":"dropdown"},{"q":"20","a":"Santa Barbara","t":"dropdown"},{"q":"20","a":"Santa Clara","t":"dropdown"},{"q":"20","a":"Santa Cruz","t":"dropdown"},{"q":"20","a":"Shasta","t":"dropdown"},{"q":"20","a":"Sierra","t":"dropdown"},{"q":"20","a":"Siskiyou","t":"dropdown"},{"q":"20","a":"Solano","t":"dropdown"},{"q":"20","a":"Sonoma","t":"dropdown"},{"q":"20","a":"Stanislaus","t":"dropdown"},{"q":"20","a":"Sutter","t":"dropdown"},{"q":"20","a":"Tehama","t":"dropdown"},{"q":"20","a":"Trinity","t":"dropdown"},{"q":"20","a":"Tulare","t":"dropdown"},{"q":"20","a":"Tuolumne","t":"dropdown"},{"q":"20","a":"Ventura","t":"dropdown"},{"q":"20","a":"Yolo","t":"dropdown"},{"q":"20","a":"Yuba","t":"dropdown"}],"alwaysVisibleStacked":true,"options":[]},"22":{"type":"text","nameId":"case_number","logic":[{"q":"21","a":"Any Text","t":"multipleTextboxes"}],"alwaysVisibleStacked":true,"options":[]},"23":{"type":"bigParagraph","nameId":"case_name","logic":[{"q":"22","a":"Any Text","t":"text"}],"alwaysVisibleStacked":true,"options":[]},"24":{"type":"dropdown","nameId":"correct_in_time","logic":[{"q":"3","a":"I missed the trial","t":"dropdown"},{"q":"3","a":"I went to the trial","t":"dropdown"}],"alwaysVisibleStacked":false,"options":["Yes, 30 days ago or less","No, more than 30 days ago"]}};
+window.__BAKED_FILLS__ = {"maximum":{"values":{"correct_role":"I am asking the court to correct or cancel a small claims judgment","correct_role_dropdown":"I am asking the court to correct or cancel a small claims judgment","court_name":"Yuba","court_name_yuba":true,"court_name_dropdown":"Yuba","court_street":"court_street","court_city":"court_city","court_state":"California","court_state_california":true,"court_state_hidden":"California","court_state_short":"CA","court_zip_code":"90210","case_number":"case_number Maria Elena Ro[end]","case_name":"case_name Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Av[end]","correct_trial":"I went to the trial","correct_trial_dropdown":"I went to the trial","correct_in_time":"Yes, 30 days ago or less","correct_in_time_dropdown":"Yes, 30 days ago or less","correct_requester_side":"A plaintiff","correct_requester_side_dropdown":"A plaintiff","correct_requester_name":"correct_requester_name Maria Elena Rod[end]","correct_requester_address":"correct_requester_address Maria Elena Rodriguez[end]","correct_notice":"12","correct_notice_12":true,"correct_notice_1_name":"correct_notice_1_name Maria Elena R[end]","correct_notice_1_address":"correct_notice_1_address Maria Elena Rodriguez-Vasquezx[end]","correct_notice_2_name":"correct_notice_2_name Maria Elena R[end]","correct_notice_2_address":"correct_notice_2_address Maria Elena Rodriguez-Vasquezx[end]","correct_notice_3_name":"correct_notice_3_name Maria Elena R[end]","correct_notice_3_address":"correct_notice_3_address Maria Elena Rodriguez-Vasquezx[end]","correct_notice_4_name":"correct_notice_4_name Maria Elena R[end]","correct_notice_4_address":"correct_notice_4_address Maria Elena Rodriguez-Vasquezx[end]","correct_notice_5_name":"correct_notice_5_name","correct_notice_5_address":"correct_notice_5_address","correct_notice_6_name":"correct_notice_6_name","correct_notice_6_address":"correct_notice_6_address","correct_notice_7_name":"correct_notice_7_name","correct_notice_7_address":"correct_notice_7_address","correct_notice_8_name":"correct_notice_8_name","correct_notice_8_address":"correct_notice_8_address","correct_notice_9_name":"correct_notice_9_name","correct_notice_9_address":"correct_notice_9_address","correct_notice_10_name":"correct_notice_10_name","correct_notice_10_address":"correct_notice_10_address","correct_notice_11_name":"correct_notice_11_name","correct_notice_11_address":"correct_notice_11_address","correct_notice_12_name":"correct_notice_12_name","correct_notice_12_address":"correct_notice_12_address","correct_ask":"Correct a clerical error in the judgment","correct_ask_dropdown":"Correct a clerical error in the judgment","correct_error":"correct_error Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenu[cont] Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring forx[end]","correct_change_to":"correct_change_to Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Aven[cont] Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring forx[end]","correct_why":"Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only o[cont] Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring forx[end]","request_to_correct_or_cancel_judgment_small_claims__default_checkbox":true,"correct_item3_more_space":true,"correct_notice_more_space":true,"__projectId":"p_sc108_correct_or_cancel_judgment","court_state_zip":"CA 90210","court_street_address":"court_street, court_city, CA 90210","case_short_title":"case_name Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Av[end]","correct_signer_name":"correct_requester_name Maria Elena Rod[end]","user_county":"Los Angeles County","correct_role_request":true,"correct_trial_went":true,"correct_requester_plaintiff":true,"correct_ask_correct":true,"correct_in_time_yes":true,"user_firstname":"user_firstname","user_lastname":"user_lastname","user_email":"test@example.com","user_phone":"(555) 555-5555","user_street":"user_street","user_city":"user_city","user_state":"Test Value","user_zip":"90210"},"shown":["question-container-1","question-container-20","question-container-21","question-container-22","question-container-23","question-container-3","question-container-24","question-container-4","question-container-6","question-container-10","question-container-14","question-container-16","question-container-18","question-container-19"],"markers":true,"logic":"8044:1mc1q16"},"minimum":{"values":{"correct_role":"I am asking the court to correct or cancel a small claims judgment","correct_role_dropdown":"I am asking the court to correct or cancel a small claims judgment","court_name":"Del Norte","court_name_del_norte":true,"court_name_dropdown":"Del Norte","court_street":"court_street","court_city":"court_city","court_state":"California","court_state_california":true,"court_state_hidden":"California","court_state_short":"CA","court_zip_code":"90210","case_number":"case_number","case_name":"case_name","correct_trial":"I went to the trial","correct_trial_dropdown":"I went to the trial","correct_in_time":"Yes, 30 days ago or less","correct_in_time_dropdown":"Yes, 30 days ago or less","correct_requester_side":"A plaintiff","correct_requester_side_dropdown":"A plaintiff","correct_requester_name":"correct_requester_name","correct_requester_address":"correct_requester_address","correct_notice":"1","correct_notice_1":true,"correct_notice_1_name":"correct_notice_1_name","correct_notice_1_address":"correct_notice_1_address","correct_ask":"Cancel the judgment because the court applied the wrong law to the case","correct_ask_dropdown":"Cancel the judgment because the court applied the wrong law to the case","correct_cancel_why":"correct_cancel_why","__projectId":"p_sc108_correct_or_cancel_judgment","court_state_zip":"CA 90210","court_street_address":"court_street, court_city, CA 90210","case_short_title":"case_name","correct_signer_name":"correct_requester_name","user_county":"Los Angeles County","correct_role_request":true,"correct_trial_went":true,"correct_requester_plaintiff":true,"correct_ask_cancel":true,"correct_in_time_yes":true,"user_firstname":"user_firstname","user_lastname":"user_lastname","user_email":"test@example.com","user_phone":"(555) 555-5555","user_street":"user_street","user_city":"user_city","user_state":"Test Value","user_zip":"90210"},"shown":["question-container-1","question-container-20","question-container-21","question-container-22","question-container-23","question-container-3","question-container-24","question-container-4","question-container-6","question-container-10","question-container-14","question-container-17"],"markers":true,"logic":"8044:1mc1q16"},"bakedAt":"2026-12-02T09:48:54.172Z"};
 var linkedCheckboxes = [];
 var inverseCheckboxes = [];
 var checkboxRequiredMap = {};
@@ -5697,7 +5702,7 @@ function buildCheckboxName (questionId, rawNameId, labelText){
 var conditionalPDFs = [];
 var pdfLogicPDFs = [];
 var checkboxPdfEntries = [];
-var alertLogics = [];
+var alertLogics = [{"questionId":"24","conditions":[{"prevQuestion":"24","prevAnswer":"No, more than 30 days ago","message":"A Request to Correct or Cancel Judgment must be filed no later than 30 days after the clerk mailed the Notice of Entry of Judgment (form SC-108). That time has passed. Ask your county's free small claims advisor what you can still do."}]}];
 var checklistLogics = [];
 var checklistItems = [];
 var conditionalAlerts = [];
@@ -5705,7 +5710,7 @@ var labelMap = {"10":["Name","Address"],"length":0};
 var amountMap = {"10":[],"length":0};
 var labelNodeIdsMap = {"10":["correct_notice_{n}_name","correct_notice_{n}_address"]};
 var linkedDropdowns = [];
-var hiddenLogicConfigs = [{"questionId":"1","questionNameId":"correct_role","trigger":"I am asking the court to correct or cancel a small claims judgment","type":"checkbox","nodeId":"correct_role_request","textboxText":""},{"questionId":"1","questionNameId":"correct_role","trigger":"I am answering a Request to Correct or Cancel Judgment that someone else filed","type":"checkbox","nodeId":"correct_role_answer","textboxText":""},{"questionId":"3","questionNameId":"correct_trial","trigger":"I missed the trial","type":"checkbox","nodeId":"correct_trial_missed","textboxText":""},{"questionId":"3","questionNameId":"correct_trial","trigger":"I went to the trial","type":"checkbox","nodeId":"correct_trial_went","textboxText":""},{"questionId":"4","questionNameId":"correct_requester_side","trigger":"A defendant","type":"checkbox","nodeId":"correct_requester_defendant","textboxText":""},{"questionId":"4","questionNameId":"correct_requester_side","trigger":"A plaintiff","type":"checkbox","nodeId":"correct_requester_plaintiff","textboxText":""},{"questionId":"14","questionNameId":"correct_ask","trigger":"Correct a clerical error in the judgment","type":"checkbox","nodeId":"correct_ask_correct","textboxText":""},{"questionId":"14","questionNameId":"correct_ask","trigger":"Cancel the judgment because the court applied the wrong law to the case","type":"checkbox","nodeId":"correct_ask_cancel","textboxText":""},{"questionId":"5","questionNameId":"correct_answerer_side","trigger":"A defendant","type":"checkbox","nodeId":"correct_answerer_defendant","textboxText":""},{"questionId":"5","questionNameId":"correct_answerer_side","trigger":"A plaintiff","type":"checkbox","nodeId":"correct_answerer_plaintiff","textboxText":""},{"questionId":"7","questionNameId":"correct_saw","trigger":"Correct a clerical error in the judgment (item 3a)","type":"checkbox","nodeId":"correct_saw_3a","textboxText":""},{"questionId":"7","questionNameId":"correct_saw","trigger":"Cancel the judgment because the court applied the wrong law (item 3b)","type":"checkbox","nodeId":"correct_saw_3b","textboxText":""},{"questionId":"8","questionNameId":"correct_answer_3a","trigger":"I agree to the correction","type":"checkbox","nodeId":"correct_agree_3a","textboxText":""},{"questionId":"8","questionNameId":"correct_answer_3a","trigger":"I do not agree to the correction","type":"checkbox","nodeId":"correct_disagree_3a","textboxText":""},{"questionId":"9","questionNameId":"correct_answer_3b","trigger":"I agree to cancel the judgment","type":"checkbox","nodeId":"correct_agree_3b","textboxText":""},{"questionId":"9","questionNameId":"correct_answer_3b","trigger":"I do not agree to cancel the judgment","type":"checkbox","nodeId":"correct_disagree_3b","textboxText":""},{"questionId":"13","questionNameId":"correct_ask_hearing","trigger":"Yes","type":"checkbox","nodeId":"correct_ask_hearing_yes","textboxText":""},{"questionId":"13","questionNameId":"correct_ask_hearing","trigger":"No","type":"checkbox","nodeId":"correct_ask_hearing_no","textboxText":""}];
+var hiddenLogicConfigs = [{"questionId":"1","questionNameId":"correct_role","trigger":"I am asking the court to correct or cancel a small claims judgment","type":"checkbox","nodeId":"correct_role_request","textboxText":""},{"questionId":"1","questionNameId":"correct_role","trigger":"I am answering a Request to Correct or Cancel Judgment that someone else filed","type":"checkbox","nodeId":"correct_role_answer","textboxText":""},{"questionId":"3","questionNameId":"correct_trial","trigger":"I missed the trial","type":"checkbox","nodeId":"correct_trial_missed","textboxText":""},{"questionId":"3","questionNameId":"correct_trial","trigger":"I went to the trial","type":"checkbox","nodeId":"correct_trial_went","textboxText":""},{"questionId":"24","questionNameId":"correct_in_time","trigger":"Yes, 30 days ago or less","type":"checkbox","nodeId":"correct_in_time_yes","textboxText":""},{"questionId":"24","questionNameId":"correct_in_time","trigger":"No, more than 30 days ago","type":"checkbox","nodeId":"correct_in_time_no","textboxText":""},{"questionId":"4","questionNameId":"correct_requester_side","trigger":"A defendant","type":"checkbox","nodeId":"correct_requester_defendant","textboxText":""},{"questionId":"4","questionNameId":"correct_requester_side","trigger":"A plaintiff","type":"checkbox","nodeId":"correct_requester_plaintiff","textboxText":""},{"questionId":"14","questionNameId":"correct_ask","trigger":"Correct a clerical error in the judgment","type":"checkbox","nodeId":"correct_ask_correct","textboxText":""},{"questionId":"14","questionNameId":"correct_ask","trigger":"Cancel the judgment because the court applied the wrong law to the case","type":"checkbox","nodeId":"correct_ask_cancel","textboxText":""},{"questionId":"5","questionNameId":"correct_answerer_side","trigger":"A defendant","type":"checkbox","nodeId":"correct_answerer_defendant","textboxText":""},{"questionId":"5","questionNameId":"correct_answerer_side","trigger":"A plaintiff","type":"checkbox","nodeId":"correct_answerer_plaintiff","textboxText":""},{"questionId":"7","questionNameId":"correct_saw","trigger":"Correct a clerical error in the judgment (item 3a)","type":"checkbox","nodeId":"correct_saw_3a","textboxText":""},{"questionId":"7","questionNameId":"correct_saw","trigger":"Cancel the judgment because the court applied the wrong law (item 3b)","type":"checkbox","nodeId":"correct_saw_3b","textboxText":""},{"questionId":"8","questionNameId":"correct_answer_3a","trigger":"I agree to the correction","type":"checkbox","nodeId":"correct_agree_3a","textboxText":""},{"questionId":"8","questionNameId":"correct_answer_3a","trigger":"I do not agree to the correction","type":"checkbox","nodeId":"correct_disagree_3a","textboxText":""},{"questionId":"9","questionNameId":"correct_answer_3b","trigger":"I agree to cancel the judgment","type":"checkbox","nodeId":"correct_agree_3b","textboxText":""},{"questionId":"9","questionNameId":"correct_answer_3b","trigger":"I do not agree to cancel the judgment","type":"checkbox","nodeId":"correct_disagree_3b","textboxText":""},{"questionId":"13","questionNameId":"correct_ask_hearing","trigger":"Yes","type":"checkbox","nodeId":"correct_ask_hearing_yes","textboxText":""},{"questionId":"13","questionNameId":"correct_ask_hearing","trigger":"No","type":"checkbox","nodeId":"correct_ask_hearing_no","textboxText":""}];
 var linkedFields = [{"linkedFieldId":"court_name_and_street_address","fields":["court_name","court_street_address"],"join":"\n"}];
 var alertRules = [{"id":"alertRule0","alertNodeId":"108","mode":"all","message":"Form SC-108 says that a party who did not go to the trial must use form SC-135, Notice of Motion to Vacate Judgment and Declaration, to ask the court to cancel the judgment. FormStar makes SC-135 in its own interview, Motion to Vacate Judgment (Small Claims).","conditions":[{"questionId":"1","op":"is","value":"I am asking the court to correct or cancel a small claims judgment"},{"questionId":"3","op":"is","value":"I missed the trial"}]}];
 var computedFields = [{"nameId":"court_state_zip","_why":"The court’s state and ZIP code, for the lines below.","joinFields":{"fields":["court_state_short","court_zip_code"],"separator":" "}},{"nameId":"court_street_address","_why":"The court’s whole address on one line, as the question used to take it.","joinFields":{"fields":["court_street","court_city","court_state_zip"],"separator":", "}},{"nameId":"case_short_title","_why":"The short title at the top of any MC-025 page continuing this form: the case name.","joinFields":{"fields":["case_name"]}},{"nameId":"correct_signature_date","_why":"Item 5: the day the Request is made - only on a Request; an Answer leaves page 1 as the court has it.","joinWhenTicked":{"when":"correct_role_request","fields":["current_date"]}},{"nameId":"correct_signer_name","_why":"Item 5: the name of the person asking, from item 1.","joinWhenTicked":{"when":"correct_role_request","fields":["correct_requester_name"]}},{"nameId":"correct_answer_mailed_by_today","_why":"Has an answer when that day is today or earlier.","timeBetween":{"from":"correct_answer_mailed_date","to":"current_date","part":"years"}},{"nameId":"correct_answer_signed","_why":"The day the oath can be signed: today, or that day when it is still to come.","joinWhenTicked":{"when":"correct_answer_mailed_by_today","separator":"","fields":["current_date"],"otherwise":["correct_answer_mailed_date"]}},{"nameId":"correct_answer_signature_date","_why":"Item 9: the day the Answer can be signed, only on an Answer. Item 8 swears it was mailed, so never before the mailing day.","joinWhenTicked":{"when":"correct_role_answer","separator":"","fields":["correct_answer_signed"]}},{"nameId":"correct_answer_signer_name","_why":"Item 9: the name of the person answering, from item 6.","joinWhenTicked":{"when":"correct_role_answer","fields":["correct_answerer_name"]}}];
@@ -5805,9 +5810,22 @@ function fwCourtLookupRuntime() {
     s.setAttribute('data-fw-ca-only', '1');
     Array.prototype.slice.call(s.options).forEach(function (o) { if (o.value !== 'California' && o.value !== '') s.removeChild(o); });
   }
+  // The court's mailing address is one the filer may leave empty. Most courthouses have none apart from
+  // their street address (84 of the 98 that hear evictions), so the lookup fills it with nothing, and an
+  // empty box held Next: a tenant in Monterey or Los Angeles could not get past the court's address
+  // without typing something there (persona review, December 2, 2026). The court forms print the line
+  // empty when there is no separate mailing address. The same is done for pages built before this by
+  // website/public/js/interview.js. Tested by tests/court-lookup.test.js.
+  function mailingOptional(cfg) {
+    var m = byId(cfg.mailing);
+    if (!m || m.getAttribute('data-optional') === '1') return;
+    m.setAttribute('data-optional', '1');
+    if (m.placeholder && m.placeholder.indexOf('(optional)') === -1) m.placeholder += ' (optional)';
+  }
   function start() {
     lookups.forEach(function (cfg) {
       onlyCalifornia(cfg);
+      mailingOptional(cfg);
       var c = byId(cfg.county);
       if (!c || c.getAttribute('data-fw-court-lookup')) return;
       c.setAttribute('data-fw-court-lookup', '1');
@@ -6820,7 +6838,7 @@ var hiddenTextCalculations = [];
 })();
 
 (function(){
- var thisQ=document.getElementById("question-container-4");
+ var thisQ=document.getElementById("question-container-24");
  function updateVisibility(){
   var anyMatch=false;
   (function(){
@@ -6836,6 +6854,112 @@ var hiddenTextCalculations = [];
     var cPrevType="dropdown";
     var cPrevAns="i went to the trial";
     var cPrevQNum="3";
+    var el2=document.getElementById(questionNameIds[cPrevQNum]) || document.getElementById("answer"+cPrevQNum);
+    if(el2){ var prevQContainer = document.getElementById('question-container-' + cPrevQNum); var prevQIsVisible = prevQContainer && !prevQContainer.classList.contains('hidden'); var val2= el2.value.trim(); var isDropdownPlaceholder = false; if(el2.tagName === 'SELECT'){ var placeholderOpt = el2.querySelector('option[value=""][disabled]'); isDropdownPlaceholder = (val2 === "" && el2.selectedIndex === 0) || (placeholderOpt && placeholderOpt.selected); } var prevQIsAnswered = prevQIsVisible && val2 !== "" && val2 !== "select an option" && val2.toLowerCase() !== "select an option" && !isDropdownPlaceholder; if(prevQIsAnswered){ var val2Lower = val2.toLowerCase();
+      if(val2Lower===cPrevAns){ anyMatch=true; } else { } } else { }
+    } else { var boxQ=document.getElementById('question-container-' + cPrevQNum); if(boxQ && !boxQ.classList.contains('hidden')){ var boxes=boxQ.querySelectorAll('input, select, textarea'); for(var bi=0; bi<boxes.length; bi++){ var bx=boxes[bi]; if(bx.type==='hidden' || bx.disabled) continue; var bv=(bx.type==='checkbox' || bx.type==='radio') ? (bx.checked ? String(bx.value || '') : '') : String(bx.value || '').trim(); if(bv==='' || bv.toLowerCase()==='select an option') continue; if(bv.toLowerCase()===cPrevAns){ anyMatch=true; break; } } } }
+  })();
+ if(anyMatch){ thisQ.classList.remove("hidden"); } else { 
+   if(!(window.__fwSettling && thisQ.classList.contains('hidden'))){
+   if(typeof fwQuestionRuledOut !== 'function' || fwQuestionRuledOut("24")){
+   var fwSelectsBefore = thisQ.querySelectorAll('select');
+   for(var fsb=0; fsb<fwSelectsBefore.length; fsb++){ fwSelectsBefore[fsb].__fwValueBeforeReset = fwSelectsBefore[fsb].value; }
+   var hasNumberedDropdown = thisQ.querySelector('select[id^="answer"]') || thisQ.querySelector('select[data-question-id]');
+   var questionType = thisQ.getAttribute('data-question-type') || '';
+   if(questionType === 'numberedDropdown' || hasNumberedDropdown){
+     
+     if(typeof resetNumberedDropdownFields === 'function'){
+       resetNumberedDropdownFields("24");
+     } else {
+       
+     }
+   }
+   var allDropdowns = thisQ.querySelectorAll('select');
+   for(var d=0; d<allDropdowns.length; d++){
+     var dropdown = allDropdowns[d];
+     // Skip if this dropdown is part of a trigger sequence (nested dropdowns)
+     if(dropdown.closest('[id^="triggerFields"]')) continue;
+     var valueBeforeReset = (dropdown.__fwValueBeforeReset !== undefined) ? dropdown.__fwValueBeforeReset : dropdown.value;
+     dropdown.__fwValueBeforeReset = undefined;
+     var mirrorHadBoxes = false;
+     // Reset to default "Select an option"
+     var placeholderOption = dropdown.querySelector('option[value=""][disabled]');
+     if(placeholderOption){
+       placeholderOption.selected = true;
+       dropdown.selectedIndex = 0;
+     } else if(dropdown.options.length > 0){
+       dropdown.selectedIndex = 0;
+     }
+     // Also reset any hidden dropdown inputs
+     var hiddenDropdownInput = document.getElementById(dropdown.id + '_dropdown');
+     if(hiddenDropdownInput){
+       hiddenDropdownInput.value = '';
+     }
+     // Clear hidden checkboxes created by dropdownMirror
+     var dropdownWrapper = document.getElementById('dropdowntext_' + dropdown.id);
+     if(dropdownWrapper){
+       mirrorHadBoxes = dropdownWrapper.innerHTML !== '';
+       dropdownWrapper.innerHTML = '';
+     }
+     // Trigger change event to update any dependent logic - only when the
+     // reset changed something, or the questions listening would reset back
+     if(dropdown.value !== valueBeforeReset || mirrorHadBoxes) dropdown.dispatchEvent(new Event('change'));
+     if(dropdown.id && typeof updateHiddenLogic === 'function') updateHiddenLogic(dropdown.id, '');
+   }
+   if(window.__fwUserEditing || window.__fwPersonSettle){
+     var closedFields = thisQ.querySelectorAll('input, textarea');
+     for(var cf=0; cf<closedFields.length; cf++){
+       var closed = closedFields[cf];
+       if(closed.closest('[id^="triggerFields"]')) continue;
+       if(closed.type === 'checkbox' || closed.type === 'radio'){
+         if(!closed.checked) continue;
+         closed.checked = false;
+       } else {
+         if(closed.value === '') continue;
+         closed.value = '';
+       }
+     }
+   }
+   }
+   }
+   thisQ.classList.add("hidden");
+ }
+  var parentSection = thisQ ? thisQ.closest('[id^="section"]') : null;
+  if(parentSection){
+    document.dispatchEvent(new CustomEvent("questionVisibilityChanged",{detail:{sectionId: parentSection.id}}));
+  }
+}
+ (function(){
+   var selectQuestion = "3";
+   var el3= document.getElementById(questionNameIds[selectQuestion]) || document.getElementById("answer"+selectQuestion);
+   if(el3){ el3.addEventListener("change", function(){ updateVisibility();});}
+ })();
+ (function(){
+   var selectQuestion = "3";
+   var el3= document.getElementById(questionNameIds[selectQuestion]) || document.getElementById("answer"+selectQuestion);
+   if(el3){ el3.addEventListener("change", function(){ updateVisibility();});}
+ })();
+ (window.__fwVisibilityUpdaters = window.__fwVisibilityUpdaters || []).push(updateVisibility);
+ updateVisibility();
+})();
+
+(function(){
+ var thisQ=document.getElementById("question-container-4");
+ function updateVisibility(){
+  var anyMatch=false;
+  (function(){
+    var cPrevType="dropdown";
+    var cPrevAns="yes, 30 days ago or less";
+    var cPrevQNum="24";
+    var el2=document.getElementById(questionNameIds[cPrevQNum]) || document.getElementById("answer"+cPrevQNum);
+    if(el2){ var prevQContainer = document.getElementById('question-container-' + cPrevQNum); var prevQIsVisible = prevQContainer && !prevQContainer.classList.contains('hidden'); var val2= el2.value.trim(); var isDropdownPlaceholder = false; if(el2.tagName === 'SELECT'){ var placeholderOpt = el2.querySelector('option[value=""][disabled]'); isDropdownPlaceholder = (val2 === "" && el2.selectedIndex === 0) || (placeholderOpt && placeholderOpt.selected); } var prevQIsAnswered = prevQIsVisible && val2 !== "" && val2 !== "select an option" && val2.toLowerCase() !== "select an option" && !isDropdownPlaceholder; if(prevQIsAnswered){ var val2Lower = val2.toLowerCase();
+      if(val2Lower===cPrevAns){ anyMatch=true; } else { } } else { }
+    } else { var boxQ=document.getElementById('question-container-' + cPrevQNum); if(boxQ && !boxQ.classList.contains('hidden')){ var boxes=boxQ.querySelectorAll('input, select, textarea'); for(var bi=0; bi<boxes.length; bi++){ var bx=boxes[bi]; if(bx.type==='hidden' || bx.disabled) continue; var bv=(bx.type==='checkbox' || bx.type==='radio') ? (bx.checked ? String(bx.value || '') : '') : String(bx.value || '').trim(); if(bv==='' || bv.toLowerCase()==='select an option') continue; if(bv.toLowerCase()===cPrevAns){ anyMatch=true; break; } } } }
+  })();
+  (function(){
+    var cPrevType="dropdown";
+    var cPrevAns="no, more than 30 days ago";
+    var cPrevQNum="24";
     var el2=document.getElementById(questionNameIds[cPrevQNum]) || document.getElementById("answer"+cPrevQNum);
     if(el2){ var prevQContainer = document.getElementById('question-container-' + cPrevQNum); var prevQIsVisible = prevQContainer && !prevQContainer.classList.contains('hidden'); var val2= el2.value.trim(); var isDropdownPlaceholder = false; if(el2.tagName === 'SELECT'){ var placeholderOpt = el2.querySelector('option[value=""][disabled]'); isDropdownPlaceholder = (val2 === "" && el2.selectedIndex === 0) || (placeholderOpt && placeholderOpt.selected); } var prevQIsAnswered = prevQIsVisible && val2 !== "" && val2 !== "select an option" && val2.toLowerCase() !== "select an option" && !isDropdownPlaceholder; if(prevQIsAnswered){ var val2Lower = val2.toLowerCase();
       if(val2Lower===cPrevAns){ anyMatch=true; } else { } } else { }
@@ -6912,12 +7036,12 @@ var hiddenTextCalculations = [];
   }
 }
  (function(){
-   var selectQuestion = "3";
+   var selectQuestion = "24";
    var el3= document.getElementById(questionNameIds[selectQuestion]) || document.getElementById("answer"+selectQuestion);
    if(el3){ el3.addEventListener("change", function(){ updateVisibility();});}
  })();
  (function(){
-   var selectQuestion = "3";
+   var selectQuestion = "24";
    var el3= document.getElementById(questionNameIds[selectQuestion]) || document.getElementById("answer"+selectQuestion);
    if(el3){ el3.addEventListener("change", function(){ updateVisibility();});}
  })();
@@ -8786,6 +8910,116 @@ function showValidationPopup() {
     showAlert(validationMessage);
 }
 
+function checkAlertLogic(changedElement) {
+    if (!alertLogics || alertLogics.length === 0) return false;
+    // Get the question ID from the changed element
+    let changedQuestionId = null;
+    if (changedElement) {
+        const elementId = changedElement.id;
+        // Try to extract question ID from element ID
+        for (const [qId, nameId] of Object.entries(questionNameIds)) {
+            if (elementId === nameId || elementId === 'answer' + qId) {
+                changedQuestionId = qId;
+                break;
+            }
+        }
+    }
+    // If we can't determine which question changed, don't check any alerts
+    // This prevents alerts from triggering on unrelated form elements
+    if (!changedQuestionId) return false;
+    for (const alertLogic of alertLogics) {
+        if (!alertLogic.conditions || alertLogic.conditions.length === 0) continue;
+        // Only check this alert logic if it's related to the changed element
+        let shouldCheckThisAlert = false;
+        // Check if any condition in this alert logic references the changed question
+        for (const condition of alertLogic.conditions) {
+            if (condition.prevQuestion === changedQuestionId) {
+                shouldCheckThisAlert = true;
+                break;
+            }
+        }
+        if (!shouldCheckThisAlert) continue;
+        // Check if ANY of the conditions match (OR logic)
+        for (const condition of alertLogic.conditions) {
+            const prevQuestionId = condition.prevQuestion;
+            // Get the previous question's value
+            const prevQuestionElement = document.getElementById(questionNameIds[prevQuestionId]) || 
+                                      document.getElementById('answer' + prevQuestionId);
+            if (prevQuestionElement) {
+                let prevValue = '';
+                if (prevQuestionElement.type === 'checkbox') {
+                    prevValue = prevQuestionElement.checked ? prevQuestionElement.value : '';
+                } else {
+                    prevValue = prevQuestionElement.value;
+                }
+
+                let conditionMet = false;
+                let conditionMessage = condition.message || '';
+
+                // Check if this is a currency condition
+                if (condition.isCurrency && condition.operator && condition.amount !== undefined) {
+                    // Parse the currency value (remove $ and commas, then parse as float)
+                    const currencyValue = parseFloat(prevValue.toString().replace(/[$,]/g, '')) || 0;
+                    const compareAmount = parseFloat(condition.amount) || 0;
+
+                    if (condition.operator === '>') {
+                        conditionMet = currencyValue > compareAmount;
+                    } else if (condition.operator === '<') {
+                        conditionMet = currencyValue < compareAmount;
+                    } else if (condition.operator === '=') {
+                        conditionMet = Math.abs(currencyValue - compareAmount) < 0.01; // Allow small floating point differences
+                    }
+                } else {
+                    // Regular condition (string match)
+                    const prevAnswer = condition.prevAnswer;
+                    if (prevAnswer && prevValue.toString().toLowerCase() === prevAnswer.toLowerCase()) {
+                        conditionMet = true;
+                    }
+                }
+
+                // If condition is met, check status requirements if specified
+                if (conditionMet) {
+                    // Check status requirements if specified (support both old single and new array format)
+                    const statusRequirements = condition.statusRequirements || (condition.statusRequirement ? [condition.statusRequirement] : []);
+                    if (statusRequirements.length > 0) {
+                        // Check if ALL status requirements are active (AND logic)
+                        let allStatusRequirementsMet = true;
+                        for (const statusReq of statusRequirements) {
+                            if (!window.formStatuses || !window.formStatuses[statusReq]) {
+                                // At least one status requirement not met
+                                allStatusRequirementsMet = false;
+                                break;
+                            }
+                        }
+
+                        if (!allStatusRequirementsMet) {
+                            // Not all status requirements are met, skip this condition
+                            continue;
+                        }
+                    }
+
+                    // If we get here, condition is met and all status requirements (if any) are satisfied
+                    if (conditionMessage) {
+                        showAlert(conditionMessage);
+                        return true; // Return true to indicate alert was shown
+        }
+    }
+            }
+        }
+    }
+    return false; // No alert was shown
+}
+// Add event listeners for alert logic
+// NOTE: Alert logic is now checked when user clicks the next button, not on input/change events
+// This prevents alerts from appearing immediately as the user types
+document.addEventListener('DOMContentLoaded', function() {
+    // Initialize checkbox styling for beautiful blue borders
+    const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+    checkboxes.forEach(checkbox => {
+        updateCheckboxStyle(checkbox);
+    });
+});
+
 // Helper function to deduplicate PDFs based on comprehensive unique key
 function deduplicatePdfs(pdfArray) {
   const seen = new Set();
@@ -10398,6 +10632,274 @@ function entryFieldId(nodeId, entryNumber) {
   return id + '_' + entryNumber;
 }
 
+/*------------------------------------------------------------------
+ *  A block's entries when its count changes or its question closes.
+ *
+ *    showTextboxLabels builds a block's entries anew whenever its count
+ *    changes, and built every one empty: a filer who lowered "how many"
+ *    from three to two lost what they had typed for the two they kept.
+ *    And part of what an entry holds is not in the entry. A single choice
+ *    ticks a hidden PDF box of its own in #hidden_pdf_fields
+ *    (ch100_other_protected_3_gender_male), computed fields work out words
+ *    from those boxes (ch100_other_protected_3_gender, "M"), the count's own
+ *    answer can have a mirror box (ch100_other_protected_12). Nothing took
+ *    those back when an entry left the screen. On the civil harassment
+ *    packet, 12 protected people lowered to 2 printed "M" in CH-100 item 3a
+ *    and CLETS-001 item 4 on rows with no name; closing the question before
+ *    the block cleared the entries on screen and not the rest; and the two
+ *    entries kept, emptied on screen, still printed theirs (December 2,
+ *    2026; tools/tests/shrink-blocks.test.js).
+ *
+ *    Now, when a person changes the count, the entries kept keep what they
+ *    held (fwEntriesHeld, fwPutEntriesBack), and everything named for an
+ *    entry past the count - every entry, once the block's question closes -
+ *    is emptied wherever it is (fwClearRemovedEntries), except another
+ *    question's own answer on screen; then what is worked out from answers
+ *    is worked out again. A closing block does the same (fwEmptyQuestion,
+ *    resetNumberedDropdownFields), and before anything is posted the sweep
+ *    runs for every block (fwSetAsideClosedAnswers), so a value left by an
+ *    older page, a restored draft or a fill never reaches a PDF.
+ *
+ *    A block names entry n's boxes from its fields' names: {n} in a name is
+ *    where the number goes (ch100_other_protected_{n}_name), and a name
+ *    without it takes _n at the end. So entry n's names start with a stem
+ *    and n, then "_" or nothing: the stems are what comes before {n} (or the
+ *    name and "_"), and the count's own name and "_".
+ *-----------------------------------------------------------------*/
+function fwBlockSelect(questionId) {
+  var qid = String(questionId);
+  var q = document.getElementById('question-container-' + qid);
+  var names = (typeof questionNameIds !== 'undefined' && questionNameIds) ? questionNameIds : {};
+  return (q && q.querySelector('select[data-question-id="' + qid + '"]')) || document.getElementById(names[qid] || ('answer' + qid));
+}
+function fwBlockEntryStems(questionId) {
+  var qid = String(questionId);
+  var stems = [];
+  var add = function (s) { if (s && stems.indexOf(s) === -1) stems.push(s); };
+  var sel = fwBlockSelect(qid);
+  if (sel && sel.id) add(sel.id + '_');
+  var defs = (window.unifiedFieldsMap && window.unifiedFieldsMap[qid]) || [];
+  var located = false;
+  defs.forEach(function (f) {
+    if (!f) return;
+    [f.nodeId].concat((f.options || []).map(function (o) { return o && o.nodeId; })).forEach(function (id) {
+      id = String(id || '');
+      if (id) add(id.indexOf('{n}') !== -1 ? id.split('{n}')[0] : id + '_');
+    });
+    if (f.type === 'location' || ['Street', 'City', 'State', 'Zip'].indexOf(f.label) !== -1) located = true;
+  });
+  // The whole address made for each entry (generateHiddenAddressTextboxes).
+  if (located && sel && sel.id) add(sel.id + '_address_');
+  return stems;
+}
+/** Which entry of a block a name is for, by the block's stems: 0 for none. */
+function fwEntryNumberOf(name, stems) {
+  name = String(name || '');
+  if (!name) return 0;
+  for (var i = 0; i < stems.length; i++) {
+    if (name.indexOf(stems[i]) !== 0) continue;
+    var m = /^([0-9]+)(_|$)/.exec(name.slice(stems[i].length));
+    if (m) return Number(m[1]);
+  }
+  return 0;
+}
+/** How many of a block's entries are on screen: none while its question is closed. */
+function fwBlockEntriesShown(questionId) {
+  var qid = String(questionId);
+  var q = document.getElementById('question-container-' + qid);
+  if (!q || q.classList.contains('hidden')) return 0;
+  var box = document.getElementById('labelContainer' + qid);
+  if (!box) return 0;
+  return Array.prototype.filter.call(box.children, function (c) { return c.classList && c.classList.contains('entry-container'); }).length;
+}
+/** Every block on the page: [{ qid, shown }]. Closed ones only with includeClosed. */
+function fwBlocksOnPage(includeClosed) {
+  var out = [];
+  document.querySelectorAll('.question-container[data-question-type="numberedDropdown"]').forEach(function (q) {
+    if (!includeClosed && q.classList.contains('hidden')) return;
+    var qid = q.getAttribute('data-question-id') || String(q.id || '').replace('question-container-', '');
+    out.push({ qid: qid, shown: fwBlockEntriesShown(qid) });
+  });
+  return out;
+}
+/** Empty one box; keep(el, what, value) is told first. Whether it held anything. */
+function fwEmptyEntryControl(el, keep) {
+  var t = String(el.type || '').toLowerCase();
+  if (t === 'checkbox' || t === 'radio') {
+    if (!el.checked) return false;
+    if (keep) keep(el, 'checked', true);
+    el.checked = false;
+    return true;
+  }
+  if (el.tagName === 'SELECT') {
+    var blank = el.querySelector('option[value=""]');
+    if (!blank || el.value === '') return false;
+    if (keep) keep(el, 'value', el.value);
+    blank.selected = true;
+    return true;
+  }
+  if (el.value === '') return false;
+  if (keep) keep(el, 'value', el.value);
+  el.value = '';
+  return true;
+}
+/**
+ * Empty everything named for an entry past "shown" in these blocks, wherever
+ * it is - except another question's own answer on screen, which is the
+ * filer's. blocks: [{ qid, shown }]. Returns how many values went.
+ */
+function fwSweepBlockEntries(blocks, keep) {
+  var list = [];
+  (blocks || []).forEach(function (b) {
+    var stems = fwBlockEntryStems(b.qid);
+    if (stems.length) list.push({ q: document.getElementById('question-container-' + b.qid), stems: stems, shown: Math.max(0, Number(b.shown) || 0) });
+  });
+  if (!list.length) return 0;
+  var emptied = 0;
+  var all = document.querySelectorAll('input, select, textarea');
+  for (var i = 0; i < all.length; i++) {
+    var el = all[i];
+    var t = String(el.type || '').toLowerCase();
+    if (t === 'button' || t === 'submit' || t === 'reset' || t === 'image' || t === 'file') continue;
+    if (el.hasAttribute('data-protected')) continue;
+    for (var b = 0; b < list.length; b++) {
+      var n = fwEntryNumberOf(el.id, list[b].stems) || fwEntryNumberOf(el.name, list[b].stems);
+      if (!n) continue;
+      if (n > list[b].shown) {
+        var holder = el.closest ? el.closest('.question-container') : null;
+        if (!(holder && holder !== list[b].q && !holder.classList.contains('hidden')) && fwEmptyEntryControl(el, keep)) emptied++;
+      }
+      break;
+    }
+  }
+  return emptied;
+}
+/**
+ * A single choice in an entry on screen ticks its hidden PDF box only while
+ * it is chosen (the radio's own handler takes the box away when another is
+ * picked). A box still ticked beside a choice not chosen - an entry built anew
+ * empty by a page from before, then a draft that kept the box - is unticked.
+ * blocks: [{ qid }]. Returns how many it unticked.
+ */
+function fwBlockRadiosAgree(blocks, keep) {
+  var unticked = 0;
+  (blocks || []).forEach(function (b) {
+    var box = document.getElementById('labelContainer' + b.qid);
+    if (!box) return;
+    box.querySelectorAll('input[type="radio"]').forEach(function (r) {
+      if (r.checked || !/_radio$/.test(r.id)) return;
+      var mirror = document.getElementById(r.id.slice(0, -6));
+      if (!mirror || mirror === r || mirror.type !== 'checkbox' || !mirror.checked || box.contains(mirror)) return;
+      if (keep) keep(mirror, 'checked', true);
+      mirror.checked = false;
+      unticked++;
+    });
+  });
+  return unticked;
+}
+/**
+ * One block's entries past "shown" (by default, those on screen) leave
+ * nothing behind. keep: set aside instead, for fwSetAsideClosedAnswers to put
+ * back. Without keep, an option's extras kept by entry number go too - the
+ * PDFs a ticked option adds (checkboxPdfEntries) and its linked boxes
+ * (<title>_<n>) - and what is worked out from answers is worked out again,
+ * then anything worked out for a removed entry from elsewhere is emptied.
+ */
+function fwClearRemovedEntries(questionId, shown, keep) {
+  var qid = String(questionId);
+  var limit = (shown === undefined || shown === null) ? fwBlockEntriesShown(qid) : Math.max(0, parseInt(shown, 10) || 0);
+  var emptied = fwSweepBlockEntries([{ qid: qid, shown: limit }], keep);
+  if (keep) return emptied;
+  emptied += fwBlockRadiosAgree([{ qid: qid }]);
+  var stems = fwBlockEntryStems(qid);
+  if (Array.isArray(window.checkboxPdfEntries)) {
+    var before = window.checkboxPdfEntries.length;
+    window.checkboxPdfEntries = window.checkboxPdfEntries.filter(function (e) {
+      return !(e && Number(e.entryNumber) > limit && fwEntryNumberOf(e.checkboxId, stems));
+    });
+    emptied += before - window.checkboxPdfEntries.length;
+  }
+  ((window.unifiedFieldsMap && window.unifiedFieldsMap[qid]) || []).forEach(function (f) {
+    ((f && f.options) || []).forEach(function (o) {
+      ((o && o.linkedFields) || []).forEach(function (lf) {
+        if (!lf || !lf.title) return;
+        document.querySelectorAll('[id^="' + lf.title + '_"]').forEach(function (el) {
+          var rest = String(el.id).slice(String(lf.title).length + 1);
+          if (!/^[0-9]+$/.test(rest) || Number(rest) <= limit || el.style.display !== 'none') return;
+          if (el._pollInterval) clearInterval(el._pollInterval);
+          el.remove();
+          emptied++;
+        });
+      });
+    });
+  });
+  if (emptied) {
+    try {
+      if (typeof fwRefreshDerivedFields === 'function') fwRefreshDerivedFields();
+      else if (typeof applyComputedFields === 'function') applyComputedFields();
+    } catch (e) { /* the sweep below still runs */ }
+    emptied += fwSweepBlockEntries([{ qid: qid, shown: limit }]);
+  }
+  return emptied;
+}
+/** Is a person changing the form (not a restore, a fill or the page itself)? */
+function fwPersonMovingBlocks() {
+  if (typeof fwRestoringOrFilling === 'function' && fwRestoringOrFilling()) return false;
+  return !!(window.__fwUserEditing || window.__fwPersonSettle);
+}
+/** What a block's entries on screen hold, by id, before they are built anew. */
+function fwEntriesHeld(container) {
+  if (!container || !fwPersonMovingBlocks()) return null;
+  var held = {};
+  container.querySelectorAll('input, select, textarea').forEach(function (el) {
+    var t = String(el.type || '').toLowerCase();
+    if (!el.id || t === 'button' || t === 'submit' || t === 'reset' || t === 'image' || t === 'file') return;
+    held[el.id] = { el: el, value: el.value, checked: !!el.checked };
+  });
+  return held;
+}
+/**
+ * Put back what the entries kept held, into the entries just built: quietly,
+ * then the events each box's own handlers make the rest from (a choice's
+ * hidden PDF box, a dropdown's mirror, a date's caption). A box an event
+ * builds (a dropdown's follow-up fields) is filled on a second round.
+ */
+function fwPutEntriesBack(held) {
+  if (!held) return 0;
+  var done = {};
+  var put = 0;
+  for (var round = 0; round < 2; round++) {
+    var moved = [];
+    Object.keys(held).forEach(function (id) {
+      if (done[id]) return;
+      var was = held[id];
+      var el = document.getElementById(id);
+      if (!el || el === was.el) return;
+      done[id] = true;
+      var t = String(el.type || '').toLowerCase();
+      if (t === 'checkbox' || t === 'radio') {
+        if (el.checked === was.checked) return;
+        el.checked = was.checked;
+      } else {
+        if (el.value === was.value) return;
+        el.value = was.value;
+      }
+      moved.push(el);
+    });
+    if (!moved.length) break;
+    put += moved.length;
+    moved.forEach(function (el) {
+      try {
+        var t = String(el.type || '').toLowerCase();
+        if (t !== 'checkbox' && t !== 'radio' && el.tagName !== 'SELECT') el.dispatchEvent(new Event('input', { bubbles: true }));
+        el.dispatchEvent(new Event('change', { bubbles: true }));
+      } catch (e) { /* one box's handler must not stop the rest */ }
+    });
+  }
+  if (put && typeof fwSyncDateFields === 'function') { try { fwSyncDateFields(); } catch (e) { /* a date caption is a nicety */ } }
+  return put;
+}
+
 function showTextboxLabels(questionId, count){
     // 🔧 NEW: Check if we're already creating fields
     if (isCreatingFields) {
@@ -10437,6 +10939,8 @@ function showTextboxLabels(questionId, count){
             return;
         }
     }
+    // What the entries on screen hold, for the ones a person keeps (fwPutEntriesBack, below).
+    const fwHeld = fwEntriesHeld(container);
     container.innerHTML = "";
     // Try to get unified fields first, fallback to old arrays
     const qBlock = document.querySelector('#question-container-' + questionId)?.closest('.question-block') || 
@@ -11452,6 +11956,10 @@ function showTextboxLabels(questionId, count){
         const br = document.createElement('br');
         container.appendChild(br);
     }
+    // A person's change: the entries kept keep what they held, and what was
+    // named for the entries gone goes with them (fwClearRemovedEntries).
+    fwPutEntriesBack(fwHeld);
+    if (fwPersonMovingBlocks()) fwClearRemovedEntries(questionId, parseInt(count, 10) || 0);
     window.__calcListenersNeedRefresh = true;
     scheduleCalculationListeners();
     // Update linked fields after creating new textboxes
@@ -11698,6 +12206,9 @@ function resetNumberedDropdownFields(questionId) {
     if (typeof updateHiddenCheckboxes === 'function') {
         updateHiddenCheckboxes(questionId, 0);
     }
+    // And what the entries held outside the question: the hidden boxes of the
+    // entries already gone from the screen, worked-out lines named for them.
+    if (!(typeof fwRestoringOrFilling === 'function' && fwRestoringOrFilling())) fwClearRemovedEntries(questionId, 0);
     // Don't trigger change event - we've already cleared everything manually
 }
 // Generate hidden checkboxes for numbered dropdown questions
@@ -12585,8 +13096,71 @@ function fwFutureDoneDate(leaving) {
   }
   return false;
 }
+/**
+ * Shares that must make a whole. A computed sumOf rule with "mustTotal" (NEW-FORM.md, computed sumOf)
+ * adds boxes that are parts of one whole - the living trust's beneficiaries' percentages, which must
+ * make 100 - and the page holds Next while the boxes on screen, all filled, add up to anything else
+ * (within 0.05, so three shares of 33.33 pass). The boxes counted are the ones on the page: a list
+ * of three draws three, and the rest of the rule's names are not there.
+ */
+function fwMustTotalRules() {
+  const rules = (typeof computedFields !== 'undefined' && computedFields) ? computedFields : [];
+  return rules.filter(function (r) {
+    return r && Array.isArray(r.sumOf) && r.mustTotal != null && r.mustTotal !== '' && isFinite(Number(r.mustTotal));
+  });
+}
+function fwMustTotalBoxes(rule) {
+  return rule.sumOf.map(function (id) { return document.getElementById(id); }).filter(function (el) {
+    if (!el || el.disabled || el.type === 'hidden' || el.style.display === 'none') return false;
+    const holder = el.closest('.question-container');
+    return !(holder && holder.classList.contains('hidden'));
+  });
+}
+/** The even share a filled path gives each box of such a whole; the last takes what rounding leaves. */
+function fwMustTotalShare(el) {
+  if (!el || !el.id) return null;
+  const rules = fwMustTotalRules();
+  for (let i = 0; i < rules.length; i++) {
+    if (rules[i].sumOf.indexOf(el.id) === -1) continue;
+    const boxes = fwMustTotalBoxes(rules[i]);
+    const at = boxes.indexOf(el);
+    if (at === -1) return null;
+    const whole = Math.round(Number(rules[i].mustTotal) * 100);
+    const each = Math.floor(whole / boxes.length);
+    return String((at === boxes.length - 1 ? whole - each * (boxes.length - 1) : each) / 100);
+  }
+  return null;
+}
+function fwMustTotalOff(leaving) {
+  const rules = fwMustTotalRules();
+  for (let i = 0; i < rules.length; i++) {
+    const boxes = fwMustTotalBoxes(rules[i]);
+    if (!boxes.length) continue;
+    if (leaving && !boxes.some(function (el) { return leaving.contains(el); })) continue;
+    let total = 0;
+    let blank = false;
+    boxes.forEach(function (el) {
+      const raw = String(el.value || '').split(',').join('').split('%').join('').trim();
+      const n = raw === '' ? NaN : Number(raw);
+      if (isNaN(n)) blank = true;
+      else total += n;
+    });
+    // A box still empty is the page's own required check to speak for, not this one.
+    if (blank) continue;
+    const want = Number(rules[i].mustTotal);
+    if (Math.abs(total - want) <= 0.05) continue;
+    const now = Math.round(total * 100) / 100;
+    showAlert((rules[i].mustTotalMessage || ('These must add up to ' + want + '.'))
+      + ' Right now they add up to ' + now + '.');
+    return true;
+  }
+  return false;
+}
 function checkAlertRules(leaving) {
   if (fwFutureDoneDate(leaving)) return true;
+  if (fwMustTotalOff(leaving)) return true;
+  if (typeof fwFormulaHolds === 'function' && fwFormulaHolds(leaving)) return true;
+  if (typeof fwTextCheckHolds === 'function' && fwTextCheckHolds(leaving)) return true;
   const rules = (typeof alertRules !== 'undefined' && alertRules)
     ? alertRules : (window.alertRules || []);
   if (!rules.length) return false;
@@ -13444,7 +14018,86 @@ function fwWatchRoom(){
         if (note && String(el.value || "").length < (limitOf(el) || Infinity)) note.style.display = "none";
     }, true);
 }
+/**
+ * Words a box must not hold (December 2, 2026, NEW-FORM.md computed textCheck). A computed rule
+ *   { "textCheck": { "fields": [...], "patterns": [{ "re": "...", "flags": "i" }], "message": "...", "holdNext": true } }
+ * writes no box: while one of its boxes holds words a pattern matches, the page says why under that box as it is
+ * typed, and with holdNext, Next (and Submit) stops with the same words when that box is on the page being left. The
+ * living trust's property list must not name a retirement account, annuity, life insurance or HSA (owner's review:
+ * an IRA was listed on Schedule A, which reads as moving it into the trust).
+ */
+function fwTextCheckRules(){
+    var rules = (typeof computedFields !== "undefined" && computedFields) ? computedFields : [];
+    return rules.filter(function(r){ return r && r.textCheck && Array.isArray(r.textCheck.fields) && Array.isArray(r.textCheck.patterns); });
+}
+function fwTextCheckMatches(rule, value){
+    var v = String(value == null ? "" : value);
+    if (!v.trim()) return false;
+    if (!rule.__fwPatterns){
+        rule.__fwPatterns = rule.textCheck.patterns.map(function(p){
+            try { return new RegExp(p.re, p.flags || ""); } catch (e) { console.warn("textCheck: " + (e && e.message)); return null; }
+        }).filter(Boolean);
+    }
+    return rule.__fwPatterns.some(function(re){ re.lastIndex = 0; return re.test(v); });
+}
+function fwTextCheckShown(el){
+    if (!el || el.disabled) return false;
+    var holder = el.closest ? el.closest(".question-container") : null;
+    return !(holder && holder.classList.contains("hidden"));
+}
+function fwTextCheckNote(el, message){
+    var note = el.__fwTextNote;
+    if (!message){ if (note) note.style.display = "none"; return; }
+    if (!note || !note.parentNode){
+        note = document.createElement("div");
+        note.className = "fw-text-check-note";
+        note.setAttribute("role", "alert");
+        note.style.cssText = "color:#b42318;font-size:13px;line-height:1.35;margin:6px 0 8px;text-align:left;box-sizing:border-box;max-width:100%;";
+        el.insertAdjacentElement("afterend", note);
+        el.__fwTextNote = note;
+    }
+    note.textContent = message;
+    note.style.display = "block";
+    // Under the box, as wide as it and lined up with its left edge (the box may be centered or not).
+    var box = el.getBoundingClientRect();
+    if (box.width){
+        note.style.width = box.width + "px";
+        note.style.marginLeft = "0px";
+        note.style.marginLeft = (box.left - note.getBoundingClientRect().left) + "px";
+    }
+}
+function fwTextCheckField(el){
+    if (!el || !el.id) return;
+    fwTextCheckRules().forEach(function(rule){
+        if (rule.textCheck.fields.indexOf(el.id) === -1) return;
+        fwTextCheckNote(el, fwTextCheckMatches(rule, el.value) ? String(rule.textCheck.message || "") : "");
+    });
+}
+function fwWatchTextChecks(){
+    if (window.__fwTextChecksWatched) return;
+    window.__fwTextChecksWatched = true;
+    ["input", "change"].forEach(function(kind){
+        document.addEventListener(kind, function(e){ fwTextCheckField(e.target); }, true);
+    });
+}
+function fwTextCheckHolds(leaving){
+    var rules = fwTextCheckRules();
+    for (var i = 0; i < rules.length; i++){
+        var rule = rules[i];
+        if (!rule.textCheck.holdNext) continue;
+        for (var j = 0; j < rule.textCheck.fields.length; j++){
+            var el = document.getElementById(rule.textCheck.fields[j]);
+            if (!el || (leaving && !leaving.contains(el)) || !fwTextCheckShown(el)) continue;
+            if (!fwTextCheckMatches(rule, el.value)) continue;
+            fwTextCheckNote(el, String(rule.textCheck.message || ""));
+            showAlert(String(rule.textCheck.message || "Please change this answer."));
+            return true;
+        }
+    }
+    return false;
+}
 function watchForNewFields(){
+    fwWatchTextChecks();
     var sweep = function(){
         applyFieldCapacities(document);
         // Widening a box that spills is part of measuring it, not a separate
@@ -13762,6 +14415,281 @@ function refreshStateMirrors(){
     });
 }
 
+/*------------------------------------------------------------------
+ *  A box worked out by a formula (NEW-FORM.md, computed "formula").
+ *
+ *    The IRS W-4's worksheets (December 1, 2026) multiply, divide, compare,
+ *    take the smaller of two amounts and look amounts up in the form's own
+ *    tables: "Multiply the number of qualifying children under age 17 by
+ *    $2,200", "If line 9 is greater than line 8b, enter the amount from line
+ *    7. Otherwise, multiply line 7 by 94%", line 1 from the table for the
+ *    filing status. sumOf and differenceOf only add and subtract, so a rule
+ *    may say how its box is worked out:
+ *
+ *      { "formula": { "expr": "if(w4_mfj, min(w4_tips, 25000), 0)",
+ *                     "when": "<box>", "decimals": 0, "blankWhenZero": true,
+ *                     "tables": { "<name>": { "rows": [..], "columns": [..],
+ *                                 "columnsMax": 120000, "values": [[..]] } } } }
+ *
+ *    A name in "expr" is a box on the page: a ticked box reads 1 and an
+ *    unticked one 0, anything else its answer as dollars ("$1,250.50" is
+ *    1250.5, blank is 0); blank(), len() and digits() read the answer's words. Operators + - * / < <= > >= == != && || ! and
+ *    brackets; functions if(test, then, else), min, max, round(x, places),
+ *    floor, blank(box), none() (the box left blank: the W-4's "Skip line 9"),
+ *    digits(box, from, count), len, and table(name, row,
+ *    column), the amount in the row and column whose lower bounds the two
+ *    numbers reach (nothing past "columnsMax" or "rowsMax"). The box is blank
+ *    while "when" is not ticked or answered, and, with no "when", until a box
+ *    the formula reads has an answer. A rule with "holdNext" writes nothing:
+ *    while its formula holds and a box it reads is on the page being left,
+ *    Next stops with those words (fwFormulaHolds, from checkAlertRules).
+ *    No eval: the page parses the formula itself.
+ *-----------------------------------------------------------------*/
+function fwFormulaTokens(src){
+    var s = String(src == null ? "" : src);
+    var out = [];
+    var i = 0;
+    var digit = function(c){ return c >= "0" && c <= "9"; };
+    var word = function(c){ return (c >= "a" && c <= "z") || (c >= "A" && c <= "Z") || c === "_" || digit(c); };
+    while (i < s.length){
+        var c = s.charAt(i);
+        if (c.trim() === ""){ i++; continue; }
+        if (digit(c) || (c === "." && digit(s.charAt(i + 1)))){
+            var j = i;
+            while (j < s.length && (digit(s.charAt(j)) || s.charAt(j) === ".")) j++;
+            out.push({ t: "num", v: Number(s.slice(i, j)) });
+            i = j;
+            continue;
+        }
+        if (word(c)){
+            var k = i;
+            while (k < s.length && word(s.charAt(k))) k++;
+            out.push({ t: "id", v: s.slice(i, k) });
+            i = k;
+            continue;
+        }
+        var two = s.slice(i, i + 2);
+        if (two === "<=" || two === ">=" || two === "==" || two === "!=" || two === "&&" || two === "||"){
+            out.push({ t: "op", v: two });
+            i += 2;
+            continue;
+        }
+        if ("+-*/(),<>!".indexOf(c) !== -1){
+            out.push({ t: "op", v: c });
+            i++;
+            continue;
+        }
+        throw new Error("formula: unexpected " + c + " in " + s);
+    }
+    return out;
+}
+function fwFormulaParse(src){
+    var toks = fwFormulaTokens(src);
+    var p = 0;
+    var at = function(v){ var t = toks[p]; return !!t && t.t === "op" && t.v === v; };
+    var want = function(v){ if (!at(v)) throw new Error("formula: expected " + v + " in " + src); p++; };
+    var orExpr, primary;
+    var unary = function(){
+        if (at("-") || at("!")){ var op = toks[p++].v; return { k: "unary", op: op, a: unary() }; }
+        return primary();
+    };
+    var level = function(next, ops){
+        return function(){
+            var a = next();
+            while (toks[p] && toks[p].t === "op" && ops.indexOf(toks[p].v) !== -1){
+                var op = toks[p++].v;
+                a = { k: "bin", op: op, a: a, b: next() };
+            }
+            return a;
+        };
+    };
+    var mul = level(unary, ["*", "/"]);
+    var add = level(mul, ["+", "-"]);
+    var cmp = level(add, ["<", "<=", ">", ">=", "==", "!="]);
+    var andExpr = level(cmp, ["&&"]);
+    orExpr = level(andExpr, ["||"]);
+    primary = function(){
+        var t = toks[p++];
+        if (!t) throw new Error("formula: ends too soon: " + src);
+        if (t.t === "num") return { k: "num", v: t.v };
+        if (t.t === "op" && t.v === "("){ var e = orExpr(); want(")"); return e; }
+        if (t.t === "id"){
+            if (at("(")){
+                p++;
+                var args = [];
+                if (!at(")")){
+                    args.push(orExpr());
+                    while (at(",")){ p++; args.push(orExpr()); }
+                }
+                want(")");
+                return { k: "call", name: t.v, args: args };
+            }
+            return { k: "ref", v: t.v };
+        }
+        throw new Error("formula: unexpected " + t.v + " in " + src);
+    };
+    var tree = orExpr();
+    if (p !== toks.length) throw new Error("formula: unexpected " + toks[p].v + " in " + src);
+    return tree;
+}
+function fwFormulaNumber(v){
+    if (typeof v === "number") return v;
+    var raw = String(v == null ? "" : v).split("$").join("").split(",").join("").split("%").join("").trim();
+    return raw === "" ? 0 : Number(raw);
+}
+function fwFormulaTrue(v){
+    if (typeof v === "number") return v !== 0 && !isNaN(v);
+    return String(v == null ? "" : v).trim() !== "";
+}
+function fwFormulaEval(node, ctx){
+    if (node.k === "num") return node.v;
+    // A box read in a sum is its amount; blank(), len() and digits() read its words (fwFormulaWords).
+    if (node.k === "ref") return fwFormulaNumber(ctx.read(node.v));
+    if (node.k === "unary"){
+        var u = fwFormulaEval(node.a, ctx);
+        return node.op === "-" ? -fwFormulaNumber(u) : (fwFormulaTrue(u) ? 0 : 1);
+    }
+    if (node.k === "bin"){
+        if (node.op === "&&") return (fwFormulaTrue(fwFormulaEval(node.a, ctx)) && fwFormulaTrue(fwFormulaEval(node.b, ctx))) ? 1 : 0;
+        if (node.op === "||") return (fwFormulaTrue(fwFormulaEval(node.a, ctx)) || fwFormulaTrue(fwFormulaEval(node.b, ctx))) ? 1 : 0;
+        var a = fwFormulaNumber(fwFormulaEval(node.a, ctx));
+        var b = fwFormulaNumber(fwFormulaEval(node.b, ctx));
+        switch (node.op){
+            case "+": return a + b;
+            case "-": return a - b;
+            case "*": return a * b;
+            case "/": return b === 0 ? NaN : a / b;
+            case "<": return a < b ? 1 : 0;
+            case "<=": return a <= b ? 1 : 0;
+            case ">": return a > b ? 1 : 0;
+            case ">=": return a >= b ? 1 : 0;
+            case "==": return a === b ? 1 : 0;
+            case "!=": return a !== b ? 1 : 0;
+        }
+        return NaN;
+    }
+    if (node.k === "call"){
+        var args = node.args;
+        var num = function(i){ return fwFormulaNumber(fwFormulaEval(args[i], ctx)); };
+        var words = function(i){ return args[i] && args[i].k === "ref" ? String(ctx.read(args[i].v)) : String(fwFormulaEval(args[i], ctx)); };
+        var all = function(){ return args.map(function(x){ return fwFormulaNumber(fwFormulaEval(x, ctx)); }); };
+        switch (node.name){
+            case "if": return fwFormulaTrue(fwFormulaEval(args[0], ctx)) ? fwFormulaEval(args[1], ctx) : (args.length > 2 ? fwFormulaEval(args[2], ctx) : 0);
+            case "min": return Math.min.apply(null, all());
+            case "max": return Math.max.apply(null, all());
+            case "floor": return Math.floor(num(0));
+            case "round": {
+                var places = args.length > 1 ? num(1) : 0;
+                var m = Math.pow(10, places);
+                return Math.round(num(0) * m) / m;
+            }
+            case "none": return "";
+            case "blank": return words(0).trim() === "" ? 1 : 0;
+            case "len": return words(0).length;
+            case "digits": {
+                var d = words(0).replace(/[^0-9]/g, "");
+                if (args.length < 2) return d;
+                var from = num(1) - 1;
+                return d.substr(from, args.length > 2 ? num(2) : d.length);
+            }
+            case "table": {
+                var name = args[0] && args[0].k === "ref" ? args[0].v : "";
+                var tab = ctx.tables && ctx.tables[name];
+                if (!tab) throw new Error("formula: no table " + name);
+                var r = num(1);
+                var c = num(2);
+                if (isNaN(r) || isNaN(c)) return NaN;
+                if (tab.rowsMax != null && r > Number(tab.rowsMax)) return NaN;
+                if (tab.columnsMax != null && c > Number(tab.columnsMax)) return NaN;
+                var band = function(bounds, n){ var at2 = -1; (bounds || []).forEach(function(b, i){ if (n >= Number(b)) at2 = i; }); return at2; };
+                var ri = band(tab.rows, r);
+                var ci = band(tab.columns, c);
+                if (ri < 0 || ci < 0 || !tab.values[ri] || tab.values[ri][ci] == null) return NaN;
+                return Number(tab.values[ri][ci]);
+            }
+        }
+        throw new Error("formula: no function " + node.name);
+    }
+    return NaN;
+}
+function fwFormulaTree(expr){
+    var cache = fwFormulaTree.cache || (fwFormulaTree.cache = {});
+    if (!cache.hasOwnProperty(expr)) cache[expr] = fwFormulaParse(expr);
+    return cache[expr];
+}
+/** A formula's value now, and the boxes it read. */
+function fwFormulaResult(rule){
+    var f = rule.formula || {};
+    var out = { value: "", answered: false, reads: [] };
+    if (f.when){
+        var gate = document.getElementById(f.when);
+        var on = !!gate && ((gate.type === "checkbox" || gate.type === "radio") ? gate.checked : String(gate.value || "").trim() !== "");
+        if (!on) return out;
+        out.answered = true;
+    }
+    var ctx = {
+        tables: f.tables || {},
+        read: function(id){
+            if (out.reads.indexOf(id) === -1) out.reads.push(id);
+            var el = document.getElementById(id);
+            if (!el) return "";
+            // An answer on a question the filer can no longer see counts for nothing.
+            var holder = el.closest ? el.closest(".question-container") : null;
+            if (holder && holder.classList.contains("hidden")) return (el.type === "checkbox" || el.type === "radio") ? 0 : "";
+            if (el.type === "checkbox" || el.type === "radio"){
+                if (el.checked) out.answered = true;
+                return el.checked ? 1 : 0;
+            }
+            var v = String(el.value || "").trim();
+            if (v !== "") out.answered = true;
+            return v;
+        }
+    };
+    try { out.value = fwFormulaEval(fwFormulaTree(String(f.expr || "")), ctx); }
+    catch (e) { console.warn(e && e.message ? e.message : e); out.value = NaN; }
+    return out;
+}
+/** What a formula writes in its box: an amount as amounts are written ("2,500", "161.15"), words as they are. */
+function fwFormulaText(rule){
+    var f = rule.formula || {};
+    var r = fwFormulaResult(rule);
+    if (!r.answered) return "";
+    var v = r.value;
+    if (typeof v === "string") return v;
+    if (typeof v !== "number" || !isFinite(v)) return "";
+    if (f.decimals != null && f.decimals !== ""){
+        var m = Math.pow(10, Number(f.decimals));
+        v = Math.round(v * m) / m;
+    }
+    if (f.blankWhenZero && v === 0) return "";
+    if (f.plain) return String(v);
+    return computedMoneyText(rule.nameId, v, false);
+}
+/** Next held while a "holdNext" formula holds for a box on the page being left. */
+function fwFormulaHolds(leaving){
+    var rules = (typeof computedFields !== "undefined" && computedFields) ? computedFields : [];
+    for (var i = 0; i < rules.length; i++){
+        var rule = rules[i];
+        if (!rule || !rule.formula || !rule.holdNext) continue;
+        var r = fwFormulaResult(rule);
+        if (!fwFormulaTrue(r.value)) continue;
+        // "holdWhere" (December 2, 2026): questions whose page holds too. A dropdown's answer boxes are kept off the
+        // page (#fw_hidden_answers), so a rule that reads only them never found itself "on the page" (the living
+        // trust's deed: one person's trust, the spouse named as an owner); name the dropdown there.
+        var onPage = function(id){
+            var el = document.getElementById(id);
+            if (!el || (leaving && !leaving.contains(el))) return false;
+            var holder = el.closest ? el.closest(".question-container") : null;
+            return !(holder && holder.classList.contains("hidden"));
+        };
+        var here = r.reads.some(onPage) || [].concat(rule.holdWhere || []).some(onPage);
+        if (!here) continue;
+        showAlert(String(rule.holdNext));
+        return true;
+    }
+    return false;
+}
+
 function applyComputedFields(){
     // Which project produced this run. It has no PDF field and is meant not to
     // - it rides along in the answers so the publish step knows whose output
@@ -13773,6 +14701,11 @@ function applyComputedFields(){
     if (!rules.length) return;
     rules.forEach(function(rule){
         if (!rule || !rule.nameId) return;
+        // A box worked out by a formula (fwFormulaText); a "holdNext" rule is a check, not a box.
+        if (rule.formula && typeof rule.formula === "object"){
+            if (!rule.holdNext) writeComputedField(rule.nameId, fwFormulaText(rule));
+            return;
+        }
         // Words for whichever boxes are ticked. DV-110 item 2 wants the
         // restrained person's relationship to the filer in a few words, and
         // DV-100 item 3 has already asked it as boxes - "spouse", "former
@@ -13801,6 +14734,29 @@ function applyComputedFields(){
         // support nor lawyer's fees asked for, and the last screening question
         // answered No - is what brings in FL-155. A real checkbox, because an
         // activation rule reads a box's tick (isActivationOptionChosen).
+        // A box ticked when an answer does not name each of some people (December 2, 2026, NEW-FORM.md computed
+        // tickUnlessNamed). The living trust's deed names its grantors "who took title as" their current deed only
+        // when that deed names them some other way ("Walter J. Hayes, a widower" for Walter James Hayes). Each name
+        // must appear whole in the answer, case and periods aside; a blank name is not looked for, and the box is
+        // blank while the answer is.
+        if (rule.tickUnlessNamed && rule.tickUnlessNamed.field){
+            var tnWords = function(v){ return String(v == null ? "" : v).toLowerCase().split(".").join("").replace(/[^a-z0-9-]+/g, " ").trim(); };
+            var tnEl = document.getElementById(rule.tickUnlessNamed.field);
+            var tnText = tnEl ? tnWords(computedSourceValue(tnEl)) : "";
+            var tnWant = !!tnText && (rule.tickUnlessNamed.names || []).some(function(id){
+                var nEl = document.getElementById(id);
+                var n = nEl ? tnWords(computedSourceValue(nEl)) : "";
+                return !!n && (" " + tnText + " ").indexOf(" " + n + " ") === -1;
+            });
+            var tnBox = overflowHiddenBox(rule.nameId, "checkbox");
+            if (tnBox.checked !== tnWant){
+                tnBox.checked = tnWant;
+                if (typeof triggerFieldChange === "function") triggerFieldChange(tnBox);
+            }
+            return;
+        }
+        // A check on words typed (textCheck) writes no box: fwTextCheck warns and holds Next.
+        if (rule.textCheck) return;
         if (rule.tickWhen && typeof rule.tickWhen === "object"){
             var tw = rule.tickWhen;
             var twOn = function(id){
@@ -14753,19 +15709,26 @@ function showThankYouMessage (event) {
     // Display checklist if there are items
     const checklistDisplay = document.getElementById('checklistDisplay');
     const checklistItemsContainer = document.getElementById('checklistItems');
-    // Combine static and dynamic checklist items
-    const allChecklistItems = [...(checklistItems || []), ...(userChecklist || [])];
-    if (checklistDisplay && checklistItemsContainer && allChecklistItems.length > 0) {
-        checklistDisplay.style.display = 'block';
-        // Create checklist items HTML
-        let checklistHTML = '';
+    // Static items, then each question's, in the form's order, from the answers as they are now
+    // (currentChecklist); a page without checklist logic has only the static ones.
+    const allChecklistItems = typeof currentChecklist === 'function' ? currentChecklist() : [...(checklistItems || []), ...(userChecklist || [])];
+    if (checklistDisplay && checklistItemsContainer) {
+        checklistDisplay.style.display = allChecklistItems.length > 0 ? 'block' : 'none';
+        // One row per step: a box to tick and its words (styled by the site, css/formstar-interview.css).
+        checklistItemsContainer.innerHTML = '';
         allChecklistItems.forEach((item, index) => {
-            checklistHTML += '<div style="margin: 8px 0; padding: 10px; background: white; border-radius: 8px; border-left: 4px solid #2980b9; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">' +
-                '<input type="checkbox" id="checklistItem' + index + '" style="margin-right: 10px;">' +
-                '<label for="checklistItem' + index + '" style="color: #2c3e50; font-weight: 500; cursor: pointer;">' + item + '</label>' +
-            '</div>';
+            const row = document.createElement('div');
+            row.className = 'checklist-item';
+            const box = document.createElement('input');
+            box.type = 'checkbox';
+            box.id = 'checklistItem' + index;
+            const label = document.createElement('label');
+            label.htmlFor = box.id;
+            label.textContent = item;
+            row.appendChild(box);
+            row.appendChild(label);
+            checklistItemsContainer.appendChild(row);
         });
-        checklistItemsContainer.innerHTML = checklistHTML;
     }
     return false;                       // prevent page reload
 }
@@ -16627,7 +17590,8 @@ document.addEventListener('DOMContentLoaded', function() {
   var contBtn = document.getElementById('modalContinueBtn');
   if (backBtn) backBtn.onclick = hideLoginRequiredModal;
   if (contBtn) contBtn.onclick = function() {
-    window.location.href = '../Pages/account.html';
+    // From /Forms/<folder>/, "../Pages/" is /Forms/Pages/, which doesn't exist (audit, November 30, 2026).
+    window.location.href = '/Pages/account.html';
   };
 });
 // Patch handleNext to check login before advancing
@@ -18623,7 +19587,7 @@ if (typeof handleNext === 'function') {
                 logoutBtn.addEventListener('click', function(e) {
                     e.preventDefault();
                     auth.signOut().then(function() {
-                        window.location.href = '../index.html';
+                        window.location.href = '/index.html';
                     }).catch(function(error) {
                     });
                 });
@@ -19039,7 +20003,10 @@ function createAddressInput(id, label, index, type = 'text', prefill = '', isAmo
            '</div>';
 }
 </script>
-<!-- Debug Menu -->
+<!-- Debug Menu: kept in a template, out of the page, until it is first opened (fwMountDebugMenu), so a page
+     whose visitor may not have the developer tools (the website: only a signed-in approver, window.__fwDevTools)
+     never carries it in its DOM. -->
+<template id="fwDebugMenuTemplate">
 <div id="debugMenu" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.8); z-index: 99999; font-family: 'Montserrat', sans-serif;">
   <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,0.3); width: 90%; max-width: 800px; max-height: 80%; overflow: hidden; display: flex; flex-direction: column;">
     <!-- Header -->
@@ -19098,18 +20065,55 @@ function createAddressInput(id, label, index, type = 'text', prefill = '', isAmo
     </div>
   </div>
 </div>
+</template>
 <script>
 // Debug Menu Functionality
 let debugMenuVisible = false;
+// Whether this visitor gets the developer tools: the debug menu's keys and the test mode's right-click menus,
+// double-click fills and "prompt" (isTestDeployment). Everyone does here; a page that sets window.__fwDevTools
+// (the website's js/interview.js: a signed-in approver only) decides for itself. Page functions called directly
+// (showDebugMenu, fillMaximumPath, showThankYouMessage), as the automated checks call them, are not asked.
+function fwDevToolsAllowed() {
+  try { return typeof window.__fwDevTools !== 'function' || !!window.__fwDevTools(); } catch (e) { return false; }
+}
+// The debug menu's buttons, wired when the menu is put in the page (fwDebugBind, below, records each).
+var fwDebugBindings = [];
+function fwDebugBind(id, type, fn) {
+  fwDebugBindings.push([id, type, fn]);
+  fwDebugBindOne(id, type, fn);
+}
+function fwDebugBindOne(id, type, fn) {
+  var el = document.getElementById(id);
+  if (!el) return;
+  el.__fwBound = el.__fwBound || [];
+  if (el.__fwBound.indexOf(fn) !== -1) return;
+  el.__fwBound.push(fn);
+  el.addEventListener(type, fn);
+}
+function fwBindDebugMenuButtons() {
+  fwDebugBindings.forEach(function (b) { fwDebugBindOne(b[0], b[1], b[2]); });
+}
+// The menu, put in the page the first time it is needed, its buttons wired then (fwBindDebugMenuButtons).
+// A page generated before December 2, 2026 has it in the page from the start, wired on load.
+function fwMountDebugMenu() {
+  var menu = document.getElementById('debugMenu');
+  if (menu) return menu;
+  var tpl = document.getElementById('fwDebugMenuTemplate');
+  if (!tpl || !tpl.content) return null;
+  document.body.appendChild(document.importNode(tpl.content, true));
+  menu = document.getElementById('debugMenu');
+  var close = document.getElementById('closeDebugMenu');
+  if (close) close.addEventListener('click', hideDebugMenu);
+  if (typeof fwBindDebugMenuButtons === 'function') fwBindDebugMenuButtons();
+  return menu;
+}
 // Show debug menu on Ctrl+Shift (Windows/Linux) or Command+Shift (Mac)
 document.addEventListener('keydown', function(e) {
-  if ((e.ctrlKey || e.metaKey) && e.shiftKey && !debugMenuVisible) {
+  if ((e.ctrlKey || e.metaKey) && e.shiftKey && !debugMenuVisible && fwDevToolsAllowed()) {
     e.preventDefault();
     showDebugMenu();
   }
 });
-// Close debug menu
-document.getElementById('closeDebugMenu').addEventListener('click', hideDebugMenu);
 // Click-outside-to-close functionality
 document.addEventListener('click', function(event) {
   const debugMenu = document.getElementById('debugMenu');
@@ -19131,14 +20135,17 @@ document.addEventListener('keydown', function(e) {
 // Tab key now works normally for navigating between form inputs
 // Removed click-outside-to-close functionality - user must use X button
 function showDebugMenu() {
+  var menu = fwMountDebugMenu();
+  if (!menu) return;
   debugMenuVisible = true;
-  document.getElementById('debugMenu').style.display = 'block';
+  menu.style.display = 'block';
   populateDebugContent();
   document.getElementById('debugSearch').focus();
 }
 function hideDebugMenu() {
   debugMenuVisible = false;
-  document.getElementById('debugMenu').style.display = 'none';
+  var menu = document.getElementById('debugMenu');
+  if (menu) menu.style.display = 'none';
 }
 // Add virtual checkbox entries for dropdown questions
 function addVirtualDropdownCheckboxes(inputData) {
@@ -19272,7 +20279,7 @@ function syncHiddenLogicForCheckboxQuestions() {
  * filer must never be able to skip the form.
  */
 function isTestDeployment() {
-  return String(window.__FORM_DEPLOYMENT_STYLE__ || '').toLowerCase() === 'test';
+  return String(window.__FORM_DEPLOYMENT_STYLE__ || '').toLowerCase() === 'test' && fwDevToolsAllowed();
 }
 
 function closeNavContextMenu() {
@@ -20199,6 +21206,13 @@ function fwEmptyQuestion(q, keep) {
       if (node.checked) { note(node, 'checked'); node.checked = false; emptied++; }
     } else if (node.value !== '') { note(node, 'value'); node.value = ''; emptied++; }
   });
+  // A block's entries hold part of what they say outside the question: a
+  // choice's hidden PDF box, lines worked out for each entry, the boxes of
+  // entries already gone from the screen (fwClearRemovedEntries). Every entry
+  // of a closed block, the same way: taken back, or set aside with keep.
+  if (q.getAttribute('data-question-type') === 'numberedDropdown' && typeof fwSweepBlockEntries === 'function') {
+    emptied += fwSweepBlockEntries([{ qid: qid, shown: 0 }], keep);
+  }
   return emptied;
 }
 
@@ -20309,12 +21323,21 @@ function fwSetAsideClosedAnswers(onlySetAside) {
   try {
     if (typeof fwSettleVisibility === 'function') fwSettleVisibility();
     var memo = {};
+    var keepIt = function (el, what, value) { kept.push({ el: el, what: what, value: value }); };
     document.querySelectorAll('.question-container.hidden').forEach(function (q) {
       var qid = String(q.getAttribute('data-question-id') || String(q.id || '').replace('question-container-', ''));
       if (!onlySetAside && fwQuestionRuledOut(qid, memo)) fwEmptyQuestion(q);
-      else fwEmptyQuestion(q, function (el, what, value) { kept.push({ el: el, what: what, value: value }); });
+      else fwEmptyQuestion(q, keepIt);
     });
+    // Nothing named for an entry past a block's count, from a page built
+    // before blocks cleaned up after themselves, a restored draft or a fill
+    // (fwClearRemovedEntries): taken back for good; then, once the lines
+    // worked out from answers are worked out again, nothing worked out for
+    // such an entry either - set aside, as that is worked out again after.
+    fwSweepBlockEntries(fwBlocksOnPage(false), onlySetAside ? keepIt : null);
+    fwBlockRadiosAgree(fwBlocksOnPage(false), onlySetAside ? keepIt : null);
     fwRefreshDerivedFields();
+    fwSweepBlockEntries(fwBlocksOnPage(true), keepIt);
   } catch (e) { /* nothing is ever posted half set aside: put back what was */ }
   var done = false;
   return function () {
@@ -21672,6 +22695,18 @@ function solverFormWorth() {
     }
     worth[f.name] = total;
   });
+  // A form that asks nothing (FW-003: every box it fills is an answer the packet already has) owns no
+  // section, so it counted 0 and the widest path never took the answer that brings it in: FW-001's
+  // maximum path chose the Court of Appeal, and no gate ever made FW-003 (December 1, 2026). Price it
+  // by its pages, at what a page of the packet's other forms asks.
+  let inputs = 0, pages = 0;
+  ((typeof getProjectForms === 'function') ? getProjectForms() : []).forEach(function (f) {
+    if (worth[f.name] > 0) { inputs += worth[f.name]; pages += Number(f.pdfPages) || 1; }
+  });
+  const perPage = pages ? inputs / pages : 1;
+  ((typeof getProjectForms === 'function') ? getProjectForms() : []).forEach(function (f) {
+    if (!worth[f.name]) worth[f.name] = Math.max(1, Math.round(perPage * (Number(f.pdfPages) || 1)));
+  });
   return worth;
 }
 
@@ -21688,6 +22723,13 @@ function solverFormWorth() {
 function solverSwitchedOffSections() {
   const off = {};
   if (typeof getProjectForms !== 'function' || typeof isFormActivated !== 'function') return off;
+  // A form can wait on a box the page computes from other boxes (computedFields tickWhen): the civil
+  // harassment response's FW-001 is on for ch120_no_fee_waiver, ticked with ch120_fee_kind_waiver.
+  // writeSolvedPath runs the hidden-logic boxes but not the computed ones, so the box was still empty
+  // here, FW-001 read as off, and the next solve shut all of its questions: the page stopped on FW-001
+  // with required boxes empty (December 2, 2026). Bring the computed boxes up to date first, as the page
+  // does before it reads which forms are on.
+  if (typeof applyComputedFields === 'function') { try { applyComputedFields(); } catch (e) { /* ignore */ } }
   getProjectForms().forEach(function (f) {
     if (isFormActivated(f)) return;
     for (let n = f.firstSection; n <= f.lastSection; n++) off['section' + n] = true;
@@ -21753,7 +22795,11 @@ function solverActivationBonus(answers, visible, formWorth) {
     const given = answers[rule.questionId];
     const chosen = (given && given.has) ? given.has(label)
       : (typeof given === 'string' && given.trim().toLowerCase() === label);
-    if (chosen || visible[rule.questionId]) bonus += worth;
+    // Paid for the option chosen, and for a gate question in view that is still open. Not for one
+    // answered the other way: then both answers of the gate question itself scored the same, and the
+    // option that brings the form in won nothing over the one that doesn't.
+    const answered = given != null && (given.has ? given.size > 0 : String(given).trim() !== '');
+    if (chosen || (visible[rule.questionId] && !answered)) bonus += worth;
   });
   return bonus;
 }
@@ -22174,6 +23220,14 @@ function solveFillPath(options) {
           if (!on.get(form)) continue;
         }
         total += weights[qid];
+      }
+      // A form that asks nothing (FW-003) shows no question, so it added nothing here, and the
+      // Court of Appeal's two extra questions beat the order the Superior Court answer brings in.
+      // It counts at its price (solverFormWorth) while the answers switch it on.
+      for (let f = 0; f < forms.length; f++) {
+        const form = forms[f];
+        if (!(form.firstSection > form.lastSection) || !formWorth[form.name]) continue;
+        if (formOn(form, ans, vis, 0)) total += formWorth[form.name];
       }
       return total;
     };
@@ -22973,6 +24027,9 @@ function hasValidatedShape(el) {
 
 function getSampleFillValue(el) {
   const id = (el.id || el.name || '').toLowerCase();
+  // A part of a whole the page checks (fwMustTotalOff): an even share, so a filled path passes it.
+  const shareOfWhole = typeof fwMustTotalShare === 'function' ? fwMustTotalShare(el) : null;
+  if (shareOfWhole !== null) return shareOfWhole;
   if (window.__FILL_MARKER_VALUES__ && el.tagName !== 'SELECT') {
     if (!hasValidatedShape(el)) return el.id || el.name || 'marker';
   }
@@ -24435,17 +25492,17 @@ function debounce(fn, delay = 150) {
   };
 }
 const debouncedPopulateDebugContent = debounce(populateDebugContent, 150);
-document.getElementById('debugSearch').addEventListener('input', debouncedPopulateDebugContent);
+fwDebugBind('debugSearch', 'input', debouncedPopulateDebugContent);
 // Type filter functionality
-document.getElementById('debugTypeFilter').addEventListener('change', debouncedPopulateDebugContent);
+fwDebugBind('debugTypeFilter', 'change', debouncedPopulateDebugContent);
 // Export Names/IDs functionality
-document.getElementById('exportNamesIdsBtn').addEventListener('click', exportNamesAndIds);
+fwDebugBind('exportNamesIdsBtn', 'click', exportNamesAndIds);
 // The widest path, with every free-text box carrying its own field id so the
 // filled PDF can be read page by page against the blank form. Markers used to
 // be a separate button; there was never a reason to run the widest path
 // WITHOUT them, and having both invited reading a "Test Value" run as if it
 // proved rule 4b.
-document.getElementById('fillMaximumPathBtn').addEventListener('click', function() {
+fwDebugBind('fillMaximumPathBtn', 'click', function() {
   fillMaximumPath({ markers: true }).then(closeDebugMenuAfterFill);
 });
 // A finished path is looked at on the form, so the menu that started it steps
@@ -24460,7 +25517,7 @@ function closeDebugMenuAfterFill(filled) {
 // widest path can never show.
 // The flowchart this form was built from, in the editor's read-only view: a new
 // tab that shows the project and saves nothing (view-only.js).
-document.getElementById('viewFlowchartBtn').addEventListener('click', function() {
+fwDebugBind('viewFlowchartBtn', 'click', function() {
   var id = (typeof projectId !== 'undefined' && projectId) ? String(projectId) : '';
   if (!id) { alert('This form was not published from a project, so there is no flowchart to show.'); return; }
   window.open('/flowchart/' + encodeURIComponent(id), '_blank', 'noopener');
@@ -24468,7 +25525,7 @@ document.getElementById('viewFlowchartBtn').addEventListener('click', function()
 // The project's flowchart with the words changed through "Edit question" (see
 // fwApplyEditsToProject): the file that, built again, draws this page as it
 // reads now.
-document.getElementById('exportFlowchartBtn').addEventListener('click', function() {
+fwDebugBind('exportFlowchartBtn', 'click', function() {
   var id = (typeof projectId !== 'undefined' && projectId) ? String(projectId) : '';
   if (!id) { alert('This form was not published from a project, so there is no flowchart to export.'); return; }
   var btn = this;
@@ -24500,12 +25557,12 @@ document.getElementById('exportFlowchartBtn').addEventListener('click', function
     .catch(function (e) { alert(e && e.message ? e.message : 'The flowchart could not be exported.'); })
     .then(function () { btn.disabled = false; btn.textContent = label; });
 });
-document.getElementById('fillMinimumPathBtn').addEventListener('click', function() {
+fwDebugBind('fillMinimumPathBtn', 'click', function() {
   fillMaximumPath({ markers: true, minimum: true }).then(closeDebugMenuAfterFill);
 });
 // Back to an empty form without reloading the page, so the next path can be
 // walked from the same generated HTML.
-document.getElementById('clearAllAnswersBtn').addEventListener('click', async function() {
+fwDebugBind('clearAllAnswersBtn', 'click', async function() {
   var btn = this;
   if (btn.disabled) return;
   var originalText = btn.textContent;
@@ -24523,7 +25580,7 @@ document.getElementById('clearAllAnswersBtn').addEventListener('click', async fu
   }
 });
 // The page on screen only. The menu closes first, for the same reason as Clear All.
-document.getElementById('clearSectionAnswersBtn').addEventListener('click', async function() {
+fwDebugBind('clearSectionAnswersBtn', 'click', async function() {
   var btn = this;
   if (btn.disabled) return;
   var originalText = btn.textContent;

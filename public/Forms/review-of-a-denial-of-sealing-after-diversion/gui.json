@@ -5,12 +5,141 @@
       "sectionName": "About You",
       "questions": [
         {
+          "questionId": 20,
+          "text": "When did probation give you its notice saying you didn't satisfactorily complete your diversion program?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "60 days ago or less",
+                "type": "checkbox",
+                "nodeId": "jv598_notice_in_time",
+                "textboxText": ""
+              },
+              {
+                "trigger": "More than 60 days ago",
+                "type": "checkbox",
+                "nodeId": "jv598_notice_late",
+                "textboxText": ""
+              },
+              {
+                "trigger": "I didn't get a notice like that",
+                "type": "checkbox",
+                "nodeId": "jv598_notice_none",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "20",
+                "prevAnswer": "More than 60 days ago",
+                "message": "The petition must be given to probation within 60 days after you got the notice (form JV-598). If that time has passed, you may still be able to ask the court to seal your records with a request to seal juvenile records (form JV-595). Ask probation or a lawyer."
+              },
+              {
+                "prevQuestion": "20",
+                "prevAnswer": "I didn't get a notice like that",
+                "message": "This petition is only for reviewing a probation notice that says you didn't satisfactorily complete a diversion program (form JV-598). If you finished the program, probation seals those records. To ask the court to seal other juvenile records, use a request to seal juvenile records (form JV-595)."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "This petition asks the court to review that notice (form JV-597 or a local form). You must give the petition to probation within 60 days after you got the notice (form JV-598)."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "60 days ago or less",
+            "More than 60 days ago",
+            "I didn't get a notice like that"
+          ],
+          "labels": [],
+          "nameId": "jv598_notice",
+          "placeholder": ""
+        },
+        {
           "questionId": 1,
           "text": "What is your full name?",
           "type": "text",
           "logic": {
-            "enabled": false,
-            "conditions": []
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "20",
+                "prevAnswer": "60 days ago or less"
+              },
+              {
+                "prevQuestion": "20",
+                "prevAnswer": "More than 60 days ago"
+              },
+              {
+                "prevQuestion": "20",
+                "prevAnswer": "I didn't get a notice like that"
+              }
+            ]
           },
           "jump": {
             "enabled": false,
@@ -1389,15 +1518,6 @@
             "Yuba"
           ],
           "labels": [],
-          "linking": {
-            "enabled": false,
-            "targetId": ""
-          },
-          "image": {
-            "url": "",
-            "width": 0,
-            "height": 0
-          },
           "nameId": "jv598_court_county",
           "placeholder": ""
         },
@@ -2997,7 +3117,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 5,
-  "questionCounter": 20,
+  "questionCounter": 21,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Review of a Denial of Sealing After Diversion",
@@ -3164,6 +3284,8 @@
       "question": {
         "maximum": {
           "values": {
+            "jv598_notice": "60 days ago or less",
+            "jv598_notice_dropdown": "60 days ago or less",
             "jv598_name": "jv598_name Maria Elena Rodriguez-Vasquezx[end]",
             "jv598_name_differs": "Yes",
             "jv598_name_differs_dropdown": "Yes",
@@ -3212,6 +3334,7 @@
             "jv598_name_differs_yes": true,
             "jv598_has_lawyer_yes": true,
             "jv598_interpreter_yes": true,
+            "jv598_notice_in_time": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -3222,6 +3345,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-20",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -3243,10 +3367,12 @@
             "question-container-19"
           ],
           "markers": true,
-          "logic": "12619:m7n9ma"
+          "logic": "12969:1kaowic"
         },
         "minimum": {
           "values": {
+            "jv598_notice": "60 days ago or less",
+            "jv598_notice_dropdown": "60 days ago or less",
             "jv598_name": "jv598_name",
             "jv598_name_differs": "No",
             "jv598_name_differs_dropdown": "No",
@@ -3287,6 +3413,7 @@
             "jv598_name_differs_no": true,
             "jv598_has_lawyer_no": true,
             "jv598_interpreter_no": true,
+            "jv598_notice_in_time": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -3297,6 +3424,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-20",
             "question-container-1",
             "question-container-2",
             "question-container-4",
@@ -3312,13 +3440,15 @@
             "question-container-18"
           ],
           "markers": true,
-          "logic": "12619:m7n9ma"
+          "logic": "12969:1kaowic"
         },
-        "bakedAt": "2026-11-26T07:12:53.722Z"
+        "bakedAt": "2026-12-02T12:13:21.278Z"
       },
       "section": {
         "maximum": {
           "values": {
+            "jv598_notice": "60 days ago or less",
+            "jv598_notice_dropdown": "60 days ago or less",
             "jv598_name": "jv598_name Maria Elena Rodriguez-Vasquezx[end]",
             "jv598_name_differs": "Yes",
             "jv598_name_differs_dropdown": "Yes",
@@ -3367,6 +3497,7 @@
             "jv598_name_differs_yes": true,
             "jv598_has_lawyer_yes": true,
             "jv598_interpreter_yes": true,
+            "jv598_notice_in_time": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -3377,6 +3508,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-20",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -3398,10 +3530,12 @@
             "question-container-19"
           ],
           "markers": true,
-          "logic": "12618:3ipr5z"
+          "logic": "12967:1v46xha"
         },
         "minimum": {
           "values": {
+            "jv598_notice": "60 days ago or less",
+            "jv598_notice_dropdown": "60 days ago or less",
             "jv598_name": "jv598_name",
             "jv598_name_differs": "No",
             "jv598_name_differs_dropdown": "No",
@@ -3442,6 +3576,7 @@
             "jv598_name_differs_no": true,
             "jv598_has_lawyer_no": true,
             "jv598_interpreter_no": true,
+            "jv598_notice_in_time": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -3452,6 +3587,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-20",
             "question-container-1",
             "question-container-2",
             "question-container-4",
@@ -3467,11 +3603,11 @@
             "question-container-18"
           ],
           "markers": true,
-          "logic": "12618:3ipr5z"
+          "logic": "12967:1v46xha"
         },
-        "bakedAt": "2026-11-26T07:13:07.857Z"
+        "bakedAt": "2026-12-02T12:13:35.643Z"
       }
     },
-    "bakedAt": "2026-11-26T07:13:07.857Z"
+    "bakedAt": "2026-12-02T12:13:35.643Z"
   }
 }

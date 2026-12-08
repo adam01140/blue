@@ -25167,8 +25167,100 @@
           "placeholder": ""
         },
         {
+          "questionId": 299,
+          "text": "How will you pay the filing fee?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "235",
+                "prevAnswer": "No"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "USCIS no longer takes checks or money orders for most applications sent by mail. Paying by card adds Form G-1450 to your packet. Paying from a bank account adds Form G-1650. You add the card or bank account numbers to that form yourself, in ink, after you print it. FormStar never asks for them. The fee is $760, or $380 if you ask for the reduced fee. People applying based on military service (Part 1, box E or F) pay no fee."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "With a credit, debit, or prepaid card",
+            "From a U.S. bank account",
+            "No fee: I am applying based on military service (Part 1, box E or F)"
+          ],
+          "labels": [],
+          "nameId": "n400_pay_method",
+          "placeholder": "",
+          "_why": "USCIS takes a paper N-400's fee by card (Form G-1450) or from a U.S. bank account (Form G-1650) (uscis.gov/forms/filing-fees); applicants under INA 328 or 329 (Part 1, E or F) pay no fee (uscis.gov/military/naturalization-through-military-service)."
+        },
+        {
           "questionId": 236,
-          "text": "Is your household income less than or equal to 400% of the Federal Poverty Guidelines, for a reduced fee?",
+          "text": "Are you asking for the reduced fee ($380) because your household income is at or below 400% of the Federal Poverty Guidelines?",
           "type": "dropdown",
           "logic": {
             "enabled": true,
@@ -25178,8 +25270,16 @@
                 "prevAnswer": "Yes"
               },
               {
-                "prevQuestion": "235",
-                "prevAnswer": "No"
+                "prevQuestion": "299",
+                "prevAnswer": "With a credit, debit, or prepaid card"
+              },
+              {
+                "prevQuestion": "299",
+                "prevAnswer": "From a U.S. bank account"
+              },
+              {
+                "prevQuestion": "299",
+                "prevAnswer": "No fee: I am applying based on military service (Part 1, box E or F)"
               }
             ]
           },
@@ -25239,7 +25339,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "Part 10, Item 1. The form says: \"To apply for a reduced fee, complete Item Numbers 1. - 5.b. If you are not eligible for a reduced fee, complete Item Number 1. and proceed to Part 11.\" The guidelines are at www.aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines."
+            "text": "Part 10, Item 1. The instructions say: \"In Part 10., indicate whether you are requesting a fee reduction for Form N-400.\" To qualify, \"your household income must be less than or equal to 400% of the Federal Poverty Guidelines, at the time of filing, based on your household size.\" The guidelines are at www.aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines. Asking USCIS to waive the whole fee with Form I-912? Then you are not asking for the reduced fee."
           },
           "infoBox": {
             "enabled": false,
@@ -25279,7 +25379,8 @@
           ],
           "labels": [],
           "nameId": "n400_fee_reduction",
-          "placeholder": ""
+          "placeholder": "",
+          "_why": "N-400 Instructions (01/20/25), Part 10: \"In Part 10., indicate whether you are requesting a fee reduction for Form N-400.\" The question used to read \"Is your household income less than or equal to 400% of the Federal Poverty Guidelines, for a reduced fee?\", so a low-income filer asking for a fee waiver answered Yes and asked for the reduced fee as well (persona review, December 2, 2026)."
         },
         {
           "questionId": 237,
@@ -30034,6 +30135,1065 @@
           "placeholder": ""
         }
       ]
+    },
+    {
+      "sectionId": 22,
+      "sectionName": "Paying by Card",
+      "questions": [
+        {
+          "questionId": 300,
+          "text": "Is the card in your name?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "jump": {
+            "enabled": true,
+            "conditions": [
+              {
+                "option": "No, it is someone else's card",
+                "to": "end"
+              }
+            ]
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "No, it is someone else's card"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "Yes",
+                "type": "checkbox",
+                "nodeId": "n400g1450_own_yes",
+                "textboxText": ""
+              },
+              {
+                "trigger": "No, it is someone else's card",
+                "type": "checkbox",
+                "nodeId": "n400g1450_own_no",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Form G-1450 lets USCIS charge the fee to a credit, debit, or prepaid card from a U.S. bank. After you print it, you or the card holder add the card number, security code (CVV), and expiration date in ink, and sign it. FormStar never asks for them. If it is someone else's card, they fill in their own name, address, phone, and email too."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "Yes",
+            "No, it is someone else's card"
+          ],
+          "labels": [],
+          "nameId": "n400g1450_own",
+          "placeholder": ""
+        },
+        {
+          "questionId": 301,
+          "text": "Is the card's billing address your home address?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "300",
+                "prevAnswer": "Yes"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "Yes",
+                "type": "checkbox",
+                "nodeId": "n400g1450_bill_same_yes",
+                "textboxText": ""
+              },
+              {
+                "trigger": "No",
+                "type": "checkbox",
+                "nodeId": "n400g1450_bill_same_no",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "The billing address is where the card's statements go. If it is a different address, add it in ink after you print the form."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "labels": [],
+          "nameId": "n400g1450_bill_same",
+          "placeholder": ""
+        },
+        {
+          "questionId": 302,
+          "text": "What kind of card is it?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "301",
+                "prevAnswer": "Yes"
+              },
+              {
+                "prevQuestion": "301",
+                "prevAnswer": "No"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": true,
+            "conditions": [
+              {
+                "option": "Visa",
+                "to": "end"
+              },
+              {
+                "option": "Mastercard",
+                "to": "end"
+              },
+              {
+                "option": "American Express",
+                "to": "end"
+              },
+              {
+                "option": "Discover",
+                "to": "end"
+              }
+            ]
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Discover"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "Visa",
+                "type": "checkbox",
+                "nodeId": "n400g1450_type_visa",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Mastercard",
+                "type": "checkbox",
+                "nodeId": "n400g1450_type_mastercard",
+                "textboxText": ""
+              },
+              {
+                "trigger": "American Express",
+                "type": "checkbox",
+                "nodeId": "n400g1450_type_amex",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Discover",
+                "type": "checkbox",
+                "nodeId": "n400g1450_type_discover",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "USCIS takes these four kinds of cards, and prepaid cards from them."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "Visa",
+            "Mastercard",
+            "American Express",
+            "Discover"
+          ],
+          "labels": [],
+          "nameId": "n400g1450_type",
+          "placeholder": ""
+        }
+      ]
+    },
+    {
+      "sectionId": 23,
+      "sectionName": "Paying From a Bank Account",
+      "questions": [
+        {
+          "questionId": 303,
+          "text": "Whose bank account will the fee come from?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "jump": {
+            "enabled": true,
+            "conditions": [
+              {
+                "option": "Someone else's account, or a business account",
+                "to": "end"
+              }
+            ]
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Someone else's account, or a business account"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "My own personal account",
+                "type": "checkbox",
+                "nodeId": "n400g1650_whose_mine",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Someone else's account, or a business account",
+                "type": "checkbox",
+                "nodeId": "n400g1650_whose_other",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Form G-1650 lets USCIS take the fee from a U.S. bank account. After you print it, the account holder adds the routing number and account number in ink, and signs it. FormStar never asks for them. If it is someone else's account or a business account, the account holder fills in their own part too."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "My own personal account",
+            "Someone else's account, or a business account"
+          ],
+          "labels": [],
+          "nameId": "n400g1650_whose",
+          "placeholder": ""
+        },
+        {
+          "questionId": 304,
+          "text": "Is it a checking account or a savings account?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "303",
+                "prevAnswer": "My own personal account"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "Checking account",
+                "type": "checkbox",
+                "nodeId": "n400g1650_kind_checking",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Savings account",
+                "type": "checkbox",
+                "nodeId": "n400g1650_kind_savings",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": false,
+            "text": ""
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "Checking account",
+            "Savings account"
+          ],
+          "labels": [],
+          "nameId": "n400g1650_kind",
+          "placeholder": ""
+        },
+        {
+          "questionId": 305,
+          "text": "What is the name of your bank?",
+          "type": "text",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "304",
+                "prevAnswer": "Checking account"
+              },
+              {
+                "prevQuestion": "304",
+                "prevAnswer": "Savings account"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": true,
+            "conditions": [
+              {
+                "option": "Any Text",
+                "to": "end"
+              }
+            ]
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Any Text"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "For example, the name on your checks or bank statement. Only the name: the account and routing numbers go on the form in ink, after you print it."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "n400g1650_bank_name",
+          "placeholder": ""
+        }
+      ]
+    },
+    {
+      "sectionId": 24,
+      "sectionName": "Your Military Service Certification",
+      "questions": [
+        {
+          "questionId": 306,
+          "text": "What is your DoD ID number?",
+          "type": "text",
+          "logic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Form N-426, Part 1, Item 2. It is on your Common Access Card (CAC) or other military ID card."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "n400n426_dod_id",
+          "placeholder": ""
+        },
+        {
+          "questionId": 307,
+          "text": "Please read who fills out the rest of Form N-426.",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "306",
+                "prevAnswer": "Any Text"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": true,
+            "conditions": [
+              {
+                "option": "I've read this",
+                "to": "end"
+              }
+            ]
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "I've read this"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "I've read this",
+                "type": "checkbox",
+                "nodeId": "n400n426_note_read",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "You sign Part 2 by hand. Then an official in your chain of command with authority to certify it fills out Parts 3 and 4 and signs. The instructions say this is generally an officer in pay grade O-6 or higher, or a civilian at GS-15 or higher. A recruiter can't certify it. Send the certified form with your N-400."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "I've read this"
+          ],
+          "labels": [],
+          "nameId": "n400n426_note",
+          "placeholder": ""
+        }
+      ]
+    },
+    {
+      "sectionId": 25,
+      "sectionName": "Your Medical Certification",
+      "questions": [
+        {
+          "questionId": 308,
+          "text": "What is the name of the doctor or psychologist who will fill out your Form N-648?",
+          "type": "text",
+          "logic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Form N-648, Part 6. It must be a licensed medical doctor, doctor of osteopathy, or clinical psychologist. If you don't know yet, leave this blank and add the name in ink later."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "n400n648_doctor",
+          "placeholder": "",
+          "required": false
+        },
+        {
+          "questionId": 309,
+          "text": "Please read who fills out the rest of Form N-648.",
+          "type": "dropdown",
+          "logic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "jump": {
+            "enabled": true,
+            "conditions": [
+              {
+                "option": "I've read this",
+                "to": "end"
+              }
+            ]
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "I've read this"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "I've read this",
+                "type": "checkbox",
+                "nodeId": "n400n648_note_read",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Bring this form to your appointment. The doctor or psychologist examines you, fills out Parts 2, 3, 4, and 7, and signs. If an interpreter helps at the exam, they fill out Part 5. After the appointment, you sign Part 6 by hand. Then send the finished form with your N-400. You answered Yes to Part 2, Item 11, and the N-400 instructions say you \"must provide a completed Form N-648\" when you file."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "I've read this"
+          ],
+          "labels": [],
+          "nameId": "n400n648_note",
+          "placeholder": ""
+        }
+      ]
     }
   ],
   "groups": [
@@ -30159,11 +31319,39 @@
       "groupId": 20,
       "name": "N-400 Part 14 (Part 9 explanations 30.a to 30.a)",
       "sections": []
+    },
+    {
+      "groupId": 21,
+      "name": "G-1450",
+      "sections": [
+        "Paying by Card"
+      ]
+    },
+    {
+      "groupId": 22,
+      "name": "G-1650",
+      "sections": [
+        "Paying From a Bank Account"
+      ]
+    },
+    {
+      "groupId": 23,
+      "name": "N-426",
+      "sections": [
+        "Your Military Service Certification"
+      ]
+    },
+    {
+      "groupId": 24,
+      "name": "N-648",
+      "sections": [
+        "Your Medical Certification"
+      ]
     }
   ],
   "hiddenFields": [],
-  "sectionCounter": 22,
-  "questionCounter": 299,
+  "sectionCounter": 26,
+  "questionCounter": 310,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Become a U.S. citizen",
@@ -31066,8 +32254,105 @@
       "n400p14work_b3_text": 5,
       "n400p14work_b4_text": 5,
       "n400p14work_b1_text": 4,
-      "n400p14work_b2_text": 4
-    }
+      "n400p14work_b2_text": 4,
+      "n400n426_p4_remarks": 4,
+      "n400n648_subform_1_pt3line1_describeclinicaldiagnosis": 10,
+      "n400n648_subform_2_pt3line11_explanation": 3,
+      "n400n648_subform_2_pt3line6_describemethod": 5
+    },
+    "n400g1450_barcode": 54,
+    "n400g1450_holder_middle": 28,
+    "n400g1450_holder_given": 32,
+    "n400g1450_holder_family": 40,
+    "n400g1450_bill_street": 72,
+    "n400g1450_bill_unit_number": 6,
+    "n400g1450_bill_city": 34,
+    "n400g1450_bill_state": 9,
+    "n400g1450_bill_zip": 5,
+    "n400g1450_phone": 15,
+    "n400g1450_email": 61,
+    "n400g1450_card_number_1": 7,
+    "n400g1450_card_number_2": 7,
+    "n400g1450_card_number_3": 7,
+    "n400g1450_card_number_4": 7,
+    "n400g1450_cvv": 4,
+    "n400g1450_expiration": 12,
+    "n400g1450_signature": 1,
+    "n400g1450_amount": 7,
+    "n400g1650_barcode": 54,
+    "n400g1650_holder_given": 32,
+    "n400g1650_holder_middle": 28,
+    "n400g1650_holder_family": 41,
+    "n400g1650_amount": 14,
+    "n400g1650_bank_name": 94,
+    "n400g1650_routing": 9,
+    "n400g1650_account_number": 17,
+    "n400g1650_business_name": 34,
+    "n400g1650_signature": 1,
+    "n400n426_barcode_1": 54,
+    "n400n426_dod_id": 30,
+    "n400n426_signature": 78,
+    "n400n426_sign_date": 26,
+    "n400n426_p3_name": 52,
+    "n400n426_p3_rank": 11,
+    "n400n426_p3_title": 38,
+    "n400n426_p3_member": 73,
+    "n400n426_p3_since": 30,
+    "n400n426_p3_other_text": 21,
+    "n400n426_p3_branch": 31,
+    "n400_ssn_number": 9,
+    "n400n426_barcode_2": 54,
+    "n400n426_p3_signature": 1,
+    "n400n426_p3_date": 34,
+    "n400n426_p4_remarks": 440,
+    "n400n426_p3_official_branch": 46,
+    "n400n426_p3_unit": 50,
+    "n400n426_p3_email": 50,
+    "n400n426_p3_phone": 15,
+    "n400n648_barcode_1": 54,
+    "n400n648_subform_pt2line1_familyname": 41,
+    "n400n648_subform_pt2line1_givenname": 40,
+    "n400n648_subform_pt2line1_middlename": 41,
+    "n400n648_barcode_2": 54,
+    "n400n648_subform_1_pt2line3_licensenumber": 10,
+    "n400n648_subform_1_pt2line4_licensestate": 46,
+    "n400n648_subform_1_pt2line6_emailaddress": 46,
+    "n400n648_subform_1_pt2line5_daytimephonenumber3": 10,
+    "n400n648_subform_1_pt2line8_medicaltype": 84,
+    "n400n648_subform_1_pt3line1_describeclinicaldiagnosis": 1075,
+    "n400n648_subform_1_pt6line1b_language": 44,
+    "n400n648_subform_1_pt2line2_streetnumbername": 67,
+    "n400n648_subform_1_pt2line2_cityortown": 67,
+    "n400n648_subform_1_pt2line2_aptsteflrnumber": 6,
+    "n400n648_subform_1_pt2line2_zipcode": 5,
+    "n400n648_subform_1_pt2line2_state": 9,
+    "n400n648_subform_1_pt2line2_province": 20,
+    "n400n648_subform_1_pt2line2_postalcode": 9,
+    "n400n648_subform_1_pt2line2_country": 46,
+    "n400n648_barcode_3": 54,
+    "n400n648_subform_2_pt3line11_explanation": 321,
+    "n400n648_subform_2_pt3line14a_dateofrecentexam": 26,
+    "n400n648_subform_2_pt3line6_describemethod": 539,
+    "n400n648_barcode_4": 54,
+    "n400n648_subform_3_pt4line4_interpreterdaytimetelephone": 15,
+    "n400n648_subform_3_pt4line6_email": 46,
+    "n400n648_subform_3_pt4line5_daytimephonenumber": 15,
+    "n400n648_subform_3_pt4line8_dateofsignature": 26,
+    "n400n648_subform_3_pt4line8_signature": 1,
+    "n400n648_subform_3_pt4line7_nameoflanguage": 51,
+    "n400n648_subform_3_pt4line7_dateexam": 22,
+    "n400n648_applicant_name": 84,
+    "n400n648_doctor": 33,
+    "n400n648_signature": 1,
+    "n400n648_sign_date": 26,
+    "n400n648_subform_3_pt4line1_familyname": 34,
+    "n400n648_subform_3_pt4line1_givenname": 34,
+    "n400n648_subform_3_pt2line1_middlename_1": 31,
+    "n400n648_barcode_5": 54,
+    "n400n648_subform_4_pt6line3_datesign": 26,
+    "n400n648_subform_4_pt6line3_signature": 75,
+    "n400n648_subform_4_pt6line2_otheridnumber": 30,
+    "n400n648_subform_4_pt6line2_stateidnumber": 16
   },
   "projectId": "p_n400_become_a_us_citizen",
   "projectForms": [
@@ -31310,6 +32595,54 @@
       "pdfPages": 1,
       "attachedTo": "",
       "asksNothing": true
+    },
+    {
+      "name": "G-1450",
+      "index": 20,
+      "firstSection": 22,
+      "lastSection": 22,
+      "alwaysIncluded": false,
+      "pdfFile": "n400g1450.pdf",
+      "pdfName": "G-1450 Authorization for Credit Card Transactions (card details added by hand)",
+      "pdfPages": 1,
+      "attachedTo": "",
+      "asksNothing": false
+    },
+    {
+      "name": "G-1650",
+      "index": 21,
+      "firstSection": 23,
+      "lastSection": 23,
+      "alwaysIncluded": false,
+      "pdfFile": "n400g1650.pdf",
+      "pdfName": "G-1650 Authorization for ACH Transactions (bank details added by hand)",
+      "pdfPages": 1,
+      "attachedTo": "",
+      "asksNothing": false
+    },
+    {
+      "name": "N-426",
+      "index": 22,
+      "firstSection": 24,
+      "lastSection": 24,
+      "alwaysIncluded": false,
+      "pdfFile": "n400n426.pdf",
+      "pdfName": "N-426 Request for Certification of Military or Naval Service (your part; the military certifies the rest)",
+      "pdfPages": 2,
+      "attachedTo": "",
+      "asksNothing": false
+    },
+    {
+      "name": "N-648",
+      "index": 23,
+      "firstSection": 25,
+      "lastSection": 25,
+      "alwaysIncluded": false,
+      "pdfFile": "n400n648.pdf",
+      "pdfName": "N-648 Medical Certification for Disability Exceptions (your part; your doctor fills in the rest)",
+      "pdfPages": 5,
+      "attachedTo": "",
+      "asksNothing": false
     }
   ],
   "overflowLinks": [],
@@ -42080,6 +43413,220 @@
           "n400_p9_30a_explain"
         ]
       }
+    },
+    {
+      "nameId": "n400g1450_holder_given",
+      "_why": "The card holder is the applicant: the name from the N-400.",
+      "joinWhenTicked": {
+        "when": "n400g1450_own_yes",
+        "fields": [
+          "n400_given_name"
+        ],
+        "separator": ""
+      }
+    },
+    {
+      "nameId": "n400g1450_holder_middle",
+      "joinWhenTicked": {
+        "when": "n400g1450_own_yes",
+        "fields": [
+          "n400_middle_name"
+        ],
+        "separator": ""
+      }
+    },
+    {
+      "nameId": "n400g1450_holder_family",
+      "joinWhenTicked": {
+        "when": "n400g1450_own_yes",
+        "fields": [
+          "n400_family_name"
+        ],
+        "separator": ""
+      }
+    },
+    {
+      "nameId": "n400g1450_phone",
+      "_why": "The card holder's daytime phone: the applicant's, from the N-400.",
+      "joinWhenTicked": {
+        "when": "n400g1450_own_yes",
+        "fields": [
+          "n400_phone_day"
+        ],
+        "separator": ""
+      }
+    },
+    {
+      "nameId": "n400g1450_email",
+      "joinWhenTicked": {
+        "when": "n400g1450_own_yes",
+        "fields": [
+          "n400_email"
+        ],
+        "separator": ""
+      }
+    },
+    {
+      "nameId": "n400g1450_bill_street",
+      "_why": "The billing address is your home address on the N-400.",
+      "joinWhenTicked": {
+        "when": "n400g1450_bill_same_yes",
+        "fields": [
+          "n400_home_street"
+        ],
+        "separator": ""
+      }
+    },
+    {
+      "nameId": "n400g1450_bill_apt",
+      "tickWhen": {
+        "all": [
+          "n400g1450_bill_same_yes",
+          "n400_home_unit_apt"
+        ]
+      }
+    },
+    {
+      "nameId": "n400g1450_bill_ste",
+      "tickWhen": {
+        "all": [
+          "n400g1450_bill_same_yes",
+          "n400_home_unit_ste"
+        ]
+      }
+    },
+    {
+      "nameId": "n400g1450_bill_flr",
+      "tickWhen": {
+        "all": [
+          "n400g1450_bill_same_yes",
+          "n400_home_unit_flr"
+        ]
+      }
+    },
+    {
+      "nameId": "n400g1450_bill_unit_number",
+      "joinWhenTicked": {
+        "when": "n400g1450_bill_same_yes",
+        "fields": [
+          "n400_home_unit_number"
+        ],
+        "separator": ""
+      }
+    },
+    {
+      "nameId": "n400g1450_bill_city",
+      "joinWhenTicked": {
+        "when": "n400g1450_bill_same_yes",
+        "fields": [
+          "n400_home_city"
+        ],
+        "separator": ""
+      }
+    },
+    {
+      "nameId": "n400g1450_bill_state",
+      "joinWhenTicked": {
+        "when": "n400g1450_bill_same_yes",
+        "fields": [
+          "n400_home_state"
+        ],
+        "separator": ""
+      }
+    },
+    {
+      "nameId": "n400g1450_bill_zip",
+      "joinWhenTicked": {
+        "when": "n400g1450_bill_same_yes",
+        "fields": [
+          "n400_home_zip_code"
+        ],
+        "separator": ""
+      }
+    },
+    {
+      "nameId": "n400g1450_amount",
+      "_why": "Form G-1055 (edition 11/30/26): N-400 paper filing $760; with the reduced fee asked for in Part 10, $380 (\"Submit $380 and documentation to support the reduced fee\", uscis.gov/n-400).",
+      "formula": {
+        "expr": "if(n400_fee_reduction_yes, 380, 760)",
+        "when": "n400_fee_reduction",
+        "decimals": 0,
+        "plain": true
+      }
+    },
+    {
+      "nameId": "n400g1650_holder_given",
+      "_why": "The account holder is the applicant: the name from the N-400.",
+      "joinWhenTicked": {
+        "when": "n400g1650_whose_mine",
+        "fields": [
+          "n400_given_name"
+        ],
+        "separator": ""
+      }
+    },
+    {
+      "nameId": "n400g1650_holder_middle",
+      "joinWhenTicked": {
+        "when": "n400g1650_whose_mine",
+        "fields": [
+          "n400_middle_name"
+        ],
+        "separator": ""
+      }
+    },
+    {
+      "nameId": "n400g1650_holder_family",
+      "joinWhenTicked": {
+        "when": "n400g1650_whose_mine",
+        "fields": [
+          "n400_family_name"
+        ],
+        "separator": ""
+      }
+    },
+    {
+      "nameId": "n400g1650_personal_account",
+      "tickWhen": {
+        "all": [
+          "n400g1650_whose_mine"
+        ]
+      }
+    },
+    {
+      "nameId": "n400g1650_amount",
+      "_why": "Form G-1055 (edition 11/30/26): N-400 paper filing $760; with the reduced fee asked for in Part 10, $380 (\"Submit $380 and documentation to support the reduced fee\", uscis.gov/n-400).",
+      "formula": {
+        "expr": "if(n400_fee_reduction_yes, 380, 760)",
+        "when": "n400_fee_reduction",
+        "decimals": 0,
+        "plain": true
+      }
+    },
+    {
+      "nameId": "n400_n426_on",
+      "_why": "N-426 comes in only for a current member of the U.S. armed forces (Part 9, Item 26.a. Yes) applying based on military service (Part 1, box E or F): \"All current members of the U.S. armed forces who are applying for naturalization based on their military service must submit ... Form N-426\" (N-400 instructions); former members send DD-214 or NGB-22 copies instead (uscis.gov/n-426).",
+      "tickWhen": {
+        "all": [
+          "n400_p9_26a_yes"
+        ],
+        "any": [
+          "n400_elig_e",
+          "n400_elig_f"
+        ]
+      }
+    },
+    {
+      "nameId": "n400n648_applicant_name",
+      "_why": "Part 6, Item 1: the applicant's name, as on the N-400.",
+      "joinFields": {
+        "fields": [
+          "n400_given_name",
+          "n400_middle_name",
+          "n400_family_name"
+        ],
+        "separator": " "
+      }
     }
   ],
   "formActivations": [
@@ -42217,6 +43764,40 @@
       "optionNameId": "n400_sheet_e12_on",
       "optionLabel": null,
       "fromForm": "N-400"
+    },
+    {
+      "targetForm": "G-1450",
+      "unconditional": false,
+      "optionNameId": "1403",
+      "optionLabel": "With a credit, debit, or prepaid card",
+      "fromForm": "N-400",
+      "questionId": "299",
+      "questionNameId": "n400_pay_method"
+    },
+    {
+      "targetForm": "G-1650",
+      "unconditional": false,
+      "optionNameId": "1406",
+      "optionLabel": "From a U.S. bank account",
+      "fromForm": "N-400",
+      "questionId": "299",
+      "questionNameId": "n400_pay_method"
+    },
+    {
+      "targetForm": "N-426",
+      "unconditional": false,
+      "optionNameId": "n400_n426_on",
+      "optionLabel": null,
+      "fromForm": "N-400"
+    },
+    {
+      "targetForm": "N-648",
+      "unconditional": false,
+      "optionNameId": "n400_disability_yes",
+      "optionLabel": "Yes",
+      "fromForm": "N-400",
+      "questionId": "39",
+      "questionNameId": "n400_disability"
     }
   ],
   "packetMirrors": [
@@ -43466,34 +45047,10 @@
             "i912_stmt_preparer_name": "i912_stmt_preparer_name Maria Elena Rodriguez-Vasquezx[end]",
             "i912_note_sign": "I've read this",
             "i912_note_sign_dropdown": "I've read this",
+            "n400n648_doctor": "n400n648_doctor Maria Elenax[end]",
+            "n400n648_note": "I've read this",
+            "n400n648_note_dropdown": "I've read this",
             "become_a_u_s_citizen_default_checkbox": true,
-            "n400_children_1_res_with": true,
-            "n400_children_1_rel_bio": true,
-            "n400_children_1_support_yes": true,
-            "n400_children_2_res_with": true,
-            "n400_children_2_rel_bio": true,
-            "n400_children_2_support_yes": true,
-            "n400_children_3_res_with": true,
-            "n400_children_3_rel_bio": true,
-            "n400_children_3_support_yes": true,
-            "n400_children_4_res_with": true,
-            "n400_children_4_rel_bio": true,
-            "n400_children_4_support_yes": true,
-            "n400_children_5_res_with": true,
-            "n400_children_5_rel_bio": true,
-            "n400_children_5_support_yes": true,
-            "n400_children_6_res_with": true,
-            "n400_children_6_rel_bio": true,
-            "n400_children_6_support_yes": true,
-            "n400_children_7_res_with": true,
-            "n400_children_7_rel_bio": true,
-            "n400_children_7_support_yes": true,
-            "n400_children_8_res_with": true,
-            "n400_children_8_rel_bio": true,
-            "n400_children_8_support_yes": true,
-            "n400_children_9_res_with": true,
-            "n400_children_9_rel_bio": true,
-            "n400_children_9_support_yes": true,
             "__projectId": "p_n400_become_a_us_citizen",
             "n400_ssn_box": "123-45-6789",
             "n400_othername_3_gm": "n400_othername_3_given n400_othername_3_middle",
@@ -44389,6 +45946,36 @@
             "n400p14e12_b1_part": "9",
             "n400p14e12_b1_item": "30.a.",
             "n400p14e12_b1_text": "n400_p9_30a_explain Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez[end]",
+            "n400g1450_amount": "380",
+            "n400g1650_amount": "380",
+            "n400n648_applicant_name": "~0_given_name[end] ~_middle_name[end] n400_family_name Maria El[end]",
+            "n400_children_1_res_with": true,
+            "n400_children_1_rel_bio": true,
+            "n400_children_1_support_yes": true,
+            "n400_children_2_res_with": true,
+            "n400_children_2_rel_bio": true,
+            "n400_children_2_support_yes": true,
+            "n400_children_3_res_with": true,
+            "n400_children_3_rel_bio": true,
+            "n400_children_3_support_yes": true,
+            "n400_children_4_res_with": true,
+            "n400_children_4_rel_bio": true,
+            "n400_children_4_support_yes": true,
+            "n400_children_5_res_with": true,
+            "n400_children_5_rel_bio": true,
+            "n400_children_5_support_yes": true,
+            "n400_children_6_res_with": true,
+            "n400_children_6_rel_bio": true,
+            "n400_children_6_support_yes": true,
+            "n400_children_7_res_with": true,
+            "n400_children_7_rel_bio": true,
+            "n400_children_7_support_yes": true,
+            "n400_children_8_res_with": true,
+            "n400_children_8_rel_bio": true,
+            "n400_children_8_support_yes": true,
+            "n400_children_9_res_with": true,
+            "n400_children_9_rel_bio": true,
+            "n400_children_9_support_yes": true,
             "user_county": "Los Angeles County",
             "n400_intro_read": true,
             "n400_elig_d": true,
@@ -44572,6 +46159,7 @@
             "i912_stmt_interpreter": true,
             "i912_has_preparer_yes": true,
             "i912_note_sign_read": true,
+            "n400n648_note_read": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -44856,10 +46444,15 @@
             "question-container-277",
             "question-container-278",
             "question-container-279",
-            "question-container-280"
+            "question-container-280",
+            "question-container-300",
+            "question-container-303",
+            "question-container-306",
+            "question-container-308",
+            "question-container-309"
           ],
           "markers": true,
-          "logic": "54174:pvt0yk"
+          "logic": "56231:1nv93z3"
         },
         "minimum": {
           "values": {
@@ -45076,6 +46669,9 @@
             "n400_note_p9_37_dropdown": "I've read this",
             "n400_fee_waiver": "No",
             "n400_fee_waiver_dropdown": "No",
+            "n400_pay_method": "No fee: I am applying based on military service (Part 1, box E or F)",
+            "n400_pay_method_no_fee_i_am_applying_based_on_military_service_part_1_box_e_or_f": true,
+            "n400_pay_method_dropdown": "No fee: I am applying based on military service (Part 1, box E or F)",
             "n400_fee_reduction": "No",
             "n400_fee_reduction_dropdown": "No",
             "n400_phone_day": "(555) 555-5555",
@@ -45084,9 +46680,6 @@
             "n400_sign_date": "2024-06-15",
             "n400_note_print": "I've read this",
             "n400_note_print_dropdown": "I've read this",
-            "n400_children_1_res_with": true,
-            "n400_children_1_rel_bio": true,
-            "n400_children_1_support_yes": true,
             "__projectId": "p_n400_become_a_us_citizen",
             "n400_children_total": "1",
             "n400_children_1_residence_box": "Resides with me",
@@ -45109,6 +46702,12 @@
             "n400p14kids_b3_part": "6",
             "n400p14kids_b3_item": "2.",
             "n400p14kids_b3_text": "n400_children_1_name: n400_children_1_address",
+            "n400g1450_amount": "760",
+            "n400g1650_amount": "760",
+            "n400n648_applicant_name": "n400_given_name n400_middle_name n400_family_name",
+            "n400_children_1_res_with": true,
+            "n400_children_1_rel_bio": true,
+            "n400_children_1_support_yes": true,
             "user_county": "Los Angeles County",
             "n400_intro_read": true,
             "n400_elig_f": true,
@@ -45297,18 +46896,24 @@
             "question-container-233",
             "question-container-234",
             "question-container-235",
+            "question-container-299",
             "question-container-236",
             "question-container-243",
             "question-container-244",
             "question-container-245",
             "question-container-246",
             "question-container-247",
-            "question-container-248"
+            "question-container-248",
+            "question-container-300",
+            "question-container-303",
+            "question-container-306",
+            "question-container-308",
+            "question-container-309"
           ],
           "markers": true,
-          "logic": "54174:pvt0yk"
+          "logic": "56231:1nv93z3"
         },
-        "bakedAt": "2026-11-26T03:18:23.987Z"
+        "bakedAt": "2026-12-02T10:30:26.791Z"
       },
       "section": {
         "maximum": {
@@ -46474,34 +48079,10 @@
             "i912_stmt_preparer_name": "i912_stmt_preparer_name Maria Elena Rodriguez-Vasquezx[end]",
             "i912_note_sign": "I've read this",
             "i912_note_sign_dropdown": "I've read this",
+            "n400n648_doctor": "n400n648_doctor Maria Elenax[end]",
+            "n400n648_note": "I've read this",
+            "n400n648_note_dropdown": "I've read this",
             "become_a_u_s_citizen_default_checkbox": true,
-            "n400_children_1_res_with": true,
-            "n400_children_1_rel_bio": true,
-            "n400_children_1_support_yes": true,
-            "n400_children_2_res_with": true,
-            "n400_children_2_rel_bio": true,
-            "n400_children_2_support_yes": true,
-            "n400_children_3_res_with": true,
-            "n400_children_3_rel_bio": true,
-            "n400_children_3_support_yes": true,
-            "n400_children_4_res_with": true,
-            "n400_children_4_rel_bio": true,
-            "n400_children_4_support_yes": true,
-            "n400_children_5_res_with": true,
-            "n400_children_5_rel_bio": true,
-            "n400_children_5_support_yes": true,
-            "n400_children_6_res_with": true,
-            "n400_children_6_rel_bio": true,
-            "n400_children_6_support_yes": true,
-            "n400_children_7_res_with": true,
-            "n400_children_7_rel_bio": true,
-            "n400_children_7_support_yes": true,
-            "n400_children_8_res_with": true,
-            "n400_children_8_rel_bio": true,
-            "n400_children_8_support_yes": true,
-            "n400_children_9_res_with": true,
-            "n400_children_9_rel_bio": true,
-            "n400_children_9_support_yes": true,
             "__projectId": "p_n400_become_a_us_citizen",
             "n400_ssn_box": "123-45-6789",
             "n400_othername_3_gm": "n400_othername_3_given n400_othername_3_middle",
@@ -47397,6 +48978,36 @@
             "n400p14e12_b1_part": "9",
             "n400p14e12_b1_item": "30.a.",
             "n400p14e12_b1_text": "n400_p9_30a_explain Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez[end]",
+            "n400g1450_amount": "380",
+            "n400g1650_amount": "380",
+            "n400n648_applicant_name": "~0_given_name[end] ~_middle_name[end] n400_family_name Maria El[end]",
+            "n400_children_1_res_with": true,
+            "n400_children_1_rel_bio": true,
+            "n400_children_1_support_yes": true,
+            "n400_children_2_res_with": true,
+            "n400_children_2_rel_bio": true,
+            "n400_children_2_support_yes": true,
+            "n400_children_3_res_with": true,
+            "n400_children_3_rel_bio": true,
+            "n400_children_3_support_yes": true,
+            "n400_children_4_res_with": true,
+            "n400_children_4_rel_bio": true,
+            "n400_children_4_support_yes": true,
+            "n400_children_5_res_with": true,
+            "n400_children_5_rel_bio": true,
+            "n400_children_5_support_yes": true,
+            "n400_children_6_res_with": true,
+            "n400_children_6_rel_bio": true,
+            "n400_children_6_support_yes": true,
+            "n400_children_7_res_with": true,
+            "n400_children_7_rel_bio": true,
+            "n400_children_7_support_yes": true,
+            "n400_children_8_res_with": true,
+            "n400_children_8_rel_bio": true,
+            "n400_children_8_support_yes": true,
+            "n400_children_9_res_with": true,
+            "n400_children_9_rel_bio": true,
+            "n400_children_9_support_yes": true,
             "user_county": "Los Angeles County",
             "n400_intro_read": true,
             "n400_elig_d": true,
@@ -47580,6 +49191,7 @@
             "i912_stmt_interpreter": true,
             "i912_has_preparer_yes": true,
             "i912_note_sign_read": true,
+            "n400n648_note_read": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -47864,10 +49476,16 @@
             "question-container-277",
             "question-container-278",
             "question-container-279",
-            "question-container-280"
+            "question-container-280",
+            "question-container-300",
+            "question-container-303",
+            "question-container-306",
+            "question-container-307",
+            "question-container-308",
+            "question-container-309"
           ],
           "markers": true,
-          "logic": "54170:1qje8fk"
+          "logic": "56226:mpml9k"
         },
         "minimum": {
           "values": {
@@ -48084,6 +49702,9 @@
             "n400_note_p9_37_dropdown": "I've read this",
             "n400_fee_waiver": "No",
             "n400_fee_waiver_dropdown": "No",
+            "n400_pay_method": "No fee: I am applying based on military service (Part 1, box E or F)",
+            "n400_pay_method_no_fee_i_am_applying_based_on_military_service_part_1_box_e_or_f": true,
+            "n400_pay_method_dropdown": "No fee: I am applying based on military service (Part 1, box E or F)",
             "n400_fee_reduction": "No",
             "n400_fee_reduction_dropdown": "No",
             "n400_phone_day": "(555) 555-5555",
@@ -48092,9 +49713,6 @@
             "n400_sign_date": "2024-06-15",
             "n400_note_print": "I've read this",
             "n400_note_print_dropdown": "I've read this",
-            "n400_children_1_res_with": true,
-            "n400_children_1_rel_bio": true,
-            "n400_children_1_support_yes": true,
             "__projectId": "p_n400_become_a_us_citizen",
             "n400_children_total": "1",
             "n400_children_1_residence_box": "Resides with me",
@@ -48117,6 +49735,12 @@
             "n400p14kids_b3_part": "6",
             "n400p14kids_b3_item": "2.",
             "n400p14kids_b3_text": "n400_children_1_name: n400_children_1_address",
+            "n400g1450_amount": "760",
+            "n400g1650_amount": "760",
+            "n400n648_applicant_name": "n400_given_name n400_middle_name n400_family_name",
+            "n400_children_1_res_with": true,
+            "n400_children_1_rel_bio": true,
+            "n400_children_1_support_yes": true,
             "user_county": "Los Angeles County",
             "n400_intro_read": true,
             "n400_elig_f": true,
@@ -48305,6 +49929,7 @@
             "question-container-233",
             "question-container-234",
             "question-container-235",
+            "question-container-299",
             "question-container-236",
             "question-container-243",
             "question-container-244",
@@ -48314,14 +49939,20 @@
             "question-container-248",
             "question-container-249",
             "question-container-250",
-            "question-container-253"
+            "question-container-253",
+            "question-container-300",
+            "question-container-303",
+            "question-container-306",
+            "question-container-307",
+            "question-container-308",
+            "question-container-309"
           ],
           "markers": true,
-          "logic": "54170:1qje8fk"
+          "logic": "56226:mpml9k"
         },
-        "bakedAt": "2026-11-26T03:18:41.086Z"
+        "bakedAt": "2026-12-02T10:30:48.816Z"
       }
     },
-    "bakedAt": "2026-11-26T03:18:41.086Z"
+    "bakedAt": "2026-12-02T10:30:48.816Z"
   }
 }

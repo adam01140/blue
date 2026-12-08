@@ -48,6 +48,263 @@
     };
   }
 
+  /* ---- What the papers print ------------------------------------------------------------------ */
+  // Three things the fill engine was sent wrong on every interview (persona reviews R3 and R4, December 2, 2026):
+  //   - Money: "12500" or "12,500" where the Judicial Council's own fillable forms print "12,500.00"
+  //     (num{zz,zzz,zz9.99} on SC-100, FL-150, FW-001, SC-220). Each amount a court form's money box gets is
+  //     written that way; a percent, hours or an interest rate is not money; words are left as written.
+  //   - A typed "$": SC-108's "Change to" printed "4,850" for "$4,850". A box the person types words into keeps
+  //     what they typed; only a box the page writes as money drops its "$" (the paper prints its own).
+  //   - A paper signed later in front of a notary, a judge or witnesses (EJ-100 and the others in
+  //     /js/signed-later.js) printed today's date beside the signature. Its dates are left blank to write in.
+  // The generator does this itself on pages built since (generate.js, fwPrintedValues: the same code, between the
+  // PRINTED-VALUES markers); this does it on pages built before. The list of papers signed later is the site's,
+  // /js/signed-later.js, on every page. Tested by tools/tests/printed-values.test.js.
+  /* PRINTED-VALUES-FIX:START (tests/printed-values.test.js --without-fix cuts from here to the END line) */
+  (function printedValues() {
+    var state = window.__fwPrintedValues = { listLoaded: false, ownCode: false, posts: [] };
+    var listReady = new Promise(function (done) {
+      var s = document.createElement('script');
+      s.src = '/js/signed-later.js';
+      s.onload = function () { state.listLoaded = !!window.fwSignedLater; done(); };
+      s.onerror = function () { done(); };
+      document.head.appendChild(s);
+      setTimeout(done, 5000);
+    });
+    if (typeof window.fwPrintedValues === 'function' && typeof window.fwTypedFreeText === 'function') { state.ownCode = true; return; }
+
+    /* PRINTED-VALUES:START. The same code in tools/FormWiz GUI/generate.js and website/public/js/interview.js
+       (tests/printed-values.test.js checks they match): what a paper prints, on the way to the fill engine.
+       generate.js carries it inside a template literal, so it has no backslash, backtick or dollar-brace. */
+    // An amount as the Judicial Council's own fillable forms print a money box (num{zz,zzz,zz9.99}): "12,500.00",
+    // "6,482.19", "0.50". The money boxes printed "12500" for a number box and "12,500" for a currency one (R3, R4
+    // persona reviews, December 2, 2026). Anything that isn't a plain amount is left as the person wrote it.
+    function fwAmountAsPrinted(text) {
+      var t = String(text == null ? '' : text).trim();
+      var negative = t.charAt(0) === '-';
+      if (negative) t = t.slice(1).trim();
+      if (t.charAt(0) === '$') t = t.slice(1).trim();
+      var digits = function (s) {
+        for (var i = 0; i < s.length; i++) { if (s.charAt(i) < '0' || s.charAt(i) > '9') return false; }
+        return true;
+      };
+      var point = t.indexOf('.');
+      var whole = point === -1 ? t : t.slice(0, point);
+      var cents = point === -1 ? '' : t.slice(point + 1);
+      if (!digits(cents) || cents.length > 2) return text;
+      if (whole.indexOf(',') !== -1) {
+        var groups = whole.split(',');
+        for (var g = 0; g < groups.length; g++) {
+          var size = groups[g].length;
+          if (!digits(groups[g]) || (g === 0 ? (size < 1 || size > 3) : size !== 3)) return text;
+        }
+        whole = groups.join('');
+      }
+      if (!digits(whole) || (!whole && !cents)) return text;
+      while (whole.length > 1 && whole.charAt(0) === '0') whole = whole.slice(1);
+      if (!whole) whole = '0';
+      var out = '';
+      while (whole.length > 3) { out = ',' + whole.slice(-3) + out; whole = whole.slice(0, -3); }
+      out = whole + out + '.' + (cents + '00').slice(0, 2);
+      return (negative && out !== '0.00' ? '-' : '') + out;
+    }
+    // The form a PDF is, by its code in the interview's list of forms ("EJ-100"; "DE-131 (first codicil)" is DE-131).
+    function fwFormOfPdf(pdfName) {
+      var file = String(pdfName || '').split('?')[0].split('/').pop().toLowerCase();
+      if (file && file.slice(-4) !== '.pdf') file += '.pdf';
+      var forms = (typeof window !== 'undefined' && Array.isArray(window.__PROJECT_FORMS__)) ? window.__PROJECT_FORMS__ : [];
+      for (var i = 0; i < forms.length; i++) {
+        if (forms[i] && String(forms[i].pdfFile || '').toLowerCase() === file) return String(forms[i].name || '').split(' ')[0].toUpperCase();
+      }
+      return '';
+    }
+    // A Judicial Council form: two to five letters, a dash and the number (EJ-100, PLD-C-010, ADOPT-200). Not a
+    // federal one (W-4, I-912, N-400: one letter), the state's BCIA 8016, or FormStar's own trust papers (FS-).
+    function fwIsCourtForm(code) {
+      var c = String(code || '');
+      var dash = c.indexOf('-');
+      if (c.indexOf('FS-') === 0 || dash < 2 || dash > 5) return false;
+      for (var i = 0; i < dash; i++) { if (c.charAt(i) < 'A' || c.charAt(i) > 'Z') return false; }
+      return true;
+    }
+    // Words that make a number box something other than money: a percent, hours, an interest rate.
+    function fwNotMoneyWords(text) {
+      var w = String(text || '').toLowerCase().split(/[^a-z%]+/);
+      for (var i = 0; i < w.length; i++) {
+        if (w[i] === 'percent' || w[i] === 'percentage' || w[i] === 'pct' || w[i].indexOf('%') !== -1 || w[i] === 'hours') return true;
+        if (w[i] === 'rate' && (w[i - 1] === 'interest' || w[i - 1] === 'annual' || (w[i + 1] === 'of' && w[i + 2] === 'interest'))) return true;
+      }
+      return false;
+    }
+    function fwBoxNamed(name) {
+      var el = document.getElementById(name);
+      if (el) return el;
+      var named = document.getElementsByName(name);
+      return named && named.length ? named[0] : null;
+    }
+    // What the page says a box is for: its own label, and the question's words when it's the question's only box.
+    function fwBoxWords(el) {
+      var words = String(el.getAttribute('placeholder') || '') + ' ' + String(el.getAttribute('aria-label') || '');
+      var q = el.closest ? el.closest('.question-container') : null;
+      if (q && !el.classList.contains('address-input')) {
+        var t = q.querySelector('.question-text');
+        if (t) words += ' ' + t.textContent;
+      }
+      return words;
+    }
+    // Whether a posted box holds an amount of money: a box the page writes as money (it shows a "$"), a number box
+    // that takes cents for an amount, a total the page adds up or works out, or a copy of one of those.
+    function fwIsMoneyBox(name, page, depth) {
+      depth = depth || 0;
+      if (!name || depth > 4) return false;
+      if (Object.prototype.hasOwnProperty.call(page.money, name)) return page.money[name];
+      page.money[name] = false;
+      var yes = false;
+      var el = fwBoxNamed(name);
+      var rule = page.rules[name];
+      var link = page.links[name];
+      if (el && el.tagName === 'INPUT' && String(el.getAttribute('oninput') || '').indexOf('formatCurrencyInput') !== -1) yes = true;
+      else if (el && el.tagName === 'INPUT' && el.type === 'number') {
+        yes = String(el.getAttribute('step') || '') === '0.01' && !fwNotMoneyWords(fwBoxWords(el) + ' ' + name.split('_').join(' '));
+      } else if (rule) {
+        if (Array.isArray(rule.sumOf) || (rule.differenceOf && rule.differenceOf.from)) yes = true;
+        else if (rule.formula) {
+          var r = null;
+          try { r = (!rule.formula.plain && typeof fwFormulaResult === 'function') ? fwFormulaResult(rule) : null; } catch (e) { r = null; }
+          yes = !!(r && typeof r.value === 'number');
+        } else {
+          var copy = rule.joinFields || rule.joinWhenTicked || null;
+          var from = copy && Array.isArray(copy.fields) ? copy.fields : [];
+          yes = from.length === 1 && fwIsMoneyBox(from[0], page, depth + 1);
+        }
+      } else if (link) {
+        var sources = (link.fields || []).filter(function (f) { return f && f !== 'current_date'; });
+        yes = sources.length > 0 && (link.join == null || sources.length === 1)
+          && sources.every(function (f) { return fwIsMoneyBox(f, page, depth + 1); });
+      }
+      page.money[name] = yes;
+      return yes;
+    }
+    // A box the person types words into keeps what they typed, a "$" too: SC-108's "Change to" printed "4,850" for
+    // "$4,850" (R4 persona review). Only a box the page writes as money drops its "$" (the paper prints its own).
+    function fwTypedFreeText(name) {
+      var el = fwBoxNamed(name);
+      if (!el || el.readOnly || !el.closest || !el.closest('.question-container')) return false;
+      if (el.tagName === 'TEXTAREA') return true;
+      var type = String(el.getAttribute('type') || 'text').toLowerCase();
+      return el.tagName === 'INPUT' && (type === 'text' || type === 'search')
+        && String(el.getAttribute('oninput') || '').indexOf('formatCurrencyInput') === -1;
+    }
+    // The date beside a signature on a paper signed later in front of a notary, a judge or witnesses
+    // (fwSignedLater, from signed-later.js) is left blank to write in that day: every box the page fills from today
+    // on that paper, other than a length of time worked out from today (an age), and any box the entry names.
+    function fwSignedLaterBlanks(fd, code, page) {
+      var all = (typeof window !== 'undefined' && window.fwSignedLater) || null;
+      var entry = all && code ? all[code] : null;
+      var blank = [];
+      if (!entry) return blank;
+      var fromToday = (typeof fwDateDerivedIds === 'function') ? fwDateDerivedIds() : { current_date: true };
+      var named = Array.isArray(entry.fields) ? entry.fields : [];
+      page.keys.forEach(function (k) {
+        var rule = page.rules[k];
+        var elapsed = !!(rule && rule.timeBetween);
+        if (named.indexOf(k) !== -1 || (fromToday[k] === true && !elapsed)) { fd.delete(k); blank.push(k); }
+      });
+      return blank;
+    }
+    // A block's entries past the rows its paper prints go on a page the form draws (__attachment, MC-025): their
+    // amounts the same way, with a "$" in front, since that page has no "$" of its own beside them.
+    function fwPrintedAttachment(fd, page, done) {
+      var spec = null;
+      try { spec = fd.has('__attachment') ? JSON.parse(String(fd.get('__attachment'))) : null; } catch (e) { spec = null; }
+      if (!spec || !Array.isArray(spec.entries) || typeof attachmentPageList !== 'function' || typeof entryFieldId !== 'function') return;
+      // Only in a court packet: federal and FormStar papers keep their own style.
+      var forms = (typeof window !== 'undefined' && Array.isArray(window.__PROJECT_FORMS__)) ? window.__PROJECT_FORMS__ : [];
+      if (!forms.some(function (f) { return f && fwIsCourtForm(String(f.name || '').split(' ')[0].toUpperCase()); })) return;
+      var att = attachmentPageList().filter(function (a) { return a && a.name === spec.name; })[0];
+      if (!att || !Array.isArray(att.fields)) return;
+      var changed = false;
+      spec.entries.forEach(function (entry) {
+        (entry.values || []).forEach(function (v, i) {
+          var f = att.fields[i];
+          if (!f || !f.nodeId || !v || typeof v.value !== 'string' || !v.value) return;
+          var id = entryFieldId(f.nodeId, entry.number);
+          if (!fwIsMoneyBox(id, page, 0)) return;
+          var printed = fwAmountAsPrinted(v.value);
+          if (printed === v.value) return;
+          if (printed.charAt(0) === '-') printed = '-$' + printed.slice(1); else printed = '$' + printed;
+          if (printed === v.value) return;
+          done.money.push([id, v.value, printed]);
+          v.value = printed;
+          changed = true;
+        });
+      });
+      if (changed) fd.set('__attachment', JSON.stringify(spec));
+    }
+    // What one PDF's post carries, as its paper prints it. Called with the FormData just before it's posted; says
+    // what it changed (each amount as [box, as sent, as printed]) and the boxes it left blank.
+    function fwPrintedValues(fd, pdfName) {
+      var done = { form: '', money: [], blank: [] };
+      if (!fd || typeof fd.forEach !== 'function' || typeof fd.getAll !== 'function') return done;
+      var page = { keys: [], money: {}, rules: {}, links: {} };
+      var seen = {};
+      fd.forEach(function (v, k) { if (!seen[k]) { seen[k] = true; page.keys.push(k); } });
+      var rules = (typeof computedFields !== 'undefined' && Array.isArray(computedFields)) ? computedFields : [];
+      rules.forEach(function (r) { if (r && r.nameId && !page.rules[r.nameId]) page.rules[r.nameId] = r; });
+      var links = (typeof linkedFields !== 'undefined' && Array.isArray(linkedFields)) ? linkedFields : [];
+      links.forEach(function (l) { if (l && l.linkedFieldId && !page.links[l.linkedFieldId]) page.links[l.linkedFieldId] = l; });
+      done.form = fwFormOfPdf(pdfName);
+      done.blank = fwSignedLaterBlanks(fd, done.form, page);
+      fwPrintedAttachment(fd, page, done);
+      if (!fwIsCourtForm(done.form)) return done;
+      page.keys.forEach(function (k) {
+        if (k.indexOf('__') === 0 || done.blank.indexOf(k) !== -1 || !fwIsMoneyBox(k, page, 0)) return;
+        var was = fd.getAll(k);
+        var now = was.map(function (v) { return typeof v === 'string' ? fwAmountAsPrinted(v) : v; });
+        if (now.every(function (v, i) { return v === was[i]; })) return;
+        fd.delete(k);
+        now.forEach(function (v) { fd.append(k, v); });
+        done.money.push([k, was[0], now[0]]);
+      });
+      return done;
+    }
+    /* PRINTED-VALUES:END */
+
+    state.printed = fwPrintedValues;   // for the money gate (pipeline-money.js reads what a box would send)
+    var named = window.pdfValueForNamedField;
+    var plain = window.pdfValueForField;
+    var keepTyped = false;
+    if (typeof named === 'function' && typeof plain === 'function') {
+      window.pdfValueForField = function (value) {
+        if (keepTyped) return value == null ? '' : String(value);
+        return plain.apply(this, arguments);
+      };
+      window.pdfValueForNamedField = function (name) {
+        keepTyped = fwTypedFreeText(name);
+        try { return named.apply(this, arguments); } finally { keepTyped = false; }
+      };
+    }
+    var pageFetch = window.fetch;
+    if (typeof pageFetch !== 'function') return;
+    window.fetch = function (input, init) {
+      var self = this;
+      var args = arguments;
+      var url = null;
+      try { url = new URL(typeof input === 'string' ? input : (input && input.url) || '', location.href); } catch (err) { url = null; }
+      if (!url || url.origin !== location.origin || !/(^|\/)edit_pdf$/.test(url.pathname) || !init || !(init.body instanceof FormData)) {
+        return pageFetch.apply(self, args);
+      }
+      return listReady.then(function () {
+        try {
+          var done = fwPrintedValues(init.body, url.searchParams.get('pdf') || '');
+          if (state.posts.length < 200) state.posts.push(done);
+        } catch (err) { /* sent as it was */ }
+        return pageFetch.apply(self, args);
+      });
+    };
+  })();
+  /* PRINTED-VALUES-FIX:END */
+
   /* ---- Progress ------------------------------------------------------------------------ */
   var progress = document.createElement('div');
   progress.className = 'fs-progress';
@@ -228,6 +485,103 @@
   }
   if (document.readyState === 'complete') setTimeout(countyFromAccount, 300);
   else window.addEventListener('load', function () { setTimeout(countyFromAccount, 300); });
+
+  /* ---- The court's mailing address may stay empty ----------------------------------------------- */
+  // Most courthouses have no mailing address apart from their street address (84 of the 98 that hear
+  // evictions), so the court lookup leaves that box empty, and an empty box held Next: a tenant in
+  // Monterey or Los Angeles could not get past the court's address without typing something there
+  // (persona review, December 2, 2026). The generator marks it optional on pages built since
+  // (generate.js fwCourtLookupRuntime, mailingOptional); this does the same on pages built before.
+  // Tested by tools/tests/court-lookup.test.js.
+  (function courtMailingOptional() {
+    var lookups = (typeof courtLookups !== 'undefined' && Array.isArray(courtLookups)) ? courtLookups : [];
+    lookups.forEach(function (cfg) {
+      var m = cfg && cfg.mailing ? document.getElementById(cfg.mailing) : null;
+      if (!m || m.getAttribute('data-optional') === '1') return;
+      m.setAttribute('data-optional', '1');
+      if (m.placeholder && m.placeholder.indexOf('(optional)') === -1) m.placeholder += ' (optional)';
+    });
+  })();
+
+  /* ---- The courthouses: the site's current list, not the one the page was built with ------------- */
+  // An interview copies the courthouse list into its page when it is built (generate.js
+  // fwCourthousesFor), so a correction reached a page only when the interview was rebuilt. The list was
+  // checked again against every court's own site on December 2, 2026 (25 corrections, among them San
+  // Bernardino's restraining orders, Los Angeles and San Diego probate, and gun violence and elder
+  // abuse courthouses some counties had none for). A lookup for several kinds of case had also filled
+  // in the first kind's courthouse: Orange County elder abuse papers printed Lamoreaux (it is Costa
+  // Mesa), Sacramento small claims judgments the civil courthouse (it is Carol Miller).
+  // So the page loads the site's copy, /js/courthouses.js (tools/build-courthouses.js writes it with
+  // the tools copy), and puts it in place of its own, in the shape generate.js gives a page. The page's
+  // lookup reads its list each time a county is chosen, so changing the list's contents is enough. A page
+  // built before the fix still takes the first kind's default (that code is inside
+  // fwCourtLookupRuntime, out of reach), so for a lookup of several kinds its list keeps a default only
+  // where every kind has the same one, which is what the fixed generator does. Only a page whose lookup
+  // code is one of the two known versions is changed; any other is left as it is. A county already
+  // chosen when the list arrives is filled in again. Tested by tools/tests/courthouse-pages.test.js.
+  (function courthousesFromSite() {
+    var lookups = (typeof courtLookups !== 'undefined' && Array.isArray(courtLookups)) ? courtLookups : [];
+    if (!lookups.length) return;
+    var state = window.__fwCourthousesFromSite = { applied: false, reason: '' };
+    var table = (typeof fwCourthouses !== 'undefined' && fwCourthouses && typeof fwCourthouses === 'object') ? fwCourthouses : null;
+    var code = typeof fwCourtLookupRuntime === 'function' ? String(fwCourtLookupRuntime) : '';
+    var readsTable = code.indexOf("var data = (typeof fwCourthouses !== 'undefined' && fwCourthouses) ? fwCourthouses : {};") !== -1;
+    var firstKind = code.indexOf('want.some(function (t) { chosen = (c.defaults || {})[t] || null; return !!chosen; });') !== -1;
+    var allAgree = code.indexOf('var picks = want.map(function (t) { return (c.defaults || {})[t] || null; });') !== -1;
+    if (!table || !readsTable || firstKind === allAgree) { state.reason = 'not a court lookup this knows'; return; }
+    state.version = firstKind ? 'first-kind default (before December 2, 2026)' : 'defaults all kinds agree on';
+    var typesOf = function (l) { return Array.isArray(l && l.types) ? l.types : []; };
+    // The defaults rule is applied only where every lookup on the page asks for the same kinds (all do).
+    var sameKinds = lookups.every(function (l) { return typesOf(l).join() === typesOf(lookups[0]).join(); });
+    function forPage(all) {
+      var any = false;
+      var kinds = {};
+      lookups.forEach(function (l) {
+        if (!typesOf(l).length) any = true;
+        typesOf(l).forEach(function (x) { kinds[x] = true; });
+      });
+      var out = {};
+      Object.keys(all).sort().forEach(function (county) {
+        var c = all[county] || {};
+        var list = (c.courthouses || []).filter(function (h) {
+          return any || (h.caseTypes || []).some(function (x) { return kinds[x]; });
+        });
+        if (!list.length) list = (c.courthouses || []).slice();
+        list = list.map(function (h) {
+          return { name: h.name, street: h.street, city: h.city, zip: h.zip, mailing: h.mailing || '',
+            types: (h.caseTypes || []).filter(function (x) { return any || kinds[x]; }) };
+        });
+        var defaults = {};
+        Object.keys(c.defaults || {}).forEach(function (t) { if (any || kinds[t]) defaults[t] = c.defaults[t]; });
+        var several = typesOf(lookups[0]);
+        if (firstKind && sameKinds && several.length > 1) {
+          var agree = several.every(function (t) { return defaults[t] && defaults[t] === defaults[several[0]]; });
+          if (!agree) several.forEach(function (t) { delete defaults[t]; });
+        }
+        out[county] = { courthouses: list, defaults: defaults };
+      });
+      return out;
+    }
+    function apply() {
+      var all = window.fwCourthouseData;
+      var counties = all && typeof all === 'object' ? Object.keys(all) : [];
+      var whole = counties.length === 58 && counties.every(function (k) { return Array.isArray(all[k].courthouses) && all[k].courthouses.length; });
+      if (!whole) { state.reason = '/js/courthouses.js is not the list of 58 counties'; return; }
+      var fresh = forPage(all);
+      Object.keys(table).forEach(function (k) { delete table[k]; });
+      Object.keys(fresh).forEach(function (k) { table[k] = fresh[k]; });
+      state.applied = true;
+      lookups.forEach(function (cfg) {
+        var sel = cfg && document.getElementById(cfg.county);
+        if (sel && sel.getAttribute('data-fw-court-lookup') && String(sel.value || '').trim()) sel.dispatchEvent(new Event('change', { bubbles: true }));
+      });
+    }
+    var s = document.createElement('script');
+    s.src = '/js/courthouses.js';
+    s.onload = function () { try { apply(); } catch (e) { state.reason = 'not applied: ' + e.message; } };
+    s.onerror = function () { state.reason = '/js/courthouses.js did not load'; };
+    document.head.appendChild(s);
+  })();
 
   /* ---- A document the filer adds: a PDF, or photos of its pages ------------------------------- */
   // The generator's upload takes PDFs only, and most people have a photo of the paper on their phone.
@@ -663,6 +1017,62 @@
     sel.selectedIndex = 0;
   });
 
+  /* ---- Developer tools: a developer's only --------------------------------------------- */
+  // Every interview carries the generator's developer tools: the debug menu (a search of every input, Fill
+  // maximum path, View and Export flowchart, Clear All), and, since the published pages are built in its test
+  // mode, a right-click "Edit question" menu, a double-click that answers a question with test values (and
+  // copies its details to the clipboard), and "prompt" typed outside a box. All of it reached the public
+  // (independent review, December 1, 2026). Now a visitor who isn't a developer has none of it:
+  //   - the debug menu is taken out of the page; it stays in memory with its buttons wired, and goes back in the
+  //     moment the page learns the visitor is a developer (or a check calls showDebugMenu itself);
+  //   - the generator's test mode (isTestDeployment) answers no, which turns off the right-click menus, the
+  //     double-click fill, "prompt" and the saved "Edit question" words;
+  //   - the test keys below (Ctrl+<, Ctrl+., Ctrl+Shift for the menu) do nothing, and Ctrl+Shift with another
+  //     key (Ctrl+Shift+Z, redo) goes to the browser instead of opening the menu;
+  //   - Download Payload, on the finish screen, is removed for everyone: it posts to /api/test-payload, which only
+  //     the tools server has, so on the website it could only fail.
+  // A developer is a signed-in approver: js/approvals.js remembers one in this browser once the server says so,
+  // and js/site.js marks the page html.fs-developer. Page functions called directly (fillMaximumPath,
+  // showThankYouMessage, showDebugMenu), as the automated checks call them, work for everyone: only a visitor's
+  // own keys and clicks are turned away. Tested by tools/tests/test-keys.test.js and tools/tests/content-audit.js.
+  var root = document.documentElement;
+  function isDeveloper() { return root.classList.contains('fs-developer'); }
+  var payload = document.getElementById('downloadPayloadBtn');
+  if (payload) {
+    var gap = payload.nextSibling;   // the generator puts two <br> after each finish button
+    for (var nb = 0; nb < 2 && gap && gap.nodeName === 'BR'; nb++) { var after = gap.nextSibling; gap.remove(); gap = after; }
+    payload.remove();
+  }
+  // A page generated before December 2, 2026 has the menu in the page from the start; a newer one keeps it in a
+  // template and puts it in the page when it is first opened (tools/FormWiz GUI/generate.js, fwMountDebugMenu), and
+  // asks window.__fwDevTools whether this visitor gets the keys and the test mode.
+  window.__fwDevTools = isDeveloper;
+  var devMenu = document.getElementById('debugMenu');
+  var devMenuHome = devMenu && devMenu.parentNode;
+  function adoptMenu() { if (!devMenu) { devMenu = document.getElementById('debugMenu'); devMenuHome = devMenu && devMenu.parentNode; } }
+  var pageHideMenu = typeof window.hideDebugMenu === 'function' ? window.hideDebugMenu : null;
+  var pageShowMenu = typeof window.showDebugMenu === 'function' ? window.showDebugMenu : null;
+  function menuOpen() { try { return typeof debugMenuVisible !== 'undefined' && debugMenuVisible === true; } catch (err) { return false; } }
+  function devMenuIn() { if (devMenu && !devMenu.isConnected && devMenuHome) devMenuHome.appendChild(devMenu); }
+  function devMenuOut() {
+    if (!devMenu || !devMenu.isConnected) return;
+    if (menuOpen() && pageHideMenu) { try { pageHideMenu(); } catch (err) { /* already shut */ } }
+    devMenu.remove();
+  }
+  function devToolsFollow() { if (isDeveloper()) devMenuIn(); else devMenuOut(); }
+  devToolsFollow();
+  // Only the page's class is watched, and this never changes it, so it can't call itself.
+  if (window.MutationObserver) new MutationObserver(devToolsFollow).observe(root, { attributes: true, attributeFilter: ['class'] });
+  if (pageShowMenu) window.showDebugMenu = function () { devMenuIn(); var r = pageShowMenu.apply(this, arguments); adoptMenu(); return r; };
+  // The page's own hideDebugMenu sets the menu's style, so it needs the menu in the page: a check that calls it
+  // while the menu is out (pipeline-nav-audit.js does, after each fill) got "Cannot read properties of null
+  // (reading 'style')" and failed the gate (December 2, 2026). Put it back for the call, then out again.
+  if (pageHideMenu) window.hideDebugMenu = function () { devMenuIn(); var r = pageHideMenu.apply(this, arguments); adoptMenu(); if (!isDeveloper()) devMenuOut(); return r; };
+  if (typeof window.isTestDeployment === 'function') {
+    var pageTestMode = window.isTestDeployment;
+    window.isTestDeployment = function () { return isDeveloper() && pageTestMode.apply(this, arguments); };
+  }
+
   /* ---- Ctrl+< fills what is on screen, for testing ------------------------------------ */
   // The owner's test shortcut (not shown anywhere; Ctrl+` until November 29, 2026, when the owner asked
   // for Ctrl+<, typed Ctrl+Shift+comma on a US keyboard): every question visible right now that has no
@@ -781,12 +1191,19 @@
   // The page's debug menu opens on any key pressed while Ctrl (or command) and Shift are down, Shift
   // itself included, so on the way to < it opened before the < was pressed. These run first (on window,
   // capturing): Ctrl+< is the test fill and nothing else on the page sees it; Ctrl+Shift on its own
-  // opens the debug menu when it is let go, if no other key came between. Tested by
-  // tools/tests/test-keys.test.js.
+  // opens the debug menu when it is let go, if no other key came between. For anyone but a developer
+  // ("Developer tools", above) none of it: the page's own menu listener never hears Ctrl+Shift (it opened
+  // the menu and blocked the browser's Ctrl+Shift shortcuts, redo among them), and the browser gets the
+  // keys. Tested by tools/tests/test-keys.test.js.
   function isFillStepKey(e) { return e.ctrlKey && !e.altKey && !e.metaKey && (e.key === '<' || (e.code === 'Comma' && e.shiftKey)); }
   function isModifier(e) { return e.key === 'Shift' || e.key === 'Control' || e.key === 'Meta'; }
   var menuOnRelease = false;
   window.addEventListener('keydown', function (e) {
+    if (!isDeveloper()) {
+      menuOnRelease = false;
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey) e.stopImmediatePropagation();
+      return;
+    }
     if (isModifier(e)) {
       if ((e.ctrlKey || e.metaKey) && e.shiftKey) { menuOnRelease = true; e.stopImmediatePropagation(); }
       return;
@@ -801,7 +1218,7 @@
     });
   }, true);
   window.addEventListener('keyup', function (e) {
-    if (!menuOnRelease || !isModifier(e)) return;
+    if (!menuOnRelease || !isModifier(e) || !isDeveloper()) return;
     menuOnRelease = false;
     var open = false;
     try { open = typeof debugMenuVisible !== 'undefined' && debugMenuVisible; } catch (err) { open = false; }
@@ -814,22 +1231,29 @@
   // Ctrl+. answers every step of the interview at once, the most complicated way it can be
   // filled - the path recorded for this form and checked on its PDFs (tools/pipeline-max-path.js),
   // the same one the debug menu's "Fill maximum path" puts back. The filer stays on the step they
-  // were on, and every step Next leads to is already answered.
+  // were on, and every step Next leads to is already answered. A developer's only ("Developer tools").
+  // The fill itself is also a page function, FormStarTestKeys.fillWhole(), for checks that run signed out
+  // (tools/tests/finish-download.test.js): what Ctrl+. does, test files included.
   var wholeFillBusy = false;
-  document.addEventListener('keydown', function (e) {
-    if (!e.ctrlKey || e.altKey || e.metaKey || !(e.code === 'Period' || e.key === '.')) return;
-    e.preventDefault();
-    if (wholeFillBusy) return;
-    if (typeof window.fillMaximumPath !== 'function') { toast('Test fill: this page has no whole-interview fill'); return; }
+  function fillWhole() {
+    if (wholeFillBusy) return Promise.resolve(null);
+    if (typeof window.fillMaximumPath !== 'function') { toast('Test fill: this page has no whole-interview fill'); return Promise.resolve(null); }
     wholeFillBusy = true;
     toast('Test fill: answering the whole interview…');
-    Promise.resolve()
+    return Promise.resolve()
       .then(function () { return window.fillMaximumPath({ markers: true }); })
       .then(function (n) {
-        if (typeof n !== 'number') { toast('Test fill: the whole-interview fill failed'); return; }
-        return attachTestFiles(false).then(function (f) { toast('Test fill: whole interview, ' + n + ' answers' + filesNote(f)); });
-      }, function () { toast('Test fill: the whole-interview fill failed'); })
-      .then(function () { wholeFillBusy = false; });
+        if (typeof n !== 'number') { toast('Test fill: the whole-interview fill failed'); return null; }
+        return attachTestFiles(false).then(function (f) { toast('Test fill: whole interview, ' + n + ' answers' + filesNote(f)); return n; });
+      }, function () { toast('Test fill: the whole-interview fill failed'); return null; })
+      .then(function (n) { wholeFillBusy = false; return n; });
+  }
+  window.FormStarTestKeys = { fillWhole: fillWhole };
+  document.addEventListener('keydown', function (e) {
+    if (!e.ctrlKey || e.altKey || e.metaKey || !(e.code === 'Period' || e.key === '.')) return;
+    if (!isDeveloper()) return;
+    e.preventDefault();
+    fillWhole();
   });
 
   /* ---- The preview list names each form, not its file ------------------------------- */
@@ -902,6 +1326,260 @@
   // download nobody asked for (audit, November 30, 2026). Preview my forms has its own window.
   var hiddenPreview = document.getElementById('pdfPreview');
   if (hiddenPreview && hiddenPreview.querySelector('#pdfFrame')) hiddenPreview.remove();
+
+  /* ---- A block's entries when its count changes or its question closes ------------------ */
+  /* BLOCK-ENTRIES-FIX:START (tests/shrink-blocks.test.js --without-fix cuts from here to the END line) */
+  // A block is a "how many" question with one entry of boxes each (ch100_other_protected: the other
+  // people to protect). Changing its count built every entry anew, empty, and part of what an entry
+  // holds lives outside it: a choice's hidden PDF box (ch100_other_protected_3_gender_male), lines
+  // worked out from those (ch100_other_protected_3_gender, "M"). None of that was taken back: 12 people
+  // lowered to 2 printed "M" on CH-100 and CLETS-001 rows with no name, closing the question before the
+  // block cleared only the entries on screen, and the 2 kept lost what was typed while their hidden
+  // boxes still printed (December 2, 2026). Pages built since do this themselves (generate.js
+  // fwClearRemovedEntries); for every page published before, it is done here, the same way: the entries
+  // a person keeps keep what they held; whatever is named for an entry past the count (every entry,
+  // once the block's question closes) is emptied, except another question's own answer on screen, and
+  // what is worked out from answers is worked out again; and the same sweep before anything is posted.
+  // Tested by tests/shrink-blocks.test.js.
+  tidyBlockEntries();
+  function tidyBlockEntries() {
+    var w = window;
+    if (typeof w.showTextboxLabels !== 'function' || typeof w.fwSetAsideClosedAnswers !== 'function') return;
+    // Each of the page's own functions is taken over only when it does not do this itself. A page built since
+    // does it all; one built while the fix went into generate.js (December 2, 2026, 00:50-01:00) has some
+    // parts and not others - notices-and-claims-in-a-probate-estate has the functions and never calls them.
+    function lacks(fn, word) { try { return typeof fn === 'function' && String(fn).indexOf(word) === -1; } catch (e) { return true; } }
+    function busy() { return !!(w.__MAX_FILL_IN_PROGRESS__ || w.isInitialAutofill || w.__fwReplayingAnswers); }
+    function personMoving() { return !busy() && !!(w.__fwUserEditing || w.__fwPersonSettle); }
+    function questionOf(qid) { return document.getElementById('question-container-' + qid); }
+    // Entry n's names start with a stem and n, then "_" or nothing: what comes before {n} in each field's
+    // name (or the name and "_"), and the count's own name and "_".
+    function stemsOf(qid) {
+      var stems = [];
+      var add = function (s) { if (s && stems.indexOf(s) === -1) stems.push(s); };
+      var q = questionOf(qid);
+      var names = (typeof questionNameIds !== 'undefined' && questionNameIds) || {};
+      var sel = (q && q.querySelector('select[data-question-id="' + qid + '"]')) || document.getElementById(names[qid] || ('answer' + qid));
+      if (sel && sel.id) add(sel.id + '_');
+      var located = false;
+      ((w.unifiedFieldsMap && w.unifiedFieldsMap[qid]) || []).forEach(function (f) {
+        if (!f) return;
+        [f.nodeId].concat((f.options || []).map(function (o) { return o && o.nodeId; })).forEach(function (id) {
+          id = String(id || '');
+          if (id) add(id.indexOf('{n}') !== -1 ? id.split('{n}')[0] : id + '_');
+        });
+        if (f.type === 'location' || ['Street', 'City', 'State', 'Zip'].indexOf(f.label) !== -1) located = true;
+      });
+      if (located && sel && sel.id) add(sel.id + '_address_');
+      return stems;
+    }
+    function entryOf(name, stems) {
+      name = String(name || '');
+      for (var i = 0; name && i < stems.length; i++) {
+        if (name.indexOf(stems[i]) !== 0) continue;
+        var m = /^(\d+)(_|$)/.exec(name.slice(stems[i].length));
+        if (m) return Number(m[1]);
+      }
+      return 0;
+    }
+    function built(qid) {
+      var box = document.getElementById('labelContainer' + qid);
+      return box ? Array.prototype.filter.call(box.children, function (c) { return c.classList && c.classList.contains('entry-container'); }).length : 0;
+    }
+    function blocks(includeClosed) {
+      var out = [];
+      document.querySelectorAll('.question-container[data-question-type="numberedDropdown"]').forEach(function (q) {
+        var closed = q.classList.contains('hidden');
+        if (closed && !includeClosed) return;
+        var qid = q.getAttribute('data-question-id') || String(q.id || '').replace('question-container-', '');
+        out.push({ qid: qid, shown: closed ? 0 : built(qid) });
+      });
+      return out;
+    }
+    function empty(el, keep) {
+      var t = String(el.type || '').toLowerCase();
+      if (t === 'checkbox' || t === 'radio') {
+        if (!el.checked) return false;
+        if (keep) keep(el, 'checked', true);
+        el.checked = false;
+        return true;
+      }
+      if (el.tagName === 'SELECT') {
+        var blank = el.querySelector('option[value=""]');
+        if (!blank || el.value === '') return false;
+        if (keep) keep(el, 'value', el.value);
+        blank.selected = true;
+        return true;
+      }
+      if (el.value === '') return false;
+      if (keep) keep(el, 'value', el.value);
+      el.value = '';
+      return true;
+    }
+    // Everything named for an entry past "shown", wherever it is, except another question's own answer on
+    // screen. list: [{ qid, shown }]; keep(el, what, value) as the page's fwEmptyQuestion takes it.
+    function sweep(list, keep) {
+      var todo = [];
+      list.forEach(function (b) { var s = stemsOf(b.qid); if (s.length) todo.push({ q: questionOf(b.qid), stems: s, shown: Math.max(0, Number(b.shown) || 0) }); });
+      if (!todo.length) return 0;
+      var emptied = 0;
+      var all = document.querySelectorAll('input, select, textarea');
+      for (var i = 0; i < all.length; i++) {
+        var el = all[i];
+        var t = String(el.type || '').toLowerCase();
+        if (t === 'button' || t === 'submit' || t === 'reset' || t === 'image' || t === 'file' || el.hasAttribute('data-protected')) continue;
+        for (var b = 0; b < todo.length; b++) {
+          var n = entryOf(el.id, todo[b].stems) || entryOf(el.name, todo[b].stems);
+          if (!n) continue;
+          if (n > todo[b].shown) {
+            var holder = el.closest('.question-container');
+            if (!(holder && holder !== todo[b].q && !holder.classList.contains('hidden')) && empty(el, keep)) emptied++;
+          }
+          break;
+        }
+      }
+      return emptied;
+    }
+    // A single choice ticks its hidden PDF box only while it is chosen; one still ticked beside a choice on
+    // screen not chosen (an entry the page built anew, empty, then a draft that kept the box) is unticked.
+    function radiosAgree(list, keep) {
+      var unticked = 0;
+      list.forEach(function (b) {
+        var box = document.getElementById('labelContainer' + b.qid);
+        if (!box) return;
+        box.querySelectorAll('input[type="radio"]').forEach(function (r) {
+          if (r.checked || !/_radio$/.test(r.id)) return;
+          var mirror = document.getElementById(r.id.slice(0, -6));
+          if (!mirror || mirror === r || mirror.type !== 'checkbox' || !mirror.checked || box.contains(mirror)) return;
+          if (keep) keep(mirror, 'checked', true);
+          mirror.checked = false;
+          unticked++;
+        });
+      });
+      return unticked;
+    }
+    function refresh() {
+      try {
+        if (typeof w.fwRefreshDerivedFields === 'function') w.fwRefreshDerivedFields();
+        else if (typeof w.applyComputedFields === 'function') w.applyComputedFields();
+      } catch (e) { /* the sweep after it still runs */ }
+    }
+    function clearPast(qid, shown) {
+      var n = sweep([{ qid: qid, shown: shown }]) + radiosAgree([{ qid: qid }]);
+      if (n) { refresh(); n += sweep([{ qid: qid, shown: shown }]); }
+      return n;
+    }
+    // What the entries on screen hold, by id; then put back into the entries built anew, quietly, and the
+    // events each box's own handlers make the rest from (a choice's hidden PDF box, a date's caption).
+    function held(qid) {
+      var box = document.getElementById('labelContainer' + qid);
+      if (!box) return null;
+      var h = {};
+      box.querySelectorAll('input, select, textarea').forEach(function (el) {
+        var t = String(el.type || '').toLowerCase();
+        if (el.id && t !== 'button' && t !== 'submit' && t !== 'reset' && t !== 'image' && t !== 'file') h[el.id] = { el: el, value: el.value, checked: !!el.checked };
+      });
+      return h;
+    }
+    function putBack(h) {
+      var done = {}, put = 0;
+      for (var round = 0; round < 2; round++) {
+        var moved = [];
+        Object.keys(h).forEach(function (id) {
+          if (done[id]) return;
+          var was = h[id], el = document.getElementById(id);
+          if (!el || el === was.el) return;
+          done[id] = true;
+          var t = String(el.type || '').toLowerCase();
+          if (t === 'checkbox' || t === 'radio') { if (el.checked === was.checked) return; el.checked = was.checked; }
+          else { if (el.value === was.value) return; el.value = was.value; }
+          moved.push(el);
+        });
+        if (!moved.length) break;
+        put += moved.length;
+        moved.forEach(function (el) {
+          try {
+            var t = String(el.type || '').toLowerCase();
+            if (t !== 'checkbox' && t !== 'radio' && el.tagName !== 'SELECT') el.dispatchEvent(new Event('input', { bubbles: true }));
+            el.dispatchEvent(new Event('change', { bubbles: true }));
+          } catch (e) { /* one box's handler must not stop the rest */ }
+        });
+      }
+      // A dropdown's answer box (dropdownMirror), which a fill or a restore makes beside it: made again.
+      if (typeof w.createHiddenCheckbox === 'function') {
+        Object.keys(h).forEach(function (id) {
+          var was = h[id];
+          if (!was.checked || was.el.type !== 'checkbox' || document.getElementById(id)) return;
+          var wrap = was.el.closest('[id^="dropdowntext_"]');
+          var base = wrap ? wrap.id.slice(13) : '';
+          var sel = base ? document.getElementById(base) : null;
+          if (!sel || sel.tagName !== 'SELECT' || !sel.value) return;
+          try { w.createHiddenCheckbox(id, was.el.name || id, base); put++; } catch (e) {}
+        });
+      }
+      if (put && typeof w.fwSyncDateFields === 'function') { try { w.fwSyncDateFields(); } catch (e) {} }
+      return put;
+    }
+
+    // A person changes the count: the entries kept keep what they held; the ones gone leave nothing.
+    var pageShow = w.showTextboxLabels;
+    if (lacks(pageShow, 'fwPutEntriesBack')) w.showTextboxLabels = function (questionId) {
+      var qid = String(questionId);
+      var h = personMoving() ? held(qid) : null;
+      var result = pageShow.apply(this, arguments);
+      try {
+        if (h) putBack(h);
+        if (personMoving()) clearPast(qid, built(qid));
+      } catch (e) { /* the page's own work is done; tidying never undoes it */ }
+      return result;
+    };
+    // A block whose question closes: the page empties the entries on screen; the rest goes too.
+    var pageReset = w.resetNumberedDropdownFields;
+    if (lacks(pageReset, 'fwClearRemovedEntries')) {
+      w.resetNumberedDropdownFields = function (questionId) {
+        var result = pageReset.apply(this, arguments);
+        try { if (!busy()) clearPast(String(questionId), 0); } catch (e) {}
+        return result;
+      };
+    }
+    var pageEmpty = w.fwEmptyQuestion;
+    if (lacks(pageEmpty, 'fwSweepBlockEntries')) {
+      w.fwEmptyQuestion = function (q, keep) {
+        var emptied = pageEmpty.apply(this, arguments);
+        try {
+          if (q && q.getAttribute && q.getAttribute('data-question-type') === 'numberedDropdown') {
+            emptied += sweep([{ qid: q.getAttribute('data-question-id') || String(q.id || '').replace('question-container-', ''), shown: 0 }], keep);
+          }
+        } catch (e) {}
+        return emptied;
+      };
+    }
+    // Before anything is posted (Download, Preview, My Forms): nothing named for an entry past a block's
+    // count, for good; then nothing worked out for one either, set aside and put back after the posts.
+    var pageSetAside = w.fwSetAsideClosedAnswers;
+    if (lacks(pageSetAside, 'fwBlockRadiosAgree')) w.fwSetAsideClosedAnswers = function (onlySetAside) {
+      var pagePutBack = pageSetAside.apply(this, arguments);
+      var mine = [];
+      if (!busy()) {
+        try {
+          var keepIt = function (el, what, value) { mine.push({ el: el, what: what, value: value }); };
+          sweep(blocks(false), onlySetAside ? keepIt : null);
+          radiosAgree(blocks(false), onlySetAside ? keepIt : null);
+          refresh();
+          sweep(blocks(true), keepIt);
+        } catch (e) { /* put back below whatever was set aside */ }
+      }
+      var done = false;
+      return function () {
+        if (done) return;
+        done = true;
+        for (var i = mine.length - 1; i >= 0; i--) { try { mine[i].el[mine[i].what] = mine[i].value; } catch (e) {} }
+        if (typeof pagePutBack === 'function') pagePutBack();
+        if (mine.length) refresh();
+      };
+    };
+  }
+  /* BLOCK-ENTRIES-FIX:END */
 
   /* ---- What happens to the answers ----------------------------------------------------- */
   var note = document.createElement('p');

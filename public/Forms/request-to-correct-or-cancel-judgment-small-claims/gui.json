@@ -240,15 +240,6 @@
             "Yuba"
           ],
           "labels": [],
-          "linking": {
-            "enabled": false,
-            "targetId": ""
-          },
-          "image": {
-            "url": "",
-            "width": 0,
-            "height": 0
-          },
           "nameId": "court_name",
           "placeholder": ""
         },
@@ -508,8 +499,10 @@
           },
           "pdfLogic": {
             "enabled": false,
-            "conditions": [],
-            "pdfs": []
+            "pdfName": "",
+            "pdfDisplayName": "",
+            "stripePriceId": "",
+            "conditions": []
           },
           "alertLogic": {
             "enabled": false,
@@ -573,9 +566,6 @@
             "width": 0,
             "height": 0
           },
-          "placeholder": "",
-          "nodeId": "court_location",
-          "amounts": [],
           "allFieldsInOrder": [
             {
               "type": "label",
@@ -627,7 +617,9 @@
               "nameId": "court_zip_code",
               "placeholder": "court_zip_code"
             }
-          ]
+          ],
+          "amounts": [],
+          "nodeId": "court_location"
         },
         {
           "questionId": 22,
@@ -936,8 +928,8 @@
           "placeholder": ""
         },
         {
-          "questionId": 4,
-          "text": "Are you a plaintiff or a defendant in this case?",
+          "questionId": 24,
+          "text": "Did the clerk mail the judgment notice (form SC-130) 30 days ago or less?",
           "type": "dropdown",
           "logic": {
             "enabled": true,
@@ -949,6 +941,119 @@
               {
                 "prevQuestion": "3",
                 "prevAnswer": "I went to the trial"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "Yes, 30 days ago or less",
+                "type": "checkbox",
+                "nodeId": "correct_in_time_yes",
+                "textboxText": ""
+              },
+              {
+                "trigger": "No, more than 30 days ago",
+                "type": "checkbox",
+                "nodeId": "correct_in_time_no",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "24",
+                "prevAnswer": "No, more than 30 days ago",
+                "message": "A Request to Correct or Cancel Judgment must be filed no later than 30 days after the clerk mailed the Notice of Entry of Judgment (form SC-108). That time has passed. Ask your county's free small claims advisor what you can still do."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "This request must be filed no later than 30 days after the clerk mailed the notice (form SC-108). The mailing date is on the clerk's certificate of mailing."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "Yes, 30 days ago or less",
+            "No, more than 30 days ago"
+          ],
+          "labels": [],
+          "nameId": "correct_in_time",
+          "placeholder": ""
+        },
+        {
+          "questionId": 4,
+          "text": "Are you a plaintiff or a defendant in this case?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "24",
+                "prevAnswer": "Yes, 30 days ago or less"
+              },
+              {
+                "prevQuestion": "24",
+                "prevAnswer": "No, more than 30 days ago"
               }
             ]
           },
@@ -2767,7 +2872,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 4,
-  "questionCounter": 24,
+  "questionCounter": 25,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Request to Correct or Cancel Judgment (Small Claims)",
@@ -3071,6 +3176,8 @@
             "case_name": "case_name Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Av[end]",
             "correct_trial": "I went to the trial",
             "correct_trial_dropdown": "I went to the trial",
+            "correct_in_time": "Yes, 30 days ago or less",
+            "correct_in_time_dropdown": "Yes, 30 days ago or less",
             "correct_requester_side": "A plaintiff",
             "correct_requester_side_dropdown": "A plaintiff",
             "correct_requester_name": "correct_requester_name Maria Elena Rod[end]",
@@ -3119,6 +3226,7 @@
             "correct_trial_went": true,
             "correct_requester_plaintiff": true,
             "correct_ask_correct": true,
+            "correct_in_time_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -3135,6 +3243,7 @@
             "question-container-22",
             "question-container-23",
             "question-container-3",
+            "question-container-24",
             "question-container-4",
             "question-container-6",
             "question-container-10",
@@ -3144,7 +3253,7 @@
             "question-container-19"
           ],
           "markers": true,
-          "logic": "7774:1y1ckct"
+          "logic": "8047:znye5n"
         },
         "minimum": {
           "values": {
@@ -3164,6 +3273,8 @@
             "case_name": "case_name",
             "correct_trial": "I went to the trial",
             "correct_trial_dropdown": "I went to the trial",
+            "correct_in_time": "Yes, 30 days ago or less",
+            "correct_in_time_dropdown": "Yes, 30 days ago or less",
             "correct_requester_side": "A plaintiff",
             "correct_requester_side_dropdown": "A plaintiff",
             "correct_requester_name": "correct_requester_name",
@@ -3185,6 +3296,7 @@
             "correct_trial_went": true,
             "correct_requester_plaintiff": true,
             "correct_ask_cancel": true,
+            "correct_in_time_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -3201,6 +3313,7 @@
             "question-container-22",
             "question-container-23",
             "question-container-3",
+            "question-container-24",
             "question-container-4",
             "question-container-6",
             "question-container-10",
@@ -3208,9 +3321,9 @@
             "question-container-17"
           ],
           "markers": true,
-          "logic": "7774:1y1ckct"
+          "logic": "8047:znye5n"
         },
-        "bakedAt": "2026-11-26T05:21:45.706Z"
+        "bakedAt": "2026-12-02T09:48:39.874Z"
       },
       "section": {
         "maximum": {
@@ -3231,6 +3344,8 @@
             "case_name": "case_name Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Av[end]",
             "correct_trial": "I went to the trial",
             "correct_trial_dropdown": "I went to the trial",
+            "correct_in_time": "Yes, 30 days ago or less",
+            "correct_in_time_dropdown": "Yes, 30 days ago or less",
             "correct_requester_side": "A plaintiff",
             "correct_requester_side_dropdown": "A plaintiff",
             "correct_requester_name": "correct_requester_name Maria Elena Rod[end]",
@@ -3279,6 +3394,7 @@
             "correct_trial_went": true,
             "correct_requester_plaintiff": true,
             "correct_ask_correct": true,
+            "correct_in_time_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -3295,6 +3411,7 @@
             "question-container-22",
             "question-container-23",
             "question-container-3",
+            "question-container-24",
             "question-container-4",
             "question-container-6",
             "question-container-10",
@@ -3304,7 +3421,7 @@
             "question-container-19"
           ],
           "markers": true,
-          "logic": "7771:1a4sg3w"
+          "logic": "8044:1mc1q16"
         },
         "minimum": {
           "values": {
@@ -3324,6 +3441,8 @@
             "case_name": "case_name",
             "correct_trial": "I went to the trial",
             "correct_trial_dropdown": "I went to the trial",
+            "correct_in_time": "Yes, 30 days ago or less",
+            "correct_in_time_dropdown": "Yes, 30 days ago or less",
             "correct_requester_side": "A plaintiff",
             "correct_requester_side_dropdown": "A plaintiff",
             "correct_requester_name": "correct_requester_name",
@@ -3345,6 +3464,7 @@
             "correct_trial_went": true,
             "correct_requester_plaintiff": true,
             "correct_ask_cancel": true,
+            "correct_in_time_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -3361,6 +3481,7 @@
             "question-container-22",
             "question-container-23",
             "question-container-3",
+            "question-container-24",
             "question-container-4",
             "question-container-6",
             "question-container-10",
@@ -3368,11 +3489,11 @@
             "question-container-17"
           ],
           "markers": true,
-          "logic": "7771:1a4sg3w"
+          "logic": "8044:1mc1q16"
         },
-        "bakedAt": "2026-11-26T05:21:59.768Z"
+        "bakedAt": "2026-12-02T09:48:54.172Z"
       }
     },
-    "bakedAt": "2026-11-26T05:21:59.768Z"
+    "bakedAt": "2026-12-02T09:48:54.172Z"
   }
 }

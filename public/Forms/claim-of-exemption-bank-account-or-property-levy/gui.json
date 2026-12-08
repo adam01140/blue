@@ -1709,7 +1709,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "The judgment debtor is the person the judgment is against. Item 3 of the claim is for someone else whose property was taken."
+            "text": "The judgment debtor is the person the court says owes the money. If that isn't you, item 3 of the claim gives the debtor's name and address. Only the debtor, their spouse or registered domestic partner (for property you own together), or someone acting for the debtor can make this claim."
           },
           "infoBox": {
             "enabled": false,
@@ -1752,6 +1752,122 @@
           "placeholder": ""
         },
         {
+          "questionId": 63,
+          "text": "How are you connected to the judgment debtor?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "14",
+                "prevAnswer": "No"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "I'm their spouse or registered domestic partner, and the property is community property",
+                "type": "checkbox",
+                "nodeId": "ej160_claimant_role_spouse",
+                "textboxText": ""
+              },
+              {
+                "trigger": "I'm acting for them, for example as their guardian, conservator or agent",
+                "type": "checkbox",
+                "nodeId": "ej160_claimant_role_agent",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Neither: the property is mine, and I don't owe the judgment",
+                "type": "checkbox",
+                "nodeId": "ej160_claimant_role_owner",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "63",
+                "prevAnswer": "Neither: the property is mine, and I don't owe the judgment",
+                "message": "A claim of exemption is only for the person who owes the judgment, their spouse or registered domestic partner (for property they own together), or someone acting for the debtor (Code of Civil Procedure section 703.020). If the levying officer took property that belongs to you, the paper for that is a third-party claim of ownership, made to the levying officer (Code of Civil Procedure section 720.110). FormStar doesn't prepare it. The levying officer or your court's self-help center can tell you how."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Code of Civil Procedure section 703.020 says who may claim an exemption: the judgment debtor, someone acting for them, or their spouse or registered domestic partner when the property is community property (property you own together as a couple)."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "I'm their spouse or registered domestic partner, and the property is community property",
+            "I'm acting for them, for example as their guardian, conservator or agent",
+            "Neither: the property is mine, and I don't owe the judgment"
+          ],
+          "labels": [],
+          "nameId": "ej160_claimant_role",
+          "placeholder": ""
+        },
+        {
           "questionId": 15,
           "text": "What are the name and last known address of the judgment debtor?",
           "type": "multipleTextboxes",
@@ -1759,8 +1875,16 @@
             "enabled": true,
             "conditions": [
               {
-                "prevQuestion": "14",
-                "prevAnswer": "No"
+                "prevQuestion": "63",
+                "prevAnswer": "I'm their spouse or registered domestic partner, and the property is community property"
+              },
+              {
+                "prevQuestion": "63",
+                "prevAnswer": "I'm acting for them, for example as their guardian, conservator or agent"
+              },
+              {
+                "prevQuestion": "63",
+                "prevAnswer": "Neither: the property is mine, and I don't owe the judgment"
               }
             ]
           },
@@ -1925,8 +2049,16 @@
                 "prevAnswer": "Yes"
               },
               {
-                "prevQuestion": "14",
-                "prevAnswer": "No"
+                "prevQuestion": "63",
+                "prevAnswer": "I'm their spouse or registered domestic partner, and the property is community property"
+              },
+              {
+                "prevQuestion": "63",
+                "prevAnswer": "I'm acting for them, for example as their guardian, conservator or agent"
+              },
+              {
+                "prevQuestion": "63",
+                "prevAnswer": "Neither: the property is mine, and I don't owe the judgment"
               }
             ]
           },
@@ -7906,7 +8038,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "Item 5, including car payments and other installment payments: the creditor, what it is for (for example car loan), the monthly payment, the balance, and the name of the person who owes it. The monthly payments add up to item 4j. Enter 0 if none."
+            "text": "Item 5, including car payments and other installment payments: the creditor, what it is for, the monthly payment, the balance, and the name of the person who owes it. The box for what it is for is small, so use a word or two, for example car loan or card. The monthly payments add up to item 4j. Enter 0 if none."
           },
           "infoBox": {
             "enabled": false,
@@ -8647,7 +8779,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 9,
-  "questionCounter": 63,
+  "questionCounter": 64,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Claim of Exemption (Bank Account or Property Levy)",
@@ -10119,6 +10251,8 @@
             "ej160_other_zip_code": "90210",
             "ej160_is_debtor": "No",
             "ej160_is_debtor_dropdown": "No",
+            "ej160_claimant_role": "I'm acting for them, for example as their guardian, conservator or agent",
+            "ej160_claimant_role_dropdown": "I'm acting for them, for example as their guardian, conservator or agent",
             "ej160_debtor_address": "ej160_debtor_street, ej160_debtor_city, WY 90210",
             "ej160_debtor_name": "ej160_debtor_name",
             "ej160_debtor_street": "ej160_debtor_street",
@@ -10602,6 +10736,7 @@
             "ej165_has_other_facts_yes": true,
             "ej165_ewo_in_effect_yes": true,
             "ej165_assignment_in_effect_yes": true,
+            "ej160_claimant_role_agent": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -10624,6 +10759,7 @@
             "question-container-12",
             "question-container-13",
             "question-container-14",
+            "question-container-63",
             "question-container-15",
             "question-container-16",
             "question-container-17",
@@ -10674,7 +10810,7 @@
             "question-container-62"
           ],
           "markers": true,
-          "logic": "19268:1qwdvhq"
+          "logic": "20201:hj1htr"
         },
         "minimum": {
           "values": {
@@ -10714,6 +10850,8 @@
             "ej160_other_zip_code": "90210",
             "ej160_is_debtor": "No",
             "ej160_is_debtor_dropdown": "No",
+            "ej160_claimant_role": "I'm acting for them, for example as their guardian, conservator or agent",
+            "ej160_claimant_role_dropdown": "I'm acting for them, for example as their guardian, conservator or agent",
             "ej160_debtor_address": "ej160_debtor_street, ej160_debtor_city, IL 90210",
             "ej160_debtor_name": "ej160_debtor_name",
             "ej160_debtor_street": "ej160_debtor_street",
@@ -10767,6 +10905,7 @@
             "ej160_support_claim_no": true,
             "ej160_has_automatic_no": true,
             "ej160_item9_no": true,
+            "ej160_claimant_role_agent": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -10789,6 +10928,7 @@
             "question-container-12",
             "question-container-13",
             "question-container-14",
+            "question-container-63",
             "question-container-15",
             "question-container-16",
             "question-container-17",
@@ -10800,9 +10940,9 @@
             "question-container-39"
           ],
           "markers": true,
-          "logic": "19268:1qwdvhq"
+          "logic": "20201:hj1htr"
         },
-        "bakedAt": "2026-11-26T04:17:11.146Z"
+        "bakedAt": "2026-12-02T08:31:50.746Z"
       },
       "section": {
         "maximum": {
@@ -10849,6 +10989,8 @@
             "ej160_other_zip_code": "90210",
             "ej160_is_debtor": "No",
             "ej160_is_debtor_dropdown": "No",
+            "ej160_claimant_role": "I'm acting for them, for example as their guardian, conservator or agent",
+            "ej160_claimant_role_dropdown": "I'm acting for them, for example as their guardian, conservator or agent",
             "ej160_debtor_address": "ej160_debtor_street, ej160_debtor_city, WY 90210",
             "ej160_debtor_name": "ej160_debtor_name",
             "ej160_debtor_street": "ej160_debtor_street",
@@ -11332,6 +11474,7 @@
             "ej165_has_other_facts_yes": true,
             "ej165_ewo_in_effect_yes": true,
             "ej165_assignment_in_effect_yes": true,
+            "ej160_claimant_role_agent": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -11354,6 +11497,7 @@
             "question-container-12",
             "question-container-13",
             "question-container-14",
+            "question-container-63",
             "question-container-15",
             "question-container-16",
             "question-container-17",
@@ -11404,7 +11548,7 @@
             "question-container-62"
           ],
           "markers": true,
-          "logic": "19264:z2uksi"
+          "logic": "20197:15nhedv"
         },
         "minimum": {
           "values": {
@@ -11444,6 +11588,8 @@
             "ej160_other_zip_code": "90210",
             "ej160_is_debtor": "No",
             "ej160_is_debtor_dropdown": "No",
+            "ej160_claimant_role": "I'm acting for them, for example as their guardian, conservator or agent",
+            "ej160_claimant_role_dropdown": "I'm acting for them, for example as their guardian, conservator or agent",
             "ej160_debtor_address": "ej160_debtor_street, ej160_debtor_city, IL 90210",
             "ej160_debtor_name": "ej160_debtor_name",
             "ej160_debtor_street": "ej160_debtor_street",
@@ -11497,6 +11643,7 @@
             "ej160_support_claim_no": true,
             "ej160_has_automatic_no": true,
             "ej160_item9_no": true,
+            "ej160_claimant_role_agent": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -11519,6 +11666,7 @@
             "question-container-12",
             "question-container-13",
             "question-container-14",
+            "question-container-63",
             "question-container-15",
             "question-container-16",
             "question-container-17",
@@ -11530,11 +11678,11 @@
             "question-container-39"
           ],
           "markers": true,
-          "logic": "19264:z2uksi"
+          "logic": "20197:15nhedv"
         },
-        "bakedAt": "2026-11-26T04:17:27.238Z"
+        "bakedAt": "2026-12-02T08:32:07.354Z"
       }
     },
-    "bakedAt": "2026-11-26T04:17:27.238Z"
+    "bakedAt": "2026-12-02T08:32:07.355Z"
   }
 }

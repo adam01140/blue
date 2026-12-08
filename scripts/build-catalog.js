@@ -18,10 +18,14 @@
  *                                  request, December 1, 2026). Rules: scripts/check-guides.js.
  *   data/checklists.json           each interview's filing checklist (the same guides), by folder, for the
  *                                  finish screen and "Your Filing Checklist.pdf" (js/my-documents.js)
+ *                                  with where its forms go ("finish": the line under "Your forms are ready")
+ *                                  and who to ask for help ("referral"), from the guide's "destination" and
+ *                                  "referral" and data/destinations.json (scripts/destination-rules.js)
  *
  * then runs sync-layout.js so every page has the new header and footer.
  *
  *   node scripts/build-catalog.js
+ *   node scripts/build-catalog.js --skip-forms   the same, but the sync leaves the interviews (public/Forms/) as they are
  *
  * To add a form: add it to its category in catalog.json (status "soon" until it's ready). To make it
  * startable: publish the interview to public/Forms/<FORM>/, add Firestore forms/<id> (admin console),
@@ -43,6 +47,10 @@ const choosers = JSON.parse(fs.readFileSync(path.join(PUBLIC, 'data', 'choosers.
 const GUIDES_DIR = path.join(PUBLIC, 'data', 'guides');
 const guides = {};
 if (fs.existsSync(GUIDES_DIR)) fs.readdirSync(GUIDES_DIR).filter((f) => f.endsWith('.json')).forEach((f) => { guides[f.replace(/\.json$/, '')] = JSON.parse(fs.readFileSync(path.join(GUIDES_DIR, f), 'utf8')); });
+// Where each interview's forms go and who to ask for help (data/destinations.json, the kinds each guide names):
+// data/checklists.json gets each interview's finish line and referral, below.
+const rules = require('./destination-rules');
+const DESTINATIONS = rules.load(PUBLIC);
 const introHref = (form) => `/Pages/start-${form.id}.html`;
 const shown = (cat) => cat.forms.filter((f) => !f.shownIn);
 
@@ -318,7 +326,20 @@ function formCard(form, cat) {
 }
 
 /* ---- Category pages -------------------------------------------------------------------------- */
-const SELF_HELP = 'FormStar can’t tell you which form to use or what to write. For free help deciding, visit the <a href="https://selfhelp.courts.ca.gov/" target="_blank" rel="noopener">California Courts Self-Help Guide</a> or your court’s self-help center.';
+// Who to ask for help, as each card's guide says ("referral", data/destinations.json; scripts/destination-rules.js):
+// a court's self-help center helps with court cases only, so the living trust, the USCIS forms and the job forms name
+// their own (independent review, December 1, 2026). A category page names the one its cards share (or their group's),
+// and the courts' otherwise.
+const SELF_HELP_LEAD = 'FormStar can’t tell you which form to use or what to write. ';
+function selfHelp(cat) {
+  const refs = shown(cat).filter((f) => f.status === 'live' && f.url && guides[f.id]).map((f) => DESTINATIONS.referral[guides[f.id].referral]).filter(Boolean);
+  const kinds = [...new Set(refs)];
+  const groups = [...new Set(refs.map((r) => r.group || 'court'))];
+  const html = kinds.length === 1 ? kinds[0].html
+    : groups.length === 1 && DESTINATIONS.groups && DESTINATIONS.groups[groups[0]] ? DESTINATIONS.groups[groups[0]].html
+    : DESTINATIONS.referral.court.html;
+  return SELF_HELP_LEAD + html;
+}
 // Safety pages (domestic violence): a button that leaves the site at once, on the category page and on
 // its cards that ask first.
 const QUICK_EXIT = `
@@ -333,7 +354,7 @@ function categoryPage(cat) {
     : shown(cat).length
       ? `<ul class="fs-form-grid">\n${shown(cat).map((f) => formCard(f, cat)).join('\n')}\n</ul>`
       : `<div class="fs-empty"><p><strong>These forms are on the way.</strong></p><p>In the meantime, see the forms you can start today.</p><a class="fs-btn fs-mt-4" href="/Pages/forms.html">Browse forms</a></div>`;
-  const notes = [cat.safety ? null : cat.note, SELF_HELP].filter(Boolean).map((n) => `<div class="fs-notice fs-mt-4">${icon('i-info')}<div>${n}</div></div>`).join('\n');
+  const notes = [cat.safety ? null : cat.note, selfHelp(cat)].filter(Boolean).map((n) => `<div class="fs-notice fs-mt-4">${icon('i-info')}<div>${n}</div></div>`).join('\n');
   // Safety pages (domestic violence): a quick-exit button leaves the site at once. The "Your safety comes first"
   // notice with its call buttons was taken off at the owner's request (December 1, 2026).
   const safetyNote = '';
@@ -450,6 +471,16 @@ for (const cat of cats) {
   if (problems.length) throw new Error('data/choosers.json breaks the rule for cards that ask first:\n  ' + problems.join('\n  '));
 }
 const SELF_HELP_SHORT = 'For free help deciding, visit the <a href="https://selfhelp.courts.ca.gov/" target="_blank" rel="noopener">California Courts Self-Help Guide</a> or your court’s self-help center.';
+// A source's name on the intro page, each form number kept on one line ("Form G-1055" split as "G-" / "1055" on a
+// phone, December 2, 2026), one-letter USCIS numbers (I-765, G-1055, N-400) too.
+const sourceName = (t) => esc(t).replace(/\b([A-Z]{1,6}-\d[A-Z0-9]*(?:-[A-Z0-9]+)*(?:\([A-Z0-9-]+\))?)/g, '<span class="fs-nowrap">$1</span>');
+// A card's own: its intro page and the page that asks first (selfHelp, above).
+function helpFor(card) {
+  const g = guides[card.id] || {};
+  const folders = (card.chooser ? membersOf(card) : [card]).map(folderOf).filter(Boolean);
+  const court = !folders.length || folders.some((f) => rules.finishFor(DESTINATIONS, g, f, (g.checklists || {})[f]).court);
+  return rules.referralFor(DESTINATIONS, g, { court }).html;
+}
 function chooserPage(id, ch) {
   const card = allForms.find((f) => f.id === ch.card);
   const cat = cats.find((c) => c.forms.includes(card));
@@ -489,7 +520,7 @@ function chooserPage(id, ch) {
         }
         results.push(`<section class="fs-ask__step fs-ask__result" data-step="${go}" aria-labelledby="ask-${go}-h" hidden>
 ${inner}
-<p class="fs-help fs-ask__selfhelp">${SELF_HELP_SHORT}</p>
+<p class="fs-help fs-ask__selfhelp">${helpFor(card)}</p>
 </section>`);
       }
       return `<button class="fs-choice fs-ask__answer" type="button" data-go="${esc(go)}"><span class="fs-ask__text"><span class="fs-ask__label">${esc(a.label)}</span>${a.detail ? `<span class="fs-ask__detail">${esc(a.detail)}</span>` : ''}</span>${icon('i-arrow', 'fs-ask__go')}</button>`;
@@ -499,7 +530,7 @@ ${inner}
 <div class="fs-ask__answers">
 ${answers}
 </div>
-<details class="fs-ask__unsure"><summary>I’m not sure</summary><div><p>${esc(st.notSure)}</p><p>${SELF_HELP_SHORT}</p></div></details>
+<details class="fs-ask__unsure"><summary>I’m not sure</summary><div><p>${esc(st.notSure)}</p><p>${helpFor(card)}</p></div></details>
 <div class="fs-ask__nav">${sid === ch.first ? leave : back('Back')}</div>
 </section>`;
   });
@@ -620,7 +651,7 @@ ${not ? `            <section aria-labelledby="intro-not" class="fs-intro__not">
             <a class="fs-btn fs-intro__go" href="${esc(card.url)}">Ready ${icon('i-arrow')}</a>
           </div>
         </div>
-        <p class="fs-intro__sources">Based on ${i.sources.map((x) => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>`).join(', ')}. ${SELF_HELP_SHORT}</p>
+        <p class="fs-intro__sources">Based on ${i.sources.map((x) => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${sourceName(x.name)}</a>`).join(', ')}. ${helpFor(card)}</p>
       </div>
     </section>
     </main>${cat.safety ? QUICK_EXIT : ''}
@@ -694,7 +725,7 @@ function introPage2(card, cat, g) {
             <a class="fs-btn fs-intro__go" href="${esc(card.url)}">Ready ${icon('i-arrow')}</a>
           </div>
         </div>
-        <p class="fs-intro__sources">Based on ${i.sources.map((x) => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>`).join(', ')}. ${SELF_HELP_SHORT}</p>
+        <p class="fs-intro__sources">Based on ${i.sources.map((x) => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${sourceName(x.name)}</a>`).join(', ')}. ${helpFor(card)}</p>
       </div>
     </section>
     </main>${cat.safety ? QUICK_EXIT : ''}
@@ -785,7 +816,7 @@ ${i.sections.map((x) => `        <section class="fs-card fs-intro3__sec" id="${e
             <a class="fs-btn fs-intro__go" href="${esc(card.url)}">Ready ${icon('i-arrow')}</a>
           </div>
         </section>
-        <p class="fs-intro__sources">Based on ${i.sources.map((x) => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>`).join(', ')}. ${SELF_HELP_SHORT}</p>
+        <p class="fs-intro__sources">Based on ${i.sources.map((x) => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${sourceName(x.name)}</a>`).join(', ')}. ${helpFor(card)}</p>
       </div>
     </section>
     </main>${cat.safety ? QUICK_EXIT : ''}
@@ -873,7 +904,7 @@ ${[sec('what', blocks(i.what)), sec('why', blocks(i.why)), sec('fit', fit), sec(
           <a class="fs-btn fs-btn--secondary fs-intro__back" href="${pageHref(cat)}" data-leave>${icon('i-arrow', 'fs-intro__backicon')}Back</a>
           <a class="fs-btn fs-intro__go" href="${esc(card.url)}">Ready ${icon('i-arrow')}</a>
         </div></div>
-        <p class="fs-intro__sources">Based on ${i.sources.map((x) => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}</a>`).join(', ')}. ${SELF_HELP_SHORT}</p>
+        <p class="fs-intro__sources">Based on ${i.sources.map((x) => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${sourceName(x.name)}</a>`).join(', ')}. ${helpFor(card)}</p>
       </div>
     </section>
     </main>${cat.safety ? QUICK_EXIT : ''}
@@ -900,7 +931,12 @@ cats.forEach((cat) => shown(cat).filter((f) => f.status === 'live' && f.url && g
     const f = (card.chooser ? membersOf(card) : [card]).find((m) => folderOf(m) === folder) || card;
     // The packet's form numbers, to tell which a person's finished packet has (a step's "if": anyForms).
     const codes = ((packets[folder] || {}).forms || []).map((x) => x.code);
-    checklistIndex[folder] = { card: card.id, code: f.code, title: f.title, codes, steps };
+    // Where its forms go (the line under "Your forms are ready", which scripts/sync-layout.js writes into the page)
+    // and who to ask for help (the footer of "Your Filing Checklist.pdf", js/my-documents.js).
+    const finish = rules.finishFor(DESTINATIONS, g, folder, steps);
+    const referral = rules.referralFor(DESTINATIONS, g, finish);
+    checklistIndex[folder] = { card: card.id, code: f.code, title: f.title, codes, steps,
+      finish: { kind: finish.kind, line: finish.line, court: finish.court }, referral: { kind: referral.kind, text: referral.text } };
   });
 }));
 {
@@ -940,4 +976,5 @@ edit('Pages/forms.html', (t) => replaceBlock(replaceBlock(replaceBlock(t, 'filte
   .replace(/(<!-- \/fs:scripts -->)(?![\s\S]*packet-details\.js)/, `$1\n    ${PACKET_SCRIPT}`));
 
 /* ---- Then copy the header and footer into every page ---------------------------------------- */
-execFileSync(process.execPath, [path.join(__dirname, 'sync-layout.js')], { stdio: 'inherit' });
+// --skip-forms: every page but the interviews (public/Forms/), for a build while interviews are being republished.
+execFileSync(process.execPath, [path.join(__dirname, 'sync-layout.js')].concat(process.argv.includes('--skip-forms') ? ['--skip-forms'] : []), { stdio: 'inherit' });

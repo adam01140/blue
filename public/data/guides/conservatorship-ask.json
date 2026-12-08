@@ -1,5 +1,7 @@
 {
   "card": "conservatorship-ask",
+  "destination": "court",
+  "referral": "court",
   "intro": {
     "format": 4,
     "title": "Ask for a conservator for an adult",
@@ -67,8 +69,8 @@
         "text": "Each person asking to serve fills in a confidential screening form and signs that they got the conservators' handbook."
       },
       {
-        "name": "The capacity declaration (GC-335, GC-335A)",
-        "text": "For the adult's doctor or another qualified professional to fill in about what the adult can and can't do."
+        "name": "Doctor's declarations (GC-335, GC-335A, GC-325)",
+        "text": "For the adult's doctor or another professional: what the adult can and can't do, and GC-325 if the adult can't come to the hearing for a medical reason."
       },
       {
         "name": "Special orders for dementia (GC-313)",
@@ -87,8 +89,12 @@
         "text": "If you ask for a temporary conservator while the case goes on. The court may hear that sooner."
       },
       {
-        "name": "Fee waiver request (FW-001-GC)",
-        "text": "If you ask for one. It's based on the adult's income, not yours."
+        "name": "Fee waiver (FW-001-GC, FW-003-GC)",
+        "text": "If you ask for one: the request, based on the adult's income, not yours, and the court's order with its top filled in."
+      },
+      {
+        "name": "After you are appointed (GC-341)",
+        "text": "The Notice of Conservatee's Rights, which you mail with the order within 30 days."
       }
     ],
     "papersNote": "Which forms you get depends on whether it's a new case or a successor, and on your answers. Extra pages (MC-025) come when needed.",
@@ -249,21 +255,10 @@
   "checklists": {
     "conservatorship-of-an-adult": [
       {
-        "text": "Read every page. Check names, addresses, and the powers you are asking for."
+        "text": "Read every page. Check names, addresses, and the powers you are asking for. Sign the petition (GC-310) and the confidential supplemental information (GC-312). File GC-312 with the petition, but don't staple them together; GC-312 is kept private. The forms you sign are dated today. If you sign on a later day, cross out the date and write the day you sign. Each person asking to be conservator also fills in and signs their own confidential screening form (GC-314) and the duties form (GC-348). Read the Handbook for Conservators the duties form talks about. If you were nominated in writing (petition item 3c(1)), put a copy of that paper right after the petition, unless you added it here."
       },
       {
-        "text": "Sign the petition (GC-310). Each person asking to be conservator also fills in and signs their own confidential screening form (GC-314) and the duties form (GC-348). Read the Handbook for Conservators the duties form talks about."
-      },
-      {
-        "text": "Check the confidential supplemental information (GC-312). File it with the petition, but don't staple it to the petition; it is kept private.",
-        "if": {
-          "anyForms": [
-            "GC-312"
-          ]
-        }
-      },
-      {
-        "text": "Have the adult's doctor or another qualified professional fill in and sign the capacity declaration (GC-335 and its attachment, GC-335A). File it before the hearing.",
+        "text": "Have the adult's doctor or another qualified professional fill in and sign the capacity declaration (GC-335 and its attachment, GC-335A). Your petition says when it will be filed: with the petition, or before the hearing. File it then.",
         "if": {
           "anyForms": [
             "GC-335"
@@ -271,7 +266,15 @@
         }
       },
       {
-        "text": "You asked for a temporary conservator (GC-111). The court may hear that sooner, with less notice. Ask the probate clerk how and when to give notice of the temporary hearing.",
+        "text": "The adult can't come to the hearing because of a medical condition. Have their doctor or another medical practitioner fill in and sign the Confidential Declaration on Medical Ability to Attend Hearing (GC-325). Its top is filled in. File it with the capacity declaration (GC-335).",
+        "if": {
+          "anyForms": [
+            "GC-325"
+          ]
+        }
+      },
+      {
+        "text": "You asked for a temporary conservator (GC-111). The court may hear that sooner. Unless the judge orders otherwise, do this at least 5 court days before that hearing. An adult who is not you hands the notice of the temporary hearing (GC-020) and the temporary petition to the adult. Mail or hand the same papers to the relatives listed in the petition.",
         "if": {
           "anyForms": [
             "GC-111"
@@ -279,7 +282,7 @@
         }
       },
       {
-        "text": "Sign the fee waiver request (FW-001-GC) and file it with your papers. Make one copy. It is based on the adult's income, not yours.",
+        "text": "Sign the fee waiver request (FW-001-GC). File it with the Order on Court Fee Waiver (FW-003-GC); its top is filled in for the court. Make one copy of each. It is based on the adult's income, not yours.",
         "if": {
           "anyForms": [
             "FW-001-GC"
@@ -304,18 +307,24 @@
         "text": "Have an adult who is not you mail the notice of hearing (GC-020) and the petition to the relatives listed in the petition. Do it at least 15 days before the hearing. For a limited conservatorship, also mail them to the regional center at least 30 days before. File all signed proofs of service at least 5 days before the hearing."
       },
       {
-        "text": "Expect a call from the court investigator. They talk with you and the adult and write a report for the judge. The adult should come to the hearing unless a doctor says they can't."
+        "text": "Your petition says the adult gets veterans benefits, or is a patient of a state hospital or developmental center. Then the notice of hearing (GC-020) and the petition must also be mailed at least 15 days before the hearing. For veterans benefits, mail them to the U.S. Department of Veterans Affairs office for the court's area. For a state hospital or developmental center, mail them to the Director of State Hospitals or the Director of Developmental Services. List each one on the proof of mailing.",
+        "if": {
+          "ticked": [
+            "gc310_4a_is",
+            "gc310_4b_is"
+          ]
+        }
       },
       {
-        "text": "Go to the hearing with copies of everything you filed and your proofs of service. If the judge appoints you, sign your Letters (GC-350) and get certified copies. Follow your duties: for example, file an inventory within 90 days and your first accounting after one year."
+        "text": "Expect a call from the court investigator. They talk with you and the adult and write a report for the judge. The adult should come to the hearing unless a doctor says they can't. Go to the hearing with copies of everything you filed and your proofs of service. If the judge appoints you, sign your Letters (GC-350) and get certified copies. Follow your duties: for example, file an inventory within 90 days and your first accounting after one year."
+      },
+      {
+        "text": "Within 30 days after the judge signs the order (GC-340), mail a copy of it with the Notice of Conservatee's Rights (GC-341) to the adult and everyone on its page 3. On page 3, fill in the conservatee's lawyer (if they have one), the date the order was filed, and when and where you mailed it. Then sign it and file it."
       }
     ],
     "become-the-next-conservator": [
       {
-        "text": "Read every page. Check names, the case number, and why the last conservator stopped serving."
-      },
-      {
-        "text": "Sign the petition (GC-310). Each person asking to be conservator also fills in and signs their own confidential screening form (GC-314) and the duties form (GC-348). Read the Handbook for Conservators the duties form talks about."
+        "text": "Read every page. Check names, the case number, and why the last conservator stopped serving. Sign the petition (GC-310). The forms you sign are dated today. If you sign on a later day, cross out the date and write the day you sign. Each person asking to be conservator also fills in and signs their own confidential screening form (GC-314) and the duties form (GC-348). Read the Handbook for Conservators the duties form talks about. If you were nominated in writing (petition item 3c(1)), put a copy of that paper right after the petition, unless you added it here."
       },
       {
         "text": "Have the conservatee's doctor or another qualified professional fill in and sign the capacity declaration (GC-335 and its attachment, GC-335A). File it before the hearing.",
@@ -326,7 +335,7 @@
         }
       },
       {
-        "text": "You asked for a temporary conservator (GC-111). The court may hear that sooner, with less notice. Ask the probate clerk how and when to give notice of the temporary hearing.",
+        "text": "You asked for a temporary conservator (GC-111). The court may hear that sooner. Unless the judge orders otherwise, do this at least 5 court days before that hearing. An adult who is not you hands the notice of the temporary hearing (GC-020) and the temporary petition to the conservatee. Mail or hand the same papers to the people the petition lists for notice.",
         "if": {
           "anyForms": [
             "GC-111"
@@ -334,7 +343,15 @@
         }
       },
       {
-        "text": "Sign the fee waiver request (FW-001-GC) and file it with your papers. Make one copy. It is based on the conservatee's income, not yours.",
+        "text": "The conservatee can't come to the temporary conservatorship hearing because of a medical condition. Have their doctor or another medical practitioner fill in and sign the Confidential Declaration on Medical Ability to Attend Hearing (GC-325). Its top is filled in.",
+        "if": {
+          "anyForms": [
+            "GC-325"
+          ]
+        }
+      },
+      {
+        "text": "Sign the fee waiver request (FW-001-GC). File it with the Order on Court Fee Waiver (FW-003-GC); its top is filled in for the court. Make one copy of each. It is based on the conservatee's income, not yours.",
         "if": {
           "anyForms": [
             "FW-001-GC"
@@ -342,18 +359,19 @@
         }
       },
       {
-        "text": "Put each extra page (MC-025) right after the form it goes with.",
-        "if": {
-          "anyForms": [
-            "MC-025"
-          ]
-        }
-      },
-      {
-        "text": "File the original and copies with the probate clerk, in the same case. Ask the clerk about the filing fee and the court investigator's fee. The clerk gives you a hearing date."
+        "text": "File the original and copies with the probate clerk, in the same case. Put any extra page (MC-025) right after the form it goes with. Ask the clerk about the filing fee and the court investigator's fee. The clerk gives you a hearing date."
       },
       {
         "text": "Have an adult who is not you mail the notice of hearing (GC-020) and the petition to everyone the petition lists for notice. Do it at least 15 days before the hearing. Ask the clerk or self-help center if anyone else must get notice in your case."
+      },
+      {
+        "text": "Your petition says the conservatee gets veterans benefits, or is a patient of a state hospital or developmental center. Then the notice of hearing (GC-020) and the petition must also be mailed at least 15 days before the hearing. For veterans benefits, mail them to the U.S. Department of Veterans Affairs office for the court's area. For a state hospital or developmental center, mail them to the Director of State Hospitals or the Director of Developmental Services. List each one on the proof of mailing.",
+        "if": {
+          "ticked": [
+            "gc310s_4a_is",
+            "gc310s_4b_is"
+          ]
+        }
       },
       {
         "text": "If someone must get the notice in person, the adult who hands it over fills in and signs the proof of personal service (GC-020(P)). File every signed proof of service with the notice before the hearing.",
@@ -373,6 +391,9 @@
       },
       {
         "text": "Go to the hearing. If the judge appoints you, sign your Letters (GC-350) and get certified copies. Follow your duties: for example, tell the court about a move within 30 days, and for money, file an inventory within 90 days."
+      },
+      {
+        "text": "Within 30 days after the judge signs the order (GC-340), mail a copy of it with the Notice of Conservatee's Rights (GC-341) to the conservatee and everyone on its page 3. On page 3, fill in the conservatee's lawyer (if they have one), the date the order was filed, and when and where you mailed it. Then sign it and file it."
       }
     ]
   }

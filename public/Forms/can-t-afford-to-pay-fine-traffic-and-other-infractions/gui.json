@@ -5,12 +5,157 @@
       "sectionName": "Your Court and Case",
       "questions": [
         {
-          "questionId": 1,
-          "text": "Which county is the court in?",
+          "questionId": 39,
+          "text": "What is the fine for?",
           "type": "dropdown",
           "logic": {
             "enabled": false,
             "conditions": []
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "A traffic ticket or another infraction",
+                "type": "checkbox",
+                "nodeId": "tr320_kind_infraction",
+                "textboxText": ""
+              },
+              {
+                "trigger": "A misdemeanor",
+                "type": "checkbox",
+                "nodeId": "tr320_kind_misdemeanor",
+                "textboxText": ""
+              },
+              {
+                "trigger": "A parking ticket",
+                "type": "checkbox",
+                "nodeId": "tr320_kind_parking",
+                "textboxText": ""
+              },
+              {
+                "trigger": "A 'fix-it' ticket I want dismissed or lowered by showing I fixed the problem",
+                "type": "checkbox",
+                "nodeId": "tr320_kind_fixit",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "39",
+                "prevAnswer": "A misdemeanor",
+                "message": "This form is not for misdemeanors (form TR-320). Ask the court's clerk or self-help center how to ask for help paying a misdemeanor fine."
+              },
+              {
+                "prevQuestion": "39",
+                "prevAnswer": "A parking ticket",
+                "message": "This form is not for parking tickets (form TR-320). Read your parking ticket to find out what you can do. Parking tickets are handled by the city or agency that gave them."
+              },
+              {
+                "prevQuestion": "39",
+                "prevAnswer": "A 'fix-it' ticket I want dismissed or lowered by showing I fixed the problem",
+                "message": "Don't use this form to get a 'fix-it' ticket dismissed or lowered with proof of correction (form TR-320). Follow the steps on your ticket for showing proof of correction, or ask the court's clerk."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "This form is for traffic tickets, like speeding, and other infractions, like fishing without a license or drinking in public (form TR-320)."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "A traffic ticket or another infraction",
+            "A misdemeanor",
+            "A parking ticket",
+            "A 'fix-it' ticket I want dismissed or lowered by showing I fixed the problem"
+          ],
+          "labels": [],
+          "nameId": "tr320_fine_kind",
+          "placeholder": ""
+        },
+        {
+          "questionId": 1,
+          "text": "Which county is the court in?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "39",
+                "prevAnswer": "A traffic ticket or another infraction"
+              },
+              {
+                "prevQuestion": "39",
+                "prevAnswer": "A misdemeanor"
+              },
+              {
+                "prevQuestion": "39",
+                "prevAnswer": "A parking ticket"
+              },
+              {
+                "prevQuestion": "39",
+                "prevAnswer": "A 'fix-it' ticket I want dismissed or lowered by showing I fixed the problem"
+              }
+            ]
           },
           "jump": {
             "enabled": false,
@@ -47,7 +192,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "Use this form to ask the court for a lower fine, a payment plan, more time to pay, and/or community service because you can't afford to pay your fine. Use one form for each fine. The court is the one listed on your ticket: write The form already prints \"Superior Court of California, County of\"."
+            "text": "Use this form to ask the court for a lower fine, a payment plan, more time to pay, or community service because you can't afford to pay your fine. Use one form for each fine. Choose the county of the court listed on your ticket. The form already prints \"Superior Court of California, County of\"."
           },
           "infoBox": {
             "enabled": false,
@@ -142,15 +287,6 @@
             "Yuba"
           ],
           "labels": [],
-          "linking": {
-            "enabled": false,
-            "targetId": ""
-          },
-          "image": {
-            "url": "",
-            "width": 0,
-            "height": 0
-          },
           "nameId": "tr320_court_county",
           "placeholder": ""
         },
@@ -410,8 +546,10 @@
           },
           "pdfLogic": {
             "enabled": false,
-            "conditions": [],
-            "pdfs": []
+            "pdfName": "",
+            "pdfDisplayName": "",
+            "stripePriceId": "",
+            "conditions": []
           },
           "alertLogic": {
             "enabled": false,
@@ -475,9 +613,6 @@
             "width": 0,
             "height": 0
           },
-          "placeholder": "",
-          "nodeId": "tr320_court_location",
-          "amounts": [],
           "allFieldsInOrder": [
             {
               "type": "label",
@@ -529,7 +664,9 @@
               "nameId": "tr320_court_zip_code",
               "placeholder": "tr320_court_zip_code"
             }
-          ]
+          ],
+          "amounts": [],
+          "nodeId": "tr320_court_location"
         },
         {
           "questionId": 3,
@@ -4805,7 +4942,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 7,
-  "questionCounter": 39,
+  "questionCounter": 40,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Can't Afford to Pay Fine: Traffic and Other Infractions",
@@ -4958,6 +5095,8 @@
       "question": {
         "maximum": {
           "values": {
+            "tr320_fine_kind": "A traffic ticket or another infraction",
+            "tr320_fine_kind_dropdown": "A traffic ticket or another infraction",
             "tr320_court_county": "Yuba",
             "tr320_court_county_yuba": true,
             "tr320_court_county_dropdown": "Yuba",
@@ -5070,6 +5209,7 @@
             "tr320_has_other_information_yes": true,
             "tr320_case_decided_no": true,
             "tr320_plea_guilty": true,
+            "tr320_kind_infraction": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -5080,6 +5220,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-39",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -5119,10 +5260,12 @@
             "question-container-38"
           ],
           "markers": true,
-          "logic": "12639:1sg65di"
+          "logic": "13172:bfwqp5"
         },
         "minimum": {
           "values": {
+            "tr320_fine_kind": "A traffic ticket or another infraction",
+            "tr320_fine_kind_dropdown": "A traffic ticket or another infraction",
             "tr320_court_county": "Del Norte",
             "tr320_court_county_del_norte": true,
             "tr320_court_county_dropdown": "Del Norte",
@@ -5192,6 +5335,7 @@
             "tr320_has_other_information_no": true,
             "tr320_case_decided_no": true,
             "tr320_plea_no_contest": true,
+            "tr320_kind_infraction": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -5202,6 +5346,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-39",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -5226,13 +5371,15 @@
             "question-container-38"
           ],
           "markers": true,
-          "logic": "12639:1sg65di"
+          "logic": "13172:bfwqp5"
         },
-        "bakedAt": "2026-11-26T06:16:19.010Z"
+        "bakedAt": "2026-12-02T11:29:48.479Z"
       },
       "section": {
         "maximum": {
           "values": {
+            "tr320_fine_kind": "A traffic ticket or another infraction",
+            "tr320_fine_kind_dropdown": "A traffic ticket or another infraction",
             "tr320_court_county": "Yuba",
             "tr320_court_county_yuba": true,
             "tr320_court_county_dropdown": "Yuba",
@@ -5345,6 +5492,7 @@
             "tr320_has_other_information_yes": true,
             "tr320_case_decided_no": true,
             "tr320_plea_guilty": true,
+            "tr320_kind_infraction": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -5355,6 +5503,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-39",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -5394,10 +5543,12 @@
             "question-container-38"
           ],
           "markers": true,
-          "logic": "12637:xynfvk"
+          "logic": "13169:gam808"
         },
         "minimum": {
           "values": {
+            "tr320_fine_kind": "A traffic ticket or another infraction",
+            "tr320_fine_kind_dropdown": "A traffic ticket or another infraction",
             "tr320_court_county": "Del Norte",
             "tr320_court_county_del_norte": true,
             "tr320_court_county_dropdown": "Del Norte",
@@ -5467,6 +5618,7 @@
             "tr320_has_other_information_no": true,
             "tr320_case_decided_no": true,
             "tr320_plea_no_contest": true,
+            "tr320_kind_infraction": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -5477,6 +5629,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-39",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -5501,11 +5654,11 @@
             "question-container-38"
           ],
           "markers": true,
-          "logic": "12637:xynfvk"
+          "logic": "13169:gam808"
         },
-        "bakedAt": "2026-11-26T06:16:33.012Z"
+        "bakedAt": "2026-12-02T11:30:03.009Z"
       }
     },
-    "bakedAt": "2026-11-26T06:16:33.012Z"
+    "bakedAt": "2026-12-02T11:30:03.009Z"
   }
 }

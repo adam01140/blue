@@ -1,5 +1,7 @@
 {
   "card": "fee-waivers-ask",
+  "destination": "court",
+  "referral": "court",
   "intro": {
     "format": 4,
     "title": "Ask the court to waive its fees",
@@ -98,7 +100,7 @@
       },
       {
         "title": "The court decides",
-        "text": "A judge or the clerk reads it and writes the decision on an order, form FW-003."
+        "text": "A judge or the clerk decides, usually on form FW-003. No answer within 5 court days means yes."
       },
       {
         "title": "If yes, skip the fees",
@@ -151,11 +153,11 @@
       },
       {
         "title": "Wait for the decision",
-        "text": "Ask the clerk when to check back. If the court says yes, you don't pay the fees checked on the order."
+        "text": "The court has 5 court days (weekdays it is open) to decide. No answer by then means yes. If yes, you don't pay the fees checked on the order."
       },
       {
         "title": "If the court says no",
-        "text": "Act quickly, usually within 10 days. Depending on the reason, pay the fee, file a new complete request, or ask for a hearing (FW-006)."
+        "text": "Act within 10 days. As the order says, pay the fee, file a new complete request, or ask for a hearing (FW-006). At a hearing, bring proof of your money."
       },
       {
         "title": "Tell the court about changes",
@@ -262,7 +264,28 @@
           },
           {
             "type": "p",
+            "text": "If the court sets a hearing, go, and bring the proof the order lists. If you miss it, the answer is no. After the hearing, the judge decides on form FW-008."
+          },
+          {
+            "type": "p",
             "text": "Your court's free self-help center can explain your choices."
+          }
+        ]
+      },
+      {
+        "q": "Can I get a fee waiver for an appeal?",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Yes. Use the same request (FW-001, or FW-001-GC for a ward or conservatee). If you are appealing, turn it in with your notice of appeal, at the trial court."
+          },
+          {
+            "type": "p",
+            "text": "When FormStar asks which court's fees, pick Both. Then the trial court also waives its costs for sending your case papers to the appeal court."
+          },
+          {
+            "type": "p",
+            "text": "The Court of Appeal or Supreme Court writes its decision on form APP-016/FW-016. If it says no, you have 10 days to pay or send more information, or your appeal may be dismissed."
           }
         ]
       },
@@ -337,28 +360,43 @@
         }
       },
       {
-        "text": "Make 1 copy of your fee waiver request. You don't need to copy the order form."
-      },
-      {
-        "text": "Give the original and the copy to the court clerk. You can turn them in with your other court papers or by themselves."
+        "text": "Make 1 copy of your fee waiver request. You don't need to copy the order form. Give the original and the copy to the court clerk, with your other court papers or by themselves."
       },
       {
         "text": "Filing by mail? Send a stamped envelope with your address on it, so the court can mail your copy back. Some courts take e-filing. Check your court's website."
       },
       {
-        "text": "Wait for the court's decision on the order (FW-003). Ask the clerk when to check back."
+        "text": "Asking to skip appeal fees? If you are appealing, turn in this request with your notice of appeal, at the trial court. If the other side appealed, turn it in when your first fee is due. If you picked Both, bring 2 signed copies, since the court may ask for them.",
+        "if": {
+          "ticked": [
+            "fw001_waive_appellate_court_fees"
+          ]
+        }
+      },
+      {
+        "text": "The court has 5 court days (weekdays it is open) to decide. If it doesn't decide by then, your request is approved. Ask the clerk when to check back."
       },
       {
         "text": "If the court says yes, you don't pay the fees checked on the order. Keep a copy with your case papers."
       },
       {
-        "text": "If the court says no, act within 10 days. Depending on the reason, pay the fee, file a new complete request, or ask for a hearing (FW-006)."
+        "text": "If the court says no, act within 10 days. As the order says, pay the fees, file a new complete request, or ask for a hearing (FW-006). At a hearing, bring the proof the order lists. The judge then decides on form FW-008.",
+        "if": {
+          "anyForms": [
+            "FW-003"
+          ]
+        }
       },
       {
-        "text": "If your money situation gets better during the case, tell the court within 5 days. Use form FW-010."
+        "text": "If the court says no to the appeal fees, you have 10 days to pay, file a new request, or send the information it asks for. If you are appealing and miss that deadline, your appeal may be dismissed.",
+        "if": {
+          "ticked": [
+            "fw001_waive_appellate_court_fees"
+          ]
+        }
       },
       {
-        "text": "Your fee waiver ends 60 days after your case is over. If you win or settle for money, you may have to pay the waived fees back."
+        "text": "If your money situation gets better during the case, tell the court within 5 days on form FW-010. Your fee waiver ends 60 days after your case is over. If you win or settle for money, you may have to pay the waived fees back."
       }
     ],
     "request-to-waive-additional-court-fees": [
@@ -391,16 +429,24 @@
         "text": "Make 1 copy of each form you signed. The original goes to the court and the copy is yours."
       },
       {
-        "text": "Give the originals and copies to the court clerk. Ask the clerk how long the decision will take."
+        "text": "Give the originals and copies to the court clerk. You can turn them in with your other court papers or by themselves."
       },
       {
-        "text": "Read the court's decision when you get it. If the court says no, your court's free self-help center can explain your choices."
+        "text": "The court has 5 court days (weekdays it is open) to decide on your fee waiver request (FW-001). If it doesn't decide by then, that request is approved. Ask the clerk when to check back.",
+        "if": {
+          "anyForms": [
+            "FW-001"
+          ]
+        }
+      },
+      {
+        "text": "If the court says no, act within 10 days. As the order says, pay the fees, file a new complete request, or ask for a hearing (FW-006). At a hearing, bring the proof the order lists. The judge then decides on form FW-008."
       },
       {
         "text": "If your money situation gets better during the case, tell the court within 5 days. Use form FW-010."
       },
       {
-        "text": "Keep a copy of every form and order with your case papers."
+        "text": "Keep a copy of every form and order with your case papers. Your fee waiver ends 60 days after your case is over."
       }
     ],
     "request-to-waive-court-fees-ward-or-conservatee": [
@@ -427,25 +473,43 @@
         }
       },
       {
-        "text": "Make 1 copy of your request. You don't need to copy the order form."
-      },
-      {
-        "text": "Give the original and the copy to the court clerk. You can turn them in with your guardianship or conservatorship papers, or by themselves."
+        "text": "Make 1 copy of your request. You don't need to copy the order form. Give the original and the copy to the court clerk, with your guardianship or conservatorship papers or by themselves."
       },
       {
         "text": "Filing by mail? Send a stamped envelope with your address on it, so the court can mail your copy back. Some courts take e-filing."
       },
       {
-        "text": "Wait for the court's decision on the order. Ask the clerk when to check back."
+        "text": "Asking to skip appeal fees? If you are appealing, turn in this request with your notice of appeal, at the trial court. If the other side appealed, turn it in when your first fee is due. If you picked Both, bring 2 signed copies, since the court may ask for them.",
+        "if": {
+          "ticked": [
+            "fw001gc_waive_appellate_court_fees"
+          ]
+        }
       },
       {
-        "text": "If the court says no, act quickly. You may be able to give more information, or you can pay the fees."
+        "text": "The court has 5 court days (weekdays it is open) to decide. If it doesn't decide by then, your request is approved. Ask the clerk when to check back."
+      },
+      {
+        "text": "If the court says no, act within 10 days. As the order says, pay the fees, file a new complete request, or ask for a hearing (FW-006-GC). At a hearing, bring the proof the order lists.",
+        "if": {
+          "anyForms": [
+            "FW-003-GC"
+          ]
+        }
+      },
+      {
+        "text": "If the court says no to the appeal fees, you have 10 days to pay, file a new request, or send the information it asks for. If you are appealing and miss that deadline, the appeal may be dismissed.",
+        "if": {
+          "ticked": [
+            "fw001gc_waive_appellate_court_fees"
+          ]
+        }
       },
       {
         "text": "If the child's or adult's money situation gets better, tell the court within 5 days. Use form FW-010-GC."
       },
       {
-        "text": "The fee waiver ends 60 days after the case is over. Keep a copy of every form and order."
+        "text": "The fee waiver ends 60 days after the case is over. The court may later order the waived fees paid from the child's or adult's money or property. Keep a copy of every form and order."
       }
     ]
   }

@@ -65,7 +65,7 @@
       body: body ? JSON.stringify(body) : undefined
     });
     var data = await r.json().catch(function () { return {}; });
-    if (!r.ok) { var err = new Error(data.error || 'That didn’t work. Try again.'); err.verify = !!data.verify; throw err; }
+    if (!r.ok) { var err = new Error(data.error || 'That didn’t work. Try again.'); err.verify = !!data.verify; err.status = r.status; throw err; }
     return data;
   }
 
@@ -405,13 +405,22 @@
       var data = await api('GET');
       state = data;
       me = data.me;
-      // An approver is one of the developers: the cards' "View Form Packet Details" (css: html.fs-developer).
+      // An approver is one of the developers: the cards' "View Form Packet Details" (css: html.fs-developer), and
+      // the interviews' developer tools (js/interview.js). Remembered in this browser for this account (js/site.js
+      // marks every page from it, the interviews too, which run without Firebase).
+      try { localStorage.setItem('fs_developer', String(user.email || '').toLowerCase()); } catch (e2) {}
       document.documentElement.classList.add('fs-developer');
       if (panel) panel.classList.remove('is-verify');
       cards.forEach(drawBadge);
       drawPanel();
       applyFilter();
     } catch (e) {
+      // The server said no (not an approver, or the email isn't confirmed yet): not a developer here any more.
+      // Offline (no answer): what this browser remembers stands.
+      if (e.status) {
+        try { localStorage.removeItem('fs_developer'); } catch (e2) {}
+        document.documentElement.classList.remove('fs-developer');
+      }
       if (!e.verify) return;   /* not an approver, or offline: the catalog stays as the public sees it */
       if (!fresh) return load('auto');   // confirmed in another tab or on the phone since this token was made
       drawVerify(fresh === true ? 'Not confirmed yet. Click the link in the email first.' : '');

@@ -1,5 +1,7 @@
 {
   "card": "divorce-response",
+  "destination": "court",
+  "referral": "court",
   "intro": {
     "format": 4,
     "title": "Respond to divorce papers",
@@ -125,7 +127,7 @@
       },
       {
         "name": "A fee waiver request (FW-001)",
-        "text": "If you ask the court to excuse its fees."
+        "text": "If you ask the court to excuse its fees. The court's order (FW-003) comes with it, with your part filled in."
       },
       {
         "name": "Extra pages (MC-025)",
@@ -160,7 +162,7 @@
       },
       {
         "title": "Share your finances",
-        "text": "Within 60 days, your server mails your spouse FL-140, FL-142 and FL-150, with your tax returns and pay stubs. Then file FL-141."
+        "text": "Within 60 days, your server mails your spouse FL-140, FL-142 and FL-150, with your tax returns and pay stubs. Then you file FL-141."
       },
       {
         "title": "Work toward a decision",
@@ -270,19 +272,17 @@
         "text": "Read every form. Fix anything that is wrong or missing. Sign and date the Response (FL-120) and every form with a signature line."
       },
       {
-        "text": "Ask if your court needs any local forms. Check its website, call the clerk, or ask the self-help center."
+        "text": "Ask if your court needs any local forms (check its website, call the clerk, or ask the self-help center). Make 2 copies of everything. File the originals and copies with the court clerk at the address on your Response, within 30 days after you were served. If it has been longer, ask the clerk if a default was entered. If not, you can still file."
       },
       {
-        "text": "Make 2 copies of everything. File the originals and copies with the court clerk at the address on your Response, within 30 days after you were served. If it has been longer, ask the clerk if a default was entered. If not, you can still file."
+        "text": "Pay the filing fee, usually $435 to $450, unless you ask for a fee waiver. You can file in person, by mail with a stamped envelope addressed to you, or online if your court allows it."
       },
       {
-        "text": "Pay the filing fee, usually $435 to $450. You can file in person, by mail with a stamped envelope addressed to you, or online if your court allows it."
-      },
-      {
-        "text": "File your fee waiver request (FW-001) with your Response. Don't send fee waiver forms to your spouse.",
+        "text": "File your fee waiver request (FW-001) with your Response. Also turn in the court's order (FW-003) from your packet. Its top is filled in, and the court fills in the rest. Don't send fee waiver forms to your spouse.",
         "if": {
           "anyForms": [
-            "FW-001"
+            "FW-001",
+            "FW-003"
           ]
         }
       },
@@ -299,7 +299,20 @@
         "text": "Within 60 days after you file, share your financial information with your spouse. Use FL-140, FL-142 and FL-150. Attach your last 2 years of tax returns and 2 months of pay stubs. Your server mails them. Don't file them with the court."
       },
       {
-        "text": "Then file the Declaration Regarding Service (FL-141). It tells the court you shared your information."
+        "text": "Then file the Declaration Regarding Service (FL-141) in your packet. It tells the court you shared your information.",
+        "if": {
+          "anyForms": [
+            "FL-141"
+          ]
+        }
+      },
+      {
+        "text": "After your server mails them, fill out and file the Declaration Regarding Service (FL-141). It tells the court you shared your information. Get it from the clerk or at courts.ca.gov/documents/fl141.pdf.",
+        "if": {
+          "ticked": [
+            "fl120fl140_served_already_no"
+          ]
+        }
       },
       {
         "text": "If you need custody, visitation or support orders before the case ends, ask with a Request for Order (FL-300).",

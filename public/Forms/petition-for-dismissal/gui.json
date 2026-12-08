@@ -238,15 +238,6 @@
             "Yuba"
           ],
           "labels": [],
-          "linking": {
-            "enabled": false,
-            "targetId": ""
-          },
-          "image": {
-            "url": "",
-            "width": 0,
-            "height": 0
-          },
           "nameId": "cr180_court_county",
           "placeholder": ""
         },
@@ -1924,6 +1915,129 @@
       "sectionName": "Your Conviction",
       "questions": [
         {
+          "questionId": 56,
+          "text": "Is any of these true for you right now?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "12",
+                "prevAnswer": "Any Text"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "No, none of these is true",
+                "type": "checkbox",
+                "nodeId": "cr180_status_clear",
+                "textboxText": ""
+              },
+              {
+                "trigger": "I'm still on probation in this case",
+                "type": "checkbox",
+                "nodeId": "cr180_status_probation_here",
+                "textboxText": ""
+              },
+              {
+                "trigger": "I'm on probation, parole or supervision in another case",
+                "type": "checkbox",
+                "nodeId": "cr180_status_other_supervision",
+                "textboxText": ""
+              },
+              {
+                "trigger": "I'm serving a jail or prison sentence, or I'm charged with a crime in a case that isn't over",
+                "type": "checkbox",
+                "nodeId": "cr180_status_serving_or_charged",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "56",
+                "prevAnswer": "I'm still on probation in this case",
+                "message": "The court can dismiss this conviction only after your probation ends (Penal Code section 1203.4). First ask the court to end your probation early (Penal Code section 1203.3). Your court's self-help center can tell you how. Then come back to ask for the dismissal."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Most of the laws on this petition are only for people who have finished their sentence, are not on probation, parole or supervision, and have no criminal case still going."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "No, none of these is true",
+            "I'm still on probation in this case",
+            "I'm on probation, parole or supervision in another case",
+            "I'm serving a jail or prison sentence, or I'm charged with a crime in a case that isn't over"
+          ],
+          "labels": [],
+          "nameId": "cr180_current_status",
+          "placeholder": ""
+        },
+        {
           "questionId": 14,
           "text": "On what date were you convicted, or granted deferred entry of judgment?",
           "type": "date",
@@ -1931,8 +2045,20 @@
             "enabled": true,
             "conditions": [
               {
-                "prevQuestion": "12",
-                "prevAnswer": "Any Text"
+                "prevQuestion": "56",
+                "prevAnswer": "No, none of these is true"
+              },
+              {
+                "prevQuestion": "56",
+                "prevAnswer": "I'm still on probation in this case"
+              },
+              {
+                "prevQuestion": "56",
+                "prevAnswer": "I'm on probation, parole or supervision in another case"
+              },
+              {
+                "prevQuestion": "56",
+                "prevAnswer": "I'm serving a jail or prison sentence, or I'm charged with a crime in a case that isn't over"
               }
             ]
           },
@@ -2187,8 +2313,8 @@
       "sectionName": "Probation or Other Sentence",
       "questions": [
         {
-          "questionId": 16,
-          "text": "Are you asking for a dismissal under Penal Code section 1203.4, for a felony or misdemeanor for which you were granted probation?",
+          "questionId": 57,
+          "text": "Is any offense you listed one of these?",
           "type": "dropdown",
           "logic": {
             "enabled": true,
@@ -2196,6 +2322,151 @@
               {
                 "prevQuestion": "14",
                 "prevAnswer": "Any Text"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "No, none of them",
+                "type": "checkbox",
+                "nodeId": "cr180_excluded_none",
+                "textboxText": ""
+              },
+              {
+                "trigger": "A sex crime against a child or child pornography (Penal Code section 286(c), 287(c), 288, 288.5, 289(j), 311.1, 311.2, 311.3 or 311.11), or a felony under section 261.5(d)",
+                "type": "checkbox",
+                "nodeId": "cr180_excluded_sex",
+                "textboxText": ""
+              },
+              {
+                "trigger": "A traffic ticket or other Vehicle Code infraction",
+                "type": "checkbox",
+                "nodeId": "cr180_excluded_vc_infraction",
+                "textboxText": ""
+              },
+              {
+                "trigger": "A misdemeanor for not stopping for a vehicle inspection (Vehicle Code section 42002.1)",
+                "type": "checkbox",
+                "nodeId": "cr180_excluded_42002",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "57",
+                "prevAnswer": "A sex crime against a child or child pornography (Penal Code section 286(c), 287(c), 288, 288.5, 289(j), 311.1, 311.2, 311.3 or 311.11), or a felony under section 261.5(d)",
+                "message": "The law doesn't let the court dismiss a conviction under Penal Code section 286(c), 287(c), 288, 288.5, 289(j), 311.1, 311.2, 311.3 or 311.11, or a felony under section 261.5(d), with this petition (sections 1203.4(b) and 1203.4a(d)). Take it off your list. If it's your only conviction in this case, this petition can't help. A lawyer or your court's self-help center can tell you if anything else can, like a certificate of rehabilitation."
+              },
+              {
+                "prevQuestion": "57",
+                "prevAnswer": "A traffic ticket or other Vehicle Code infraction",
+                "message": "The law doesn't let the court dismiss a Vehicle Code infraction, like a traffic ticket, with this petition (Penal Code sections 1203.4(b) and 1203.4a(d)). Take it off your list. If it's your only conviction in this case, this petition can't help."
+              },
+              {
+                "prevQuestion": "57",
+                "prevAnswer": "A misdemeanor for not stopping for a vehicle inspection (Vehicle Code section 42002.1)",
+                "message": "The law doesn't let the court dismiss a misdemeanor under Vehicle Code section 42002.1 with this petition (Penal Code sections 1203.4(b) and 1203.4a(d)). Take it off your list. If it's your only conviction in this case, this petition can't help."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "The law doesn't let the court dismiss these convictions with this petition (Penal Code sections 1203.4(b) and 1203.4a(d))."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "No, none of them",
+            "A sex crime against a child or child pornography (Penal Code section 286(c), 287(c), 288, 288.5, 289(j), 311.1, 311.2, 311.3 or 311.11), or a felony under section 261.5(d)",
+            "A traffic ticket or other Vehicle Code infraction",
+            "A misdemeanor for not stopping for a vehicle inspection (Vehicle Code section 42002.1)"
+          ],
+          "labels": [],
+          "nameId": "cr180_excluded_offense",
+          "placeholder": ""
+        },
+        {
+          "questionId": 16,
+          "text": "Are you asking for a dismissal under Penal Code section 1203.4, for a felony or misdemeanor for which you were granted probation?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "57",
+                "prevAnswer": "No, none of them"
+              },
+              {
+                "prevQuestion": "57",
+                "prevAnswer": "A sex crime against a child or child pornography (Penal Code section 286(c), 287(c), 288, 288.5, 289(j), 311.1, 311.2, 311.3 or 311.11), or a felony under section 261.5(d)"
+              },
+              {
+                "prevQuestion": "57",
+                "prevAnswer": "A traffic ticket or other Vehicle Code infraction"
+              },
+              {
+                "prevQuestion": "57",
+                "prevAnswer": "A misdemeanor for not stopping for a vehicle inspection (Vehicle Code section 42002.1)"
               }
             ]
           },
@@ -2741,8 +3012,8 @@
           "placeholder": ""
         },
         {
-          "questionId": 21,
-          "text": "Which of these does your petition say under section 1203.4a?",
+          "questionId": 58,
+          "text": "Has more than one year passed since the judge sentenced you in this case?",
           "type": "dropdown",
           "logic": {
             "enabled": true,
@@ -2750,6 +3021,119 @@
               {
                 "prevQuestion": "20",
                 "prevAnswer": "Yes"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "Yes",
+                "type": "checkbox",
+                "nodeId": "cr180_item3_year_yes",
+                "textboxText": ""
+              },
+              {
+                "trigger": "No",
+                "type": "checkbox",
+                "nodeId": "cr180_item3_year_no",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "58",
+                "prevAnswer": "No",
+                "message": "Item 3 can be used only after more than one year has passed since the judge sentenced you (Penal Code section 1203.4a). Come back when a year has passed. If you got probation in this case, item 2 is the one for you, once probation ends."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Item 3 can be used only after more than one year has passed since the judgment (Penal Code section 1203.4a)."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "labels": [],
+          "nameId": "cr180_item3_one_year",
+          "placeholder": ""
+        },
+        {
+          "questionId": 21,
+          "text": "Which of these does your petition say under section 1203.4a?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "58",
+                "prevAnswer": "Yes"
+              },
+              {
+                "prevQuestion": "58",
+                "prevAnswer": "No"
               }
             ]
           },
@@ -4535,13 +4919,7 @@
         {
           "questionId": 55,
           "text": "Add your state criminal history record",
-          "subtitle": {
-            "enabled": true,
-            "text": "A PDF, or a photo of each page. It goes into your packet with your other forms. You can also print it and put it with them yourself."
-          },
           "type": "fileUpload",
-          "uploadTitle": "Add your state criminal history record",
-          "fileTitle": "State criminal history record",
           "logic": {
             "enabled": true,
             "conditions": [
@@ -4555,8 +4933,86 @@
             "enabled": false,
             "conditions": []
           },
-          "required": false,
-          "_why": "attachments/convert.js: the document the filer said they can include goes into the packet"
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "A PDF, or a photo of each page. It goes into your packet with your other forms. You can also print it and put it with them yourself."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "_why": "attachments/convert.js: the document the filer said they can include goes into the packet",
+          "uploadTitle": "Add your state criminal history record",
+          "fileTitle": "State criminal history record",
+          "required": false
         }
       ]
     },
@@ -5127,7 +5583,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 7,
-  "questionCounter": 55,
+  "questionCounter": 59,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Petition for Dismissal",
@@ -5155,7 +5611,172 @@
       "join": " "
     }
   ],
-  "alertRules": [],
+  "alertRules": [
+    {
+      "id": "alertRule0",
+      "alertNodeId": "429",
+      "mode": "all",
+      "message": "Item 2 of the petition says you are not serving a sentence or on probation for any offense. The court can't grant a dismissal under that item until that has ended (Penal Code section 1203.4). Come back when it has. Your court's self-help center can tell you more.",
+      "conditions": [
+        {
+          "questionId": "56",
+          "op": "is",
+          "value": "I'm on probation, parole or supervision in another case"
+        },
+        {
+          "questionId": "16",
+          "op": "is",
+          "value": "Yes"
+        }
+      ]
+    },
+    {
+      "id": "alertRule1",
+      "alertNodeId": "432",
+      "mode": "all",
+      "message": "Item 5 of the petition says you are not on parole, under supervision, or on probation for any offense. The court can't grant a dismissal under that item until that has ended (Penal Code section 1203.41). Come back when it has. Your court's self-help center can tell you more.",
+      "conditions": [
+        {
+          "questionId": "56",
+          "op": "is",
+          "value": "I'm on probation, parole or supervision in another case"
+        },
+        {
+          "questionId": "27",
+          "op": "is",
+          "value": "Yes"
+        }
+      ]
+    },
+    {
+      "id": "alertRule2",
+      "alertNodeId": "435",
+      "mode": "all",
+      "message": "Item 6 of the petition says you are not under supervision or on probation for any offense. The court can't grant a dismissal under that item until that has ended (Penal Code section 1203.42). Come back when it has. Your court's self-help center can tell you more.",
+      "conditions": [
+        {
+          "questionId": "56",
+          "op": "is",
+          "value": "I'm on probation, parole or supervision in another case"
+        },
+        {
+          "questionId": "31",
+          "op": "is",
+          "value": "Yes"
+        }
+      ]
+    },
+    {
+      "id": "alertRule3",
+      "alertNodeId": "438",
+      "mode": "all",
+      "message": "Item 2 of the petition says you are not serving a sentence or charged with a crime in any case. The court can't grant a dismissal under that item until that has ended (Penal Code section 1203.4). Come back when it has. Your court's self-help center can tell you more.",
+      "conditions": [
+        {
+          "questionId": "56",
+          "op": "is",
+          "value": "I'm serving a jail or prison sentence, or I'm charged with a crime in a case that isn't over"
+        },
+        {
+          "questionId": "16",
+          "op": "is",
+          "value": "Yes"
+        }
+      ]
+    },
+    {
+      "id": "alertRule4",
+      "alertNodeId": "441",
+      "mode": "all",
+      "message": "Item 3 of the petition says you are not serving a sentence or charged with a crime in any case. The court can't grant a dismissal under that item until that has ended (Penal Code section 1203.4a). Come back when it has. Your court's self-help center can tell you more.",
+      "conditions": [
+        {
+          "questionId": "56",
+          "op": "is",
+          "value": "I'm serving a jail or prison sentence, or I'm charged with a crime in a case that isn't over"
+        },
+        {
+          "questionId": "20",
+          "op": "is",
+          "value": "Yes"
+        }
+      ]
+    },
+    {
+      "id": "alertRule5",
+      "alertNodeId": "444",
+      "mode": "all",
+      "message": "Item 5 of the petition says you are not serving a sentence or charged with a crime in any case. The court can't grant a dismissal under that item until that has ended (Penal Code section 1203.41). Come back when it has. Your court's self-help center can tell you more.",
+      "conditions": [
+        {
+          "questionId": "56",
+          "op": "is",
+          "value": "I'm serving a jail or prison sentence, or I'm charged with a crime in a case that isn't over"
+        },
+        {
+          "questionId": "27",
+          "op": "is",
+          "value": "Yes"
+        }
+      ]
+    },
+    {
+      "id": "alertRule6",
+      "alertNodeId": "447",
+      "mode": "all",
+      "message": "Item 6 of the petition says you are not serving a sentence or charged with a crime in any case. The court can't grant a dismissal under that item until that has ended (Penal Code section 1203.42). Come back when it has. Your court's self-help center can tell you more.",
+      "conditions": [
+        {
+          "questionId": "56",
+          "op": "is",
+          "value": "I'm serving a jail or prison sentence, or I'm charged with a crime in a case that isn't over"
+        },
+        {
+          "questionId": "31",
+          "op": "is",
+          "value": "Yes"
+        }
+      ]
+    },
+    {
+      "id": "alertRule7",
+      "alertNodeId": "450",
+      "mode": "all",
+      "message": "Your petition must ask for a dismissal under at least one law, items 2 to 7. Go back and answer Yes to the one that fits your case. If none fits yet, you may need to wait. Your court's self-help center can help.",
+      "conditions": [
+        {
+          "questionId": "16",
+          "op": "is",
+          "value": "No"
+        },
+        {
+          "questionId": "20",
+          "op": "is",
+          "value": "No"
+        },
+        {
+          "questionId": "24",
+          "op": "is",
+          "value": "No"
+        },
+        {
+          "questionId": "27",
+          "op": "is",
+          "value": "No"
+        },
+        {
+          "questionId": "31",
+          "op": "is",
+          "value": "No"
+        },
+        {
+          "questionId": "34",
+          "op": "is",
+          "value": "No"
+        }
+      ]
+    }
+  ],
   "linkedCheckboxes": [],
   "inverseCheckboxes": [],
   "fieldCapacity": {
@@ -6216,6 +6837,8 @@
             "cr180_caption_zip_code": "90210",
             "cr180_caption_phone": "(555) 555-5555",
             "cr180_caption_email": "test@example.com",
+            "cr180_current_status": "I'm on probation, parole or supervision in another case",
+            "cr180_current_status_dropdown": "I'm on probation, parole or supervision in another case",
             "cr180_conviction_date": "2024-06-15",
             "cr180_offense": "20",
             "cr180_offense_20": true,
@@ -6299,16 +6922,14 @@
             "cr180_offense_20_section": "cr180_offense_20_section",
             "cr180_offense_20_felony_radio": true,
             "cr180_offense_20_reduce_no_radio": true,
-            "cr180_item2_probation": "Yes",
-            "cr180_item2_probation_dropdown": "Yes",
-            "cr180_item2_reasons_i_completed_the_conditions_of_probation_for_the_whole_probation_period": true,
-            "cr180_item2_reasons_i_was_discharged_from_probation_early_before_the_probation_period_ended": true,
-            "cr180_item2_reasons_i_should_be_granted_relief_in_the_interests_of_justice": true,
-            "cr180_item2_explain": "Yes",
-            "cr180_item2_explain_dropdown": "Yes",
-            "cr180_item2_explanation": "Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Mar[cont] Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring forx[end]",
+            "cr180_excluded_offense": "No, none of them",
+            "cr180_excluded_offense_dropdown": "No, none of them",
+            "cr180_item2_probation": "No",
+            "cr180_item2_probation_dropdown": "No",
             "cr180_item3_no_probation": "Yes",
             "cr180_item3_no_probation_dropdown": "Yes",
+            "cr180_item3_one_year": "Yes",
+            "cr180_item3_one_year_dropdown": "Yes",
             "cr180_item3_reason": "I should be granted relief in the interests of justice",
             "cr180_item3_reason_dropdown": "I should be granted relief in the interests of justice",
             "cr180_item3_explain": "Yes",
@@ -6319,18 +6940,10 @@
             "cr180_item4_write": "Yes",
             "cr180_item4_write_dropdown": "Yes",
             "cr180_item4_evidence": "Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodr[cont] Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring forx[end]",
-            "cr180_item5_felony_sentence": "Yes",
-            "cr180_item5_felony_sentence_dropdown": "Yes",
-            "cr180_item5_which": "More than 2 years have passed since I completed a felony state prison sentence, and the conviction did not require me to register as a sex offender",
-            "cr180_item5_which_dropdown": "More than 2 years have passed since I completed a felony state prison sentence, and the conviction did not require me to register as a sex offender",
-            "cr180_item5_explain": "Yes",
-            "cr180_item5_explain_dropdown": "Yes",
-            "cr180_item5_explanation": "Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Mar[cont] Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring forx[end]",
-            "cr180_item6_realignment": "Yes",
-            "cr180_item6_realignment_dropdown": "Yes",
-            "cr180_item6_explain": "Yes",
-            "cr180_item6_explain_dropdown": "Yes",
-            "cr180_item6_explanation": "Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would[cont] Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring forx[end]",
+            "cr180_item5_felony_sentence": "No",
+            "cr180_item5_felony_sentence_dropdown": "No",
+            "cr180_item6_realignment": "No",
+            "cr180_item6_realignment_dropdown": "No",
             "cr180_item7_deferred_entry": "Yes",
             "cr180_item7_deferred_entry_dropdown": "Yes",
             "cr180_item7_dismissed_date": "2024-06-15",
@@ -6440,26 +7053,22 @@
             "cr180_court_city_zip": "cr180_court_city Maria Elen[end] 90210",
             "cr180_has_lawyer_yes": true,
             "cr180_lawyer_signs_no": true,
-            "cr180_item2_probation_yes": true,
-            "cr180_item2a_completed": true,
-            "cr180_item2b_discharged_early": true,
-            "cr180_item2c_interests_of_justice": true,
-            "cr180_item2_explain_yes": true,
+            "cr180_item2_probation_no": true,
             "cr180_item3_no_probation_yes": true,
             "cr180_item3b_interests_of_justice": true,
             "cr180_item3_explain_yes": true,
             "cr180_item4_647b_yes": true,
             "cr180_item4_write_yes": true,
-            "cr180_item5_felony_sentence_yes": true,
-            "cr180_item5c_state_prison": true,
-            "cr180_item5_explain_yes": true,
-            "cr180_item6_realignment_yes": true,
-            "cr180_item6_explain_yes": true,
+            "cr180_item5_felony_sentence_no": true,
+            "cr180_item6_realignment_no": true,
             "cr180_item7_deferred_entry_yes": true,
             "cr180_item7b_declaration": true,
             "cr180_item7b_history_attached": true,
             "cr180cr106_probation_copy_yes": true,
             "cr180cr106_method_personal": true,
+            "cr180_status_other_supervision": true,
+            "cr180_excluded_none": true,
+            "cr180_item3_year_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -6483,13 +7092,13 @@
             "question-container-11",
             "question-container-12",
             "question-container-13",
+            "question-container-56",
             "question-container-14",
             "question-container-15",
+            "question-container-57",
             "question-container-16",
-            "question-container-17",
-            "question-container-18",
-            "question-container-19",
             "question-container-20",
+            "question-container-58",
             "question-container-21",
             "question-container-22",
             "question-container-23",
@@ -6497,12 +7106,7 @@
             "question-container-25",
             "question-container-26",
             "question-container-27",
-            "question-container-28",
-            "question-container-29",
-            "question-container-30",
             "question-container-31",
-            "question-container-32",
-            "question-container-33",
             "question-container-34",
             "question-container-35",
             "question-container-36",
@@ -6514,7 +7118,7 @@
             "question-container-53"
           ],
           "markers": true,
-          "logic": "14035:1o8vlf6"
+          "logic": "15789:jqdhkb"
         },
         "minimum": {
           "values": {
@@ -6542,6 +7146,8 @@
             "cr180_caption_zip_code": "90210",
             "cr180_caption_phone": "(555) 555-5555",
             "cr180_caption_email": "test@example.com",
+            "cr180_current_status": "No, none of these is true",
+            "cr180_current_status_dropdown": "No, none of these is true",
             "cr180_conviction_date": "2024-06-15",
             "cr180_offense": "1",
             "cr180_offense_1": true,
@@ -6549,6 +7155,8 @@
             "cr180_offense_1_section": "cr180_offense_1_section",
             "cr180_offense_1_felony_radio": true,
             "cr180_offense_1_reduce_no_radio": true,
+            "cr180_excluded_offense": "No, none of them",
+            "cr180_excluded_offense_dropdown": "No, none of them",
             "cr180_item2_probation": "No",
             "cr180_item2_probation_dropdown": "No",
             "cr180_item3_no_probation": "No",
@@ -6559,8 +7167,11 @@
             "cr180_item5_felony_sentence_dropdown": "No",
             "cr180_item6_realignment": "No",
             "cr180_item6_realignment_dropdown": "No",
-            "cr180_item7_deferred_entry": "No",
-            "cr180_item7_deferred_entry_dropdown": "No",
+            "cr180_item7_deferred_entry": "Yes",
+            "cr180_item7_deferred_entry_dropdown": "Yes",
+            "cr180_item7_dismissed_date": "2024-06-15",
+            "cr180_item7_proof": "Court records are available showing how the case ended",
+            "cr180_item7_proof_dropdown": "Court records are available showing how the case ended",
             "cr180cr106_prosecutor_address": "cr180cr106_prosecutor_street, cr180cr106_prosecutor_city, IL",
             "cr180cr106_prosecutor_name": "cr180cr106_prosecutor_name",
             "cr180cr106_prosecutor_street": "cr180cr106_prosecutor_street",
@@ -6601,9 +7212,12 @@
             "cr180_item4_647b_no": true,
             "cr180_item5_felony_sentence_no": true,
             "cr180_item6_realignment_no": true,
-            "cr180_item7_deferred_entry_no": true,
+            "cr180_item7_deferred_entry_yes": true,
+            "cr180_item7a_court_records": true,
             "cr180cr106_probation_copy_no": true,
             "cr180cr106_method_personal": true,
+            "cr180_status_clear": true,
+            "cr180_excluded_none": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -6622,22 +7236,26 @@
             "question-container-11",
             "question-container-12",
             "question-container-13",
+            "question-container-56",
             "question-container-14",
             "question-container-15",
+            "question-container-57",
             "question-container-16",
             "question-container-20",
             "question-container-24",
             "question-container-27",
             "question-container-31",
             "question-container-34",
+            "question-container-35",
+            "question-container-36",
             "question-container-50",
             "question-container-51",
             "question-container-53"
           ],
           "markers": true,
-          "logic": "14035:1o8vlf6"
+          "logic": "15789:jqdhkb"
         },
-        "bakedAt": "2026-11-26T07:01:07.469Z"
+        "bakedAt": "2026-12-02T09:40:52.163Z"
       },
       "section": {
         "maximum": {
@@ -6672,6 +7290,8 @@
             "cr180_caption_zip_code": "90210",
             "cr180_caption_phone": "(555) 555-5555",
             "cr180_caption_email": "test@example.com",
+            "cr180_current_status": "I'm on probation, parole or supervision in another case",
+            "cr180_current_status_dropdown": "I'm on probation, parole or supervision in another case",
             "cr180_conviction_date": "2024-06-15",
             "cr180_offense": "20",
             "cr180_offense_20": true,
@@ -6755,16 +7375,14 @@
             "cr180_offense_20_section": "cr180_offense_20_section",
             "cr180_offense_20_felony_radio": true,
             "cr180_offense_20_reduce_no_radio": true,
-            "cr180_item2_probation": "Yes",
-            "cr180_item2_probation_dropdown": "Yes",
-            "cr180_item2_reasons_i_completed_the_conditions_of_probation_for_the_whole_probation_period": true,
-            "cr180_item2_reasons_i_was_discharged_from_probation_early_before_the_probation_period_ended": true,
-            "cr180_item2_reasons_i_should_be_granted_relief_in_the_interests_of_justice": true,
-            "cr180_item2_explain": "Yes",
-            "cr180_item2_explain_dropdown": "Yes",
-            "cr180_item2_explanation": "Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Mar[cont] Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring forx[end]",
+            "cr180_excluded_offense": "No, none of them",
+            "cr180_excluded_offense_dropdown": "No, none of them",
+            "cr180_item2_probation": "No",
+            "cr180_item2_probation_dropdown": "No",
             "cr180_item3_no_probation": "Yes",
             "cr180_item3_no_probation_dropdown": "Yes",
+            "cr180_item3_one_year": "Yes",
+            "cr180_item3_one_year_dropdown": "Yes",
             "cr180_item3_reason": "I should be granted relief in the interests of justice",
             "cr180_item3_reason_dropdown": "I should be granted relief in the interests of justice",
             "cr180_item3_explain": "Yes",
@@ -6775,18 +7393,10 @@
             "cr180_item4_write": "Yes",
             "cr180_item4_write_dropdown": "Yes",
             "cr180_item4_evidence": "Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodr[cont] Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring forx[end]",
-            "cr180_item5_felony_sentence": "Yes",
-            "cr180_item5_felony_sentence_dropdown": "Yes",
-            "cr180_item5_which": "More than 2 years have passed since I completed a felony state prison sentence, and the conviction did not require me to register as a sex offender",
-            "cr180_item5_which_dropdown": "More than 2 years have passed since I completed a felony state prison sentence, and the conviction did not require me to register as a sex offender",
-            "cr180_item5_explain": "Yes",
-            "cr180_item5_explain_dropdown": "Yes",
-            "cr180_item5_explanation": "Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Mar[cont] Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring forx[end]",
-            "cr180_item6_realignment": "Yes",
-            "cr180_item6_realignment_dropdown": "Yes",
-            "cr180_item6_explain": "Yes",
-            "cr180_item6_explain_dropdown": "Yes",
-            "cr180_item6_explanation": "Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would[cont] Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring forx[end]",
+            "cr180_item5_felony_sentence": "No",
+            "cr180_item5_felony_sentence_dropdown": "No",
+            "cr180_item6_realignment": "No",
+            "cr180_item6_realignment_dropdown": "No",
             "cr180_item7_deferred_entry": "Yes",
             "cr180_item7_deferred_entry_dropdown": "Yes",
             "cr180_item7_dismissed_date": "2024-06-15",
@@ -6896,26 +7506,22 @@
             "cr180_court_city_zip": "cr180_court_city Maria Elen[end] 90210",
             "cr180_has_lawyer_yes": true,
             "cr180_lawyer_signs_no": true,
-            "cr180_item2_probation_yes": true,
-            "cr180_item2a_completed": true,
-            "cr180_item2b_discharged_early": true,
-            "cr180_item2c_interests_of_justice": true,
-            "cr180_item2_explain_yes": true,
+            "cr180_item2_probation_no": true,
             "cr180_item3_no_probation_yes": true,
             "cr180_item3b_interests_of_justice": true,
             "cr180_item3_explain_yes": true,
             "cr180_item4_647b_yes": true,
             "cr180_item4_write_yes": true,
-            "cr180_item5_felony_sentence_yes": true,
-            "cr180_item5c_state_prison": true,
-            "cr180_item5_explain_yes": true,
-            "cr180_item6_realignment_yes": true,
-            "cr180_item6_explain_yes": true,
+            "cr180_item5_felony_sentence_no": true,
+            "cr180_item6_realignment_no": true,
             "cr180_item7_deferred_entry_yes": true,
             "cr180_item7b_declaration": true,
             "cr180_item7b_history_attached": true,
             "cr180cr106_probation_copy_yes": true,
             "cr180cr106_method_personal": true,
+            "cr180_status_other_supervision": true,
+            "cr180_excluded_none": true,
+            "cr180_item3_year_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -6939,13 +7545,13 @@
             "question-container-11",
             "question-container-12",
             "question-container-13",
+            "question-container-56",
             "question-container-14",
             "question-container-15",
+            "question-container-57",
             "question-container-16",
-            "question-container-17",
-            "question-container-18",
-            "question-container-19",
             "question-container-20",
+            "question-container-58",
             "question-container-21",
             "question-container-22",
             "question-container-23",
@@ -6953,12 +7559,7 @@
             "question-container-25",
             "question-container-26",
             "question-container-27",
-            "question-container-28",
-            "question-container-29",
-            "question-container-30",
             "question-container-31",
-            "question-container-32",
-            "question-container-33",
             "question-container-34",
             "question-container-35",
             "question-container-36",
@@ -6970,7 +7571,7 @@
             "question-container-53"
           ],
           "markers": true,
-          "logic": "14030:15fb2uz"
+          "logic": "15784:1yd0pv8"
         },
         "minimum": {
           "values": {
@@ -6998,6 +7599,8 @@
             "cr180_caption_zip_code": "90210",
             "cr180_caption_phone": "(555) 555-5555",
             "cr180_caption_email": "test@example.com",
+            "cr180_current_status": "No, none of these is true",
+            "cr180_current_status_dropdown": "No, none of these is true",
             "cr180_conviction_date": "2024-06-15",
             "cr180_offense": "1",
             "cr180_offense_1": true,
@@ -7005,6 +7608,8 @@
             "cr180_offense_1_section": "cr180_offense_1_section",
             "cr180_offense_1_felony_radio": true,
             "cr180_offense_1_reduce_no_radio": true,
+            "cr180_excluded_offense": "No, none of them",
+            "cr180_excluded_offense_dropdown": "No, none of them",
             "cr180_item2_probation": "No",
             "cr180_item2_probation_dropdown": "No",
             "cr180_item3_no_probation": "No",
@@ -7015,8 +7620,11 @@
             "cr180_item5_felony_sentence_dropdown": "No",
             "cr180_item6_realignment": "No",
             "cr180_item6_realignment_dropdown": "No",
-            "cr180_item7_deferred_entry": "No",
-            "cr180_item7_deferred_entry_dropdown": "No",
+            "cr180_item7_deferred_entry": "Yes",
+            "cr180_item7_deferred_entry_dropdown": "Yes",
+            "cr180_item7_dismissed_date": "2024-06-15",
+            "cr180_item7_proof": "Court records are available showing how the case ended",
+            "cr180_item7_proof_dropdown": "Court records are available showing how the case ended",
             "cr180cr106_prosecutor_address": "cr180cr106_prosecutor_street, cr180cr106_prosecutor_city, IL",
             "cr180cr106_prosecutor_name": "cr180cr106_prosecutor_name",
             "cr180cr106_prosecutor_street": "cr180cr106_prosecutor_street",
@@ -7057,9 +7665,12 @@
             "cr180_item4_647b_no": true,
             "cr180_item5_felony_sentence_no": true,
             "cr180_item6_realignment_no": true,
-            "cr180_item7_deferred_entry_no": true,
+            "cr180_item7_deferred_entry_yes": true,
+            "cr180_item7a_court_records": true,
             "cr180cr106_probation_copy_no": true,
             "cr180cr106_method_personal": true,
+            "cr180_status_clear": true,
+            "cr180_excluded_none": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -7078,24 +7689,28 @@
             "question-container-11",
             "question-container-12",
             "question-container-13",
+            "question-container-56",
             "question-container-14",
             "question-container-15",
+            "question-container-57",
             "question-container-16",
             "question-container-20",
             "question-container-24",
             "question-container-27",
             "question-container-31",
             "question-container-34",
+            "question-container-35",
+            "question-container-36",
             "question-container-50",
             "question-container-51",
             "question-container-53"
           ],
           "markers": true,
-          "logic": "14030:15fb2uz"
+          "logic": "15784:1yd0pv8"
         },
-        "bakedAt": "2026-11-26T07:01:21.647Z"
+        "bakedAt": "2026-12-02T09:41:06.854Z"
       }
     },
-    "bakedAt": "2026-11-26T07:01:21.647Z"
+    "bakedAt": "2026-12-02T09:41:06.854Z"
   }
 }

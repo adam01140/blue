@@ -142,15 +142,6 @@
             "Yuba"
           ],
           "labels": [],
-          "linking": {
-            "enabled": false,
-            "targetId": ""
-          },
-          "image": {
-            "url": "",
-            "width": 0,
-            "height": 0
-          },
           "nameId": "court_name",
           "placeholder": ""
         },
@@ -410,8 +401,10 @@
           },
           "pdfLogic": {
             "enabled": false,
-            "conditions": [],
-            "pdfs": []
+            "pdfName": "",
+            "pdfDisplayName": "",
+            "stripePriceId": "",
+            "conditions": []
           },
           "alertLogic": {
             "enabled": false,
@@ -475,9 +468,6 @@
             "width": 0,
             "height": 0
           },
-          "placeholder": "",
-          "nodeId": "court_location",
-          "amounts": [],
           "allFieldsInOrder": [
             {
               "type": "label",
@@ -529,7 +519,9 @@
               "nameId": "court_zip_code",
               "placeholder": "court_zip_code"
             }
-          ]
+          ],
+          "amounts": [],
+          "nodeId": "court_location"
         },
         {
           "questionId": 3,
@@ -4088,9 +4080,9 @@
       "sectionName": "Your Claim",
       "questions": [
         {
-          "questionId": 34,
-          "text": "How much money does the person who sued you owe you?",
-          "type": "money",
+          "questionId": 246,
+          "text": "Is the amount you are asking for within the small claims limit?",
+          "type": "dropdown",
           "logic": {
             "enabled": true,
             "conditions": [
@@ -4101,6 +4093,130 @@
               {
                 "prevQuestion": "32",
                 "prevAnswer": "No"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "Yes. I'm filing as a person, and it's $12,500 or less",
+                "type": "checkbox",
+                "nodeId": "dclaim_within_limit_person",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Yes. I'm filing for a company, partnership, agency or other group, and it's $6,250 or less",
+                "type": "checkbox",
+                "nodeId": "dclaim_within_limit_group",
+                "textboxText": ""
+              },
+              {
+                "trigger": "No, it's more than that",
+                "type": "checkbox",
+                "nodeId": "dclaim_within_limit_no",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "246",
+                "prevAnswer": "No, it's more than that",
+                "message": "A claim in small claims court can't be for more than $12,500 for a person, or $6,250 for a company, partnership, agency or other group (form SC-100-INFO). You can ask for the limit and give up the rest for good. Or you can sue for the full amount in the court's civil division, and ask to move this case there to be heard with yours. Your county's free small claims advisor can help you decide."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "A person can ask for up to $12,500. That includes someone who owns a business alone (a sole proprietor). A corporation, LLC, partnership, public agency or other group can ask for up to $6,250. Different limits apply to a claim against a guarantor, someone who promised to pay another person's debt."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "Yes. I'm filing as a person, and it's $12,500 or less",
+            "Yes. I'm filing for a company, partnership, agency or other group, and it's $6,250 or less",
+            "No, it's more than that"
+          ],
+          "labels": [],
+          "nameId": "dclaim_within_limit",
+          "placeholder": ""
+        },
+        {
+          "questionId": 34,
+          "text": "How much money does the person who sued you owe you?",
+          "type": "money",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "246",
+                "prevAnswer": "Yes. I'm filing as a person, and it's $12,500 or less"
+              },
+              {
+                "prevQuestion": "246",
+                "prevAnswer": "Yes. I'm filing for a company, partnership, agency or other group, and it's $6,250 or less"
+              },
+              {
+                "prevQuestion": "246",
+                "prevAnswer": "No, it's more than that"
               }
             ]
           },
@@ -4188,6 +4304,122 @@
           "placeholder": ""
         },
         {
+          "questionId": 247,
+          "text": "Is your claim for more than $2,500?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "34",
+                "prevAnswer": "Any Text"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "No, it's $2,500 or less",
+                "type": "checkbox",
+                "nodeId": "dclaim_big_claims_no",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Yes, and this is my first or second claim over $2,500 this year",
+                "type": "checkbox",
+                "nodeId": "dclaim_big_claims_ok",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Yes, and I've already filed two claims over $2,500 this year",
+                "type": "checkbox",
+                "nodeId": "dclaim_big_claims_third",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "247",
+                "prevAnswer": "Yes, and I've already filed two claims over $2,500 this year",
+                "message": "You can file only two small claims cases for more than $2,500 each in California in a calendar year (form SC-100-INFO). You can ask for $2,500 or less and give up the rest. Or you can sue for the full amount in the court's civil division."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "No one can file more than two small claims cases for over $2,500 each in California in one calendar year (form SC-100-INFO). The form has you swear that you haven't filed more than two."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "No, it's $2,500 or less",
+            "Yes, and this is my first or second claim over $2,500 this year",
+            "Yes, and I've already filed two claims over $2,500 this year"
+          ],
+          "labels": [],
+          "nameId": "dclaim_big_claims",
+          "placeholder": ""
+        },
+        {
           "questionId": 35,
           "text": "Why do they owe you this money?",
           "type": "bigParagraph",
@@ -4195,8 +4427,16 @@
             "enabled": true,
             "conditions": [
               {
-                "prevQuestion": "34",
-                "prevAnswer": "Any Text"
+                "prevQuestion": "247",
+                "prevAnswer": "No, it's $2,500 or less"
+              },
+              {
+                "prevQuestion": "247",
+                "prevAnswer": "Yes, and this is my first or second claim over $2,500 this year"
+              },
+              {
+                "prevQuestion": "247",
+                "prevAnswer": "Yes, and I've already filed two claims over $2,500 this year"
               }
             ]
           },
@@ -5071,6 +5311,18 @@
                 "type": "checkbox",
                 "nodeId": "dclaim_public_entity_no",
                 "textboxText": ""
+              },
+              {
+                "trigger": "Yes, but I haven't filed a written claim with it, or it hasn't answered and 45 days haven't passed",
+                "type": "checkbox",
+                "nodeId": "dclaim_public_entity_not_yet",
+                "textboxText": ""
+              },
+              {
+                "trigger": "It's a federal agency, like the Postal Service, the IRS or the VA",
+                "type": "checkbox",
+                "nodeId": "dclaim_public_entity_federal",
+                "textboxText": ""
               }
             ]
           },
@@ -5080,9 +5332,20 @@
             "pdfs": []
           },
           "alertLogic": {
-            "enabled": false,
+            "enabled": true,
             "message": "",
-            "conditions": []
+            "conditions": [
+              {
+                "prevQuestion": "43",
+                "prevAnswer": "Yes, but I haven't filed a written claim with it, or it hasn't answered and 45 days haven't passed",
+                "message": "Before you sue a government agency, you must file a written claim with it (SC-120 item 6). The agency has 45 days to answer. You can sue after it denies your claim, or after 45 days with no answer. The claim is due within 6 months for an injury or damage to your things, or 1 year for a broken contract or damage to land or a building. After a denial, you have 6 months to sue."
+              },
+              {
+                "prevQuestion": "43",
+                "prevAnswer": "It's a federal agency, like the Postal Service, the IRS or the VA",
+                "message": "You can't sue the federal government in small claims court (California Courts Self-Help Guide). Ask the federal agency how to file a claim with it."
+              }
+            ]
           },
           "checklistLogic": {
             "enabled": false,
@@ -5095,8 +5358,8 @@
             "text": ""
           },
           "subtitle": {
-            "enabled": false,
-            "text": ""
+            "enabled": true,
+            "text": "A city, county, state agency, school district or other California government body. Before you sue one, you must file a written claim with it. You can sue after it denies your claim, or if it doesn't answer within 45 days."
           },
           "infoBox": {
             "enabled": false,
@@ -5132,7 +5395,9 @@
           },
           "options": [
             "Yes",
-            "No"
+            "No",
+            "Yes, but I haven't filed a written claim with it, or it hasn't answered and 45 days haven't passed",
+            "It's a federal agency, like the Postal Service, the IRS or the VA"
           ],
           "labels": [],
           "nameId": "dclaim_public_entity",
@@ -5248,6 +5513,14 @@
               {
                 "prevQuestion": "43",
                 "prevAnswer": "No"
+              },
+              {
+                "prevQuestion": "43",
+                "prevAnswer": "Yes, but I haven't filed a written claim with it, or it hasn't answered and 45 days haven't passed"
+              },
+              {
+                "prevQuestion": "43",
+                "prevAnswer": "It's a federal agency, like the Postal Service, the IRS or the VA"
               }
             ]
           },
@@ -24874,13 +25147,7 @@
         {
           "questionId": 245,
           "text": "Add the arbitration agreement and the Notice of Award",
-          "subtitle": {
-            "enabled": true,
-            "text": "A PDF, or a photo of each page. It goes into your packet with your other forms. You can also print it and put it with them yourself."
-          },
           "type": "fileUpload",
-          "uploadTitle": "Add the arbitration agreement and the Notice of Award",
-          "fileTitle": "Arbitration agreement and Notice of Award",
           "logic": {
             "enabled": true,
             "conditions": [
@@ -24894,8 +25161,86 @@
             "enabled": false,
             "conditions": []
           },
-          "required": false,
-          "_why": "attachments/convert.js: the document the filer said they can include goes into the packet"
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "A PDF, or a photo of each page. It goes into your packet with your other forms. You can also print it and put it with them yourself."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "_why": "attachments/convert.js: the document the filer said they can include goes into the packet",
+          "uploadTitle": "Add the arbitration agreement and the Notice of Award",
+          "fileTitle": "Arbitration agreement and Notice of Award",
+          "required": false
         },
         {
           "questionId": 242,
@@ -25099,7 +25444,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 22,
-  "questionCounter": 245,
+  "questionCounter": 248,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Defendant's Claim and ORDER to Go to Small Claims Court",
@@ -26969,7 +27314,11 @@
             "dclaim_plaintiff_military": "Yes",
             "dclaim_plaintiff_military_dropdown": "Yes",
             "dclaim_plaintiff_military_name": "~m_plaintiff_military_name[end]",
+            "dclaim_within_limit": "Yes. I'm filing as a person, and it's $12,500 or less",
+            "dclaim_within_limit_dropdown": "Yes. I'm filing as a person, and it's $12,500 or less",
             "dclaim_claim_amount": "100",
+            "dclaim_big_claims": "Yes, and this is my first or second claim over $2,500 this year",
+            "dclaim_big_claims_dropdown": "Yes, and this is my first or second claim over $2,500 this year",
             "dclaim_claim_reason": "dclaim_claim_reason Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Losx[cont] Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring forx[end]",
             "dclaim_when_kind": "Over a period of time",
             "dclaim_when_kind_dropdown": "Over a period of time",
@@ -27546,6 +27895,8 @@
             "dclaim_feearb_new_hearing_yes": true,
             "dclaim_feearb_went_no": true,
             "dclaim_feearb_attaching_yes": true,
+            "dclaim_within_limit_person": true,
+            "dclaim_big_claims_ok": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -27589,7 +27940,9 @@
             "question-container-31",
             "question-container-32",
             "question-container-33",
+            "question-container-246",
             "question-container-34",
+            "question-container-247",
             "question-container-35",
             "question-container-36",
             "question-container-37",
@@ -27780,7 +28133,7 @@
             "question-container-245"
           ],
           "markers": true,
-          "logic": "45373:1mggknz"
+          "logic": "46831:1xdr8qg"
         },
         "minimum": {
           "values": {
@@ -27826,7 +28179,11 @@
             "dclaim_has_second_plaintiff_dropdown": "No",
             "dclaim_plaintiff_military": "No",
             "dclaim_plaintiff_military_dropdown": "No",
+            "dclaim_within_limit": "Yes. I'm filing for a company, partnership, agency or other group, and it's $6,250 or less",
+            "dclaim_within_limit_dropdown": "Yes. I'm filing for a company, partnership, agency or other group, and it's $6,250 or less",
             "dclaim_claim_amount": "100",
+            "dclaim_big_claims": "No, it's $2,500 or less",
+            "dclaim_big_claims_dropdown": "No, it's $2,500 or less",
             "dclaim_claim_reason": "dclaim_claim_reason",
             "dclaim_when_kind": "On one day",
             "dclaim_when_kind_dropdown": "On one day",
@@ -27879,6 +28236,8 @@
             "dclaim_fee_dispute_no": true,
             "dclaim_public_entity_no": true,
             "dclaim_many_claims_no": true,
+            "dclaim_within_limit_group": true,
+            "dclaim_big_claims_no": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -27905,7 +28264,9 @@
             "question-container-23",
             "question-container-25",
             "question-container-32",
+            "question-container-246",
             "question-container-34",
+            "question-container-247",
             "question-container-35",
             "question-container-36",
             "question-container-38",
@@ -27925,9 +28286,9 @@
             "question-container-227"
           ],
           "markers": true,
-          "logic": "45373:1mggknz"
+          "logic": "46831:1xdr8qg"
         },
-        "bakedAt": "2026-11-26T04:49:10.794Z"
+        "bakedAt": "2026-12-02T11:54:07.275Z"
       },
       "section": {
         "maximum": {
@@ -28037,7 +28398,11 @@
             "dclaim_plaintiff_military": "Yes",
             "dclaim_plaintiff_military_dropdown": "Yes",
             "dclaim_plaintiff_military_name": "~m_plaintiff_military_name[end]",
+            "dclaim_within_limit": "Yes. I'm filing as a person, and it's $12,500 or less",
+            "dclaim_within_limit_dropdown": "Yes. I'm filing as a person, and it's $12,500 or less",
             "dclaim_claim_amount": "100",
+            "dclaim_big_claims": "Yes, and this is my first or second claim over $2,500 this year",
+            "dclaim_big_claims_dropdown": "Yes, and this is my first or second claim over $2,500 this year",
             "dclaim_claim_reason": "dclaim_claim_reason Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Losx[cont] Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring forx[end]",
             "dclaim_when_kind": "Over a period of time",
             "dclaim_when_kind_dropdown": "Over a period of time",
@@ -28614,6 +28979,8 @@
             "dclaim_feearb_new_hearing_yes": true,
             "dclaim_feearb_went_no": true,
             "dclaim_feearb_attaching_yes": true,
+            "dclaim_within_limit_person": true,
+            "dclaim_big_claims_ok": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -28657,7 +29024,9 @@
             "question-container-31",
             "question-container-32",
             "question-container-33",
+            "question-container-246",
             "question-container-34",
+            "question-container-247",
             "question-container-35",
             "question-container-36",
             "question-container-37",
@@ -28848,7 +29217,7 @@
             "question-container-245"
           ],
           "markers": true,
-          "logic": "45347:1796iqp"
+          "logic": "46805:14ujf3u"
         },
         "minimum": {
           "values": {
@@ -28894,7 +29263,11 @@
             "dclaim_has_second_plaintiff_dropdown": "No",
             "dclaim_plaintiff_military": "No",
             "dclaim_plaintiff_military_dropdown": "No",
+            "dclaim_within_limit": "Yes. I'm filing for a company, partnership, agency or other group, and it's $6,250 or less",
+            "dclaim_within_limit_dropdown": "Yes. I'm filing for a company, partnership, agency or other group, and it's $6,250 or less",
             "dclaim_claim_amount": "100",
+            "dclaim_big_claims": "No, it's $2,500 or less",
+            "dclaim_big_claims_dropdown": "No, it's $2,500 or less",
             "dclaim_claim_reason": "dclaim_claim_reason",
             "dclaim_when_kind": "On one day",
             "dclaim_when_kind_dropdown": "On one day",
@@ -28947,6 +29320,8 @@
             "dclaim_fee_dispute_no": true,
             "dclaim_public_entity_no": true,
             "dclaim_many_claims_no": true,
+            "dclaim_within_limit_group": true,
+            "dclaim_big_claims_no": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -28973,7 +29348,9 @@
             "question-container-23",
             "question-container-25",
             "question-container-32",
+            "question-container-246",
             "question-container-34",
+            "question-container-247",
             "question-container-35",
             "question-container-36",
             "question-container-38",
@@ -29011,11 +29388,11 @@
             "question-container-229"
           ],
           "markers": true,
-          "logic": "45347:1796iqp"
+          "logic": "46805:14ujf3u"
         },
-        "bakedAt": "2026-11-26T04:49:26.812Z"
+        "bakedAt": "2026-12-02T11:54:24.217Z"
       }
     },
-    "bakedAt": "2026-11-26T04:49:26.812Z"
+    "bakedAt": "2026-12-02T11:54:24.218Z"
   }
 }

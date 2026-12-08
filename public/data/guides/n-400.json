@@ -1,5 +1,7 @@
 {
   "card": "n-400",
+  "destination": "uscis",
+  "referral": "immigration",
   "intro": {
     "format": 4,
     "title": "Become a U.S. citizen",
@@ -61,6 +63,14 @@
       {
         "name": "A fee waiver request (I-912)",
         "text": "Only if you ask USCIS to waive the fee because you can't pay it."
+      },
+      {
+        "name": "A payment form (G-1450 or G-1650)",
+        "text": "If you pay by card or from a bank account. Your name and the fee are filled in. You add the card or account numbers and sign."
+      },
+      {
+        "name": "Your part of Form N-648 or N-426",
+        "text": "Only if you ask for the disability exception (N-648, for your doctor) or serve in the military now (N-426, for your chain of command)."
       }
     ],
     "papersNote": "USCIS's own forms, filled in. You sign them by hand.",
@@ -83,7 +93,7 @@
       },
       {
         "title": "Pay the fee",
-        "text": "Pay $760, or $380 if you asked for the lower fee, by card (Form G-1450) or bank withdrawal (Form G-1650). USCIS doesn't take cash."
+        "text": "Pay $760, or $380 with the lower fee, by card (G-1450) or bank account (G-1650). Add the card or account numbers in ink. USCIS doesn't take checks or cash."
       },
       {
         "title": "Mail it",
@@ -224,19 +234,10 @@
   "checklists": {
     "become-a-u-s-citizen": [
       {
-        "text": "Read every page of your N-400. Check names, dates, and addresses. Keep a copy, and read it again before your appointments."
+        "text": "Read all 14 pages of your N-400. Check names, dates, and addresses. Send every page, even blank ones, all from the 01/20/25 edition. Keep a copy."
       },
       {
-        "text": "Sign the N-400 by hand in black ink (Part 11). USCIS rejects an application that isn't signed. A typed name doesn't count."
-      },
-      {
-        "text": "If you have extra Part 14 pages, sign and date each one that has writing on it."
-      },
-      {
-        "text": "Leave Parts 15 and 16 blank. You sign those at your interview, when the officer tells you to."
-      },
-      {
-        "text": "Send all 14 pages, even blank ones. Every page must be from the same edition (01/20/25 at the bottom)."
+        "text": "Sign the N-400 by hand in black ink (Part 11). A typed name doesn't count. Sign and date each extra Part 14 page you wrote on. Leave Parts 15 and 16 blank until your interview."
       },
       {
         "text": "Sign the fee waiver request (I-912) in ink, in Part 7. Add proof for each reason you chose: a benefit letter, tax returns or pay stubs, or papers that show your hardship.",
@@ -247,22 +248,58 @@
         }
       },
       {
-        "text": "Add copies of the papers USCIS asks for in your case. Examples: proof of your spouse's citizenship if you file through marriage, or court records if you were ever arrested. Send copies, not originals. Add a full English translation for anything in another language."
+        "text": "Take the N-648 to a licensed medical doctor, doctor of osteopathy, or clinical psychologist. They examine you, fill in the rest, and sign. After the exam, sign Part 6 by hand. Send it with your N-400.",
+        "if": {
+          "anyForms": [
+            "N-648"
+          ]
+        }
       },
       {
-        "text": "Pay the fee: $760, or $380 if you asked for the lower fee. Skip this if you are sending a fee waiver request. Pay by credit or debit card (Form G-1450) or bank withdrawal (Form G-1650). USCIS doesn't take cash."
+        "text": "Sign Part 2 of the N-426 by hand. Then an official in your chain of command who can certify it fills in Parts 3 and 4. A recruiter can't. Send the certified N-426 with your N-400.",
+        "if": {
+          "anyForms": [
+            "N-426"
+          ]
+        }
       },
       {
-        "text": "Mail the package. Right now, people in California mail it to: USCIS, Attn: N-400, P.O. Box 21251, Phoenix, AZ 85036-1251. Check 'Where to file' at uscis.gov/n-400 right before you mail, because addresses change."
+        "text": "Add copies of the papers USCIS asks for in your case. Name changed? Add your marriage certificate, divorce decree, or court order. Filing through marriage? Add your spouse's proof of citizenship. Ever arrested? Add the court records. Pay child support? Add proof. Send copies, not originals, and a full English translation for anything in another language."
+      },
+      {
+        "text": "Asked for the $380 fee? Add a copy of each household member's latest federal tax return. If someone didn't file one, add a month of pay stubs, a W-2, or a benefit statement instead.",
+        "if": {
+          "ticked": [
+            "n400_fee_reduction_yes"
+          ]
+        }
+      },
+      {
+        "text": "Paying by card or bank account: on the G-1450 or G-1650, add the card or account numbers in ink. The card or account holder signs it. FormStar never asks for these numbers. Put it on top of your N-400. The amount is filled in: $760, or $380 with the lower fee.",
+        "if": {
+          "anyForms": [
+            "G-1450",
+            "G-1650"
+          ]
+        }
+      },
+      {
+        "text": "Mail the package. Most people in California mail it to: USCIS, Attn: N-400, P.O. Box 21251, Phoenix, AZ 85036-1251. Check 'Where to file' at uscis.gov/n-400 right before you mail, because addresses change."
+      },
+      {
+        "text": "You serve or served in the U.S. armed forces, or your spouse serves? Mail it to the military address instead: USCIS, Attn: Military N-400, P.O. Box 4446, Chicago, IL 60680-4446.",
+        "if": {
+          "ticked": [
+            "n400_p9_25_yes",
+            "n400_spouse_military_yes"
+          ]
+        }
       },
       {
         "text": "Watch your mail. USCIS sends a receipt notice, then a biometrics appointment notice if needed. Bring the notice and a photo ID to that appointment. If you move, tell USCIS within 10 days."
       },
       {
-        "text": "Study for the tests. If you filed on or after Oct. 20, 2025, the civics test has up to 20 questions from a list of 128. You need 12 right. If you fail part of a test, you get one more try, usually 60 to 90 days later."
-      },
-      {
-        "text": "Go to your interview and bring the appointment notice. If you are approved, you'll get a notice for the oath ceremony. You become a citizen only when you take the oath."
+        "text": "Study for the tests. If you filed on or after Oct. 20, 2025, the civics test has up to 20 questions from a list of 128. You need 12 right. If you fail part of a test, you get one more try, usually 60 to 90 days later. Then go to your interview and bring the appointment notice. If you're approved, you become a citizen only when you take the oath at your ceremony."
       }
     ]
   }

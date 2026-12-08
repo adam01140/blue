@@ -142,15 +142,6 @@
             "Yuba"
           ],
           "labels": [],
-          "linking": {
-            "enabled": false,
-            "targetId": ""
-          },
-          "image": {
-            "url": "",
-            "width": 0,
-            "height": 0
-          },
           "nameId": "court_name",
           "placeholder": ""
         },
@@ -410,8 +401,10 @@
           },
           "pdfLogic": {
             "enabled": false,
-            "conditions": [],
-            "pdfs": []
+            "pdfName": "",
+            "pdfDisplayName": "",
+            "stripePriceId": "",
+            "conditions": []
           },
           "alertLogic": {
             "enabled": false,
@@ -475,9 +468,6 @@
             "width": 0,
             "height": 0
           },
-          "placeholder": "",
-          "nodeId": "court_location",
-          "amounts": [],
           "allFieldsInOrder": [
             {
               "type": "label",
@@ -529,7 +519,9 @@
               "nameId": "court_zip_code",
               "placeholder": "court_zip_code"
             }
-          ]
+          ],
+          "amounts": [],
+          "nodeId": "court_location"
         },
         {
           "questionId": 3,
@@ -2838,9 +2830,9 @@
       "sectionName": "About You",
       "questions": [
         {
-          "questionId": 22,
-          "text": "What is your full name?",
-          "type": "text",
+          "questionId": 40,
+          "text": "Is the person who served the papers 18 or older, and not a plaintiff or defendant in this case?",
+          "type": "dropdown",
           "logic": {
             "enabled": true,
             "conditions": [
@@ -2859,6 +2851,119 @@
               {
                 "prevQuestion": "21",
                 "prevAnswer": "With someone else I asked to mail the documents"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "Yes",
+                "type": "checkbox",
+                "nodeId": "proof_server_ok_yes",
+                "textboxText": ""
+              },
+              {
+                "trigger": "No",
+                "type": "checkbox",
+                "nodeId": "proof_server_ok_no",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "40",
+                "prevAnswer": "No",
+                "message": "Small claims papers must be served by someone 18 or older who is not in the case (form SC-104). You can't serve your own papers. Have an adult who isn't in the case serve them again. That person then fills out and signs this form."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Only that person can fill out and sign this form. You can't serve your own papers (form SC-104)."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "labels": [],
+          "nameId": "proof_server_ok",
+          "placeholder": ""
+        },
+        {
+          "questionId": 22,
+          "text": "What is your full name?",
+          "type": "text",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "40",
+                "prevAnswer": "Yes"
+              },
+              {
+                "prevQuestion": "40",
+                "prevAnswer": "No"
               }
             ]
           },
@@ -4056,7 +4161,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 7,
-  "questionCounter": 40,
+  "questionCounter": 41,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Proof of Service (Small Claims)",
@@ -4127,7 +4232,62 @@
       "join": " "
     }
   ],
-  "alertRules": [],
+  "alertRules": [
+    {
+      "id": "alertRule0",
+      "alertNodeId": "317",
+      "mode": "all",
+      "message": "An order to appear for an examination must be handed to the person themselves. It can't be left with someone else and mailed (forms SC-104 and SC-134). Serve it again in person, at least 30 days before the hearing.",
+      "conditions": [
+        {
+          "questionId": "7",
+          "op": "is",
+          "value": "SC-134, Application and Order to Produce Statement of Assets and to Appear for Examination"
+        },
+        {
+          "questionId": "13",
+          "op": "is",
+          "value": "I left them with another adult and mailed copies (substituted service)"
+        }
+      ]
+    },
+    {
+      "id": "alertRule1",
+      "alertNodeId": "320",
+      "mode": "all",
+      "message": "An order to appear for an examination must be handed to the person themselves. It can't be left with someone else and mailed (form SC-104). Serve it again in person, before the deadline on the order.",
+      "conditions": [
+        {
+          "questionId": "7",
+          "op": "is",
+          "value": "AT-138/EJ-125, Application and Order for Appearance and Examination"
+        },
+        {
+          "questionId": "13",
+          "op": "is",
+          "value": "I left them with another adult and mailed copies (substituted service)"
+        }
+      ]
+    },
+    {
+      "id": "alertRule2",
+      "alertNodeId": "323",
+      "mode": "all",
+      "message": "For the court to enforce an SC-134 order, a sheriff, marshal or registered process server must hand it to the debtor, at least 30 days before the hearing (form SC-134). A friend or relative can't serve it. A sheriff or marshal uses its own proof of service, so you won't need this form.",
+      "conditions": [
+        {
+          "questionId": "7",
+          "op": "is",
+          "value": "SC-134, Application and Order to Produce Statement of Assets and to Appear for Examination"
+        },
+        {
+          "questionId": "26",
+          "op": "is",
+          "value": "No"
+        }
+      ]
+    }
+  ],
   "linkedCheckboxes": [],
   "inverseCheckboxes": [],
   "fieldCapacity": {
@@ -4458,30 +4618,21 @@
             "proof_served_business_name": "proof_served_business_name Maria Elenax[end]",
             "proof_served_agent_name": "Test User",
             "proof_served_agent_job_title": "Test Value",
-            "proof_service_kind": "I left them with another adult and mailed copies (substituted service)",
-            "proof_service_kind_dropdown": "I left them with another adult and mailed copies (substituted service)",
-            "proof_substituted_adult_kind": "An adult who seemed to be in charge where the person I was serving usually gets mail (not a U.S. Post Office box), because there is no known physical address for them",
-            "proof_substituted_adult_kind_dropdown": "An adult who seemed to be in charge where the person I was serving usually gets mail (not a U.S. Post Office box), because there is no known physical address for them",
-            "proof_substituted_date": "2024-06-15",
-            "proof_substituted_time": "~d_time",
-            "proof_substituted_ampm": "p.m.",
-            "proof_substituted_ampm_p_m": true,
-            "proof_substituted_street": "proof_substituted_street Maria Elena Rodriguez-Vasquezx[end]",
-            "proof_substituted_city": "~ituted_city[end]",
-            "proof_substituted_state": "Wyoming",
-            "proof_substituted_state_wyoming": true,
-            "proof_substituted_state_hidden": "Wyoming",
-            "proof_substituted_state_short": "WY",
-            "proof_substituted_zip": "90210",
-            "proof_substituted_adult_description": "proof_substituted_adult_description Maria Elena Rodriguez-Vasquez 1847 North Willowbro[end]",
-            "proof_mailed_date": "2024-06-15",
-            "proof_mailed_from_city": "~_city[end]",
-            "proof_mailed_from_state": "Wyoming",
-            "proof_mailed_from_state_wyoming": true,
-            "proof_mailed_from_state_hidden": "Wyoming",
-            "proof_mailed_from_state_short": "WY",
-            "proof_mailed_how": "With someone else I asked to mail the documents",
-            "proof_mailed_how_dropdown": "With someone else I asked to mail the documents",
+            "proof_service_kind": "I gave them to the person I was serving myself (personal service)",
+            "proof_service_kind_dropdown": "I gave them to the person I was serving myself (personal service)",
+            "proof_personal_date": "2024-06-15",
+            "proof_personal_time": "~l_time",
+            "proof_personal_ampm": "p.m.",
+            "proof_personal_ampm_p_m": true,
+            "proof_personal_street": "proof_personal_street Maria Elena Rodriguez-Vasquez 1847 North W[end]",
+            "proof_personal_city": "proof_personal_city Maria Elena Rodriguez[end]",
+            "proof_personal_state": "Wyoming",
+            "proof_personal_state_wyoming": true,
+            "proof_personal_state_hidden": "Wyoming",
+            "proof_personal_state_short": "WY",
+            "proof_personal_zip": "90210",
+            "proof_server_ok": "Yes",
+            "proof_server_ok_dropdown": "Yes",
             "proof_server_name": "proof_server_name Maria Elena Rodriguez-Vasquez 1847 N[end]",
             "proof_server_phone": "(555) 555-5555",
             "proof_server_street": "proof_server_street Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue L[end]",
@@ -4496,43 +4647,25 @@
             "proof_registered_dropdown": "Yes",
             "proof_server_registration_county": "~rver_registration_county[end]",
             "proof_server_registration_number": "~egistration_number[end]",
-            "proof_mailer_name": "proof_mailer_name Maria Elena Rodriguez[end]",
-            "proof_mailer_address": "proof_mailer_address Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Ave[end]",
-            "proof_mailer_how": "At an office or business mail drop where they know the mail is picked up every day and deposited with the U.S. Postal Service",
-            "proof_mailer_how_dropdown": "At an office or business mail drop where they know the mail is picked up every day and deposited with the U.S. Postal Service",
-            "proof_mailer_date": "2024-06-15",
-            "proof_mailer_from_city": "~_mailer_from_city[end]",
-            "proof_mailer_from_state": "Wyoming",
-            "proof_mailer_from_state_wyoming": true,
-            "proof_mailer_from_state_hidden": "Wyoming",
-            "proof_mailer_from_state_short": "WY",
             "proof_of_service_small_claims__default_checkbox": true,
             "__projectId": "p_sc104_proof_of_service",
             "court_state_zip": "CA 90210",
             "court_street_address": "court_street, court_city, CA 90210",
-            "proof_mailed_business_street": "proof_substituted_street Maria Elena Rodriguez-Vasquezx[end]",
-            "proof_mailed_business_city": "~ituted_city[end]",
-            "proof_mailed_business_state": "WY",
-            "proof_mailed_business_zip": "90210",
             "user_county": "Los Angeles County",
-            "proof_substituted_county": "Los Angeles County",
+            "proof_personal_county": "Los Angeles County",
             "proof_server_county": "Los Angeles County",
             "court_name_and_street_address": "Yuba, court_street, court_city, CA 90210",
             "proof_served_agent": "Test User, Test Value",
-            "proof_mailed_from": "~_city[end], WY",
             "proof_signature_name": "proof_server_name Maria Elena Rodriguez-Vasquez 1847 N[end]",
-            "proof_mailer_from": "~_mailer_from_city[end], WY",
             "proof_served_sc100": true,
             "proof_served_sc120": true,
             "proof_served_exam_order": true,
             "proof_served_other": true,
             "proof_served_at138": true,
             "proof_served_kind_business": true,
-            "proof_substituted_service": true,
-            "proof_substituted_mail": true,
-            "proof_mailed_by_someone_else": true,
+            "proof_personal_service": true,
             "proof_registered_yes": true,
-            "proof_mailer_office_drop": true,
+            "proof_server_ok_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -4555,12 +4688,9 @@
             "question-container-11",
             "question-container-12",
             "question-container-13",
-            "question-container-15",
-            "question-container-17",
-            "question-container-18",
-            "question-container-19",
-            "question-container-20",
-            "question-container-21",
+            "question-container-14",
+            "question-container-16",
+            "question-container-40",
             "question-container-22",
             "question-container-23",
             "question-container-24",
@@ -4568,13 +4698,10 @@
             "question-container-26",
             "question-container-27",
             "question-container-28",
-            "question-container-29",
-            "question-container-30",
-            "question-container-31",
-            "question-container-32"
+            "question-container-29"
           ],
           "markers": true,
-          "logic": "11303:16evkkg"
+          "logic": "11488:1hvojpr"
         },
         "minimum": {
           "values": {
@@ -4623,6 +4750,8 @@
             "proof_mailed_from_state_short": "IL",
             "proof_mailed_how": "At an office or business mail drop where I know the mail is picked up every day and deposited with the U.S. Postal Service",
             "proof_mailed_how_dropdown": "At an office or business mail drop where I know the mail is picked up every day and deposited with the U.S. Postal Service",
+            "proof_server_ok": "Yes",
+            "proof_server_ok_dropdown": "Yes",
             "proof_server_name": "proof_server_name",
             "proof_server_phone": "(555) 555-5555",
             "proof_server_street": "proof_server_street",
@@ -4655,6 +4784,7 @@
             "proof_substituted_mail": true,
             "proof_mailed_office_drop": true,
             "proof_registered_no": true,
+            "proof_server_ok_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -4681,6 +4811,7 @@
             "question-container-19",
             "question-container-20",
             "question-container-21",
+            "question-container-40",
             "question-container-22",
             "question-container-23",
             "question-container-24",
@@ -4689,9 +4820,9 @@
             "question-container-29"
           ],
           "markers": true,
-          "logic": "11303:16evkkg"
+          "logic": "11488:1hvojpr"
         },
-        "bakedAt": "2026-11-26T05:37:47.039Z"
+        "bakedAt": "2026-12-02T10:05:02.414Z"
       },
       "section": {
         "maximum": {
@@ -4723,30 +4854,21 @@
             "proof_served_business_name": "proof_served_business_name Maria Elenax[end]",
             "proof_served_agent_name": "Test User",
             "proof_served_agent_job_title": "Test Value",
-            "proof_service_kind": "I left them with another adult and mailed copies (substituted service)",
-            "proof_service_kind_dropdown": "I left them with another adult and mailed copies (substituted service)",
-            "proof_substituted_adult_kind": "An adult who seemed to be in charge where the person I was serving usually gets mail (not a U.S. Post Office box), because there is no known physical address for them",
-            "proof_substituted_adult_kind_dropdown": "An adult who seemed to be in charge where the person I was serving usually gets mail (not a U.S. Post Office box), because there is no known physical address for them",
-            "proof_substituted_date": "2024-06-15",
-            "proof_substituted_time": "~d_time",
-            "proof_substituted_ampm": "p.m.",
-            "proof_substituted_ampm_p_m": true,
-            "proof_substituted_street": "proof_substituted_street Maria Elena Rodriguez-Vasquezx[end]",
-            "proof_substituted_city": "~ituted_city[end]",
-            "proof_substituted_state": "Wyoming",
-            "proof_substituted_state_wyoming": true,
-            "proof_substituted_state_hidden": "Wyoming",
-            "proof_substituted_state_short": "WY",
-            "proof_substituted_zip": "90210",
-            "proof_substituted_adult_description": "proof_substituted_adult_description Maria Elena Rodriguez-Vasquez 1847 North Willowbro[end]",
-            "proof_mailed_date": "2024-06-15",
-            "proof_mailed_from_city": "~_city[end]",
-            "proof_mailed_from_state": "Wyoming",
-            "proof_mailed_from_state_wyoming": true,
-            "proof_mailed_from_state_hidden": "Wyoming",
-            "proof_mailed_from_state_short": "WY",
-            "proof_mailed_how": "With someone else I asked to mail the documents",
-            "proof_mailed_how_dropdown": "With someone else I asked to mail the documents",
+            "proof_service_kind": "I gave them to the person I was serving myself (personal service)",
+            "proof_service_kind_dropdown": "I gave them to the person I was serving myself (personal service)",
+            "proof_personal_date": "2024-06-15",
+            "proof_personal_time": "~l_time",
+            "proof_personal_ampm": "p.m.",
+            "proof_personal_ampm_p_m": true,
+            "proof_personal_street": "proof_personal_street Maria Elena Rodriguez-Vasquez 1847 North W[end]",
+            "proof_personal_city": "proof_personal_city Maria Elena Rodriguez[end]",
+            "proof_personal_state": "Wyoming",
+            "proof_personal_state_wyoming": true,
+            "proof_personal_state_hidden": "Wyoming",
+            "proof_personal_state_short": "WY",
+            "proof_personal_zip": "90210",
+            "proof_server_ok": "Yes",
+            "proof_server_ok_dropdown": "Yes",
             "proof_server_name": "proof_server_name Maria Elena Rodriguez-Vasquez 1847 N[end]",
             "proof_server_phone": "(555) 555-5555",
             "proof_server_street": "proof_server_street Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue L[end]",
@@ -4761,43 +4883,25 @@
             "proof_registered_dropdown": "Yes",
             "proof_server_registration_county": "~rver_registration_county[end]",
             "proof_server_registration_number": "~egistration_number[end]",
-            "proof_mailer_name": "proof_mailer_name Maria Elena Rodriguez[end]",
-            "proof_mailer_address": "proof_mailer_address Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Ave[end]",
-            "proof_mailer_how": "At an office or business mail drop where they know the mail is picked up every day and deposited with the U.S. Postal Service",
-            "proof_mailer_how_dropdown": "At an office or business mail drop where they know the mail is picked up every day and deposited with the U.S. Postal Service",
-            "proof_mailer_date": "2024-06-15",
-            "proof_mailer_from_city": "~_mailer_from_city[end]",
-            "proof_mailer_from_state": "Wyoming",
-            "proof_mailer_from_state_wyoming": true,
-            "proof_mailer_from_state_hidden": "Wyoming",
-            "proof_mailer_from_state_short": "WY",
             "proof_of_service_small_claims__default_checkbox": true,
             "__projectId": "p_sc104_proof_of_service",
             "court_state_zip": "CA 90210",
             "court_street_address": "court_street, court_city, CA 90210",
-            "proof_mailed_business_street": "proof_substituted_street Maria Elena Rodriguez-Vasquezx[end]",
-            "proof_mailed_business_city": "~ituted_city[end]",
-            "proof_mailed_business_state": "WY",
-            "proof_mailed_business_zip": "90210",
             "user_county": "Los Angeles County",
-            "proof_substituted_county": "Los Angeles County",
+            "proof_personal_county": "Los Angeles County",
             "proof_server_county": "Los Angeles County",
             "court_name_and_street_address": "Yuba, court_street, court_city, CA 90210",
             "proof_served_agent": "Test User, Test Value",
-            "proof_mailed_from": "~_city[end], WY",
             "proof_signature_name": "proof_server_name Maria Elena Rodriguez-Vasquez 1847 N[end]",
-            "proof_mailer_from": "~_mailer_from_city[end], WY",
             "proof_served_sc100": true,
             "proof_served_sc120": true,
             "proof_served_exam_order": true,
             "proof_served_other": true,
             "proof_served_at138": true,
             "proof_served_kind_business": true,
-            "proof_substituted_service": true,
-            "proof_substituted_mail": true,
-            "proof_mailed_by_someone_else": true,
+            "proof_personal_service": true,
             "proof_registered_yes": true,
-            "proof_mailer_office_drop": true,
+            "proof_server_ok_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -4820,12 +4924,9 @@
             "question-container-11",
             "question-container-12",
             "question-container-13",
-            "question-container-15",
-            "question-container-17",
-            "question-container-18",
-            "question-container-19",
-            "question-container-20",
-            "question-container-21",
+            "question-container-14",
+            "question-container-16",
+            "question-container-40",
             "question-container-22",
             "question-container-23",
             "question-container-24",
@@ -4839,7 +4940,7 @@
             "question-container-32"
           ],
           "markers": true,
-          "logic": "11295:ac3aw8"
+          "logic": "11480:1eo7r93"
         },
         "minimum": {
           "values": {
@@ -4888,6 +4989,8 @@
             "proof_mailed_from_state_short": "IL",
             "proof_mailed_how": "At an office or business mail drop where I know the mail is picked up every day and deposited with the U.S. Postal Service",
             "proof_mailed_how_dropdown": "At an office or business mail drop where I know the mail is picked up every day and deposited with the U.S. Postal Service",
+            "proof_server_ok": "Yes",
+            "proof_server_ok_dropdown": "Yes",
             "proof_server_name": "proof_server_name",
             "proof_server_phone": "(555) 555-5555",
             "proof_server_street": "proof_server_street",
@@ -4920,6 +5023,7 @@
             "proof_substituted_mail": true,
             "proof_mailed_office_drop": true,
             "proof_registered_no": true,
+            "proof_server_ok_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -4946,6 +5050,7 @@
             "question-container-19",
             "question-container-20",
             "question-container-21",
+            "question-container-40",
             "question-container-22",
             "question-container-23",
             "question-container-24",
@@ -4957,11 +5062,11 @@
             "question-container-32"
           ],
           "markers": true,
-          "logic": "11295:ac3aw8"
+          "logic": "11480:1eo7r93"
         },
-        "bakedAt": "2026-11-26T05:38:02.742Z"
+        "bakedAt": "2026-12-02T10:05:22.713Z"
       }
     },
-    "bakedAt": "2026-11-26T05:38:02.742Z"
+    "bakedAt": "2026-12-02T10:05:22.713Z"
   }
 }

@@ -142,15 +142,6 @@
             "Yuba"
           ],
           "labels": [],
-          "linking": {
-            "enabled": false,
-            "targetId": ""
-          },
-          "image": {
-            "url": "",
-            "width": 0,
-            "height": 0
-          },
           "nameId": "cr409_court_county",
           "placeholder": ""
         },
@@ -410,8 +401,10 @@
           },
           "pdfLogic": {
             "enabled": false,
-            "conditions": [],
-            "pdfs": []
+            "pdfName": "",
+            "pdfDisplayName": "",
+            "stripePriceId": "",
+            "conditions": []
           },
           "alertLogic": {
             "enabled": false,
@@ -475,9 +468,6 @@
             "width": 0,
             "height": 0
           },
-          "placeholder": "",
-          "nodeId": "cr409_court_location",
-          "amounts": [],
           "allFieldsInOrder": [
             {
               "type": "label",
@@ -529,7 +519,9 @@
               "nameId": "cr409_court_zip_code",
               "placeholder": "cr409_court_zip_code"
             }
-          ]
+          ],
+          "amounts": [],
+          "nodeId": "cr409_court_location"
         }
       ]
     },
@@ -2615,8 +2607,8 @@
           "placeholder": ""
         },
         {
-          "questionId": 23,
-          "text": "Are you asking to have the arrest sealed as a matter of right under Penal Code section 851.91?",
+          "questionId": 46,
+          "text": "Is any of these true about this arrest?",
           "type": "dropdown",
           "logic": {
             "enabled": true,
@@ -2628,6 +2620,167 @@
               {
                 "prevQuestion": "21",
                 "prevAnswer": "No"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "No, none of these",
+                "type": "checkbox",
+                "nodeId": "cr409_eligible_none",
+                "textboxText": ""
+              },
+              {
+                "trigger": "It led to a conviction",
+                "type": "checkbox",
+                "nodeId": "cr409_ne_conviction",
+                "textboxText": ""
+              },
+              {
+                "trigger": "I could still be charged with a crime for it",
+                "type": "checkbox",
+                "nodeId": "cr409_ne_chargeable",
+                "textboxText": ""
+              },
+              {
+                "trigger": "It was for murder or another crime with no time limit to charge, and I wasn't found not guilty or factually innocent",
+                "type": "checkbox",
+                "nodeId": "cr409_ne_no_limit",
+                "textboxText": ""
+              },
+              {
+                "trigger": "I avoided the police or prosecutors on purpose, for example by using someone else's name",
+                "type": "checkbox",
+                "nodeId": "cr409_ne_evaded",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "46",
+                "prevAnswer": "It led to a conviction",
+                "message": "An arrest that led to a conviction can't be sealed with this petition (Penal Code section 851.91; form CR-409-INFO). To clear a conviction, you may be able to ask for a dismissal with form CR-180. FormStar can fill it in."
+              },
+              {
+                "prevQuestion": "46",
+                "prevAnswer": "I could still be charged with a crime for it",
+                "message": "The court must deny the petition if you may still be charged with any of the offenses the arrest was for (form CR-409-INFO). Wait until the time to charge you has run out. If you're not sure, ask your court's self-help center or a lawyer."
+              },
+              {
+                "prevQuestion": "46",
+                "prevAnswer": "It was for murder or another crime with no time limit to charge, and I wasn't found not guilty or factually innocent",
+                "message": "An arrest for murder or another crime with no time limit to charge can be sealed only if you were found not guilty (acquitted) or factually innocent (form CR-409-INFO). Talk to a lawyer about what you can do."
+              },
+              {
+                "prevQuestion": "46",
+                "prevAnswer": "I avoided the police or prosecutors on purpose, for example by using someone else's name",
+                "message": "The court must deny the petition if you avoided law enforcement on purpose to keep from being prosecuted, including by using someone else's identity (form CR-409-INFO). Talk to a lawyer about what you can do."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "If one is, the court must deny the petition (form CR-409-INFO). If no case was filed, the time to charge someone is usually 1 year for a misdemeanor and 3 years or more for a felony."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "No, none of these",
+            "It led to a conviction",
+            "I could still be charged with a crime for it",
+            "It was for murder or another crime with no time limit to charge, and I wasn't found not guilty or factually innocent",
+            "I avoided the police or prosecutors on purpose, for example by using someone else's name"
+          ],
+          "labels": [],
+          "nameId": "cr409_not_eligible",
+          "placeholder": ""
+        },
+        {
+          "questionId": 23,
+          "text": "Are you asking to have the arrest sealed as a matter of right under Penal Code section 851.91?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "46",
+                "prevAnswer": "No, none of these"
+              },
+              {
+                "prevQuestion": "46",
+                "prevAnswer": "It led to a conviction"
+              },
+              {
+                "prevQuestion": "46",
+                "prevAnswer": "I could still be charged with a crime for it"
+              },
+              {
+                "prevQuestion": "46",
+                "prevAnswer": "It was for murder or another crime with no time limit to charge, and I wasn't found not guilty or factually innocent"
+              },
+              {
+                "prevQuestion": "46",
+                "prevAnswer": "I avoided the police or prosecutors on purpose, for example by using someone else's name"
               }
             ]
           },
@@ -3249,13 +3402,7 @@
         {
           "questionId": 44,
           "text": "Add your signed statement",
-          "subtitle": {
-            "enabled": true,
-            "text": "A PDF, or a photo of each page. It goes into your packet with your other forms. You can also print it and put it with them yourself."
-          },
           "type": "fileUpload",
-          "uploadTitle": "Add your signed statement",
-          "fileTitle": "Your signed statement",
           "logic": {
             "enabled": true,
             "conditions": [
@@ -3269,8 +3416,86 @@
             "enabled": false,
             "conditions": []
           },
-          "required": false,
-          "_why": "attachments/convert.js: the document the filer said they can include goes into the packet"
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "A PDF, or a photo of each page. It goes into your packet with your other forms. You can also print it and put it with them yourself."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "_why": "attachments/convert.js: the document the filer said they can include goes into the packet",
+          "uploadTitle": "Add your signed statement",
+          "fileTitle": "Your signed statement",
+          "required": false
         },
         {
           "questionId": 29,
@@ -3391,13 +3616,7 @@
         {
           "questionId": 45,
           "text": "Add the other person's signed statement",
-          "subtitle": {
-            "enabled": true,
-            "text": "A PDF, or a photo of each page. It goes into your packet with your other forms. You can also print it and put it with them yourself."
-          },
           "type": "fileUpload",
-          "uploadTitle": "Add the other person's signed statement",
-          "fileTitle": "Another person's signed statement",
           "logic": {
             "enabled": true,
             "conditions": [
@@ -3411,8 +3630,86 @@
             "enabled": false,
             "conditions": []
           },
-          "required": false,
-          "_why": "attachments/convert.js: the document the filer said they can include goes into the packet"
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "A PDF, or a photo of each page. It goes into your packet with your other forms. You can also print it and put it with them yourself."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "_why": "attachments/convert.js: the document the filer said they can include goes into the packet",
+          "uploadTitle": "Add the other person's signed statement",
+          "fileTitle": "Another person's signed statement",
+          "required": false
         }
       ]
     },
@@ -4860,7 +5157,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 12,
-  "questionCounter": 45,
+  "questionCounter": 47,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Seal an Arrest Record",
@@ -5917,6 +6214,8 @@
             "cr409_explain": "Yes",
             "cr409_explain_dropdown": "Yes",
             "cr409_explanation": "Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security askedx[cont] Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring forx[end]",
+            "cr409_not_eligible": "No, none of these",
+            "cr409_not_eligible_dropdown": "No, none of these",
             "cr409_matter_of_right": "Yes",
             "cr409_matter_of_right_dropdown": "Yes",
             "cr409_interests_of_justice": "Yes",
@@ -6022,6 +6321,7 @@
             "cr409_other_statement_yes": true,
             "cr106_method_personal": true,
             "cr409mc031b_more_yes": true,
+            "cr409_eligible_none": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -6054,6 +6354,7 @@
             "question-container-20",
             "question-container-21",
             "question-container-22",
+            "question-container-46",
             "question-container-23",
             "question-container-24",
             "question-container-25",
@@ -6077,7 +6378,7 @@
             "question-container-42"
           ],
           "markers": true,
-          "logic": "9590:13tnqp8"
+          "logic": "10450:yraet"
         },
         "minimum": {
           "values": {
@@ -6115,6 +6416,8 @@
             "cr409_case_filed_dropdown": "No",
             "cr409_explain": "No",
             "cr409_explain_dropdown": "No",
+            "cr409_not_eligible": "No, none of these",
+            "cr409_not_eligible_dropdown": "No, none of these",
             "cr409_matter_of_right": "No",
             "cr409_matter_of_right_dropdown": "No",
             "cr409_interests_of_justice": "No",
@@ -6192,6 +6495,7 @@
             "cr409_own_statement_no": true,
             "cr409_other_statement_no": true,
             "cr106_method_personal": true,
+            "cr409_eligible_none": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -6217,6 +6521,7 @@
             "question-container-17",
             "question-container-18",
             "question-container-21",
+            "question-container-46",
             "question-container-23",
             "question-container-24",
             "question-container-26",
@@ -6232,9 +6537,9 @@
             "question-container-41"
           ],
           "markers": true,
-          "logic": "9590:13tnqp8"
+          "logic": "10450:yraet"
         },
-        "bakedAt": "2026-11-26T05:07:42.822Z"
+        "bakedAt": "2026-12-02T11:44:46.696Z"
       },
       "section": {
         "maximum": {
@@ -6281,6 +6586,8 @@
             "cr409_explain": "Yes",
             "cr409_explain_dropdown": "Yes",
             "cr409_explanation": "Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security askedx[cont] Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring forx[end]",
+            "cr409_not_eligible": "No, none of these",
+            "cr409_not_eligible_dropdown": "No, none of these",
             "cr409_matter_of_right": "Yes",
             "cr409_matter_of_right_dropdown": "Yes",
             "cr409_interests_of_justice": "Yes",
@@ -6386,6 +6693,7 @@
             "cr409_other_statement_yes": true,
             "cr106_method_personal": true,
             "cr409mc031b_more_yes": true,
+            "cr409_eligible_none": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -6418,6 +6726,7 @@
             "question-container-20",
             "question-container-21",
             "question-container-22",
+            "question-container-46",
             "question-container-23",
             "question-container-24",
             "question-container-25",
@@ -6441,7 +6750,7 @@
             "question-container-42"
           ],
           "markers": true,
-          "logic": "9579:1qg2pyr"
+          "logic": "10439:q5z75o"
         },
         "minimum": {
           "values": {
@@ -6479,6 +6788,8 @@
             "cr409_case_filed_dropdown": "No",
             "cr409_explain": "No",
             "cr409_explain_dropdown": "No",
+            "cr409_not_eligible": "No, none of these",
+            "cr409_not_eligible_dropdown": "No, none of these",
             "cr409_matter_of_right": "No",
             "cr409_matter_of_right_dropdown": "No",
             "cr409_interests_of_justice": "No",
@@ -6556,6 +6867,7 @@
             "cr409_own_statement_no": true,
             "cr409_other_statement_no": true,
             "cr106_method_personal": true,
+            "cr409_eligible_none": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -6581,6 +6893,7 @@
             "question-container-17",
             "question-container-18",
             "question-container-21",
+            "question-container-46",
             "question-container-23",
             "question-container-24",
             "question-container-26",
@@ -6599,11 +6912,11 @@
             "question-container-42"
           ],
           "markers": true,
-          "logic": "9579:1qg2pyr"
+          "logic": "10439:q5z75o"
         },
-        "bakedAt": "2026-11-26T05:07:58.516Z"
+        "bakedAt": "2026-12-02T11:45:04.333Z"
       }
     },
-    "bakedAt": "2026-11-26T05:07:58.516Z"
+    "bakedAt": "2026-12-02T11:45:04.333Z"
   }
 }

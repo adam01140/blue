@@ -257,12 +257,21 @@ html body.fs-interview .question-nav-btn:focus-visible { outline: 3px solid var(
 
 /* Buttons and dialogs the interview draws (preview, add another, alerts) */
 html body.fs-interview #box button:not(.question-nav-btn):not(.close), html body.fs-interview .alert-buttons button, html body.fs-interview .signin-modal-button { border-radius: 10px !important; font-weight: 650 !important; }
+/* An alert's button is a touch target (44px; the living trust's screenshot audit found it 38px on a phone, December 2, 2026). */
+html body.fs-interview .alert-buttons button { min-height: 44px; }
 html body.fs-interview .alert-popup, html body.fs-interview .signin-modal, html body.fs-interview .modal-content { border: 1px solid var(--fs-border) !important; border-radius: 18px !important; box-shadow: var(--fs-shadow-lg) !important; color: var(--fs-text) !important; }
 
-/* Public, free interviews: no developer controls, no cart or checkout */
-#fillMinimumPathBtn, #fillMaximumPathBtn, #exportNamesIdsBtn, #exportFlowchartBtn, #viewFlowchartBtn,
-#downloadPayloadBtn, #debugMenu, #clearSectionAnswersBtn, #clearAllAnswersBtn,
+/* Public, free interviews: no cart or checkout, and no developer controls but a developer's (html.fs-developer, a
+   signed-in approver): js/interview.js takes the debug menu out of the page for everyone else, and this hides it
+   while the page loads. A developer's debug menu shows when opened (Ctrl+Shift), with its buttons. Download Payload
+   can't work on the website (only the tools server has /api/test-payload): js/interview.js removes it. */
+html:not(.fs-developer) #debugMenu, #downloadPayloadBtn,
 #productionCheckoutTools, #viewCartBtn, #addToCartBtn, #cart-icon-link, #cart-overlay, #cart-side-menu { display: none !important; }
+/* A developer's debug menu (the generator draws it): its buttons one column of one width, not each its own width
+   and centered (a ragged stack), and its close button a full touch target. */
+html.fs-developer #debugMenu button[id$="Btn"] { width: 100%; margin: 0 !important; }
+html.fs-developer #debugMenu div:has(> #fillMaximumPathBtn) { flex: 1 1 180px !important; }
+html.fs-developer #debugMenu #closeDebugMenu { width: 44px !important; height: 44px !important; top: 6px !important; right: 6px !important; }
 
 /* The finish: "Your forms are ready", with one clear download ------------------ */
 html body.fs-interview .thank-you-message {

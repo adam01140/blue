@@ -1,0 +1,275 @@
+{
+ "_about": [
+  "Where each interview's forms go once they are filled, and who to ask for help (independent review of the living trust, December 1, 2026: the finish screen told everyone to 'file them with the court', and Your Filing Checklist.pdf sent everyone to the court's self-help center, also where nothing goes to a court).",
+  "Each guide (data/guides/<card id>.json) names its kinds: \"destination\" (one kind for every interview behind the card, or { \"<folder>\": kind }) and \"referral\". Decide them from the guide's own checklist and the official instructions.",
+  "finish.<kind>.line: the line under 'Your forms are ready' (scripts/sync-layout.js writes it into the page from data/checklists.json). One line on a desktop: scripts/check-guides.js measures it. 'court' says whether the papers themselves are filed with a court. 'evidence': each must match a step of the interview's checklist (case-insensitive); for a kind whose papers don't go to a court, the first is the step that sends them where they go, and no checklist of a court kind may have one. 'contradicts': no step may match. 'referrals': the referral kinds that fit.",
+  "referral.<kind>.text: the help line in the footer of Your Filing Checklist.pdf (js/my-documents.js); .html: the same on the card's intro page and its category page (scripts/build-catalog.js). 'groups': a category whose cards all share a group but not one kind.",
+  "Sources for the referrals: courts' self-help centers help with court cases (selfhelp.courts.ca.gov); the State Bar certifies Estate Planning, Trust & Probate Law specialists (calbar.ca.gov, Find a Certified Specialist); legal services for people 60 or older, through each county's Area Agency on Aging (aging.ca.gov, Legal Services); only a lawyer or a representative accredited by the Justice Department's Recognition and Accreditation Program can give immigration legal advice, and a notary public can't (uscis.gov, Avoid Scams: Legal Services; justice.gov/eoir).",
+  "Small claims (persona review, December 2, 2026): the small claims forms send people to the county's free small claims advisor ('Your county’s Small Claims Advisor can help for free', SC-100, SC-120, SC-108, SC-290; SC-100-INFO: 'The law requires each county to provide assistance in small claims cases free of charge'). The small claims cards name \"small-claims\"; EJ-001 and EJ-100, which serve civil judgments too, keep \"court\"."
+ ],
+ "finish": {
+  "court": {
+   "line": "Download them below, then print, sign and file them with the court.",
+   "court": true,
+   "referrals": [
+    "court",
+    "small-claims"
+   ],
+   "evidence": [
+    "^(?=.*\\b(file|filed|filing|turn in|take|give|bring|return|send|mail)\\b)(?=.*\\b(court|clerk)\\b)"
+   ],
+   "contradicts": [
+    "\\bnothing (is|gets) filed with (a|the|any) court\\b",
+    "\\b(do not|don.t) file (this form|it) (with|at|in) the court\\b",
+    "\\b(do not|don.t) file it or e-file it\\b",
+    "\\bnot part of your case file\\b"
+   ]
+  },
+  "court-notary": {
+   "line": "Download them below. Sign them in front of a notary, then file them with the court.",
+   "court": true,
+   "referrals": [
+    "court",
+    "small-claims"
+   ],
+   "evidence": [
+    "\\bnotary\\b",
+    "^(?=.*\\b(file|filed|filing|turn in|take|give|bring|return|send|mail)\\b)(?=.*\\b(court|clerk)\\b)"
+   ],
+   "contradicts": [
+    "\\bnothing (is|gets) filed with (a|the|any) court\\b",
+    "\\b(do not|don.t) file (this form|it) (with|at|in) the court\\b",
+    "\\b(do not|don.t) file it or e-file it\\b",
+    "\\bnot part of your case file\\b"
+   ]
+  },
+  "court-then-recorder": {
+   "line": "Print and sign them. They go to the court clerk first, then to the county recorder.",
+   "court": true,
+   "referrals": [
+    "court",
+    "small-claims"
+   ],
+   "evidence": [
+    "\\bclerk\\b",
+    "\\bcounty recorder\\b"
+   ],
+   "contradicts": [
+    "\\bnothing (is|gets) filed with (a|the|any) court\\b",
+    "\\b(do not|don.t) file (this form|it) (with|at|in) the court\\b",
+    "\\bnot part of your case file\\b"
+   ]
+  },
+  "court-then-sheriff": {
+   "line": "Print and sign them. Take them to the court clerk first, then to the sheriff.",
+   "court": true,
+   "referrals": [
+    "court"
+   ],
+   "evidence": [
+    "\\bclerk\\b",
+    "\\bsheriff\\b"
+   ],
+   "contradicts": [
+    "\\bnothing (is|gets) filed with (a|the|any) court\\b",
+    "\\b(do not|don.t) file (this form|it) (with|at|in) the court\\b",
+    "\\bnot part of your case file\\b"
+   ]
+  },
+  "referee-then-court": {
+   "line": "Print and sign them. Send them to the probate referee first, then to the court.",
+   "court": true,
+   "referrals": [
+    "court"
+   ],
+   "evidence": [
+    "\\bprobate referee\\b",
+    "\\bprobate clerk\\b"
+   ],
+   "contradicts": [
+    "\\bnothing (is|gets) filed with (a|the|any) court\\b",
+    "\\b(do not|don.t) file (this form|it) (with|at|in) the court\\b",
+    "\\bnot part of your case file\\b"
+   ]
+  },
+  "mail-then-court": {
+   "line": "Print and sign them. Mail the notices first, then file them with the court.",
+   "court": true,
+   "referrals": [
+    "court"
+   ],
+   "evidence": [
+    "^(?=.*\\bmail\\b)(?=.*\\bnotice\\b)",
+    "\\bprobate clerk\\b"
+   ],
+   "contradicts": [
+    "\\bnothing (is|gets) filed with (a|the|any) court\\b",
+    "\\bnot part of your case file\\b"
+   ]
+  },
+  "trust": {
+   "line": "Print them. Your checklist says how to sign them and what to record and keep.",
+   "court": false,
+   "referrals": [
+    "estate"
+   ],
+   "evidence": [
+    "\\bnothing is filed with a court\\b",
+    "\\bnotary\\b",
+    "\\bcounty recorder\\b"
+   ],
+   "contradicts": [
+    "(^|[.!?]\\s+)(file|turn in) (it|them|this form|these forms|your forms|the forms) (with|at|in) the (court|clerk|court clerk)\\b"
+   ]
+  },
+  "uscis": {
+   "line": "Download them below, then print and sign them, and mail them to USCIS.",
+   "court": false,
+   "referrals": [
+    "immigration"
+   ],
+   "evidence": [
+    "\\bUSCIS\\b",
+    "\\bmail"
+   ],
+   "contradicts": [
+    "(^|[.!?]\\s+)(file|turn in) (it|them|this form|these forms|your forms|the forms) (with|at|in) the (court|clerk|court clerk)\\b"
+   ]
+  },
+  "employer": {
+   "line": "Download them below, then print and sign them, and give them to your employer.",
+   "court": false,
+   "referrals": [
+    "employer"
+   ],
+   "evidence": [
+    "\\bgive the signed form to your employer\\b"
+   ],
+   "contradicts": [
+    "(^|[.!?]\\s+)(file|turn in) (it|them|this form|these forms|your forms|the forms) (with|at|in) the (court|clerk|court clerk)\\b"
+   ]
+  },
+  "requester": {
+   "line": "Download them below, then print and sign them, and give them to whoever asked.",
+   "court": false,
+   "referrals": [
+    "requester"
+   ],
+   "evidence": [
+    "\\bto the person or business that asked for it\\b"
+   ],
+   "contradicts": [
+    "(^|[.!?]\\s+)(file|turn in) (it|them|this form|these forms|your forms|the forms) (with|at|in) the (court|clerk|court clerk)\\b"
+   ]
+  },
+  "livescan": {
+   "line": "Download them below, then print them and take them to a Live Scan site.",
+   "court": false,
+   "referrals": [
+    "livescan"
+   ],
+   "evidence": [
+    "\\bfind a Live Scan site\\b",
+    "\\bbring the form\\b"
+   ],
+   "contradicts": [
+    "(^|[.!?]\\s+)(file|turn in) (it|them|this form|these forms|your forms|the forms) (with|at|in) the (court|clerk|court clerk)\\b"
+   ]
+  },
+  "levying-officer": {
+   "line": "Print and sign them, then take or mail them to the levying officer, not the court.",
+   "court": false,
+   "referrals": [
+    "court"
+   ],
+   "evidence": [
+    "\\b(take or mail|mail or take)\\b.*\\blevying officer\\b",
+    "\\b(do not|don.t) file it at the court\\b"
+   ],
+   "contradicts": [
+    "(^|[.!?]\\s+)(file|turn in) (it|them|this form|these forms|your forms|the forms|your claim) (with|at|in) the (court|clerk|court clerk)\\b"
+   ]
+  },
+  "creditor": {
+   "line": "Print and sign them, then mail or give them to the person you owe, not the court.",
+   "court": false,
+   "referrals": [
+    "court",
+    "small-claims"
+   ],
+   "evidence": [
+    "\\b(mail|deliver)\\b.*\\bto the judgment creditor\\b",
+    "\\b(do not|don.t) file this form with the court\\b"
+   ],
+   "contradicts": [
+    "(^|[.!?]\\s+)(file|turn in) (it|them|this form|these forms|your forms|the forms) (with|at|in) the (court|clerk|court clerk|small claims clerk)\\b"
+   ]
+  },
+  "probation": {
+   "line": "Print and sign them, then give them to the probation department.",
+   "court": false,
+   "referrals": [
+    "court"
+   ],
+   "evidence": [
+    "^(?=.*\\b(take|give|send)\\b)(?=.*\\bprobation (department|officer)\\b)"
+   ],
+   "contradicts": [
+    "(^|[.!?]\\s+)(file|turn in) (it|them|this form|these forms|your forms|the forms|the petition) (with|at|in) the (court|clerk|court clerk|juvenile court)\\b"
+   ]
+  },
+  "ada": {
+   "line": "Print and sign them, then give them to the court’s ADA coordinator.",
+   "court": false,
+   "referrals": [
+    "court"
+   ],
+   "evidence": [
+    "\\bgive the form to the ADA coordinator\\b",
+    "\\bnot part of your case file\\b"
+   ],
+   "contradicts": [
+    "(^|[.!?]\\s+)(file|turn in) (it|them|this form|these forms|your forms|the forms) (with|at|in) the (court|clerk|court clerk)\\b"
+   ]
+  }
+ },
+ "referral": {
+  "court": {
+   "text": "For help, ask your court's free self-help center.",
+   "html": "For free help deciding, visit the <a href=\"https://selfhelp.courts.ca.gov/\" target=\"_blank\" rel=\"noopener\">California Courts Self-Help Guide</a> or your court’s self-help center."
+  },
+  "small-claims": {
+   "text": "For help, ask your county's free small claims advisor.",
+   "html": "For free help, ask your county’s <a href=\"https://selfhelp.courts.ca.gov/small-claims-advisor\" target=\"_blank\" rel=\"noopener\">small claims advisor</a>."
+  },
+  "estate": {
+   "text": "For help, ask an estate planning lawyer, or, if you are 60 or older, your county's free legal services for seniors.",
+   "html": "For help deciding, talk with an estate planning lawyer (the <a href=\"https://www.calbar.ca.gov/public/find-legal-professionals/find-certified-specialist\" target=\"_blank\" rel=\"noopener\">State Bar of California</a> lists certified specialists) or, if you’re 60 or older, your county’s <a href=\"https://aging.ca.gov/Programs_and_Services/Legal_Services/\" target=\"_blank\" rel=\"noopener\">free legal services for seniors</a>."
+  },
+  "immigration": {
+   "text": "For help, ask an immigration lawyer or a representative accredited by the U.S. Department of Justice. A notario or notary public can't give you legal advice.",
+   "html": "For help, ask an immigration lawyer or a <a href=\"https://www.justice.gov/eoir/recognition-and-accreditation-program\" target=\"_blank\" rel=\"noopener\">representative accredited by the U.S. Department of Justice</a>. A notario or notary public <a href=\"https://www.uscis.gov/scams-fraud-and-misconduct/avoid-scams/legal-services\" target=\"_blank\" rel=\"noopener\">can’t give you legal advice</a>.",
+   "group": "immigration"
+  },
+  "employer": {
+   "text": "For help, ask your employer's payroll or human resources office.",
+   "html": "For help, ask your employer’s payroll or human resources office.",
+   "group": "jobs"
+  },
+  "requester": {
+   "text": "For help, ask the person or business that asked you for this form.",
+   "html": "For help, ask the person or business that asked you for the form.",
+   "group": "jobs"
+  },
+  "livescan": {
+   "text": "For help, ask the agency or employer that asked you to get fingerprinted.",
+   "html": "For help, ask the agency or employer that asked you to get fingerprinted.",
+   "group": "jobs"
+  }
+ },
+ "groups": {
+  "jobs": {
+   "html": "For help, ask the employer or office that asked you for the form."
+  }
+ }
+}

@@ -6,8 +6,8 @@ Open it through the dev server (npm start, or the flowchart-dev launch config):
   One section at a time: http://localhost:8080/live-sites/defendant-s-claim-and-order-to-go-to-small-claims-court/index.html?mode=section
 
 By project id (the links to hand out - they follow the project, not this folder):
-  One question at a time: http://localhost:8080/form/defendant-s-claim-and-order-to-go-to-small-claims-court/question.html?saved=11-25-26_8-49pm
-  One section at a time: http://localhost:8080/form/defendant-s-claim-and-order-to-go-to-small-claims-court/section.html?saved=11-25-26_8-49pm
+  One question at a time: http://localhost:8080/form/defendant-s-claim-and-order-to-go-to-small-claims-court/question.html?saved=12-2-26_3-54am
+  One section at a time: http://localhost:8080/form/defendant-s-claim-and-order-to-go-to-small-claims-court/section.html?saved=12-2-26_3-54am
 
 The PDFs are filled by the dev server's POST /edit_pdf, so opening index.html
 as a file shows the form but cannot produce PDFs. This folder keeps its own

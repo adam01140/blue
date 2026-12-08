@@ -139,7 +139,7 @@
     var k = function (s) { return '<kbd>' + s + '</kbd>'; };
     body.innerHTML = back +
       '<p>Keys for testing an interview without typing every answer. They fill in sample answers, so never file what they produce. ' +
-      'They work on every interview page, in either style (all questions on a page, or one at a time). On a Mac, use the ' + k('control') + ' key, not ' + k('command') + '.</p>' +
+      'They work on every interview page, in either style (all questions on a page, or one at a time), while you’re signed in as an approver in this browser. Nobody else has them. On a Mac, use the ' + k('control') + ' key, not ' + k('command') + '.</p>' +
       '<div class="fs-packet__keys">' +
       '<section><h3>' + k('Ctrl') + ' + ' + k('&lt;') + ' <span>Fill this step</span></h3>' +
       '<p>' + k('Ctrl') + ' + ' + k('Shift') + ' + ' + k(',') + ' on most keyboards (the comma key is the one with &lt; on it). Answers only the questions on the step you’re looking at, choosing for each the answer that opens the most on that step. ' +

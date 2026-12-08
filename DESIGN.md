@@ -49,6 +49,11 @@ pipeline with its own markup, CSS and scripts. `sync-layout.js` makes it a page 
   `data/guides/`), each step kept or left out by the forms the packet has; the same steps are the packet's
   last document, "Your Filing Checklist.pdf" (made in the browser with pdf-lib, `/vendor/pdf-lib`), in
   Download, Preview and My Forms. An interview without a guide keeps its form's own checklist.
+  With a guide, the flowchart's own checklist (`checklistItems` / `checklistLogic` in the GUI JSON) is not used
+  at all. A step that depends on an answer goes in the guide: `"if": { "ticked": [box names] }` keeps it only
+  when one of those boxes is ticked or answered, and `{{name}}` in its words puts in that answer
+  (`js/my-documents.js checklistSteps`, checked by `scripts/check-guides.js`). The persona reviews of
+  December 2, 2026 read every packet's real "Your Filing Checklist.pdf"; 20 answer-based steps were added that way.
 - **A packet's documents** are one list wherever they show (`js/fs-preview.js`: the finish screen's Preview,
   My Forms' Preview all, a card's Includes): headed by the form number and name, main forms first, then
   attachments and added forms ("Goes with FW-001"), then other files, each with a picture of its first page

@@ -1645,8 +1645,8 @@
       "sectionName": "Your Claim",
       "questions": [
         {
-          "questionId": 14,
-          "text": "Why are you claiming an exemption?",
+          "questionId": 44,
+          "text": "What is the judgment for?",
           "type": "dropdown",
           "logic": {
             "enabled": true,
@@ -1658,6 +1658,157 @@
               {
                 "prevQuestion": "12",
                 "prevAnswer": "Another address"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "A regular debt, like a credit card, a loan, a medical bill or rent",
+                "type": "checkbox",
+                "nodeId": "wg006_debt_kind_regular",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Past-due child support or spousal support",
+                "type": "checkbox",
+                "nodeId": "wg006_debt_kind_support",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Lawyer's fees a family court ordered me to pay, or wages I owe someone who worked for me",
+                "type": "checkbox",
+                "nodeId": "wg006_debt_kind_no_need",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Taxes owed to a California state tax agency",
+                "type": "checkbox",
+                "nodeId": "wg006_debt_kind_tax",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Something else, or I'm not sure",
+                "type": "checkbox",
+                "nodeId": "wg006_debt_kind_other",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "44",
+                "prevAnswer": "Past-due child support or spousal support",
+                "message": "This claim can't be used when the garnishment collects child support or spousal support. Form WG-003 says you can't get an exemption for past-due support, and that support can be changed only by the family court that ordered it. Your court's family law facilitator or self-help center can help, for free."
+              },
+              {
+                "prevQuestion": "44",
+                "prevAnswer": "Taxes owed to a California state tax agency",
+                "message": "This claim isn't for a withholding for state taxes. If a California tax agency sent you an Application for Earnings Withholding Order for Taxes (form WG-020), FormStar's \"Claim an exemption from a state tax wage withholding\" (form WG-026) is the claim for that. If the agency sent the order straight to your employer, follow the instructions on that order."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "It's on the Earnings Withholding Order (form WG-002) or the court's judgment. Some kinds of debt change what you can ask for (form WG-003, Employee Instructions)."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "A regular debt, like a credit card, a loan, a medical bill or rent",
+            "Past-due child support or spousal support",
+            "Lawyer's fees a family court ordered me to pay, or wages I owe someone who worked for me",
+            "Taxes owed to a California state tax agency",
+            "Something else, or I'm not sure"
+          ],
+          "labels": [],
+          "nameId": "wg006_debt_kind",
+          "placeholder": ""
+        },
+        {
+          "questionId": 14,
+          "text": "Why are you claiming an exemption?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "44",
+                "prevAnswer": "A regular debt, like a credit card, a loan, a medical bill or rent"
+              },
+              {
+                "prevQuestion": "44",
+                "prevAnswer": "Past-due child support or spousal support"
+              },
+              {
+                "prevQuestion": "44",
+                "prevAnswer": "Lawyer's fees a family court ordered me to pay, or wages I owe someone who worked for me"
+              },
+              {
+                "prevQuestion": "44",
+                "prevAnswer": "Taxes owed to a California state tax agency"
+              },
+              {
+                "prevQuestion": "44",
+                "prevAnswer": "Something else, or I'm not sure"
               }
             ]
           },
@@ -4393,7 +4544,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "Item 5, including car payments and other installment payments: the creditor, what it is for (for example car loan), the monthly payment, the balance, and the name of the person who owes it. The monthly payments add up to item 4j. Enter 0 if none."
+            "text": "Item 5, including car payments and other installment payments: the creditor, what it is for, the monthly payment, the balance, and the name of the person who owes it. The box for what it is for is small, so use a word or two, for example car loan or card. The monthly payments add up to item 4j. Enter 0 if none."
           },
           "infoBox": {
             "enabled": false,
@@ -5134,7 +5285,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 9,
-  "questionCounter": 44,
+  "questionCounter": 45,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Claim of Exemption (Wage Garnishment)",
@@ -5170,7 +5321,26 @@
       "join": " "
     }
   ],
-  "alertRules": [],
+  "alertRules": [
+    {
+      "id": "alertRule0",
+      "alertNodeId": "130",
+      "mode": "all",
+      "message": "When you owe the debt to a lawyer because of a family court order, or owe it to a former employee for wages, you can't ask to keep money you need for support (form WG-003; Code of Civil Procedure section 706.051). You can still claim that your earnings are below the legal minimum, if they are. Change your reason, or ask your court's self-help center.",
+      "conditions": [
+        {
+          "questionId": "44",
+          "op": "is",
+          "value": "Lawyer's fees a family court ordered me to pay, or wages I owe someone who worked for me"
+        },
+        {
+          "questionId": "14",
+          "op": "isNot",
+          "value": "My earnings are below the legal minimum amount for an earnings withholding order"
+        }
+      ]
+    }
+  ],
   "linkedCheckboxes": [],
   "inverseCheckboxes": [],
   "fieldCapacity": {
@@ -6097,6 +6267,8 @@
             "wg006_other_state_hidden": "Wyoming",
             "wg006_other_state_short": "WY",
             "wg006_other_zip_code": "90210",
+            "wg006_debt_kind": "Something else, or I'm not sure",
+            "wg006_debt_kind_dropdown": "Something else, or I'm not sure",
             "wg006_claim": "I need part of my earnings each pay period to support myself or my family",
             "wg006_claim_dropdown": "I need part of my earnings each pay period to support myself or my family",
             "wg006_amount_needed": "$100",
@@ -6453,6 +6625,7 @@
             "wg007_has_other_facts_yes": true,
             "wg007_ewo_in_effect_yes": true,
             "wg007_assignment_in_effect_yes": true,
+            "wg006_debt_kind_other": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -6474,6 +6647,7 @@
             "question-container-11",
             "question-container-12",
             "question-container-13",
+            "question-container-44",
             "question-container-14",
             "question-container-15",
             "question-container-16",
@@ -6506,7 +6680,7 @@
             "question-container-43"
           ],
           "markers": true,
-          "logic": "7699:l06tc7"
+          "logic": "8520:uuhbcb"
         },
         "minimum": {
           "values": {
@@ -6544,6 +6718,8 @@
             "wg006_other_state_hidden": "Illinois",
             "wg006_other_state_short": "IL",
             "wg006_other_zip_code": "90210",
+            "wg006_debt_kind": "Something else, or I'm not sure",
+            "wg006_debt_kind_dropdown": "Something else, or I'm not sure",
             "wg006_claim": "I need part of my earnings each pay period to support myself or my family",
             "wg006_claim_dropdown": "I need part of my earnings each pay period to support myself or my family",
             "wg006_amount_needed": "$100",
@@ -6657,6 +6833,7 @@
             "wg007_has_other_facts_no": true,
             "wg007_ewo_in_effect_no": true,
             "wg007_assignment_in_effect_no": true,
+            "wg006_debt_kind_other": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -6678,6 +6855,7 @@
             "question-container-11",
             "question-container-12",
             "question-container-13",
+            "question-container-44",
             "question-container-14",
             "question-container-15",
             "question-container-16",
@@ -6702,9 +6880,9 @@
             "question-container-42"
           ],
           "markers": true,
-          "logic": "7699:l06tc7"
+          "logic": "8520:uuhbcb"
         },
-        "bakedAt": "2026-11-26T04:34:13.482Z"
+        "bakedAt": "2026-12-02T10:51:41.428Z"
       },
       "section": {
         "maximum": {
@@ -6749,6 +6927,8 @@
             "wg006_other_state_hidden": "Wyoming",
             "wg006_other_state_short": "WY",
             "wg006_other_zip_code": "90210",
+            "wg006_debt_kind": "Something else, or I'm not sure",
+            "wg006_debt_kind_dropdown": "Something else, or I'm not sure",
             "wg006_claim": "I need part of my earnings each pay period to support myself or my family",
             "wg006_claim_dropdown": "I need part of my earnings each pay period to support myself or my family",
             "wg006_amount_needed": "$100",
@@ -7105,6 +7285,7 @@
             "wg007_has_other_facts_yes": true,
             "wg007_ewo_in_effect_yes": true,
             "wg007_assignment_in_effect_yes": true,
+            "wg006_debt_kind_other": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -7126,6 +7307,7 @@
             "question-container-11",
             "question-container-12",
             "question-container-13",
+            "question-container-44",
             "question-container-14",
             "question-container-15",
             "question-container-16",
@@ -7158,7 +7340,7 @@
             "question-container-43"
           ],
           "markers": true,
-          "logic": "7695:19uvehn"
+          "logic": "8516:srh7wf"
         },
         "minimum": {
           "values": {
@@ -7196,6 +7378,8 @@
             "wg006_other_state_hidden": "Illinois",
             "wg006_other_state_short": "IL",
             "wg006_other_zip_code": "90210",
+            "wg006_debt_kind": "Something else, or I'm not sure",
+            "wg006_debt_kind_dropdown": "Something else, or I'm not sure",
             "wg006_claim": "I need part of my earnings each pay period to support myself or my family",
             "wg006_claim_dropdown": "I need part of my earnings each pay period to support myself or my family",
             "wg006_amount_needed": "$100",
@@ -7309,6 +7493,7 @@
             "wg007_has_other_facts_no": true,
             "wg007_ewo_in_effect_no": true,
             "wg007_assignment_in_effect_no": true,
+            "wg006_debt_kind_other": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -7330,6 +7515,7 @@
             "question-container-11",
             "question-container-12",
             "question-container-13",
+            "question-container-44",
             "question-container-14",
             "question-container-15",
             "question-container-16",
@@ -7354,11 +7540,11 @@
             "question-container-42"
           ],
           "markers": true,
-          "logic": "7695:19uvehn"
+          "logic": "8516:srh7wf"
         },
-        "bakedAt": "2026-11-26T04:34:27.599Z"
+        "bakedAt": "2026-12-02T10:51:56.474Z"
       }
     },
-    "bakedAt": "2026-11-26T04:34:27.599Z"
+    "bakedAt": "2026-12-02T10:51:56.474Z"
   }
 }

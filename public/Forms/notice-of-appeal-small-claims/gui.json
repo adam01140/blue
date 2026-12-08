@@ -398,8 +398,8 @@
           "placeholder": ""
         },
         {
-          "questionId": 5,
-          "text": "What are you appealing?",
+          "questionId": 47,
+          "text": "Which of these is true?",
           "type": "dropdown",
           "logic": {
             "enabled": true,
@@ -415,6 +415,157 @@
               {
                 "prevQuestion": "4",
                 "prevAnswer": "Any Text"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "I was at the trial, and the judge ordered me to pay money on a claim filed against me",
+                "type": "checkbox",
+                "nodeId": "appeal_basis_owe",
+                "textboxText": ""
+              },
+              {
+                "trigger": "I missed the trial, I asked the court to cancel the judgment (form SC-135), and the court said no",
+                "type": "checkbox",
+                "nodeId": "appeal_basis_vacate_denied",
+                "textboxText": ""
+              },
+              {
+                "trigger": "I'm the defendant's insurance company, and the judgment against the defendant is more than $2,500",
+                "type": "checkbox",
+                "nodeId": "appeal_basis_insurer",
+                "textboxText": ""
+              },
+              {
+                "trigger": "I lost only on a claim I filed myself",
+                "type": "checkbox",
+                "nodeId": "appeal_basis_own_claim",
+                "textboxText": ""
+              },
+              {
+                "trigger": "I missed the trial, and I haven't asked the court to cancel the judgment",
+                "type": "checkbox",
+                "nodeId": "appeal_basis_missed",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "47",
+                "prevAnswer": "I lost only on a claim I filed myself",
+                "message": "No one can appeal a loss on a claim they filed themselves (forms SC-100 and SC-200-INFO). If the judgment has a clerical mistake, or the court used the wrong law, you can ask the small claims court to correct or cancel it (form SC-108). Do it within 30 days after the clerk mailed the judgment notice."
+              },
+              {
+                "prevQuestion": "47",
+                "prevAnswer": "I missed the trial, and I haven't asked the court to cancel the judgment",
+                "message": "If you weren't at the trial, you can't appeal yet. First ask the small claims court to cancel the judgment (form SC-135, Motion to Vacate Judgment). File it within 30 days after the judgment notice was handed or mailed to you. If the court says no, you then have 10 days to appeal (form SC-200-INFO)."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Only the side ordered to pay money can appeal (form SC-200-INFO). No one can appeal a loss on a claim they filed themselves."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "I was at the trial, and the judge ordered me to pay money on a claim filed against me",
+            "I missed the trial, I asked the court to cancel the judgment (form SC-135), and the court said no",
+            "I'm the defendant's insurance company, and the judgment against the defendant is more than $2,500",
+            "I lost only on a claim I filed myself",
+            "I missed the trial, and I haven't asked the court to cancel the judgment"
+          ],
+          "labels": [],
+          "nameId": "appeal_basis",
+          "placeholder": ""
+        },
+        {
+          "questionId": 5,
+          "text": "What are you appealing?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "47",
+                "prevAnswer": "I was at the trial, and the judge ordered me to pay money on a claim filed against me"
+              },
+              {
+                "prevQuestion": "47",
+                "prevAnswer": "I missed the trial, I asked the court to cancel the judgment (form SC-135), and the court said no"
+              },
+              {
+                "prevQuestion": "47",
+                "prevAnswer": "I'm the defendant's insurance company, and the judgment against the defendant is more than $2,500"
+              },
+              {
+                "prevQuestion": "47",
+                "prevAnswer": "I lost only on a claim I filed myself"
+              },
+              {
+                "prevQuestion": "47",
+                "prevAnswer": "I missed the trial, and I haven't asked the court to cancel the judgment"
               }
             ]
           },
@@ -515,8 +666,8 @@
       "sectionName": "The Court and Case",
       "questions": [
         {
-          "questionId": 6,
-          "text": "Which county is the court in?",
+          "questionId": 48,
+          "text": "Are you still within the deadline to appeal?",
           "type": "dropdown",
           "logic": {
             "enabled": true,
@@ -528,6 +679,119 @@
               {
                 "prevQuestion": "5",
                 "prevAnswer": "The court's denial of a motion to vacate (cancel) the small claims judgment"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "Yes",
+                "type": "checkbox",
+                "nodeId": "appeal_in_time_yes",
+                "textboxText": ""
+              },
+              {
+                "trigger": "No, the deadline has passed",
+                "type": "checkbox",
+                "nodeId": "appeal_in_time_no",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "48",
+                "prevAnswer": "No, the deadline has passed",
+                "message": "A Notice of Appeal must be filed within 30 days after the judgment notice was handed or mailed to you, or within 10 days after the notice denying your request to cancel was mailed (form SC-200-INFO). That time has passed. Ask your county's free small claims advisor what you can still do."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "The deadline is 30 days after the judgment notice (form SC-130 or SC-200) was handed or mailed to you. If the court said no to canceling the judgment, it's 10 days after that notice was mailed. The mailing date is on the clerk's certificate of mailing."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "Yes",
+            "No, the deadline has passed"
+          ],
+          "labels": [],
+          "nameId": "appeal_in_time",
+          "placeholder": ""
+        },
+        {
+          "questionId": 6,
+          "text": "Which county is the court in?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "48",
+                "prevAnswer": "Yes"
+              },
+              {
+                "prevQuestion": "48",
+                "prevAnswer": "No, the deadline has passed"
               }
             ]
           },
@@ -661,15 +925,6 @@
             "Yuba"
           ],
           "labels": [],
-          "linking": {
-            "enabled": false,
-            "targetId": ""
-          },
-          "image": {
-            "url": "",
-            "width": 0,
-            "height": 0
-          },
           "nameId": "court_name",
           "placeholder": ""
         },
@@ -929,8 +1184,10 @@
           },
           "pdfLogic": {
             "enabled": false,
-            "conditions": [],
-            "pdfs": []
+            "pdfName": "",
+            "pdfDisplayName": "",
+            "stripePriceId": "",
+            "conditions": []
           },
           "alertLogic": {
             "enabled": false,
@@ -994,9 +1251,6 @@
             "width": 0,
             "height": 0
           },
-          "placeholder": "",
-          "nodeId": "court_location",
-          "amounts": [],
           "allFieldsInOrder": [
             {
               "type": "label",
@@ -1048,7 +1302,9 @@
               "nameId": "court_zip_code",
               "placeholder": "court_zip_code"
             }
-          ]
+          ],
+          "amounts": [],
+          "nodeId": "court_location"
         },
         {
           "questionId": 8,
@@ -6125,7 +6381,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 5,
-  "questionCounter": 47,
+  "questionCounter": 49,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Notice of Appeal (Small Claims)",
@@ -6730,8 +6986,12 @@
             "appeal_insurer_name": "appeal_insurer_name Maria Elena Rodriguez-Vasquez 18[end]",
             "appeal_insured_defendant": "appeal_insured_defendantx[end]",
             "appeal_insurer_signer": "appeal_insurer_signer",
+            "appeal_basis": "I'm the defendant's insurance company, and the judgment against the defendant is more than $2,500",
+            "appeal_basis_dropdown": "I'm the defendant's insurance company, and the judgment against the defendant is more than $2,500",
             "appeal_from": "The court's denial of a motion to vacate (cancel) the small claims judgment",
             "appeal_from_dropdown": "The court's denial of a motion to vacate (cancel) the small claims judgment",
+            "appeal_in_time": "Yes",
+            "appeal_in_time_dropdown": "Yes",
             "court_name": "Yuba",
             "court_name_yuba": true,
             "court_name_dropdown": "Yuba",
@@ -6923,6 +7183,8 @@
             "appeal_defendant_more_7_yes": true,
             "appeal_defendant_more_8_yes": true,
             "appeal_defendant_more_9_yes": true,
+            "appeal_basis_insurer": true,
+            "appeal_in_time_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -6937,7 +7199,9 @@
             "question-container-2",
             "question-container-3",
             "question-container-4",
+            "question-container-47",
             "question-container-5",
+            "question-container-48",
             "question-container-6",
             "question-container-7",
             "question-container-8",
@@ -6981,7 +7245,7 @@
             "question-container-46"
           ],
           "markers": true,
-          "logic": "10615:1k1ujey"
+          "logic": "11905:yoeprc"
         },
         "minimum": {
           "values": {
@@ -6990,8 +7254,12 @@
             "appeal_insurer_name": "appeal_insurer_name",
             "appeal_insured_defendant": "appeal_insured_defendant",
             "appeal_insurer_signer": "appeal_insurer_signer",
+            "appeal_basis": "I missed the trial, I asked the court to cancel the judgment (form SC-135), and the court said no",
+            "appeal_basis_dropdown": "I missed the trial, I asked the court to cancel the judgment (form SC-135), and the court said no",
             "appeal_from": "The court's denial of a motion to vacate (cancel) the small claims judgment",
             "appeal_from_dropdown": "The court's denial of a motion to vacate (cancel) the small claims judgment",
+            "appeal_in_time": "Yes",
+            "appeal_in_time_dropdown": "Yes",
             "court_name": "Del Norte",
             "court_name_del_norte": true,
             "court_name_dropdown": "Del Norte",
@@ -7028,6 +7296,8 @@
             "appeal_from_denial": true,
             "appeal_plaintiff_more_1_no": true,
             "appeal_defendant_more_1_no": true,
+            "appeal_basis_vacate_denied": true,
+            "appeal_in_time_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -7042,7 +7312,9 @@
             "question-container-2",
             "question-container-3",
             "question-container-4",
+            "question-container-47",
             "question-container-5",
+            "question-container-48",
             "question-container-6",
             "question-container-7",
             "question-container-8",
@@ -7052,9 +7324,9 @@
             "question-container-29"
           ],
           "markers": true,
-          "logic": "10615:1k1ujey"
+          "logic": "11905:yoeprc"
         },
-        "bakedAt": "2026-11-26T06:51:14.664Z"
+        "bakedAt": "2026-12-02T11:24:46.220Z"
       },
       "section": {
         "maximum": {
@@ -7064,8 +7336,12 @@
             "appeal_insurer_name": "appeal_insurer_name Maria Elena Rodriguez-Vasquez 18[end]",
             "appeal_insured_defendant": "appeal_insured_defendantx[end]",
             "appeal_insurer_signer": "appeal_insurer_signer",
+            "appeal_basis": "I'm the defendant's insurance company, and the judgment against the defendant is more than $2,500",
+            "appeal_basis_dropdown": "I'm the defendant's insurance company, and the judgment against the defendant is more than $2,500",
             "appeal_from": "The court's denial of a motion to vacate (cancel) the small claims judgment",
             "appeal_from_dropdown": "The court's denial of a motion to vacate (cancel) the small claims judgment",
+            "appeal_in_time": "Yes",
+            "appeal_in_time_dropdown": "Yes",
             "court_name": "Yuba",
             "court_name_yuba": true,
             "court_name_dropdown": "Yuba",
@@ -7257,6 +7533,8 @@
             "appeal_defendant_more_7_yes": true,
             "appeal_defendant_more_8_yes": true,
             "appeal_defendant_more_9_yes": true,
+            "appeal_basis_insurer": true,
+            "appeal_in_time_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -7271,7 +7549,9 @@
             "question-container-2",
             "question-container-3",
             "question-container-4",
+            "question-container-47",
             "question-container-5",
+            "question-container-48",
             "question-container-6",
             "question-container-7",
             "question-container-8",
@@ -7315,7 +7595,7 @@
             "question-container-46"
           ],
           "markers": true,
-          "logic": "10615:1k1ujey"
+          "logic": "11905:yoeprc"
         },
         "minimum": {
           "values": {
@@ -7324,8 +7604,12 @@
             "appeal_insurer_name": "appeal_insurer_name",
             "appeal_insured_defendant": "appeal_insured_defendant",
             "appeal_insurer_signer": "appeal_insurer_signer",
+            "appeal_basis": "I missed the trial, I asked the court to cancel the judgment (form SC-135), and the court said no",
+            "appeal_basis_dropdown": "I missed the trial, I asked the court to cancel the judgment (form SC-135), and the court said no",
             "appeal_from": "The court's denial of a motion to vacate (cancel) the small claims judgment",
             "appeal_from_dropdown": "The court's denial of a motion to vacate (cancel) the small claims judgment",
+            "appeal_in_time": "Yes",
+            "appeal_in_time_dropdown": "Yes",
             "court_name": "Del Norte",
             "court_name_del_norte": true,
             "court_name_dropdown": "Del Norte",
@@ -7362,6 +7646,8 @@
             "appeal_from_denial": true,
             "appeal_plaintiff_more_1_no": true,
             "appeal_defendant_more_1_no": true,
+            "appeal_basis_vacate_denied": true,
+            "appeal_in_time_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -7376,7 +7662,9 @@
             "question-container-2",
             "question-container-3",
             "question-container-4",
+            "question-container-47",
             "question-container-5",
+            "question-container-48",
             "question-container-6",
             "question-container-7",
             "question-container-8",
@@ -7386,11 +7674,11 @@
             "question-container-29"
           ],
           "markers": true,
-          "logic": "10615:1k1ujey"
+          "logic": "11905:yoeprc"
         },
-        "bakedAt": "2026-11-26T06:51:14.664Z"
+        "bakedAt": "2026-12-02T11:24:46.220Z"
       }
     },
-    "bakedAt": "2026-11-26T06:51:14.665Z"
+    "bakedAt": "2026-12-02T11:24:46.222Z"
   }
 }

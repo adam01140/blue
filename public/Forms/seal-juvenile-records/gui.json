@@ -142,15 +142,6 @@
             "Yuba"
           ],
           "labels": [],
-          "linking": {
-            "enabled": false,
-            "targetId": ""
-          },
-          "image": {
-            "url": "",
-            "width": 0,
-            "height": 0
-          },
           "nameId": "jv595_court_county",
           "placeholder": ""
         },
@@ -410,8 +401,10 @@
           },
           "pdfLogic": {
             "enabled": false,
-            "conditions": [],
-            "pdfs": []
+            "pdfName": "",
+            "pdfDisplayName": "",
+            "stripePriceId": "",
+            "conditions": []
           },
           "alertLogic": {
             "enabled": false,
@@ -475,9 +468,6 @@
             "width": 0,
             "height": 0
           },
-          "placeholder": "",
-          "nodeId": "jv595_court_location",
-          "amounts": [],
           "allFieldsInOrder": [
             {
               "type": "label",
@@ -529,7 +519,9 @@
               "nameId": "jv595_court_zip_code",
               "placeholder": "jv595_court_zip_code"
             }
-          ]
+          ],
+          "amounts": [],
+          "nodeId": "jv595_court_location"
         }
       ]
     },
@@ -977,6 +969,115 @@
           "placeholder": ""
         },
         {
+          "questionId": 27,
+          "text": "Are you at least 18 now, or has it been at least 5 years since your juvenile case was closed?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "6",
+                "prevAnswer": "Any Text"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "Yes",
+                "type": "checkbox",
+                "nodeId": "jv595_old_enough_yes",
+                "textboxText": ""
+              },
+              {
+                "trigger": "No",
+                "type": "checkbox",
+                "nodeId": "jv595_old_enough_no",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "27",
+                "prevAnswer": "No",
+                "message": "You can ask once you turn 18, or once 5 years have passed since your case was closed (form JV-595-INFO). If your probation ended well, the court may already have sealed your records. Ask your probation officer, your lawyer or the juvenile court clerk."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "You can ask the court to seal your records when either one is true (form JV-595-INFO)."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "labels": [],
+          "nameId": "jv595_old_enough",
+          "placeholder": ""
+        },
+        {
           "questionId": 7,
           "text": "What is your date of birth?",
           "type": "date",
@@ -984,8 +1085,12 @@
             "enabled": true,
             "conditions": [
               {
-                "prevQuestion": "6",
-                "prevAnswer": "Any Text"
+                "prevQuestion": "27",
+                "prevAnswer": "Yes"
+              },
+              {
+                "prevQuestion": "27",
+                "prevAnswer": "No"
               }
             ]
           },
@@ -1176,8 +1281,8 @@
       "sectionName": "Your Juvenile Cases",
       "questions": [
         {
-          "questionId": 9,
-          "text": "Did you have a juvenile case or cases that went to court?",
+          "questionId": 28,
+          "text": "Is either of these true for you?",
           "type": "dropdown",
           "logic": {
             "enabled": true,
@@ -1185,6 +1290,135 @@
               {
                 "prevQuestion": "7",
                 "prevAnswer": "Any Text"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "No, neither is true",
+                "type": "checkbox",
+                "nodeId": "jv595_disq_none",
+                "textboxText": ""
+              },
+              {
+                "trigger": "As an adult, I was convicted of a crime of moral turpitude, like a sex or serious drug crime, murder or another violent crime, or forgery, welfare fraud or another crime of dishonesty",
+                "type": "checkbox",
+                "nodeId": "jv595_disq_adult",
+                "textboxText": ""
+              },
+              {
+                "trigger": "When I was 14 or older, the court found I committed a sex offense listed in section 707(b), and I must register under Penal Code section 290.008",
+                "type": "checkbox",
+                "nodeId": "jv595_disq_707b",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "28",
+                "prevAnswer": "As an adult, I was convicted of a crime of moral turpitude, like a sex or serious drug crime, murder or another violent crime, or forgery, welfare fraud or another crime of dishonesty",
+                "message": "You don't qualify to have your juvenile records sealed if you were convicted as an adult of a crime involving moral turpitude, like a sex or serious drug crime, murder or another violent crime, or forgery, welfare fraud or another crime of dishonesty (form JV-595-INFO). If you're not sure, ask a lawyer."
+              },
+              {
+                "prevQuestion": "28",
+                "prevAnswer": "When I was 14 or older, the court found I committed a sex offense listed in section 707(b), and I must register under Penal Code section 290.008",
+                "message": "You don't qualify to have your records sealed if, when you were 14 or older, the court found you committed a sex offense listed in Welfare and Institutions Code section 707(b) for which you must register under Penal Code section 290.008 (form JV-595-INFO). If you're not sure, ask a lawyer."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "If one is, you don't qualify to have your records sealed (form JV-595-INFO)."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "No, neither is true",
+            "As an adult, I was convicted of a crime of moral turpitude, like a sex or serious drug crime, murder or another violent crime, or forgery, welfare fraud or another crime of dishonesty",
+            "When I was 14 or older, the court found I committed a sex offense listed in section 707(b), and I must register under Penal Code section 290.008"
+          ],
+          "labels": [],
+          "nameId": "jv595_disqualified",
+          "placeholder": ""
+        },
+        {
+          "questionId": 9,
+          "text": "Did you have a juvenile case or cases that went to court?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "28",
+                "prevAnswer": "No, neither is true"
+              },
+              {
+                "prevQuestion": "28",
+                "prevAnswer": "As an adult, I was convicted of a crime of moral turpitude, like a sex or serious drug crime, murder or another violent crime, or forgery, welfare fraud or another crime of dishonesty"
+              },
+              {
+                "prevQuestion": "28",
+                "prevAnswer": "When I was 14 or older, the court found I committed a sex offense listed in section 707(b), and I must register under Penal Code section 290.008"
               }
             ]
           },
@@ -3148,7 +3382,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 5,
-  "questionCounter": 27,
+  "questionCounter": 29,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Seal Juvenile Records",
@@ -3515,8 +3749,12 @@
             "jv595_state_short": "WY",
             "jv595_zip_code": "90210",
             "jv595_phone": "(555) 555-5555",
+            "jv595_old_enough": "Yes",
+            "jv595_old_enough_dropdown": "Yes",
             "jv595_birth_date": "2024-06-15",
             "jv595_email": "test@example.com",
+            "jv595_disqualified": "No, neither is true",
+            "jv595_disqualified_dropdown": "No, neither is true",
             "jv595_court_case": "Yes",
             "jv595_court_case_dropdown": "Yes",
             "jv595_case_numbers": "jv595_case_numbers Maria[cont] Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring forx[end]",
@@ -3573,6 +3811,8 @@
             "jv595_contact_school": true,
             "jv595_contact_homeland_security": true,
             "jv595_contact_other": true,
+            "jv595_old_enough_yes": true,
+            "jv595_disq_none": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -3589,8 +3829,10 @@
             "question-container-4",
             "question-container-5",
             "question-container-6",
+            "question-container-27",
             "question-container-7",
             "question-container-8",
+            "question-container-28",
             "question-container-9",
             "question-container-10",
             "question-container-11",
@@ -3611,7 +3853,7 @@
             "question-container-26"
           ],
           "markers": true,
-          "logic": "7237:er3aly"
+          "logic": "8329:uzccvq"
         },
         "minimum": {
           "values": {
@@ -3635,8 +3877,12 @@
             "jv595_state_short": "IL",
             "jv595_zip_code": "90210",
             "jv595_phone": "(555) 555-5555",
+            "jv595_old_enough": "Yes",
+            "jv595_old_enough_dropdown": "Yes",
             "jv595_birth_date": "2024-06-15",
             "jv595_email": "test@example.com",
+            "jv595_disqualified": "No, neither is true",
+            "jv595_disqualified_dropdown": "No, neither is true",
             "jv595_court_case": "No",
             "jv595_court_case_dropdown": "No",
             "jv595_contact_only": "No",
@@ -3650,6 +3896,8 @@
             "jv595_city_state_zip": "jv595_city IL 90210",
             "jv595_court_case_no": true,
             "jv595_contact_only_no": true,
+            "jv595_old_enough_yes": true,
+            "jv595_disq_none": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -3666,16 +3914,18 @@
             "question-container-4",
             "question-container-5",
             "question-container-6",
+            "question-container-27",
             "question-container-7",
             "question-container-8",
+            "question-container-28",
             "question-container-9",
             "question-container-13",
             "question-container-16"
           ],
           "markers": true,
-          "logic": "7237:er3aly"
+          "logic": "8329:uzccvq"
         },
-        "bakedAt": "2026-11-26T05:28:30.481Z"
+        "bakedAt": "2026-12-02T12:04:16.557Z"
       },
       "section": {
         "maximum": {
@@ -3700,8 +3950,12 @@
             "jv595_state_short": "WY",
             "jv595_zip_code": "90210",
             "jv595_phone": "(555) 555-5555",
+            "jv595_old_enough": "Yes",
+            "jv595_old_enough_dropdown": "Yes",
             "jv595_birth_date": "2024-06-15",
             "jv595_email": "test@example.com",
+            "jv595_disqualified": "No, neither is true",
+            "jv595_disqualified_dropdown": "No, neither is true",
             "jv595_court_case": "Yes",
             "jv595_court_case_dropdown": "Yes",
             "jv595_case_numbers": "jv595_case_numbers Maria[cont] Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring forx[end]",
@@ -3758,6 +4012,8 @@
             "jv595_contact_school": true,
             "jv595_contact_homeland_security": true,
             "jv595_contact_other": true,
+            "jv595_old_enough_yes": true,
+            "jv595_disq_none": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -3774,8 +4030,10 @@
             "question-container-4",
             "question-container-5",
             "question-container-6",
+            "question-container-27",
             "question-container-7",
             "question-container-8",
+            "question-container-28",
             "question-container-9",
             "question-container-10",
             "question-container-11",
@@ -3796,7 +4054,7 @@
             "question-container-26"
           ],
           "markers": true,
-          "logic": "7229:7cmo66"
+          "logic": "8319:y7hffs"
         },
         "minimum": {
           "values": {
@@ -3820,8 +4078,12 @@
             "jv595_state_short": "IL",
             "jv595_zip_code": "90210",
             "jv595_phone": "(555) 555-5555",
+            "jv595_old_enough": "Yes",
+            "jv595_old_enough_dropdown": "Yes",
             "jv595_birth_date": "2024-06-15",
             "jv595_email": "test@example.com",
+            "jv595_disqualified": "No, neither is true",
+            "jv595_disqualified_dropdown": "No, neither is true",
             "jv595_court_case": "No",
             "jv595_court_case_dropdown": "No",
             "jv595_contact_only": "No",
@@ -3835,6 +4097,8 @@
             "jv595_city_state_zip": "jv595_city IL 90210",
             "jv595_court_case_no": true,
             "jv595_contact_only_no": true,
+            "jv595_old_enough_yes": true,
+            "jv595_disq_none": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -3851,18 +4115,20 @@
             "question-container-4",
             "question-container-5",
             "question-container-6",
+            "question-container-27",
             "question-container-7",
             "question-container-8",
+            "question-container-28",
             "question-container-9",
             "question-container-13",
             "question-container-16"
           ],
           "markers": true,
-          "logic": "7229:7cmo66"
+          "logic": "8319:y7hffs"
         },
-        "bakedAt": "2026-11-26T05:28:44.396Z"
+        "bakedAt": "2026-12-02T12:04:30.791Z"
       }
     },
-    "bakedAt": "2026-11-26T05:28:44.396Z"
+    "bakedAt": "2026-12-02T12:04:30.791Z"
   }
 }

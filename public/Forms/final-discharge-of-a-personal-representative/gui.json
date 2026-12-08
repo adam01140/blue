@@ -142,15 +142,6 @@
             "Yuba"
           ],
           "labels": [],
-          "linking": {
-            "enabled": false,
-            "targetId": ""
-          },
-          "image": {
-            "url": "",
-            "width": 0,
-            "height": 0
-          },
           "nameId": "pcl_court_county",
           "placeholder": ""
         },
@@ -1296,6 +1287,115 @@
       "sectionName": "Final distribution",
       "questions": [
         {
+          "questionId": 18,
+          "text": "Have you given out all of the estate's property, the way the court's distribution orders say?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "5",
+                "prevAnswer": "Any Text"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "Yes, everything has been given out",
+                "type": "checkbox",
+                "nodeId": "pcl_all_distributed_yes",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Not yet",
+                "type": "checkbox",
+                "nodeId": "pcl_all_distributed_no",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "18",
+                "prevAnswer": "Not yet",
+                "message": "This petition says you have given out all of the estate's property as the court ordered (DE-295 item 1). File it after everything has been handed out and each person who got property has signed a receipt."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Item 1 of the petition says you have, and you sign it under penalty of perjury. This petition is the last step, after everything is handed out."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "Yes, everything has been given out",
+            "Not yet"
+          ],
+          "labels": [],
+          "nameId": "pcl_all_distributed",
+          "placeholder": ""
+        },
+        {
           "questionId": 6,
           "text": "On what date was the order for final distribution filed?",
           "type": "date",
@@ -1303,8 +1403,12 @@
             "enabled": true,
             "conditions": [
               {
-                "prevQuestion": "5",
-                "prevAnswer": "Any Text"
+                "prevQuestion": "18",
+                "prevAnswer": "Yes, everything has been given out"
+              },
+              {
+                "prevQuestion": "18",
+                "prevAnswer": "Not yet"
               }
             ]
           },
@@ -2796,7 +2900,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 4,
-  "questionCounter": 18,
+  "questionCounter": 19,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Final Discharge of a Personal Representative",
@@ -3177,6 +3281,8 @@
             "pcl_court_branch": "pcl_court_branch Maria Elena Rodriguez-Vasquez 1847 North Wil[end]",
             "case_number": "case_number Maria Elena Rodriguez[end]",
             "pcl_decedent_name": "pcl_decedent_name Maria Elena Rodriguez-Vasquez 1847 North Willow[end]",
+            "pcl_all_distributed": "Yes, everything has been given out",
+            "pcl_all_distributed_dropdown": "Yes, everything has been given out",
             "pcl_final_order_date": "2024-06-15",
             "pcl_preliminary": "Yes",
             "pcl_preliminary_dropdown": "Yes",
@@ -3253,6 +3359,7 @@
             "pcl_2e_sole": true,
             "pcl_two_prs_yes": true,
             "pcl_has_lawyer_yes": true,
+            "pcl_all_distributed_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -3268,6 +3375,7 @@
             "question-container-3",
             "question-container-4",
             "question-container-5",
+            "question-container-18",
             "question-container-6",
             "question-container-7",
             "question-container-8",
@@ -3282,7 +3390,7 @@
             "question-container-17"
           ],
           "markers": true,
-          "logic": "11548:xyj8tj"
+          "logic": "11809:n8w26d"
         },
         "minimum": {
           "values": {
@@ -3300,6 +3408,8 @@
             "pcl_court_branch": "pcl_court_branch",
             "case_number": "case_number",
             "pcl_decedent_name": "pcl_decedent_name",
+            "pcl_all_distributed": "Yes, everything has been given out",
+            "pcl_all_distributed_dropdown": "Yes, everything has been given out",
             "pcl_final_order_date": "2024-06-15",
             "pcl_preliminary": "No",
             "pcl_preliminary_dropdown": "No",
@@ -3344,6 +3454,7 @@
             "pcl_2a_delivered": true,
             "pcl_two_prs_no": true,
             "pcl_has_lawyer_no": true,
+            "pcl_all_distributed_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -3359,6 +3470,7 @@
             "question-container-3",
             "question-container-4",
             "question-container-5",
+            "question-container-18",
             "question-container-6",
             "question-container-7",
             "question-container-9",
@@ -3369,9 +3481,9 @@
             "question-container-16"
           ],
           "markers": true,
-          "logic": "11548:xyj8tj"
+          "logic": "11809:n8w26d"
         },
-        "bakedAt": "2026-11-26T06:46:08.782Z"
+        "bakedAt": "2026-12-02T09:14:59.371Z"
       },
       "section": {
         "maximum": {
@@ -3390,6 +3502,8 @@
             "pcl_court_branch": "pcl_court_branch Maria Elena Rodriguez-Vasquez 1847 North Wil[end]",
             "case_number": "case_number Maria Elena Rodriguez[end]",
             "pcl_decedent_name": "pcl_decedent_name Maria Elena Rodriguez-Vasquez 1847 North Willow[end]",
+            "pcl_all_distributed": "Yes, everything has been given out",
+            "pcl_all_distributed_dropdown": "Yes, everything has been given out",
             "pcl_final_order_date": "2024-06-15",
             "pcl_preliminary": "Yes",
             "pcl_preliminary_dropdown": "Yes",
@@ -3466,6 +3580,7 @@
             "pcl_2e_sole": true,
             "pcl_two_prs_yes": true,
             "pcl_has_lawyer_yes": true,
+            "pcl_all_distributed_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -3481,6 +3596,7 @@
             "question-container-3",
             "question-container-4",
             "question-container-5",
+            "question-container-18",
             "question-container-6",
             "question-container-7",
             "question-container-8",
@@ -3495,7 +3611,7 @@
             "question-container-17"
           ],
           "markers": true,
-          "logic": "11542:1ffyhol"
+          "logic": "11802:1a1xwyg"
         },
         "minimum": {
           "values": {
@@ -3513,6 +3629,8 @@
             "pcl_court_branch": "pcl_court_branch",
             "case_number": "case_number",
             "pcl_decedent_name": "pcl_decedent_name",
+            "pcl_all_distributed": "Yes, everything has been given out",
+            "pcl_all_distributed_dropdown": "Yes, everything has been given out",
             "pcl_final_order_date": "2024-06-15",
             "pcl_preliminary": "No",
             "pcl_preliminary_dropdown": "No",
@@ -3557,6 +3675,7 @@
             "pcl_2a_delivered": true,
             "pcl_two_prs_no": true,
             "pcl_has_lawyer_no": true,
+            "pcl_all_distributed_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -3572,6 +3691,7 @@
             "question-container-3",
             "question-container-4",
             "question-container-5",
+            "question-container-18",
             "question-container-6",
             "question-container-7",
             "question-container-9",
@@ -3582,11 +3702,11 @@
             "question-container-16"
           ],
           "markers": true,
-          "logic": "11542:1ffyhol"
+          "logic": "11802:1a1xwyg"
         },
-        "bakedAt": "2026-11-26T06:46:22.864Z"
+        "bakedAt": "2026-12-02T09:15:13.382Z"
       }
     },
-    "bakedAt": "2026-11-26T06:46:22.864Z"
+    "bakedAt": "2026-12-02T09:15:13.382Z"
   }
 }

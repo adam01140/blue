@@ -20253,132 +20253,6 @@
           "required": false
         },
         {
-          "questionId": 258,
-          "text": "What city and ZIP code is the court in?",
-          "type": "multipleTextboxes",
-          "logic": {
-            "enabled": true,
-            "conditions": [
-              {
-                "prevQuestion": "57",
-                "prevAnswer": "Any Text"
-              }
-            ]
-          },
-          "jump": {
-            "enabled": false,
-            "conditions": []
-          },
-          "conditionalPDF": {
-            "enabled": false,
-            "pdfName": "",
-            "answer": "Yes"
-          },
-          "hiddenLogic": {
-            "enabled": false,
-            "configs": []
-          },
-          "pdfLogic": {
-            "enabled": false,
-            "pdfName": "",
-            "pdfDisplayName": "",
-            "stripePriceId": "",
-            "conditions": []
-          },
-          "alertLogic": {
-            "enabled": false,
-            "message": "",
-            "conditions": []
-          },
-          "checklistLogic": {
-            "enabled": false,
-            "conditions": []
-          },
-          "conditionalAlert": {
-            "enabled": false,
-            "prevQuestion": "",
-            "prevAnswer": "",
-            "text": ""
-          },
-          "subtitle": {
-            "enabled": false,
-            "text": ""
-          },
-          "infoBox": {
-            "enabled": false,
-            "text": ""
-          },
-          "pdfPreview": {
-            "enabled": false,
-            "trigger": "",
-            "title": "",
-            "file": "",
-            "priceId": "",
-            "attachment": "Preview Only",
-            "filename": ""
-          },
-          "latexPreview": {
-            "enabled": false,
-            "trigger": "",
-            "title": "",
-            "filename": "",
-            "content": "",
-            "priceId": "",
-            "attachment": "Preview Only"
-          },
-          "status": {
-            "enabled": false,
-            "trigger": "",
-            "title": ""
-          },
-          "hardAlert": {
-            "enabled": false,
-            "trigger": "",
-            "title": ""
-          },
-          "options": [],
-          "labels": [],
-          "linking": {
-            "enabled": false,
-            "targetId": ""
-          },
-          "image": {
-            "url": "",
-            "width": 0,
-            "height": 0
-          },
-          "allFieldsInOrder": [
-            {
-              "type": "label",
-              "label": "City",
-              "nodeId": "eamc030_court_city",
-              "order": 1,
-              "prefill": ""
-            },
-            {
-              "type": "label",
-              "label": "ZIP code",
-              "nodeId": "eamc030_court_zip_code",
-              "order": 2,
-              "prefill": ""
-            }
-          ],
-          "textboxes": [
-            {
-              "label": "",
-              "nameId": "eamc030_court_city",
-              "placeholder": "eamc030_court_city"
-            },
-            {
-              "label": "",
-              "nameId": "eamc030_court_zip_code",
-              "placeholder": "eamc030_court_zip_code"
-            }
-          ],
-          "amounts": [],
-          "nodeId": "eamc030_court_location"
-        },
-        {
           "questionId": 259,
           "text": "What is the name of the court's branch or courthouse?",
           "type": "text",
@@ -20425,8 +20299,8 @@
             "text": ""
           },
           "subtitle": {
-            "enabled": false,
-            "text": ""
+            "enabled": true,
+            "text": "You can leave this blank if you don't know it."
           },
           "infoBox": {
             "enabled": false,
@@ -21574,15 +21448,6 @@
     },
     {
       "id": "linkedField0",
-      "linkedFieldId": "eamc030_court_city_and_zip",
-      "fields": [
-        "eamc030_court_city",
-        "eamc030_court_zip_code"
-      ],
-      "join": " "
-    },
-    {
-      "id": "linkedField1",
       "linkedFieldId": "eamc030_party_city_state_zip",
       "fields": [
         "ea100_requestor_city",
@@ -23599,7 +23464,7 @@
     },
     {
       "nameId": "easer001_forms_to_serve",
-      "_why": "Item 5b lists the forms to serve. The packet knows them: EA-109, EA-100 and blank EA-120, EA-120-INFO always (EA-109 item 5), EA-110 when a temporary order was asked for, the witnesses' declarations (MC-030) when there are any, and MC-025 when a EA-100 item continues on it. CLETS-001, SER-001 itself, INT-300 and MC-410 go to the sheriff or the court, not the other person, so they are not listed; nor is EA-130, which comes after the hearing.",
+      "_why": "Item 5b lists the forms to serve. The packet knows them: EA-109, EA-100 and blank EA-120, EA-120-INFO always (EA-109 item 5), with the blank EA-250 the self-help guide lists (selfhelp.courts.ca.gov/EA-restraining-order/sheriff-serves-request: \"Form EA-250 ... (leave blank)\") and EA-200 item 4g names, EA-110 when a temporary order was asked for, the witnesses' declarations (MC-030) when there are any, and MC-025 when a EA-100 item continues on it. CLETS-001, SER-001 itself, INT-300 and MC-410 go to the sheriff or the court, not the other person, so they are not listed; nor is EA-130, which comes after the hearing.",
       "separator": ", ",
       "wordsWhenTicked": [
         {
@@ -23616,11 +23481,11 @@
         },
         {
           "when": "ea100_served_by_sheriff_yes",
-          "words": "blank EA-120, EA-120-INFO"
+          "words": "blank EA-120, EA-120-INFO, blank EA-250"
         },
         {
           "when": "ea100_restrained_name",
-          "words": "blank EA-120, EA-120-INFO"
+          "words": "blank EA-120, EA-120-INFO, blank EA-250"
         },
         {
           "when": "ea100_witness_statement_yes",
@@ -23857,6 +23722,15 @@
         ],
         "otherwise": [
           "ea100_protected_name_other"
+        ]
+      }
+    },
+    {
+      "nameId": "ea200_served_g",
+      "_why": "Item 4g, a blank EA-250 (Proof of Service of Response by Mail): served with the papers every time (the court's self-help guide, 'Form EA-250 ... (leave blank)'; the packet's download has the blank). EA-200 is made when someone other than the sheriff serves, so it is ticked with the other always-served items (4a, 4c-4e).",
+      "tickWhen": {
+        "all": [
+          "ea100_served_by_sheriff_no"
         ]
       }
     },
@@ -25317,6 +25191,17 @@
       }
     },
     {
+      "nameId": "eamc030_court_city_and_zip",
+      "_why": "The caption's CITY AND ZIP CODE is the courthouse found for the county the filer chose (EA-100's court), not asked again (persona review R1, Dec 2 2026).",
+      "joinFields": {
+        "fields": [
+          "ea100_court_city",
+          "ea100_court_zip_code"
+        ],
+        "separator": " "
+      }
+    },
+    {
       "nameId": "eamc030_court_county",
       "_why": "The caption prints \"SUPERIOR COURT OF CALIFORNIA, COUNTY OF\" and a box for the county alone, which EA-100 asks first (\"Which county's Superior Court are you filing in?\").",
       "joinFields": {
@@ -26298,21 +26183,6 @@
       ]
     },
     {
-      "nameId": "eamc030_court_location",
-      "askedInSection": 31,
-      "questionId": 258,
-      "alsoAnswers": [
-        {
-          "questionId": 268,
-          "section": 32
-        },
-        {
-          "questionId": 278,
-          "section": 33
-        }
-      ]
-    },
-    {
       "nameId": "eamc030_court_branch_name",
       "askedInSection": 31,
       "questionId": 259,
@@ -26837,8 +26707,6 @@
             "eamc410_helper_email": "test@example.com",
             "eamc410_helper_phone": "(555) 555-5555",
             "eamc030_court_mailing_address": "eamc030_court_mailing_address Maria Elena[end]",
-            "eamc030_court_city": "~mc030_court_city[end]",
-            "eamc030_court_zip_code": "90210",
             "eamc030_court_branch_name": "eamc030_court_branch_name Maria Elena Rod[end]",
             "eamc030_witness_name": "eamc030_witness_name Maria Elena Rod[end]",
             "eamc030_declaration_text": "Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrookx[cont] Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring forx[end]",
@@ -26927,7 +26795,7 @@
             "eaclets_protected_language": "Test Value",
             "eaclets_protected_phone": "(555) 555-5555",
             "easer001_type_of_papers": "Elder or dependent adult abuse restraining order",
-            "easer001_forms_to_serve": "EA-109, EA-100, EA-110, blank EA-120, EA-120-INFO, MC-030, MC-025",
+            "easer001_forms_to_serve": "EA-109, EA-100, EA-110, blank EA-120, EA-120-INFO, blank EA-250, MC-030, MC-025",
             "easer001_person_date_of_birth_or_age": "06-15-2024, age 100",
             "easer001_court_case_name": "ea100_protected_name_other v. ea100_restrained_name Maria Elena R[end]",
             "easer001_signature_printed_name": "ea100_conservator_name_q",
@@ -26947,6 +26815,7 @@
             "eamc030_court_county": "Yuba",
             "eamc030_attorney_for": "ea100_conservator_name_q",
             "eamc030_party_lawyer_line": "ea100_lawyer_name Maria Elena Rod[end], ~_number, ea100_lawyer_firm Maria Elena Rodriguez-[end]",
+            "eamc030_court_city_and_zip": "ea100_court_city 90210",
             "user_county": "Los Angeles County",
             "ea100_restrained_county": "Los Angeles County",
             "ea100_requestor_county": "Los Angeles County",
@@ -26961,7 +26830,6 @@
             "eaint300w3_witness_hearing_department_and_judicial_officer": "~s_hearing_department[end], ~ing_judicial_officer[end]",
             "eamc410_city_state_zip": "ea100_requestor_city[end] WY 90210",
             "eamc410_when_and_where": "eamc410_accommodation_when Maria Elena R[end]; eamc410_accommodation_where Maria Elenax[end]",
-            "eamc030_court_city_and_zip": "~mc030_court_city[end] 90210",
             "eamc030_party_city_state_zip": "ea100_requestor_city[end] WY 90210",
             "ea100_voice_other": true,
             "ea100_role_conservator": true,
@@ -27232,7 +27100,6 @@
             "question-container-254",
             "question-container-255",
             "question-container-257",
-            "question-container-258",
             "question-container-259",
             "question-container-263",
             "question-container-264",
@@ -27244,7 +27111,7 @@
             "question-container-284"
           ],
           "markers": true,
-          "logic": "44220:t3ni0o"
+          "logic": "44049:1jta7z4"
         },
         "minimum": {
           "values": {
@@ -27386,13 +27253,15 @@
             "eaclets_protected_phone_self": "(555) 555-5555",
             "eaclets_protected_phone": "(555) 555-5555",
             "easer001_type_of_papers": "Elder or dependent adult abuse restraining order",
-            "easer001_forms_to_serve": "EA-109, EA-100, blank EA-120, EA-120-INFO",
+            "easer001_forms_to_serve": "EA-109, EA-100, blank EA-120, EA-120-INFO, blank EA-250",
             "easer001_person_date_of_birth_or_age": "06-15-2024, age 100",
             "easer001_court_case_name": "ea100_protected_name_self v. ea100_restrained_name",
             "easer001_signature_printed_name": "ea100_protected_name_self",
+            "ea200_served_g": true,
             "eamc410_court_name_and_address": "Superior Court of California, County of Del Norte, ea100_court_street, ea100_court_city, CA 90210",
             "eamc410_signature_printed_name": "ea100_protected_name_self",
             "eamc030_court_county": "Del Norte",
+            "eamc030_court_city_and_zip": "ea100_court_city 90210",
             "user_county": "Los Angeles County",
             "ea100_requestor_county": "Los Angeles County",
             "ea100_court_name_and_street_address": "Del Norte, ea100_court_street, ea100_court_city, CA 90210",
@@ -27506,16 +27375,15 @@
             "question-container-204",
             "question-container-249",
             "question-container-257",
-            "question-container-258",
             "question-container-259",
             "question-container-263",
             "question-container-273",
             "question-container-283"
           ],
           "markers": true,
-          "logic": "44220:t3ni0o"
+          "logic": "44049:1jta7z4"
         },
-        "bakedAt": "2026-11-29T23:25:52.523Z"
+        "bakedAt": "2026-12-02T13:53:15.261Z"
       },
       "section": {
         "maximum": {
@@ -28012,8 +27880,6 @@
             "eamc410_helper_email": "test@example.com",
             "eamc410_helper_phone": "(555) 555-5555",
             "eamc030_court_mailing_address": "eamc030_court_mailing_address Maria Elena[end]",
-            "eamc030_court_city": "~mc030_court_city[end]",
-            "eamc030_court_zip_code": "90210",
             "eamc030_court_branch_name": "eamc030_court_branch_name Maria Elena Rod[end]",
             "eamc030_witness_name": "eamc030_witness_name Maria Elena Rod[end]",
             "eamc030_declaration_text": "Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrookx[cont] Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring forx[end]",
@@ -28102,7 +27968,7 @@
             "eaclets_protected_language": "Test Value",
             "eaclets_protected_phone": "(555) 555-5555",
             "easer001_type_of_papers": "Elder or dependent adult abuse restraining order",
-            "easer001_forms_to_serve": "EA-109, EA-100, EA-110, blank EA-120, EA-120-INFO, MC-030, MC-025",
+            "easer001_forms_to_serve": "EA-109, EA-100, EA-110, blank EA-120, EA-120-INFO, blank EA-250, MC-030, MC-025",
             "easer001_person_date_of_birth_or_age": "06-15-2024, age 100",
             "easer001_court_case_name": "ea100_protected_name_other v. ea100_restrained_name Maria Elena R[end]",
             "easer001_signature_printed_name": "ea100_conservator_name_q",
@@ -28122,6 +27988,7 @@
             "eamc030_court_county": "Yuba",
             "eamc030_attorney_for": "ea100_conservator_name_q",
             "eamc030_party_lawyer_line": "ea100_lawyer_name Maria Elena Rod[end], ~_number, ea100_lawyer_firm Maria Elena Rodriguez-[end]",
+            "eamc030_court_city_and_zip": "ea100_court_city 90210",
             "user_county": "Los Angeles County",
             "ea100_restrained_county": "Los Angeles County",
             "ea100_requestor_county": "Los Angeles County",
@@ -28136,7 +28003,6 @@
             "eaint300w3_witness_hearing_department_and_judicial_officer": "~s_hearing_department[end], ~ing_judicial_officer[end]",
             "eamc410_city_state_zip": "ea100_requestor_city[end] WY 90210",
             "eamc410_when_and_where": "eamc410_accommodation_when Maria Elena R[end]; eamc410_accommodation_where Maria Elenax[end]",
-            "eamc030_court_city_and_zip": "~mc030_court_city[end] 90210",
             "eamc030_party_city_state_zip": "ea100_requestor_city[end] WY 90210",
             "ea100_voice_other": true,
             "ea100_role_conservator": true,
@@ -28407,7 +28273,6 @@
             "question-container-254",
             "question-container-255",
             "question-container-257",
-            "question-container-258",
             "question-container-259",
             "question-container-263",
             "question-container-264",
@@ -28419,7 +28284,7 @@
             "question-container-284"
           ],
           "markers": true,
-          "logic": "44220:t3ni0o"
+          "logic": "44049:1jta7z4"
         },
         "minimum": {
           "values": {
@@ -28561,13 +28426,15 @@
             "eaclets_protected_phone_self": "(555) 555-5555",
             "eaclets_protected_phone": "(555) 555-5555",
             "easer001_type_of_papers": "Elder or dependent adult abuse restraining order",
-            "easer001_forms_to_serve": "EA-109, EA-100, blank EA-120, EA-120-INFO",
+            "easer001_forms_to_serve": "EA-109, EA-100, blank EA-120, EA-120-INFO, blank EA-250",
             "easer001_person_date_of_birth_or_age": "06-15-2024, age 100",
             "easer001_court_case_name": "ea100_protected_name_self v. ea100_restrained_name",
             "easer001_signature_printed_name": "ea100_protected_name_self",
+            "ea200_served_g": true,
             "eamc410_court_name_and_address": "Superior Court of California, County of Del Norte, ea100_court_street, ea100_court_city, CA 90210",
             "eamc410_signature_printed_name": "ea100_protected_name_self",
             "eamc030_court_county": "Del Norte",
+            "eamc030_court_city_and_zip": "ea100_court_city 90210",
             "user_county": "Los Angeles County",
             "ea100_requestor_county": "Los Angeles County",
             "ea100_court_name_and_street_address": "Del Norte, ea100_court_street, ea100_court_city, CA 90210",
@@ -28681,18 +28548,17 @@
             "question-container-204",
             "question-container-249",
             "question-container-257",
-            "question-container-258",
             "question-container-259",
             "question-container-263",
             "question-container-273",
             "question-container-283"
           ],
           "markers": true,
-          "logic": "44220:t3ni0o"
+          "logic": "44049:1jta7z4"
         },
-        "bakedAt": "2026-11-29T23:25:52.523Z"
+        "bakedAt": "2026-12-02T13:53:15.261Z"
       }
     },
-    "bakedAt": "2026-11-29T23:25:52.526Z"
+    "bakedAt": "2026-12-02T13:53:15.262Z"
   }
 }

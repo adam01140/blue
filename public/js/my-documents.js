@@ -222,6 +222,23 @@
     if (list.some(function (e) { return e.attachmentPage || e.tier === 3 && /,\s/.test(e.displayName || ''); })) has['MC-025'] = true;
     return has;
   }
+  // A step may also speak of this person's own answers (December 2, 2026: the living trust's deed steps name the
+  // county the property is in and its assessor's website). "{{name}}" in a step is the answer the page holds under
+  // that name (a box's words, a dropdown's choice, a worked-out line), and a step with a blank one is left out.
+  // "if": { "ticked": [names] } keeps a step only when one of those boxes is ticked or answered (a dropdown's choice
+  // ticks a box named for that answer, such as has_beneficiary_accounts_yes). Both are checked by
+  // scripts/check-guides.js; a step with neither reads exactly as before.
+  function answerOf(name) {
+    var el = document.getElementById(name);
+    if (!el) return '';
+    if (el.type === 'checkbox' || el.type === 'radio') return el.checked ? 'Yes' : '';
+    return String(el.value || '').trim();
+  }
+  function stepText(text) {
+    var blank = false;
+    var out = String(text).replace(/\{\{([A-Za-z0-9_]+)\}\}/g, function (m, name) { var v = answerOf(name); if (!v) blank = true; return v; });
+    return blank ? '' : out;
+  }
   // The steps for this packet: a step with "if": { anyForms } only when the packet has one of those forms.
   async function checklistSteps() {
     var g = await guide();
@@ -230,9 +247,10 @@
     }
     var has = await packetHas();
     return g.steps.filter(function (st) {
+      if (st.if && st.if.ticked && !st.if.ticked.some(function (n) { return !!answerOf(n); })) return false;
       if (!st.if || !st.if.anyForms) return true;
       return st.if.anyForms.some(function (c) { return has[c] || String(c).split('/').some(function (x) { return has[x]; }); });
-    }).map(function (st) { return st.text; });
+    }).map(function (st) { return stepText(st.text); }).filter(Boolean);
   }
   async function drawChecklist() {
     var box = document.getElementById('checklistDisplay');
@@ -271,8 +289,11 @@
     if (!window.PDFLib) await load(ROOT + 'vendor/pdf-lib/pdf-lib.min.js');
     var L = window.PDFLib;
     var info = await formInfo();
+    var named = [];
+    try { if (typeof getAllPdfsList === 'function') named = (await getAllPdfsList()) || []; } catch (e) { named = []; }
+    var code = packetCodeOf(info, named);
     var doc = await L.PDFDocument.create();
-    doc.setTitle('Your Filing Checklist' + (info.code ? ': ' + info.code : ''));
+    doc.setTitle('Your Filing Checklist' + (code ? ': ' + code : ''));
     doc.setProducer('FormStar');
     var font = await doc.embedFont(L.StandardFonts.Helvetica);
     var bold = await doc.embedFont(L.StandardFonts.HelveticaBold);
@@ -282,19 +303,45 @@
     var safe = function (t) { return String(t).replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, '-').replace(/…/g, '...').replace(/[^\x20-\x7E\xA0-\xFF]/g, ''); };
     var wrap = function (text, f, sz, width) {
       var out = [], cur = '';
+      // A word wider than the line (a county assessor's web address, December 2, 2026) is broken after a slash or
+      // where it must be, so it never runs off the page.
+      var words = [];   // [piece, joined to the piece before it with no space]
       safe(text).split(/\s+/).forEach(function (w) {
-        var tryLine = cur ? cur + ' ' + w : w;
+        var rest = false;
+        while (w && f.widthOfTextAtSize(w, sz) > width) {
+          var n = w.length;
+          while (n > 1 && f.widthOfTextAtSize(w.slice(0, n), sz) > width) n--;
+          var cut = w.lastIndexOf('/', n - 1);
+          if (cut < n / 2) cut = n; else cut += 1;
+          words.push([w.slice(0, cut), rest]);
+          w = w.slice(cut);
+          rest = true;
+        }
+        if (w) words.push([w, rest]);
+      });
+      words.forEach(function (piece) {
+        var w = piece[0];
+        var tryLine = cur ? cur + (piece[1] ? '' : ' ') + w : w;
         if (f.widthOfTextAtSize(tryLine, sz) <= width || !cur) cur = tryLine; else { out.push(cur); cur = w; }
       });
       if (cur) out.push(cur);
       return out;
     };
+    // The footer: not legal advice, and who to ask for help. The help is this interview's own ("referral" in
+    // data/checklists.json, from its guide and data/destinations.json): a court's self-help center only for a court
+    // case (it said so on every checklist, the living trust's and the USCIS forms' too: independent review,
+    // December 1, 2026). Wrapped beside the page number, at the foot of every page; the steps stop above it.
+    var g0 = await guide();
+    var help = (g0 && g0.referral && g0.referral.text) || '';
+    var foot = wrap('FormStar - general information about the process, not legal advice.', font, 8.5, W - 2 * M - 62).concat(help ? wrap(help, font, 8.5, W - 2 * M - 62) : []);
+    var FOOT_Y = 30, FOOT_LEAD = 10.5;
+    var footTop = FOOT_Y + (foot.length - 1) * FOOT_LEAD + 8.5;
     var page = null, y = 0;
     var newPage = function () { page = doc.addPage([W, H]); y = H - M; };
     newPage();
     page.drawText('Your Filing Checklist', { x: M, y: y - 22, size: 22, font: bold, color: navy });
     y -= 42;
-    wrap([info.code, info.title].filter(Boolean).join(' - '), font, 12, W - 2 * M).forEach(function (l) { page.drawText(l, { x: M, y: y, size: 12, font: font, color: gray }); y -= 16; });
+    wrap([code, info.title].filter(Boolean).join(' - '), font, 12, W - 2 * M).forEach(function (l) { page.drawText(l, { x: M, y: y, size: 12, font: font, color: gray }); y -= 16; });
     page.drawText(safe('Made ' + new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) + ' by FormStar. What to do next with your forms, step by step.'), { x: M, y: y - 2, size: 10, font: font, color: gray });
     y -= 24;
     page.drawLine({ start: { x: M, y: y }, end: { x: W - M, y: y }, thickness: 1, color: line });
@@ -302,7 +349,7 @@
     steps.forEach(function (text, i) {
       var lines = wrap(text, font, size, W - 2 * M - box - 10 - 26);
       var need = lines.length * lead + gap;
-      if (y - need < 54) newPage();   // the footer sits at 32
+      if (y - need < footTop + 14) newPage();   // the footer's top line sits at footTop
       // The number right-aligned in its own column (10 and on, two digits, met the box: checked Dec 1, 2026).
       var num = String(i + 1) + '.';
       page.drawText(num, { x: M + 20 - bold.widthOfTextAtSize(num, size), y: y - size + 2, size: size, font: bold, color: navy });
@@ -312,8 +359,9 @@
     });
     var pages = doc.getPages();
     pages.forEach(function (pg, i) {
-      pg.drawText(safe('FormStar - general information about the process, not legal advice. For help, ask your court\'s free self-help center.'), { x: M, y: 32, size: 8.5, font: font, color: gray });
-      pg.drawText('Page ' + (i + 1) + ' of ' + pages.length, { x: W - M - 50, y: 32, size: 8.5, font: font, color: gray });
+      foot.forEach(function (l, k) { pg.drawText(l, { x: M, y: FOOT_Y + (foot.length - 1 - k) * FOOT_LEAD, size: 8.5, font: font, color: gray }); });
+      var num = 'Page ' + (i + 1) + ' of ' + pages.length;
+      pg.drawText(num, { x: W - M - font.widthOfTextAtSize(num, 8.5), y: FOOT_Y, size: 8.5, font: font, color: gray });
     });
     return new Blob([await doc.save()], { type: 'application/pdf' });
   }
@@ -457,8 +505,23 @@
   // Where each made file sits in the packet: the page's own list of its documents (getAllPdfsList: main
   // forms first, then attachments and added forms, then other files), matched by name (a page drawn for
   // more space is made as "MC-025 Attachment, <its name>").
-  function bare(name) { return String(name || '').replace(/\.pdf$/i, '').replace(/^MC-025 Attachment,\s*/i, '').trim().toLowerCase(); }
+  // A made file is named by generate.js downloadNameFor, which turns / : * ? " < > | into "-"; the list keeps the page's own
+  // name ("CH-120, Item 6c(2) (Orders or Laws: Yes)"). Compare them the same way, or that row gets no picture and no
+  // page count, and My Forms can't group it (December 2, 2026).
+  function bare(name) { return String(name || '').replace(/\.pdf$/i, '').replace(/^MC-025 Attachment,\s*/i, '').replace(/[\/:*?"<>|]+/g, '-').replace(/ +/g, ' ').trim().toLowerCase(); }
   function groupOfTier(t) { return t === 1 ? 'main' : t === 4 ? 'other' : 'added'; }
+  // The packet's form number, for the Preview heading and My Forms: the card's (catalog.json "code") when the packet's
+  // first main form is that form, the first main form's own number when it isn't. One card can stand for packets that
+  // don't all file its form: the adoption card is ADOPT-203, the stepparent request, and a relative adoption files
+  // ADOPT-210 and ADOPT-200, so its preview was headed by a form it didn't have (December 2, 2026; tests/my-documents.test.js
+  // "main forms first").
+  function packetCodeOf(info, list) {
+    var first = (list || []).filter(function (x) { return x && x.tier === 1 && x.displayName; })[0];
+    if (!first) return info.code;
+    var label = String(first.displayName).replace(/\.pdf$/i, '');
+    var its = String(info.code || '').split('/').some(function (c) { return c && (label === c || label.indexOf(c + ' ') === 0); });
+    return its ? info.code : label.split(' ')[0];
+  }
   async function packetList() {
     if (typeof fwTakeBackBeforePosting === 'function') { try { fwTakeBackBeforePosting(); } catch (e) {} }
     try { return (typeof getAllPdfsList === 'function' ? await getAllPdfsList() : []) || []; } catch (e) { return []; }
@@ -504,7 +567,7 @@
       if (!files.length) {   // the page has no list of its own: the files themselves, once made
         files = (await made).map(function (f) { var key = bare(f.name); return { name: f.name, load: function () { return bytes(key); } }; });
       }
-      window.FormStarPreview.open({ code: info.code, title: info.title, files: files, view: 'list', from: b, loading: 'Making your forms…' });
+      window.FormStarPreview.open({ code: packetCodeOf(info, list), title: info.title, files: files, view: 'list', from: b, loading: 'Making your forms…' });
     } catch (err) {
       console.error('Preview my forms failed', err);
       problem('We couldn’t show your forms just now. Check your connection, then press Preview my forms again.');
@@ -541,7 +604,9 @@
         }
         if (!files.length) throw new Error('no forms were made');
         var info = await formInfo();
-        await window.FormStarFiles.save(files, [info.code, info.title].filter(Boolean).join(' '));
+        var named = [];
+        try { if (typeof getAllPdfsList === 'function') named = (await getAllPdfsList()) || []; } catch (e) { named = []; }
+        await window.FormStarFiles.save(files, [packetCodeOf(info, named), info.title].filter(Boolean).join(' '));
       } catch (err) {
         console.error('Download my forms failed', err);
         problem('We couldn’t make your forms just now. Check your connection, then press Download my forms again.');
@@ -631,7 +696,7 @@
           portfolioId: base,
           formId: FOLDER,
           originalFormId: FOLDER,
-          packetCode: info.code,
+          packetCode: packetCodeOf(info, list),
           packetTitle: info.title,
           countyName: countyName(),
           defendantName: params.get('defendantName') || null,
@@ -681,5 +746,6 @@
   }
   new MutationObserver(check).observe(thanks, { attributes: true, attributeFilter: ['style', 'class'] });
   check();
-  window.FormStarDocuments = { save: run, makeForms: makeForms, download: downloadForms };
+  // checklist: "Your Filing Checklist.pdf" as the download makes it, for tools/tests/content-audit.js.
+  window.FormStarDocuments = { save: run, makeForms: makeForms, download: downloadForms, checklist: checklistPdf };
 })();

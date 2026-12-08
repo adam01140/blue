@@ -5,12 +5,157 @@
       "sectionName": "Your Ticket",
       "questions": [
         {
+          "questionId": 19,
+          "text": "What kind of ticket is it?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "A traffic infraction, like speeding or running a red light",
+                "type": "checkbox",
+                "nodeId": "tr205_kind_infraction",
+                "textboxText": ""
+              },
+              {
+                "trigger": "A misdemeanor",
+                "type": "checkbox",
+                "nodeId": "tr205_kind_misdemeanor",
+                "textboxText": ""
+              },
+              {
+                "trigger": "A parking ticket",
+                "type": "checkbox",
+                "nodeId": "tr205_kind_parking",
+                "textboxText": ""
+              },
+              {
+                "trigger": "A ticket that isn't about driving or parking, like a park, noise or transit fare rule",
+                "type": "checkbox",
+                "nodeId": "tr205_kind_other",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "19",
+                "prevAnswer": "A misdemeanor",
+                "message": "A trial by written declaration is only for traffic infractions, not misdemeanors (Vehicle Code section 40902; form TR-200). A misdemeanor is handled in court. Call or visit the court's clerk before your court date, or ask your court's self-help center."
+              },
+              {
+                "prevQuestion": "19",
+                "prevAnswer": "A parking ticket",
+                "message": "Parking tickets don't go to the court this way. You contest a parking ticket with the city or agency that gave it to you: first ask it for a review, then for a hearing (Vehicle Code section 40215). The ticket or notice says how and by when."
+              },
+              {
+                "prevQuestion": "19",
+                "prevAnswer": "A ticket that isn't about driving or parking, like a park, noise or transit fare rule",
+                "message": "A trial by written declaration is only for infractions under the Vehicle Code or a local traffic rule made under it (form TR-200). Ask the court's clerk how to contest this ticket."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "A trial by written declaration is only for infractions under the Vehicle Code, like speeding or running a red light, or under a local traffic rule made under it (form TR-200). Your ticket or court notice says whether it's an infraction or a misdemeanor."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "A traffic infraction, like speeding or running a red light",
+            "A misdemeanor",
+            "A parking ticket",
+            "A ticket that isn't about driving or parking, like a park, noise or transit fare rule"
+          ],
+          "labels": [],
+          "nameId": "tr205_ticket_kind",
+          "placeholder": ""
+        },
+        {
           "questionId": 1,
           "text": "What is the citation number on your ticket?",
           "type": "text",
           "logic": {
-            "enabled": false,
-            "conditions": []
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "19",
+                "prevAnswer": "A traffic infraction, like speeding or running a red light"
+              },
+              {
+                "prevQuestion": "19",
+                "prevAnswer": "A misdemeanor"
+              },
+              {
+                "prevQuestion": "19",
+                "prevAnswer": "A parking ticket"
+              },
+              {
+                "prevQuestion": "19",
+                "prevAnswer": "A ticket that isn't about driving or parking, like a park, noise or transit fare rule"
+              }
+            ]
           },
           "jump": {
             "enabled": false,
@@ -96,8 +241,8 @@
           "placeholder": ""
         },
         {
-          "questionId": 18,
-          "text": "Which county is the court in?",
+          "questionId": 20,
+          "text": "Can the court get this request and the bail by the due date?",
           "type": "dropdown",
           "logic": {
             "enabled": true,
@@ -105,6 +250,119 @@
               {
                 "prevQuestion": "1",
                 "prevAnswer": "Any Text"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "Yes",
+                "type": "checkbox",
+                "nodeId": "tr205_due_yes",
+                "textboxText": ""
+              },
+              {
+                "trigger": "No, the due date has passed",
+                "type": "checkbox",
+                "nodeId": "tr205_due_passed",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "20",
+                "prevAnswer": "No, the due date has passed",
+                "message": "The court must get the request and the bail by the due date. After that, you can't have a trial by written declaration, and you may owe more charges, penalties and fees (form TR-200). Contact the court's traffic clerk right away to ask what you can still do."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "The due date is on your ticket or the court's notice. The court must receive your request and the full bail by then. If it comes late, you can't have a trial by written declaration (form TR-200). Mail it early."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "Yes",
+            "No, the due date has passed"
+          ],
+          "labels": [],
+          "nameId": "tr205_due_date_ok",
+          "placeholder": ""
+        },
+        {
+          "questionId": 18,
+          "text": "Which county is the court in?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "20",
+                "prevAnswer": "Yes"
+              },
+              {
+                "prevQuestion": "20",
+                "prevAnswer": "No, the due date has passed"
               }
             ]
           },
@@ -1991,7 +2249,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 4,
-  "questionCounter": 19,
+  "questionCounter": 21,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Request for Trial by Written Declaration",
@@ -2147,7 +2405,11 @@
       "question": {
         "maximum": {
           "values": {
+            "tr205_ticket_kind": "A traffic infraction, like speeding or running a red light",
+            "tr205_ticket_kind_dropdown": "A traffic infraction, like speeding or running a red light",
             "tr205_citation_number": "tr205_citation_number Maria Elena[end]",
+            "tr205_due_date_ok": "Yes",
+            "tr205_due_date_ok_dropdown": "Yes",
             "tr205_court_county": "Yuba",
             "tr205_court_county_yuba": true,
             "tr205_court_county_dropdown": "Yuba",
@@ -2193,6 +2455,8 @@
             "tr205_evidence_registration": true,
             "tr205_evidence_insurance": true,
             "tr205_evidence_other": true,
+            "tr205_kind_infraction": true,
+            "tr205_due_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -2203,7 +2467,9 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-19",
             "question-container-1",
+            "question-container-20",
             "question-container-18",
             "question-container-3",
             "question-container-4",
@@ -2220,11 +2486,15 @@
             "question-container-16"
           ],
           "markers": true,
-          "logic": "6087:6w1wj0"
+          "logic": "6917:s3oq6v"
         },
         "minimum": {
           "values": {
+            "tr205_ticket_kind": "A traffic infraction, like speeding or running a red light",
+            "tr205_ticket_kind_dropdown": "A traffic infraction, like speeding or running a red light",
             "tr205_citation_number": "tr205_citation_number",
+            "tr205_due_date_ok": "Yes",
+            "tr205_due_date_ok_dropdown": "Yes",
             "tr205_court_county": "Del Norte",
             "tr205_court_county_del_norte": true,
             "tr205_court_county_dropdown": "Del Norte",
@@ -2254,6 +2524,8 @@
             "tr205_signature_name": "tr205_defendant_name",
             "tr205_has_case_number_no": true,
             "tr205_has_evidence_no": true,
+            "tr205_kind_infraction": true,
+            "tr205_due_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -2264,7 +2536,9 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-19",
             "question-container-1",
+            "question-container-20",
             "question-container-18",
             "question-container-3",
             "question-container-4",
@@ -2276,14 +2550,18 @@
             "question-container-16"
           ],
           "markers": true,
-          "logic": "6087:6w1wj0"
+          "logic": "6917:s3oq6v"
         },
-        "bakedAt": "2026-11-29T23:30:49.546Z"
+        "bakedAt": "2026-12-02T09:50:21.448Z"
       },
       "section": {
         "maximum": {
           "values": {
+            "tr205_ticket_kind": "A traffic infraction, like speeding or running a red light",
+            "tr205_ticket_kind_dropdown": "A traffic infraction, like speeding or running a red light",
             "tr205_citation_number": "tr205_citation_number Maria Elena[end]",
+            "tr205_due_date_ok": "Yes",
+            "tr205_due_date_ok_dropdown": "Yes",
             "tr205_court_county": "Yuba",
             "tr205_court_county_yuba": true,
             "tr205_court_county_dropdown": "Yuba",
@@ -2329,6 +2607,8 @@
             "tr205_evidence_registration": true,
             "tr205_evidence_insurance": true,
             "tr205_evidence_other": true,
+            "tr205_kind_infraction": true,
+            "tr205_due_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -2339,7 +2619,9 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-19",
             "question-container-1",
+            "question-container-20",
             "question-container-18",
             "question-container-3",
             "question-container-4",
@@ -2356,11 +2638,15 @@
             "question-container-16"
           ],
           "markers": true,
-          "logic": "6082:e45vg5"
+          "logic": "6910:104yw6i"
         },
         "minimum": {
           "values": {
+            "tr205_ticket_kind": "A traffic infraction, like speeding or running a red light",
+            "tr205_ticket_kind_dropdown": "A traffic infraction, like speeding or running a red light",
             "tr205_citation_number": "tr205_citation_number",
+            "tr205_due_date_ok": "Yes",
+            "tr205_due_date_ok_dropdown": "Yes",
             "tr205_court_county": "Del Norte",
             "tr205_court_county_del_norte": true,
             "tr205_court_county_dropdown": "Del Norte",
@@ -2390,6 +2676,8 @@
             "tr205_signature_name": "tr205_defendant_name",
             "tr205_has_case_number_no": true,
             "tr205_has_evidence_no": true,
+            "tr205_kind_infraction": true,
+            "tr205_due_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -2400,7 +2688,9 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-19",
             "question-container-1",
+            "question-container-20",
             "question-container-18",
             "question-container-3",
             "question-container-4",
@@ -2412,11 +2702,11 @@
             "question-container-16"
           ],
           "markers": true,
-          "logic": "6082:e45vg5"
+          "logic": "6910:104yw6i"
         },
-        "bakedAt": "2026-11-29T23:31:03.543Z"
+        "bakedAt": "2026-12-02T09:50:44.133Z"
       }
     },
-    "bakedAt": "2026-11-29T23:31:03.543Z"
+    "bakedAt": "2026-12-02T09:50:44.137Z"
   }
 }

@@ -16,8 +16,25 @@
   /* ---- Sign-in state ------------------------------------------------------------------- */
   function setAuth(signedIn) {
     if (signedIn) html.setAttribute('data-auth', 'in'); else html.removeAttribute('data-auth');
-    try { localStorage.setItem('fs_auth', signedIn ? 'in' : 'out'); } catch (e) {}
+    try { localStorage.setItem('fs_auth', signedIn ? 'in' : 'out'); if (!signedIn) localStorage.removeItem('fs_developer'); } catch (e) {}
+    markDeveloper();
   }
+  // A developer: the approver signed in here. js/approvals.js remembers them in this browser (fs_developer, their
+  // email) once the server says they are one, and forgets them when it says they aren't; signing out forgets them
+  // too. The page is then html.fs-developer for that account only, on every page, the interviews included (they
+  // run without Firebase): the cards' packet details, and the interviews' developer tools (js/interview.js).
+  function developerHere() {
+    try {
+      var dev = localStorage.getItem('fs_developer');
+      var u = JSON.parse(localStorage.getItem('fs_user') || 'null');
+      return !!dev && localStorage.getItem('fs_auth') === 'in' && !!u && String(u.e || '').toLowerCase() === dev;
+    } catch (e) { return false; }
+  }
+  function markDeveloper() {
+    var on = developerHere();
+    if (html.classList.contains('fs-developer') !== on) html.classList.toggle('fs-developer', on);
+  }
+  window.FormStarDeveloper = { refresh: markDeveloper };
   // The account menu in the header: initials, name and email of whoever is signed in.
   function showAccount(user) {
     var name = (user && (user.displayName || (user.email || '').split('@')[0])) || '';
@@ -65,7 +82,7 @@
   var auth = null;
   if (typeof firebase !== 'undefined' && firebase.apps && firebase.apps.length && firebase.auth) {
     auth = firebase.auth();
-    auth.onAuthStateChanged(function (user) { setAuth(!!user); showAccount(user); rememberUser(user); });
+    auth.onAuthStateChanged(function (user) { setAuth(!!user); showAccount(user); rememberUser(user); markDeveloper(); });
     // "Sign out" on a page without Firebase comes here as ?signout=1.
     if (/[?&]signout=1\b/.test(location.search)) {
       auth.signOut().then(function () {

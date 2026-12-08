@@ -142,15 +142,6 @@
             "Yuba"
           ],
           "labels": [],
-          "linking": {
-            "enabled": false,
-            "targetId": ""
-          },
-          "image": {
-            "url": "",
-            "width": 0,
-            "height": 0
-          },
           "nameId": "prun_court_county",
           "placeholder": ""
         },
@@ -3196,6 +3187,12 @@
                 "type": "checkbox",
                 "nodeId": "prun165_authority_limited",
                 "textboxText": ""
+              },
+              {
+                "trigger": "The court didn't give me authority under the Act",
+                "type": "checkbox",
+                "nodeId": "prun165_authority_none",
+                "textboxText": ""
               }
             ]
           },
@@ -3205,9 +3202,15 @@
             "pdfs": []
           },
           "alertLogic": {
-            "enabled": false,
+            "enabled": true,
             "message": "",
-            "conditions": []
+            "conditions": [
+              {
+                "prevQuestion": "28",
+                "prevAnswer": "The court didn't give me authority under the Act",
+                "message": "A notice of proposed action can be used only by a personal representative the court gave authority under the Independent Administration of Estates Act (DE-165 item 2). Your Order for Probate and your Letters say whether you have it. Without it, the action needs the court's approval."
+              }
+            ]
           },
           "checklistLogic": {
             "enabled": false,
@@ -3257,7 +3260,8 @@
           },
           "options": [
             "Full authority",
-            "Limited authority"
+            "Limited authority",
+            "The court didn't give me authority under the Act"
           ],
           "labels": [],
           "nameId": "prun165_authority",
@@ -3277,6 +3281,10 @@
               {
                 "prevQuestion": "28",
                 "prevAnswer": "Limited authority"
+              },
+              {
+                "prevQuestion": "28",
+                "prevAnswer": "The court didn't give me authority under the Act"
               }
             ]
           },
@@ -6116,7 +6124,26 @@
       "join": " "
     }
   ],
-  "alertRules": [],
+  "alertRules": [
+    {
+      "id": "alertRule0",
+      "alertNodeId": "229",
+      "mode": "all",
+      "message": "With limited authority, you can't sell or exchange real property, or give an option to buy it, with a notice of proposed action (DE-165 item 2b; Probate Code section 10403). That needs the court's approval.",
+      "conditions": [
+        {
+          "questionId": "28",
+          "op": "is",
+          "value": "Limited authority"
+        },
+        {
+          "questionId": "31",
+          "op": "is",
+          "value": "Yes"
+        }
+      ]
+    }
+  ],
   "linkedCheckboxes": [],
   "inverseCheckboxes": [],
   "fieldCapacity": {
@@ -7608,7 +7635,7 @@
             "question-container-40"
           ],
           "markers": true,
-          "logic": "16005:n8iyyn"
+          "logic": "16137:1uzvubc"
         },
         "minimum": {
           "values": {
@@ -7705,9 +7732,9 @@
             "question-container-40"
           ],
           "markers": true,
-          "logic": "16005:n8iyyn"
+          "logic": "16137:1uzvubc"
         },
-        "bakedAt": "2026-11-26T06:15:31.833Z"
+        "bakedAt": "2026-12-02T08:52:35.163Z"
       },
       "section": {
         "maximum": {
@@ -7934,7 +7961,7 @@
             "question-container-47"
           ],
           "markers": true,
-          "logic": "15987:1ah96nt"
+          "logic": "16119:o21dgy"
         },
         "minimum": {
           "values": {
@@ -8041,11 +8068,11 @@
             "question-container-47"
           ],
           "markers": true,
-          "logic": "15987:1ah96nt"
+          "logic": "16119:o21dgy"
         },
-        "bakedAt": "2026-11-26T06:15:49.499Z"
+        "bakedAt": "2026-12-02T08:52:53.149Z"
       }
     },
-    "bakedAt": "2026-11-26T06:15:49.499Z"
+    "bakedAt": "2026-12-02T08:52:53.149Z"
   }
 }

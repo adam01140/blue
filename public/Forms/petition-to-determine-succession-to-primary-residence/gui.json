@@ -142,15 +142,6 @@
             "Yuba"
           ],
           "labels": [],
-          "linking": {
-            "enabled": false,
-            "targetId": ""
-          },
-          "image": {
-            "url": "",
-            "width": 0,
-            "height": 0
-          },
           "nameId": "de310_court_county",
           "placeholder": ""
         },
@@ -2265,6 +2256,12 @@
                 "type": "checkbox",
                 "nodeId": "de310_rep_consented",
                 "textboxText": ""
+              },
+              {
+                "trigger": "A probate case was started, and the personal representative has not consented",
+                "type": "checkbox",
+                "nodeId": "de310_rep_not_consented",
+                "textboxText": ""
               }
             ]
           },
@@ -2274,9 +2271,15 @@
             "pdfs": []
           },
           "alertLogic": {
-            "enabled": false,
+            "enabled": true,
             "message": "",
-            "conditions": []
+            "conditions": [
+              {
+                "prevQuestion": "15",
+                "prevAnswer": "A probate case was started, and the personal representative has not consented",
+                "message": "This petition can't be used while a probate case for the estate is open in California, unless the personal representative consents in writing (DE-310 item 6). Ask the personal representative for a written consent, or the home passes in the probate case."
+              }
+            ]
           },
           "checklistLogic": {
             "enabled": false,
@@ -2326,7 +2329,8 @@
           },
           "options": [
             "No probate case has been started in California",
-            "A probate case was started, and the personal representative consented to this petition"
+            "A probate case was started, and the personal representative consented to this petition",
+            "A probate case was started, and the personal representative has not consented"
           ],
           "labels": [],
           "nameId": "de310_admin",
@@ -2442,6 +2446,10 @@
               {
                 "prevQuestion": "15",
                 "prevAnswer": "A probate case was started, and the personal representative consented to this petition"
+              },
+              {
+                "prevQuestion": "15",
+                "prevAnswer": "A probate case was started, and the personal representative has not consented"
               }
             ]
           },
@@ -2730,9 +2738,15 @@
             "pdfs": []
           },
           "alertLogic": {
-            "enabled": false,
+            "enabled": true,
             "message": "",
-            "conditions": []
+            "conditions": [
+              {
+                "prevQuestion": "19",
+                "prevAnswer": "No",
+                "message": "This petition can be used only if an estate case in another state or country was never started, or has been finished (DE-310 item 7). While that case is still open, ask the court there, or a lawyer, what to do about the California home."
+              }
+            ]
           },
           "checklistLogic": {
             "enabled": false,
@@ -3237,6 +3251,115 @@
           "placeholder": ""
         },
         {
+          "questionId": 126,
+          "text": "Was this home the decedent's main home in California?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "23",
+                "prevAnswer": "Any Text"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "Yes",
+                "type": "checkbox",
+                "nodeId": "de310_main_home_yes",
+                "textboxText": ""
+              },
+              {
+                "trigger": "No",
+                "type": "checkbox",
+                "nodeId": "de310_main_home_no",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "126",
+                "prevAnswer": "No",
+                "message": "This petition is only for the decedent's main home in California (DE-310 item 1). If all of their California real property was worth $69,625 or less (deaths on or after April 1, 2025), FormStar's \"Affidavit re Real Property of Small Value\" may fit. Otherwise the property passes through probate (\"Open a probate estate\")."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Item 1. This petition is only for the place the decedent lived as their main home (their primary residence), not a rental or a vacation home."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "labels": [],
+          "nameId": "de310_main_home",
+          "placeholder": ""
+        },
+        {
           "questionId": 24,
           "text": "What facts show that the home was the decedent's primary residence in California?",
           "type": "bigParagraph",
@@ -3244,8 +3367,12 @@
             "enabled": true,
             "conditions": [
               {
-                "prevQuestion": "23",
-                "prevAnswer": "Any Text"
+                "prevQuestion": "126",
+                "prevAnswer": "Yes"
+              },
+              {
+                "prevQuestion": "126",
+                "prevAnswer": "No"
               }
             ]
           },
@@ -3449,8 +3576,8 @@
       "sectionName": "The decedent's family",
       "questions": [
         {
-          "questionId": 26,
-          "text": "Was the decedent survived by a spouse?",
+          "questionId": 127,
+          "text": "On the date the decedent died, was their interest in the home worth no more than the limit you chose?",
           "type": "dropdown",
           "logic": {
             "enabled": true,
@@ -3466,6 +3593,130 @@
               {
                 "prevQuestion": "25",
                 "prevAnswer": "$750,000 (decedent died on or after April 1, 2025, and before April 1, 2028)"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "Yes, it was within the limit",
+                "type": "checkbox",
+                "nodeId": "de310_value_ok_yes",
+                "textboxText": ""
+              },
+              {
+                "trigger": "I'm not sure yet: it hasn't been appraised",
+                "type": "checkbox",
+                "nodeId": "de310_value_ok_unsure",
+                "textboxText": ""
+              },
+              {
+                "trigger": "No, it was worth more",
+                "type": "checkbox",
+                "nodeId": "de310_value_ok_no",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "127",
+                "prevAnswer": "No, it was worth more",
+                "message": "This petition can be used only when the decedent's interest in the home, at its full value on the date of death, was within the limit (DE-310 item 8: $750,000 for deaths on or after April 1, 2025). Otherwise the home passes through probate (\"Open a probate estate\")."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Item 8. Use the full value before any mortgage or loan is subtracted. The probate referee's appraisal sets the value."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "Yes, it was within the limit",
+            "I'm not sure yet: it hasn't been appraised",
+            "No, it was worth more"
+          ],
+          "labels": [],
+          "nameId": "de310_value_ok",
+          "placeholder": ""
+        },
+        {
+          "questionId": 26,
+          "text": "Was the decedent survived by a spouse?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "127",
+                "prevAnswer": "Yes, it was within the limit"
+              },
+              {
+                "prevQuestion": "127",
+                "prevAnswer": "I'm not sure yet: it hasn't been appraised"
+              },
+              {
+                "prevQuestion": "127",
+                "prevAnswer": "No, it was worth more"
               }
             ]
           },
@@ -8137,7 +8388,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 13,
-  "questionCounter": 126,
+  "questionCounter": 128,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Petition to Determine Succession to Primary Residence",
@@ -11736,9 +11987,13 @@
             "de310_legal_description": "de310_legal_description",
             "de310_apn": "de310_apn",
             "de310_decedent_interest": "de310_decedent_interest",
+            "de310_main_home": "Yes",
+            "de310_main_home_dropdown": "Yes",
             "de310_residence_facts": "de310_residence_facts",
             "de310_value_limit": "$750,000 (decedent died on or after April 1, 2025, and before April 1, 2028)",
             "de310_value_limit_dropdown": "$750,000 (decedent died on or after April 1, 2025, and before April 1, 2028)",
+            "de310_value_ok": "Yes, it was within the limit",
+            "de310_value_ok_dropdown": "Yes, it was within the limit",
             "de310_spouse_status": "Yes, a spouse",
             "de310_spouse_status_dropdown": "Yes, a spouse",
             "de310_rdp_status": "Yes",
@@ -12149,6 +12404,8 @@
             "de120_proof_now_yes": true,
             "de120_mail_collection": true,
             "de120_served_petition_yes": true,
+            "de310_main_home_yes": true,
+            "de310_value_ok_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -12182,8 +12439,10 @@
             "question-container-21",
             "question-container-22",
             "question-container-23",
+            "question-container-126",
             "question-container-24",
             "question-container-25",
+            "question-container-127",
             "question-container-26",
             "question-container-27",
             "question-container-28",
@@ -12226,7 +12485,7 @@
             "question-container-105"
           ],
           "markers": true,
-          "logic": "21529:1ick9ps"
+          "logic": "22303:dkdlqk"
         },
         "minimum": {
           "values": {
@@ -12262,9 +12521,13 @@
             "de310_legal_description": "de310_legal_description",
             "de310_apn": "de310_apn",
             "de310_decedent_interest": "de310_decedent_interest",
+            "de310_main_home": "Yes",
+            "de310_main_home_dropdown": "Yes",
             "de310_residence_facts": "de310_residence_facts",
             "de310_value_limit": "$750,000 (decedent died on or after April 1, 2025, and before April 1, 2028)",
             "de310_value_limit_dropdown": "$750,000 (decedent died on or after April 1, 2025, and before April 1, 2028)",
+            "de310_value_ok": "I'm not sure yet: it hasn't been appraised",
+            "de310_value_ok_dropdown": "I'm not sure yet: it hasn't been appraised",
             "de310_spouse_status": "No: divorced or never married",
             "de310_spouse_status_dropdown": "No: divorced or never married",
             "de310_rdp_status": "No",
@@ -12394,6 +12657,8 @@
             "de160_statement_all": true,
             "de160_tax_filed_no": true,
             "de120_proof_now_no": true,
+            "de310_main_home_yes": true,
+            "de310_value_ok_unsure": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -12419,8 +12684,10 @@
             "question-container-21",
             "question-container-22",
             "question-container-23",
+            "question-container-126",
             "question-container-24",
             "question-container-25",
+            "question-container-127",
             "question-container-26",
             "question-container-27",
             "question-container-28",
@@ -12442,9 +12709,9 @@
             "question-container-98"
           ],
           "markers": true,
-          "logic": "21529:1ick9ps"
+          "logic": "22303:dkdlqk"
         },
-        "bakedAt": "2026-11-26T06:22:49.256Z"
+        "bakedAt": "2026-12-02T10:30:03.976Z"
       },
       "section": {
         "maximum": {
@@ -12493,9 +12760,13 @@
             "de310_legal_description": "de310_legal_description",
             "de310_apn": "de310_apn",
             "de310_decedent_interest": "de310_decedent_interest",
+            "de310_main_home": "Yes",
+            "de310_main_home_dropdown": "Yes",
             "de310_residence_facts": "de310_residence_facts",
             "de310_value_limit": "$750,000 (decedent died on or after April 1, 2025, and before April 1, 2028)",
             "de310_value_limit_dropdown": "$750,000 (decedent died on or after April 1, 2025, and before April 1, 2028)",
+            "de310_value_ok": "Yes, it was within the limit",
+            "de310_value_ok_dropdown": "Yes, it was within the limit",
             "de310_spouse_status": "Yes, a spouse",
             "de310_spouse_status_dropdown": "Yes, a spouse",
             "de310_rdp_status": "Yes",
@@ -12906,6 +13177,8 @@
             "de120_proof_now_yes": true,
             "de120_mail_collection": true,
             "de120_served_petition_yes": true,
+            "de310_main_home_yes": true,
+            "de310_value_ok_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -12939,8 +13212,10 @@
             "question-container-21",
             "question-container-22",
             "question-container-23",
+            "question-container-126",
             "question-container-24",
             "question-container-25",
+            "question-container-127",
             "question-container-26",
             "question-container-27",
             "question-container-28",
@@ -12983,7 +13258,7 @@
             "question-container-105"
           ],
           "markers": true,
-          "logic": "21524:dw7nyx"
+          "logic": "22298:1wfw779"
         },
         "minimum": {
           "values": {
@@ -13019,9 +13294,13 @@
             "de310_legal_description": "de310_legal_description",
             "de310_apn": "de310_apn",
             "de310_decedent_interest": "de310_decedent_interest",
+            "de310_main_home": "Yes",
+            "de310_main_home_dropdown": "Yes",
             "de310_residence_facts": "de310_residence_facts",
             "de310_value_limit": "$750,000 (decedent died on or after April 1, 2025, and before April 1, 2028)",
             "de310_value_limit_dropdown": "$750,000 (decedent died on or after April 1, 2025, and before April 1, 2028)",
+            "de310_value_ok": "I'm not sure yet: it hasn't been appraised",
+            "de310_value_ok_dropdown": "I'm not sure yet: it hasn't been appraised",
             "de310_spouse_status": "No: divorced or never married",
             "de310_spouse_status_dropdown": "No: divorced or never married",
             "de310_rdp_status": "No",
@@ -13151,6 +13430,8 @@
             "de160_statement_all": true,
             "de160_tax_filed_no": true,
             "de120_proof_now_no": true,
+            "de310_main_home_yes": true,
+            "de310_value_ok_unsure": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -13176,8 +13457,10 @@
             "question-container-21",
             "question-container-22",
             "question-container-23",
+            "question-container-126",
             "question-container-24",
             "question-container-25",
+            "question-container-127",
             "question-container-26",
             "question-container-27",
             "question-container-28",
@@ -13199,11 +13482,11 @@
             "question-container-98"
           ],
           "markers": true,
-          "logic": "21524:dw7nyx"
+          "logic": "22298:1wfw779"
         },
-        "bakedAt": "2026-11-26T06:23:03.391Z"
+        "bakedAt": "2026-12-02T10:30:18.560Z"
       }
     },
-    "bakedAt": "2026-11-26T06:23:03.391Z"
+    "bakedAt": "2026-12-02T10:30:18.560Z"
   }
 }

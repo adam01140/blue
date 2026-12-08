@@ -5,12 +5,136 @@
       "sectionName": "Your Court and Case",
       "questions": [
         {
+          "questionId": 86,
+          "text": "Has the court already entered a default or a judgment against you in this case?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "No",
+                "type": "checkbox",
+                "nodeId": "ud105_default_entered_no",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Yes",
+                "type": "checkbox",
+                "nodeId": "ud105_default_entered_yes",
+                "textboxText": ""
+              },
+              {
+                "trigger": "I'm not sure",
+                "type": "checkbox",
+                "nodeId": "ud105_default_entered_not_sure",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "86",
+                "prevAnswer": "Yes",
+                "message": "Once a default is entered, the court won't accept an Answer by itself. To get your side heard, you would first ask the court to cancel the default (this is called a set aside), and turn in an Answer with that request. FormStar can't make that request. You only get one chance to ask, so call your court's self-help center or a legal aid office today."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "A default means the court can decide the case without hearing your side, because the time to answer ran out. You would get a notice in the mail. If you're not sure, call the court clerk or look up your case on the court's website today. Your time to answer: 10 court days after the papers were handed to you. If they were left with someone else, or posted at your home and mailed, it is 10 calendar days after the mailing, plus 10 court days. Court days don't count Saturdays, Sundays or court holidays."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "No",
+            "Yes",
+            "I'm not sure"
+          ],
+          "labels": [],
+          "nameId": "ud105_default_entered",
+          "placeholder": ""
+        },
+        {
           "questionId": 1,
           "text": "What is the case number?",
           "type": "text",
           "logic": {
-            "enabled": false,
-            "conditions": []
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "86",
+                "prevAnswer": "No"
+              },
+              {
+                "prevQuestion": "86",
+                "prevAnswer": "Yes"
+              },
+              {
+                "prevQuestion": "86",
+                "prevAnswer": "I'm not sure"
+              }
+            ]
           },
           "jump": {
             "enabled": false,
@@ -47,7 +171,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "It's at the top of the summons and complaint you were served. Your answer is due within 10 court days after you were served: the summons says 10 days, not counting Saturdays, Sundays and court holidays, to file it with the court and have a copy served on the plaintiff."
+            "text": "It's at the top of the summons and complaint you were served."
           },
           "infoBox": {
             "enabled": false,
@@ -238,15 +362,6 @@
             "Yuba"
           ],
           "labels": [],
-          "linking": {
-            "enabled": false,
-            "targetId": ""
-          },
-          "image": {
-            "url": "",
-            "width": 0,
-            "height": 0
-          },
           "nameId": "ud105_court_county",
           "placeholder": ""
         },
@@ -1241,7 +1356,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "Copy the name exactly as it appears after PLAINTIFF at the top of the complaint. It is usually the landlord or the property owner."
+            "text": "Copy the name exactly as it appears after PLAINTIFF at the top of the complaint. It is usually the landlord or the property owner. If there is more than one and they don't all fit, write the first one and then \"et al.\" (it means \"and others\")."
           },
           "infoBox": {
             "enabled": false,
@@ -1337,7 +1452,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "Copy them exactly as they appear after DEFENDANT, for example: Maria Lopez; Daniel Lopez; Does 1 to 10."
+            "text": "Copy them as they appear after DEFENDANT, for example: Maria Lopez; Daniel Lopez; Does 1 to 10. If they don't all fit, write the first name and then \"et al.\" (it means \"and others\"), for example: Maria Lopez, et al."
           },
           "infoBox": {
             "enabled": false,
@@ -9814,7 +9929,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 11,
-  "questionCounter": 86,
+  "questionCounter": 87,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Answer—Unlawful Detainer",
@@ -9854,7 +9969,26 @@
       "join": ", "
     }
   ],
-  "alertRules": [],
+  "alertRules": [
+    {
+      "id": "alertRule0",
+      "alertNodeId": "683",
+      "mode": "all",
+      "message": "A corporation or an LLC (limited liability company) must have a lawyer to file an Answer in this court. Only small claims court is different. If the business answers without a lawyer, the court may not accept its Answer. Talk to a lawyer before you file. People who were sued can still answer for themselves.",
+      "conditions": [
+        {
+          "questionId": "7",
+          "op": "is",
+          "value": "Yes"
+        },
+        {
+          "questionId": "21",
+          "op": "is",
+          "value": "No"
+        }
+      ]
+    }
+  ],
   "linkedCheckboxes": [],
   "inverseCheckboxes": [],
   "fieldCapacity": {
@@ -12689,6 +12823,8 @@
       "question": {
         "maximum": {
           "values": {
+            "ud105_default_entered": "I'm not sure",
+            "ud105_default_entered_dropdown": "I'm not sure",
             "case_number": "case_number Maria Elena[end]",
             "ud105_court_county": "Yuba",
             "ud105_court_county_yuba": true,
@@ -12737,11 +12873,8 @@
             "ud105_lawyer_name": "ud105_lawyer_name",
             "ud105_lawyer_signs": "Yes, my lawyer will sign it",
             "ud105_lawyer_signs_dropdown": "Yes, my lawyer will sign it",
-            "ud105_lawyer_verifies": "The lawyer, for the defendants",
-            "ud105_lawyer_verifies_dropdown": "The lawyer, for the defendants",
-            "ud105_lawyer_verify_reason": "The defendants are unable to verify it for another reason",
-            "ud105_lawyer_verify_reason_dropdown": "The defendants are unable to verify it for another reason",
-            "ud105_lawyer_verify_unable_why": "ud105_lawyer_verify_unable_why",
+            "ud105_lawyer_verifies": "The defendants (for a business, the person who signs for it)",
+            "ud105_lawyer_verifies_dropdown": "The defendants (for a business, the person who signs for it)",
             "ud105_lawyer_bar_number": "~r_bar_number[end]",
             "ud105_lawyer_firm": "ud105_lawyer_firm Maria Elena Rodriguez-Vasquez 1847 North Willowbr[end]",
             "ud105_lawyer_fax": "(555) 555-5555",
@@ -12853,20 +12986,42 @@
             "ud105_always": true,
             "ud105_biz_1_on": true,
             "ud105_biz_2_on": true,
+            "ud105_defendants_verify": true,
             "ud105_biz_1_signed_by": "ud105_biz_1_signer, ud105_biz_1_title",
             "ud105_biz_1_byline": "ud105_biz_1_name, by ud105_biz_1_signer, ud105_biz_1_title",
             "ud105_biz_2_signed_by": "ud105_biz_2_signer, ud105_biz_2_title",
             "ud105_biz_2_byline": "ud105_biz_2_name, by ud105_biz_2_signer, ud105_biz_2_title",
+            "ud105_verify_name_1": "ud105_defendant_1_name",
+            "ud105_verify_name_2": "ud105_defendant_2_name",
+            "ud105_verify_name_3": "ud105_defendant_3_name",
+            "ud105_verify_name_4": "ud105_defendant_4_name",
+            "ud105_verify_name_5": "ud105_defendant_5_name",
+            "ud105_verify_name_6": "ud105_defendant_6_name",
+            "ud105_verify_name_7": "ud105_defendant_7_name",
+            "ud105_verify_name_8": "ud105_defendant_8_name",
+            "ud105_verify_name_9": "ud105_defendant_9_name",
+            "ud105_verify_name_10": "ud105_defendant_10_name",
             "ud105_defendant_names": "ud105_biz_1_name, ud105_biz_2_name, ud105_defendant_1_name, ud105_defendant_2_name, ud105_defendant_3_name, ud105_defendant_4_name, ud105_defendant_5_name, ud105_defendant_6_name, ud105_defendant_7_name, ud105_defendant_8_name, ud105_defendant_9_name, ud105_defendant_10_name",
             "ud105_first_party": "ud105_biz_1_name",
             "case_short_title": "ud105_plaintiff_name Maria Elena Rod[end] v. ud105_biz_1_name",
             "ud105_caption_name": "ud105_lawyer_name",
             "ud105_signature_name_1": "ud105_lawyer_name",
             "ud105_word_tpn": "(type or print name)",
+            "ud105_cont_ver_label_4": "ud105_defendant_4_name (type or print name)",
+            "ud105_cont_ver_label_5": "ud105_defendant_5_name (type or print name)",
+            "ud105_cont_ver_label_6": "ud105_defendant_6_name (type or print name)",
+            "ud105_cont_ver_label_7": "ud105_defendant_7_name (type or print name)",
+            "ud105_cont_ver_label_8": "ud105_defendant_8_name (type or print name)",
+            "ud105_cont_ver_label_9": "ud105_defendant_9_name (type or print name)",
+            "ud105_cont_ver_label_10": "ud105_defendant_10_name (type or print name)",
+            "ud105_cont_ver_any": true,
+            "ud105_cont_ver_head": "VERIFICATION, continued from page 4. Each defendant who signs below declares: I am the defendant in this proceeding and have read this answer. I declare under penalty of perjury under the laws of the State of California that the foregoing is true and correct.",
+            "ud105_b1_verify": true,
             "ud105_mc030_1_on": true,
-            "ud105_pages_attached_total": "112",
+            "ud105_mc030_2_on": true,
+            "ud105_pages_attached_total": "114",
             "ud105_pages_attached": true,
-            "ud105_pages_attached_count": "112",
+            "ud105_pages_attached_count": "114",
             "ud105_defense_habitability": true,
             "ud105_defense_repair_deduct": true,
             "ud105_defense_rent_offered": true,
@@ -12924,16 +13079,13 @@
             "ud105_word_unable": "unable to verify this answer because",
             "ud105_word_reason": "and for that reason I am making this verification for and on behalf of",
             "ud105_word_know": "The facts stated in this answer are within my knowledge, and for that reason I am making this verification for and on behalf of",
-            "ud105_lv_unable_why": "ud105_lawyer_verify_unable_why, and for that reason I am making this verification for and on behalf of",
-            "ud105_lv_reason_unable": "The defendants are unable to verify this answer because ud105_lawyer_verify_unable_why, and for that reason I am making this verification for and on behalf of the defendants.",
             "ud105_word_read_belief": "I have read the Answer—Unlawful Detainer (form UD-105) this verification is attached to and know its contents. I am informed and believe and on that ground allege that the matters stated in it are true.",
             "ud105_word_read_known": "I have read the Answer—Unlawful Detainer (form UD-105) this verification is attached to and know its contents. The matters stated in it are true of my own knowledge.",
             "ud105_lv_tail": "I have read the Answer—Unlawful Detainer (form UD-105) this verification is attached to and know its contents. I am informed and believe and on that ground allege that the matters stated in it are true.",
-            "ud105_mc030_atty_text": "I am the attorney for ud105_biz_1_name, ud105_biz_2_name, ud105_defendant_1_name, ud105_defendant_2_name, ud105_defendant_3_name, ud105_defendant_4_name, ud105_defendant_5_name, ud105_defendant_6_name, ud105_defendant_7_name, ud105_defendant_8_name, ud105_defendant_9_name, ud105_defendant_10_name, the defendants in this proceeding. The defendants are unable to verify this answer because ud105_lawyer_verify_unable_why, and for that reason I am making this verification for and on behalf of the defendants. I have read the Answer—Unlawful Detainer (form UD-105) this verification is attached to and know its contents. I am informed and believe and on that ground allege that the matters stated in it are true.",
-            "ud105_mc030_1_text": "I am the attorney for ud105_biz_1_name, ud105_biz_2_name, ud105_defendant_1_name, ud105_defendant_2_name, ud105_defendant_3_name, ud105_defendant_4_name, ud105_defendant_5_name, ud105_defendant_6_name, ud105_defendant_7_name, ud105_defendant_8_name, ud105_defendant_9_name, ud105_defendant_10_name, the defendants in this proceeding. The defendants are unable to verify this answer because ud105_lawyer_verify_unable_why, and for that reason I am making this verification for and on behalf of the defendants. I have read the Answer—Unlawful Detainer (form UD-105) this verification is attached to and know its contents. I am informed and believe and on that ground allege that the matters stated in it are true.",
-            "ud105_mc030_1_name": "ud105_lawyer_name",
-            "ud105_mc030_1_attorney_box": true,
-            "ud105_mc030_1_defendant_box": true,
+            "ud105_mc030_1_text": "I am the ud105_biz_1_title of ud105_biz_1_name, ud105_biz_1_kind_other_text, a defendant in this proceeding, and I am authorized to make this verification for and on its behalf. I have read the Answer—Unlawful Detainer (form UD-105) this verification is attached to and know its contents. The matters stated in it are true of my own knowledge, except as to those matters stated on information and belief, and as to those matters I believe them to be true.",
+            "ud105_mc030_1_name": "ud105_biz_1_signer",
+            "ud105_mc030_1_other_box": true,
+            "ud105_mc030_1_other_text": "ud105_biz_1_title, for defendant",
             "ud105_biz_2_kind_said": "ud105_biz_2_kind_other_text",
             "ud105_biz_2_v1": "I am the ud105_biz_2_title",
             "ud105_biz_2_v2": "I am the ud105_biz_2_title of ud105_biz_2_name",
@@ -12954,8 +13106,7 @@
             "ud105_people_too_yes": true,
             "ud105_has_lawyer_yes": true,
             "ud105_lawyer_signs_yes": true,
-            "ud105_lawyer_verifies_lawyer": true,
-            "ud105_lawyer_verify_reason_unable": true,
+            "ud105_lawyer_verifies_defendants": true,
             "ud105_specific_denials": true,
             "ud105_has_no_info_denials_yes": true,
             "ud105_claims_habitability_yes": true,
@@ -12995,6 +13146,7 @@
             "ud105_request_repairs_yes": true,
             "ud105_request_other_yes": true,
             "ud105_uda_did": true,
+            "ud105_default_entered_not_sure": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -13005,6 +13157,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-86",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -13029,8 +13182,6 @@
             "question-container-22",
             "question-container-23",
             "question-container-24",
-            "question-container-25",
-            "question-container-26",
             "question-container-27",
             "question-container-28",
             "question-container-29",
@@ -13090,10 +13241,12 @@
             "question-container-83"
           ],
           "markers": true,
-          "logic": "26498:wnjtaa"
+          "logic": "26749:3difds"
         },
         "minimum": {
           "values": {
+            "ud105_default_entered": "No",
+            "ud105_default_entered_dropdown": "No",
             "case_number": "case_number",
             "ud105_court_county": "Del Norte",
             "ud105_court_county_del_norte": true,
@@ -13315,6 +13468,7 @@
             "ud105_request_repairs_no": true,
             "ud105_request_other_no": true,
             "ud105_uda_did_not": true,
+            "ud105_default_entered_no": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -13325,6 +13479,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-86",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -13368,13 +13523,15 @@
             "question-container-77"
           ],
           "markers": true,
-          "logic": "26498:wnjtaa"
+          "logic": "26749:3difds"
         },
-        "bakedAt": "2026-11-26T06:39:30.697Z"
+        "bakedAt": "2026-12-02T08:24:04.593Z"
       },
       "section": {
         "maximum": {
           "values": {
+            "ud105_default_entered": "I'm not sure",
+            "ud105_default_entered_dropdown": "I'm not sure",
             "case_number": "case_number Maria Elena[end]",
             "ud105_court_county": "Yuba",
             "ud105_court_county_yuba": true,
@@ -13423,11 +13580,8 @@
             "ud105_lawyer_name": "ud105_lawyer_name",
             "ud105_lawyer_signs": "Yes, my lawyer will sign it",
             "ud105_lawyer_signs_dropdown": "Yes, my lawyer will sign it",
-            "ud105_lawyer_verifies": "The lawyer, for the defendants",
-            "ud105_lawyer_verifies_dropdown": "The lawyer, for the defendants",
-            "ud105_lawyer_verify_reason": "The defendants are unable to verify it for another reason",
-            "ud105_lawyer_verify_reason_dropdown": "The defendants are unable to verify it for another reason",
-            "ud105_lawyer_verify_unable_why": "ud105_lawyer_verify_unable_why",
+            "ud105_lawyer_verifies": "The defendants (for a business, the person who signs for it)",
+            "ud105_lawyer_verifies_dropdown": "The defendants (for a business, the person who signs for it)",
             "ud105_lawyer_bar_number": "~r_bar_number[end]",
             "ud105_lawyer_firm": "ud105_lawyer_firm Maria Elena Rodriguez-Vasquez 1847 North Willowbr[end]",
             "ud105_lawyer_fax": "(555) 555-5555",
@@ -13539,20 +13693,42 @@
             "ud105_always": true,
             "ud105_biz_1_on": true,
             "ud105_biz_2_on": true,
+            "ud105_defendants_verify": true,
             "ud105_biz_1_signed_by": "ud105_biz_1_signer, ud105_biz_1_title",
             "ud105_biz_1_byline": "ud105_biz_1_name, by ud105_biz_1_signer, ud105_biz_1_title",
             "ud105_biz_2_signed_by": "ud105_biz_2_signer, ud105_biz_2_title",
             "ud105_biz_2_byline": "ud105_biz_2_name, by ud105_biz_2_signer, ud105_biz_2_title",
+            "ud105_verify_name_1": "ud105_defendant_1_name",
+            "ud105_verify_name_2": "ud105_defendant_2_name",
+            "ud105_verify_name_3": "ud105_defendant_3_name",
+            "ud105_verify_name_4": "ud105_defendant_4_name",
+            "ud105_verify_name_5": "ud105_defendant_5_name",
+            "ud105_verify_name_6": "ud105_defendant_6_name",
+            "ud105_verify_name_7": "ud105_defendant_7_name",
+            "ud105_verify_name_8": "ud105_defendant_8_name",
+            "ud105_verify_name_9": "ud105_defendant_9_name",
+            "ud105_verify_name_10": "ud105_defendant_10_name",
             "ud105_defendant_names": "ud105_biz_1_name, ud105_biz_2_name, ud105_defendant_1_name, ud105_defendant_2_name, ud105_defendant_3_name, ud105_defendant_4_name, ud105_defendant_5_name, ud105_defendant_6_name, ud105_defendant_7_name, ud105_defendant_8_name, ud105_defendant_9_name, ud105_defendant_10_name",
             "ud105_first_party": "ud105_biz_1_name",
             "case_short_title": "ud105_plaintiff_name Maria Elena Rod[end] v. ud105_biz_1_name",
             "ud105_caption_name": "ud105_lawyer_name",
             "ud105_signature_name_1": "ud105_lawyer_name",
             "ud105_word_tpn": "(type or print name)",
+            "ud105_cont_ver_label_4": "ud105_defendant_4_name (type or print name)",
+            "ud105_cont_ver_label_5": "ud105_defendant_5_name (type or print name)",
+            "ud105_cont_ver_label_6": "ud105_defendant_6_name (type or print name)",
+            "ud105_cont_ver_label_7": "ud105_defendant_7_name (type or print name)",
+            "ud105_cont_ver_label_8": "ud105_defendant_8_name (type or print name)",
+            "ud105_cont_ver_label_9": "ud105_defendant_9_name (type or print name)",
+            "ud105_cont_ver_label_10": "ud105_defendant_10_name (type or print name)",
+            "ud105_cont_ver_any": true,
+            "ud105_cont_ver_head": "VERIFICATION, continued from page 4. Each defendant who signs below declares: I am the defendant in this proceeding and have read this answer. I declare under penalty of perjury under the laws of the State of California that the foregoing is true and correct.",
+            "ud105_b1_verify": true,
             "ud105_mc030_1_on": true,
-            "ud105_pages_attached_total": "112",
+            "ud105_mc030_2_on": true,
+            "ud105_pages_attached_total": "114",
             "ud105_pages_attached": true,
-            "ud105_pages_attached_count": "112",
+            "ud105_pages_attached_count": "114",
             "ud105_defense_habitability": true,
             "ud105_defense_repair_deduct": true,
             "ud105_defense_rent_offered": true,
@@ -13610,16 +13786,13 @@
             "ud105_word_unable": "unable to verify this answer because",
             "ud105_word_reason": "and for that reason I am making this verification for and on behalf of",
             "ud105_word_know": "The facts stated in this answer are within my knowledge, and for that reason I am making this verification for and on behalf of",
-            "ud105_lv_unable_why": "ud105_lawyer_verify_unable_why, and for that reason I am making this verification for and on behalf of",
-            "ud105_lv_reason_unable": "The defendants are unable to verify this answer because ud105_lawyer_verify_unable_why, and for that reason I am making this verification for and on behalf of the defendants.",
             "ud105_word_read_belief": "I have read the Answer—Unlawful Detainer (form UD-105) this verification is attached to and know its contents. I am informed and believe and on that ground allege that the matters stated in it are true.",
             "ud105_word_read_known": "I have read the Answer—Unlawful Detainer (form UD-105) this verification is attached to and know its contents. The matters stated in it are true of my own knowledge.",
             "ud105_lv_tail": "I have read the Answer—Unlawful Detainer (form UD-105) this verification is attached to and know its contents. I am informed and believe and on that ground allege that the matters stated in it are true.",
-            "ud105_mc030_atty_text": "I am the attorney for ud105_biz_1_name, ud105_biz_2_name, ud105_defendant_1_name, ud105_defendant_2_name, ud105_defendant_3_name, ud105_defendant_4_name, ud105_defendant_5_name, ud105_defendant_6_name, ud105_defendant_7_name, ud105_defendant_8_name, ud105_defendant_9_name, ud105_defendant_10_name, the defendants in this proceeding. The defendants are unable to verify this answer because ud105_lawyer_verify_unable_why, and for that reason I am making this verification for and on behalf of the defendants. I have read the Answer—Unlawful Detainer (form UD-105) this verification is attached to and know its contents. I am informed and believe and on that ground allege that the matters stated in it are true.",
-            "ud105_mc030_1_text": "I am the attorney for ud105_biz_1_name, ud105_biz_2_name, ud105_defendant_1_name, ud105_defendant_2_name, ud105_defendant_3_name, ud105_defendant_4_name, ud105_defendant_5_name, ud105_defendant_6_name, ud105_defendant_7_name, ud105_defendant_8_name, ud105_defendant_9_name, ud105_defendant_10_name, the defendants in this proceeding. The defendants are unable to verify this answer because ud105_lawyer_verify_unable_why, and for that reason I am making this verification for and on behalf of the defendants. I have read the Answer—Unlawful Detainer (form UD-105) this verification is attached to and know its contents. I am informed and believe and on that ground allege that the matters stated in it are true.",
-            "ud105_mc030_1_name": "ud105_lawyer_name",
-            "ud105_mc030_1_attorney_box": true,
-            "ud105_mc030_1_defendant_box": true,
+            "ud105_mc030_1_text": "I am the ud105_biz_1_title of ud105_biz_1_name, ud105_biz_1_kind_other_text, a defendant in this proceeding, and I am authorized to make this verification for and on its behalf. I have read the Answer—Unlawful Detainer (form UD-105) this verification is attached to and know its contents. The matters stated in it are true of my own knowledge, except as to those matters stated on information and belief, and as to those matters I believe them to be true.",
+            "ud105_mc030_1_name": "ud105_biz_1_signer",
+            "ud105_mc030_1_other_box": true,
+            "ud105_mc030_1_other_text": "ud105_biz_1_title, for defendant",
             "ud105_biz_2_kind_said": "ud105_biz_2_kind_other_text",
             "ud105_biz_2_v1": "I am the ud105_biz_2_title",
             "ud105_biz_2_v2": "I am the ud105_biz_2_title of ud105_biz_2_name",
@@ -13640,8 +13813,7 @@
             "ud105_people_too_yes": true,
             "ud105_has_lawyer_yes": true,
             "ud105_lawyer_signs_yes": true,
-            "ud105_lawyer_verifies_lawyer": true,
-            "ud105_lawyer_verify_reason_unable": true,
+            "ud105_lawyer_verifies_defendants": true,
             "ud105_specific_denials": true,
             "ud105_has_no_info_denials_yes": true,
             "ud105_claims_habitability_yes": true,
@@ -13681,6 +13853,7 @@
             "ud105_request_repairs_yes": true,
             "ud105_request_other_yes": true,
             "ud105_uda_did": true,
+            "ud105_default_entered_not_sure": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -13691,6 +13864,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-86",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -13715,8 +13889,6 @@
             "question-container-22",
             "question-container-23",
             "question-container-24",
-            "question-container-25",
-            "question-container-26",
             "question-container-27",
             "question-container-28",
             "question-container-29",
@@ -13776,10 +13948,12 @@
             "question-container-83"
           ],
           "markers": true,
-          "logic": "26492:1q4ii2o"
+          "logic": "26742:n11eqb"
         },
         "minimum": {
           "values": {
+            "ud105_default_entered": "No",
+            "ud105_default_entered_dropdown": "No",
             "case_number": "case_number",
             "ud105_court_county": "Del Norte",
             "ud105_court_county_del_norte": true,
@@ -14001,6 +14175,7 @@
             "ud105_request_repairs_no": true,
             "ud105_request_other_no": true,
             "ud105_uda_did_not": true,
+            "ud105_default_entered_no": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -14011,6 +14186,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-86",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -14054,11 +14230,11 @@
             "question-container-77"
           ],
           "markers": true,
-          "logic": "26492:1q4ii2o"
+          "logic": "26742:n11eqb"
         },
-        "bakedAt": "2026-11-26T06:39:44.725Z"
+        "bakedAt": "2026-12-02T08:24:18.628Z"
       }
     },
-    "bakedAt": "2026-11-26T06:39:44.725Z"
+    "bakedAt": "2026-12-02T08:24:18.628Z"
   }
 }

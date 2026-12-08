@@ -142,15 +142,6 @@
             "Yuba"
           ],
           "labels": [],
-          "linking": {
-            "enabled": false,
-            "targetId": ""
-          },
-          "image": {
-            "url": "",
-            "width": 0,
-            "height": 0
-          },
           "nameId": "de305_court_county",
           "placeholder": ""
         },
@@ -1848,9 +1839,9 @@
           "placeholder": ""
         },
         {
-          "questionId": 11,
-          "text": "What is the legal description of the property?",
-          "type": "bigParagraph",
+          "questionId": 45,
+          "text": "On the date the decedent died, was all of their real property in California worth no more than the limit you chose?",
+          "type": "dropdown",
           "logic": {
             "enabled": true,
             "conditions": [
@@ -1865,6 +1856,130 @@
               {
                 "prevQuestion": "10",
                 "prevAnswer": "$69,625 (decedent died on or after April 1, 2025)"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "Yes, it was within the limit",
+                "type": "checkbox",
+                "nodeId": "de305_value_ok_yes",
+                "textboxText": ""
+              },
+              {
+                "trigger": "I'm not sure yet: it hasn't been appraised",
+                "type": "checkbox",
+                "nodeId": "de305_value_ok_unsure",
+                "textboxText": ""
+              },
+              {
+                "trigger": "No, it was worth more",
+                "type": "checkbox",
+                "nodeId": "de305_value_ok_no",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "45",
+                "prevAnswer": "No, it was worth more",
+                "message": "This affidavit can be used only when all of the decedent's real property in California, at its full value on the date of death, was within the limit (DE-305 item 4: $69,625 for deaths on or after April 1, 2025). If it was their main home and worth $750,000 or less (deaths on or after April 1, 2025), FormStar's \"Petition to Determine Succession to Primary Residence\" may fit. Otherwise the property passes through probate (\"Open a probate estate\")."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Item 4. Count every piece of land and building the decedent owned in California, at its full value before any loan is subtracted. Leave out property that passed another way, like property held in joint tenancy or in a living trust. The probate referee's appraisal sets the value."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "Yes, it was within the limit",
+            "I'm not sure yet: it hasn't been appraised",
+            "No, it was worth more"
+          ],
+          "labels": [],
+          "nameId": "de305_value_ok",
+          "placeholder": ""
+        },
+        {
+          "questionId": 11,
+          "text": "What is the legal description of the property?",
+          "type": "bigParagraph",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "45",
+                "prevAnswer": "Yes, it was within the limit"
+              },
+              {
+                "prevQuestion": "45",
+                "prevAnswer": "I'm not sure yet: it hasn't been appraised"
+              },
+              {
+                "prevQuestion": "45",
+                "prevAnswer": "No, it was worth more"
               }
             ]
           },
@@ -2405,6 +2520,12 @@
                 "type": "checkbox",
                 "nodeId": "de305_rep_consented",
                 "textboxText": ""
+              },
+              {
+                "trigger": "A probate case was started, and the personal representative has not agreed in writing",
+                "type": "checkbox",
+                "nodeId": "de305_rep_not_consented",
+                "textboxText": ""
               }
             ]
           },
@@ -2414,9 +2535,15 @@
             "pdfs": []
           },
           "alertLogic": {
-            "enabled": false,
+            "enabled": true,
             "message": "",
-            "conditions": []
+            "conditions": [
+              {
+                "prevQuestion": "16",
+                "prevAnswer": "A probate case was started, and the personal representative has not agreed in writing",
+                "message": "This affidavit can't be used while a probate case for the estate is open in California, unless the personal representative agrees in writing to it (DE-305 item 8). Ask the personal representative for a written consent and a copy of their letters, or the property passes in the probate case."
+              }
+            ]
           },
           "checklistLogic": {
             "enabled": false,
@@ -2466,7 +2593,8 @@
           },
           "options": [
             "No probate case has been started in California",
-            "A probate case was started, and the personal representative agreed in writing to this affidavit"
+            "A probate case was started, and the personal representative agreed in writing to this affidavit",
+            "A probate case was started, and the personal representative has not agreed in writing"
           ],
           "labels": [],
           "nameId": "de305_admin",
@@ -2492,6 +2620,10 @@
               {
                 "prevQuestion": "16",
                 "prevAnswer": "A probate case was started, and the personal representative agreed in writing to this affidavit"
+              },
+              {
+                "prevQuestion": "16",
+                "prevAnswer": "A probate case was started, and the personal representative has not agreed in writing"
               }
             ]
           },
@@ -4146,7 +4278,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 9,
-  "questionCounter": 45,
+  "questionCounter": 46,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Affidavit re Real Property of Small Value",
@@ -6438,6 +6570,8 @@
             "de305_domicile_dropdown": "They lived outside California and owned real property in this county",
             "de305_value_limit": "$69,625 (decedent died on or after April 1, 2025)",
             "de305_value_limit_dropdown": "$69,625 (decedent died on or after April 1, 2025)",
+            "de305_value_ok": "Yes, it was within the limit",
+            "de305_value_ok_dropdown": "Yes, it was within the limit",
             "de305_legal_description": "de305_legal_description",
             "de305_apn": "de305_apn",
             "de305_decedent_interest": "Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security a[end]",
@@ -6710,6 +6844,7 @@
             "de161_item_1_quasi_community": true,
             "de160_statement_portion": true,
             "de160_tax_filed_yes": true,
+            "de305_value_ok_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -6730,6 +6865,7 @@
             "question-container-8",
             "question-container-9",
             "question-container-10",
+            "question-container-45",
             "question-container-11",
             "question-container-12",
             "question-container-13",
@@ -6753,7 +6889,7 @@
             "question-container-41"
           ],
           "markers": true,
-          "logic": "13918:1g0vgl"
+          "logic": "14516:1k6s874"
         },
         "minimum": {
           "values": {
@@ -6782,6 +6918,8 @@
             "de305_domicile_dropdown": "They lived outside California and owned real property in this county",
             "de305_value_limit": "$69,625 (decedent died on or after April 1, 2025)",
             "de305_value_limit_dropdown": "$69,625 (decedent died on or after April 1, 2025)",
+            "de305_value_ok": "I'm not sure yet: it hasn't been appraised",
+            "de305_value_ok_dropdown": "I'm not sure yet: it hasn't been appraised",
             "de305_legal_description": "de305_legal_description",
             "de305_apn": "de305_apn",
             "de305_decedent_interest": "de305_decedent_interest",
@@ -6871,6 +7009,7 @@
             "de161_item_1_quasi_community": true,
             "de160_statement_all": true,
             "de160_tax_filed_no": true,
+            "de305_value_ok_unsure": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -6890,6 +7029,7 @@
             "question-container-8",
             "question-container-9",
             "question-container-10",
+            "question-container-45",
             "question-container-11",
             "question-container-12",
             "question-container-13",
@@ -6908,9 +7048,9 @@
             "question-container-41"
           ],
           "markers": true,
-          "logic": "13918:1g0vgl"
+          "logic": "14516:1k6s874"
         },
-        "bakedAt": "2026-11-26T06:43:02.205Z"
+        "bakedAt": "2026-12-02T10:21:59.328Z"
       },
       "section": {
         "maximum": {
@@ -6941,6 +7081,8 @@
             "de305_domicile_dropdown": "They lived outside California and owned real property in this county",
             "de305_value_limit": "$69,625 (decedent died on or after April 1, 2025)",
             "de305_value_limit_dropdown": "$69,625 (decedent died on or after April 1, 2025)",
+            "de305_value_ok": "Yes, it was within the limit",
+            "de305_value_ok_dropdown": "Yes, it was within the limit",
             "de305_legal_description": "de305_legal_description",
             "de305_apn": "de305_apn",
             "de305_decedent_interest": "Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security a[end]",
@@ -7213,6 +7355,7 @@
             "de161_item_1_quasi_community": true,
             "de160_statement_portion": true,
             "de160_tax_filed_yes": true,
+            "de305_value_ok_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -7233,6 +7376,7 @@
             "question-container-8",
             "question-container-9",
             "question-container-10",
+            "question-container-45",
             "question-container-11",
             "question-container-12",
             "question-container-13",
@@ -7256,7 +7400,7 @@
             "question-container-41"
           ],
           "markers": true,
-          "logic": "13913:sx2mtq"
+          "logic": "14511:505a15"
         },
         "minimum": {
           "values": {
@@ -7285,6 +7429,8 @@
             "de305_domicile_dropdown": "They lived outside California and owned real property in this county",
             "de305_value_limit": "$69,625 (decedent died on or after April 1, 2025)",
             "de305_value_limit_dropdown": "$69,625 (decedent died on or after April 1, 2025)",
+            "de305_value_ok": "I'm not sure yet: it hasn't been appraised",
+            "de305_value_ok_dropdown": "I'm not sure yet: it hasn't been appraised",
             "de305_legal_description": "de305_legal_description",
             "de305_apn": "de305_apn",
             "de305_decedent_interest": "de305_decedent_interest",
@@ -7374,6 +7520,7 @@
             "de161_item_1_quasi_community": true,
             "de160_statement_all": true,
             "de160_tax_filed_no": true,
+            "de305_value_ok_unsure": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -7393,6 +7540,7 @@
             "question-container-8",
             "question-container-9",
             "question-container-10",
+            "question-container-45",
             "question-container-11",
             "question-container-12",
             "question-container-13",
@@ -7411,11 +7559,11 @@
             "question-container-41"
           ],
           "markers": true,
-          "logic": "13913:sx2mtq"
+          "logic": "14511:505a15"
         },
-        "bakedAt": "2026-11-26T06:43:16.385Z"
+        "bakedAt": "2026-12-02T10:22:13.537Z"
       }
     },
-    "bakedAt": "2026-11-26T06:43:16.385Z"
+    "bakedAt": "2026-12-02T10:22:13.537Z"
   }
 }

@@ -5612,8 +5612,8 @@
             "text": ""
           },
           "subtitle": {
-            "enabled": false,
-            "text": ""
+            "enabled": true,
+            "text": "Item 3b(2). A contractor who wasn't licensed for all of the work usually can't sue to be paid for it (Business and Professions Code section 7031)."
           },
           "infoBox": {
             "enabled": false,
@@ -7165,9 +7165,9 @@
       "sectionName": "What You Ask For",
       "questions": [
         {
-          "questionId": 66,
-          "text": "How much money are you asking for in damages?",
-          "type": "money",
+          "questionId": 517,
+          "text": "When did the defendant break the agreement or stop paying?",
+          "type": "dropdown",
           "logic": {
             "enabled": true,
             "conditions": [
@@ -7178,6 +7178,130 @@
               {
                 "prevQuestion": "64",
                 "prevAnswer": "No"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "Less than 2 years ago",
+                "type": "checkbox",
+                "nodeId": "civ_when_under_2",
+                "textboxText": ""
+              },
+              {
+                "trigger": "2 to 4 years ago",
+                "type": "checkbox",
+                "nodeId": "civ_when_2_to_4",
+                "textboxText": ""
+              },
+              {
+                "trigger": "More than 4 years ago",
+                "type": "checkbox",
+                "nodeId": "civ_when_over_4",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "517",
+                "prevAnswer": "More than 4 years ago",
+                "message": "It may be too late to sue. The usual time limit is 4 years for a written agreement and 2 years for an oral one, counted from when it was broken (Code of Civil Procedure sections 337 and 339). Some things can extend it, like a payment or a signed promise to pay. Talk to a lawyer or your court's free self-help center before you file."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Count from the first payment they missed, or the day they broke the agreement. The time to sue is limited: usually 4 years for a written agreement and 2 years for an oral one (Code of Civil Procedure sections 337 and 339). If the agreement wasn't written and it's been more than 2 years, talk to a lawyer or your court's free self-help center before you file."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "Less than 2 years ago",
+            "2 to 4 years ago",
+            "More than 4 years ago"
+          ],
+          "labels": [],
+          "nameId": "civ_when_broken",
+          "placeholder": ""
+        },
+        {
+          "questionId": 66,
+          "text": "How much money are you asking for in damages?",
+          "type": "money",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "517",
+                "prevAnswer": "Less than 2 years ago"
+              },
+              {
+                "prevQuestion": "517",
+                "prevAnswer": "2 to 4 years ago"
+              },
+              {
+                "prevQuestion": "517",
+                "prevAnswer": "More than 4 years ago"
               }
             ]
           },
@@ -7635,7 +7759,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "Items BC-5 and CC-3 of the cause of action forms and item 10c of the complaint say so, when it does."
+            "text": "Items BC-5 and CC-3 of the cause of action forms and item 10c of the complaint say so, when it does. You can get back only fees you pay a lawyer, not pay for your own time. If the agreement gives fees to the winner and the defendant wins, you may have to pay theirs (Civil Code section 1717)."
           },
           "infoBox": {
             "enabled": false,
@@ -8197,14 +8321,8 @@
         },
         {
           "questionId": 516,
-          "text": "Add the pages you are attaching, such as the agreement",
-          "subtitle": {
-            "enabled": true,
-            "text": "A PDF, or a photo of each page. It goes into your packet with your other forms. You can also print it and put it with them yourself."
-          },
+          "text": "Add the pages you are attaching, such as the agreement.",
           "type": "fileUpload",
-          "uploadTitle": "Add the pages you are attaching, such as the agreement",
-          "fileTitle": "Pages attached to the complaint",
           "logic": {
             "enabled": true,
             "conditions": [
@@ -8218,8 +8336,86 @@
             "enabled": false,
             "conditions": []
           },
-          "required": false,
-          "_why": "attachments/convert.js: the document the filer said they can include goes into the packet"
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "A PDF, or a photo of each page. It goes into your packet with your other forms. You can also print it and put it with them yourself."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "_why": "attachments/convert.js: the document the filer said they can include goes into the packet",
+          "uploadTitle": "Add the pages you are attaching, such as the agreement.",
+          "fileTitle": "Pages attached to the complaint",
+          "required": false
         },
         {
           "questionId": 76,
@@ -13619,14 +13815,8 @@
         },
         {
           "questionId": 515,
-          "text": "Add your copy of the earlier fee waiver request",
-          "subtitle": {
-            "enabled": true,
-            "text": "A PDF, or a photo of each page. It goes into your packet with your other forms. You can also print it and put it with them yourself."
-          },
+          "text": "Add your copy of the earlier fee waiver request.",
           "type": "fileUpload",
-          "uploadTitle": "Add your copy of the earlier fee waiver request",
-          "fileTitle": "Earlier fee waiver request",
           "logic": {
             "enabled": true,
             "conditions": [
@@ -13640,8 +13830,86 @@
             "enabled": false,
             "conditions": []
           },
-          "required": false,
-          "_why": "attachments/convert.js: the document the filer said they can include goes into the packet"
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "A PDF, or a photo of each page. It goes into your packet with your other forms. You can also print it and put it with them yourself."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "_why": "attachments/convert.js: the document the filer said they can include goes into the packet",
+          "uploadTitle": "Add your copy of the earlier fee waiver request.",
+          "fileTitle": "Earlier fee waiver request",
+          "required": false
         },
         {
           "questionId": 495,
@@ -16169,11 +16437,16 @@
         "Your Money and Property",
         "Your Monthly Expenses"
       ]
+    },
+    {
+      "groupId": 12,
+      "name": "FW-003",
+      "sections": []
     }
   ],
   "hiddenFields": [],
   "sectionCounter": 18,
-  "questionCounter": 516,
+  "questionCounter": 518,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Sue for a Debt or Broken Contract",
@@ -16208,7 +16481,116 @@
       "join": " "
     }
   ],
-  "alertRules": [],
+  "alertRules": [
+    {
+      "id": "alertRule0",
+      "alertNodeId": "493",
+      "mode": "all",
+      "message": "A corporation, LLC or other business must have a lawyer to sue in this court. Only small claims court lets a business sue without one, for $6,250 or less (California Courts Self-Help Guide). Answer Yes to the lawyer question once you have one.",
+      "conditions": [
+        {
+          "questionId": "4",
+          "op": "is",
+          "value": "No"
+        },
+        {
+          "questionId": "7",
+          "op": "is",
+          "value": "A corporation qualified to do business in California"
+        }
+      ]
+    },
+    {
+      "id": "alertRule1",
+      "alertNodeId": "496",
+      "mode": "all",
+      "message": "A corporation, LLC or other business must have a lawyer to sue in this court. Only small claims court lets a business sue without one, for $6,250 or less (California Courts Self-Help Guide). Answer Yes to the lawyer question once you have one.",
+      "conditions": [
+        {
+          "questionId": "4",
+          "op": "is",
+          "value": "No"
+        },
+        {
+          "questionId": "7",
+          "op": "is",
+          "value": "An unincorporated entity, for example a partnership or a limited liability company"
+        }
+      ]
+    },
+    {
+      "id": "alertRule2",
+      "alertNodeId": "499",
+      "mode": "all",
+      "message": "A corporation, LLC or other business must have a lawyer to sue in this court. Only small claims court lets a business sue without one, for $6,250 or less (California Courts Self-Help Guide). Answer Yes to the lawyer question once you have one.",
+      "conditions": [
+        {
+          "questionId": "4",
+          "op": "is",
+          "value": "No"
+        },
+        {
+          "questionId": "13",
+          "op": "is",
+          "value": "A corporation qualified to do business in California"
+        }
+      ]
+    },
+    {
+      "id": "alertRule3",
+      "alertNodeId": "502",
+      "mode": "all",
+      "message": "A corporation, LLC or other business must have a lawyer to sue in this court. Only small claims court lets a business sue without one, for $6,250 or less (California Courts Self-Help Guide). Answer Yes to the lawyer question once you have one.",
+      "conditions": [
+        {
+          "questionId": "4",
+          "op": "is",
+          "value": "No"
+        },
+        {
+          "questionId": "13",
+          "op": "is",
+          "value": "An unincorporated entity, for example a partnership or a limited liability company"
+        }
+      ]
+    },
+    {
+      "id": "alertRule4",
+      "alertNodeId": "505",
+      "mode": "all",
+      "message": "A corporation, LLC or other business must have a lawyer to sue in this court. Only small claims court lets a business sue without one, for $6,250 or less (California Courts Self-Help Guide). Answer Yes to the lawyer question once you have one.",
+      "conditions": [
+        {
+          "questionId": "4",
+          "op": "is",
+          "value": "No"
+        },
+        {
+          "questionId": "18",
+          "op": "is",
+          "value": "A corporation qualified to do business in California"
+        }
+      ]
+    },
+    {
+      "id": "alertRule5",
+      "alertNodeId": "508",
+      "mode": "all",
+      "message": "A corporation, LLC or other business must have a lawyer to sue in this court. Only small claims court lets a business sue without one, for $6,250 or less (California Courts Self-Help Guide). Answer Yes to the lawyer question once you have one.",
+      "conditions": [
+        {
+          "questionId": "4",
+          "op": "is",
+          "value": "No"
+        },
+        {
+          "questionId": "18",
+          "op": "is",
+          "value": "An unincorporated entity, for example a partnership or a limited liability company"
+        }
+      ]
+    }
+  ],
   "linkedCheckboxes": [],
   "inverseCheckboxes": [],
   "fieldCapacity": {
@@ -16435,9 +16817,9 @@
     "civpos0104_page2_sign_signame": 54,
     "civfw001_court": 153,
     "case_number": 31,
-    "civ_pl_1_name": 53,
+    "civ_pl_1_name": 52,
     "civfw001_street": 38,
-    "civfw001_city": 30,
+    "civfw001_city": 23,
     "civfw001_state": 2,
     "civfw001_zip": 9,
     "civfw001_phone": 40,
@@ -16563,8 +16945,31 @@
       "civpos0103_page2_list5_lid_filltext56": 3,
       "civpos0104_page2_list5_lid_filltext56": 3,
       "civfw001_court": 5,
-      "civfw001_lawyer_details": 2
-    }
+      "civfw001_lawyer_details": 2,
+      "civfw003_page1_filltext13": 6,
+      "civfw003_page2_moreinfo_ft": 5,
+      "civfw003_page2_filltext63": 4,
+      "civfw003_page2_filltext13": 5,
+      "civfw003_page2_bring_ft": 7,
+      "civfw003_subform_2_hearingdateinfo_gp_hearingadd_gp_hearingcourt_ft": 4
+    },
+    "civfw003_page1_t29": 17,
+    "civfw003_page1_filltext17": 55,
+    "civfw003_page1_area_8_textfield2": 65,
+    "civfw003_page1_filltext13": 344,
+    "civfw003_page2_moreinfo_ft": 441,
+    "civfw003_page2_filltext63": 316,
+    "civfw003_page2_filltext13": 437,
+    "civfw003_page2_bring_ft": 615,
+    "civfw003_subform_2_t55": 21,
+    "civfw003_subform_2_hearingdateinfo_gp_hearingdate_dt": 16,
+    "civfw003_subform_2_hearingdateinfo_gp_hearingtime_dt": 8,
+    "civfw003_subform_2_hearingdateinfo_gp_hearingrm_ft": 8,
+    "civfw003_subform_2_hearingdateinfo_gp_hearingdept_ft": 16,
+    "civfw003_subform_2_hearingdateinfo_gp_hearingadd_gp_hearingcourt_ft": 171,
+    "civfw003_subform_2_t81": 22,
+    "civfw003_subform_2_filltext53": 29,
+    "civfw003_subform_2_clerkname_ft": 32
   },
   "projectId": "p_civil_complaint",
   "projectForms": [
@@ -16699,6 +17104,18 @@
       "pdfPages": 2,
       "attachedTo": "",
       "asksNothing": false
+    },
+    {
+      "name": "FW-003",
+      "index": 11,
+      "firstSection": 0,
+      "lastSection": -1,
+      "alwaysIncluded": false,
+      "pdfFile": "civfw003.pdf",
+      "pdfName": "FW-003 Order on Court Fee Waiver (top filled in for the court)",
+      "pdfPages": 3,
+      "attachedTo": "",
+      "asksNothing": true
     }
   ],
   "overflowLinks": [
@@ -49740,6 +50157,15 @@
       "optionNameId": "civ_df_4_on",
       "optionLabel": null,
       "fromForm": "PLD-C-001"
+    },
+    {
+      "targetForm": "FW-003",
+      "unconditional": false,
+      "optionNameId": "civ_fee_waiver_yes",
+      "optionLabel": "Yes",
+      "fromForm": "PLD-C-001",
+      "questionId": "8",
+      "questionNameId": "civ_fee_waiver"
     }
   ],
   "packetMirrors": [
@@ -51580,7 +52006,7 @@
             "civ_lawyer_name": "civ_lawyer_name",
             "civ_lawyer_bar_number": "~r_bar_number[end]",
             "civ_lawyer_firm": "civ_lawyer_firm Maria Elena Rodriguez-Vasquez 1847 North Willowbroo[end]",
-            "civ_pl_1_name": "civ_pl_1_name Maria Elena Rodriguez-Vasquez 1847[end]",
+            "civ_pl_1_name": "civ_pl_1_name Maria Elena Rodriguez-Vasquez 184[end]",
             "civ_pl_1_kind": "A person (an adult)",
             "civ_pl_1_kind_dropdown": "A person (an adult)",
             "civ_fee_waiver": "Yes",
@@ -51658,6 +52084,8 @@
             "civ_info_belief_q": "Yes",
             "civ_info_belief_q_dropdown": "Yes",
             "civ_info_belief": "civ_info_belief Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He[end]",
+            "civ_when_broken": "2 to 4 years ago",
+            "civ_when_broken_dropdown": "2 to 4 years ago",
             "civ_damages": "100",
             "civ_interest": "Yes, at a rate I can state",
             "civ_interest_dropdown": "Yes, at a rate I can state",
@@ -52048,14 +52476,14 @@
             "fw001_other_facts_attached": true,
             "__projectId": "p_civil_complaint",
             "civ_pl_1_on": true,
-            "civ_pl_1_listed": "civ_pl_1_name Maria Elena Rodriguez-Vasquez 1847[end]",
+            "civ_pl_1_listed": "civ_pl_1_name Maria Elena Rodriguez-Vasquez 184[end]",
             "civ_pl_2_on": true,
             "civ_pl_2_np": true,
             "civ_pl_2_listed": "civ_pl_2_name",
             "civ_pl_3_on": true,
             "civ_pl_3_np": true,
             "civ_pl_3_listed": "civ_pl_3_name",
-            "civ_pl_1_line": "civ_pl_1_name Maria Elena Rodriguez-Vasquez 1847[end]",
+            "civ_pl_1_line": "civ_pl_1_name Maria Elena Rodriguez-Vasquez 184[end]",
             "civ_pl_2_slot": true,
             "civ_pl_2_slot_name": "civ_pl_2_name",
             "civ_pl_2_kindw": "an unincorporated entity",
@@ -52069,9 +52497,9 @@
             "civ_item3a_name": "civ_pl_2_name",
             "civ_item3c": true,
             "civ_att3c_text": "civ_pl_3_name - an unincorporated entity - civ_pl_3_entity",
-            "civ_pl_names": "civ_pl_1_name Maria Elena Rodriguez-Vasquez 1847[end], civ_pl_2_name, civ_pl_3_name",
+            "civ_pl_names": "civ_pl_1_name Maria Elena Rodriguez-Vasquez 184[end], civ_pl_2_name, civ_pl_3_name",
             "civ_pl_etal": "et al.",
-            "civ_pl_short": "civ_pl_1_name Maria Elena Rodriguez-Vasquez 1847[end], et al.",
+            "civ_pl_short": "civ_pl_1_name Maria Elena Rodriguez-Vasquez 184[end], et al.",
             "civ_df_1_on": true,
             "civ_df_1_np": true,
             "civ_df_1_listed": "civ_df_1_name Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He ca[end]",
@@ -52120,14 +52548,14 @@
             "civ_df_names": "civ_df_1_name Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He ca[end], civ_df_2_name Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He ca[end], civ_df_3_name Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He ca[end], civ_df_4_name Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He ca[end]",
             "civ_df_etal": "et al.",
             "civ_df_short": "civ_df_1_name Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He ca[end], et al.",
-            "case_short_title": "civ_pl_1_name Maria Elena Rodriguez-Vasquez 1847[end], et al. v. civ_df_1_name Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He ca[end], et al.",
+            "case_short_title": "civ_pl_1_name Maria Elena Rodriguez-Vasquez 184[end], et al. v. civ_df_1_name Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He ca[end], et al.",
             "civ_does_on": true,
             "civ_does_text": "and DOES 1 to 100",
             "civ_summons_defendants": "civ_df_1_name Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He ca[end], civ_df_2_name Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He ca[end], civ_df_3_name Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He ca[end], civ_df_4_name Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He ca[end]; and DOES 1 to 100",
             "civ_doe_agents_on": true,
             "civ_doe_unknown_on": true,
             "civ_cap_name": "civ_lawyer_name",
-            "civ_attorney_for": "civ_pl_1_name Maria Elena Rodriguez-Vasquez 1847[end], civ_pl_2_name, civ_pl_3_name",
+            "civ_attorney_for": "civ_pl_1_name Maria Elena Rodriguez-Vasquez 184[end], civ_pl_2_name, civ_pl_3_name",
             "civ_state_code": "WY",
             "civ_city_line": "civ_city Maria Elena Rodriguez-Vasqu[end] WY 90210",
             "civ_cap_name_bar": "civ_lawyer_name, State Bar No. ~r_bar_number[end]",
@@ -52210,7 +52638,7 @@
             "fw001_total_monthly_expenses": "4,100",
             "user_county": "Los Angeles County",
             "civfw001_own_county": "Los Angeles County",
-            "fw001_signature_printed_name": "civ_pl_1_name Maria Elena Rodriguez-Vasquez 1847[end]",
+            "fw001_signature_printed_name": "civ_pl_1_name Maria Elena Rodriguez-Vasquez 184[end]",
             "civ_has_lawyer_yes": true,
             "civ_pl_1_kind_person": true,
             "civ_fee_waiver_yes": true,
@@ -52291,6 +52719,7 @@
             "fw001_reason_not_enough_income": true,
             "fw001_request_payments": true,
             "fw001_other_facts_yes": true,
+            "civ_when_2_to_4": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -52354,6 +52783,7 @@
             "question-container-63",
             "question-container-64",
             "question-container-65",
+            "question-container-517",
             "question-container-66",
             "question-container-67",
             "question-container-68",
@@ -52435,7 +52865,7 @@
             "question-container-513"
           ],
           "markers": true,
-          "logic": "33635:n9cuf3"
+          "logic": "33966:nh2o71"
         },
         "minimum": {
           "values": {
@@ -52485,6 +52915,8 @@
             "civ_other_allegations_q_dropdown": "No",
             "civ_info_belief_q": "No",
             "civ_info_belief_q_dropdown": "No",
+            "civ_when_broken": "2 to 4 years ago",
+            "civ_when_broken_dropdown": "2 to 4 years ago",
             "civ_damages": "100",
             "civ_interest": "No",
             "civ_interest_dropdown": "No",
@@ -52622,6 +53054,7 @@
             "civ_complex_no": true,
             "civ_nonmonetary_no": true,
             "civ_class_action_no": true,
+            "civ_when_2_to_4": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -52652,6 +53085,7 @@
             "question-container-61",
             "question-container-62",
             "question-container-64",
+            "question-container-517",
             "question-container-66",
             "question-container-67",
             "question-container-70",
@@ -52676,9 +53110,9 @@
             "question-container-491"
           ],
           "markers": true,
-          "logic": "33635:n9cuf3"
+          "logic": "33966:nh2o71"
         },
-        "bakedAt": "2026-11-26T07:18:00.698Z"
+        "bakedAt": "2026-12-08T10:57:50.499Z"
       },
       "section": {
         "maximum": {
@@ -52705,7 +53139,7 @@
             "civ_lawyer_name": "civ_lawyer_name",
             "civ_lawyer_bar_number": "~r_bar_number[end]",
             "civ_lawyer_firm": "civ_lawyer_firm Maria Elena Rodriguez-Vasquez 1847 North Willowbroo[end]",
-            "civ_pl_1_name": "civ_pl_1_name Maria Elena Rodriguez-Vasquez 1847[end]",
+            "civ_pl_1_name": "civ_pl_1_name Maria Elena Rodriguez-Vasquez 184[end]",
             "civ_pl_1_kind": "A person (an adult)",
             "civ_pl_1_kind_dropdown": "A person (an adult)",
             "civ_fee_waiver": "Yes",
@@ -52783,6 +53217,8 @@
             "civ_info_belief_q": "Yes",
             "civ_info_belief_q_dropdown": "Yes",
             "civ_info_belief": "civ_info_belief Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He[end]",
+            "civ_when_broken": "2 to 4 years ago",
+            "civ_when_broken_dropdown": "2 to 4 years ago",
             "civ_damages": "100",
             "civ_interest": "Yes, at a rate I can state",
             "civ_interest_dropdown": "Yes, at a rate I can state",
@@ -53173,14 +53609,14 @@
             "fw001_other_facts_attached": true,
             "__projectId": "p_civil_complaint",
             "civ_pl_1_on": true,
-            "civ_pl_1_listed": "civ_pl_1_name Maria Elena Rodriguez-Vasquez 1847[end]",
+            "civ_pl_1_listed": "civ_pl_1_name Maria Elena Rodriguez-Vasquez 184[end]",
             "civ_pl_2_on": true,
             "civ_pl_2_np": true,
             "civ_pl_2_listed": "civ_pl_2_name",
             "civ_pl_3_on": true,
             "civ_pl_3_np": true,
             "civ_pl_3_listed": "civ_pl_3_name",
-            "civ_pl_1_line": "civ_pl_1_name Maria Elena Rodriguez-Vasquez 1847[end]",
+            "civ_pl_1_line": "civ_pl_1_name Maria Elena Rodriguez-Vasquez 184[end]",
             "civ_pl_2_slot": true,
             "civ_pl_2_slot_name": "civ_pl_2_name",
             "civ_pl_2_kindw": "an unincorporated entity",
@@ -53194,9 +53630,9 @@
             "civ_item3a_name": "civ_pl_2_name",
             "civ_item3c": true,
             "civ_att3c_text": "civ_pl_3_name - an unincorporated entity - civ_pl_3_entity",
-            "civ_pl_names": "civ_pl_1_name Maria Elena Rodriguez-Vasquez 1847[end], civ_pl_2_name, civ_pl_3_name",
+            "civ_pl_names": "civ_pl_1_name Maria Elena Rodriguez-Vasquez 184[end], civ_pl_2_name, civ_pl_3_name",
             "civ_pl_etal": "et al.",
-            "civ_pl_short": "civ_pl_1_name Maria Elena Rodriguez-Vasquez 1847[end], et al.",
+            "civ_pl_short": "civ_pl_1_name Maria Elena Rodriguez-Vasquez 184[end], et al.",
             "civ_df_1_on": true,
             "civ_df_1_np": true,
             "civ_df_1_listed": "civ_df_1_name Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He ca[end]",
@@ -53245,14 +53681,14 @@
             "civ_df_names": "civ_df_1_name Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He ca[end], civ_df_2_name Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He ca[end], civ_df_3_name Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He ca[end], civ_df_4_name Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He ca[end]",
             "civ_df_etal": "et al.",
             "civ_df_short": "civ_df_1_name Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He ca[end], et al.",
-            "case_short_title": "civ_pl_1_name Maria Elena Rodriguez-Vasquez 1847[end], et al. v. civ_df_1_name Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He ca[end], et al.",
+            "case_short_title": "civ_pl_1_name Maria Elena Rodriguez-Vasquez 184[end], et al. v. civ_df_1_name Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He ca[end], et al.",
             "civ_does_on": true,
             "civ_does_text": "and DOES 1 to 100",
             "civ_summons_defendants": "civ_df_1_name Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He ca[end], civ_df_2_name Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He ca[end], civ_df_3_name Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He ca[end], civ_df_4_name Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He ca[end]; and DOES 1 to 100",
             "civ_doe_agents_on": true,
             "civ_doe_unknown_on": true,
             "civ_cap_name": "civ_lawyer_name",
-            "civ_attorney_for": "civ_pl_1_name Maria Elena Rodriguez-Vasquez 1847[end], civ_pl_2_name, civ_pl_3_name",
+            "civ_attorney_for": "civ_pl_1_name Maria Elena Rodriguez-Vasquez 184[end], civ_pl_2_name, civ_pl_3_name",
             "civ_state_code": "WY",
             "civ_city_line": "civ_city Maria Elena Rodriguez-Vasqu[end] WY 90210",
             "civ_cap_name_bar": "civ_lawyer_name, State Bar No. ~r_bar_number[end]",
@@ -53335,7 +53771,7 @@
             "fw001_total_monthly_expenses": "4,100",
             "user_county": "Los Angeles County",
             "civfw001_own_county": "Los Angeles County",
-            "fw001_signature_printed_name": "civ_pl_1_name Maria Elena Rodriguez-Vasquez 1847[end]",
+            "fw001_signature_printed_name": "civ_pl_1_name Maria Elena Rodriguez-Vasquez 184[end]",
             "civ_has_lawyer_yes": true,
             "civ_pl_1_kind_person": true,
             "civ_fee_waiver_yes": true,
@@ -53416,6 +53852,7 @@
             "fw001_reason_not_enough_income": true,
             "fw001_request_payments": true,
             "fw001_other_facts_yes": true,
+            "civ_when_2_to_4": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -53479,6 +53916,7 @@
             "question-container-63",
             "question-container-64",
             "question-container-65",
+            "question-container-517",
             "question-container-66",
             "question-container-67",
             "question-container-68",
@@ -53560,7 +53998,7 @@
             "question-container-513"
           ],
           "markers": true,
-          "logic": "33633:7dapft"
+          "logic": "33964:17ae3nr"
         },
         "minimum": {
           "values": {
@@ -53610,6 +54048,8 @@
             "civ_other_allegations_q_dropdown": "No",
             "civ_info_belief_q": "No",
             "civ_info_belief_q_dropdown": "No",
+            "civ_when_broken": "2 to 4 years ago",
+            "civ_when_broken_dropdown": "2 to 4 years ago",
             "civ_damages": "100",
             "civ_interest": "No",
             "civ_interest_dropdown": "No",
@@ -53747,6 +54187,7 @@
             "civ_complex_no": true,
             "civ_nonmonetary_no": true,
             "civ_class_action_no": true,
+            "civ_when_2_to_4": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -53777,6 +54218,7 @@
             "question-container-61",
             "question-container-62",
             "question-container-64",
+            "question-container-517",
             "question-container-66",
             "question-container-67",
             "question-container-70",
@@ -53801,11 +54243,11 @@
             "question-container-491"
           ],
           "markers": true,
-          "logic": "33633:7dapft"
+          "logic": "33964:17ae3nr"
         },
-        "bakedAt": "2026-11-26T07:18:16.761Z"
+        "bakedAt": "2026-12-08T10:58:06.997Z"
       }
     },
-    "bakedAt": "2026-11-26T07:18:16.761Z"
+    "bakedAt": "2026-12-08T10:58:06.997Z"
   }
 }
