@@ -487,6 +487,24 @@
   else window.addEventListener('load', function () { setTimeout(countyFromAccount, 300); });
 
   /* ---- The court's mailing address may stay empty ----------------------------------------------- */
+  // A page no progress-bar group lists - one added or renamed after the groups were drawn (FL-300's
+  // "Who Will Be Served", found by the family helper, December 8, 2026) - lit step 1 of the bar, as if
+  // the filer had gone back to the first form. It belongs with the page before it, and pages before any
+  // listed page with the first listed one after them. The generator does this on pages built since
+  // (generate.js sectionNumberToGroupMap); this does it on pages built before.
+  // Tested by tools/tests/page-groups.test.js.
+  (function pagesInNoGroup() {
+    var map = window.sectionNumberToGroupMap;
+    if (!map || !window.groupToSectionMap) return;
+    var nums = Array.prototype.map.call(document.querySelectorAll('.section[id^="section"]'), function (el) {
+      return Number(el.id.replace(/^section/, ''));
+    }).filter(function (n) { return n > 0; }).sort(function (a, b) { return a - b; });
+    var before;
+    nums.forEach(function (n) { if (map[n]) before = map[n]; else if (before) map[n] = before; });
+    var after;
+    nums.slice().reverse().forEach(function (n) { if (map[n]) after = map[n]; else if (after) map[n] = after; });
+  })();
+
   // Most courthouses have no mailing address apart from their street address (84 of the 98 that hear
   // evictions), so the court lookup leaves that box empty, and an empty box held Next: a tenant in
   // Monterey or Los Angeles could not get past the court's address without typing something there
@@ -979,6 +997,133 @@
     });
   }).observe(form, { subtree: true, childList: true });
 
+  /* ---- A stop speaks before the questions after it -------------------------------------- */
+  // A stop answer usually leads on to the questions after it as well (a stop is heard on Next, and
+  // 263 stop answers lead on), and on the section page Next stays disabled until every question
+  // showing is answered. So a small-claims filer who answered No to "Can the court papers be given
+  // to the person or business you are suing in California?" had to say whether the defendant is a
+  // corporation before Next told them they could not go on, and pressing it only pointed at that
+  // question (SC-100, civil helper, December 8, 2026). Now a press on that Next first asks whether
+  // an answer already given on the page is a stop, and if it is, shows it, as Next does once the
+  // page is complete (generate.js validateAndProceed): each question's own stop (alertLogics), then
+  // the rules about several answers (alertRules), but only a rule whose every condition is an
+  // answer given ("is", "answered"); one that would hold because something is still empty ("isNot",
+  // "notAnswered") waits for the page to be complete, as before. The question-at-a-time page needs
+  // none of this: its Next waits only on the question showing, and a stop answer is an answer.
+  // Tested by tools/tests/section-next.test.js.
+  function answerGiven(input) {
+    if (input.type === 'checkbox' || input.type === 'radio') return input.checked;
+    return String(input.value || '').trim() !== '';
+  }
+  function stopOnPage(section) {
+    if (window.__FORM_QUESTION_STYLE__ !== 'section') return false;
+    var asked = Array.prototype.slice.call(section.querySelectorAll('.question-container'))
+      .filter(function (q) { return !q.classList.contains('hidden'); });
+    if (typeof window.checkAlertLogic === 'function') {
+      for (var i = 0; i < asked.length; i++) {
+        var input = asked[i].querySelector('input, select, textarea');
+        if (input && answerGiven(input) && window.checkAlertLogic(input)) return true;
+      }
+    }
+    var rules = (typeof alertRules !== 'undefined' && alertRules) ? alertRules : (window.alertRules || []);
+    if (!rules.length || typeof window.alertConditionHolds !== 'function' || typeof window.alertRuleTouches !== 'function'
+      || typeof window.showAlert !== 'function') return false;
+    for (var j = 0; j < rules.length; j++) {
+      var rule = rules[j];
+      var conditions = (rule && rule.conditions) || [];
+      if (!conditions.length || !rule.message) continue;
+      // "is not" counts only for a question the filer has answered: an empty question "is not" every
+      // answer, and a stop would go off before it was asked. FL-260's "None of these describe us"
+      // stop (None ticked AND none of the four reasons ticked) is one such rule (December 8, 2026).
+      if (!conditions.every(function (c) {
+        if (!c.op || c.op === 'is' || c.op === 'answered') return true;
+        return c.op === 'isNot' && typeof window.alertQuestionAnswers === 'function'
+          && window.alertQuestionAnswers(c.questionId).length > 0;
+      })) continue;
+      if (!window.alertRuleTouches(rule, section)) continue;
+      if (!conditions.every(function (c) { return !!document.getElementById('question-container-' + c.questionId); })) continue;
+      var held = conditions.map(window.alertConditionHolds);
+      if (rule.mode === 'any' ? held.some(Boolean) : held.every(Boolean)) {
+        window.showAlert(rule.message);
+        return true;
+      }
+    }
+    return false;
+  }
+
+  /* ---- The section page points at what holds Next ---------------------------------------- */
+  // Next goes by one check (the generator's isQuestionAnswered: every box showing in the question
+  // filled, a ZIP of 5 digits, a phone number of 10) and the section page's pointing-out by another
+  // (validateQuestion), which judged a question by its first kind of box: a court's address, which
+  // holds a State dropdown, was checked as a dropdown. With the street address empty, Next stayed
+  // disabled and a press pointed at nothing (EJ-001, Fresno chosen; civil helper, December 8, 2026).
+  // Pages built since have the section check go by Next's own (generate.js, fwQuestionAnswered); on
+  // a page built before, a question its own check passes is still pointed out when a box Next waits
+  // on is empty or short. On both, the message says which box and what it needs (a short ZIP or
+  // phone number is named as that), and only that box turns red, not every box of the question
+  // (css/formstar-interview.css .fs-one-box). Tested by tools/tests/section-next.test.js.
+  function boxNextWaitsOn(el) {
+    if (!el || el.disabled || el.type === 'hidden' || el.closest('.hidden') || el.closest('[data-optional]')) return false;
+    for (var n = el; n && n !== document.body; n = n.parentElement) {
+      if (window.getComputedStyle(n).display === 'none') return false;
+    }
+    return el.offsetParent !== null;
+  }
+  var TYPED = ['text', 'email', 'tel', 'url', 'number', 'date', 'time', 'datetime-local'];
+  function boxName(el) {
+    var label = el.labels && el.labels[0] ? el.labels[0].textContent : (el.getAttribute('placeholder') || '');
+    return String(label).replace(/\(optional\)/i, '').replace(/[:*]/g, '').trim().toLowerCase();
+  }
+  // The first box Next waits on that is empty or short, and what to tell the filer about it. In a question of
+  // several boxes the message names the box ("Fill in the street address."), and only that box is marked.
+  function whatHoldsNext(container) {
+    var boxes = Array.prototype.slice.call(container.querySelectorAll('select, textarea, input')).filter(function (el) {
+      var typed = el.tagName === 'TEXTAREA' || (el.tagName === 'INPUT' && TYPED.indexOf((el.type || '').toLowerCase()) !== -1);
+      return (el.tagName === 'SELECT' || typed) && boxNextWaitsOn(el);
+    });
+    for (var i = 0; i < boxes.length; i++) {
+      var el = boxes[i];
+      var value = String(el.value || '').trim();
+      var name = boxes.length > 1 ? boxName(el) : '';
+      if (!value) {
+        return { el: el, why: name ? (el.tagName === 'SELECT' ? 'Choose the ' : 'Fill in the ') + name + '.' : 'This field is required.' };
+      }
+      if (el.tagName === 'SELECT') continue;
+      var id = (el.id || el.name || '').toLowerCase();
+      var digits = value.replace(/[^0-9]/g, '').length;
+      if (id.indexOf('_zip') !== -1 && digits !== 5) return { el: el, why: 'Enter the 5-digit ZIP code.' };
+      if ((id.indexOf('_phone_number') !== -1 || id.indexOf('phone_number_') !== -1) && digits !== 10) {
+        return { el: el, why: 'Enter all 10 digits of the phone number.' };
+      }
+    }
+    return null;
+  }
+  function clearBoxMark(container) {
+    container.classList.remove('fs-one-box');
+    Array.prototype.forEach.call(container.querySelectorAll('.fs-box-missing'), function (el) { el.classList.remove('fs-box-missing'); });
+  }
+  if (typeof window.validateQuestion === 'function') {
+    var pageValidateQuestion = window.validateQuestion;
+    window.validateQuestion = function (container) {
+      var ok = pageValidateQuestion.apply(this, arguments);
+      if (!container || !container.classList) return ok;
+      clearBoxMark(container);
+      if (container.getAttribute('data-optional') === '1') return ok;
+      if (ok && typeof window.fwQuestionAnswered === 'function') return ok;
+      var hold = whatHoldsNext(container);
+      if (!hold) return ok;
+      var section = container.closest('.section');
+      var revealed = container.getAttribute('data-touched') === '1'
+        || (section && section.getAttribute('data-show-errors') === '1');
+      if (revealed) {
+        container.classList.add('form-field-required', 'fs-one-box');
+        hold.el.classList.add('fs-box-missing');
+        if (typeof window.showValidationError === 'function') window.showValidationError(container, hold.why);
+      }
+      return false;
+    };
+  }
+
   /* ---- A press on a Next that isn't ready says why ------------------------------------- */
   // The generator keeps Next disabled until every question in the section is answered, and a
   // disabled button does nothing when pressed: someone who missed a question had no way to find it.
@@ -993,13 +1138,16 @@
     var r = next.getBoundingClientRect();
     if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) return;
     var section = nav.closest('.section');
+    // A stop the filer's answers already call for comes first (stopOnPage, above).
+    if (section && stopOnPage(section)) return;
     if (section && typeof window.validateCurrentSection === 'function') {
       window.validateCurrentSection(section.id.replace('section', ''), true);
     }
     var missing = (section || form).querySelector('.form-field-required:not(.hidden)');
     if (missing) {
-      missing.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      var field = missing.querySelector('input:not([type="hidden"]), select, textarea');
+      // The box at fault, where whatHoldsNext named one: a court's address is taller than a phone's screen.
+      var field = missing.querySelector('.fs-box-missing') || missing.querySelector('input:not([type="hidden"]), select, textarea');
+      (missing.querySelector('.fs-box-missing') || missing).scrollIntoView({ behavior: 'smooth', block: 'center' });
       if (field) setTimeout(function () { field.focus({ preventScroll: true }); }, 350);
     }
   });

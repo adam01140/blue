@@ -6,8 +6,8 @@ Open it through the dev server (npm start, or the flowchart-dev launch config):
   One section at a time: http://localhost:8080/live-sites/seal-juvenile-records/index.html?mode=section
 
 By project id (the links to hand out - they follow the project, not this folder):
-  One question at a time: http://localhost:8080/form/seal-juvenile-records/question.html?saved=12-2-26_4-04am
-  One section at a time: http://localhost:8080/form/seal-juvenile-records/section.html?saved=12-2-26_4-04am
+  One question at a time: http://localhost:8080/form/seal-juvenile-records/question.html?saved=12-8-26_2-01pm
+  One section at a time: http://localhost:8080/form/seal-juvenile-records/section.html?saved=12-8-26_2-01pm
 
 The PDFs are filled by the dev server's POST /edit_pdf, so opening index.html
 as a file shows the form but cannot produce PDFs. This folder keeps its own

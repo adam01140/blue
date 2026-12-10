@@ -4835,7 +4835,7 @@
         },
         {
           "questionId": 226,
-          "text": "Add the other person's sworn statement",
+          "text": "Add the other person's sworn statement.",
           "type": "fileUpload",
           "logic": {
             "enabled": true,
@@ -4927,7 +4927,7 @@
             "height": 0
           },
           "_why": "attachments/convert.js: the document the filer said they can include goes into the packet",
-          "uploadTitle": "Add the other person's sworn statement",
+          "uploadTitle": "Add the other person's sworn statement.",
           "fileTitle": "Another person's sworn statement",
           "required": false
         }
@@ -15768,6 +15768,92 @@
       }
     },
     {
+      "nameId": "gvser001_describe_yes",
+      "_why": "SER-001 item 3a(3) and 3a(4) (December 8, 2026). The config gave \"Yes\" to \"Can you describe the person?\" and to \"Do you know of any safety or accessibility issues?\" the sheriff box's name, so asking the sheriff to serve ticked them all, and the \"No\" boxes were never ticked. Yes: the sheriff serves and something about the person is given.",
+      "tickWhen": {
+        "all": [
+          "gv100_served_by_sheriff_yes"
+        ],
+        "any": [
+          "gv110_restrained_gender_male",
+          "gv110_restrained_gender_female",
+          "gv110_restrained_gender_nonbinary",
+          "gv110_restrained_height",
+          "gv110_restrained_weight",
+          "gv110_restrained_hair_color",
+          "gv110_restrained_eye_color",
+          "gvser001_person_date_of_birth_or_age",
+          "gv110_restrained_race",
+          "gvclets_restrained_marks",
+          "gvser001_person_vehicle",
+          "gvser001_including_picture"
+        ]
+      }
+    },
+    {
+      "nameId": "gvser001_no_description_known",
+      "_why": "SER-001 item 3a(3) and 3a(4) (December 8, 2026). The config gave \"Yes\" to \"Can you describe the person?\" and to \"Do you know of any safety or accessibility issues?\" the sheriff box's name, so asking the sheriff to serve ticked them all, and the \"No\" boxes were never ticked. No: the sheriff serves and nothing about the person is given.",
+      "tickWhen": {
+        "all": [
+          "gv100_served_by_sheriff_yes"
+        ],
+        "none": [
+          "gv110_restrained_gender_male",
+          "gv110_restrained_gender_female",
+          "gv110_restrained_gender_nonbinary",
+          "gv110_restrained_height",
+          "gv110_restrained_weight",
+          "gv110_restrained_hair_color",
+          "gv110_restrained_eye_color",
+          "gvser001_person_date_of_birth_or_age",
+          "gv110_restrained_race",
+          "gvclets_restrained_marks",
+          "gvser001_person_vehicle",
+          "gvser001_including_picture"
+        ]
+      }
+    },
+    {
+      "nameId": "gvser001_safety_known_yes",
+      "_why": "SER-001 item 3a(3) and 3a(4) (December 8, 2026). The config gave \"Yes\" to \"Can you describe the person?\" and to \"Do you know of any safety or accessibility issues?\" the sheriff box's name, so asking the sheriff to serve ticked them all, and the \"No\" boxes were never ticked. Yes: the sheriff serves and a safety or access issue is ticked.",
+      "tickWhen": {
+        "all": [
+          "gv100_served_by_sheriff_yes"
+        ],
+        "any": [
+          "gvclets_firearms_yes",
+          "gvser001_safety_probation_or_parole",
+          "gvser001_safety_violence_history",
+          "gvser001_safety_aggressive_animal",
+          "gvser001_safety_special_training",
+          "gvser001_safety_mental_health",
+          "gvser001_safety_deaf_or_hard_of_hearing",
+          "gvclets_restrained_english_no",
+          "gvser001_safety_other"
+        ]
+      }
+    },
+    {
+      "nameId": "gvser001_no_safety_issues_known",
+      "_why": "SER-001 item 3a(3) and 3a(4) (December 8, 2026). The config gave \"Yes\" to \"Can you describe the person?\" and to \"Do you know of any safety or accessibility issues?\" the sheriff box's name, so asking the sheriff to serve ticked them all, and the \"No\" boxes were never ticked. No: the sheriff serves and no safety or access issue is ticked.",
+      "tickWhen": {
+        "all": [
+          "gv100_served_by_sheriff_yes"
+        ],
+        "none": [
+          "gvclets_firearms_yes",
+          "gvser001_safety_probation_or_parole",
+          "gvser001_safety_violence_history",
+          "gvser001_safety_aggressive_animal",
+          "gvser001_safety_special_training",
+          "gvser001_safety_mental_health",
+          "gvser001_safety_deaf_or_hard_of_hearing",
+          "gvclets_restrained_english_no",
+          "gvser001_safety_other"
+        ]
+      }
+    },
+    {
       "nameId": "gv100_petitioner_name",
       "_why": "Item 1a, 'Your Full Name or Name of Law Enforcement Agency': the agency's name when an officer files in the agency's name ('A petition may be filed in the name of the law enforcement agency in which the officer is employed'), otherwise the name of the person filing. The same name heads GV-109, GV-110, GV-130, GV-200 and CLETS-001 item 2.",
       "joinWhenTicked": {
@@ -18024,6 +18110,8 @@
             "gvser001_forms_to_serve": "GV-109, GV-100, GV-110, blank GV-120, GV-120-INFO, blank GV-125, MC-030, MC-031, MC-025",
             "gvser001_person_date_of_birth_or_age": "06-15-2024, age 100",
             "gvser001_court_case_name": "Test User v. gv100_restrained_name Maria El[end]",
+            "gvser001_describe_yes": true,
+            "gvser001_safety_known_yes": true,
             "gv200_served_gv110": true,
             "gv200_served_other_description": "MC-030 witness declarations",
             "gvint300_party_role_petitioner": true,
@@ -18432,7 +18520,7 @@
           "markers": true,
           "logic": "30041:1vaixix"
         },
-        "bakedAt": "2026-12-02T14:13:36.190Z"
+        "bakedAt": "2026-12-09T05:52:02.720Z"
       },
       "section": {
         "maximum": {
@@ -18737,6 +18825,8 @@
             "gvser001_forms_to_serve": "GV-109, GV-100, GV-110, blank GV-120, GV-120-INFO, blank GV-125, MC-030, MC-031, MC-025",
             "gvser001_person_date_of_birth_or_age": "06-15-2024, age 100",
             "gvser001_court_case_name": "Test User v. gv100_restrained_name Maria El[end]",
+            "gvser001_describe_yes": true,
+            "gvser001_safety_known_yes": true,
             "gv200_served_gv110": true,
             "gv200_served_other_description": "MC-030 witness declarations",
             "gvint300_party_role_petitioner": true,
@@ -19146,9 +19236,9 @@
           "markers": true,
           "logic": "30039:j2pabn"
         },
-        "bakedAt": "2026-12-02T14:13:52.207Z"
+        "bakedAt": "2026-12-09T05:52:18.788Z"
       }
     },
-    "bakedAt": "2026-12-02T14:13:52.207Z"
+    "bakedAt": "2026-12-09T05:52:18.788Z"
   }
 }

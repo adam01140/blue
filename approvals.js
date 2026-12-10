@@ -4,6 +4,12 @@
  * catalog where its approval stands (public/js/approvals.js), approves when it's their turn, and can
  * take their approval back.
  *
+ * Before the three comes the Test Suite (owner's request, December 9, 2026): a form is ready for
+ * Adam, Rob and Rich once its published version has passed every publish check. The publish pipeline
+ * (tools/flowchart-edits/pipeline.js) writes test-results/<folder>.json beside public/ when a version
+ * passes them all, with that version's stamp; the step is approved while that stamp is the one live.
+ * Nobody gives or takes back the Test Suite's approval by hand: republishing gives it again or not.
+ *
  * Rules, all enforced here on the server:
  *   - Who is an approver: the Firestore doc config/formApprovers, { order: [{ key, name, email }] }
  *     in approval order (the env FORM_APPROVERS, the same list as JSON, overrides it). Approvers are
@@ -26,7 +32,10 @@ const express = require('express');
 
 const FOLDER = /^[A-Za-z0-9_-]{1,120}$/;
 
-function createApprovals({ db, verifyIdToken, publicDir, now = () => new Date(), approversFromEnv = process.env.FORM_APPROVERS }) {
+// The first step of every chain: the publish checks, not a person (see the top of this file).
+const TEST_STEP = { key: 'testsuite', name: 'Test Suite' };
+
+function createApprovals({ db, verifyIdToken, publicDir, testResultsDir = path.join(publicDir, '..', 'test-results'), now = () => new Date(), approversFromEnv = process.env.FORM_APPROVERS }) {
   const router = express.Router();
 
   async function approvers() {
@@ -38,7 +47,15 @@ function createApprovals({ db, verifyIdToken, publicDir, now = () => new Date(),
   }
   function clean(list) {
     return (Array.isArray(list) ? list : []).filter((a) => a && a.email)
-      .map((a, i) => ({ key: String(a.key || a.name || 'approver' + (i + 1)).toLowerCase().replace(/[^a-z0-9]+/g, ''), name: String(a.name || a.key), email: String(a.email).trim().toLowerCase() }));
+      .map((a, i) => ({ key: String(a.key || a.name || 'approver' + (i + 1)).toLowerCase().replace(/[^a-z0-9]+/g, ''), name: String(a.name || a.key), email: String(a.email).trim().toLowerCase() }))
+      .filter((a) => a.key !== TEST_STEP.key);
+  }
+  // The publish checks' last pass of a form: { stamp, passedAt, checks: [{ name, label }] }, or null.
+  function testsOf(folder) {
+    try {
+      const t = JSON.parse(fs.readFileSync(path.join(testResultsDir, folder + '.json'), 'utf8'));
+      return t && t.stamp ? t : null;
+    } catch (e) { return null; }
   }
   function stampOf(folder) {
     try { return JSON.parse(fs.readFileSync(path.join(publicDir, 'Forms', folder, 'live-site.json'), 'utf8')).stamp || null; } catch (e) { return null; }
@@ -72,18 +89,26 @@ function createApprovals({ db, verifyIdToken, publicDir, now = () => new Date(),
     return res.status(403).json({ error: 'Only the form approvers can ' + doing + '.' });
   }
 
-  // A form's state for the page: each approver's approval and whether it's of the current version.
+  // A form's state for the page: the Test Suite's pass, then each approver's approval, and whether
+  // each is of the current version.
   function view(folder, data, order) {
     const stamp = stampOf(folder);
     const given = (data && data.approvals) || {};
-    let chainOk = true;
-    const steps = order.map((a) => {
+    const tests = testsOf(folder);
+    const testsCurrent = !!(tests && stamp && tests.stamp === stamp);
+    const testStep = { key: TEST_STEP.key, name: TEST_STEP.name, auto: true, approved: testsCurrent,
+      at: tests ? tests.passedAt || null : null, earlierVersion: !!(tests && !testsCurrent), checks: testsCurrent ? (tests.checks || []).length : 0 };
+    let chainOk = testsCurrent;
+    const people = order.map((a) => {
       const g = given[a.key] || null;
       const current = !!(g && stamp && g.stamp === stamp);
       const valid = chainOk && current;
       if (!valid) chainOk = false;
-      return { key: a.key, name: a.name, approved: valid, at: g ? g.at : null, earlierVersion: !!(g && !current) };
+      // held: given to this version, but a step before it isn't done (an approval given before the
+      // Test Suite step existed, on a version that hasn't passed it): it counts once that step is.
+      return { key: a.key, name: a.name, approved: valid, at: g ? g.at : null, earlierVersion: !!(g && !current), held: current && !valid };
     });
+    const steps = [testStep].concat(people);
     return { folder, stamp, steps, approved: steps.length > 0 && steps.every((s) => s.approved), count: steps.filter((s) => s.approved).length };
   }
 
@@ -119,9 +144,11 @@ function createApprovals({ db, verifyIdToken, publicDir, now = () => new Date(),
         const history = Array.isArray(data.history) ? data.history.slice(-199) : [];
         const mine = w.order.findIndex((a) => a.key === w.me.key);
         const state = view(folder, { approvals }, w.order);
+        const at0 = state.steps.findIndex((s) => s.key === w.me.key);   // the Test Suite comes first
         if (action === 'approve') {
-          if (state.steps[mine].approved) return { error: 'You have already approved this version.', code: 409 };
-          const waiting = state.steps.slice(0, mine).find((s) => !s.approved);
+          if (state.steps[at0].approved) return { error: 'You have already approved this version.', code: 409 };
+          const waiting = state.steps.slice(0, at0).find((s) => !s.approved);
+          if (waiting && waiting.auto) return { error: 'Waiting for this version to pass the test suite first.', code: 409 };
           if (waiting) return { error: 'Waiting for ' + waiting.name + ' to approve first.', code: 409 };
           approvals[w.me.key] = { at, stamp, email: w.me.email };
           history.push({ at, who: w.me.key, action: 'approve', stamp });

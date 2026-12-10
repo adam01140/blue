@@ -2114,6 +2114,12 @@
                 "type": "checkbox",
                 "nodeId": "fl260_2d_determined",
                 "textboxText": ""
+              },
+              {
+                "trigger": "None of these describe us",
+                "type": "checkbox",
+                "nodeId": "fl260_2_none",
+                "textboxText": ""
               }
             ]
           },
@@ -2201,6 +2207,14 @@
             {
               "label": "A juvenile court or a government child support case found that we are the parents",
               "nameId": "fl260_reasons_a_juvenile_court_or_a_government_child_support_case_found_that_we_are_the_parents",
+              "value": "",
+              "hasAmount": false,
+              "amountName": "",
+              "amountPlaceholder": ""
+            },
+            {
+              "label": "None of these describe us",
+              "nameId": "fl260_reasons_none_of_these_describe_us",
               "value": "",
               "hasAmount": false,
               "amountName": "",
@@ -2582,6 +2596,10 @@
               {
                 "prevQuestion": "17",
                 "prevAnswer": "No"
+              },
+              {
+                "prevQuestion": "15",
+                "prevAnswer": "None of these describe us"
               }
             ]
           },
@@ -63461,7 +63479,41 @@
       "join": " "
     }
   ],
-  "alertRules": [],
+  "alertRules": [
+    {
+      "id": "alertRule0",
+      "alertNodeId": "787",
+      "mode": "all",
+      "message": "This form is only for parents who are married to each other, signed a declaration of parentage, adopted a child together, or already have a court or child support case that found them the parents. If none of these fit, the court first has to decide who the child's legal parents are. Use the petition to establish parentage (FL-200) instead. It asks for custody, visitation and child support too. On FormStar, open “Custody and support (no family case yet)” under Family.",
+      "conditions": [
+        {
+          "questionId": "15",
+          "op": "is",
+          "value": "None of these describe us"
+        },
+        {
+          "questionId": "15",
+          "op": "isNot",
+          "value": "We are married to each other, and no case for divorce, legal separation or nullity is pending in any court"
+        },
+        {
+          "questionId": "15",
+          "op": "isNot",
+          "value": "We signed a voluntary declaration of parentage or paternity for the children, and no case about the children has been filed in another court"
+        },
+        {
+          "questionId": "15",
+          "op": "isNot",
+          "value": "We legally adopted a child together"
+        },
+        {
+          "questionId": "15",
+          "op": "isNot",
+          "value": "A juvenile court or a government child support case found that we are the parents"
+        }
+      ]
+    }
+  ],
   "linkedCheckboxes": [],
   "inverseCheckboxes": [],
   "fieldCapacity": {
@@ -73854,6 +73906,7 @@
             "fl260_reasons_we_signed_a_voluntary_declaration_of_parentage_or_paternity_for_the_children_and_no_case_about_the_children_has_been_filed_in_another_court": true,
             "fl260_reasons_we_legally_adopted_a_child_together": true,
             "fl260_reasons_a_juvenile_court_or_a_government_child_support_case_found_that_we_are_the_parents": true,
+            "fl260_reasons_none_of_these_describe_us": true,
             "fl260_2d_case_number": "~_case_number[end]",
             "fl260_2d_county": "fl260_2d_county Ma[end]",
             "fl260_2d_state": "Wyoming",
@@ -76544,6 +76597,7 @@
             "fl260fl150_time_share_known_yes": true,
             "fl260fl150_child_health_insurance_available_yes": true,
             "fl260fl150_has_hardship_yes": true,
+            "fl260_2_none": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -77036,7 +77090,7 @@
             "question-container-573"
           ],
           "markers": true,
-          "logic": "156209:dd5x05"
+          "logic": "156295:p17o20"
         },
         "minimum": {
           "values": {
@@ -77236,9 +77290,9 @@
             "question-container-461"
           ],
           "markers": true,
-          "logic": "156209:dd5x05"
+          "logic": "156295:p17o20"
         },
-        "bakedAt": "2026-12-08T13:58:42.592Z"
+        "bakedAt": "2026-12-09T16:11:44.240Z"
       },
       "section": {
         "maximum": {
@@ -77314,6 +77368,7 @@
             "fl260_reasons_we_signed_a_voluntary_declaration_of_parentage_or_paternity_for_the_children_and_no_case_about_the_children_has_been_filed_in_another_court": true,
             "fl260_reasons_we_legally_adopted_a_child_together": true,
             "fl260_reasons_a_juvenile_court_or_a_government_child_support_case_found_that_we_are_the_parents": true,
+            "fl260_reasons_none_of_these_describe_us": true,
             "fl260_2d_case_number": "~_case_number[end]",
             "fl260_2d_county": "fl260_2d_county Ma[end]",
             "fl260_2d_state": "Wyoming",
@@ -80004,6 +80059,7 @@
             "fl260fl150_time_share_known_yes": true,
             "fl260fl150_child_health_insurance_available_yes": true,
             "fl260fl150_has_hardship_yes": true,
+            "fl260_2_none": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -80498,7 +80554,7 @@
             "question-container-573"
           ],
           "markers": true,
-          "logic": "156205:iayyll"
+          "logic": "156291:pl5jmk"
         },
         "minimum": {
           "values": {
@@ -80700,11 +80756,11 @@
             "question-container-461"
           ],
           "markers": true,
-          "logic": "156205:iayyll"
+          "logic": "156291:pl5jmk"
         },
-        "bakedAt": "2026-12-08T13:59:05.993Z"
+        "bakedAt": "2026-12-09T16:12:40.236Z"
       }
     },
-    "bakedAt": "2026-12-08T13:59:05.993Z"
+    "bakedAt": "2026-12-09T16:12:40.236Z"
   }
 }

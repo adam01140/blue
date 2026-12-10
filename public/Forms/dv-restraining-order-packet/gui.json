@@ -67113,6 +67113,12 @@
                 "textboxText": ""
               },
               {
+                "trigger": "They have a history of violence or abuse",
+                "type": "checkbox",
+                "nodeId": "ser001_safety_violence_history",
+                "textboxText": ""
+              },
+              {
                 "trigger": "They have an aggressive animal",
                 "type": "checkbox",
                 "nodeId": "ser001_safety_aggressive_animal",
@@ -67204,6 +67210,14 @@
             {
               "label": "They are on probation or parole",
               "nameId": "ser001_safety_issues_they_are_on_probation_or_parole",
+              "value": "",
+              "hasAmount": false,
+              "amountName": "",
+              "amountPlaceholder": ""
+            },
+            {
+              "label": "They have a history of violence or abuse",
+              "nameId": "ser001_safety_issues_they_have_a_history_of_violence_or_abuse",
               "value": "",
               "hasAmount": false,
               "amountName": "",
@@ -75542,6 +75556,92 @@
       }
     },
     {
+      "nameId": "ser001_describe_yes",
+      "_why": "SER-001 item 3a(3) and 3a(4) (December 8, 2026). The config gave \"Yes\" to \"Can you describe the person?\" and to \"Do you know of any safety or accessibility issues?\" and \"Has a history of violence or abuse\" the sheriff box's name, so asking the sheriff to serve ticked them all, and the \"No\" boxes were never ticked. Yes: the sheriff serves and something about the person is given.",
+      "tickWhen": {
+        "all": [
+          "papers_served_by_sheriff_yes"
+        ],
+        "any": [
+          "person_to_restrain_gender_male",
+          "person_to_restrain_gender_female",
+          "person_to_restrain_gender_nonbinary",
+          "restrained_person_height",
+          "restrained_person_weight",
+          "restrained_person_hair_color",
+          "restrained_person_eye_color",
+          "ser001_person_date_of_birth_or_age",
+          "person_to_restrain_race",
+          "clets_restrained_person_marks_scars_tattoos",
+          "ser001_person_vehicle",
+          "ser001_including_picture"
+        ]
+      }
+    },
+    {
+      "nameId": "ser001_no_description_known",
+      "_why": "SER-001 item 3a(3) and 3a(4) (December 8, 2026). The config gave \"Yes\" to \"Can you describe the person?\" and to \"Do you know of any safety or accessibility issues?\" and \"Has a history of violence or abuse\" the sheriff box's name, so asking the sheriff to serve ticked them all, and the \"No\" boxes were never ticked. No: the sheriff serves and nothing about the person is given.",
+      "tickWhen": {
+        "all": [
+          "papers_served_by_sheriff_yes"
+        ],
+        "none": [
+          "person_to_restrain_gender_male",
+          "person_to_restrain_gender_female",
+          "person_to_restrain_gender_nonbinary",
+          "restrained_person_height",
+          "restrained_person_weight",
+          "restrained_person_hair_color",
+          "restrained_person_eye_color",
+          "ser001_person_date_of_birth_or_age",
+          "person_to_restrain_race",
+          "clets_restrained_person_marks_scars_tattoos",
+          "ser001_person_vehicle",
+          "ser001_including_picture"
+        ]
+      }
+    },
+    {
+      "nameId": "ser001_safety_known_yes",
+      "_why": "SER-001 item 3a(3) and 3a(4) (December 8, 2026). The config gave \"Yes\" to \"Can you describe the person?\" and to \"Do you know of any safety or accessibility issues?\" and \"Has a history of violence or abuse\" the sheriff box's name, so asking the sheriff to serve ticked them all, and the \"No\" boxes were never ticked. Yes: the sheriff serves and a safety or access issue is ticked.",
+      "tickWhen": {
+        "all": [
+          "papers_served_by_sheriff_yes"
+        ],
+        "any": [
+          "person_to_restrain_firearms_yes_yes",
+          "ser001_safety_probation_or_parole",
+          "ser001_safety_violence_history",
+          "ser001_safety_aggressive_animal",
+          "ser001_safety_special_training",
+          "ser001_safety_mental_health",
+          "ser001_safety_deaf_or_hard_of_hearing",
+          "clets_restrained_person_speaks_english_no",
+          "ser001_safety_other"
+        ]
+      }
+    },
+    {
+      "nameId": "ser001_no_safety_issues_known",
+      "_why": "SER-001 item 3a(3) and 3a(4) (December 8, 2026). The config gave \"Yes\" to \"Can you describe the person?\" and to \"Do you know of any safety or accessibility issues?\" and \"Has a history of violence or abuse\" the sheriff box's name, so asking the sheriff to serve ticked them all, and the \"No\" boxes were never ticked. No: the sheriff serves and no safety or access issue is ticked.",
+      "tickWhen": {
+        "all": [
+          "papers_served_by_sheriff_yes"
+        ],
+        "none": [
+          "person_to_restrain_firearms_yes_yes",
+          "ser001_safety_probation_or_parole",
+          "ser001_safety_violence_history",
+          "ser001_safety_aggressive_animal",
+          "ser001_safety_special_training",
+          "ser001_safety_mental_health",
+          "ser001_safety_deaf_or_hard_of_hearing",
+          "clets_restrained_person_speaks_english_no",
+          "ser001_safety_other"
+        ]
+      }
+    },
+    {
       "nameId": "dv200_served_fl150",
       "_why": "DV-200 item 4d: FL-150 is served with a blank FL-150 whenever the packet makes it - the same answers that bring it in (dv-packet.spec.json).",
       "tickWhen": {
@@ -78473,6 +78573,7 @@
             "ser001_including_picture": "Yes",
             "ser001_including_picture_dropdown": "Yes",
             "ser001_safety_issues_they_are_on_probation_or_parole": true,
+            "ser001_safety_issues_they_have_a_history_of_violence_or_abuse": true,
             "ser001_safety_issues_they_have_an_aggressive_animal": true,
             "ser001_safety_issues_they_have_special_training_such_as_military_or_first_responder_training": true,
             "ser001_safety_issues_they_have_mental_health_issues": true,
@@ -78598,6 +78699,8 @@
             "ser001_type_of_papers": "Domestic violence restraining order",
             "ser001_forms_to_serve": "DV-109, DV-100, DV-110, blank DV-120, DV-120-INFO, DV-250, DV-105, DV-140, DV-105(A), DV-108, DV-145, FL-150, blank FL-150, MC-030, MC-031, DV-165 and DV-170 if granted, MC-025",
             "ser001_person_date_of_birth_or_age": "06-15-2024, age 100",
+            "ser001_describe_yes": true,
+            "ser001_safety_known_yes": true,
             "dv200_served_fl150": true,
             "dv200_served_other": true,
             "dv200_served_other_description": "DV-120-INFO, DV-250, MC-030, DV-165, DV-170 if granted",
@@ -78914,6 +79017,7 @@
             "fl150_hardship_has_losses": true,
             "fl150_hardship_has_other_children": true,
             "ser001_safety_probation_or_parole": true,
+            "ser001_safety_violence_history": true,
             "ser001_safety_aggressive_animal": true,
             "ser001_safety_special_training": true,
             "ser001_safety_mental_health": true,
@@ -79589,7 +79693,7 @@
             "question-container-770"
           ],
           "markers": true,
-          "logic": "139318:8qq3lw"
+          "logic": "139361:1nps7s0"
         },
         "minimum": {
           "values": {
@@ -79818,9 +79922,9 @@
             "question-container-764"
           ],
           "markers": true,
-          "logic": "139318:8qq3lw"
+          "logic": "139361:1nps7s0"
         },
-        "bakedAt": "2026-12-02T13:36:05.661Z"
+        "bakedAt": "2026-12-09T22:56:41.503Z"
       },
       "section": {
         "maximum": {
@@ -81258,6 +81362,7 @@
             "ser001_including_picture": "Yes",
             "ser001_including_picture_dropdown": "Yes",
             "ser001_safety_issues_they_are_on_probation_or_parole": true,
+            "ser001_safety_issues_they_have_a_history_of_violence_or_abuse": true,
             "ser001_safety_issues_they_have_an_aggressive_animal": true,
             "ser001_safety_issues_they_have_special_training_such_as_military_or_first_responder_training": true,
             "ser001_safety_issues_they_have_mental_health_issues": true,
@@ -81383,6 +81488,8 @@
             "ser001_type_of_papers": "Domestic violence restraining order",
             "ser001_forms_to_serve": "DV-109, DV-100, DV-110, blank DV-120, DV-120-INFO, DV-250, DV-105, DV-140, DV-105(A), DV-108, DV-145, FL-150, blank FL-150, MC-030, MC-031, DV-165 and DV-170 if granted, MC-025",
             "ser001_person_date_of_birth_or_age": "06-15-2024, age 100",
+            "ser001_describe_yes": true,
+            "ser001_safety_known_yes": true,
             "dv200_served_fl150": true,
             "dv200_served_other": true,
             "dv200_served_other_description": "DV-120-INFO, DV-250, MC-030, DV-165, DV-170 if granted",
@@ -81699,6 +81806,7 @@
             "fl150_hardship_has_losses": true,
             "fl150_hardship_has_other_children": true,
             "ser001_safety_probation_or_parole": true,
+            "ser001_safety_violence_history": true,
             "ser001_safety_aggressive_animal": true,
             "ser001_safety_special_training": true,
             "ser001_safety_mental_health": true,
@@ -82374,7 +82482,7 @@
             "question-container-770"
           ],
           "markers": true,
-          "logic": "139286:x0jwsk"
+          "logic": "139329:4u4h28"
         },
         "minimum": {
           "values": {
@@ -82605,11 +82713,11 @@
             "question-container-764"
           ],
           "markers": true,
-          "logic": "139286:x0jwsk"
+          "logic": "139329:4u4h28"
         },
-        "bakedAt": "2026-12-02T13:36:27.103Z"
+        "bakedAt": "2026-12-09T22:57:06.090Z"
       }
     },
-    "bakedAt": "2026-12-02T13:36:27.104Z"
+    "bakedAt": "2026-12-09T22:57:06.090Z"
   }
 }

@@ -35,6 +35,13 @@ const OFFICIAL = /^https:\/\/([a-z0-9-]+\.)*(courts\.ca\.gov|ca\.gov|[a-z-]*cour
       const text = (await pdfText(file)).replace(/\s+/g, ' ');
       if (!text.includes(x.code)) bad(at + ': its words don\'t carry ' + x.code);
       if (x.if) (x.if.anyForms || []).forEach((c) => { if (!codes.has(c)) bad(at + ': "if" names ' + c + ', not in its packet'); });
+      if (x.if) {
+        Object.keys(x.if).filter((k) => k !== 'anyForms' && k !== 'ticked').forEach((k) => bad(at + ': "if" has ' + k + ' (only anyForms and ticked)'));
+        // "ticked": an answer box (hidden-logic node) the interview's own page ticks; its GUI JSON names it.
+        const gui = path.join(PUBLIC, 'Forms', folder, 'gui.json');
+        const guiText = fs.existsSync(gui) ? fs.readFileSync(gui, 'utf8') : '';
+        (x.if.ticked || []).forEach((t) => { if (!guiText.includes('"nodeId": "' + t + '"') && !guiText.includes('"nodeId":"' + t + '"')) bad(at + ': "if" ticked ' + t + ', which the interview never ticks'); });
+      }
     }
   }
   // Each card says them under "Includes" (scripts/build-catalog.js writes it from this list): a card whose

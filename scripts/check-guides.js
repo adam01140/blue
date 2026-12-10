@@ -20,6 +20,8 @@
  *     elsewhere); the referral fits the destination; each finish line fits on one line on a desktop
  *     (scripts/destination-rules.js).
  *
+ *   - No step sends the filer to the clerk or a website for a form in their packet or made by a FormStar interview.
+ *
  *   node scripts/check-guides.js                 the published guides
  *   node scripts/check-guides.js --dir <folder>  guides somewhere else (before they're copied in)
  */
@@ -197,6 +199,33 @@ Object.entries(guides).forEach(([id, g]) => {
   if (g.destination && typeof g.destination === 'object') Object.keys(g.destination).forEach((f) => { if (!want.includes(f)) bad(id, '"destination" names ' + f + ', which isn\'t behind this card'); });
   want.forEach((f) => rules.problemsFor(destinations, g, f, (g.checklists || {})[f] || []).forEach((p) => bad(id, p)));
 });
+// No step sends the filer to the clerk or a website for a form that is in their packet or that a live FormStar
+// interview makes (December 9, 2026; the December 2 finding that the checklists sent people to courts.ca.gov or the
+// clerk for forms already in their packet, the summary dissolution's "Print it at courts.ca.gov" for FL-830 the last
+// one). Name the packet's copy, or the FormStar interview that makes it, by its catalog name.
+{
+  const madeBy = {};
+  Object.keys(packets).forEach((folder) => ((packets[folder] || {}).forms || []).forEach((fm) => String(fm.code).split('/').forEach((c) => { (madeBy[c] = madeBy[c] || []).push(folder); })));
+  const CODE = /\b([A-Z]{1,6}-\d{2,4}[A-Z]?(?:-[A-Z]{2,4})?|[A-Z]-\d{3,4}[A-Z]?)\b/g;
+  const SENDS = /\b(get|download|pick up|find|print)\b[^.]{0,80}\b(from|at|on)\b[^.]{0,40}\b(clerk|courts\.ca\.gov|court'?s? website|self-help|uscis\.gov|irs\.gov|website)\b|\b(at|from) courts\.ca\.gov\b/i;
+  Object.keys(guides).forEach((id) => {
+    const g = guides[id];
+    Object.keys(g.checklists || {}).forEach((folder) => {
+      const own = new Set(((packets[folder] || {}).forms || []).flatMap((fm) => String(fm.code).split('/')));
+      (g.checklists[folder] || []).forEach((st, k) => {
+        const sentences = String(st.text || '').split(/(?<=[.?!])\s+/);
+        sentences.forEach((sn, j) => {
+          const next = sentences[j + 1] || '';
+          if (!SENDS.test(sn) && !(SENDS.test(next) && /^\s*(Get|Download|Find|Print) it\b/.test(next))) return;
+          (sn.match(CODE) || []).forEach((c) => {
+            if (own.has(c)) bad(id, folder + '[' + k + '] sends the filer for ' + c + ', which is in their packet: "' + sn.slice(0, 90) + '"');
+            else if (madeBy[c]) bad(id, folder + '[' + k + '] sends the filer for ' + c + ', which FormStar makes (' + madeBy[c][0] + '): "' + sn.slice(0, 90) + '"');
+          });
+        });
+      });
+    });
+  });
+}
 rules.vocabularyProblems(destinations).forEach((p) => bad('data/destinations.json', p));
 const avg = allSentences ? allWords / allSentences : 0;
 if (avg >= 20) { failed++; problems.push('the average sentence is ' + avg.toFixed(1) + ' words (wants under 20)'); }

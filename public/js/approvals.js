@@ -1,6 +1,9 @@
 /* Form approvals on the catalog's form cards (Pages/forms.html, the category pages). Seen only by the
    three approvers (Adam, then Rob, then Rich; owner's request, November 25, 2026), never by the public:
    showing a form as "not approved" would cost the trust the site runs on (PRODUCT.md, principle 1).
+   Each chain has four steps: the Test Suite first (owner's request, December 9, 2026), passed when the
+   form's published version passed every publish check, then the three people. Adam's turn starts only
+   once the Test Suite has passed; nobody approves or takes back the Test Suite's step by hand.
 
    - A badge in the top-right corner of each live form's card: approved by all three, how many of three,
      or none. A tick, a count, or an empty ring. A card that asks first stands for several interviews:
@@ -116,6 +119,13 @@
   }
 
   /* ---- The chain, in a small dialog by the badge ----------------------------------------- */
+  // The Test Suite's step in words: passed (with how many checks), passed only an earlier version, or not yet.
+  // Short, so each step stays on one line; what it means is in the message under the list.
+  function testWords(s) {
+    if (s.approved) return 'Passed ' + when(s.at);
+    if (s.earlierVersion) return 'Passed an earlier version (' + when(s.at) + ')';
+    return 'Not passed yet';
+  }
   function closeChain() { if (pop) { pop.remove(); pop = null; } }
   // One interview's chain into box: who approved and when, and Approve, or Revoke Approval (red; owner's
   // request, December 1, 2026), when it's your turn or your approval, centered under it. Returns that button.
@@ -124,9 +134,12 @@
     var form = state.forms[folder];
     var ol = el('ol', 'fs-approval-pop__steps');
     form.steps.forEach(function (s, i) {
-      var li = el('li', s.approved ? 'is-done' : (s.earlierVersion ? 'is-old' : ''));
+      var li = el('li', (s.approved ? 'is-done' : (s.earlierVersion ? 'is-old' : s.held ? 'is-held' : '')) + (s.auto ? ' is-auto' : ''));
+      if (s.auto && s.approved && s.checks) li.title = 'This version passed all ' + s.checks + ' publish checks';
       li.appendChild(el('span', 'fs-approval-pop__who', (i + 1) + '. ' + s.name + (s.key === me.key ? ' (you)' : '')));
-      li.appendChild(el('span', 'fs-approval-pop__what', s.approved ? 'Approved ' + when(s.at)
+      li.appendChild(el('span', 'fs-approval-pop__what', s.auto ? testWords(s)
+        : s.approved ? 'Approved ' + when(s.at)
+        : s.held ? 'Approved, on hold'
         : s.earlierVersion ? 'Approved an earlier version (' + when(s.at) + ')' : 'Not yet'));
       ol.appendChild(li);
     });
@@ -137,14 +150,17 @@
     if (myTurn(form)) {
       act = el('button', 'fs-btn fs-btn--sm', 'Approve as ' + me.name);
       act.addEventListener('click', function () { change(folder, 'approve', act, msg); });
-    } else if (mine && (mine.approved || mine.earlierVersion)) {
-      var later = form.steps.slice(form.steps.indexOf(mine) + 1).filter(function (s) { return s.approved || s.earlierVersion; });
+    } else if (mine && (mine.approved || mine.earlierVersion || mine.held)) {
+      var later = form.steps.slice(form.steps.indexOf(mine) + 1).filter(function (s) { return s.approved || s.earlierVersion || s.held; });
       act = el('button', 'fs-btn fs-btn--danger fs-btn--sm fs-approval-pop__revoke', 'Revoke Approval');
       if (later.length) msg.textContent = 'Taking yours back also takes back ' + later.map(function (s) { return s.name; }).join(' and ') + '’s, given after yours.';
       act.addEventListener('click', function () { change(folder, 'revoke', act, msg); });
     } else {
       var waiting = form.steps.find(function (s) { return !s.approved; });
-      if (waiting && waiting.key !== me.key) msg.textContent = 'Waiting for ' + waiting.name + '.';
+      var held = form.steps.filter(function (s) { return s.held; }).map(function (s) { return (s.key === me.key ? 'Your' : s.name + '’s') + ' approval (' + when(s.at) + ')'; });
+      if (waiting && waiting.auto) msg.textContent = 'Waiting for this version to pass the test suite.'
+        + (held.length ? ' ' + held.join(' and ') + (held.length > 1 ? ' count' : ' counts') + ' once it does.' : '');
+      else if (waiting && waiting.key !== me.key) msg.textContent = 'Waiting for ' + waiting.name + '.';
     }
     if (act) { var row = el('div', 'fs-approval-pop__act'); row.appendChild(act); box.appendChild(row); }
     box.appendChild(msg);

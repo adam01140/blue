@@ -369,8 +369,8 @@
   /* ---- Blank forms to serve ---------------------------------------------------------------------- */
   // Forms and information sheets the papers must be served or handed over with, blank (data/packet-extras.json;
   // owner's request, December 1, 2026): the packet's download, My Forms and the document list get each, after
-  // the forms FormStar fills and before Your Filing Checklist.pdf. A step with "if": { anyForms } only when the
-  // packet has one of those forms.
+  // the forms FormStar fills and before Your Filing Checklist.pdf. One with "if" only when its condition holds
+  // (anyForms: the packet has one of those forms; ticked: one of those answers is given).
   var extrasList = null;
   function extras() {
     if (!extrasList) {
@@ -379,7 +379,14 @@
           var mine = all[FOLDER] || [];
           if (!mine.some(function (x) { return x.if; })) return mine;
           var has = await packetHas();
-          return mine.filter(function (x) { return !x.if || (x.if.anyForms || []).some(function (c) { return has[c]; }); });
+          // "if": { "anyForms": [...] } - the packet has one of those forms; { "ticked": [...] } - one of those answers
+          // is given (December 8, 2026: NC-121 only when a child's name is changed). Both, when both are there.
+          return mine.filter(function (x) {
+            if (!x.if) return true;
+            if (x.if.ticked && !x.if.ticked.some(function (n) { return !!answerOf(n); })) return false;
+            if (x.if.anyForms && !x.if.anyForms.some(function (c) { return has[c]; })) return false;
+            return !!(x.if.ticked || x.if.anyForms);
+          });
         }, function () { return []; });
     }
     return extrasList;
