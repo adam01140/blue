@@ -139,6 +139,13 @@ html body.fs-interview .question-subtitle {
 }
 html body.fs-interview .question-container > br,
 html body.fs-interview .question-nav ~ br { display: none !important; }
+/* An answer the page worked out from a birth date, and why (js/interview.js, December 10, 2026) */
+html body.fs-interview .fs-derived-note {
+  max-width: 520px; margin: var(--fs-space-2) 0 0 !important; padding: 8px 12px !important; text-align: left !important;
+  border-left: 3px solid var(--fs-blue-500, #2563eb); background: var(--fs-blue-50, #eff6ff); border-radius: 6px;
+  color: var(--fs-text) !important; font-size: var(--fs-text-sm) !important; line-height: 1.5 !important;
+}
+html body.fs-interview .fs-derived-note[hidden] { display: none !important; }
 
 /* Text fields, dropdowns, dates and long answers */
 html body.fs-interview .text-input-container { display: block !important; width: 100% !important; max-width: 520px !important; margin: var(--fs-space-3) 0 0 !important; text-align: left !important; }
@@ -368,3 +375,96 @@ html body.fs-interview #pdfDevTools br { display: none; }
 
 /* Download my forms couldn't make the forms (js/my-documents.js, downloadForms). */
 html body.fs-interview .fs-docs-problem { margin: 8px 0 0; padding: 10px 12px; border: 1px solid #f1b5b5; border-radius: 10px; background: #fff5f5; color: #9b1c1c; font-size: 0.95rem; font-weight: 600; text-align: left; }
+
+/* Nothing a filer presses belongs on paper. Back and Next sit at the foot of
+   every section - and on a phone they are a sticky bar with its own background
+   and shadow - so printing an interview ended each section with gray bars.
+   They are hidden rather than stripped of their colour: a button nobody can
+   press is noise on paper either way. The rule lives here because every
+   interview already published carries its own copy of generate.css, and all of
+   them load this file. */
+@media print {
+  /* Nothing a filer presses, and nothing that only finds its way around the
+     site. Back and Next sit at the foot of every section - on a phone a sticky
+     bar with its own background and shadow - so a printed section used to end
+     in two grey bars. They are hidden rather than recoloured: a button nobody
+     can press is noise on paper either way. */
+  .question-nav,
+  .question-nav-btn,
+  html body.fs-interview .question-nav,
+  html body.fs-interview .question-nav-btn,
+  html body.fs-interview .fs-skip,
+  html body.fs-interview .fs-header,
+  html body.fs-interview .fs-footer,
+  html body.fs-interview .fs-menu-toggle,
+  html body.fs-interview .fs-quick-exit,
+  html body.fs-interview .fs-interview-back,
+  html body.fs-interview .fs-interview-head__nav,
+  html body.fs-interview .fs-progress,
+  html body.fs-interview .fs-progress__back { display: none !important; }
+
+  /* Paper is white, and ink is expensive. The page head is a navy band and the
+     site footer another - 741 x 1051 of it, very nearly a whole sheet of solid
+     navy at the end of every print. On paper the heading is worth keeping and
+     the colour is not. */
+  html,
+  html:has(> body.fs-interview),
+  html body.fs-interview,
+  html body.fs-interview main,
+  html body.fs-interview #questions,
+  html body.fs-interview .fs-interview-head,
+  html body.fs-interview .fs-card,
+  html body.fs-interview .section-form-card,
+  html body.fs-interview #box {
+    background: #fff !important;
+    background-image: none !important;
+    box-shadow: none !important;
+  }
+  html body.fs-interview,
+  html body.fs-interview .fs-interview-head,
+  html body.fs-interview .fs-interview-head h1,
+  html body.fs-interview .fs-interview-head p,
+  html body.fs-interview .fs-interview-head__code { color: #000 !important; }
+  html body.fs-interview .fs-interview-head { padding: 0 0 var(--fs-space-4) !important; }
+  /* On screen the white card is pulled up over the navy band (-96px, and -72px
+     on a phone). With the band gone there is nothing to pull it over, and the
+     pull put the card on top of the form's own title. */
+  html body.fs-interview .fs-card,
+  html body.fs-interview .section-form-card,
+  html body.fs-interview #box { border: 0 !important; margin-top: var(--fs-space-4) !important; }
+
+  /* A box to write an answer in. The browser drops a background colour when it
+     prints (print-color-adjust is "economy" by default), so a white box on a
+     coloured page prints as the page; these say what they are, and are drawn as
+     a line to write on rather than a filled block. */
+  html body.fs-interview #box input[type="text"],
+  html body.fs-interview #box input[type="email"],
+  html body.fs-interview #box input[type="tel"],
+  html body.fs-interview #box input[type="number"],
+  html body.fs-interview #box input[type="date"],
+  html body.fs-interview #box input:not([type]),
+  html body.fs-interview #box select,
+  html body.fs-interview #box textarea {
+    background: #fff !important;
+    color: #000 !important;
+    border: 1px solid #666 !important;
+    box-shadow: none !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  /* An empty box says nothing on paper; its label above it already does. */
+  html body.fs-interview #box input::placeholder,
+  html body.fs-interview #box textarea::placeholder { color: transparent !important; }
+
+  /* A question is read whole: never split over two sheets. */
+  html body.fs-interview #box > div,
+  html body.fs-interview .entry-container { break-inside: avoid; page-break-inside: avoid; }
+
+  /* On screen the page is at least one screen tall, which on paper is one sheet:
+     left as it was, a form two sheets long printed a third, blank. */
+  html:has(> body.fs-interview),
+  html body.fs-interview,
+  html body.fs-interview #questions,
+  html body.fs-interview #box { height: auto !important; min-height: 0 !important; }
+  html body.fs-interview #box { padding-bottom: 0 !important; }
+}

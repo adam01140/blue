@@ -43,7 +43,8 @@ function fakeDb() {
   stamp('small-claims', 'v1');
   // What the publish pipeline writes when a version passes every check (tools/flowchart-edits/test-record.js).
   const results = path.join(pub, 'test-results');
-  const passed = (folder, s) => { fs.mkdirSync(results, { recursive: true }); fs.writeFileSync(path.join(results, folder + '.json'), JSON.stringify({ folder, stamp: s, passedAt: '2026-12-09T12:00:00.000Z', checks: [{ name: 'nav' }, { name: 'pages' }] })); };
+  // A pass counts only with the saved real-life scenarios among its checks (December 10, 2026); pagesOnly writes one without.
+  const passed = (folder, s, pagesOnly) => { fs.mkdirSync(results, { recursive: true }); fs.writeFileSync(path.join(results, folder + '.json'), JSON.stringify({ folder, stamp: s, passedAt: '2026-12-09T12:00:00.000Z', checks: [{ name: 'nav' }, { name: 'pages' }].concat(pagesOnly ? [] : [{ name: 'scenarios' }]) })); };
   passed('fee-waiver', 'v1');
   const db = fakeDb();
   const people = { adam: 'adam@example.test', rob: 'rob@example.test', rich: 'rich@example.test', eve: 'eve@example.test' };
@@ -82,11 +83,25 @@ function fakeDb() {
   check('an approver sees every published form, none approved by a person yet', g.status === 200 && g.body.me.name === 'Rob' && g.body.forms['fee-waiver'].count === 1 && Object.keys(g.body.forms).length === 2, JSON.stringify(g.body).slice(0, 200));
   const fw = g.body.forms['fee-waiver'];
   check('every chain has four steps: the Test Suite first, then Adam, Rob and Rich', fw.steps.map((x) => x.name).join() === 'Test Suite,Adam,Rob,Rich' && fw.steps[0].auto === true, JSON.stringify(fw.steps));
-  check('a form whose version passed every check has the Test Suite\'s approval, with when and how many checks', fw.steps[0].approved && fw.steps[0].at === '2026-12-09T12:00:00.000Z' && fw.steps[0].checks === 2, JSON.stringify(fw.steps[0]));
+  check('a form whose version passed every check has the Test Suite\'s approval, with when and how many checks', fw.steps[0].approved && fw.steps[0].at === '2026-12-09T12:00:00.000Z' && fw.steps[0].checks === 3, JSON.stringify(fw.steps[0]));
   const sc = g.body.forms['small-claims'];
   check('a form with no test pass has none, and nothing after it counts', !sc.steps[0].approved && !sc.steps[0].earlierVersion && sc.count === 0, JSON.stringify(sc.steps[0]));
   const scEarly = await call('adam', { folder: 'small-claims', action: 'approve' });
   check('Adam can\'t approve a form before it passes the test suite', scEarly.status === 409 && /pass the test suite/.test(scEarly.body.error), JSON.stringify(scEarly.body));
+  // Pages that pass every check but with no saved scenarios: not passed, and Adam waits (December 10, 2026: ADOPT-203).
+  passed('small-claims', 'v1', true);
+  const po = (await call('adam')).body.forms['small-claims'];
+  check('pages that pass without saved scenarios don\'t pass the Test Suite', po && !po.steps[0].approved && po.steps[0].pagesOnly === true && po.count === 0, JSON.stringify(po && po.steps[0]));
+  const poEarly = await call('adam', { folder: 'small-claims', action: 'approve' });
+  check('and Adam can\'t approve it: its papers haven\'t been checked with scenarios', poEarly.status === 409 && /saved real-life scenarios/.test(poEarly.body.error), JSON.stringify(poEarly.body));
+  fs.rmSync(path.join(results, 'small-claims.json'));
+  // A pass written before a check was added (test-results/_suite.json lists every check today): it no longer counts.
+  fs.writeFileSync(path.join(results, '_suite.json'), JSON.stringify({ always: ['nav', 'pages', 'content'] }));
+  const oc = (await call('adam')).body.forms['fee-waiver'];
+  check('a pass from before a check was added doesn\'t count', oc && !oc.steps[0].approved && oc.steps[0].olderChecks === true && oc.count === 0, JSON.stringify(oc && oc.steps[0]));
+  const ocEarly = await call('adam', { folder: 'fee-waiver', action: 'approve' });
+  check('and Adam waits until it passes the checks as they are now', ocEarly.status === 409 && /Checks were added since/.test(ocEarly.body.error), JSON.stringify(ocEarly.body));
+  fs.writeFileSync(path.join(results, '_suite.json'), JSON.stringify({ always: ['nav', 'pages'] }));
   const fake = await call('adam', { folder: 'small-claims', action: 'approve', who: 'testsuite' });
   check('nobody can give the Test Suite\'s approval by hand', fake.status === 409 && !(db.store.formApprovals || {})['small-claims'], JSON.stringify(fake.body));
   const early = await call('rob', { folder: 'fee-waiver', action: 'approve' });

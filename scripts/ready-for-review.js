@@ -45,13 +45,41 @@ async function approvalsFromFirestore() {
   }));
   const approvals = await approvalsFromFirestore();
   const ready = [];
-  const counts = { liveForms: 0, passedTestSuite: 0, notPassedYet: 0, adamAlreadyApproved: 0, readyForAdam: 0 };
+  const counts = { liveForms: 0, passedTestSuite: 0, notPassedYet: 0, pagesPassNoScenarios: 0, passedOlderChecks: 0, scenariosShort: 0, adamAlreadyApproved: 0, readyForAdam: 0 };
+  const pagesOnly = [];
+  const olderChecks = [];
+  const short = [];
+  // The scenario rule itself (tools/check-scenarios.js: at least 3, a common one, another path and a stop), read again
+  // here: on Dec 10 GC-310 passed the Test Suite with 2 scenarios and no stop, because the publish ran that check without
+  // --strict, and this list named it ready (December 11, 2026). Only where the tools are (the owner's Mac).
+  const scenarioRule = (() => { try { return require(path.join(ROOT, '..', 'tools', 'check-scenarios.js')).checkFolder; } catch (e) { return null; } })();
+  const suite = (() => { const x = readJson(path.join(ROOT, 'test-results', '_suite.json')); return x && Array.isArray(x.always) && x.always.length ? x.always : null; })();
   for (const folder of fs.readdirSync(path.join(PUB, 'Forms')).sort()) {
     const live = readJson(path.join(PUB, 'Forms', folder, 'live-site.json'));
     if (!live || !live.stamp) continue;
     counts.liveForms++;
     const t = readJson(path.join(ROOT, 'test-results', folder + '.json'));
     if (!t || t.stamp !== live.stamp) { counts.notPassedYet++; continue; }
+    // Passed only with its saved real-life scenarios among the checks (December 10, 2026; approvals.js view()).
+    if (!(t.checks || []).some((c) => c && c.name === 'scenarios')) {
+      counts.pagesPassNoScenarios++;
+      pagesOnly.push({ code: (byFolder[folder] || {}).code || null, folder });
+      continue;
+    }
+    // And every check the suite has today (test-results/_suite.json), as the approvals server requires.
+    if (suite && !suite.every((n) => (t.checks || []).some((c) => c && c.name === n))) {
+      counts.passedOlderChecks++;
+      olderChecks.push({ code: (byFolder[folder] || {}).code || null, folder, missing: suite.filter((n) => !(t.checks || []).some((c) => c && c.name === n)) });
+      continue;
+    }
+    if (scenarioRule) {
+      const r = scenarioRule(folder);
+      if (r.missing.length || r.wrong.length) {
+        counts.scenariosShort++;
+        short.push({ code: (byFolder[folder] || {}).code || null, folder, scenarios: r.count, missing: r.missing.concat(r.wrong) });
+        continue;
+      }
+    }
     counts.passedTestSuite++;
     const adam = approvals && approvals[folder] && approvals[folder].adam;
     if (adam && adam.stamp === live.stamp) { counts.adamAlreadyApproved++; continue; }
@@ -72,10 +100,13 @@ async function approvalsFromFirestore() {
   counts.readyForAdam = ready.length;
   const result = {
     generatedAt: new Date().toISOString(),
-    what: 'Published interviews whose live version passed the Test Suite (every publish check) and that Adam has not approved yet.',
+    what: 'Published interviews whose live version passed the Test Suite (every publish check, its saved real-life scenarios among them) and that Adam has not approved yet. pagesPassNoScenarios: forms whose pages pass every check but that have no saved scenarios yet, so nobody has checked their papers; they are not ready. passedOlderChecks: forms whose pass is from before a check was added; they are ready again once republished. scenariosShort: forms whose saved scenarios fall short of the rule (at least 3: a common one, another path and a stop); they are not ready.',
     adamApprovalsChecked: !!approvals,
     counts,
     readyForAdam: ready.sort((a, b) => String(a.code || a.title).localeCompare(String(b.code || b.title))),
+    pagesPassNoScenarios: pagesOnly.sort((a, b) => String(a.code || a.folder).localeCompare(String(b.code || b.folder))),
+    passedOlderChecks: olderChecks,
+    scenariosShort: short,
   };
   const text = JSON.stringify(result, null, 2) + '\n';
   if (out) { fs.writeFileSync(out, text); console.log(out + ': ' + ready.length + ' ready for Adam (' + JSON.stringify(counts) + ')'); }

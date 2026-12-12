@@ -2138,6 +2138,9 @@ document.addEventListener("DOMContentLoaded", function() {
 
           return answered;
         }
+        // The section page's own check (validateQuestion) goes by this one, so a press on a Next
+        // that isn't ready points at what holds it (December 8, 2026).
+        window.fwQuestionAnswered = isQuestionAnswered;
         function areSectionQuestionsAnswered() {
           const visibleIndices = getVisibleIndices();
           for (let i = 0; i < visibleIndices.length; i++) {
@@ -3256,7 +3259,7 @@ window.formId = 'SC-104 Proof of Service';
 var questionSlugMap = {"1":"which_county_is_the_court_in","2":"what_is_the_court_s_street_address","3":"when_is_the_hearing","4":"what_is_the_case_number","5":"what_is_the_case_name","6":"which_papers_did_you_serve","7":"which_order_for_examination_did_you_serve","8":"what_other_papers_did_you_serve","9":"did_you_serve_a_person_or_a_business_or_public_entity","10":"what_is_the_full_name_of_the_person_you_served","11":"what_is_the_name_of_the_business_or_public_entity","12":"who_did_you_serve_for_the_business_or_entity","13":"how_did_you_serve_the_papers","14":"when_did_you_give_them_the_papers","15":"who_did_you_leave_the_papers_with","16":"at_what_address_did_you_give_them_the_papers","17":"when_did_you_leave_the_papers_with_that_adult","18":"at_what_address_did_you_leave_the_papers","19":"what_is_the_name_of_the_adult_you_gave_the_papers_to_or_what_do_they_look_like","20":"when_and_where_did_you_mail_the_copies","21":"where_did_you_leave_the_envelope_to_be_mailed","22":"what_is_your_full_name","23":"what_is_your_phone_number","24":"what_is_your_address","25":"how_much_did_you_charge_to_serve_the_papers","26":"are_you_a_registered_process_server","27":"in_which_county_are_you_registered_as_a_process_server","28":"what_is_your_registration_number","29":"what_is_the_name_of_the_person_who_mailed_the_envelope","30":"what_is_their_address","31":"where_did_they_leave_the_envelope_to_be_mailed","32":"when_and_where_did_they_mail_it","40":"is_the_person_who_served_the_papers_18_or_older_and_not_a_plaintiff_or_defendant_in_this_case"};
 var questionNameIds = {"1":"court_name","2":"court_location","3":"proof_hearing","4":"proof_case_number","5":"proof_case_name","6":"which_papers_did_you_serve","7":"proof_exam_order_form","8":"proof_served_other_specify","9":"proof_served_kind","10":"proof_served_person_name","11":"proof_served_business_name","12":"proof_served_agent_both","13":"proof_service_kind","14":"proof_personal_when","15":"proof_substituted_adult_kind","16":"proof_personal_address","17":"proof_substituted_when","18":"proof_substituted_address","19":"proof_substituted_adult_description","20":"proof_mailed","21":"proof_mailed_how","22":"proof_server_name","23":"proof_server_phone","24":"proof_server_address","25":"proof_server_fee","26":"proof_registered","27":"proof_server_registration_county","28":"proof_server_registration_number","29":"proof_mailer_name","30":"proof_mailer_address","31":"proof_mailer_how","32":"proof_mailer_when","40":"proof_server_ok"};
 window.__FORM_LOGIC__ = {"1":{"type":"dropdown","nameId":"court_name","logic":[],"alwaysVisibleStacked":false,"options":["Alameda","Alpine","Amador","Butte","Calaveras","Colusa","Contra Costa","Del Norte","El Dorado","Fresno","Glenn","Humboldt","Imperial","Inyo","Kern","Kings","Lake","Lassen","Los Angeles","Madera","Marin","Mariposa","Mendocino","Merced","Modoc","Mono","Monterey","Napa","Nevada","Orange","Placer","Plumas","Riverside","Sacramento","San Benito","San Bernardino","San Diego","San Francisco","San Joaquin","San Luis Obispo","San Mateo","Santa Barbara","Santa Clara","Santa Cruz","Shasta","Sierra","Siskiyou","Solano","Sonoma","Stanislaus","Sutter","Tehama","Trinity","Tulare","Tuolumne","Ventura","Yolo","Yuba"]},"2":{"type":"multipleTextboxes","nameId":"court_location","logic":[{"q":"1","a":"Alameda","t":"dropdown"},{"q":"1","a":"Alpine","t":"dropdown"},{"q":"1","a":"Amador","t":"dropdown"},{"q":"1","a":"Butte","t":"dropdown"},{"q":"1","a":"Calaveras","t":"dropdown"},{"q":"1","a":"Colusa","t":"dropdown"},{"q":"1","a":"Contra Costa","t":"dropdown"},{"q":"1","a":"Del Norte","t":"dropdown"},{"q":"1","a":"El Dorado","t":"dropdown"},{"q":"1","a":"Fresno","t":"dropdown"},{"q":"1","a":"Glenn","t":"dropdown"},{"q":"1","a":"Humboldt","t":"dropdown"},{"q":"1","a":"Imperial","t":"dropdown"},{"q":"1","a":"Inyo","t":"dropdown"},{"q":"1","a":"Kern","t":"dropdown"},{"q":"1","a":"Kings","t":"dropdown"},{"q":"1","a":"Lake","t":"dropdown"},{"q":"1","a":"Lassen","t":"dropdown"},{"q":"1","a":"Los Angeles","t":"dropdown"},{"q":"1","a":"Madera","t":"dropdown"},{"q":"1","a":"Marin","t":"dropdown"},{"q":"1","a":"Mariposa","t":"dropdown"},{"q":"1","a":"Mendocino","t":"dropdown"},{"q":"1","a":"Merced","t":"dropdown"},{"q":"1","a":"Modoc","t":"dropdown"},{"q":"1","a":"Mono","t":"dropdown"},{"q":"1","a":"Monterey","t":"dropdown"},{"q":"1","a":"Napa","t":"dropdown"},{"q":"1","a":"Nevada","t":"dropdown"},{"q":"1","a":"Orange","t":"dropdown"},{"q":"1","a":"Placer","t":"dropdown"},{"q":"1","a":"Plumas","t":"dropdown"},{"q":"1","a":"Riverside","t":"dropdown"},{"q":"1","a":"Sacramento","t":"dropdown"},{"q":"1","a":"San Benito","t":"dropdown"},{"q":"1","a":"San Bernardino","t":"dropdown"},{"q":"1","a":"San Diego","t":"dropdown"},{"q":"1","a":"San Francisco","t":"dropdown"},{"q":"1","a":"San Joaquin","t":"dropdown"},{"q":"1","a":"San Luis Obispo","t":"dropdown"},{"q":"1","a":"San Mateo","t":"dropdown"},{"q":"1","a":"Santa Barbara","t":"dropdown"},{"q":"1","a":"Santa Clara","t":"dropdown"},{"q":"1","a":"Santa Cruz","t":"dropdown"},{"q":"1","a":"Shasta","t":"dropdown"},{"q":"1","a":"Sierra","t":"dropdown"},{"q":"1","a":"Siskiyou","t":"dropdown"},{"q":"1","a":"Solano","t":"dropdown"},{"q":"1","a":"Sonoma","t":"dropdown"},{"q":"1","a":"Stanislaus","t":"dropdown"},{"q":"1","a":"Sutter","t":"dropdown"},{"q":"1","a":"Tehama","t":"dropdown"},{"q":"1","a":"Trinity","t":"dropdown"},{"q":"1","a":"Tulare","t":"dropdown"},{"q":"1","a":"Tuolumne","t":"dropdown"},{"q":"1","a":"Ventura","t":"dropdown"},{"q":"1","a":"Yolo","t":"dropdown"},{"q":"1","a":"Yuba","t":"dropdown"}],"alwaysVisibleStacked":true,"options":[]},"3":{"type":"multipleTextboxes","nameId":"proof_hearing","logic":[{"q":"2","a":"Any Text","t":"multipleTextboxes"}],"alwaysVisibleStacked":true,"options":[]},"4":{"type":"text","nameId":"proof_case_number","logic":[{"q":"2","a":"Any Text","t":"multipleTextboxes"}],"alwaysVisibleStacked":true,"options":[]},"5":{"type":"text","nameId":"proof_case_name","logic":[{"q":"4","a":"Any Text","t":"text"}],"alwaysVisibleStacked":true,"options":[]},"6":{"type":"checkbox","nameId":"which_papers_did_you_serve","logic":[{"q":"5","a":"Any Text","t":"text"}],"alwaysVisibleStacked":true,"options":["SC-100, Plaintiff's Claim and ORDER to Go to Small Claims Court","SC-120, Defendant's Claim and ORDER to Go to Small Claims Court","An order for examination (to appear in court about assets)","Other papers"]},"7":{"type":"dropdown","nameId":"proof_exam_order_form","logic":[{"q":"6","a":"An order for examination (to appear in court about assets)","t":"checkbox"}],"alwaysVisibleStacked":false,"options":["SC-134, Application and Order to Produce Statement of Assets and to Appear for Examination","AT-138/EJ-125, Application and Order for Appearance and Examination"]},"8":{"type":"bigParagraph","nameId":"proof_served_other_specify","logic":[{"q":"6","a":"Other papers","t":"checkbox"}],"alwaysVisibleStacked":false,"options":[]},"9":{"type":"dropdown","nameId":"proof_served_kind","logic":[{"q":"6","a":"SC-100, Plaintiff's Claim and ORDER to Go to Small Claims Court","t":"checkbox"},{"q":"6","a":"SC-120, Defendant's Claim and ORDER to Go to Small Claims Court","t":"checkbox"},{"q":"7","a":"SC-134, Application and Order to Produce Statement of Assets and to Appear for Examination","t":"dropdown"},{"q":"7","a":"AT-138/EJ-125, Application and Order for Appearance and Examination","t":"dropdown"},{"q":"8","a":"Any Text","t":"bigParagraph"}],"alwaysVisibleStacked":false,"options":["A person","A business or public entity"]},"10":{"type":"text","nameId":"proof_served_person_name","logic":[{"q":"9","a":"A person","t":"dropdown"}],"alwaysVisibleStacked":false,"options":[]},"11":{"type":"text","nameId":"proof_served_business_name","logic":[{"q":"9","a":"A business or public entity","t":"dropdown"}],"alwaysVisibleStacked":false,"options":[]},"12":{"type":"multipleTextboxes","nameId":"proof_served_agent_both","logic":[{"q":"11","a":"Any Text","t":"text"}],"alwaysVisibleStacked":false,"options":[]},"13":{"type":"dropdown","nameId":"proof_service_kind","logic":[{"q":"10","a":"Any Text","t":"text"},{"q":"11","a":"Any Text","t":"text"}],"alwaysVisibleStacked":false,"options":["I gave them to the person I was serving myself (personal service)","I left them with another adult and mailed copies (substituted service)"]},"14":{"type":"multipleTextboxes","nameId":"proof_personal_when","logic":[{"q":"13","a":"I gave them to the person I was serving myself (personal service)","t":"dropdown"}],"alwaysVisibleStacked":false,"options":[]},"15":{"type":"dropdown","nameId":"proof_substituted_adult_kind","logic":[{"q":"13","a":"I left them with another adult and mailed copies (substituted service)","t":"dropdown"}],"alwaysVisibleStacked":false,"options":["A competent adult (at least 18) at the home of, and living with, the person I was serving","An adult who seemed to be in charge where the person I was serving usually works","An adult who seemed to be in charge where the person I was serving usually gets mail (not a U.S. Post Office box), because there is no known physical address for them"]},"16":{"type":"multipleTextboxes","nameId":"proof_personal_address","logic":[{"q":"13","a":"I gave them to the person I was serving myself (personal service)","t":"dropdown"}],"alwaysVisibleStacked":false,"options":[]},"17":{"type":"multipleTextboxes","nameId":"proof_substituted_when","logic":[{"q":"15","a":"A competent adult (at least 18) at the home of, and living with, the person I was serving","t":"dropdown"},{"q":"15","a":"An adult who seemed to be in charge where the person I was serving usually works","t":"dropdown"},{"q":"15","a":"An adult who seemed to be in charge where the person I was serving usually gets mail (not a U.S. Post Office box), because there is no known physical address for them","t":"dropdown"}],"alwaysVisibleStacked":false,"options":[]},"18":{"type":"multipleTextboxes","nameId":"proof_substituted_address","logic":[{"q":"15","a":"A competent adult (at least 18) at the home of, and living with, the person I was serving","t":"dropdown"},{"q":"15","a":"An adult who seemed to be in charge where the person I was serving usually works","t":"dropdown"},{"q":"15","a":"An adult who seemed to be in charge where the person I was serving usually gets mail (not a U.S. Post Office box), because there is no known physical address for them","t":"dropdown"}],"alwaysVisibleStacked":false,"options":[]},"19":{"type":"bigParagraph","nameId":"proof_substituted_adult_description","logic":[{"q":"15","a":"A competent adult (at least 18) at the home of, and living with, the person I was serving","t":"dropdown"},{"q":"15","a":"An adult who seemed to be in charge where the person I was serving usually works","t":"dropdown"},{"q":"15","a":"An adult who seemed to be in charge where the person I was serving usually gets mail (not a U.S. Post Office box), because there is no known physical address for them","t":"dropdown"}],"alwaysVisibleStacked":false,"options":[]},"20":{"type":"multipleTextboxes","nameId":"proof_mailed","logic":[{"q":"19","a":"Any Text","t":"bigParagraph"}],"alwaysVisibleStacked":false,"options":[]},"21":{"type":"dropdown","nameId":"proof_mailed_how","logic":[{"q":"19","a":"Any Text","t":"bigParagraph"}],"alwaysVisibleStacked":false,"options":["At a U.S. Postal Service mail drop","At an office or business mail drop where I know the mail is picked up every day and deposited with the U.S. Postal Service","With someone else I asked to mail the documents"]},"22":{"type":"text","nameId":"proof_server_name","logic":[{"q":"40","a":"Yes","t":"dropdown"}],"alwaysVisibleStacked":false,"options":[]},"23":{"type":"phone","nameId":"proof_server_phone","logic":[{"q":"22","a":"Any Text","t":"text"}],"alwaysVisibleStacked":false,"options":[]},"24":{"type":"multipleTextboxes","nameId":"proof_server_address","logic":[{"q":"23","a":"Any Text","t":"phone"}],"alwaysVisibleStacked":false,"options":[]},"25":{"type":"money","nameId":"proof_server_fee","logic":[{"q":"23","a":"Any Text","t":"phone"}],"alwaysVisibleStacked":false,"options":[]},"26":{"type":"dropdown","nameId":"proof_registered","logic":[{"q":"23","a":"Any Text","t":"phone"}],"alwaysVisibleStacked":false,"options":["Yes","No"]},"27":{"type":"text","nameId":"proof_server_registration_county","logic":[{"q":"26","a":"Yes","t":"dropdown"}],"alwaysVisibleStacked":false,"options":[]},"28":{"type":"text","nameId":"proof_server_registration_number","logic":[{"q":"27","a":"Any Text","t":"text"}],"alwaysVisibleStacked":false,"options":[]},"29":{"type":"text","nameId":"proof_mailer_name","logic":[],"alwaysVisibleStacked":false,"options":[]},"30":{"type":"text","nameId":"proof_mailer_address","logic":[{"q":"29","a":"Any Text","t":"text"}],"alwaysVisibleStacked":true,"options":[]},"31":{"type":"dropdown","nameId":"proof_mailer_how","logic":[{"q":"30","a":"Any Text","t":"text"}],"alwaysVisibleStacked":true,"options":["At a U.S. Postal Service mail drop","At an office or business mail drop where they know the mail is picked up every day and deposited with the U.S. Postal Service"]},"32":{"type":"multipleTextboxes","nameId":"proof_mailer_when","logic":[{"q":"31","a":"At a U.S. Postal Service mail drop","t":"dropdown"},{"q":"31","a":"At an office or business mail drop where they know the mail is picked up every day and deposited with the U.S. Postal Service","t":"dropdown"}],"alwaysVisibleStacked":true,"options":[]},"40":{"type":"dropdown","nameId":"proof_server_ok","logic":[{"q":"13","a":"I gave them to the person I was serving myself (personal service)","t":"dropdown"},{"q":"21","a":"At a U.S. Postal Service mail drop","t":"dropdown"},{"q":"21","a":"At an office or business mail drop where I know the mail is picked up every day and deposited with the U.S. Postal Service","t":"dropdown"},{"q":"21","a":"With someone else I asked to mail the documents","t":"dropdown"}],"alwaysVisibleStacked":false,"options":["Yes","No"]}};
-window.__BAKED_FILLS__ = {"maximum":{"values":{"court_name":"Yuba","court_name_yuba":true,"court_name_dropdown":"Yuba","court_street":"court_street","court_city":"court_city","court_state":"California","court_state_california":true,"court_state_hidden":"California","court_state_short":"CA","court_zip_code":"90210","proof_hearing_date":"2024-06-15","proof_hearing_time":"~g_time[end]","proof_hearing_department":"~rtment","proof_case_number":"proof_case_number Maria Elena[end]","proof_case_name":"proof_case_name Maria Elena Rodriguez-Va[end]","proof_documents_sc_100_plaintiff_s_claim_and_order_to_go_to_small_claims_court":true,"proof_documents_sc_120_defendant_s_claim_and_order_to_go_to_small_claims_court":true,"proof_documents_an_order_for_examination_to_appear_in_court_about_assets":true,"proof_documents_other_papers":true,"proof_exam_order_form":"AT-138/EJ-125, Application and Order for Appearance and Examination","proof_exam_order_form_dropdown":"AT-138/EJ-125, Application and Order for Appearance and Examination","proof_served_other_specify":"Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angele[end]","proof_served_kind":"A business or public entity","proof_served_kind_dropdown":"A business or public entity","proof_served_business_name":"proof_served_business_name Maria Elenax[end]","proof_served_agent_name":"Test User","proof_served_agent_job_title":"Test Value","proof_service_kind":"I gave them to the person I was serving myself (personal service)","proof_service_kind_dropdown":"I gave them to the person I was serving myself (personal service)","proof_personal_date":"2024-06-15","proof_personal_time":"~l_time","proof_personal_ampm":"p.m.","proof_personal_ampm_p_m":true,"proof_personal_street":"proof_personal_street Maria Elena Rodriguez-Vasquez 1847 North W[end]","proof_personal_city":"proof_personal_city Maria Elena Rodriguez[end]","proof_personal_state":"Wyoming","proof_personal_state_wyoming":true,"proof_personal_state_hidden":"Wyoming","proof_personal_state_short":"WY","proof_personal_zip":"90210","proof_server_ok":"Yes","proof_server_ok_dropdown":"Yes","proof_server_name":"proof_server_name Maria Elena Rodriguez-Vasquez 1847 N[end]","proof_server_phone":"(555) 555-5555","proof_server_street":"proof_server_street Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue L[end]","proof_server_city":"proof_server_city Maria Elena Rodriguez-Vasquez[end]","proof_server_state":"Wyoming","proof_server_state_wyoming":true,"proof_server_state_hidden":"Wyoming","proof_server_state_short":"WY","proof_server_zip":"90210","proof_server_fee":"100","proof_registered":"Yes","proof_registered_dropdown":"Yes","proof_server_registration_county":"~rver_registration_county[end]","proof_server_registration_number":"~egistration_number[end]","proof_of_service_small_claims__default_checkbox":true,"__projectId":"p_sc104_proof_of_service","court_state_zip":"CA 90210","court_street_address":"court_street, court_city, CA 90210","user_county":"Los Angeles County","proof_personal_county":"Los Angeles County","proof_server_county":"Los Angeles County","court_name_and_street_address":"Yuba, court_street, court_city, CA 90210","proof_served_agent":"Test User, Test Value","proof_signature_name":"proof_server_name Maria Elena Rodriguez-Vasquez 1847 N[end]","proof_served_sc100":true,"proof_served_sc120":true,"proof_served_exam_order":true,"proof_served_other":true,"proof_served_at138":true,"proof_served_kind_business":true,"proof_personal_service":true,"proof_registered_yes":true,"proof_server_ok_yes":true,"user_firstname":"user_firstname","user_lastname":"user_lastname","user_email":"test@example.com","user_phone":"(555) 555-5555","user_street":"user_street","user_city":"user_city","user_state":"Test Value","user_zip":"90210"},"shown":["question-container-1","question-container-2","question-container-3","question-container-4","question-container-5","question-container-6","question-container-7","question-container-8","question-container-9","question-container-11","question-container-12","question-container-13","question-container-14","question-container-16","question-container-40","question-container-22","question-container-23","question-container-24","question-container-25","question-container-26","question-container-27","question-container-28","question-container-29","question-container-30","question-container-31","question-container-32"],"markers":true,"logic":"11445:naj54x"},"minimum":{"values":{"court_name":"Del Norte","court_name_del_norte":true,"court_name_dropdown":"Del Norte","court_street":"court_street","court_city":"court_city","court_state":"California","court_state_california":true,"court_state_hidden":"California","court_state_short":"CA","court_zip_code":"90210","proof_hearing_date":"2024-06-15","proof_hearing_time":"proof_hearing_time","proof_hearing_department":"proof_hearing_department","proof_case_number":"proof_case_number","proof_case_name":"proof_case_name","proof_documents_sc_100_plaintiff_s_claim_and_order_to_go_to_small_claims_court":true,"proof_served_kind":"A business or public entity","proof_served_kind_dropdown":"A business or public entity","proof_served_business_name":"proof_served_business_name","proof_served_agent_name":"Test User","proof_served_agent_job_title":"Test Value","proof_service_kind":"I left them with another adult and mailed copies (substituted service)","proof_service_kind_dropdown":"I left them with another adult and mailed copies (substituted service)","proof_substituted_adult_kind":"An adult who seemed to be in charge where the person I was serving usually gets mail (not a U.S. Post Office box), because there is no known physical address for them","proof_substituted_adult_kind_dropdown":"An adult who seemed to be in charge where the person I was serving usually gets mail (not a U.S. Post Office box), because there is no known physical address for them","proof_substituted_date":"2024-06-15","proof_substituted_time":"proof_substituted_time","proof_substituted_ampm":"a.m.","proof_substituted_ampm_a_m":true,"proof_substituted_street":"proof_substituted_street","proof_substituted_city":"proof_substituted_city","proof_substituted_state":"Illinois","proof_substituted_state_illinois":true,"proof_substituted_state_hidden":"Illinois","proof_substituted_state_short":"IL","proof_substituted_zip":"90210","proof_substituted_adult_description":"proof_substituted_adult_description","proof_mailed_date":"2024-06-15","proof_mailed_from_city":"proof_mailed_from_city","proof_mailed_from_state":"Illinois","proof_mailed_from_state_illinois":true,"proof_mailed_from_state_hidden":"Illinois","proof_mailed_from_state_short":"IL","proof_mailed_how":"At an office or business mail drop where I know the mail is picked up every day and deposited with the U.S. Postal Service","proof_mailed_how_dropdown":"At an office or business mail drop where I know the mail is picked up every day and deposited with the U.S. Postal Service","proof_server_ok":"Yes","proof_server_ok_dropdown":"Yes","proof_server_name":"proof_server_name","proof_server_phone":"(555) 555-5555","proof_server_street":"proof_server_street","proof_server_city":"proof_server_city","proof_server_state":"Illinois","proof_server_state_illinois":true,"proof_server_state_hidden":"Illinois","proof_server_state_short":"IL","proof_server_zip":"90210","proof_server_fee":"100","proof_registered":"No","proof_registered_dropdown":"No","__projectId":"p_sc104_proof_of_service","court_state_zip":"CA 90210","court_street_address":"court_street, court_city, CA 90210","proof_mailed_business_street":"proof_substituted_street","proof_mailed_business_city":"proof_substituted_city","proof_mailed_business_state":"IL","proof_mailed_business_zip":"90210","user_county":"Los Angeles County","proof_substituted_county":"Los Angeles County","proof_server_county":"Los Angeles County","court_name_and_street_address":"Del Norte, court_street, court_city, CA 90210","proof_served_agent":"Test User, Test Value","proof_mailed_from":"proof_mailed_from_city, IL","proof_signature_name":"proof_server_name","proof_served_sc100":true,"proof_served_kind_business":true,"proof_substituted_service":true,"proof_substituted_mail":true,"proof_mailed_office_drop":true,"proof_registered_no":true,"proof_server_ok_yes":true,"user_firstname":"user_firstname","user_lastname":"user_lastname","user_email":"test@example.com","user_phone":"(555) 555-5555","user_street":"user_street","user_city":"user_city","user_state":"Test Value","user_zip":"90210"},"shown":["question-container-1","question-container-2","question-container-3","question-container-4","question-container-5","question-container-6","question-container-9","question-container-11","question-container-12","question-container-13","question-container-15","question-container-17","question-container-18","question-container-19","question-container-20","question-container-21","question-container-40","question-container-22","question-container-23","question-container-24","question-container-25","question-container-26","question-container-29","question-container-30","question-container-31","question-container-32"],"markers":true,"logic":"11445:naj54x"},"bakedAt":"2026-12-08T21:29:15.725Z"};
+window.__BAKED_FILLS__ = {"maximum":{"values":{"court_name":"Yuba","court_name_yuba":true,"court_name_dropdown":"Yuba","court_street":"court_street","court_city":"court_city","court_state":"California","court_state_california":true,"court_state_hidden":"California","court_state_short":"CA","court_zip_code":"90210","proof_hearing_date":"2024-06-15","proof_hearing_time":"~g_time[end]","proof_hearing_department":"~rtment","proof_case_number":"proof_case_number Maria Elena[end]","proof_case_name":"proof_case_name Maria Elena Rodriguez-Va[end]","proof_documents_sc_100_plaintiff_s_claim_and_order_to_go_to_small_claims_court":true,"proof_documents_sc_120_defendant_s_claim_and_order_to_go_to_small_claims_court":true,"proof_documents_an_order_for_examination_to_appear_in_court_about_assets":true,"proof_documents_other_papers":true,"proof_exam_order_form":"AT-138/EJ-125, Application and Order for Appearance and Examination","proof_exam_order_form_dropdown":"AT-138/EJ-125, Application and Order for Appearance and Examination","proof_served_other_specify":"Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angele[end]","proof_served_kind":"A business or public entity","proof_served_kind_dropdown":"A business or public entity","proof_served_business_name":"proof_served_business_name Maria Elenax[end]","proof_served_agent_name":"Test User","proof_served_agent_job_title":"Test Value","proof_service_kind":"I gave them to the person I was serving myself (personal service)","proof_service_kind_dropdown":"I gave them to the person I was serving myself (personal service)","proof_personal_date":"2024-06-15","proof_personal_time":"~l_time","proof_personal_ampm":"p.m.","proof_personal_ampm_p_m":true,"proof_personal_street":"proof_personal_street Maria Elena Rodriguez-Vasquez 1847 North W[end]","proof_personal_city":"proof_personal_city Maria Elena Rodriguez[end]","proof_personal_state":"Wyoming","proof_personal_state_wyoming":true,"proof_personal_state_hidden":"Wyoming","proof_personal_state_short":"WY","proof_personal_zip":"90210","proof_server_ok":"Yes","proof_server_ok_dropdown":"Yes","proof_server_name":"proof_server_name Maria Elena Rodriguez-Vasquez 1847 N[end]","proof_server_phone":"(555) 555-5555","proof_server_street":"proof_server_street Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue L[end]","proof_server_city":"proof_server_city Maria Elena Rodriguez-Vasquez[end]","proof_server_state":"Wyoming","proof_server_state_wyoming":true,"proof_server_state_hidden":"Wyoming","proof_server_state_short":"WY","proof_server_zip":"90210","proof_server_fee":"100","proof_registered":"Yes","proof_registered_dropdown":"Yes","proof_server_registration_county":"~rver_registration_county[end]","proof_server_registration_number":"~egistration_number[end]","proof_of_service_small_claims__default_checkbox":true,"__projectId":"p_sc104_proof_of_service","court_state_zip":"CA 90210","court_street_address":"court_street, court_city, CA 90210","user_county":"Los Angeles County","proof_personal_county":"Los Angeles County","proof_server_county":"Los Angeles County","court_name_and_street_address":"Yuba, court_street, court_city, CA 90210","proof_served_agent":"Test User, Test Value","proof_signature_name":"proof_server_name Maria Elena Rodriguez-Vasquez 1847 N[end]","proof_served_sc100":true,"proof_served_sc120":true,"proof_served_exam_order":true,"proof_served_other":true,"proof_served_at138":true,"proof_served_kind_business":true,"proof_personal_service":true,"proof_registered_yes":true,"proof_server_ok_yes":true,"user_firstname":"user_firstname","user_lastname":"user_lastname","user_email":"test@example.com","user_phone":"(555) 555-5555","user_street":"user_street","user_city":"user_city","user_state":"Test Value","user_zip":"90210"},"shown":["question-container-1","question-container-2","question-container-3","question-container-4","question-container-5","question-container-6","question-container-7","question-container-8","question-container-9","question-container-11","question-container-12","question-container-13","question-container-14","question-container-16","question-container-40","question-container-22","question-container-23","question-container-24","question-container-25","question-container-26","question-container-27","question-container-28","question-container-29","question-container-30","question-container-31","question-container-32"],"markers":true,"logic":"11445:naj54x"},"minimum":{"values":{"court_name":"Del Norte","court_name_del_norte":true,"court_name_dropdown":"Del Norte","court_street":"court_street","court_city":"court_city","court_state":"California","court_state_california":true,"court_state_hidden":"California","court_state_short":"CA","court_zip_code":"90210","proof_hearing_date":"2024-06-15","proof_hearing_time":"proof_hearing_time","proof_hearing_department":"proof_hearing_department","proof_case_number":"proof_case_number","proof_case_name":"proof_case_name","proof_documents_sc_100_plaintiff_s_claim_and_order_to_go_to_small_claims_court":true,"proof_served_kind":"A business or public entity","proof_served_kind_dropdown":"A business or public entity","proof_served_business_name":"proof_served_business_name","proof_served_agent_name":"Test User","proof_served_agent_job_title":"Test Value","proof_service_kind":"I left them with another adult and mailed copies (substituted service)","proof_service_kind_dropdown":"I left them with another adult and mailed copies (substituted service)","proof_substituted_adult_kind":"An adult who seemed to be in charge where the person I was serving usually gets mail (not a U.S. Post Office box), because there is no known physical address for them","proof_substituted_adult_kind_dropdown":"An adult who seemed to be in charge where the person I was serving usually gets mail (not a U.S. Post Office box), because there is no known physical address for them","proof_substituted_date":"2024-06-15","proof_substituted_time":"proof_substituted_time","proof_substituted_ampm":"a.m.","proof_substituted_ampm_a_m":true,"proof_substituted_street":"proof_substituted_street","proof_substituted_city":"proof_substituted_city","proof_substituted_state":"Illinois","proof_substituted_state_illinois":true,"proof_substituted_state_hidden":"Illinois","proof_substituted_state_short":"IL","proof_substituted_zip":"90210","proof_substituted_adult_description":"proof_substituted_adult_description","proof_mailed_date":"2024-06-15","proof_mailed_from_city":"proof_mailed_from_city","proof_mailed_from_state":"Illinois","proof_mailed_from_state_illinois":true,"proof_mailed_from_state_hidden":"Illinois","proof_mailed_from_state_short":"IL","proof_mailed_how":"At an office or business mail drop where I know the mail is picked up every day and deposited with the U.S. Postal Service","proof_mailed_how_dropdown":"At an office or business mail drop where I know the mail is picked up every day and deposited with the U.S. Postal Service","proof_server_ok":"Yes","proof_server_ok_dropdown":"Yes","proof_server_name":"proof_server_name","proof_server_phone":"(555) 555-5555","proof_server_street":"proof_server_street","proof_server_city":"proof_server_city","proof_server_state":"Illinois","proof_server_state_illinois":true,"proof_server_state_hidden":"Illinois","proof_server_state_short":"IL","proof_server_zip":"90210","proof_server_fee":"100","proof_registered":"No","proof_registered_dropdown":"No","__projectId":"p_sc104_proof_of_service","court_state_zip":"CA 90210","court_street_address":"court_street, court_city, CA 90210","proof_mailed_business_street":"proof_substituted_street","proof_mailed_business_city":"proof_substituted_city","proof_mailed_business_state":"IL","proof_mailed_business_zip":"90210","user_county":"Los Angeles County","proof_substituted_county":"Los Angeles County","proof_server_county":"Los Angeles County","court_name_and_street_address":"Del Norte, court_street, court_city, CA 90210","proof_served_agent":"Test User, Test Value","proof_mailed_from":"proof_mailed_from_city, IL","proof_signature_name":"proof_server_name","proof_served_sc100":true,"proof_served_kind_business":true,"proof_substituted_service":true,"proof_substituted_mail":true,"proof_mailed_office_drop":true,"proof_registered_no":true,"proof_server_ok_yes":true,"user_firstname":"user_firstname","user_lastname":"user_lastname","user_email":"test@example.com","user_phone":"(555) 555-5555","user_street":"user_street","user_city":"user_city","user_state":"Test Value","user_zip":"90210"},"shown":["question-container-1","question-container-2","question-container-3","question-container-4","question-container-5","question-container-6","question-container-9","question-container-11","question-container-12","question-container-13","question-container-15","question-container-17","question-container-18","question-container-19","question-container-20","question-container-21","question-container-40","question-container-22","question-container-23","question-container-24","question-container-25","question-container-26","question-container-29","question-container-30","question-container-31","question-container-32"],"markers":true,"logic":"11445:naj54x"},"bakedAt":"2026-12-11T01:35:52.237Z"};
 var linkedCheckboxes = [];
 var inverseCheckboxes = [];
 var checkboxRequiredMap = {"6":true};
@@ -4286,7 +4289,7 @@ window.pdfPreviewQuestions = [];
                 // Extract entry number from radio name to ensure consistency
                 // Radio name format: "radio_group_ENTRYNUMBER" for trigger sequences
                 let extractedEntryNumber = entryNumber;
-                const nameMatch = this.name.match(/radio_group_(d+)/);
+                const nameMatch = this.name.match(/^radio_group_(\d+)$/);
                 if (nameMatch) {
                   extractedEntryNumber = parseInt(nameMatch[1]);
                 } else {
@@ -5183,7 +5186,7 @@ window.pdfPreviewQuestions = [];
                 if (isRadio && element.type === 'radio') {
                   const radioGroupName = element.name;
                   // Extract entry number from radio group name to ensure we're listening to the right group
-                  const radioGroupEntryMatch = radioGroupName.match(/radio_group_(d+)/);
+                  const radioGroupEntryMatch = radioGroupName.match(/^radio_group_(\d+)$/);
                   const radioGroupEntryNumber = radioGroupEntryMatch ? parseInt(radioGroupEntryMatch[1]) : entryNumber;
                   // Only set up listeners if this radio group matches our entry number
                   if (radioGroupEntryNumber === entryNumber) {
@@ -5614,7 +5617,7 @@ function isFieldPartOfTriggerSequence(fieldName, fieldId) {
     // Hidden full-state input id (always different from the <select> id)
     const hiddenFullId = id + '_hidden';
     // Hidden short-state input id:
-    // transform "how_many_state_1" -> "how_many_state_short_1" (note the d)
+    // transform "how_many_state_1" -> "how_many_state_short_1" (note the \d)
     let shortId;
     if (id.includes('_') && /\d+$/.test(id)) {
       const match = id.match(/^(.+)_(\d+)$/);
@@ -5698,7 +5701,7 @@ function getCbPrefix (qId){
 function buildCheckboxName (questionId, rawNameId, labelText){
     let namePart = (rawNameId || '').trim();
     if (!namePart){
-        namePart = labelText.replace(/W+/g, '_').toLowerCase();
+        namePart = labelText.replace(/\W+/g, '_').toLowerCase();
     }
     // Return the name part directly without adding question prefix
     return namePart;
@@ -5724,7 +5727,7 @@ var hiddenLogicConfigs = [{"questionId":"6","questionNameId":"which_papers_did_y
 var linkedFields = [{"linkedFieldId":"court_name_and_street_address","fields":["court_name","court_street_address"],"join":", "},{"linkedFieldId":"proof_served_agent","fields":["proof_served_agent_name","proof_served_agent_job_title"],"join":", "},{"linkedFieldId":"proof_mailed_from","fields":["proof_mailed_from_city","proof_mailed_from_state"],"join":", "},{"linkedFieldId":"proof_signature_date","fields":["current_date"],"join":" "},{"linkedFieldId":"proof_signature_name","fields":["proof_server_name"],"join":" "},{"linkedFieldId":"proof_mailer_from","fields":["proof_mailer_from_city","proof_mailer_from_state"],"join":", "},{"linkedFieldId":"proof_mailer_signature_date","fields":["current_date"],"join":" "}];
 var alertRules = [{"id":"alertRule0","alertNodeId":"317","mode":"all","message":"An order to appear for an examination must be handed to the person themselves. It can't be left with someone else and mailed (forms SC-104 and SC-134). Serve it again in person, at least 30 days before the hearing.","conditions":[{"questionId":"7","op":"is","value":"SC-134, Application and Order to Produce Statement of Assets and to Appear for Examination"},{"questionId":"13","op":"is","value":"I left them with another adult and mailed copies (substituted service)"}]},{"id":"alertRule1","alertNodeId":"320","mode":"all","message":"An order to appear for an examination must be handed to the person themselves. It can't be left with someone else and mailed (form SC-104). Serve it again in person, before the deadline on the order.","conditions":[{"questionId":"7","op":"is","value":"AT-138/EJ-125, Application and Order for Appearance and Examination"},{"questionId":"13","op":"is","value":"I left them with another adult and mailed copies (substituted service)"}]},{"id":"alertRule2","alertNodeId":"323","mode":"all","message":"For the court to enforce an SC-134 order, a sheriff, marshal or registered process server must hand it to the debtor, at least 30 days before the hearing (form SC-134). A friend or relative can't serve it. A sheriff or marshal uses its own proof of service, so you won't need this form.","conditions":[{"questionId":"7","op":"is","value":"SC-134, Application and Order to Produce Statement of Assets and to Appear for Examination"},{"questionId":"26","op":"is","value":"No"}]}];
 var computedFields = [{"nameId":"court_state_zip","_why":"The court’s state and ZIP code, for the lines below.","joinFields":{"fields":["court_state_short","court_zip_code"],"separator":" "}},{"nameId":"court_street_address","_why":"The court’s whole address on one line, as the question used to take it.","joinFields":{"fields":["court_street","court_city","court_state_zip"],"separator":", "}},{"nameId":"proof_mailed_person_street","_why":"SC-104A item 2a: the envelope went to the person served at the address where the copies were left (SC-104 item 4b), printed only on the line for a person.","joinWhenTicked":{"when":"proof_served_kind_person","separator":", ","fields":["proof_substituted_street"]}},{"nameId":"proof_mailed_person_city","_why":"SC-104A item 2a: the envelope went to the person served at the address where the copies were left (SC-104 item 4b), printed only on the line for a person.","joinWhenTicked":{"when":"proof_served_kind_person","separator":", ","fields":["proof_substituted_city"]}},{"nameId":"proof_mailed_person_state","_why":"SC-104A item 2a: the envelope went to the person served at the address where the copies were left (SC-104 item 4b), printed only on the line for a person.","joinWhenTicked":{"when":"proof_served_kind_person","separator":", ","fields":["proof_substituted_state_short"]}},{"nameId":"proof_mailed_person_zip","_why":"SC-104A item 2a: the envelope went to the person served at the address where the copies were left (SC-104 item 4b), printed only on the line for a person.","joinWhenTicked":{"when":"proof_served_kind_person","separator":", ","fields":["proof_substituted_zip"]}},{"nameId":"proof_mailed_business_street","_why":"SC-104A item 2b: the envelope went to the business served at the address where the copies were left (SC-104 item 4b), printed only on the line for a business.","joinWhenTicked":{"when":"proof_served_kind_business","separator":", ","fields":["proof_substituted_street"]}},{"nameId":"proof_mailed_business_city","_why":"SC-104A item 2b: the envelope went to the business served at the address where the copies were left (SC-104 item 4b), printed only on the line for a business.","joinWhenTicked":{"when":"proof_served_kind_business","separator":", ","fields":["proof_substituted_city"]}},{"nameId":"proof_mailed_business_state","_why":"SC-104A item 2b: the envelope went to the business served at the address where the copies were left (SC-104 item 4b), printed only on the line for a business.","joinWhenTicked":{"when":"proof_served_kind_business","separator":", ","fields":["proof_substituted_state_short"]}},{"nameId":"proof_mailed_business_zip","_why":"SC-104A item 2b: the envelope went to the business served at the address where the copies were left (SC-104 item 4b), printed only on the line for a business.","joinWhenTicked":{"when":"proof_served_kind_business","separator":", ","fields":["proof_substituted_zip"]}}];
-window.fwSignedLater = {"EJ-100":{"before":"a notary","source":"EJ-100 (Rev. July 1, 2014), footnote **: \"A separate notary acknowledgment must be attached for each signature.\" The guide (data/guides/ej-100.json): \"Don't sign it yet. Take it to a notary and sign it there.\""},"DE-305":{"before":"a notary","source":"DE-305 page 2 carries the California certificate of acknowledgment the notary completes for each declarant."},"ADOPT-210":{"before":"the judge, at the adoption hearing","source":"ADOPT-210: \"most signatures on this form must be completed in front of a judge\" at the hearing (item 5 may be signed before it). The interview dates them the hearing day when it is known, never today."},"ADOPT-225":{"before":"a judge","source":"ADOPT-225: \"This form was completed in writing and recorded before me\" (the judge's certificate)."},"FS-RLT1":{"before":"a notary","source":"FS-RLT1 carries a notary's certificate of acknowledgment; FS-SIGN: \"Sign these in front of the notary: the trust, the Certification of Trust, and the General Assignment\"."},"FS-RLT2":{"before":"a notary","source":"FS-RLT2 carries a notary's certificate of acknowledgment (FS-SIGN)."},"FS-COT":{"before":"a notary","source":"FS-COT carries a notary's certificate of acknowledgment (FS-SIGN)."},"FS-COT2":{"before":"a notary","source":"FS-COT2 carries a notary's certificate of acknowledgment (FS-SIGN)."},"FS-GA":{"before":"a notary","source":"FS-GA carries a notary's certificate of acknowledgment (FS-SIGN)."},"FS-DEED":{"before":"a notary","source":"FS-DEED carries a notary's certificate of acknowledgment (FS-SIGN: deeds are signed at the notary)."},"FS-DEED2":{"before":"a notary","source":"FS-DEED2 carries a notary's certificate of acknowledgment."},"FS-DEED3":{"before":"a notary","source":"FS-DEED3 carries a notary's certificate of acknowledgment."},"FS-POA":{"before":"a notary","source":"FS-POA carries a notary's certificate of acknowledgment (FS-SIGN)."},"FS-POA2":{"before":"a notary","source":"FS-POA2 carries a notary's certificate of acknowledgment (FS-SIGN)."},"FS-POW":{"before":"two witnesses","source":"FS-POW item 5: \"I sign this will ... and declare to the witnesses who sign below that it is my will\"; the witnesses sign \"in their presence\"."},"FS-POW2":{"before":"two witnesses","source":"FS-POW2 item 5: signed and declared to the two witnesses who sign below."},"FS-AHCD":{"before":"two witnesses or a notary","source":"FS-AHCD: \"The form shall be signed by two qualified witnesses or acknowledged before a notary public.\""},"FS-AHCD2":{"before":"two witnesses or a notary","source":"FS-AHCD2: \"The form shall be signed by two qualified witnesses or acknowledged before a notary public.\""}};
+window.fwSignedLater = {"EJ-100":{"before":"a notary","source":"EJ-100 (Rev. July 1, 2014), footnote **: \"A separate notary acknowledgment must be attached for each signature.\" The guide (data/guides/ej-100.json): \"Don't sign it yet. Take it to a notary and sign it there.\""},"DE-305":{"before":"a notary","source":"DE-305 page 2 carries the California certificate of acknowledgment the notary completes for each declarant."},"ADOPT-210":{"before":"the judge, at the adoption hearing","source":"ADOPT-210: \"most signatures on this form must be completed in front of a judge\" at the hearing (item 5 may be signed before it). The interview dates them the hearing day when it is known, never today."},"ADOPT-203":{"before":"no one in particular: each person writes the date by hand on the day they sign","wholePacket":true,"source":"Owner's decision after the outside review of ADOPT-203 (December 10, 2026, item 12): the adoption papers are signed at home by different people on different days (the adopting parent, a spouse or partner, each birth parent, a lawyer), and a printed date crossed out on a sworn paper invites questions. Every paper the stepparent or relative adoption packet makes leaves its dates blank, and its checklist says to date each one the day it is signed."},"ADOPT-225":{"before":"a judge","source":"ADOPT-225: \"This form was completed in writing and recorded before me\" (the judge's certificate)."},"FS-RLT1":{"before":"a notary","source":"FS-RLT1 carries a notary's certificate of acknowledgment; FS-SIGN: \"Sign these in front of the notary: the trust, the Certification of Trust, and the General Assignment\"."},"FS-RLT2":{"before":"a notary","source":"FS-RLT2 carries a notary's certificate of acknowledgment (FS-SIGN)."},"FS-COT":{"before":"a notary","source":"FS-COT carries a notary's certificate of acknowledgment (FS-SIGN)."},"FS-COT2":{"before":"a notary","source":"FS-COT2 carries a notary's certificate of acknowledgment (FS-SIGN)."},"FS-GA":{"before":"a notary","source":"FS-GA carries a notary's certificate of acknowledgment (FS-SIGN)."},"FS-DEED":{"before":"a notary","source":"FS-DEED carries a notary's certificate of acknowledgment (FS-SIGN: deeds are signed at the notary)."},"FS-DEED2":{"before":"a notary","source":"FS-DEED2 carries a notary's certificate of acknowledgment."},"FS-DEED3":{"before":"a notary","source":"FS-DEED3 carries a notary's certificate of acknowledgment."},"FS-POA":{"before":"a notary","source":"FS-POA carries a notary's certificate of acknowledgment (FS-SIGN)."},"FS-POA2":{"before":"a notary","source":"FS-POA2 carries a notary's certificate of acknowledgment (FS-SIGN)."},"FS-POW":{"before":"two witnesses","source":"FS-POW item 5: \"I sign this will ... and declare to the witnesses who sign below that it is my will\"; the witnesses sign \"in their presence\"."},"FS-POW2":{"before":"two witnesses","source":"FS-POW2 item 5: signed and declared to the two witnesses who sign below."},"FS-AHCD":{"before":"two witnesses or a notary","source":"FS-AHCD: \"The form shall be signed by two qualified witnesses or acknowledged before a notary public.\""},"FS-AHCD2":{"before":"two witnesses or a notary","source":"FS-AHCD2: \"The form shall be signed by two qualified witnesses or acknowledged before a notary public.\""}};
 var projectId = "p_sc104_proof_of_service";
 var fieldCapacity = {"court_name_and_street_address":153,"proof_case_number":34,"proof_case_name":45,"proof_hearing_date":20,"proof_hearing_time":12,"proof_hearing_department":7,"proof_served_person_name":56,"proof_served_business_name":44,"proof_served_agent":57,"proof_served_other_specify":75,"proof_personal_date":24,"proof_personal_time":7,"proof_personal_street":69,"proof_personal_city":46,"proof_personal_state":4,"proof_personal_zip":12,"proof_substituted_date":25,"proof_substituted_time":7,"proof_substituted_street":60,"proof_substituted_city":17,"proof_substituted_state":4,"proof_substituted_zip":12,"proof_substituted_adult_description":91,"proof_mailed_date":24,"proof_mailed_from":24,"proof_server_name":59,"proof_server_phone":21,"proof_server_street":86,"proof_server_city":52,"proof_server_state":5,"proof_server_zip":18,"proof_server_fee":25,"proof_server_registration_county":30,"proof_server_registration_number":24,"proof_signature_date":20,"proof_signature_name":42,"proof_mailed_person_street":60,"proof_mailed_person_city":17,"proof_mailed_person_state":5,"proof_mailed_person_zip":17,"proof_served_agent_name":36,"proof_served_agent_job_title":20,"proof_mailed_business_street":60,"proof_mailed_business_city":17,"proof_mailed_business_state":5,"proof_mailed_business_zip":17,"proof_mailer_date":15,"proof_mailer_from":48,"proof_mailer_address":82,"proof_mailer_signature_date":19,"proof_mailer_name":44,"__wraps":{"court_name_and_street_address":5,"proof_served_other_specify":2}};
 var fwDisplayWords = {};
@@ -9528,7 +9531,7 @@ window.showCartModal = function () {
   // Add main form
   const mainFormPriceId = window.stripePriceId || stripePriceId || '123';
   allPdfsToAdd.push({
-    formId: (window.pdfOutputFileName || 'sc500.pdf').replace(/.pdf$/i, '').toLowerCase(),
+    formId: (window.pdfOutputFileName || 'sc500.pdf').replace(/\.pdf$/i, '').toLowerCase(),
     title: window.pdfFileName || 'Form',
     priceId: mainFormPriceId,
     pdfName: window.pdfFileName || ''
@@ -9665,12 +9668,12 @@ window.showCartModal = function () {
         let displayTitle;
         if (pdfLogic.pdfDisplayName && pdfLogic.pdfDisplayName.trim() !== '') {
           const baseName = pdfLogic.pdfDisplayName.trim();
-          displayTitle = baseName.toUpperCase().replace(/([A-Z])(d+)/g, '$1-$2');
+          displayTitle = baseName.toUpperCase().replace(/([A-Z])(\d+)/g, '$1-$2');
         } else {
-          displayTitle = pdfLogic.pdfName.replace(/.pdf$/i, '');
+          displayTitle = pdfLogic.pdfName.replace(/\.pdf$/i, '');
         }
         allPdfsToAdd.push({
-          formId: pdfLogic.pdfName.replace(/.pdf$/i, '').toLowerCase(),
+          formId: pdfLogic.pdfName.replace(/\.pdf$/i, '').toLowerCase(),
           title: displayTitle,
           priceId: pdfLogic.stripePriceId,
           pdfName: pdfLogic.pdfName
@@ -9685,9 +9688,9 @@ window.showCartModal = function () {
       if (pdfEntry.pdfFile && pdfEntry.priceId) {
         // Use the pdfName as the display title (preserve original casing from JSON)
         // pdfName is the display name like "Test Name", pdfFile is the filename like "sc500.pdf"
-        const displayTitle = pdfEntry.pdfName || pdfEntry.pdfFile.replace(/.pdf$/i, '');
+        const displayTitle = pdfEntry.pdfName || pdfEntry.pdfFile.replace(/\.pdf$/i, '');
         allPdfsToAdd.push({
-          formId: pdfEntry.pdfFile.replace(/.pdf$/i, '').toLowerCase(),
+          formId: pdfEntry.pdfFile.replace(/\.pdf$/i, '').toLowerCase(),
           title: displayTitle,
           priceId: pdfEntry.priceId,
           pdfName: pdfEntry.pdfFile
@@ -9713,7 +9716,7 @@ window.showCartModal = function () {
             // Convert file title to PDF name (add .pdf extension if not present)
             const pdfName = numberedTitle.endsWith('.pdf') ? numberedTitle : (numberedTitle + '.pdf');
             allPdfsToAdd.push({
-              formId: numberedTitle.replace(/.pdf$/i, '').toLowerCase(),
+              formId: numberedTitle.replace(/\.pdf$/i, '').toLowerCase(),
               title: numberedTitle,
               priceId: fileUpload.priceId,
               pdfName: pdfName
@@ -9740,7 +9743,7 @@ window.showCartModal = function () {
         processedQuestionIds.add(latexPreviewQ.questionId);
         const pdfName = displayName.endsWith('.pdf') ? displayName : (displayName + '.pdf');
         allPdfsToAdd.push({
-          formId: displayName.replace(/.pdf$/i, '').toLowerCase(),
+          formId: displayName.replace(/\.pdf$/i, '').toLowerCase(),
           title: displayName,
           priceId: latexPreviewQ.priceId,
           pdfName: pdfName
@@ -9797,7 +9800,7 @@ window.showCartModal = function () {
         const pdfName = displayName.endsWith('.pdf') ? displayName : (displayName + '.pdf');
 
         allPdfsToAdd.push({
-          formId: displayName.replace(/.pdf$/i, '').toLowerCase(),
+          formId: displayName.replace(/\.pdf$/i, '').toLowerCase(),
           title: displayName,
           priceId: pdfPreviewQ.priceId,
           pdfName: pdfName
@@ -9949,7 +9952,7 @@ window.addFormToCart = async function (priceId) {
   Object.keys(formData).forEach(key => {
   });
   // 3) Uniform metadata for every cart line
-  const originalFormId = (window.pdfOutputFileName || 'sc500.pdf').replace(/.pdf$/i, '').toLowerCase();
+  const originalFormId = (window.pdfOutputFileName || 'sc500.pdf').replace(/\.pdf$/i, '').toLowerCase();
   const formTitle      = window.pdfFileName || (typeof pdfFileName !== 'undefined' ? pdfFileName : 'Form');
   const countyName     = getUrlParam('county');
   const defendantName  = getUrlParam('defendantName');
@@ -10092,15 +10095,15 @@ window.addFormToCart = async function (priceId) {
             // Format the display name properly (e.g., "sc103" -> "SC-103")
             const baseName = pdfLogic.pdfDisplayName.trim();
             // Convert to uppercase and add dashes for better formatting
-            displayTitle = baseName.toUpperCase().replace(/([A-Z])(d+)/g, '$1-$2');
+            displayTitle = baseName.toUpperCase().replace(/([A-Z])(\d+)/g, '$1-$2');
           } else {
             // Create a title based on the main form name + PDF name
             const mainFormName = window.pdfFileName || 'Form';
-            const pdfBaseName = pdfLogic.pdfName.replace(/.pdf$/i, '').toUpperCase();
+            const pdfBaseName = pdfLogic.pdfName.replace(/\.pdf$/i, '').toUpperCase();
             displayTitle = mainFormName + ' ' + pdfBaseName;
           }
           const item = {
-            formId: pdfLogic.pdfName.replace(/.pdf$/i, '').toLowerCase(),
+            formId: pdfLogic.pdfName.replace(/\.pdf$/i, '').toLowerCase(),
             title: displayTitle,
             priceId: pdfLogic.stripePriceId,
             pdfName: pdfLogic.pdfName,
@@ -10155,9 +10158,9 @@ window.addFormToCart = async function (priceId) {
       for (const pdfEntry of window.checkboxPdfEntries) {
         // Use the pdfName as the display title (preserve original casing from JSON)
         // pdfName is the display name like "Test Name", pdfFile is the filename like "sc500.pdf"
-        const displayTitle = pdfEntry.pdfName || pdfEntry.pdfFile.replace(/.pdf$/i, '');
+        const displayTitle = pdfEntry.pdfName || pdfEntry.pdfFile.replace(/\.pdf$/i, '');
         const pdfItem = {
-          formId: pdfEntry.pdfFile.replace(/.pdf$/i, '').toLowerCase(),
+          formId: pdfEntry.pdfFile.replace(/\.pdf$/i, '').toLowerCase(),
           title: displayTitle,
           priceId: pdfEntry.priceId,
           formData: { ...formData, originalFormId: originalFormId, portfolioId: portfolioId, pdfName: pdfEntry.pdfFile },
@@ -10185,7 +10188,7 @@ window.addFormToCart = async function (priceId) {
               // Convert file title to PDF name (add .pdf extension if not present)
               const pdfName = numberedTitle.endsWith('.pdf') ? numberedTitle : (numberedTitle + '.pdf');
               const pdfItem = {
-                formId: numberedTitle.replace(/.pdf$/i, '').toLowerCase(),
+                formId: numberedTitle.replace(/\.pdf$/i, '').toLowerCase(),
                 title: numberedTitle,
                 priceId: fileUpload.priceId,
                 formData: { ...formData, originalFormId: originalFormId, portfolioId: portfolioId, pdfName: pdfName, uploadedFile: uploadedFile },
@@ -10250,9 +10253,9 @@ window.addFormToCart = async function (priceId) {
     for (const pdfEntry of window.checkboxPdfEntries) {
       // Use the pdfName as the display title (preserve original casing from JSON)
       // pdfName is the display name like "Test Name", pdfFile is the filename like "sc500.pdf"
-      const displayTitle = pdfEntry.pdfName || pdfEntry.pdfFile.replace(/.pdf$/i, '');
+      const displayTitle = pdfEntry.pdfName || pdfEntry.pdfFile.replace(/\.pdf$/i, '');
       const cartItem = {
-        formId: pdfEntry.pdfFile.replace(/.pdf$/i, '').toLowerCase(),
+        formId: pdfEntry.pdfFile.replace(/\.pdf$/i, '').toLowerCase(),
         title: displayTitle,
         priceId: pdfEntry.priceId,
         pdfName: pdfEntry.pdfFile,
@@ -10291,7 +10294,7 @@ window.addFormToCart = async function (priceId) {
             fileUploadCartItems.push({
               uploadedFile: uploadedFile,
               cartItem: {
-                formId: numberedTitle.replace(/.pdf$/i, '').toLowerCase(),
+                formId: numberedTitle.replace(/\.pdf$/i, '').toLowerCase(),
                 title: numberedTitle,
                 priceId: fileUpload.priceId,
                 pdfName: pdfName,
@@ -10373,7 +10376,7 @@ window.addFormToCart = async function (priceId) {
         latexCartItems.push({
           blob: latexPdf,
           cartItem: {
-            formId: displayName.replace(/.pdf$/i, '').toLowerCase(),
+            formId: displayName.replace(/\.pdf$/i, '').toLowerCase(),
             title: displayName,
             priceId: latexPreviewQ.priceId,
             pdfName: pdfName,
@@ -10474,7 +10477,7 @@ window.addFormToCart = async function (priceId) {
         pdfCartItems.push({
           file: pdfPreviewQ.file,
           cartItem: {
-            formId: displayName.replace(/.pdf$/i, '').toLowerCase(),
+            formId: displayName.replace(/\.pdf$/i, '').toLowerCase(),
             title: displayName,
             priceId: pdfPreviewQ.priceId,
             pdfName: pdfName,
@@ -10592,7 +10595,7 @@ let staticChecklistItems = [];
   function sanitizeQuestionText (str){
     return String(str)
        .toLowerCase()
-        .replace(/W+/g, "_")
+        .replace(/\W+/g, "_")
         .replace(/^_+|_+$/g, "");
 }
 // Phone number formatter function
@@ -10938,7 +10941,17 @@ function validateQuestion(questionContainer, questionType, questionId) {
         hideValidationError(questionContainer);
         return true;
     }
-    switch (questionType) {
+    // Next goes by the question nav's check (isQuestionAnswered, set up with the nav as
+    // window.fwQuestionAnswered): every box showing filled, a ZIP of 5 digits, a phone number
+    // of 10, the boxes a checkbox question requires. The section check went by the first kind
+    // of box it found instead: a court's address, which holds a State dropdown, was checked as
+    // a dropdown, so with its street address empty Next stayed disabled and a press pointed at
+    // nothing (EJ-001; civil helper, December 8, 2026). Now both go by the one check; the types
+    // below are only for a page whose nav has not been set up. js/interview.js names a short
+    // ZIP or phone number as that. Tested by tests/section-next.test.js.
+    if (typeof window.fwQuestionAnswered === 'function') {
+        isValid = !!window.fwQuestionAnswered(questionContainer);
+    } else switch (questionType) {
         case 'checkbox':
             isValid = validateCheckboxQuestion(questionContainer);
             break;
@@ -12208,7 +12221,7 @@ function showTextboxLabels(questionId, count){
                 const sanitizedFieldName = field.fieldName
                     .toLowerCase()  // Convert to lowercase FIRST before processing
                     .replace(/[?]/g, '')  // Remove question marks (use character class to avoid regex escaping issues)
-                    .replace(/[^a-z0-9_]+/g, '_')  // Replace non-word characters with underscores (use character class instead of W)
+                    .replace(/[^a-z0-9_]+/g, '_')  // Replace non-word characters with underscores (use character class instead of \W)
                     .replace(/^_+|_+$/g, '');  // Remove leading/trailing underscores
                 select.id = sanitizedFieldName + "_" + j;
                 select.name = select.id;
@@ -12952,7 +12965,7 @@ function dropdownMirror(selectEl, baseName){
         return;
     }
     // Sanitize option value: replace all non-word characters (including spaces) with underscores
-    // Use character class [^A-Za-z0-9_] instead of W to avoid backslash escaping issues in template literals
+    // Use character class [^A-Za-z0-9_] instead of \W to avoid backslash escaping issues in template literals
     const idSuffix = val.replace(/[^A-Za-z0-9_]+/g, "_").toLowerCase().replace(/^_+|_+$/g, '');
     // Check if baseName ends with an entry number (for numbered dropdowns or trigger sequence dropdowns)
     // Format should be: {questionNodeId}_{triggerTitle}_{fieldName}_optionValue_entryNumber (entry number last)
@@ -12961,7 +12974,7 @@ function dropdownMirror(selectEl, baseName){
     let checkboxId;
     if (lastUnderscoreIndex !== -1) {
         // Check if the part after last underscore is a number (entry number)
-        // Use [0-9] instead of d to avoid backslash escaping issues when embedded in HTML
+        // Use [0-9] instead of \d to avoid backslash escaping issues when embedded in HTML
         const potentialEntryNumber = baseName.substring(lastUnderscoreIndex + 1);
         if (/^[0-9]+$/.test(potentialEntryNumber)) {
             // It's a numbered dropdown or trigger sequence dropdown
@@ -13249,14 +13262,14 @@ function updateLinkedFields() {
         } else {
             // Multiple textboxes have content
 
-            const allAreDates = textboxesWithContent.every(tb => tb.type === 'date' || /^d{2}[-/]d{2}[-/]d{4}$/.test(tb.value.trim()) || /^d{4}-d{2}-d{2}$/.test(tb.value.trim()));
+            const allAreDates = textboxesWithContent.every(tb => tb.type === 'date' || /^\d{2}[-/]\d{2}[-/]\d{4}$/.test(tb.value.trim()) || /^\d{4}-\d{2}-\d{2}$/.test(tb.value.trim()));
             if (allAreDates) {
 
                 // Choose the latest date
                 const parseDate = (val) => {
                     const trimmed = val.trim();
                     // If yyyy-mm-dd, convert to mm-dd-yyyy for comparison consistency
-                    const normalized = /^d{4}-d{2}-d{2}$/.test(trimmed) ? formatDateForServer(trimmed) : trimmed;
+                    const normalized = /^\d{4}-\d{2}-\d{2}$/.test(trimmed) ? formatDateForServer(trimmed) : trimmed;
                     const parts = normalized.split(/[-/]/);
                     if (parts.length === 3) {
                         return new Date(parts[2], parseInt(parts[0],10)-1, parseInt(parts[1],10));
@@ -13275,7 +13288,7 @@ function updateLinkedFields() {
                 const chosenVal = latest.value.trim();
                 hiddenField.value = latest.type === 'date'
                     ? formatDateForServer(chosenVal)
-                    : (/^d{4}-d{2}-d{2}$/.test(chosenVal) ? formatDateForServer(chosenVal) : chosenVal);
+                    : (/^\d{4}-\d{2}-\d{2}$/.test(chosenVal) ? formatDateForServer(chosenVal) : chosenVal);
 
                 if (isTargetLinkedField || isTargetPublicDateLinkedField) {
 
@@ -14245,12 +14258,25 @@ function fwTypedFreeText(name) {
   return el.tagName === 'INPUT' && (type === 'text' || type === 'search')
     && String(el.getAttribute('oninput') || '').indexOf('formatCurrencyInput') === -1;
 }
+// A packet whose papers are all dated by hand: an entry with "wholePacket": true, on a form only that packet makes
+// (ADOPT-203). Every paper the page makes then leaves its dates blank, not only the one the entry names (owner's
+// decision after the outside review of ADOPT-203, December 10, 2026). Otherwise the paper's own entry, if any.
+function fwSignedLaterEntry(all, code) {
+  if (!all) return null;
+  if (code && all[code]) return all[code];
+  var forms = (typeof window !== 'undefined' && Array.isArray(window.__PROJECT_FORMS__)) ? window.__PROJECT_FORMS__ : [];
+  for (var i = 0; i < forms.length; i++) {
+    var c = String((forms[i] && forms[i].name) || '').split(' ')[0].toUpperCase();
+    if (c && all[c] && all[c].wholePacket) return all[c];
+  }
+  return null;
+}
 // The date beside a signature on a paper signed later in front of a notary, a judge or witnesses
 // (fwSignedLater, from signed-later.js) is left blank to write in that day: every box the page fills from today
 // on that paper, other than a length of time worked out from today (an age), and any box the entry names.
 function fwSignedLaterBlanks(fd, code, page) {
   var all = (typeof window !== 'undefined' && window.fwSignedLater) || null;
-  var entry = all && code ? all[code] : null;
+  var entry = fwSignedLaterEntry(all, code);
   var blank = [];
   if (!entry) return blank;
   var fromToday = (typeof fwDateDerivedIds === 'function') ? fwDateDerivedIds() : { current_date: true };
@@ -16506,7 +16532,7 @@ async function processAllPdfsNow() {
             if (typeof isFormActivated === 'function' && !isFormActivated(form)) continue;
             const file = form.pdfFile || '';
             if (!file) continue;
-            const baseName = file.replace(/.pdf$/i, '');
+            const baseName = file.replace(/\.pdf$/i, '');
             if (processedPdfs.has(baseName)) continue;
             processedPdfs.add(baseName);
             emittedForForms = true;
@@ -16523,7 +16549,7 @@ async function processAllPdfsNow() {
     // Process main PDFs - use the actual PDF filename, not the form name
     if (!emittedForForms && pdfOutputFileName) {
         // Remove .pdf extension if present since server adds it automatically
-        const baseName = pdfOutputFileName.replace(/.pdf$/i, '');
+        const baseName = pdfOutputFileName.replace(/\.pdf$/i, '');
         if (!processedPdfs.has(baseName)) {
             processedPdfs.add(baseName);
         await editAndDownloadPDF(baseName);
@@ -16553,7 +16579,7 @@ async function processAllPdfsNow() {
                 }
                 // Download PDF if conditions are met
                 if (shouldDownload) {
-                    const baseName = conditionalPDF.pdfName.replace(/.pdf$/i, '');
+                    const baseName = conditionalPDF.pdfName.replace(/\.pdf$/i, '');
                     if (!processedPdfs.has(baseName)) {
                         processedPdfs.add(baseName);
                         await editAndDownloadPDF(baseName);
@@ -16690,7 +16716,7 @@ async function processAllPdfsNow() {
                 }
                 // Download PDF if conditions are met
                 if (shouldDownload) {
-                    const baseName = pdfLogic.pdfName.replace(/.pdf$/i, '');
+                    const baseName = pdfLogic.pdfName.replace(/\.pdf$/i, '');
                     if (!processedPdfs.has(baseName)) {
                         processedPdfs.add(baseName);
                         await editAndDownloadPDF(baseName);
@@ -16706,7 +16732,7 @@ async function processAllPdfsNow() {
         for (const pdfEntry of window.checkboxPdfEntries) {
             if (pdfEntry.pdfFile) {
                 // Remove .pdf extension if present since server adds it automatically
-                const baseName = pdfEntry.pdfFile.replace(/.pdf$/i, '');
+                const baseName = pdfEntry.pdfFile.replace(/\.pdf$/i, '');
                 if (!processedPdfs.has(baseName)) {
                     processedPdfs.add(baseName);
                     await editAndDownloadPDF(baseName);
@@ -16801,7 +16827,7 @@ async function processAllPdfsNow() {
             // Use filename if available, otherwise fall back to title
             const filename = pdfPreviewQ.filename;
             const displayName = (filename && typeof filename === 'string' && filename.trim() !== '') ? filename.trim() : pdfPreviewQ.title;
-            const baseName = displayName.replace(/.pdf$/i, '');
+            const baseName = displayName.replace(/\.pdf$/i, '');
 
             if (pdfPreviewQ.file && displayName && !processedPdfs.has(baseName)) {
                 processedPdfs.add(baseName);
@@ -16881,7 +16907,7 @@ async function getAllPdfsList() {
             if (typeof isFormActivated === 'function' && !isFormActivated(form)) continue;
             const file = form.pdfFile || '';
             if (!file) continue;
-            const baseName = file.replace(/.pdf$/i, '');
+            const baseName = file.replace(/\.pdf$/i, '');
             if (processedPdfs.has(baseName)) continue;
             processedPdfs.add(baseName);
             listedPacketForms = true;
@@ -16902,12 +16928,12 @@ async function getAllPdfsList() {
     }
     // Process main PDF
     if (!listedPacketForms && pdfOutputFileName) {
-        const baseName = pdfOutputFileName.replace(/.pdf$/i, '');
+        const baseName = pdfOutputFileName.replace(/\.pdf$/i, '');
         if (!processedPdfs.has(baseName)) {
             processedPdfs.add(baseName);
             // The form's own number and name ("FW-001 Request to Waive Court Fees"), as a packet's
             // forms are listed, rather than the file's name ("fw001").
-            const ownForm = packetForms.find(function (f) { return (f.pdfFile || '').replace(/.pdf$/i, '').toLowerCase() === baseName.toLowerCase(); });
+            const ownForm = packetForms.find(function (f) { return (f.pdfFile || '').replace(/\.pdf$/i, '').toLowerCase() === baseName.toLowerCase(); });
             pdfsList.push({
                 baseName: baseName,
                 displayName: (ownForm && ownForm.pdfName) || baseName,
@@ -16935,12 +16961,12 @@ async function getAllPdfsList() {
                     }
                 }
                 if (shouldInclude) {
-                    const baseName = conditionalPDF.pdfName.replace(/.pdf$/i, '');
+                    const baseName = conditionalPDF.pdfName.replace(/\.pdf$/i, '');
                     if (!processedPdfs.has(baseName)) {
                         processedPdfs.add(baseName);
                         pdfsList.push({
                             baseName: baseName,
-                            displayName: conditionalPDF.pdfName.replace(/.pdf$/i, ''),
+                            displayName: conditionalPDF.pdfName.replace(/\.pdf$/i, ''),
                             type: 'conditional'
                         });
                     }
@@ -17056,12 +17082,12 @@ async function getAllPdfsList() {
                     }
                 }
                 if (shouldInclude) {
-                    const baseName = pdfLogic.pdfName.replace(/.pdf$/i, '');
+                    const baseName = pdfLogic.pdfName.replace(/\.pdf$/i, '');
                     if (!processedPdfs.has(baseName)) {
                         processedPdfs.add(baseName);
                         pdfsList.push({
                             baseName: baseName,
-                            displayName: pdfLogic.pdfDisplayName || pdfLogic.pdfName.replace(/.pdf$/i, ''),
+                            displayName: pdfLogic.pdfDisplayName || pdfLogic.pdfName.replace(/\.pdf$/i, ''),
                             type: 'pdfLogic'
                         });
                     }
@@ -17074,12 +17100,12 @@ async function getAllPdfsList() {
     if (safeCheckboxPdfEntries && safeCheckboxPdfEntries.length > 0) {
         for (const pdfEntry of safeCheckboxPdfEntries) {
             if (pdfEntry.pdfFile) {
-                const baseName = pdfEntry.pdfFile.replace(/.pdf$/i, '');
+                const baseName = pdfEntry.pdfFile.replace(/\.pdf$/i, '');
                 if (!processedPdfs.has(baseName)) {
                     processedPdfs.add(baseName);
                     pdfsList.push({
                         baseName: baseName,
-                        displayName: pdfEntry.pdfName || pdfEntry.pdfFile.replace(/.pdf$/i, ''),
+                        displayName: pdfEntry.pdfName || pdfEntry.pdfFile.replace(/\.pdf$/i, ''),
                         type: 'checkbox'
                     });
                 }
@@ -17106,7 +17132,7 @@ async function getAllPdfsList() {
                             processedPdfs.add(baseName);
                             pdfsList.push({
                                 baseName: baseName,
-                                displayName: numberedTitle.replace(/.pdf$/i, ''),
+                                displayName: numberedTitle.replace(/\.pdf$/i, ''),
                                 type: 'uploaded',
                                 questionId: fileUploadQ.questionId,
                                 fileIndex: fileIndex,
@@ -17161,7 +17187,7 @@ async function getAllPdfsList() {
             // Use filename if available, otherwise fall back to title
             const filename = pdfPreviewQ.filename;
             const displayName = (filename && typeof filename === 'string' && filename.trim() !== '') ? filename.trim() : pdfPreviewQ.title;
-            const baseName = displayName.replace(/.pdf$/i, '');
+            const baseName = displayName.replace(/\.pdf$/i, '');
 
             if (pdfPreviewQ.file && displayName && !processedPdfs.has(baseName)) {
                 processedPdfs.add(baseName);
@@ -17461,7 +17487,7 @@ function goBackToForm() {
 function getPayloadFolderName() {
     const raw = (typeof pdfFileName !== 'undefined' && pdfFileName) ? pdfFileName
         : (window.pdfFileName || 'Form');
-    return String(raw).replace(/.pdf$/i, '').replace(/[<>:"/\|?*]+/g, '_').trim() || 'Form';
+    return String(raw).replace(/\.pdf$/i, '').replace(/[<>:"/\|?*]+/g, '_').trim() || 'Form';
 }
 function collectPayloadPdfFiles() {
     const pdfs = new Set();
@@ -17469,7 +17495,7 @@ function collectPayloadPdfFiles() {
         if (!name) return;
         let base = String(name).replace(/^.*[\/]/, '').trim();
         if (!base) return;
-        if (!/.pdf$/i.test(base)) base += '.pdf';
+        if (!/\.pdf$/i.test(base)) base += '.pdf';
         pdfs.add(base);
     };
     if (typeof pdfOutputFileName !== 'undefined') addPdf(pdfOutputFileName);
@@ -17699,7 +17725,7 @@ async function editAndDownloadPDF (pdfName) {
         if (typeof fwListSeparators === 'function') fd.append('__lists', fwListSeparators());
         // Use the /edit_pdf endpoint with the PDF name as a query parameter.
         // Keep the extension and include credentials so the backend can find the file and respect the current session.
-        const baseName = pdfName.replace(/.pdf$/i, '');
+        const baseName = pdfName.replace(/\.pdf$/i, '');
         const pdfParam = baseName.endsWith('.pdf') ? baseName : (baseName + '.pdf');
         const endpoint = '/edit_pdf?pdf=' + encodeURIComponent(pdfParam);
         // What the paper prints: amounts as the court writes them, no date on a paper signed later.
@@ -17913,7 +17939,7 @@ function replacePlaceholderTokens (str){
 }
 function evaluatePlaceholderExpression (exprString){
     /* split on +  -  x  /   (all kept as separate tokens) */
-    var tokens = exprString.split(/([+-x/])/);          // ← every  is **doubled**
+    var tokens = exprString.split(/([+\-x\/])/);          // ← every \ is **doubled**
     if (!tokens.length) return '0';
     var currentVal = parseTokenValue(tokens[0]);
     for (var i = 1; i < tokens.length; i += 2){
@@ -17971,7 +17997,7 @@ function getMoneyValue(qId) {
     }
 
     /* legacy builder‑shorthand amountX_Y_Z */
-    if (/^amountd+_d+_.+/.test(qId)) {
+    if (/^amount\d+_\d+_.+/.test(qId)) {
         const normalized = normaliseDesignerFieldRef(qId);
 
         const el2 = document.getElementById(normalized);
@@ -18352,7 +18378,10 @@ if (typeof handleNext === 'function') {
         const portfolioId = urlParams.get('portfolioId') || '';
         // Create a unique form ID that includes county and portfolio information for autosave separation
         let formId = baseFormId;
-        if (county) formId += '_' + county.replace(/W+/g, '_');
+        // The old account autosave's key has always been built with W+ here (the backslash of \W was lost in this
+        // template literal), which leaves a county name as it is. It stays that way so drafts saved under it still open
+        // (Dec 9, 2026; tests/template-escapes.test.js).
+        if (county) formId += '_' + county.replace(new RegExp('W+', 'g'), '_');
         if (portfolioId) formId += '_' + portfolioId;
         let userId = null;
         let isUserLoggedIn = false;
@@ -19562,7 +19591,7 @@ if (typeof handleNext === 'function') {
                     createHiddenCheckboxForRadio(originalNodeId, radio.name, radio.value);
                 }
                 // Extract entry number from radio name (format: "radio_group_ENTRYNUMBER")
-                const entryNumberMatch = radio.name.match(/radio_group_(d+)/);
+                const entryNumberMatch = radio.name.match(/^radio_group_(\d+)$/);
                 if (entryNumberMatch) {
                     const entryNumber = entryNumberMatch[1];
 
@@ -19635,7 +19664,7 @@ if (typeof handleNext === 'function') {
                                         if (input.id.startsWith(prefix)) {
                                             const suffix = input.id.substring(prefix.length);
                                             // Check if suffix is all digits
-                                            if (/^d+$/.test(suffix)) {
+                                            if (/^\d+$/.test(suffix)) {
                                                 entryNumber = suffix;
                                             }
                                         }
@@ -19709,7 +19738,7 @@ if (typeof handleNext === 'function') {
             stopSavingUntilNextEdit();
             lastSavedAnswers = {};
             const uploadFormId = urlParams.get('formId')
-                || (window.pdfOutputFileName ? window.pdfOutputFileName.replace(/.pdf$/i, '') : 'default');
+                || (window.pdfOutputFileName ? window.pdfOutputFileName.replace(/\.pdf$/i, '') : 'default');
             const uploadDocId = portfolioId ? (uploadFormId + '__' + portfolioId) : uploadFormId;
             ['formData_' + formId, 'formwiz_uploadedFiles_' + uploadDocId].forEach(function (key) {
                 try { localStorage.removeItem(key); } catch (e) { /* storage blocked */ }
@@ -20628,7 +20657,7 @@ if (typeof handleNext === 'function') {
                         let countyHtml = '';
                         if (item.defendantName) {
                             const capName = String(item.defendantName)
-                              .split(/s+/)
+                              .split(/\s+/)
                               .map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
                               .join(' ');
                             defendantHtml = '<div style=\"color:#e74c3c;font-weight:600;\">Defendant: ' + capName + '</div>';
@@ -22760,7 +22789,7 @@ function createHiddenCheckboxesForAutofilledDropdowns() {
     if (selectedValue) {
       // Generate checkbox ID using the same pattern as dropdownMirror
       // Sanitize option value: replace all non-word characters (including spaces) with underscores
-      // Use character class [^A-Za-z0-9_] instead of W to avoid backslash escaping issues in template literals
+      // Use character class [^A-Za-z0-9_] instead of \W to avoid backslash escaping issues in template literals
       const idSuffix = selectedValue.replace(/[^A-Za-z0-9_]+/g, "_").toLowerCase().replace(/^_+|_+$/g, '');
       // Check if baseName ends with an entry number (for numbered dropdowns)
       // Format should be: fieldName_optionValue_entryNumber (entry number last)
@@ -22769,7 +22798,7 @@ function createHiddenCheckboxesForAutofilledDropdowns() {
       let checkboxName;
       if (lastUnderscoreIndex !== -1) {
           // Check if the part after last underscore is a number (entry number)
-          // Use [0-9] instead of d to avoid backslash escaping issues when embedded in HTML
+          // Use [0-9] instead of \d to avoid backslash escaping issues when embedded in HTML
           const potentialEntryNumber = baseName.substring(lastUnderscoreIndex + 1);
           if (/^[0-9]+$/.test(potentialEntryNumber)) {
               // It's a numbered dropdown: extract field name and entry number
@@ -22818,7 +22847,7 @@ function addRegularDropdownVirtualEntries(inputData, dropdown) {
     if (!optionValue) return;
     // Generate checkbox ID using the same pattern as dropdownMirror
     // Sanitize option value: replace all non-word characters (including spaces) with underscores
-    // Use character class [^A-Za-z0-9_] instead of W to avoid backslash escaping issues in template literals
+    // Use character class [^A-Za-z0-9_] instead of \W to avoid backslash escaping issues in template literals
     const idSuffix = optionValue.replace(/[^A-Za-z0-9_]+/g, "_").toLowerCase().replace(/^_+|_+$/g, '');
     const checkboxId = baseName + "_" + idSuffix;
     const checkboxName = baseName + "_" + idSuffix;
@@ -22993,10 +23022,10 @@ function populateDebugContent() {
     function matchesPartialWords(searchWords, text) {
       if (!text || !searchWords.length) return false;
       const textLower = String(text).toLowerCase();
-      const normalizedText = textLower.replace(/[_s]/g, ' ');
+      const normalizedText = textLower.replace(/[_\s]/g, ' ');
       return searchWords.every(word => {
         const wordLower = word.toLowerCase();
-        const normalizedWord = wordLower.replace(/[_s]/g, ' ');
+        const normalizedWord = wordLower.replace(/[_\s]/g, ' ');
         // Check both normalized text (spaces) and original text (underscores)
         return normalizedText.includes(normalizedWord) || textLower.includes(wordLower);
       });
@@ -26988,7 +27017,7 @@ document.addEventListener('DOMContentLoaded', function() {
   // Save files data to Firebase or localStorage
   async function saveFilesDataToStorage(filesData) {
     // Get form ID from URL or use default
-    const formId = getUrlParam('formId') || (window.pdfOutputFileName ? window.pdfOutputFileName.replace(/.pdf$/i, '') : 'default');
+    const formId = getUrlParam('formId') || (window.pdfOutputFileName ? window.pdfOutputFileName.replace(/\.pdf$/i, '') : 'default');
     const portfolioId = getUrlParam('portfolioId') || '';
     const docId = portfolioId ? (formId + '__' + portfolioId) : formId;
     const storageKey = portfolioId ? ('formwiz_uploadedFiles_' + formId + '__' + portfolioId) : ('formwiz_uploadedFiles_' + formId);
@@ -27045,7 +27074,7 @@ document.addEventListener('DOMContentLoaded', function() {
     try {
 
       // Get form ID from URL or use default
-      const formId = getUrlParam('formId') || (window.pdfOutputFileName ? window.pdfOutputFileName.replace(/.pdf$/i, '') : 'default');
+      const formId = getUrlParam('formId') || (window.pdfOutputFileName ? window.pdfOutputFileName.replace(/\.pdf$/i, '') : 'default');
       const portfolioId = getUrlParam('portfolioId') || '';
       const docId = portfolioId ? (formId + '__' + portfolioId) : formId;
       const storageKey = portfolioId ? ('formwiz_uploadedFiles_' + formId + '__' + portfolioId) : ('formwiz_uploadedFiles_' + formId);

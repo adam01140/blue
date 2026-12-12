@@ -5,9 +5,11 @@
  * take their approval back.
  *
  * Before the three comes the Test Suite (owner's request, December 9, 2026): a form is ready for
- * Adam, Rob and Rich once its published version has passed every publish check. The publish pipeline
- * (tools/flowchart-edits/pipeline.js) writes test-results/<folder>.json beside public/ when a version
- * passes them all, with that version's stamp; the step is approved while that stamp is the one live.
+ * Adam, Rob and Rich once its published version has passed every publish check, its saved real-life
+ * scenarios among them (December 10, 2026: pages that pass without scenarios are "pagesOnly", not passed;
+ * see view()). The publish pipeline (tools/flowchart-edits/pipeline.js) writes test-results/<folder>.json
+ * beside public/ when a version passes them all, with that version's stamp and the checks it ran; the step
+ * is approved while that stamp is the one live and the checks included the scenarios.
  * Nobody gives or takes back the Test Suite's approval by hand: republishing gives it again or not.
  *
  * Rules, all enforced here on the server:
@@ -57,6 +59,13 @@ function createApprovals({ db, verifyIdToken, publicDir, testResultsDir = path.j
       return t && t.stamp ? t : null;
     } catch (e) { return null; }
   }
+  // The checks every form runs today: { always: [names] } (tools/flowchart-edits/test-record.js writeSuite), or null.
+  function suiteNow() {
+    try {
+      const t = JSON.parse(fs.readFileSync(path.join(testResultsDir, '_suite.json'), 'utf8'));
+      return Array.isArray(t.always) && t.always.length ? t.always : null;
+    } catch (e) { return null; }
+  }
   function stampOf(folder) {
     try { return JSON.parse(fs.readFileSync(path.join(publicDir, 'Forms', folder, 'live-site.json'), 'utf8')).stamp || null; } catch (e) { return null; }
   }
@@ -96,9 +105,21 @@ function createApprovals({ db, verifyIdToken, publicDir, testResultsDir = path.j
     const given = (data && data.approvals) || {};
     const tests = testsOf(folder);
     const testsCurrent = !!(tests && stamp && tests.stamp === stamp);
-    const testStep = { key: TEST_STEP.key, name: TEST_STEP.name, auto: true, approved: testsCurrent,
+    // The step passes only when the version's checks included its saved real-life scenarios: made-up people
+    // filling it in, with their papers held to what each should get (owner, December 10, 2026). On Dec 9 the
+    // step passed any version whose pages passed the checks, and an outside read of ADOPT-203, one of 30 forms
+    // listed as ready for Adam, found 12 content problems none of those checks read for. Only 3 forms had
+    // scenarios then. A version whose pages pass without them is "pagesOnly": it waits for its scenarios.
+    const ran = new Set(((tests && tests.checks) || []).map((c) => c && c.name));
+    const ranScenarios = ran.has('scenarios');
+    // And every check the suite has today (test-results/_suite.json, which the pipeline keeps): a pass written before
+    // a check was added didn't run it ("olderChecks"), and counts again when the form is republished.
+    const suite = suiteNow();
+    const ranAll = !suite || suite.every((n) => ran.has(n));
+    const passed = testsCurrent && ranScenarios && ranAll;
+    const testStep = { key: TEST_STEP.key, name: TEST_STEP.name, auto: true, approved: passed, pagesOnly: testsCurrent && !ranScenarios, olderChecks: testsCurrent && ranScenarios && !ranAll,
       at: tests ? tests.passedAt || null : null, earlierVersion: !!(tests && !testsCurrent), checks: testsCurrent ? (tests.checks || []).length : 0 };
-    let chainOk = testsCurrent;
+    let chainOk = passed;
     const people = order.map((a) => {
       const g = given[a.key] || null;
       const current = !!(g && stamp && g.stamp === stamp);
@@ -148,7 +169,7 @@ function createApprovals({ db, verifyIdToken, publicDir, testResultsDir = path.j
         if (action === 'approve') {
           if (state.steps[at0].approved) return { error: 'You have already approved this version.', code: 409 };
           const waiting = state.steps.slice(0, at0).find((s) => !s.approved);
-          if (waiting && waiting.auto) return { error: 'Waiting for this version to pass the test suite first.', code: 409 };
+          if (waiting && waiting.auto) return { error: waiting.pagesOnly ? 'This version\'s pages pass every check, but its papers haven\'t been checked with saved real-life scenarios yet.' : waiting.olderChecks ? 'This version passed the checks as they were then. Checks were added since, and it needs to pass them.' : 'Waiting for this version to pass the test suite first.', code: 409 };
           if (waiting) return { error: 'Waiting for ' + waiting.name + ' to approve first.', code: 409 };
           approvals[w.me.key] = { at, stamp, email: w.me.email };
           history.push({ at, who: w.me.key, action: 'approve', stamp });

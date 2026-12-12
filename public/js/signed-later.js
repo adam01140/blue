@@ -11,6 +11,10 @@
    Keyed by the form's code, as the interview names it in __PROJECT_FORMS__ ("EJ-100"; a copy like "DE-131 (first
    codicil)" is "DE-131"). Decide an entry from the paper's own instructions, and say where in "source".
 
+   "wholePacket": true on a form only one packet makes (ADOPT-203) leaves the dates blank on every paper that packet's
+   page makes, not only that form's (fwSignedLaterEntry; a paper with an entry of its own keeps it). The owner chose it
+   for the adoption packet after the outside review of ADOPT-203 (December 10, 2026, item 12).
+
    This file is loaded by FormWiz GUI/gui.html, and generate.js writes it into every page it builds. The website's
    copy, website/public/js/signed-later.js, must be the same file (copy it after a change): every published
    interview loads it (website/public/js/interview.js, printedValues), so a change reaches pages built before it.
@@ -28,6 +32,11 @@
     "ADOPT-210": {
       "before": "the judge, at the adoption hearing",
       "source": "ADOPT-210: \"most signatures on this form must be completed in front of a judge\" at the hearing (item 5 may be signed before it). The interview dates them the hearing day when it is known, never today."
+    },
+    "ADOPT-203": {
+      "before": "no one in particular: each person writes the date by hand on the day they sign",
+      "wholePacket": true,
+      "source": "Owner's decision after the outside review of ADOPT-203 (December 10, 2026, item 12): the adoption papers are signed at home by different people on different days (the adopting parent, a spouse or partner, each birth parent, a lawyer), and a printed date crossed out on a sworn paper invites questions. Every paper the stepparent or relative adoption packet makes leaves its dates blank, and its checklist says to date each one the day it is signed."
     },
     "ADOPT-225": {
       "before": "a judge",

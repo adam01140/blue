@@ -27,6 +27,7 @@
  */
 'use strict';
 const fs = require('fs');
+const { stepCountProblem } = require('./checklist-step-rule');
 // "How it works" step titles: each character's width in px in their font (Inter 700, 17px), measured in Chrome
 // on December 1, 2026, and each step's column width on a desktop (64rem page: 3, 4 or 5 steps across).
 const HOW_CHAR = {"0":11.44,"1":7.25,"2":10.6,"3":10.9,"4":11.43,"5":10.5,"6":10.98,"7":10.09,"8":11.01,"9":10.98," ":3.71,"!":5.75,"\"":9.5,"#":10.91,"$":11.01,"%":17.21,"&":11.35,"'":5.73,"(":6.28,")":6.28,"*":9.53,"+":11.43,",":5.67,"-":7.81,".":5.67,"/":6.53,":":5.67,";":5.8,"<":11.43,"=":11.43,">":11.43,"?":9.51,"@":17.27,"A":12.96,"B":11.1,"C":12.44,"D":12.11,"E":10.18,"F":9.8,"G":12.61,"H":12.54,"I":4.64,"J":9.81,"K":12.22,"L":9.44,"M":15.77,"N":12.82,"O":12.95,"P":10.88,"Q":13.08,"R":11.04,"S":11.01,"T":11.26,"U":12.23,"V":12.96,"W":17.99,"X":12.58,"Y":12.44,"Z":11.24,"[":6.28,"\\":5.74,"]":6.28,"^":8.16,"_":7.99,"`":6.19,"a":9.76,"b":10.61,"c":9.89,"d":10.61,"e":10,"f":6.01,"g":10.63,"h":10.53,"i":4.54,"j":4.54,"k":9.8,"l":4.54,"m":15.47,"n":10.52,"o":10.3,"p":10.61,"q":10.61,"r":6.95,"s":9.47,"t":5.99,"u":10.53,"v":10.16,"w":14.39,"x":9.81,"y":10.2,"z":9.63,"{":7.95,"|":6.29,"}":7.95,"~":11.43,"’":5.28,"‘":5.28,"“":9.35,"”":9.19,"–":8.33,"—":16.83,"é":10,"ñ":10.52};
@@ -81,6 +82,21 @@ function pageHas(folder, name) {
     try { pageText[folder] = fs.readFileSync(path.join(PUBLIC, 'Forms', folder, 'gui.json'), 'utf8'); } catch (e) { pageText[folder] = ''; }
   }
   return pageText[folder].indexOf('"' + name + '"') !== -1;
+}
+// A dropdown question's answers on the interview's page, by its name (null: not a question with a list of answers,
+// so its answers aren't checked).
+const pageQuestions = {};
+function pageOptions(folder, name) {
+  if (!(folder in pageQuestions)) {
+    pageQuestions[folder] = {};
+    try {
+      const g = JSON.parse(fs.readFileSync(path.join(PUBLIC, 'Forms', folder, 'gui.json'), 'utf8'));
+      (g.sections || []).forEach((sec) => (sec.questions || []).forEach((q) => {
+        if (q.nameId && Array.isArray(q.options) && q.options.length) pageQuestions[folder][q.nameId] = q.options.map((o) => (typeof o === 'string' ? o : (o && (o.text || o.label)) || ''));
+      }));
+    } catch (e) { /* no page */ }
+  }
+  return pageQuestions[folder][name] || null;
 }
 
 let allWords = 0, allSentences = 0;
@@ -176,7 +192,9 @@ Object.entries(guides).forEach(([id, g]) => {
   got.forEach((f) => {
     if (!want.includes(f)) bad(id, 'a checklist for ' + f + ', which isn\'t behind this card');
     const steps = g.checklists[f] || [];
-    if (steps.length < 6 || steps.length > 12) bad(id, f + ' has ' + steps.length + ' steps (wants 6-12)');
+    // 6-12 steps a person gets, or up to 30 that follow the answers (scripts/checklist-step-rule.js).
+    const stepProblem = stepCountProblem(steps);
+    if (stepProblem) bad(id, f + ' has ' + stepProblem);
     const codes = new Set(((packets[f] || {}).forms || []).flatMap((x) => String(x.code).split('/')).concat(((packets[f] || {}).forms || []).map((x) => x.code)));
     steps.forEach((s, k) => {
       plain(id, f + '[' + k + ']', s.text);
@@ -184,7 +202,20 @@ Object.entries(guides).forEach(([id, g]) => {
       if (s.if) {
         const any = (s.if.anyForms || []);
         const ticked = (s.if.ticked || []);
-        if (!any.length && !ticked.length) bad(id, f + '[' + k + '] has an "if" with no forms');
+        const answered = Object.keys(s.if.answer || {}).concat(Object.keys(s.if.answerNot || {}), Object.keys(s.if.answerAny || {}));
+        if (!any.length && !ticked.length && !answered.length) bad(id, f + '[' + k + '] has an "if" with no forms');
+        Object.keys(s.if).filter((key) => !['anyForms', 'ticked', 'answer', 'answerNot', 'answerAny'].includes(key)).forEach((key) => bad(id, f + '[' + k + '] "if" has ' + key + ', which js/my-documents.js doesn\'t read'));
+        // "answer" / "answerNot" (December 10, 2026): a question of the interview's own page and its answers
+        // (js/my-documents.js answersHold); an answer ending in "*" is the start of one.
+        ['answer', 'answerNot', 'answerAny'].forEach((kind) => Object.keys(s.if[kind] || {}).forEach((n) => {
+          if (!pageHas(f, n)) { bad(id, f + '[' + k + '] "if" ' + kind + ' names ' + n + ', which its interview\'s page doesn\'t have'); return; }
+          const opts = pageOptions(f, n);
+          [].concat(s.if[kind][n]).forEach((w) => {
+            w = String(w);
+            const ok = !opts || (w.slice(-1) === '*' ? opts.some((o) => o.indexOf(w.slice(0, -1)) === 0) : opts.includes(w));
+            if (!ok) bad(id, f + '[' + k + '] "if" ' + kind + ' ' + n + ' = "' + w + '" is none of its answers');
+          });
+        }));
         any.forEach((c) => { if (codes.size && !codes.has(c) && !String(c).split('/').some((x) => codes.has(x))) bad(id, f + '[' + k + '] names ' + c + ', which isn\'t in its packet'); });
         // "ticked" (December 2, 2026): boxes of the interview's own page (js/my-documents.js checklistSteps).
         ticked.forEach((n) => { if (!pageHas(f, n)) bad(id, f + '[' + k + '] "if" ticked names ' + n + ', which its interview\'s page doesn\'t have'); });

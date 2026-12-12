@@ -3225,7 +3225,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "The child's name before the adoption, as on the birth certificate or later court order."
+            "text": "The child's name before the adoption, as on the birth certificate or later court order. Adopting more than one child? Each child needs their own adoption request, so go through this interview once for each child."
           },
           "infoBox": {
             "enabled": false,
@@ -4534,7 +4534,7 @@
         },
         {
           "questionId": 32,
-          "text": "Is the child 12 or older?",
+          "text": "Will the child be 12 or older at the adoption hearing?",
           "type": "dropdown",
           "logic": {
             "enabled": true,
@@ -4597,7 +4597,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "A child 12 or older signs the Adoption Agreement in front of the judge."
+            "text": "A child 12 or older must agree to the adoption and signs the Adoption Agreement in front of the judge (Family Code 8602). The hearing is often months after you file, so we work this out from the child's birth date and count a child who turns 12 within a year."
           },
           "infoBox": {
             "enabled": false,
@@ -4637,7 +4637,14 @@
           ],
           "labels": [],
           "nameId": "adopt_child_12",
-          "placeholder": ""
+          "placeholder": "",
+          "derive": {
+            "from": "adopt_child_dob",
+            "atLeast": 12,
+            "withinMonths": 12,
+            "yes": "Yes",
+            "no": "No"
+          }
         },
         {
           "questionId": 33,
@@ -6429,7 +6436,7 @@
         },
         {
           "questionId": 50,
-          "text": "Is your spouse or partner the child's mother or father?",
+          "text": "Is your spouse or partner the child's mother, father or parent?",
           "type": "dropdown",
           "logic": {
             "enabled": true,
@@ -6463,6 +6470,12 @@
                 "type": "checkbox",
                 "nodeId": "adopt_spouse_role_father",
                 "textboxText": ""
+              },
+              {
+                "trigger": "Parent",
+                "type": "checkbox",
+                "nodeId": "adopt_spouse_role_parent",
+                "textboxText": ""
               }
             ]
           },
@@ -6488,7 +6501,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "The Indian status papers list the child's mother and father by those words."
+            "text": "Your papers use this word for them. Choose Parent if mother or father doesn't fit."
           },
           "infoBox": {
             "enabled": false,
@@ -6524,7 +6537,8 @@
           },
           "options": [
             "Mother",
-            "Father"
+            "Father",
+            "Parent"
           ],
           "labels": [],
           "nameId": "adopt_spouse_role",
@@ -6544,6 +6558,10 @@
               {
                 "prevQuestion": "50",
                 "prevAnswer": "Father"
+              },
+              {
+                "prevQuestion": "50",
+                "prevAnswer": "Parent"
               }
             ]
           },
@@ -6650,6 +6668,116 @@
           "placeholder": ""
         },
         {
+          "questionId": 306,
+          "text": "Is the child's other parent their mother, father or parent?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "53",
+                "prevAnswer": "Yes"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "Mother",
+                "type": "checkbox",
+                "nodeId": "adopt_other_role_mother",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Father",
+                "type": "checkbox",
+                "nodeId": "adopt_other_role_father",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Parent",
+                "type": "checkbox",
+                "nodeId": "adopt_other_role_parent",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Your papers use this word for them. Choose Parent if mother or father doesn't fit."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "Mother",
+            "Father",
+            "Parent"
+          ],
+          "labels": [],
+          "nameId": "adopt_other_role",
+          "placeholder": ""
+        },
+        {
           "questionId": 57,
           "text": "What is the full name of the child's other parent?",
           "type": "text",
@@ -6657,8 +6785,16 @@
             "enabled": true,
             "conditions": [
               {
-                "prevQuestion": "53",
-                "prevAnswer": "Yes"
+                "prevQuestion": "306",
+                "prevAnswer": "Mother"
+              },
+              {
+                "prevQuestion": "306",
+                "prevAnswer": "Father"
+              },
+              {
+                "prevQuestion": "306",
+                "prevAnswer": "Parent"
               }
             ]
           },
@@ -6942,7 +7078,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "This tells the court and the investigator how this parent takes part. It is not a box on the request; the answer decides which papers this interview prepares (for example, a Parental Notification of Indian Status for a parent who can be reached) and what it tells you about the other steps."
+            "text": "Your answer decides which papers this interview prepares for this parent (for example, a Parental Notification of Indian Status for a parent who can be reached) and what your checklist tells you to do next."
           },
           "infoBox": {
             "enabled": false,
@@ -7049,7 +7185,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "Their written consent is a California Department of Social Services form, not a court form, so it is not filled in here. The other parent signs it in front of a notary public, a court clerk, a probation officer or a court investigator, and it goes to the investigator or the court before the adoption can be finished. The investigator or the court's self-help center can tell you where that form comes from."
+            "text": "Their consent is a state form, not a court form, so it isn't filled in here: Consent to Adoption (AD 2A/2B), from the California Department of Social Services at cdss.ca.gov. In California they sign it in front of a notary, a court clerk, a probation officer, a court investigator, an adoption agency worker or a county welfare worker. Outside California, a notary or a licensed adoption agency where they sign can witness it. Your spouse or partner signs a consent too: form AD 2, which the investigator can witness. The signed consents go to the court or the investigator before the adoption can finish."
           },
           "infoBox": {
             "enabled": false,
@@ -7208,13 +7344,18 @@
             ]
           },
           "jump": {
-            "enabled": false,
-            "conditions": []
+            "enabled": true,
+            "conditions": [
+              {
+                "option": "No",
+                "to": "end"
+              }
+            ]
           },
           "conditionalPDF": {
             "enabled": false,
             "pdfName": "",
-            "answer": "Yes"
+            "answer": "No"
           },
           "hiddenLogic": {
             "enabled": true,
@@ -7456,7 +7597,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "When a parent cannot be found, or has left the child with no contact or support for a year or more, the court can end that parent's rights only in a separate case: a petition to free the child from parental custody and control (Family Code section 7822). There is no statewide court form for that petition. It is written on pleading paper (some counties have a local form of their own), and the court's self-help center can help with it. Nothing in this interview files it. You can file the adoption request now; the adoption is finished after that case is decided."
+            "text": "There are two ways forward. 1) Inside this adoption (Family Code 8604). This works if your spouse or partner has custody by a court order or by agreement. And for a year, the other parent had no contact with the child and paid no support when they could. Then your spouse or partner can consent alone, after the other parent is served with a citation to come to the hearing. 2) A separate case to free the child from the other parent's custody and control (Family Code 7822). It has no filing fee, and its hearing is set within 45 days of filing. There is no statewide form for it: it is written on pleading paper, and some counties have a local form. Your court's self-help center can help you choose and prepare either one. Nothing in this interview files them. If you'll use the first way, answer Not yet."
           },
           "infoBox": {
             "enabled": false,
@@ -7662,7 +7803,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "A parent who does not agree keeps their rights unless the court ends them in a separate proceeding, such as a petition to free the child from parental custody and control (Family Code section 7800 and following). There is no statewide court form for it; it is written on pleading paper, and the court's self-help center or a lawyer can explain whether it applies. Nothing in this interview files it."
+            "text": "A parent who does not agree keeps their rights unless the court ends them or finds their consent isn't needed. That can happen in a separate case, such as a petition to free the child from parental custody and control (Family Code section 7800 and following). It can also happen inside the adoption: when the parent with custody consents, and for a year this parent had no contact with the child and paid no support when they could (Family Code 8604). The court's self-help center or a lawyer can explain whether either applies. Nothing in this interview files it."
           },
           "infoBox": {
             "enabled": false,
@@ -7725,14 +7866,6 @@
               },
               {
                 "prevQuestion": "62",
-                "prevAnswer": "No"
-              },
-              {
-                "prevQuestion": "63",
-                "prevAnswer": "Yes"
-              },
-              {
-                "prevQuestion": "63",
                 "prevAnswer": "No"
               },
               {
@@ -9055,7 +9188,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "This tells the court and the investigator how this parent takes part. It is not a box on the request; the answer decides which papers this interview prepares (for example, a Parental Notification of Indian Status for a parent who can be reached) and what it tells you about the other steps."
+            "text": "Your answer decides which papers this interview prepares for this parent (for example, a Parental Notification of Indian Status for a parent who can be reached) and what your checklist tells you to do next."
           },
           "infoBox": {
             "enabled": false,
@@ -9568,7 +9701,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "When a parent cannot be found, or has left the child with no contact or support for a year or more, the court can end that parent's rights only in a separate case: a petition to free the child from parental custody and control (Family Code section 7822). There is no statewide court form for that petition. It is written on pleading paper (some counties have a local form of their own), and the court's self-help center can help with it. Nothing in this interview files it. You can file the adoption request now; the adoption is finished after that case is decided."
+            "text": "There are two ways forward. 1) Inside the adoption (Family Code 8604). This works if the child's other parent has custody by a court order or by agreement. And for a year, this parent had no contact with the child and paid no support when they could. Then the parent with custody can consent alone, after this parent is served with a citation to come to the hearing. 2) A separate case to free the child from this parent's custody and control (Family Code 7822). It has no filing fee, and its hearing is set within 45 days of filing. There is no statewide form for it: it is written on pleading paper, and some counties have a local form. Your court's self-help center can help you choose and prepare either one. Nothing in this interview files them. If you'll use the first way, answer Not yet."
           },
           "infoBox": {
             "enabled": false,
@@ -9671,7 +9804,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "A parent who does not agree keeps their rights unless the court ends them in a separate proceeding, such as a petition to free the child from parental custody and control (Family Code section 7800 and following). There is no statewide court form for it; it is written on pleading paper, and the court's self-help center or a lawyer can explain whether it applies. Nothing in this interview files it."
+            "text": "A parent who does not agree keeps their rights unless the court ends them or finds their consent isn't needed. That can happen in a separate case, such as a petition to free the child from parental custody and control (Family Code section 7800 and following). It can also happen inside the adoption: when the parent with custody consents, and for a year this parent had no contact with the child and paid no support when they could (Family Code 8604). The court's self-help center or a lawyer can explain whether either applies. Nothing in this interview files it."
           },
           "infoBox": {
             "enabled": false,
@@ -10402,7 +10535,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "This tells the court and the investigator how this parent takes part. It is not a box on the request; the answer decides which papers this interview prepares (for example, a Parental Notification of Indian Status for a parent who can be reached) and what it tells you about the other steps."
+            "text": "Your answer decides which papers this interview prepares for this parent (for example, a Parental Notification of Indian Status for a parent who can be reached) and what your checklist tells you to do next."
           },
           "infoBox": {
             "enabled": false,
@@ -10916,7 +11049,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "When a parent cannot be found, or has left the child with no contact or support for a year or more, the court can end that parent's rights only in a separate case: a petition to free the child from parental custody and control (Family Code section 7822). There is no statewide court form for that petition. It is written on pleading paper (some counties have a local form of their own), and the court's self-help center can help with it. Nothing in this interview files it. You can file the adoption request now; the adoption is finished after that case is decided."
+            "text": "There are two ways forward. 1) Inside the adoption (Family Code 8604). This works if the child's other parent has custody by a court order or by agreement. And for a year, this parent had no contact with the child and paid no support when they could. Then the parent with custody can consent alone, after this parent is served with a citation to come to the hearing. 2) A separate case to free the child from this parent's custody and control (Family Code 7822). It has no filing fee, and its hearing is set within 45 days of filing. There is no statewide form for it: it is written on pleading paper, and some counties have a local form. Your court's self-help center can help you choose and prepare either one. Nothing in this interview files them. If you'll use the first way, answer Not yet."
           },
           "infoBox": {
             "enabled": false,
@@ -11122,7 +11255,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "A parent who does not agree keeps their rights unless the court ends them in a separate proceeding, such as a petition to free the child from parental custody and control (Family Code section 7800 and following). There is no statewide court form for it; it is written on pleading paper, and the court's self-help center or a lawyer can explain whether it applies. Nothing in this interview files it."
+            "text": "A parent who does not agree keeps their rights unless the court ends them or finds their consent isn't needed. That can happen in a separate case, such as a petition to free the child from parental custody and control (Family Code section 7800 and following). It can also happen inside the adoption: when the parent with custody consents, and for a year this parent had no contact with the child and paid no support when they could (Family Code 8604). The court's self-help center or a lawyer can explain whether either applies. Nothing in this interview files it."
           },
           "infoBox": {
             "enabled": false,
@@ -12045,7 +12178,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "In most stepparent adoptions an investigator writes a report for the judge before the hearing. The report is the investigator's, not yours to fill in."
+            "text": "An investigator writes a report for the judge before the hearing. The report is the investigator's, not yours to fill in. Only an adoption to confirm parentage can skip it (Family Code 9000.5)."
           },
           "infoBox": {
             "enabled": false,
@@ -30524,7 +30657,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "The Adoption Order lists the people at the hearing. The child usually comes; family and friends are welcome."
+            "text": "The Adoption Order lists the people at the hearing. The child usually comes; family and friends are welcome. If you'll sign the agreement outside a hearing and the court sets no hearing, answer No."
           },
           "infoBox": {
             "enabled": false,
@@ -34317,7 +34450,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 36,
-  "questionCounter": 306,
+  "questionCounter": 307,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Stepparent or Relative Adoption",
@@ -34410,7 +34543,26 @@
       "join": " "
     }
   ],
-  "alertRules": [],
+  "alertRules": [
+    {
+      "id": "alertRule0",
+      "alertNodeId": "802",
+      "mode": "all",
+      "message": "Only an adoption to confirm parentage can skip the investigation (Family Code 9000.5). Every other stepparent adoption needs one (Family Code 9001). Go back and choose who will do the investigation.",
+      "conditions": [
+        {
+          "questionId": "90",
+          "op": "is",
+          "value": "A stepparent adoption: I am married to, or the registered domestic partner of, the child's legal parent"
+        },
+        {
+          "questionId": "94",
+          "op": "is",
+          "value": "This is an adoption to confirm parentage, so no investigation is needed (the court can still order one)"
+        }
+      ]
+    }
+  ],
   "linkedCheckboxes": [],
   "inverseCheckboxes": [],
   "fieldCapacity": {
@@ -36046,6 +36198,26 @@
       }
     },
     {
+      "nameId": "adopt_pb_guess_mother",
+      "_why": "The other parent is not known by name: taken to be the parent the spouse or partner isn't (mother or father), as before the other parent's role was asked.",
+      "tickWhen": {
+        "all": [
+          "adopt_spouse_role_father",
+          "adopt_other_known_no"
+        ]
+      }
+    },
+    {
+      "nameId": "adopt_pb_guess_father",
+      "_why": "The other parent is not known by name: taken to be the parent the spouse or partner isn't (mother or father), as before the other parent's role was asked.",
+      "tickWhen": {
+        "all": [
+          "adopt_spouse_role_mother",
+          "adopt_other_known_no"
+        ]
+      }
+    },
+    {
       "nameId": "adopt_court_place",
       "joinWhenTicked": {
         "when": "adopt_court_city",
@@ -36203,20 +36375,26 @@
     },
     {
       "nameId": "adopt_pb_mother",
+      "_why": "The other parent is the child's mother: as the filer says (Q306), or, not known by name, when the spouse or partner is the father. Never assumed from a spouse who is a mother (two-mom families, ADOPT-203 review item 11).",
       "tickWhen": {
         "all": [
-          "adopt_path_step",
-          "adopt_spouse_role_father"
+          "adopt_path_step"
+        ],
+        "any": [
+          "adopt_other_role_mother",
+          "adopt_pb_guess_mother"
         ]
       }
     },
     {
       "nameId": "adopt_pb_father",
+      "_why": "In a relative adoption the second parent asked is the father; in a stepparent adoption, the other parent is the father as the filer says (Q306), or, not known by name, when the spouse or partner is the mother.",
       "tickWhen": {
         "all": [],
         "any": [
           "adopt_path_rel",
-          "adopt_spouse_role_mother"
+          "adopt_other_role_father",
+          "adopt_pb_guess_father"
         ]
       }
     },
@@ -36230,6 +36408,10 @@
         {
           "when": "adopt_pa_father",
           "words": "Father"
+        },
+        {
+          "when": "adopt_spouse_role_parent",
+          "words": "Parent"
         }
       ]
     },
@@ -36243,6 +36425,10 @@
         {
           "when": "adopt_pb_father",
           "words": "Father"
+        },
+        {
+          "when": "adopt_other_role_parent",
+          "words": "Parent"
         }
       ]
     },
@@ -36391,6 +36577,138 @@
         "when": "adopt_lawyer_yes",
         "fields": [
           "a203_sign_date"
+        ],
+        "separator": " "
+      }
+    },
+    {
+      "nameId": "adopt_mom_name_b",
+      "_why": "The other parent's name when they are the child's mother; blank otherwise.",
+      "joinWhenTicked": {
+        "when": "adopt_pb_mother",
+        "fields": [
+          "adopt_pb_name"
+        ],
+        "separator": " "
+      }
+    },
+    {
+      "nameId": "adopt_mom_addr_b",
+      "_why": "The other parent's addr when they are the child's mother; blank otherwise.",
+      "joinWhenTicked": {
+        "when": "adopt_pb_mother",
+        "fields": [
+          "adopt_pb_addr"
+        ],
+        "separator": " "
+      }
+    },
+    {
+      "nameId": "adopt_mom_street_b",
+      "_why": "The other parent's street when they are the child's mother; blank otherwise.",
+      "joinWhenTicked": {
+        "when": "adopt_pb_mother",
+        "fields": [
+          "adopt_pb_street"
+        ],
+        "separator": " "
+      }
+    },
+    {
+      "nameId": "adopt_mom_city_b",
+      "_why": "The other parent's city when they are the child's mother; blank otherwise.",
+      "joinWhenTicked": {
+        "when": "adopt_pb_mother",
+        "fields": [
+          "adopt_pb_city"
+        ],
+        "separator": " "
+      }
+    },
+    {
+      "nameId": "adopt_mom_st2_b",
+      "_why": "The other parent's st2 when they are the child's mother; blank otherwise.",
+      "joinWhenTicked": {
+        "when": "adopt_pb_mother",
+        "fields": [
+          "adopt_pb_st2"
+        ],
+        "separator": " "
+      }
+    },
+    {
+      "nameId": "adopt_mom_zip_b",
+      "_why": "The other parent's zip when they are the child's mother; blank otherwise.",
+      "joinWhenTicked": {
+        "when": "adopt_pb_mother",
+        "fields": [
+          "adopt_pb_zip"
+        ],
+        "separator": " "
+      }
+    },
+    {
+      "nameId": "adopt_dad_name_b",
+      "_why": "The other parent's name when they are the child's father; blank otherwise.",
+      "joinWhenTicked": {
+        "when": "adopt_pb_father",
+        "fields": [
+          "adopt_pb_name"
+        ],
+        "separator": " "
+      }
+    },
+    {
+      "nameId": "adopt_dad_addr_b",
+      "_why": "The other parent's addr when they are the child's father; blank otherwise.",
+      "joinWhenTicked": {
+        "when": "adopt_pb_father",
+        "fields": [
+          "adopt_pb_addr"
+        ],
+        "separator": " "
+      }
+    },
+    {
+      "nameId": "adopt_dad_street_b",
+      "_why": "The other parent's street when they are the child's father; blank otherwise.",
+      "joinWhenTicked": {
+        "when": "adopt_pb_father",
+        "fields": [
+          "adopt_pb_street"
+        ],
+        "separator": " "
+      }
+    },
+    {
+      "nameId": "adopt_dad_city_b",
+      "_why": "The other parent's city when they are the child's father; blank otherwise.",
+      "joinWhenTicked": {
+        "when": "adopt_pb_father",
+        "fields": [
+          "adopt_pb_city"
+        ],
+        "separator": " "
+      }
+    },
+    {
+      "nameId": "adopt_dad_st2_b",
+      "_why": "The other parent's st2 when they are the child's father; blank otherwise.",
+      "joinWhenTicked": {
+        "when": "adopt_pb_father",
+        "fields": [
+          "adopt_pb_st2"
+        ],
+        "separator": " "
+      }
+    },
+    {
+      "nameId": "adopt_dad_zip_b",
+      "_why": "The other parent's zip when they are the child's father; blank otherwise.",
+      "joinWhenTicked": {
+        "when": "adopt_pb_father",
+        "fields": [
+          "adopt_pb_zip"
         ],
         "separator": " "
       }
@@ -36848,20 +37166,26 @@
     },
     {
       "nameId": "adopt_pb_mother",
+      "_why": "The other parent is the child's mother: as the filer says (Q306), or, not known by name, when the spouse or partner is the father. Never assumed from a spouse who is a mother (two-mom families, ADOPT-203 review item 11).",
       "tickWhen": {
         "all": [
-          "adopt_path_step",
-          "adopt_spouse_role_father"
+          "adopt_path_step"
+        ],
+        "any": [
+          "adopt_other_role_mother",
+          "adopt_pb_guess_mother"
         ]
       }
     },
     {
       "nameId": "adopt_pb_father",
+      "_why": "In a relative adoption the second parent asked is the father; in a stepparent adoption, the other parent is the father as the filer says (Q306), or, not known by name, when the spouse or partner is the mother.",
       "tickWhen": {
         "all": [],
         "any": [
           "adopt_path_rel",
-          "adopt_spouse_role_mother"
+          "adopt_other_role_father",
+          "adopt_pb_guess_father"
         ]
       }
     },
@@ -36875,6 +37199,10 @@
         {
           "when": "adopt_pa_father",
           "words": "Father"
+        },
+        {
+          "when": "adopt_spouse_role_parent",
+          "words": "Parent"
         }
       ]
     },
@@ -36888,6 +37216,10 @@
         {
           "when": "adopt_pb_father",
           "words": "Father"
+        },
+        {
+          "when": "adopt_other_role_parent",
+          "words": "Parent"
         }
       ]
     },
@@ -38024,6 +38356,7 @@
     },
     {
       "nameId": "adopt_mom_name",
+      "_why": "The child's mother on ICWA-030 and ADOPT-220: whichever parent is the mother, or no one (two-mom, two-dad and Parent families; ADOPT-203 review item 11).",
       "joinWhenTicked": {
         "when": "adopt_pa_mother",
         "fields": [
@@ -38031,12 +38364,13 @@
         ],
         "separator": " ",
         "otherwise": [
-          "adopt_pb_name"
+          "adopt_mom_name_b"
         ]
       }
     },
     {
       "nameId": "adopt_mom_addr",
+      "_why": "The child's mother on ICWA-030 and ADOPT-220: whichever parent is the mother, or no one (two-mom, two-dad and Parent families; ADOPT-203 review item 11).",
       "joinWhenTicked": {
         "when": "adopt_pa_mother",
         "fields": [
@@ -38044,12 +38378,13 @@
         ],
         "separator": " ",
         "otherwise": [
-          "adopt_pb_addr"
+          "adopt_mom_addr_b"
         ]
       }
     },
     {
       "nameId": "adopt_dad_name",
+      "_why": "The child's father on ICWA-030 and ADOPT-220: whichever parent is the father, or no one (two-mom, two-dad and Parent families; ADOPT-203 review item 11).",
       "joinWhenTicked": {
         "when": "adopt_pa_father",
         "fields": [
@@ -38057,12 +38392,13 @@
         ],
         "separator": " ",
         "otherwise": [
-          "adopt_pb_name"
+          "adopt_dad_name_b"
         ]
       }
     },
     {
       "nameId": "adopt_dad_addr",
+      "_why": "The child's father on ICWA-030 and ADOPT-220: whichever parent is the father, or no one (two-mom, two-dad and Parent families; ADOPT-203 review item 11).",
       "joinWhenTicked": {
         "when": "adopt_pa_father",
         "fields": [
@@ -38070,7 +38406,7 @@
         ],
         "separator": " ",
         "otherwise": [
-          "adopt_pb_addr"
+          "adopt_dad_addr_b"
         ]
       }
     },
@@ -41536,20 +41872,26 @@
     },
     {
       "nameId": "adopt_pb_mother",
+      "_why": "The other parent is the child's mother: as the filer says (Q306), or, not known by name, when the spouse or partner is the father. Never assumed from a spouse who is a mother (two-mom families, ADOPT-203 review item 11).",
       "tickWhen": {
         "all": [
-          "adopt_path_step",
-          "adopt_spouse_role_father"
+          "adopt_path_step"
+        ],
+        "any": [
+          "adopt_other_role_mother",
+          "adopt_pb_guess_mother"
         ]
       }
     },
     {
       "nameId": "adopt_pb_father",
+      "_why": "In a relative adoption the second parent asked is the father; in a stepparent adoption, the other parent is the father as the filer says (Q306), or, not known by name, when the spouse or partner is the mother.",
       "tickWhen": {
         "all": [],
         "any": [
           "adopt_path_rel",
-          "adopt_spouse_role_mother"
+          "adopt_other_role_father",
+          "adopt_pb_guess_father"
         ]
       }
     },
@@ -41689,6 +42031,7 @@
     },
     {
       "nameId": "adopt_mom_name",
+      "_why": "The child's mother on ICWA-030 and ADOPT-220: whichever parent is the mother, or no one (two-mom, two-dad and Parent families; ADOPT-203 review item 11).",
       "joinWhenTicked": {
         "when": "adopt_pa_mother",
         "fields": [
@@ -41696,12 +42039,13 @@
         ],
         "separator": " ",
         "otherwise": [
-          "adopt_pb_name"
+          "adopt_mom_name_b"
         ]
       }
     },
     {
       "nameId": "adopt_mom_street",
+      "_why": "The child's mother on ICWA-030 and ADOPT-220: whichever parent is the mother, or no one (two-mom, two-dad and Parent families; ADOPT-203 review item 11).",
       "joinWhenTicked": {
         "when": "adopt_pa_mother",
         "fields": [
@@ -41709,12 +42053,13 @@
         ],
         "separator": " ",
         "otherwise": [
-          "adopt_pb_street"
+          "adopt_mom_street_b"
         ]
       }
     },
     {
       "nameId": "adopt_mom_city",
+      "_why": "The child's mother on ICWA-030 and ADOPT-220: whichever parent is the mother, or no one (two-mom, two-dad and Parent families; ADOPT-203 review item 11).",
       "joinWhenTicked": {
         "when": "adopt_pa_mother",
         "fields": [
@@ -41722,12 +42067,13 @@
         ],
         "separator": " ",
         "otherwise": [
-          "adopt_pb_city"
+          "adopt_mom_city_b"
         ]
       }
     },
     {
       "nameId": "adopt_mom_st2",
+      "_why": "The child's mother on ICWA-030 and ADOPT-220: whichever parent is the mother, or no one (two-mom, two-dad and Parent families; ADOPT-203 review item 11).",
       "joinWhenTicked": {
         "when": "adopt_pa_mother",
         "fields": [
@@ -41735,12 +42081,13 @@
         ],
         "separator": " ",
         "otherwise": [
-          "adopt_pb_st2"
+          "adopt_mom_st2_b"
         ]
       }
     },
     {
       "nameId": "adopt_mom_zip",
+      "_why": "The child's mother on ICWA-030 and ADOPT-220: whichever parent is the mother, or no one (two-mom, two-dad and Parent families; ADOPT-203 review item 11).",
       "joinWhenTicked": {
         "when": "adopt_pa_mother",
         "fields": [
@@ -41748,12 +42095,13 @@
         ],
         "separator": " ",
         "otherwise": [
-          "adopt_pb_zip"
+          "adopt_mom_zip_b"
         ]
       }
     },
     {
       "nameId": "adopt_dad_name",
+      "_why": "The child's father on ICWA-030 and ADOPT-220: whichever parent is the father, or no one (two-mom, two-dad and Parent families; ADOPT-203 review item 11).",
       "joinWhenTicked": {
         "when": "adopt_pa_father",
         "fields": [
@@ -41761,12 +42109,13 @@
         ],
         "separator": " ",
         "otherwise": [
-          "adopt_pb_name"
+          "adopt_dad_name_b"
         ]
       }
     },
     {
       "nameId": "adopt_dad_street",
+      "_why": "The child's father on ICWA-030 and ADOPT-220: whichever parent is the father, or no one (two-mom, two-dad and Parent families; ADOPT-203 review item 11).",
       "joinWhenTicked": {
         "when": "adopt_pa_father",
         "fields": [
@@ -41774,12 +42123,13 @@
         ],
         "separator": " ",
         "otherwise": [
-          "adopt_pb_street"
+          "adopt_dad_street_b"
         ]
       }
     },
     {
       "nameId": "adopt_dad_city",
+      "_why": "The child's father on ICWA-030 and ADOPT-220: whichever parent is the father, or no one (two-mom, two-dad and Parent families; ADOPT-203 review item 11).",
       "joinWhenTicked": {
         "when": "adopt_pa_father",
         "fields": [
@@ -41787,12 +42137,13 @@
         ],
         "separator": " ",
         "otherwise": [
-          "adopt_pb_city"
+          "adopt_dad_city_b"
         ]
       }
     },
     {
       "nameId": "adopt_dad_st2",
+      "_why": "The child's father on ICWA-030 and ADOPT-220: whichever parent is the father, or no one (two-mom, two-dad and Parent families; ADOPT-203 review item 11).",
       "joinWhenTicked": {
         "when": "adopt_pa_father",
         "fields": [
@@ -41800,12 +42151,13 @@
         ],
         "separator": " ",
         "otherwise": [
-          "adopt_pb_st2"
+          "adopt_dad_st2_b"
         ]
       }
     },
     {
       "nameId": "adopt_dad_zip",
+      "_why": "The child's father on ICWA-030 and ADOPT-220: whichever parent is the father, or no one (two-mom, two-dad and Parent families; ADOPT-203 review item 11).",
       "joinWhenTicked": {
         "when": "adopt_pa_father",
         "fields": [
@@ -41813,7 +42165,7 @@
         ],
         "separator": " ",
         "otherwise": [
-          "adopt_pb_zip"
+          "adopt_dad_zip_b"
         ]
       }
     },
@@ -42069,20 +42421,26 @@
     },
     {
       "nameId": "adopt_pb_mother",
+      "_why": "The other parent is the child's mother: as the filer says (Q306), or, not known by name, when the spouse or partner is the father. Never assumed from a spouse who is a mother (two-mom families, ADOPT-203 review item 11).",
       "tickWhen": {
         "all": [
-          "adopt_path_step",
-          "adopt_spouse_role_father"
+          "adopt_path_step"
+        ],
+        "any": [
+          "adopt_other_role_mother",
+          "adopt_pb_guess_mother"
         ]
       }
     },
     {
       "nameId": "adopt_pb_father",
+      "_why": "In a relative adoption the second parent asked is the father; in a stepparent adoption, the other parent is the father as the filer says (Q306), or, not known by name, when the spouse or partner is the mother.",
       "tickWhen": {
         "all": [],
         "any": [
           "adopt_path_rel",
-          "adopt_spouse_role_mother"
+          "adopt_other_role_father",
+          "adopt_pb_guess_father"
         ]
       }
     },
@@ -42955,20 +43313,26 @@
     },
     {
       "nameId": "adopt_pb_mother",
+      "_why": "The other parent is the child's mother: as the filer says (Q306), or, not known by name, when the spouse or partner is the father. Never assumed from a spouse who is a mother (two-mom families, ADOPT-203 review item 11).",
       "tickWhen": {
         "all": [
-          "adopt_path_step",
-          "adopt_spouse_role_father"
+          "adopt_path_step"
+        ],
+        "any": [
+          "adopt_other_role_mother",
+          "adopt_pb_guess_mother"
         ]
       }
     },
     {
       "nameId": "adopt_pb_father",
+      "_why": "In a relative adoption the second parent asked is the father; in a stepparent adoption, the other parent is the father as the filer says (Q306), or, not known by name, when the spouse or partner is the mother.",
       "tickWhen": {
         "all": [],
         "any": [
           "adopt_path_rel",
-          "adopt_spouse_role_mother"
+          "adopt_other_role_father",
+          "adopt_pb_guess_father"
         ]
       }
     },
@@ -42982,6 +43346,10 @@
         {
           "when": "adopt_pa_father",
           "words": "Father"
+        },
+        {
+          "when": "adopt_spouse_role_parent",
+          "words": "Parent"
         }
       ]
     },
@@ -42995,6 +43363,10 @@
         {
           "when": "adopt_pb_father",
           "words": "Father"
+        },
+        {
+          "when": "adopt_other_role_parent",
+          "words": "Parent"
         }
       ]
     },
@@ -45190,6 +45562,12 @@
             "a203_12a": true,
             "a203_8c": true,
             "a203_9a": true,
+            "adopt_dad_name_b": "adopt_father_name",
+            "adopt_dad_addr_b": "adopt_fat_street, adopt_fat_city, WY 90210",
+            "adopt_dad_street_b": "adopt_fat_street",
+            "adopt_dad_city_b": "adopt_fat_city",
+            "adopt_dad_st2_b": "WY",
+            "adopt_dad_zip_b": "90210",
             "a205_attached": true,
             "a205_is_2b": true,
             "a205_sign_name": "adopt_p1_name Maria Elena Ro[end]",
@@ -45916,7 +46294,7 @@
             "question-container-290"
           ],
           "markers": true,
-          "logic": "73355:1v3ilw6"
+          "logic": "73584:19d73ud"
         },
         "minimum": {
           "values": {
@@ -46333,9 +46711,9 @@
             "question-container-265"
           ],
           "markers": true,
-          "logic": "73355:1v3ilw6"
+          "logic": "73584:19d73ud"
         },
-        "bakedAt": "2026-12-09T18:08:17.412Z"
+        "bakedAt": "2026-12-10T23:56:48.444Z"
       },
       "section": {
         "maximum": {
@@ -47640,6 +48018,12 @@
             "a203_12a": true,
             "a203_8c": true,
             "a203_9a": true,
+            "adopt_dad_name_b": "adopt_father_name",
+            "adopt_dad_addr_b": "adopt_fat_street, adopt_fat_city, WY 90210",
+            "adopt_dad_street_b": "adopt_fat_street",
+            "adopt_dad_city_b": "adopt_fat_city",
+            "adopt_dad_st2_b": "WY",
+            "adopt_dad_zip_b": "90210",
             "a205_attached": true,
             "a205_is_2b": true,
             "a205_sign_name": "adopt_p1_name Maria Elena Ro[end]",
@@ -48368,7 +48752,7 @@
             "question-container-290"
           ],
           "markers": true,
-          "logic": "73343:1xipnoy"
+          "logic": "73572:1aadlw1"
         },
         "minimum": {
           "values": {
@@ -48792,11 +49176,11 @@
             "question-container-267"
           ],
           "markers": true,
-          "logic": "73343:1xipnoy"
+          "logic": "73572:1aadlw1"
         },
-        "bakedAt": "2026-12-09T18:08:38.124Z"
+        "bakedAt": "2026-12-10T23:57:08.381Z"
       }
     },
-    "bakedAt": "2026-12-09T18:08:38.125Z"
+    "bakedAt": "2026-12-10T23:57:08.381Z"
   }
 }

@@ -2,8 +2,10 @@
    three approvers (Adam, then Rob, then Rich; owner's request, November 25, 2026), never by the public:
    showing a form as "not approved" would cost the trust the site runs on (PRODUCT.md, principle 1).
    Each chain has four steps: the Test Suite first (owner's request, December 9, 2026), passed when the
-   form's published version passed every publish check, then the three people. Adam's turn starts only
-   once the Test Suite has passed; nobody approves or takes back the Test Suite's step by hand.
+   form's published version passed every publish check, its saved real-life scenarios among them (December 10,
+   2026: a version whose pages pass without scenarios shows "Content not checked" and isn't passed),
+   then the three people. Adam's turn starts only once the Test Suite has passed; nobody approves or takes back
+   the Test Suite's step by hand.
 
    - A badge in the top-right corner of each live form's card: approved by all three, how many of three,
      or none. A tick, a count, or an empty ring. A card that asks first stands for several interviews:
@@ -123,6 +125,8 @@
   // Short, so each step stays on one line; what it means is in the message under the list.
   function testWords(s) {
     if (s.approved) return 'Passed ' + when(s.at);
+    if (s.pagesOnly) return 'Content not checked';
+    if (s.olderChecks) return 'Passed older checks';
     if (s.earlierVersion) return 'Passed an earlier version (' + when(s.at) + ')';
     return 'Not passed yet';
   }
@@ -134,8 +138,10 @@
     var form = state.forms[folder];
     var ol = el('ol', 'fs-approval-pop__steps');
     form.steps.forEach(function (s, i) {
-      var li = el('li', (s.approved ? 'is-done' : (s.earlierVersion ? 'is-old' : s.held ? 'is-held' : '')) + (s.auto ? ' is-auto' : ''));
+      var li = el('li', (s.approved ? 'is-done' : (s.earlierVersion ? 'is-old' : (s.pagesOnly || s.olderChecks) ? 'is-partial' : s.held ? 'is-held' : '')) + (s.auto ? ' is-auto' : ''));
       if (s.auto && s.approved && s.checks) li.title = 'This version passed all ' + s.checks + ' publish checks';
+      if (s.auto && s.pagesOnly) li.title = 'This version passed all ' + s.checks + ' page checks, but has no saved real-life scenarios yet';
+      if (s.auto && s.olderChecks) li.title = 'This version passed ' + s.checks + ' checks, before newer checks were added';
       li.appendChild(el('span', 'fs-approval-pop__who', (i + 1) + '. ' + s.name + (s.key === me.key ? ' (you)' : '')));
       li.appendChild(el('span', 'fs-approval-pop__what', s.auto ? testWords(s)
         : s.approved ? 'Approved ' + when(s.at)
@@ -158,7 +164,10 @@
     } else {
       var waiting = form.steps.find(function (s) { return !s.approved; });
       var held = form.steps.filter(function (s) { return s.held; }).map(function (s) { return (s.key === me.key ? 'Your' : s.name + '’s') + ' approval (' + when(s.at) + ')'; });
-      if (waiting && waiting.auto) msg.textContent = 'Waiting for this version to pass the test suite.'
+      if (waiting && waiting.auto) msg.textContent = (waiting.pagesOnly
+          ? 'Its pages pass every check, but its papers haven’t been checked with saved real-life scenarios yet.'
+          : waiting.olderChecks ? 'It passed the checks as they were then. Checks were added since, so it needs to pass them when it’s published again.'
+          : 'Waiting for this version to pass the test suite.')
         + (held.length ? ' ' + held.join(' and ') + (held.length > 1 ? ' count' : ' counts') + ' once it does.' : '');
       else if (waiting && waiting.key !== me.key) msg.textContent = 'Waiting for ' + waiting.name + '.';
     }

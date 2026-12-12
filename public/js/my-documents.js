@@ -234,6 +234,21 @@
     if (el.type === 'checkbox' || el.type === 'radio') return el.checked ? 'Yes' : '';
     return String(el.value || '').trim();
   }
+  // "answer": { "<question name>": ["<answer>", ...] } - that question's answer is one of these; "answerNot": none of
+  // these (December 10, 2026: ADOPT-203's checklist was the same for every family, because its steps could only follow
+  // which forms the packet has; now they follow the other parent's answer, the investigator chosen and the county).
+  // An answer ending in "*" matches any answer that starts with the words before it.
+  function answerMatches(want, v) {
+    return [].concat(want).some(function (w) { w = String(w); return w.slice(-1) === '*' ? v.indexOf(w.slice(0, -1)) === 0 : v === w; });
+  }
+  function answersHold(cond) {
+    if (cond.answer && !Object.keys(cond.answer).every(function (n) { return answerMatches(cond.answer[n], answerOf(n)); })) return false;
+    if (cond.answerNot && Object.keys(cond.answerNot).some(function (n) { var v = answerOf(n); return !!v && answerMatches(cond.answerNot[n], v); })) return false;
+    // "answerAny": at least one of these questions has one of its answers (a relative adoption asks about the mother
+    // and the father separately: either one who has died, say).
+    if (cond.answerAny && !Object.keys(cond.answerAny).some(function (n) { var v = answerOf(n); return !!v && answerMatches(cond.answerAny[n], v); })) return false;
+    return true;
+  }
   function stepText(text) {
     var blank = false;
     var out = String(text).replace(/\{\{([A-Za-z0-9_]+)\}\}/g, function (m, name) { var v = answerOf(name); if (!v) blank = true; return v; });
@@ -248,6 +263,7 @@
     var has = await packetHas();
     return g.steps.filter(function (st) {
       if (st.if && st.if.ticked && !st.if.ticked.some(function (n) { return !!answerOf(n); })) return false;
+      if (st.if && !answersHold(st.if)) return false;
       if (!st.if || !st.if.anyForms) return true;
       return st.if.anyForms.some(function (c) { return has[c] || String(c).split('/').some(function (x) { return has[x]; }); });
     }).map(function (st) { return stepText(st.text); }).filter(Boolean);
@@ -385,7 +401,8 @@
             if (!x.if) return true;
             if (x.if.ticked && !x.if.ticked.some(function (n) { return !!answerOf(n); })) return false;
             if (x.if.anyForms && !x.if.anyForms.some(function (c) { return has[c]; })) return false;
-            return !!(x.if.ticked || x.if.anyForms);
+            if (!answersHold(x.if)) return false;
+            return !!(x.if.ticked || x.if.anyForms || x.if.answer || x.if.answerNot || x.if.answerAny);
           });
         }, function () { return []; });
     }
@@ -517,21 +534,44 @@
   // page count, and My Forms can't group it (December 2, 2026).
   function bare(name) { return String(name || '').replace(/\.pdf$/i, '').replace(/^MC-025 Attachment,\s*/i, '').replace(/[\/:*?"<>|]+/g, '-').replace(/ +/g, ' ').trim().toLowerCase(); }
   function groupOfTier(t) { return t === 1 ? 'main' : t === 4 ? 'other' : 'added'; }
-  // The packet's form number, for the Preview heading and My Forms: the card's (catalog.json "code") when the packet's
-  // first main form is that form, the first main form's own number when it isn't. One card can stand for packets that
-  // don't all file its form: the adoption card is ADOPT-203, the stepparent request, and a relative adoption files
-  // ADOPT-210 and ADOPT-200, so its preview was headed by a form it didn't have (December 2, 2026; tests/my-documents.test.js
-  // "main forms first").
+  // The packet's form number, for the Preview heading, Your Filing Checklist and My Forms: the card's (catalog.json
+  // "code") when any of the packet's main forms is that form; otherwise the main form that starts the case (a
+  // request, petition, application, complaint or claim), and only then the first main form. One card can stand for
+  // packets that don't all file its form: the adoption card is ADOPT-203, the stepparent request, and a relative
+  // adoption files ADOPT-200 (December 2, 2026). Until December 10, 2026 only the first main form was compared, and
+  // the adoption packet's first is the Adoption Agreement, so a stepparent's preview and checklist were headed
+  // "ADOPT-210" (outside review of ADOPT-203); tests/my-documents.test.js "main forms first".
   function packetCodeOf(info, list) {
-    var first = (list || []).filter(function (x) { return x && x.tier === 1 && x.displayName; })[0];
-    if (!first) return info.code;
-    var label = String(first.displayName).replace(/\.pdf$/i, '');
-    var its = String(info.code || '').split('/').some(function (c) { return c && (label === c || label.indexOf(c + ' ') === 0); });
-    return its ? info.code : label.split(' ')[0];
+    var mains = (list || []).filter(function (x) { return x && x.tier === 1 && x.displayName; });
+    if (!mains.length) return info.code;
+    var label = function (x) { return String(x.displayName).replace(/\.pdf$/i, ''); };
+    var codes = String(info.code || '').split('/').filter(Boolean);
+    if (mains.some(function (x) { var l = label(x); return codes.some(function (c) { return l === c || l.indexOf(c + ' ') === 0; }); })) return info.code;
+    var starts = mains.filter(function (x) { return /\b(Request|Petition|Application|Complaint|Claim)\b/i.test(label(x)); })[0];
+    return label(starts || mains[0]).split(' ')[0];
   }
   async function packetList() {
     if (typeof fwTakeBackBeforePosting === 'function') { try { fwTakeBackBeforePosting(); } catch (e) {} }
-    try { return (typeof getAllPdfsList === 'function' ? await getAllPdfsList() : []) || []; } catch (e) { return []; }
+    var list;
+    try { list = (typeof getAllPdfsList === 'function' ? await getAllPdfsList() : []) || []; } catch (e) { return []; }
+    try { return leadFirst(list, packetCodeOf(await formInfo(), list)); } catch (e) { return list; }
+  }
+  // The form the packet is known by leads its main forms (Preview my forms, My Forms): the request people file, not
+  // the Adoption Agreement signed at the hearing that the adoption flowchart happens to start with (outside review
+  // of ADOPT-203, December 10, 2026: "Lead with the Request: it's the form people file").
+  function leadFirst(list, code) {
+    var isMain = function (x) { return x && x.tier === 1 && x.displayName; };
+    var first = -1, lead = -1;
+    list.forEach(function (x, i) {
+      if (!isMain(x)) return;
+      if (first < 0) first = i;
+      var l = String(x.displayName).replace(/\.pdf$/i, '');
+      if (lead < 0 && code && (l === code || l.indexOf(code + ' ') === 0)) lead = i;
+    });
+    if (lead <= first) return list;
+    var out = list.slice();
+    out.splice(first, 0, out.splice(lead, 1)[0]);
+    return out;
   }
   function placeOf(list, name) {
     var key = bare(name);

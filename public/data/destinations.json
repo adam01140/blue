@@ -5,7 +5,8 @@
   "finish.<kind>.line: the line under 'Your forms are ready' (scripts/sync-layout.js writes it into the page from data/checklists.json). One line on a desktop: scripts/check-guides.js measures it. 'court' says whether the papers themselves are filed with a court. 'evidence': each must match a step of the interview's checklist (case-insensitive); for a kind whose papers don't go to a court, the first is the step that sends them where they go, and no checklist of a court kind may have one. 'contradicts': no step may match. 'referrals': the referral kinds that fit.",
   "referral.<kind>.text: the help line in the footer of Your Filing Checklist.pdf (js/my-documents.js); .html: the same on the card's intro page and its category page (scripts/build-catalog.js). 'groups': a category whose cards all share a group but not one kind.",
   "Sources for the referrals: courts' self-help centers help with court cases (selfhelp.courts.ca.gov); the State Bar certifies Estate Planning, Trust & Probate Law specialists (calbar.ca.gov, Find a Certified Specialist); legal services for people 60 or older, through each county's Area Agency on Aging (aging.ca.gov, Legal Services); only a lawyer or a representative accredited by the Justice Department's Recognition and Accreditation Program can give immigration legal advice, and a notary public can't (uscis.gov, Avoid Scams: Legal Services; justice.gov/eoir).",
-  "Small claims (persona review, December 2, 2026): the small claims forms send people to the county's free small claims advisor ('Your county’s Small Claims Advisor can help for free', SC-100, SC-120, SC-108, SC-290; SC-100-INFO: 'The law requires each county to provide assistance in small claims cases free of charge'). The small claims cards name \"small-claims\"; EJ-001 and EJ-100, which serve civil judgments too, keep \"court\"."
+  "Small claims (persona review, December 2, 2026): the small claims forms send people to the county's free small claims advisor ('Your county’s Small Claims Advisor can help for free', SC-100, SC-120, SC-108, SC-290; SC-100-INFO: 'The law requires each county to provide assistance in small claims cases free of charge'). The small claims cards name \"small-claims\"; EJ-001 and EJ-100, which serve civil judgments too, keep \"court\".",
+  "court-sign-later (December 10, 2026): an outside review of ADOPT-203 found the finish screen saying \"print, sign and file them\" while the checklist said \"Don't sign the Adoption Agreement yet. You sign it in front of the judge.\" A court checklist with a step that says not to sign something yet, or to sign it in front of a judge or clerk, contradicts the court line; its line sends the person to the checklist for what to sign now."
  ],
  "finish": {
   "court": {
@@ -17,6 +18,26 @@
    ],
    "evidence": [
     "^(?=.*\\b(file|filed|filing|turn in|take|give|bring|return|send|mail)\\b)(?=.*\\b(court|clerk)\\b)"
+   ],
+   "contradicts": [
+    "\\bnothing (is|gets) filed with (a|the|any) court\\b",
+    "\\b(do not|don.t) file (this form|it) (with|at|in) the court\\b",
+    "\\b(do not|don.t) file it or e-file it\\b",
+    "\\bnot part of your case file\\b",
+    "\\b(do not|don.t) sign\\b",
+    "\\bsign[^.]*\\bin front of (the|a) (judge|court clerk|clerk)\\b"
+   ]
+  },
+  "court-sign-later": {
+   "line": "Download them below. Sign what your checklist says, then file them with the court.",
+   "court": true,
+   "referrals": [
+    "court",
+    "small-claims"
+   ],
+   "evidence": [
+    "^(?=.*\\b(file|filed|filing|turn in|take|give|bring|return|send|mail)\\b)(?=.*\\b(court|clerk)\\b)",
+    "\\b(do not|don.t) sign\\b|\\bsign[^.]*\\bin front of (the|a) (judge|court clerk|clerk)\\b"
    ],
    "contradicts": [
     "\\bnothing (is|gets) filed with (a|the|any) court\\b",

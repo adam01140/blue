@@ -195,12 +195,25 @@
       return el.tagName === 'INPUT' && (type === 'text' || type === 'search')
         && String(el.getAttribute('oninput') || '').indexOf('formatCurrencyInput') === -1;
     }
+    // A packet whose papers are all dated by hand: an entry with "wholePacket": true, on a form only that packet makes
+    // (ADOPT-203). Every paper the page makes then leaves its dates blank, not only the one the entry names (owner's
+    // decision after the outside review of ADOPT-203, December 10, 2026). Otherwise the paper's own entry, if any.
+    function fwSignedLaterEntry(all, code) {
+      if (!all) return null;
+      if (code && all[code]) return all[code];
+      var forms = (typeof window !== 'undefined' && Array.isArray(window.__PROJECT_FORMS__)) ? window.__PROJECT_FORMS__ : [];
+      for (var i = 0; i < forms.length; i++) {
+        var c = String((forms[i] && forms[i].name) || '').split(' ')[0].toUpperCase();
+        if (c && all[c] && all[c].wholePacket) return all[c];
+      }
+      return null;
+    }
     // The date beside a signature on a paper signed later in front of a notary, a judge or witnesses
     // (fwSignedLater, from signed-later.js) is left blank to write in that day: every box the page fills from today
     // on that paper, other than a length of time worked out from today (an age), and any box the entry names.
     function fwSignedLaterBlanks(fd, code, page) {
       var all = (typeof window !== 'undefined' && window.fwSignedLater) || null;
-      var entry = all && code ? all[code] : null;
+      var entry = fwSignedLaterEntry(all, code);
       var blank = [];
       if (!entry) return blank;
       var fromToday = (typeof fwDateDerivedIds === 'function') ? fwDateDerivedIds() : { current_date: true };
@@ -1617,58 +1630,6 @@
       if (n) { refresh(); n += sweep([{ qid: qid, shown: shown }]); }
       return n;
     }
-    // What the entries on screen hold, by id; then put back into the entries built anew, quietly, and the
-    // events each box's own handlers make the rest from (a choice's hidden PDF box, a date's caption).
-    function held(qid) {
-      var box = document.getElementById('labelContainer' + qid);
-      if (!box) return null;
-      var h = {};
-      box.querySelectorAll('input, select, textarea').forEach(function (el) {
-        var t = String(el.type || '').toLowerCase();
-        if (el.id && t !== 'button' && t !== 'submit' && t !== 'reset' && t !== 'image' && t !== 'file') h[el.id] = { el: el, value: el.value, checked: !!el.checked };
-      });
-      return h;
-    }
-    function putBack(h) {
-      var done = {}, put = 0;
-      for (var round = 0; round < 2; round++) {
-        var moved = [];
-        Object.keys(h).forEach(function (id) {
-          if (done[id]) return;
-          var was = h[id], el = document.getElementById(id);
-          if (!el || el === was.el) return;
-          done[id] = true;
-          var t = String(el.type || '').toLowerCase();
-          if (t === 'checkbox' || t === 'radio') { if (el.checked === was.checked) return; el.checked = was.checked; }
-          else { if (el.value === was.value) return; el.value = was.value; }
-          moved.push(el);
-        });
-        if (!moved.length) break;
-        put += moved.length;
-        moved.forEach(function (el) {
-          try {
-            var t = String(el.type || '').toLowerCase();
-            if (t !== 'checkbox' && t !== 'radio' && el.tagName !== 'SELECT') el.dispatchEvent(new Event('input', { bubbles: true }));
-            el.dispatchEvent(new Event('change', { bubbles: true }));
-          } catch (e) { /* one box's handler must not stop the rest */ }
-        });
-      }
-      // A dropdown's answer box (dropdownMirror), which a fill or a restore makes beside it: made again.
-      if (typeof w.createHiddenCheckbox === 'function') {
-        Object.keys(h).forEach(function (id) {
-          var was = h[id];
-          if (!was.checked || was.el.type !== 'checkbox' || document.getElementById(id)) return;
-          var wrap = was.el.closest('[id^="dropdowntext_"]');
-          var base = wrap ? wrap.id.slice(13) : '';
-          var sel = base ? document.getElementById(base) : null;
-          if (!sel || sel.tagName !== 'SELECT' || !sel.value) return;
-          try { w.createHiddenCheckbox(id, was.el.name || id, base); put++; } catch (e) {}
-        });
-      }
-      if (put && typeof w.fwSyncDateFields === 'function') { try { w.fwSyncDateFields(); } catch (e) {} }
-      return put;
-    }
-
     // A person changes the count: the entries kept keep what they held; the ones gone leave nothing.
     var pageShow = w.showTextboxLabels;
     if (lacks(pageShow, 'fwPutEntriesBack')) w.showTextboxLabels = function (questionId) {
@@ -1728,6 +1689,190 @@
     };
   }
   /* BLOCK-ENTRIES-FIX:END */
+
+  /* ---- A numbered block built again keeps what its entries hold (December 11, 2026) ---- */
+  // The page builds a numbered block's entries anew (showTextboxLabels) whenever its count question raises a change,
+  // and keeps what they held only when a person moved the count. Other changes come from the page itself: the pass
+  // that re-raises every question's change after the page loads (triggerVisibilityUpdates) runs in idle moments and
+  // takes seconds on a big page, and the same pass runs after a draft is put back. When it reached "How many
+  // children" after the names were in, it built the five entries again, empty: the guardianship of a child's estate
+  // printed GC-248, GC-021 and ICWA-030 with no child's name, one run in six (tools/tests/g-forms.test.js, final
+  // checks December 11, 2026). Now, outside a restore or a fill (which fill the entries themselves), a block built
+  // again gets back what its entries held, by id: an entry kept keeps its answer, an entry gone leaves nothing.
+  // Test: tools/tests/block-rebuild-keeps.test.js.
+  keepEntriesOnRebuild();
+  function keepEntriesOnRebuild() {
+    var pageShow = window.showTextboxLabels;
+    if (typeof pageShow !== 'function' || pageShow.__fwKeepsEntries) return;
+    function busy() { return !!(window.__MAX_FILL_IN_PROGRESS__ || window.isInitialAutofill || window.__fwReplayingAnswers); }
+    var keeping = function (questionId) {
+      var h = null;
+      try {
+        if (!busy()) {
+          h = held(String(questionId));
+          var holds = h && Object.keys(h).some(function (id) { var x = h[id]; return x.checked || String(x.value || '') !== ''; });
+          if (!holds) h = null;
+        }
+      } catch (e) { h = null; }
+      var result = pageShow.apply(this, arguments);
+      try { if (h) putBack(h); } catch (e) { /* the page's own work is done; keeping never undoes it */ }
+      return result;
+    };
+    keeping.__fwKeepsEntries = true;
+    window.showTextboxLabels = keeping;
+  }
+
+  // What the entries on screen hold, by id; then put back into the entries built anew, quietly, and the
+  // events each box's own handlers make the rest from (a choice's hidden PDF box, a date's caption).
+  function held(qid) {
+    var box = document.getElementById('labelContainer' + qid);
+    if (!box) return null;
+    var h = {};
+    box.querySelectorAll('input, select, textarea').forEach(function (el) {
+      var t = String(el.type || '').toLowerCase();
+      if (el.id && t !== 'button' && t !== 'submit' && t !== 'reset' && t !== 'image' && t !== 'file') h[el.id] = { el: el, value: el.value, checked: !!el.checked };
+    });
+    return h;
+  }
+  function putBack(h) {
+    var done = {}, put = 0;
+    for (var round = 0; round < 2; round++) {
+      var moved = [];
+      Object.keys(h).forEach(function (id) {
+        if (done[id]) return;
+        var was = h[id], el = document.getElementById(id);
+        if (!el || el === was.el) return;
+        done[id] = true;
+        var t = String(el.type || '').toLowerCase();
+        if (t === 'checkbox' || t === 'radio') { if (el.checked === was.checked) return; el.checked = was.checked; }
+        else { if (el.value === was.value) return; el.value = was.value; }
+        moved.push(el);
+      });
+      if (!moved.length) break;
+      put += moved.length;
+      moved.forEach(function (el) {
+        try {
+          var t = String(el.type || '').toLowerCase();
+          if (t !== 'checkbox' && t !== 'radio' && el.tagName !== 'SELECT') el.dispatchEvent(new Event('input', { bubbles: true }));
+          el.dispatchEvent(new Event('change', { bubbles: true }));
+        } catch (e) { /* one box's handler must not stop the rest */ }
+      });
+    }
+    // A dropdown's answer box (dropdownMirror), which a fill or a restore makes beside it: made again.
+    if (typeof window.createHiddenCheckbox === 'function') {
+      Object.keys(h).forEach(function (id) {
+        var was = h[id];
+        if (!was.checked || was.el.type !== 'checkbox' || document.getElementById(id)) return;
+        var wrap = was.el.closest('[id^="dropdowntext_"]');
+        var base = wrap ? wrap.id.slice(13) : '';
+        var sel = base ? document.getElementById(base) : null;
+        if (!sel || sel.tagName !== 'SELECT' || !sel.value) return;
+        try { window.createHiddenCheckbox(id, was.el.name || id, base); put++; } catch (e) {}
+      });
+    }
+    if (put && typeof window.fwSyncDateFields === 'function') { try { window.fwSyncDateFields(); } catch (e) {} }
+    return put;
+  }
+
+  /* ---- Answers worked out from a birth date (December 10, 2026) ------------------------- */
+  // A question whose answer follows from a date asked earlier carries "derive" in the interview's GUI JSON (the
+  // flowchart's _derive; tools/flowchart-edits/edit-flowchart.js "derive"): { from: <the date's box>, atLeast:
+  // <years>, withinMonths: <months ahead>, yes, no }. An outside review of ADOPT-203 found "Is the child 12 or
+  // older?" asked right after the child's birth date, so an 11-year-old who turns 12 before the hearing slipped
+  // through with no consent asked. As soon as the date is known the page picks the answer and says why under it.
+  // The person can still change it, and a choice they made is never overwritten (only an empty answer, or one the
+  // page picked itself, is). Test: tools/tests/derive-answer.test.js.
+  var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  function fwParseDate(v) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(v || '').trim()) || /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(String(v || '').trim());
+    if (!m) return null;
+    var y = m[1].length === 4 ? +m[1] : +m[3], mo = m[1].length === 4 ? +m[2] : +m[1], d = m[1].length === 4 ? +m[3] : +m[2];
+    var dt = new Date(y, mo - 1, d);
+    return dt.getFullYear() === y && dt.getMonth() === mo - 1 ? dt : null;
+  }
+  function fwAgeOn(born, day) {
+    var a = day.getFullYear() - born.getFullYear();
+    if (day.getMonth() < born.getMonth() || (day.getMonth() === born.getMonth() && day.getDate() < born.getDate())) a--;
+    return a;
+  }
+  // { answer, why } for a rule and a birth date, or null without a date.
+  function fwDerived(rule, born, today) {
+    if (!born) return null;
+    var now = fwAgeOn(born, today);
+    var by = new Date(today.getFullYear(), today.getMonth() + (rule.withinMonths || 0), today.getDate());
+    var then = fwAgeOn(born, by);
+    var turns = new Date(born.getFullYear() + rule.atLeast, born.getMonth(), born.getDate());
+    var when = MONTHS[turns.getMonth()] + ' ' + turns.getDate() + ', ' + turns.getFullYear();
+    if (now >= rule.atLeast) return { answer: rule.yes, why: 'From the birth date, they are ' + now + ' now.' };
+    if (then >= rule.atLeast) return { answer: rule.yes, why: 'From the birth date, they turn ' + rule.atLeast + ' on ' + when + '. That is likely before the hearing, so we answered ' + rule.yes + '.' };
+    return { answer: rule.no, why: 'From the birth date, they are ' + now + ' now' + (rule.withinMonths ? ', and turn ' + rule.atLeast + ' on ' + when : '') + '.' };
+  }
+  window.fwDerived = fwDerived;   // for the test
+  function fwDeriveAnswers(rules) {
+    rules.forEach(function (r) {
+      var sel = document.getElementById(r.nameId);
+      var date = document.getElementById(r.from);
+      if (!sel || !date) return;
+      var note = document.createElement('p');
+      note.className = 'fs-derived-note';
+      note.setAttribute('aria-live', 'polite');
+      note.hidden = true;
+      var after = document.getElementById('dropdowntext_' + r.nameId) || sel;
+      after.parentNode.insertBefore(note, after.nextSibling);
+      var picked = '';   // the answer this page picked, while it is still the one shown
+      function apply() {
+        var d = fwDerived(r, fwParseDate(date.value), new Date());
+        if (!d) { note.hidden = true; return; }
+        var mine = !sel.value || sel.value === picked;
+        if (mine && sel.value !== d.answer) {
+          sel.value = d.answer;
+          picked = d.answer;
+          sel.dispatchEvent(new Event('change', { bubbles: true }));
+        } else if (mine) picked = d.answer;
+        note.textContent = (sel.value === d.answer ? d.why + ' You can change this.' : d.why + ' Check this answer.');
+        note.hidden = false;
+      }
+      date.addEventListener('change', apply);
+      date.addEventListener('input', apply);
+      // A date set with no event (a saved draft put back, the page's own fills) is noticed too, so the note and the
+      // answer always match the date however it got there: the nav audit compares a page walked by Next with the same
+      // page filled at once, and the note showed in one and not the other (adoption v8, December 10, 2026).
+      var lastDate = date.value;
+      setInterval(function () { if (date.value !== lastDate) { lastDate = date.value; apply(); } }, 500);
+      sel.addEventListener('change', function () { if (sel.value !== picked) picked = ''; apply(); });
+      // The page counts an earlier answer only while its question shows (generate.js updateVisibility: "prevQIsVisible").
+      // The birth date usually comes while this question is still hidden, so the answer picked then reached nothing,
+      // and Next skipped every page that waited on it (scenario 2 went from the child's page to the Indian Child
+      // Inquiry). When the question comes into view holding the page's answer, the answer is announced again.
+      var box = sel.closest('.question-container');
+      if (box && typeof MutationObserver === 'function') {
+        var shown = !box.classList.contains('hidden');
+        new MutationObserver(function () {
+          var now = !box.classList.contains('hidden');
+          if (now && !shown && sel.value && sel.value === picked) sel.dispatchEvent(new Event('change', { bubbles: true }));
+          shown = now;
+        }).observe(box, { attributes: true, attributeFilter: ['class'] });
+      }
+      apply();
+      setTimeout(apply, 1500);   // after a saved draft or a test's answers are put back
+    });
+  }
+  (function () {
+    var url = 'gui.json';
+    try {
+      fetch(url, { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (g) {
+        if (!g) return;
+        var rules = [];
+        (g.sections || []).forEach(function (s) {
+          (s.questions || []).forEach(function (q) {
+            var r = q && q.derive;
+            if (r && r.from && q.nameId && r.yes && r.no && r.atLeast > 0) rules.push({ nameId: q.nameId, from: r.from, atLeast: +r.atLeast, withinMonths: +r.withinMonths || 0, yes: r.yes, no: r.no });
+          });
+        });
+        if (rules.length) fwDeriveAnswers(rules);
+      }).catch(function () { /* no GUI JSON: nothing to work out */ });
+    } catch (e) { /* no fetch */ }
+  })();
 
   /* ---- What happens to the answers ----------------------------------------------------- */
   var note = document.createElement('p');

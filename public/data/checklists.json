@@ -2298,8 +2298,8 @@
    }
   ],
   "finish": {
-   "kind": "court",
-   "line": "Download them below, then print, sign and file them with the court.",
+   "kind": "court-sign-later",
+   "line": "Download them below. Sign what your checklist says, then file them with the court.",
    "court": true
   },
   "referral": {
@@ -3003,16 +3003,206 @@
   ],
   "steps": [
    {
-    "text": "Read every form. Sign the Adoption Request (ADOPT-203 or ADOPT-200). The forms you sign are dated today. If you sign on a later day, cross out the date and write the day you sign. Don't sign the Adoption Agreement (ADOPT-210) yet. You sign it in front of the judge."
+    "text": "Read every form. Sign your Stepparent Adoption Request (ADOPT-203) and the Indian Child Inquiry (ICWA-010(A)), and attach the inquiry to your request. Each parent with a Parental Notification of Indian Status (ICWA-020) in your papers fills it out and signs it, if possible. The dates beside the signatures are left blank: each person writes the date by hand on the day they sign. Don't sign the Adoption Agreement (ADOPT-210) yet. You sign it in front of the judge.",
+    "if": {
+     "anyForms": [
+      "ADOPT-203"
+     ]
+    }
    },
    {
-    "text": "Have each birth parent fill out and sign the Parental Notification of Indian Status (ICWA-020), if possible. Attach the Indian Child Inquiry (ICWA-010(A)) to your request."
+    "text": "Read every form. Sign your Adoption Request (ADOPT-200) and the Indian Child Inquiry (ICWA-010(A)), and attach the inquiry to your request. Each parent with a Parental Notification of Indian Status (ICWA-020) in your papers fills it out and signs it, if possible. The dates beside the signatures are left blank: each person writes the date by hand on the day they sign. Don't sign the Adoption Agreement (ADOPT-210) yet. You sign it in front of the judge.",
+    "if": {
+     "anyForms": [
+      "ADOPT-200"
+     ]
+    }
    },
    {
-    "text": "Attach proof about the other parent: their signed consent, a death certificate, or the court order (or filed papers) ending their rights. The adoption can't finish without one of these."
+    "text": "You and your spouse or partner each sign a Declaration Confirming Parentage (ADOPT-205, or ADOPT-206 for gestational surrogacy). Attach your marriage or partnership certificate and the child's birth certificate to them, and file them with your request. With ADOPT-205, also attach the sperm bank's letter or the donor agreement, if you have one. An adoption to confirm parentage usually needs no investigation and no hearing (Family Code 9000.5). The court can still order them.",
+    "if": {
+     "anyForms": [
+      "ADOPT-205",
+      "ADOPT-206"
+     ]
+    }
    },
    {
-    "text": "Ask if your court has local forms. Make at least 2 copies of everything. File in the county where you live, and pay $20 for each child."
+    "text": "The other parent's consent is a state form: Consent to Adoption (AD 2A/2B), on cdss.ca.gov. In California they sign it in front of a notary, court clerk, probation officer, court investigator, adoption agency worker or county welfare worker. Outside California, a notary or a licensed adoption agency there can witness it. File it with your request, or as soon as it's signed.",
+    "if": {
+     "answer": {
+      "adopt_other_status": [
+       "They agree to the adoption*"
+      ]
+     },
+     "answerNot": {
+      "a220_who": [
+       "The father, or in a stepparent adoption*"
+      ]
+     }
+    }
+   },
+   {
+    "text": "Your spouse or partner signs a consent too: Consent to Adoption by Parent Retaining Custody (AD 2), on cdss.ca.gov. The investigator can witness it. Attach a copy of your marriage certificate or domestic partnership registration to your request (ADOPT-203 item 5a asks for proof).",
+    "if": {
+     "answer": {
+      "adopt_path": [
+       "A stepparent or domestic partner adoption*"
+      ],
+      "a203_type": [
+       "A stepparent adoption:*"
+      ]
+     }
+    }
+   },
+   {
+    "text": "A birth parent who agrees signs their consent in front of a worker from the California Department of Social Services (CDSS). In Alameda, Los Angeles and San Diego counties, the county adoption agency does it instead. They have 30 days to take it back in writing, unless they also sign a waiver of that right.",
+    "if": {
+     "answer": {
+      "adopt_path": [
+       "A relative adoption*"
+      ]
+     },
+     "answerAny": {
+      "adopt_mother_status": [
+       "They agree to the adoption*"
+      ],
+      "adopt_father_status": [
+       "They agree to the adoption*"
+      ]
+     }
+    }
+   },
+   {
+    "text": "Get a certified copy of the death certificate of the parent who died. The investigator or the court will ask for it.",
+    "if": {
+     "answerAny": {
+      "adopt_other_status": [
+       "They have died"
+      ],
+      "adopt_mother_status": [
+       "They have died"
+      ],
+      "adopt_father_status": [
+       "They have died"
+      ]
+     }
+    }
+   },
+   {
+    "text": "A parent who can't be found, or who had no contact with the child and paid no support for a year, can be handled 2 ways. Inside the adoption (Family Code 8604), the parent with custody may consent alone, after the other parent is served with a citation to the hearing. Or in a separate case to free the child from that parent (Family Code 7822). The separate case has no filing fee, and its hearing is set within 45 days. Ask your court's self-help center which way fits your family before you file.",
+    "if": {
+     "answerAny": {
+      "adopt_other_status": [
+       "They cannot be found*"
+      ],
+      "adopt_mother_status": [
+       "They cannot be found*"
+      ],
+      "adopt_father_status": [
+       "They cannot be found*"
+      ]
+     }
+    }
+   },
+   {
+    "text": "Monterey County: the court's investigation in that separate case costs $550. If paying it would be a hardship, the court can put off, lower or waive it (Family Code 7851.5).",
+    "if": {
+     "answer": {
+      "adopt_court_county": [
+       "Monterey"
+      ]
+     },
+     "answerAny": {
+      "adopt_other_status": [
+       "They cannot be found*"
+      ],
+      "adopt_mother_status": [
+       "They cannot be found*"
+      ],
+      "adopt_father_status": [
+       "They cannot be found*"
+      ]
+     }
+    }
+   },
+   {
+    "text": "The alleged father hasn't signed a consent, a waiver of notice or a denial of paternity. He must get notice, and the court decides about his rights on a petition (Family Code 7662). The adoption can't finish until that's decided.",
+    "if": {
+     "answerAny": {
+      "adopt_other_status": [
+       "They are an alleged father*"
+      ],
+      "adopt_father_status": [
+       "They are an alleged father*"
+      ]
+     }
+    }
+   },
+   {
+    "text": "A parent whose identity isn't known: the court decides about their rights on a petition (Family Code 7662 to 7666). Your court's self-help center can help. The adoption can't finish until that's decided.",
+    "if": {
+     "answerAny": {
+      "adopt_other_known": [
+       "Their identity is not known"
+      ],
+      "adopt_father_known": [
+       "His identity is not known"
+      ]
+     }
+    }
+   },
+   {
+    "text": "A parent who doesn't agree keeps their rights unless the court ends them or finds their consent isn't needed. Talk with your court's self-help center or a lawyer before you file.",
+    "if": {
+     "answerAny": {
+      "adopt_other_status": [
+       "They do not agree to the adoption"
+      ],
+      "adopt_mother_status": [
+       "They do not agree to the adoption"
+      ],
+      "adopt_father_status": [
+       "They do not agree to the adoption"
+      ]
+     }
+    }
+   },
+   {
+    "text": "File the written agreement that the other parent keeps their parental rights, signed by both parents and you.",
+    "if": {
+     "answerAny": {
+      "adopt_other_status": [
+       "They agree, and will keep*"
+      ],
+      "adopt_mother_status": [
+       "They agree, and will keep*"
+      ],
+      "adopt_father_status": [
+       "They agree, and will keep*"
+      ]
+     }
+    }
+   },
+   {
+    "text": "Make at least 2 copies of everything. File in the county where you live, and pay $20 for each child. Each child needs their own adoption request. Ask the clerk if your court has local forms for adoptions, and how to get a hearing date.",
+    "if": {
+     "answerNot": {
+      "adopt_court_county": [
+       "Monterey"
+      ]
+     }
+    }
+   },
+   {
+    "text": "Monterey County: make at least 2 copies of everything. File at the Monterey Courthouse, 1200 Aguajito Road, Monterey, and pay $20 for each child. Each child needs their own adoption request.",
+    "if": {
+     "answer": {
+      "adopt_court_county": [
+       "Monterey"
+      ]
+     }
+    }
    },
    {
     "text": "Fee waiver: sign your request (FW-001) and file it with your papers. Also give the clerk the fee waiver order (FW-003). Its top is filled in, and the judge fills in the rest.",
@@ -3024,15 +3214,68 @@
     }
    },
    {
-    "text": "Stepparent: attach a copy of your marriage certificate or domestic partnership registration (ADOPT-203 item 5a asks for proof). If the court chooses the investigator, you may pay up to $700 when you file or soon after. If you asked for a fee waiver too, your papers include a Request to Waive Additional Court Fees (FW-002) for this fee. Sign it and file it with FW-001. If you hire your own investigator, the court can't waive their fee.",
+    "text": "The court's investigator can charge up to $700 (Family Code 9002). If paying is hard, you can ask the court to lower or waive it.",
+    "if": {
+     "answer": {
+      "a203_inv": [
+       "I would like the court to choose*"
+      ]
+     },
+     "answerNot": {
+      "adopt_court_county": [
+       "Monterey"
+      ]
+     }
+    }
+   },
+   {
+    "text": "Monterey County: Family Court Services does the investigation for $450 (1200 Aguajito Road, Room 303; 831-647-5891). Fill out its Checklist & Questionnaire for Investigation of Step-Parent Adoption, on monterey.courts.ca.gov. It asks for a Live Scan receipt, your spouse's or partner's consent (AD 2), and the other parent's consent (AD 2A/2B) or the paper that shows it isn't needed. It also asks for the child's certified original birth certificate, your marriage certificate, all divorce decrees, proof of income, and proof you paid its fee or the court's order excusing it.",
+    "if": {
+     "answer": {
+      "a203_inv": [
+       "I would like the court to choose*"
+      ],
+      "adopt_court_county": [
+       "Monterey"
+      ]
+     }
+    }
+   },
+   {
+    "text": "Your papers include a Request to Waive Additional Court Fees (FW-002) for the investigator's fee. Sign it and file it with FW-001.",
     "if": {
      "anyForms": [
-      "ADOPT-203"
+      "FW-002"
      ]
     }
    },
    {
-    "text": "Relative adoption: a social worker from the state or a licensed agency writes a report. You may pay a fee for it. When you get the report, ask the clerk for a hearing date. Bring the Adoption Expenses form (ADOPT-230) to the hearing.",
+    "text": "You hire your own investigator: a licensed clinical social worker, a licensed marriage and family therapist, or someone at a licensed private adoption agency. You pay them directly, and the court can't waive their fee.",
+    "if": {
+     "answer": {
+      "a203_inv": [
+       "I will choose someone*"
+      ]
+     }
+    }
+   },
+   {
+    "text": "Meet with the investigator. Send them your papers if they ask. Expect Live Scan fingerprints, a background check and maybe a home visit.",
+    "if": {
+     "answer": {
+      "adopt_path": [
+       "A stepparent or domestic partner adoption*"
+      ]
+     },
+     "answerNot": {
+      "a203_type": [
+       "An adoption to confirm parentage*"
+      ]
+     }
+    }
+   },
+   {
+    "text": "Relative adoption: the California Department of Social Services (CDSS), or the county adoption agency in Alameda, Los Angeles or San Diego County, investigates and writes a report. The fee is $4,500, or $1,550 with a preplacement evaluation from the last year or an agency home study from the last 2 years. Half is due when you file, and none of it is refunded. For some lower-income families, CDSS can lower it, but not below $500. A court fee waiver doesn't cover it. When you get the report, ask the clerk for a hearing date. Bring the Adoption Expenses form (ADOPT-230) to the hearing.",
     "if": {
      "anyForms": [
       "ADOPT-200"
@@ -3040,31 +3283,91 @@
     }
    },
    {
-    "text": "Meet with the investigator. Send them your Adoption Request and papers if they ask. Expect a background check, and maybe a home visit."
+    "text": "Monterey County: the CDSS Oakland Regional Office handles relative adoptions there: 1515 Clay Street, Suite 1204, Oakland; (510) 622-2650.",
+    "if": {
+     "answer": {
+      "adopt_court_county": [
+       "Monterey"
+      ],
+      "adopt_path": [
+       "A relative adoption*"
+      ]
+     }
+    }
    },
    {
-    "text": "Before the hearing, give the clerk the Adoption Agreement (ADOPT-210) and the Adoption Order (ADOPT-215). Don't sign them yet. Also give the clerk the Court Report of Adoption (VS 44), so the state can make the new birth certificate. Get it from the clerk, or make it on the state's Vital Records website, ebrs-amend.calivrs.org. You fill in Parts I and II: the child's birth facts as on the original birth certificate, and the parents to show on the new one. Add who should get the new certificate in the mail. The clerk fills in the rest."
-   },
-   {
-    "text": "If the child is or may be a Native American (Indian) child, there are extra steps and notices. Get help from your court's self-help center.",
+    "text": "Each parent who agrees to end their rights signs their consent, the Parent of Indian Child Agrees to End Parental Rights (ADOPT-225), in front of a judge, not a notary. It can't be signed until 10 days after the child's birth, and the judge signs its certificate. Until the adoption is final, they can take it back for any reason. Ask the investigator if they also want the state's Consent to Adoption (AD 2A/2B).",
     "if": {
      "anyForms": [
-      "ICWA-030",
-      "ADOPT-220",
       "ADOPT-225"
      ]
     }
    },
    {
-    "text": "Go to the hearing with the child. You, and the child if 12 or older, sign the Adoption Agreement in front of the judge. In a stepparent adoption, your spouse or partner comes and signs it too. The judge signs the order. Then the adoption is complete."
+    "text": "Mail the Notice of Child Custody Proceeding for Indian Child (ICWA-030), with a copy of your request and the child's birth certificate if you have it. Send it by registered or certified mail, return receipt requested, to each tribe on it, each parent and the Bureau of Indian Affairs. The hearing can't be held until at least 10 days after they get it. Before the hearing, file copies of the notices, every return receipt and any answers (Family Code 180). If your papers include the Adoption of Indian Child (ADOPT-220), attach it to your request with the Indian Child Inquiry (ICWA-010(A)).",
+    "if": {
+     "anyForms": [
+      "ICWA-030"
+     ]
+    }
    },
    {
-    "text": "Ask the clerk for 2 certified copies of the Adoption Order. There may be a small fee. The new birth certificate comes by mail and can take several months."
+    "text": "Everyone in your Contact After Adoption Agreement (ADOPT-310) signs it: you, each birth relative in it, the child if 12 or older, and the child's lawyer if they have one. File it with your request or before the adoption hearing. The judge approves it if it was signed freely and is in the child's best interest. Within 30 days after you get the file-stamped copy, give a copy to each person who signed. If someone doesn't follow it later, the adoption still stands (Family Code 8616.5).",
+    "if": {
+     "anyForms": [
+      "ADOPT-310"
+     ]
+    }
+   },
+   {
+    "text": "Before the hearing, give the clerk the Adoption Agreement (ADOPT-210) and the Adoption Order (ADOPT-215). Don't sign them yet. Also give the clerk the Court Report of Adoption (VS 44), so the state can make the new birth certificate. Get it from the clerk, or make it on the state's Vital Records website, ebrs-amend.calivrs.org. You fill in Parts I and II: the child's birth facts as on the original birth certificate, and the parents to show on the new one. Add who should get the new certificate in the mail. The clerk fills in the rest.",
+    "if": {
+     "answerNot": {
+      "adopt_sign": [
+       "Outside a hearing*"
+      ]
+     }
+    }
+   },
+   {
+    "text": "Monterey County: when every consent and the other needed papers are filed, file local form CI-133 (Request to Set Hearing) in duplicate, with a stamped envelope addressed to you. Allow 15 court days. Adoptions are heard Mondays at 8:30 a.m. in Department 13.",
+    "if": {
+     "answer": {
+      "adopt_court_county": [
+       "Monterey"
+      ]
+     },
+     "answerNot": {
+      "adopt_sign": [
+       "Outside a hearing*"
+      ]
+     }
+    }
+   },
+   {
+    "text": "Go to the hearing with the child. You, and the child if 12 or older, sign the Adoption Agreement in front of the judge. In a stepparent adoption, your spouse or partner comes and signs it too. The judge signs the order. Then the adoption is complete. Ask the clerk for 2 certified copies of the Adoption Order. There may be a small fee. The new birth certificate comes by mail and can take several months.",
+    "if": {
+     "answerNot": {
+      "adopt_sign": [
+       "Outside a hearing*"
+      ]
+     }
+    }
+   },
+   {
+    "text": "Sign the Adoption Agreement (ADOPT-210) in front of the witness you chose. You, the child if 12 or older, and in a stepparent adoption your spouse or partner each sign. Then give the clerk the agreement, the Adoption Order (ADOPT-215) and the Court Report of Adoption (VS 44), from the clerk or ebrs-amend.calivrs.org. The judge can sign the order without a hearing. Ask the clerk for 2 certified copies. The new birth certificate comes by mail and can take several months.",
+    "if": {
+     "answer": {
+      "adopt_sign": [
+       "Outside a hearing*"
+      ]
+     }
+    }
    }
   ],
   "finish": {
-   "kind": "court",
-   "line": "Download them below, then print, sign and file them with the court.",
+   "kind": "court-sign-later",
+   "line": "Download them below. Sign what your checklist says, then file them with the court.",
    "court": true
   },
   "referral": {
@@ -3704,8 +4007,8 @@
    }
   ],
   "finish": {
-   "kind": "court",
-   "line": "Download them below, then print, sign and file them with the court.",
+   "kind": "court-sign-later",
+   "line": "Download them below. Sign what your checklist says, then file them with the court.",
    "court": true
   },
   "referral": {
@@ -5554,8 +5857,8 @@
    }
   ],
   "finish": {
-   "kind": "court",
-   "line": "Download them below, then print, sign and file them with the court.",
+   "kind": "court-sign-later",
+   "line": "Download them below. Sign what your checklist says, then file them with the court.",
    "court": true
   },
   "referral": {
@@ -5617,8 +5920,8 @@
    }
   ],
   "finish": {
-   "kind": "court",
-   "line": "Download them below, then print, sign and file them with the court.",
+   "kind": "court-sign-later",
+   "line": "Download them below. Sign what your checklist says, then file them with the court.",
    "court": true
   },
   "referral": {
