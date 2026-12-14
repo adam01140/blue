@@ -287,6 +287,14 @@
         "text": "Serve copies of everything you filed except the confidential CLETS form (CLETS-001). Add three papers from your packet: the blank response (DV-120), its info sheet (DV-120-INFO) and the proof of service by mail (DV-250). Serve by the deadline on page 2 of DV-109, or at least 5 days before your court date if no number is written there."
       },
       {
+        "text": "You asked to keep your children's information private (DV-160). Before you serve, read the judge's order on it (DV-165). Item 13 lists the papers to serve and says if parts must be blacked out (redacted) first. Serve only those, with form DV-170 on top.",
+        "if": {
+          "anyForms": [
+            "DV-160"
+          ]
+        }
+      },
+      {
         "text": "You asked for support. Attach copies of your pay stubs from the last 2 months to your money form (FL-150 or FL-155). You can black out your Social Security number. Also serve a blank copy of the money form. It's in your packet.",
         "if": {
           "anyForms": [
@@ -296,7 +304,24 @@
         }
       },
       {
-        "text": "After serving, the server fills out and signs a proof of service. If the sheriff served, the sheriff gives it to you. Otherwise, use the Proof of Personal Service (DV-200) in your packet. If it has no court stamp, file it with the court. Bring a copy to your hearing."
+        "text": "After the sheriff serves the papers, the sheriff gives you a proof of service. If it has no court stamp, file it with the court. Bring a copy to your hearing.",
+        "if": {
+          "answer": {
+            "papers_served_by_sheriff": [
+              "Yes"
+            ]
+          }
+        }
+      },
+      {
+        "text": "After serving, the server fills out and signs the Proof of Personal Service (DV-200) in your packet. If it has no court stamp, file it with the court. Bring a copy to your hearing.",
+        "if": {
+          "answer": {
+            "papers_served_by_sheriff": [
+              "No"
+            ]
+          }
+        }
       },
       {
         "text": "Can't serve the papers in time? Before your hearing, ask for a new court date with forms DV-115 and DV-116. FormStar's \"Move a restraining order hearing\" fills them in."
@@ -310,10 +335,17 @@
         }
       },
       {
-        "text": "Turn in your interpreter request (INT-300) or disability accommodation request (MC-410) early. Give MC-410 to the court's ADA coordinator at least 5 court days ahead, not with your case papers.",
+        "text": "Turn in your request for an interpreter (INT-300) as early as you can, at least 5 days before your hearing. The court then has time to find one.",
         "if": {
           "anyForms": [
-            "INT-300",
+            "INT-300"
+          ]
+        }
+      },
+      {
+        "text": "Give your disability accommodation request (MC-410) to the court's ADA coordinator at least 5 court days before your hearing. Don't file it with your case papers.",
+        "if": {
+          "anyForms": [
             "MC-410"
           ]
         }

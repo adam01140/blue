@@ -220,7 +220,7 @@
         "text": "Read every form. Make sure each fact is true and clear. Sign and date the Responsive Declaration (FL-320) and every form with a signature line."
       },
       {
-        "text": "Sign your Income and Expense Declaration (FL-150). Attach your pay stubs from the last 2 months.",
+        "text": "Sign your Income and Expense Declaration (FL-150). Attach proof of the income you listed, like a benefits letter or a record of support payments, with private numbers like your Social Security number blacked out. Don't attach your tax return, but bring a copy of it to the hearing.",
         "if": {
           "anyForms": [
             "FL-150"
@@ -228,10 +228,57 @@
         }
       },
       {
-        "text": "Sign the Spousal or Partner Support Declaration (FL-157) in your packet. Attach any papers you said you would, like court orders about domestic violence.",
+        "text": "Attach your pay stubs from the last 2 months to your FL-150, with your Social Security number blacked out.",
+        "if": {
+          "ticked": [
+            "fl320fl150_income_kinds_salary_or_wages",
+            "fl320fl150_income_kinds_overtime",
+            "fl320fl150_income_kinds_commissions_or_bonuses"
+          ]
+        }
+      },
+      {
+        "text": "Your FL-150 lists income from your own business (item 7). Attach a profit and loss statement for the last 2 years, or Schedule C from your last federal tax return, to your FL-150.",
+        "if": {
+          "ticked": [
+            "fl320fl150_income_kinds_income_from_self_employment"
+          ]
+        }
+      },
+      {
+        "text": "Your FL-150 lists investment income (item 6). Attach a page showing, for each property or investment, what it brought in and the cash you spent on it.",
+        "if": {
+          "ticked": [
+            "fl320fl150_income_kinds_dividends_or_interest",
+            "fl320fl150_income_kinds_rental_property_income",
+            "fl320fl150_income_kinds_trust_income",
+            "fl320fl150_income_kinds_other_investment_income"
+          ]
+        }
+      },
+      {
+        "text": "Your FL-150 says what you paid or owe a lawyer (item 15). That lawyer prints their name and signs item 15 to confirm it.",
+        "if": {
+          "answer": {
+            "fl320fl150_attorney_fees_to_report": [
+              "Yes"
+            ]
+          }
+        }
+      },
+      {
+        "text": "Read the Spousal or Partner Support Declaration (FL-157) in your packet. It has no signature line: your signature on the Responsive Declaration (FL-320) covers it. Attach any papers you said you would, like court orders about domestic violence.",
         "if": {
           "anyForms": [
             "FL-157"
+          ]
+        }
+      },
+      {
+        "text": "Your packet has the Declaration Under UCCJEA (FL-105). It tells the judge where the children have lived for the last 5 years. Check every address and date, then sign it. File it with your response.",
+        "if": {
+          "anyForms": [
+            "FL-105"
           ]
         }
       },
@@ -260,15 +307,42 @@
         "text": "The server fills out and signs a proof of service: FL-335 if mailed, FL-330 if handed over. File it with the court and keep a stamped copy."
       },
       {
-        "text": "Custody or visitation: go to mediation or child custody recommending counseling. Many courts require an orientation first. Check your court's website.",
+        "text": "Custody or visitation: go to mediation or child custody recommending counseling. If the court set a date for it, the date, time and place are on page 1 of the Request for Order. Many courts require an orientation first. Check your court's website.",
         "if": {
-          "anyForms": [
-            "FL-311",
-            "FL-312",
-            "FL-341(C)",
-            "FL-341(D)",
-            "FL-341(E)"
+          "answerAny": {
+            "fl320_2_custody_response": [
+              "I*"
+            ],
+            "fl320_2_visitation_response": [
+              "I*"
+            ]
+          }
+        }
+      },
+      {
+        "text": "Supervised visits: the person who supervises must meet the rules on form FL-324(NP) if they are a friend or relative, or FL-324(P) if they are paid (your FL-311, item 6c). Give them a copy of the judge's order once it is made.",
+        "if": {
+          "ticked": [
+            "fl320fl311_supervised"
           ]
+        }
+      },
+      {
+        "text": "A restraining or protective order is in effect. If you are worried about your safety at mediation, tell the mediator right away. You can ask to be in separate rooms, or to meet at a different time.",
+        "if": {
+          "answer": {
+            "fl320_1_ro": [
+              "Yes, one or more are in effect"
+            ]
+          },
+          "answerAny": {
+            "fl320_2_custody_response": [
+              "I*"
+            ],
+            "fl320_2_visitation_response": [
+              "I*"
+            ]
+          }
         }
       },
       {

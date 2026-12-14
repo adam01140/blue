@@ -5,12 +5,121 @@
       "sectionName": "Your Court Case",
       "questions": [
         {
-          "questionId": 1,
-          "text": "Which county is your case in?",
+          "questionId": 917,
+          "text": "Do you already have a family court case?",
           "type": "dropdown",
           "logic": {
             "enabled": false,
             "conditions": []
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "Yes",
+                "type": "checkbox",
+                "nodeId": "fl300_has_case_yes",
+                "textboxText": ""
+              },
+              {
+                "trigger": "No, not yet",
+                "type": "checkbox",
+                "nodeId": "fl300_has_case_no",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "917",
+                "prevAnswer": "No, not yet",
+                "message": "You need a family court case first. A Request for Order asks a judge for orders in a family case that is already open. The court's instructions say not to use it before a petition, the paper that starts a case, is filed (FL-300-INFO, item 2; California Rules of Court, rule 5.92). FormStar can make your petition: use \"Divorce or legal separation\" if you are married or registered domestic partners, or \"Custody and support (no family case yet)\" for orders about your children. When you file it, the clerk gives you a case number. Then come back here, even the same day, to ask for orders. If you need protection from abuse now, ask for a domestic violence restraining order instead."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "For example, a divorce, legal separation, parentage, custody and support, or domestic violence restraining order case, or a child support case the county opened. Its papers have a case number at the top right. You have a case even if the other person started it."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "Yes",
+            "No, not yet"
+          ],
+          "labels": [],
+          "nameId": "fl300_has_case",
+          "placeholder": ""
+        },
+        {
+          "questionId": 1,
+          "text": "Which county is your case in?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "917",
+                "prevAnswer": "Yes"
+              }
+            ]
           },
           "jump": {
             "enabled": false,
@@ -2385,7 +2494,10 @@
             "fields": [
               "{n}_name",
               "{n}_birthdate",
-              "{n}_age"
+              {
+                "field": "fl300_child_{n}_age",
+                "label": "Age"
+              }
             ],
             "otherPages": [
               {
@@ -2419,7 +2531,10 @@
                 "marks": "fl300_3a_attachment",
                 "fields": [
                   "{n}_name",
-                  "{n}_age"
+                  {
+                    "field": "fl300_child_{n}_age",
+                    "label": "Age"
+                  }
                 ]
               },
               {
@@ -2468,13 +2583,6 @@
               "label": "Date of birth",
               "nodeId": "fl300_child_{n}_birthdate",
               "order": 2,
-              "prefill": ""
-            },
-            {
-              "type": "number",
-              "label": "Age",
-              "nodeId": "fl300_child_{n}_age",
-              "order": 3,
               "prefill": ""
             }
           ]
@@ -59612,111 +59720,6 @@
           ]
         },
         {
-          "questionId": 569,
-          "text": "What is the total of the monthly payments on those debts?",
-          "type": "money",
-          "logic": {
-            "enabled": true,
-            "conditions": [
-              {
-                "prevQuestion": "563",
-                "prevAnswer": "Rent"
-              },
-              {
-                "prevQuestion": "563",
-                "prevAnswer": "Mortgage"
-              },
-              {
-                "prevQuestion": "561",
-                "prevAnswer": "No"
-              }
-            ]
-          },
-          "jump": {
-            "enabled": false,
-            "conditions": []
-          },
-          "conditionalPDF": {
-            "enabled": false,
-            "pdfName": "",
-            "answer": "Yes"
-          },
-          "hiddenLogic": {
-            "enabled": false,
-            "configs": []
-          },
-          "pdfLogic": {
-            "enabled": false,
-            "conditions": [],
-            "pdfs": []
-          },
-          "alertLogic": {
-            "enabled": false,
-            "message": "",
-            "conditions": []
-          },
-          "checklistLogic": {
-            "enabled": false,
-            "conditions": []
-          },
-          "conditionalAlert": {
-            "enabled": false,
-            "prevQuestion": "",
-            "prevAnswer": "",
-            "text": ""
-          },
-          "subtitle": {
-            "enabled": false,
-            "text": ""
-          },
-          "infoBox": {
-            "enabled": false,
-            "text": ""
-          },
-          "pdfPreview": {
-            "enabled": false,
-            "trigger": "",
-            "title": "",
-            "file": "",
-            "priceId": "",
-            "attachment": "Preview Only",
-            "filename": ""
-          },
-          "latexPreview": {
-            "enabled": false,
-            "trigger": "",
-            "title": "",
-            "filename": "",
-            "content": "",
-            "priceId": "",
-            "attachment": "Preview Only"
-          },
-          "status": {
-            "enabled": false,
-            "trigger": "",
-            "title": ""
-          },
-          "hardAlert": {
-            "enabled": false,
-            "trigger": "",
-            "title": ""
-          },
-          "options": [],
-          "labels": [],
-          "linking": {
-            "enabled": false,
-            "targetId": ""
-          },
-          "image": {
-            "url": "",
-            "width": 0,
-            "height": 0
-          },
-          "nameId": "rfofl150_expense_installment_payments_total",
-          "placeholder": "",
-          "required": false
-        },
-        {
           "questionId": 570,
           "text": "Do you have another monthly expense that none of these questions has covered?",
           "type": "dropdown",
@@ -59953,8 +59956,8 @@
           "nodeId": "rfofl150_expense_other"
         },
         {
-          "questionId": 572,
-          "text": "What do all your monthly expenses add up to, counting your rent or mortgage payment once?",
+          "questionId": 573,
+          "text": "How much of your monthly expenses do other people pay?",
           "type": "money",
           "logic": {
             "enabled": true,
@@ -59966,102 +59969,6 @@
               {
                 "prevQuestion": "570",
                 "prevAnswer": "No"
-              }
-            ]
-          },
-          "jump": {
-            "enabled": false,
-            "conditions": []
-          },
-          "conditionalPDF": {
-            "enabled": false,
-            "pdfName": "",
-            "answer": "Yes"
-          },
-          "hiddenLogic": {
-            "enabled": false,
-            "configs": []
-          },
-          "pdfLogic": {
-            "enabled": false,
-            "conditions": [],
-            "pdfs": []
-          },
-          "alertLogic": {
-            "enabled": false,
-            "message": "",
-            "conditions": []
-          },
-          "checklistLogic": {
-            "enabled": false,
-            "conditions": []
-          },
-          "conditionalAlert": {
-            "enabled": false,
-            "prevQuestion": "",
-            "prevAnswer": "",
-            "text": ""
-          },
-          "subtitle": {
-            "enabled": false,
-            "text": ""
-          },
-          "infoBox": {
-            "enabled": false,
-            "text": ""
-          },
-          "pdfPreview": {
-            "enabled": false,
-            "trigger": "",
-            "title": "",
-            "file": "",
-            "priceId": "",
-            "attachment": "Preview Only",
-            "filename": ""
-          },
-          "latexPreview": {
-            "enabled": false,
-            "trigger": "",
-            "title": "",
-            "filename": "",
-            "content": "",
-            "priceId": "",
-            "attachment": "Preview Only"
-          },
-          "status": {
-            "enabled": false,
-            "trigger": "",
-            "title": ""
-          },
-          "hardAlert": {
-            "enabled": false,
-            "trigger": "",
-            "title": ""
-          },
-          "options": [],
-          "labels": [],
-          "linking": {
-            "enabled": false,
-            "targetId": ""
-          },
-          "image": {
-            "url": "",
-            "width": 0,
-            "height": 0
-          },
-          "nameId": "rfofl150_expense_total",
-          "placeholder": ""
-        },
-        {
-          "questionId": 573,
-          "text": "How much of your monthly expenses do other people pay?",
-          "type": "money",
-          "logic": {
-            "enabled": true,
-            "conditions": [
-              {
-                "prevQuestion": "572",
-                "prevAnswer": "Any Text"
               }
             ]
           },
@@ -95382,7 +95289,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 87,
-  "questionCounter": 917,
+  "questionCounter": 918,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Request for Order",
@@ -96700,27 +96607,27 @@
     "rfofl105_child_4_birthplace": 41,
     "rfofl105_home_now_from": 12,
     "rfofl105_home_now_residence": 28,
-    "rfofl105_home_now_person": 32,
+    "rfofl105_home_now_person": 63,
     "rfofl105_home_now_relationship": 18,
     "rfofl105_prior_home_1_from": 12,
     "rfofl105_prior_home_1_to": 12,
     "rfofl105_prior_home_1_residence": 28,
-    "rfofl105_prior_home_1_person": 32,
+    "rfofl105_prior_home_1_person": 63,
     "rfofl105_prior_home_1_relationship": 18,
     "rfofl105_prior_home_2_from": 12,
     "rfofl105_prior_home_2_to": 12,
     "rfofl105_prior_home_2_residence": 28,
-    "rfofl105_prior_home_2_person": 32,
+    "rfofl105_prior_home_2_person": 63,
     "rfofl105_prior_home_2_relationship": 18,
     "rfofl105_prior_home_3_from": 12,
     "rfofl105_prior_home_3_to": 12,
     "rfofl105_prior_home_3_residence": 28,
-    "rfofl105_prior_home_3_person": 32,
+    "rfofl105_prior_home_3_person": 63,
     "rfofl105_prior_home_3_relationship": 18,
     "rfofl105_prior_home_4_from": 12,
     "rfofl105_prior_home_4_to": 12,
     "rfofl105_prior_home_4_residence": 28,
-    "rfofl105_prior_home_4_person": 32,
+    "rfofl105_prior_home_4_person": 63,
     "rfofl105_prior_home_4_relationship": 18,
     "rfofl105_case_name": 89,
     "rfofl105_case_family_number": 12,
@@ -99833,6 +99740,114 @@
         "fields": [
           "rfo_2a_1_physical"
         ]
+      }
+    },
+    {
+      "nameId": "fl300_child_1_age",
+      "_why": "Each child’s age (FL-311 item 1, FL-300 item 3a and their list pages), worked out from the child’s date of birth and today’s date, as FL-100 does; asked beside the birth date, the two could disagree.",
+      "timeBetween": {
+        "from": "fl300_child_1_birthdate",
+        "to": "current_date",
+        "part": "years"
+      }
+    },
+    {
+      "nameId": "fl300_child_2_age",
+      "_why": "Each child’s age (FL-311 item 1, FL-300 item 3a and their list pages), worked out from the child’s date of birth and today’s date, as FL-100 does; asked beside the birth date, the two could disagree.",
+      "timeBetween": {
+        "from": "fl300_child_2_birthdate",
+        "to": "current_date",
+        "part": "years"
+      }
+    },
+    {
+      "nameId": "fl300_child_3_age",
+      "_why": "Each child’s age (FL-311 item 1, FL-300 item 3a and their list pages), worked out from the child’s date of birth and today’s date, as FL-100 does; asked beside the birth date, the two could disagree.",
+      "timeBetween": {
+        "from": "fl300_child_3_birthdate",
+        "to": "current_date",
+        "part": "years"
+      }
+    },
+    {
+      "nameId": "fl300_child_4_age",
+      "_why": "Each child’s age (FL-311 item 1, FL-300 item 3a and their list pages), worked out from the child’s date of birth and today’s date, as FL-100 does; asked beside the birth date, the two could disagree.",
+      "timeBetween": {
+        "from": "fl300_child_4_birthdate",
+        "to": "current_date",
+        "part": "years"
+      }
+    },
+    {
+      "nameId": "fl300_child_5_age",
+      "_why": "Each child’s age (FL-311 item 1, FL-300 item 3a and their list pages), worked out from the child’s date of birth and today’s date, as FL-100 does; asked beside the birth date, the two could disagree.",
+      "timeBetween": {
+        "from": "fl300_child_5_birthdate",
+        "to": "current_date",
+        "part": "years"
+      }
+    },
+    {
+      "nameId": "fl300_child_6_age",
+      "_why": "Each child’s age (FL-311 item 1, FL-300 item 3a and their list pages), worked out from the child’s date of birth and today’s date, as FL-100 does; asked beside the birth date, the two could disagree.",
+      "timeBetween": {
+        "from": "fl300_child_6_birthdate",
+        "to": "current_date",
+        "part": "years"
+      }
+    },
+    {
+      "nameId": "fl300_child_7_age",
+      "_why": "Each child’s age (FL-311 item 1, FL-300 item 3a and their list pages), worked out from the child’s date of birth and today’s date, as FL-100 does; asked beside the birth date, the two could disagree.",
+      "timeBetween": {
+        "from": "fl300_child_7_birthdate",
+        "to": "current_date",
+        "part": "years"
+      }
+    },
+    {
+      "nameId": "fl300_child_8_age",
+      "_why": "Each child’s age (FL-311 item 1, FL-300 item 3a and their list pages), worked out from the child’s date of birth and today’s date, as FL-100 does; asked beside the birth date, the two could disagree.",
+      "timeBetween": {
+        "from": "fl300_child_8_birthdate",
+        "to": "current_date",
+        "part": "years"
+      }
+    },
+    {
+      "nameId": "fl300_child_9_age",
+      "_why": "Each child’s age (FL-311 item 1, FL-300 item 3a and their list pages), worked out from the child’s date of birth and today’s date, as FL-100 does; asked beside the birth date, the two could disagree.",
+      "timeBetween": {
+        "from": "fl300_child_9_birthdate",
+        "to": "current_date",
+        "part": "years"
+      }
+    },
+    {
+      "nameId": "fl300_child_10_age",
+      "_why": "Each child’s age (FL-311 item 1, FL-300 item 3a and their list pages), worked out from the child’s date of birth and today’s date, as FL-100 does; asked beside the birth date, the two could disagree.",
+      "timeBetween": {
+        "from": "fl300_child_10_birthdate",
+        "to": "current_date",
+        "part": "years"
+      }
+    },
+    {
+      "nameId": "fl300_child_11_age",
+      "_why": "Each child’s age (FL-311 item 1, FL-300 item 3a and their list pages), worked out from the child’s date of birth and today’s date, as FL-100 does; asked beside the birth date, the two could disagree.",
+      "timeBetween": {
+        "from": "fl300_child_11_birthdate",
+        "to": "current_date",
+        "part": "years"
+      }
+    },
+    {
+      "nameId": "fl300_child_12_age",
+      "_why": "Each child’s age (FL-311 item 1, FL-300 item 3a and their list pages), worked out from the child’s date of birth and today’s date, as FL-100 does; asked beside the birth date, the two could disagree.",
+      "timeBetween": {
+        "from": "fl300_child_12_birthdate",
+        "to": "current_date",
+        "part": "years"
       }
     },
     {
@@ -106246,6 +106261,44 @@
         "field": "rfofl150_percent_time_with_me",
         "total": 100
       }
+    },
+    {
+      "nameId": "rfofl150_expense_installment_payments_total",
+      "_why": "FL-150 item 13p: \"Monthly payments listed in item 14 (itemize below in 14 and insert total here)\". Added up from the debts in item 14, never asked (tools/fl150-totals.js).",
+      "sumOf": [
+        "rfofl150_debt_1_monthly_payment",
+        "rfofl150_debt_2_monthly_payment",
+        "rfofl150_debt_3_monthly_payment",
+        "rfofl150_debt_4_monthly_payment",
+        "rfofl150_debt_5_monthly_payment",
+        "rfofl150_debt_6_monthly_payment"
+      ]
+    },
+    {
+      "nameId": "rfofl150_expense_total",
+      "_why": "FL-150 item 13r: \"TOTAL EXPENSES (a-q) (do not add in the amounts in a(1)(a) and (b))\". Lines a(1) to q, p read after the 13p rule above works it out; the mortgage's principal and interest are parts of a(1) and are not added again. Never asked (tools/fl150-totals.js).",
+      "sumOf": [
+        "rfofl150_expense_rent_or_mortgage",
+        "rfofl150_expense_property_taxes",
+        "rfofl150_expense_home_insurance",
+        "rfofl150_expense_maintenance",
+        "rfofl150_expense_health_care",
+        "rfofl150_expense_child_care",
+        "rfofl150_expense_groceries",
+        "rfofl150_expense_eating_out",
+        "rfofl150_expense_utilities",
+        "rfofl150_expense_telephone_cost",
+        "rfofl150_expense_laundry",
+        "rfofl150_expense_clothes",
+        "rfofl150_expense_education",
+        "rfofl150_expense_entertainment",
+        "rfofl150_expense_auto",
+        "rfofl150_expense_insurance",
+        "rfofl150_expense_savings",
+        "rfofl150_expense_charitable",
+        "rfofl150_expense_installment_payments_total",
+        "rfofl150_expense_other_amount"
+      ]
     },
     {
       "nameId": "rfo_name_if_petitioner",
@@ -113061,6 +113114,8 @@
       "question": {
         "maximum": {
           "values": {
+            "fl300_has_case": "Yes",
+            "fl300_has_case_dropdown": "Yes",
             "fl300_court_county": "Yuba",
             "fl300_court_county_yuba": true,
             "fl300_court_county_dropdown": "Yuba",
@@ -113102,40 +113157,28 @@
             "fl300_child_12": true,
             "fl300_child_1_name": "fl300_child_1_name Maria Ele[end]",
             "fl300_child_1_birthdate": "2024-06-15",
-            "fl300_child_1_age": "100",
             "fl300_child_2_name": "fl300_child_2_name Maria Ele[end]",
             "fl300_child_2_birthdate": "2024-06-15",
-            "fl300_child_2_age": "100",
             "fl300_child_3_name": "fl300_child_3_name Maria Ele[end]",
             "fl300_child_3_birthdate": "2024-06-15",
-            "fl300_child_3_age": "100",
             "fl300_child_4_name": "fl300_child_4_name Maria Ele[end]",
             "fl300_child_4_birthdate": "2024-06-15",
-            "fl300_child_4_age": "100",
             "fl300_child_5_name": "fl300_child_5_name",
             "fl300_child_5_birthdate": "2024-06-15",
-            "fl300_child_5_age": "100",
             "fl300_child_6_name": "fl300_child_6_name",
             "fl300_child_6_birthdate": "2024-06-15",
-            "fl300_child_6_age": "100",
             "fl300_child_7_name": "fl300_child_7_name",
             "fl300_child_7_birthdate": "2024-06-15",
-            "fl300_child_7_age": "100",
             "fl300_child_8_name": "fl300_child_8_name",
             "fl300_child_8_birthdate": "2024-06-15",
-            "fl300_child_8_age": "100",
             "fl300_child_9_name": "fl300_child_9_name",
             "fl300_child_9_birthdate": "2024-06-15",
-            "fl300_child_9_age": "100",
             "fl300_child_10_name": "fl300_child_10_name",
             "fl300_child_10_birthdate": "2024-06-15",
-            "fl300_child_10_age": "100",
             "fl300_child_11_name": "fl300_child_11_name",
             "fl300_child_11_birthdate": "2024-06-15",
-            "fl300_child_11_age": "100",
             "fl300_child_12_name": "fl300_child_12_name",
             "fl300_child_12_birthdate": "2024-06-15",
-            "fl300_child_12_age": "100",
             "fl300_ask_cv": "Yes",
             "fl300_ask_cv_dropdown": "Yes",
             "fl300_cv_which_child_custody": true,
@@ -114291,12 +114334,10 @@
             "rfofl150_debt_6_monthly_payment": "$100",
             "rfofl150_debt_6_balance": "$100",
             "rfofl150_debt_6_last_payment_date": "2024-06-15",
-            "rfofl150_expense_installment_payments_total": "100",
             "rfofl150_has_other_expense": "Yes",
             "rfofl150_has_other_expense_dropdown": "Yes",
             "rfofl150_expense_other_description": "~_other_description[end]",
             "rfofl150_expense_other_amount": "100",
-            "rfofl150_expense_total": "100",
             "rfofl150_expense_paid_by_others": "100",
             "rfofl150_attorney_fees_to_report": "Yes",
             "rfofl150_attorney_fees_to_report_dropdown": "Yes",
@@ -115748,22 +115789,18 @@
             "fl300_2a_child_1_birthdate": "06-15-2024",
             "fl300_2a_child_1_legal_to": "Petitioner",
             "fl300_2a_child_1_physical_to": "Petitioner",
-            "fl300_3a_child_1_name_age": "fl300_child_1_name Maria Ele[end], age 100",
             "fl300_2a_child_2_name": "fl300_child_2_name Maria Ele[end]",
             "fl300_2a_child_2_birthdate": "06-15-2024",
             "fl300_2a_child_2_legal_to": "Petitioner",
             "fl300_2a_child_2_physical_to": "Petitioner",
-            "fl300_3a_child_2_name_age": "fl300_child_2_name Maria Ele[end], age 100",
             "fl300_2a_child_3_name": "fl300_child_3_name Maria Ele[end]",
             "fl300_2a_child_3_birthdate": "06-15-2024",
             "fl300_2a_child_3_legal_to": "Petitioner",
             "fl300_2a_child_3_physical_to": "Petitioner",
-            "fl300_3a_child_3_name_age": "fl300_child_3_name Maria Ele[end], age 100",
             "fl300_2a_child_4_name": "fl300_child_4_name Maria Ele[end]",
             "fl300_2a_child_4_birthdate": "06-15-2024",
             "fl300_2a_child_4_legal_to": "Petitioner",
             "fl300_2a_child_4_physical_to": "Petitioner",
-            "fl300_3a_child_4_name_age": "fl300_child_4_name Maria Ele[end], age 100",
             "fl300_6_fees_amount": "200",
             "fl300_2b_fl312": true,
             "fl300_2b_fl341c": true,
@@ -116004,6 +116041,8 @@
             "rfofl341b_13_other_text": "Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would[cont] Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring forx[end]",
             "rfofl150_pages_attached": "0",
             "rfofl150_percent_time_with_other_parent": "0",
+            "rfofl150_expense_installment_payments_total": "600",
+            "rfofl150_expense_total": "2,400",
             "rfofl319_2_other_party_name": "fl300_other_party_name Mari[end]",
             "rfofl319_pages_attached": "25",
             "rfofl158_to_fl319": true,
@@ -116831,6 +116870,7 @@
             "rfofl105a_child_11_home_now_confidential_no": true,
             "rfofl105a_alone_12_together_no": true,
             "rfofl105a_alone_12_home_now_confidential_no": true,
+            "fl300_has_case_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -116841,6 +116881,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-917",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -117288,10 +117329,8 @@
             "question-container-566",
             "question-container-567",
             "question-container-568",
-            "question-container-569",
             "question-container-570",
             "question-container-571",
-            "question-container-572",
             "question-container-573",
             "question-container-597",
             "question-container-598",
@@ -117570,10 +117609,12 @@
             "question-container-916"
           ],
           "markers": true,
-          "logic": "274711:bj6p8u"
+          "logic": "274477:h1hvjg"
         },
         "minimum": {
           "values": {
+            "fl300_has_case": "Yes",
+            "fl300_has_case_dropdown": "Yes",
             "fl300_court_county": "Del Norte",
             "fl300_court_county_del_norte": true,
             "fl300_court_county_dropdown": "Del Norte",
@@ -117657,6 +117698,7 @@
             "fl300_ro_in_effect_no": true,
             "fl300_8_time_no": true,
             "fl300_9_facts_box_no": true,
+            "fl300_has_case_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -117667,6 +117709,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-917",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -117721,13 +117764,15 @@
             "question-container-908"
           ],
           "markers": true,
-          "logic": "274711:bj6p8u"
+          "logic": "274477:h1hvjg"
         },
-        "bakedAt": "2026-12-10T03:37:01.400Z"
+        "bakedAt": "2026-12-14T03:46:25.875Z"
       },
       "section": {
         "maximum": {
           "values": {
+            "fl300_has_case": "Yes",
+            "fl300_has_case_dropdown": "Yes",
             "fl300_court_county": "Yuba",
             "fl300_court_county_yuba": true,
             "fl300_court_county_dropdown": "Yuba",
@@ -117769,40 +117814,28 @@
             "fl300_child_12": true,
             "fl300_child_1_name": "fl300_child_1_name Maria Ele[end]",
             "fl300_child_1_birthdate": "2024-06-15",
-            "fl300_child_1_age": "100",
             "fl300_child_2_name": "fl300_child_2_name Maria Ele[end]",
             "fl300_child_2_birthdate": "2024-06-15",
-            "fl300_child_2_age": "100",
             "fl300_child_3_name": "fl300_child_3_name Maria Ele[end]",
             "fl300_child_3_birthdate": "2024-06-15",
-            "fl300_child_3_age": "100",
             "fl300_child_4_name": "fl300_child_4_name Maria Ele[end]",
             "fl300_child_4_birthdate": "2024-06-15",
-            "fl300_child_4_age": "100",
             "fl300_child_5_name": "fl300_child_5_name",
             "fl300_child_5_birthdate": "2024-06-15",
-            "fl300_child_5_age": "100",
             "fl300_child_6_name": "fl300_child_6_name",
             "fl300_child_6_birthdate": "2024-06-15",
-            "fl300_child_6_age": "100",
             "fl300_child_7_name": "fl300_child_7_name",
             "fl300_child_7_birthdate": "2024-06-15",
-            "fl300_child_7_age": "100",
             "fl300_child_8_name": "fl300_child_8_name",
             "fl300_child_8_birthdate": "2024-06-15",
-            "fl300_child_8_age": "100",
             "fl300_child_9_name": "fl300_child_9_name",
             "fl300_child_9_birthdate": "2024-06-15",
-            "fl300_child_9_age": "100",
             "fl300_child_10_name": "fl300_child_10_name",
             "fl300_child_10_birthdate": "2024-06-15",
-            "fl300_child_10_age": "100",
             "fl300_child_11_name": "fl300_child_11_name",
             "fl300_child_11_birthdate": "2024-06-15",
-            "fl300_child_11_age": "100",
             "fl300_child_12_name": "fl300_child_12_name",
             "fl300_child_12_birthdate": "2024-06-15",
-            "fl300_child_12_age": "100",
             "fl300_ask_cv": "Yes",
             "fl300_ask_cv_dropdown": "Yes",
             "fl300_cv_which_child_custody": true,
@@ -118958,12 +118991,10 @@
             "rfofl150_debt_6_monthly_payment": "$100",
             "rfofl150_debt_6_balance": "$100",
             "rfofl150_debt_6_last_payment_date": "2024-06-15",
-            "rfofl150_expense_installment_payments_total": "100",
             "rfofl150_has_other_expense": "Yes",
             "rfofl150_has_other_expense_dropdown": "Yes",
             "rfofl150_expense_other_description": "~_other_description[end]",
             "rfofl150_expense_other_amount": "100",
-            "rfofl150_expense_total": "100",
             "rfofl150_expense_paid_by_others": "100",
             "rfofl150_attorney_fees_to_report": "Yes",
             "rfofl150_attorney_fees_to_report_dropdown": "Yes",
@@ -120415,22 +120446,18 @@
             "fl300_2a_child_1_birthdate": "06-15-2024",
             "fl300_2a_child_1_legal_to": "Petitioner",
             "fl300_2a_child_1_physical_to": "Petitioner",
-            "fl300_3a_child_1_name_age": "fl300_child_1_name Maria Ele[end], age 100",
             "fl300_2a_child_2_name": "fl300_child_2_name Maria Ele[end]",
             "fl300_2a_child_2_birthdate": "06-15-2024",
             "fl300_2a_child_2_legal_to": "Petitioner",
             "fl300_2a_child_2_physical_to": "Petitioner",
-            "fl300_3a_child_2_name_age": "fl300_child_2_name Maria Ele[end], age 100",
             "fl300_2a_child_3_name": "fl300_child_3_name Maria Ele[end]",
             "fl300_2a_child_3_birthdate": "06-15-2024",
             "fl300_2a_child_3_legal_to": "Petitioner",
             "fl300_2a_child_3_physical_to": "Petitioner",
-            "fl300_3a_child_3_name_age": "fl300_child_3_name Maria Ele[end], age 100",
             "fl300_2a_child_4_name": "fl300_child_4_name Maria Ele[end]",
             "fl300_2a_child_4_birthdate": "06-15-2024",
             "fl300_2a_child_4_legal_to": "Petitioner",
             "fl300_2a_child_4_physical_to": "Petitioner",
-            "fl300_3a_child_4_name_age": "fl300_child_4_name Maria Ele[end], age 100",
             "fl300_6_fees_amount": "200",
             "fl300_2b_fl312": true,
             "fl300_2b_fl341c": true,
@@ -120671,6 +120698,8 @@
             "rfofl341b_13_other_text": "Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would[cont] Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring forx[end]",
             "rfofl150_pages_attached": "0",
             "rfofl150_percent_time_with_other_parent": "0",
+            "rfofl150_expense_installment_payments_total": "600",
+            "rfofl150_expense_total": "2,400",
             "rfofl319_2_other_party_name": "fl300_other_party_name Mari[end]",
             "rfofl319_pages_attached": "25",
             "rfofl158_to_fl319": true,
@@ -121498,6 +121527,7 @@
             "rfofl105a_child_11_home_now_confidential_no": true,
             "rfofl105a_alone_12_together_no": true,
             "rfofl105a_alone_12_home_now_confidential_no": true,
+            "fl300_has_case_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -121508,6 +121538,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-917",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -121955,10 +121986,8 @@
             "question-container-566",
             "question-container-567",
             "question-container-568",
-            "question-container-569",
             "question-container-570",
             "question-container-571",
-            "question-container-572",
             "question-container-573",
             "question-container-597",
             "question-container-598",
@@ -122239,10 +122268,12 @@
             "question-container-916"
           ],
           "markers": true,
-          "logic": "274699:2j42cq"
+          "logic": "274472:p8rmj9"
         },
         "minimum": {
           "values": {
+            "fl300_has_case": "Yes",
+            "fl300_has_case_dropdown": "Yes",
             "fl300_court_county": "Del Norte",
             "fl300_court_county_del_norte": true,
             "fl300_court_county_dropdown": "Del Norte",
@@ -122326,6 +122357,7 @@
             "fl300_ro_in_effect_no": true,
             "fl300_8_time_no": true,
             "fl300_9_facts_box_no": true,
+            "fl300_has_case_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -122336,6 +122368,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-917",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -122395,11 +122428,11 @@
             "question-container-908"
           ],
           "markers": true,
-          "logic": "274699:2j42cq"
+          "logic": "274472:p8rmj9"
         },
-        "bakedAt": "2026-12-10T03:37:31.043Z"
+        "bakedAt": "2026-12-14T03:46:55.838Z"
       }
     },
-    "bakedAt": "2026-12-10T03:37:31.043Z"
+    "bakedAt": "2026-12-14T03:46:55.838Z"
   }
 }

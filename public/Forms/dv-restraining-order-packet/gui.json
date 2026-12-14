@@ -5,12 +5,121 @@
       "sectionName": "About You",
       "questions": [
         {
-          "questionId": 1,
-          "text": "Which county is the court in?",
+          "questionId": 771,
+          "text": "Is the person you want protection from close to you in one of these ways?",
           "type": "dropdown",
           "logic": {
             "enabled": false,
             "conditions": []
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "Yes",
+                "type": "checkbox",
+                "nodeId": "dv_relationship_screen_yes",
+                "textboxText": ""
+              },
+              {
+                "trigger": "No",
+                "type": "checkbox",
+                "nodeId": "dv_relationship_screen_no",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "771",
+                "prevAnswer": "No",
+                "message": "You can't use this form for this person. A domestic violence restraining order is only for abuse by someone close to you, in one of the ways the question lists (Family Code section 6211). For anyone else, like a neighbor, coworker, roommate, cousin, aunt, uncle, or stranger, ask for a civil harassment restraining order instead (Code of Civil Procedure section 527.6). FormStar's \"Ask for a civil harassment restraining order\" interview helps you ask for one. If you are 65 or older, or an adult who depends on others for care, FormStar's \"Ask for an elder or dependent adult abuse restraining order\" interview may fit better."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Your husband, wife, or registered domestic partner, now or in the past. Someone you date, dated, or were engaged to. The other parent of your child. Your parent, child, brother, sister, grandparent, or grandchild (step and in-law count too). Someone you live or lived with as a family, not just as roommates."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "labels": [],
+          "nameId": "dv_relationship_screen",
+          "placeholder": ""
+        },
+        {
+          "questionId": 1,
+          "text": "Which county is the court in?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "771",
+                "prevAnswer": "Yes"
+              }
+            ]
           },
           "jump": {
             "enabled": false,
@@ -1241,8 +1350,8 @@
             "text": ""
           },
           "subtitle": {
-            "enabled": false,
-            "text": ""
+            "enabled": true,
+            "text": "Give their date of birth only if you know it. If you don't know their exact age, your best guess is fine."
           },
           "infoBox": {
             "enabled": false,
@@ -1307,7 +1416,8 @@
               "label": "Date of birth",
               "nodeId": "person_to_restrain_date_of_birth",
               "order": 3,
-              "prefill": ""
+              "prefill": "",
+              "required": "optional"
             },
             {
               "type": "dropdown",
@@ -21588,14 +21698,16 @@
               "label": "Someone else (who)",
               "nodeId": "dv105_supervisor_fees_other_who",
               "order": 3,
-              "prefill": ""
+              "prefill": "",
+              "required": "optional"
             },
             {
               "type": "label",
               "label": "Someone else's share (%)",
               "nodeId": "dv105_supervisor_fees_other_percent",
               "order": 4,
-              "prefill": ""
+              "prefill": "",
+              "required": "optional"
             }
           ],
           "textboxes": [
@@ -22034,14 +22146,16 @@
               "label": "Someone else (who)",
               "nodeId": "dv105_exchange_fees_other_who",
               "order": 3,
-              "prefill": ""
+              "prefill": "",
+              "required": "optional"
             },
             {
               "type": "label",
               "label": "Someone else's share (%)",
               "nodeId": "dv105_exchange_fees_other_percent",
               "order": 4,
-              "prefill": ""
+              "prefill": "",
+              "required": "optional"
             }
           ],
           "textboxes": [
@@ -48762,8 +48876,8 @@
             "text": ""
           },
           "subtitle": {
-            "enabled": false,
-            "text": ""
+            "enabled": true,
+            "text": "Write the number of the last grade you finished, like 9 or 11. The form has room for only a few characters."
           },
           "infoBox": {
             "enabled": false,
@@ -57852,111 +57966,6 @@
           ]
         },
         {
-          "questionId": 553,
-          "text": "What is the total of the monthly payments on those debts?",
-          "type": "money",
-          "logic": {
-            "enabled": true,
-            "conditions": [
-              {
-                "prevQuestion": "547",
-                "prevAnswer": "Rent"
-              },
-              {
-                "prevQuestion": "547",
-                "prevAnswer": "Mortgage"
-              },
-              {
-                "prevQuestion": "545",
-                "prevAnswer": "No"
-              }
-            ]
-          },
-          "jump": {
-            "enabled": false,
-            "conditions": []
-          },
-          "conditionalPDF": {
-            "enabled": false,
-            "pdfName": "",
-            "answer": "Yes"
-          },
-          "hiddenLogic": {
-            "enabled": false,
-            "configs": []
-          },
-          "pdfLogic": {
-            "enabled": false,
-            "conditions": [],
-            "pdfs": []
-          },
-          "alertLogic": {
-            "enabled": false,
-            "message": "",
-            "conditions": []
-          },
-          "checklistLogic": {
-            "enabled": false,
-            "conditions": []
-          },
-          "conditionalAlert": {
-            "enabled": false,
-            "prevQuestion": "",
-            "prevAnswer": "",
-            "text": ""
-          },
-          "subtitle": {
-            "enabled": false,
-            "text": ""
-          },
-          "infoBox": {
-            "enabled": false,
-            "text": ""
-          },
-          "pdfPreview": {
-            "enabled": false,
-            "trigger": "",
-            "title": "",
-            "file": "",
-            "priceId": "",
-            "attachment": "Preview Only",
-            "filename": ""
-          },
-          "latexPreview": {
-            "enabled": false,
-            "trigger": "",
-            "title": "",
-            "filename": "",
-            "content": "",
-            "priceId": "",
-            "attachment": "Preview Only"
-          },
-          "status": {
-            "enabled": false,
-            "trigger": "",
-            "title": ""
-          },
-          "hardAlert": {
-            "enabled": false,
-            "trigger": "",
-            "title": ""
-          },
-          "options": [],
-          "labels": [],
-          "linking": {
-            "enabled": false,
-            "targetId": ""
-          },
-          "image": {
-            "url": "",
-            "width": 0,
-            "height": 0
-          },
-          "nameId": "fl150_expense_installment_payments_total",
-          "placeholder": "",
-          "required": false
-        },
-        {
           "questionId": 554,
           "text": "Do you have another monthly expense that none of these questions has covered?",
           "type": "dropdown",
@@ -58193,8 +58202,8 @@
           "nodeId": "fl150_expense_other"
         },
         {
-          "questionId": 556,
-          "text": "What do all your monthly expenses add up to, counting your rent or mortgage payment once?",
+          "questionId": 557,
+          "text": "How much of your monthly expenses do other people pay?",
           "type": "money",
           "logic": {
             "enabled": true,
@@ -58206,102 +58215,6 @@
               {
                 "prevQuestion": "554",
                 "prevAnswer": "No"
-              }
-            ]
-          },
-          "jump": {
-            "enabled": false,
-            "conditions": []
-          },
-          "conditionalPDF": {
-            "enabled": false,
-            "pdfName": "",
-            "answer": "Yes"
-          },
-          "hiddenLogic": {
-            "enabled": false,
-            "configs": []
-          },
-          "pdfLogic": {
-            "enabled": false,
-            "conditions": [],
-            "pdfs": []
-          },
-          "alertLogic": {
-            "enabled": false,
-            "message": "",
-            "conditions": []
-          },
-          "checklistLogic": {
-            "enabled": false,
-            "conditions": []
-          },
-          "conditionalAlert": {
-            "enabled": false,
-            "prevQuestion": "",
-            "prevAnswer": "",
-            "text": ""
-          },
-          "subtitle": {
-            "enabled": false,
-            "text": ""
-          },
-          "infoBox": {
-            "enabled": false,
-            "text": ""
-          },
-          "pdfPreview": {
-            "enabled": false,
-            "trigger": "",
-            "title": "",
-            "file": "",
-            "priceId": "",
-            "attachment": "Preview Only",
-            "filename": ""
-          },
-          "latexPreview": {
-            "enabled": false,
-            "trigger": "",
-            "title": "",
-            "filename": "",
-            "content": "",
-            "priceId": "",
-            "attachment": "Preview Only"
-          },
-          "status": {
-            "enabled": false,
-            "trigger": "",
-            "title": ""
-          },
-          "hardAlert": {
-            "enabled": false,
-            "trigger": "",
-            "title": ""
-          },
-          "options": [],
-          "labels": [],
-          "linking": {
-            "enabled": false,
-            "targetId": ""
-          },
-          "image": {
-            "url": "",
-            "width": 0,
-            "height": 0
-          },
-          "nameId": "fl150_expense_total",
-          "placeholder": ""
-        },
-        {
-          "questionId": 557,
-          "text": "How much of your monthly expenses do other people pay?",
-          "type": "money",
-          "logic": {
-            "enabled": true,
-            "conditions": [
-              {
-                "prevQuestion": "556",
-                "prevAnswer": "Any Text"
               }
             ]
           },
@@ -58403,8 +58316,12 @@
             "enabled": true,
             "conditions": [
               {
-                "prevQuestion": "556",
-                "prevAnswer": "Any Text"
+                "prevQuestion": "554",
+                "prevAnswer": "Yes"
+              },
+              {
+                "prevQuestion": "554",
+                "prevAnswer": "No"
               }
             ]
           },
@@ -72503,7 +72420,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 63,
-  "questionCounter": 771,
+  "questionCounter": 772,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "DV Restraining Order Packet",
@@ -73235,7 +73152,7 @@
       "id": "alertRule0",
       "alertNodeId": "848",
       "mode": "all",
-      "message": "You do not qualify for this kind of restraining order unless you checked one of the other relationships listed above.",
+      "message": "You can't use this form if you only shared a home as roommates. The law (Family Code section 6211) covers people who lived together as a family or household, not only as roommates, and the other relationships on this page. For a roommate, ask for a civil harassment restraining order instead (Code of Civil Procedure section 527.6). FormStar's \"Ask for a civil harassment restraining order\" interview helps you ask for one.",
       "conditions": [
         {
           "questionId": "11",
@@ -73278,7 +73195,7 @@
       "id": "alertRule1",
       "alertNodeId": "856",
       "mode": "all",
-      "message": "A property restraint order is only available if you are married to or a registered domestic partner of the person you want protection from.",
+      "message": "A property restraint is only for people who are married to, or in a registered domestic partnership with, the person they want protection from (Family Code section 6325). It stops a spouse or partner from selling or hiding property. Uncheck \"Property restraint\" to go on. To keep using things like a car or a phone, you can choose \"Control of property\" instead.",
       "conditions": [
         {
           "questionId": "65",
@@ -73296,7 +73213,7 @@
       "id": "alertRule2",
       "alertNodeId": "859",
       "mode": "all",
-      "message": "Spousal support is only available if you are married to or a registered domestic partner of the person you want protection from.",
+      "message": "Spousal support can be asked for here only if you are married to, or in a registered domestic partnership with, this person now (Family Code section 6341). Uncheck \"Spousal support\" to go on. If you used to be married and need support, ask for it in your divorce case. FormStar's \"Ask for custody, visitation or support orders\" interview helps you ask.",
       "conditions": [
         {
           "questionId": "65",
@@ -73314,7 +73231,7 @@
       "id": "alertRule3",
       "alertNodeId": "862",
       "mode": "all",
-      "message": "Child support is only available if you have a minor child with the person you want protection from.",
+      "message": "Child support can be asked for here only for a child under 18 you have with this person (Family Code section 6341). Uncheck \"Child support\" to go on. If you do have a child with them, go back to the relationship page and check \"We have a child or children together.\"",
       "conditions": [
         {
           "questionId": "65",
@@ -75356,6 +75273,44 @@
       }
     },
     {
+      "nameId": "fl150_expense_installment_payments_total",
+      "_why": "FL-150 item 13p: \"Monthly payments listed in item 14 (itemize below in 14 and insert total here)\". Added up from the debts in item 14, never asked (tools/fl150-totals.js).",
+      "sumOf": [
+        "fl150_debt_1_monthly_payment",
+        "fl150_debt_2_monthly_payment",
+        "fl150_debt_3_monthly_payment",
+        "fl150_debt_4_monthly_payment",
+        "fl150_debt_5_monthly_payment",
+        "fl150_debt_6_monthly_payment"
+      ]
+    },
+    {
+      "nameId": "fl150_expense_total",
+      "_why": "FL-150 item 13r: \"TOTAL EXPENSES (a-q) (do not add in the amounts in a(1)(a) and (b))\". Lines a(1) to q, p read after the 13p rule above works it out; the mortgage's principal and interest are parts of a(1) and are not added again. Never asked (tools/fl150-totals.js).",
+      "sumOf": [
+        "fl150_expense_rent_or_mortgage",
+        "fl150_expense_property_taxes",
+        "fl150_expense_home_insurance",
+        "fl150_expense_maintenance",
+        "fl150_expense_health_care",
+        "fl150_expense_child_care",
+        "fl150_expense_groceries",
+        "fl150_expense_eating_out",
+        "fl150_expense_utilities",
+        "fl150_expense_telephone_cost",
+        "fl150_expense_laundry",
+        "fl150_expense_clothes",
+        "fl150_expense_education",
+        "fl150_expense_entertainment",
+        "fl150_expense_auto",
+        "fl150_expense_insurance",
+        "fl150_expense_savings",
+        "fl150_expense_charitable",
+        "fl150_expense_installment_payments_total",
+        "fl150_expense_other_amount"
+      ]
+    },
+    {
       "nameId": "fl155_attorney_for",
       "_why": "The caption's ATTORNEY FOR (Name) is the filer's name when a lawyer represents them, and blank when the filer has no lawyer. DV-100's \"Do you have a lawyer?\" ticks has_lawyer_yes.",
       "joinWhenTicked": {
@@ -75448,6 +75403,35 @@
         ],
         "separator": " "
       }
+    },
+    {
+      "nameId": "mc030_signer_role",
+      "_why": "MC-030 here is only ever the filer's own statement (DV-100 item 32 papers: \"Do you want to add a separate written statement of your own\"), and the filer is the petitioner in a DV case, so the signer box is Petitioner. mc030_signer_role is one checkbox field with five boxes whose on-values are 1 Plaintiff, 2 Petitioner, 3 Defendant, 4 Respondent, 5 Other; posting 2 ticks Petitioner alone (tools/fill-checkbox-choice.js). Worked out whenever MC-030 is made, which is when its statement is answered (DV scenarios, December 12, 2026).",
+      "formula": {
+        "expr": "2",
+        "when": "mc030_declaration_text",
+        "plain": true
+      }
+    },
+    {
+      "nameId": "mc031_signer_other",
+      "_why": "MC-031 here is a witness's own statement (DV-100 item 32 attachment), signed by the witness, who is not a party: the signer box is Other, specified as Witness (DV scenarios, December 12, 2026).",
+      "tickWhen": {
+        "all": [
+          "witness_statement_yes"
+        ]
+      }
+    },
+    {
+      "nameId": "mc031_signer_other_specify",
+      "_why": "The words beside MC-031's Other box: the person signing is a witness (DV scenarios, December 12, 2026).",
+      "separator": ", ",
+      "wordsWhenTicked": [
+        {
+          "when": "witness_statement_yes",
+          "words": "Witness"
+        }
+      ]
     },
     {
       "nameId": "ser001_type_of_papers",
@@ -75707,6 +75691,19 @@
       "tickWhen": {
         "all": [
           "needs_interpreter_yes"
+        ]
+      }
+    },
+    {
+      "nameId": "int300_item1_name",
+      "_why": "INT-300 item 1's Name: the lawyer's name when the filer has a lawyer (the form: \"If you have a lawyer, give your lawyer's information\"; the address, State Bar number and firm beside it are the lawyer's), otherwise the filer's own name. A joined answer, not a formula: a formula reads every box as an amount, so a name came out blank (DV-120 helper, December 13, 2026).",
+      "joinWhenTicked": {
+        "when": "person_asking_protection_lawyer_name",
+        "fields": [
+          "person_asking_protection_lawyer_name"
+        ],
+        "otherwise": [
+          "person_asking_protection_name"
         ]
       }
     },
@@ -77140,6 +77137,8 @@
       "question": {
         "maximum": {
           "values": {
+            "dv_relationship_screen": "Yes",
+            "dv_relationship_screen_dropdown": "Yes",
             "court_name": "Yuba",
             "court_name_yuba": true,
             "court_name_dropdown": "Yuba",
@@ -78515,12 +78514,10 @@
             "fl150_debt_6_monthly_payment": "$100",
             "fl150_debt_6_balance": "$100",
             "fl150_debt_6_last_payment_date": "2024-06-15",
-            "fl150_expense_installment_payments_total": "100",
             "fl150_has_other_expense": "Yes",
             "fl150_has_other_expense_dropdown": "Yes",
             "fl150_expense_other_description": "~_other_description[end]",
             "fl150_expense_other_amount": "100",
-            "fl150_expense_total": "100",
             "fl150_expense_paid_by_others": "100",
             "fl150_attorney_fees_to_report": "Yes",
             "fl150_attorney_fees_to_report_dropdown": "Yes",
@@ -78688,6 +78685,8 @@
             "fl150_percent_time_with_other_parent": "0",
             "fl150_court_county": "Yuba",
             "fl150_court_city_and_zip": "court_city 90210",
+            "fl150_expense_installment_payments_total": "600",
+            "fl150_expense_total": "2,400",
             "fl155_attorney_for": "~rson_asking_protection_name[end]",
             "fl155_declarant_petitioner": "Yes",
             "fl155_court_county": "Yuba",
@@ -78696,6 +78695,9 @@
             "mc030_attorney_for": "~rson_asking_protection_name[end]",
             "mc030_party_lawyer_line": "~_asking_protection_lawyer_name[end], Test Value, person_asking_protection_lawyer_firm_name Maria Elena Rodr[end]",
             "mc030_court_city_and_zip": "court_city 90210",
+            "mc030_signer_role": "2",
+            "mc031_signer_other": true,
+            "mc031_signer_other_specify": "Witness",
             "ser001_type_of_papers": "Domestic violence restraining order",
             "ser001_forms_to_serve": "DV-109, DV-100, DV-110, blank DV-120, DV-120-INFO, DV-250, DV-105, DV-140, DV-105(A), DV-108, DV-145, FL-150, blank FL-150, MC-030, MC-031, DV-165 and DV-170 if granted, MC-025",
             "ser001_person_date_of_birth_or_age": "06-15-2024, age 100",
@@ -78706,6 +78708,7 @@
             "dv200_served_other_description": "DV-120-INFO, DV-250, MC-030, DV-165, DV-170 if granted",
             "dv200_party_asking_protection_name": "~rson_asking_protection_name[end]",
             "int300_party_role_petitioner": true,
+            "int300_item1_name": "~_asking_protection_lawyer_name[end]",
             "mc410_case_name_or_type": "Domestic violence restraining order",
             "mc410_court_name_and_address": "Superior Court of California, County of Yuba, court_street, court_city, CA 90210",
             "other_protected_person_1_lives_with_you_yes": true,
@@ -79178,6 +79181,7 @@
             "int300w3_witness_language_other": true,
             "mc410_more_information_attached_yes": true,
             "mc410_helper_provided_yes": true,
+            "dv_relationship_screen_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -79188,6 +79192,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-771",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -79608,10 +79613,8 @@
             "question-container-550",
             "question-container-551",
             "question-container-552",
-            "question-container-553",
             "question-container-554",
             "question-container-555",
-            "question-container-556",
             "question-container-557",
             "question-container-558",
             "question-container-559",
@@ -79693,10 +79696,12 @@
             "question-container-770"
           ],
           "markers": true,
-          "logic": "139361:1nps7s0"
+          "logic": "139166:1jsqe1o"
         },
         "minimum": {
           "values": {
+            "dv_relationship_screen": "Yes",
+            "dv_relationship_screen_dropdown": "Yes",
             "court_name": "Del Norte",
             "court_name_del_norte": true,
             "court_name_dropdown": "Del Norte",
@@ -79813,6 +79818,7 @@
             "dv200_served_other": true,
             "dv200_served_other_description": "DV-120-INFO, DV-250",
             "dv200_party_asking_protection_name": "person_asking_protection_name",
+            "int300_item1_name": "person_asking_protection_name",
             "mc410_court_name_and_address": "Superior Court of California, County of Del Norte, court_street, court_city, CA 90210",
             "user_county": "Los Angeles County",
             "court_name_and_street_address": "Del Norte, court_street, court_city, CA 90210",
@@ -79853,6 +79859,7 @@
             "clets_restrained_person_speaks_english_no": true,
             "clets_protected_person_speaks_english_no": true,
             "knows_restrained_person_address_no": true,
+            "dv_relationship_screen_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -79863,6 +79870,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-771",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -79922,13 +79930,15 @@
             "question-container-764"
           ],
           "markers": true,
-          "logic": "139361:1nps7s0"
+          "logic": "139166:1jsqe1o"
         },
-        "bakedAt": "2026-12-09T22:56:41.503Z"
+        "bakedAt": "2026-12-14T08:07:20.760Z"
       },
       "section": {
         "maximum": {
           "values": {
+            "dv_relationship_screen": "Yes",
+            "dv_relationship_screen_dropdown": "Yes",
             "court_name": "Yuba",
             "court_name_yuba": true,
             "court_name_dropdown": "Yuba",
@@ -81304,12 +81314,10 @@
             "fl150_debt_6_monthly_payment": "$100",
             "fl150_debt_6_balance": "$100",
             "fl150_debt_6_last_payment_date": "2024-06-15",
-            "fl150_expense_installment_payments_total": "100",
             "fl150_has_other_expense": "Yes",
             "fl150_has_other_expense_dropdown": "Yes",
             "fl150_expense_other_description": "~_other_description[end]",
             "fl150_expense_other_amount": "100",
-            "fl150_expense_total": "100",
             "fl150_expense_paid_by_others": "100",
             "fl150_attorney_fees_to_report": "Yes",
             "fl150_attorney_fees_to_report_dropdown": "Yes",
@@ -81477,6 +81485,8 @@
             "fl150_percent_time_with_other_parent": "0",
             "fl150_court_county": "Yuba",
             "fl150_court_city_and_zip": "court_city 90210",
+            "fl150_expense_installment_payments_total": "600",
+            "fl150_expense_total": "2,400",
             "fl155_attorney_for": "~rson_asking_protection_name[end]",
             "fl155_declarant_petitioner": "Yes",
             "fl155_court_county": "Yuba",
@@ -81485,6 +81495,9 @@
             "mc030_attorney_for": "~rson_asking_protection_name[end]",
             "mc030_party_lawyer_line": "~_asking_protection_lawyer_name[end], Test Value, person_asking_protection_lawyer_firm_name Maria Elena Rodr[end]",
             "mc030_court_city_and_zip": "court_city 90210",
+            "mc030_signer_role": "2",
+            "mc031_signer_other": true,
+            "mc031_signer_other_specify": "Witness",
             "ser001_type_of_papers": "Domestic violence restraining order",
             "ser001_forms_to_serve": "DV-109, DV-100, DV-110, blank DV-120, DV-120-INFO, DV-250, DV-105, DV-140, DV-105(A), DV-108, DV-145, FL-150, blank FL-150, MC-030, MC-031, DV-165 and DV-170 if granted, MC-025",
             "ser001_person_date_of_birth_or_age": "06-15-2024, age 100",
@@ -81495,6 +81508,7 @@
             "dv200_served_other_description": "DV-120-INFO, DV-250, MC-030, DV-165, DV-170 if granted",
             "dv200_party_asking_protection_name": "~rson_asking_protection_name[end]",
             "int300_party_role_petitioner": true,
+            "int300_item1_name": "~_asking_protection_lawyer_name[end]",
             "mc410_case_name_or_type": "Domestic violence restraining order",
             "mc410_court_name_and_address": "Superior Court of California, County of Yuba, court_street, court_city, CA 90210",
             "other_protected_person_1_lives_with_you_yes": true,
@@ -81967,6 +81981,7 @@
             "int300w3_witness_language_other": true,
             "mc410_more_information_attached_yes": true,
             "mc410_helper_provided_yes": true,
+            "dv_relationship_screen_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -81977,6 +81992,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-771",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -82397,10 +82413,8 @@
             "question-container-550",
             "question-container-551",
             "question-container-552",
-            "question-container-553",
             "question-container-554",
             "question-container-555",
-            "question-container-556",
             "question-container-557",
             "question-container-558",
             "question-container-559",
@@ -82482,10 +82496,12 @@
             "question-container-770"
           ],
           "markers": true,
-          "logic": "139329:4u4h28"
+          "logic": "139166:1jsqe1o"
         },
         "minimum": {
           "values": {
+            "dv_relationship_screen": "Yes",
+            "dv_relationship_screen_dropdown": "Yes",
             "court_name": "Del Norte",
             "court_name_del_norte": true,
             "court_name_dropdown": "Del Norte",
@@ -82602,6 +82618,7 @@
             "dv200_served_other": true,
             "dv200_served_other_description": "DV-120-INFO, DV-250",
             "dv200_party_asking_protection_name": "person_asking_protection_name",
+            "int300_item1_name": "person_asking_protection_name",
             "mc410_court_name_and_address": "Superior Court of California, County of Del Norte, court_street, court_city, CA 90210",
             "user_county": "Los Angeles County",
             "court_name_and_street_address": "Del Norte, court_street, court_city, CA 90210",
@@ -82642,6 +82659,7 @@
             "clets_restrained_person_speaks_english_no": true,
             "clets_protected_person_speaks_english_no": true,
             "knows_restrained_person_address_no": true,
+            "dv_relationship_screen_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -82652,6 +82670,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-771",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -82704,20 +82723,18 @@
             "question-container-648",
             "question-container-650",
             "question-container-653",
-            "question-container-654",
             "question-container-655",
             "question-container-674",
-            "question-container-675",
             "question-container-686",
             "question-container-717",
             "question-container-764"
           ],
           "markers": true,
-          "logic": "139329:4u4h28"
+          "logic": "139166:1jsqe1o"
         },
-        "bakedAt": "2026-12-09T22:57:06.090Z"
+        "bakedAt": "2026-12-14T08:07:20.760Z"
       }
     },
-    "bakedAt": "2026-12-09T22:57:06.090Z"
+    "bakedAt": "2026-12-14T08:07:20.765Z"
   }
 }

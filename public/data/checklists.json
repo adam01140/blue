@@ -13,7 +13,42 @@
     "text": "Read every page of your fee waiver request (FW-001). Fix anything that is wrong or missing."
    },
    {
-    "text": "Sign and date it. You sign under penalty of perjury, which means you swear it is true and complete."
+    "text": "Sign and date it. You sign under penalty of perjury, which means you swear it is true and complete.",
+    "if": {
+     "answerNot": {
+      "fw001_has_lawyer": [
+       "Yes"
+      ]
+     }
+    }
+   },
+   {
+    "text": "Sign and date it. You sign under penalty of perjury, which means you swear it is true and complete.",
+    "if": {
+     "answer": {
+      "fw001_has_lawyer": [
+       "Yes"
+      ]
+     },
+     "answerNot": {
+      "fw001_lawyer_advancing_fees": [
+       "Yes"
+      ]
+     }
+    }
+   },
+   {
+    "text": "Sign and date it. You sign under penalty of perjury, which means you swear it is true and complete. Your lawyer agreed to pay some of your fees for now, so your lawyer must also sign item 3b.",
+    "if": {
+     "answer": {
+      "fw001_has_lawyer": [
+       "Yes"
+      ],
+      "fw001_lawyer_advancing_fees": [
+       "Yes"
+      ]
+     }
+    }
    },
    {
     "text": "Attach the extra-space page (MC-025) right behind the fee waiver request.",
@@ -21,6 +56,19 @@
      "anyForms": [
       "MC-025"
      ]
+    }
+   },
+   {
+    "text": "Put the copy of your earlier fee waiver request right behind this request. Item 6 says it is attached.",
+    "if": {
+     "answer": {
+      "fw001_previous_request": [
+       "Yes"
+      ],
+      "fw001_previous_request_attached": [
+       "Yes"
+      ]
+     }
     }
    },
    {
@@ -46,10 +94,7 @@
     }
    },
    {
-    "text": "The court has 5 court days (weekdays it is open) to decide. If it doesn't decide by then, your request is approved. Ask the clerk when to check back."
-   },
-   {
-    "text": "If the court says yes, you don't pay the fees checked on the order. Keep a copy with your case papers."
+    "text": "The court has 5 court days (weekdays it is open) to decide. If it doesn't decide by then, your request is approved. If the court says yes, you don't pay the fees checked on the order. Keep a copy with your case papers."
    },
    {
     "text": "If the court says no, act within 10 days. As the order says, pay the fees, file a new complete request, or ask for a hearing (FW-006). At a hearing, bring the proof the order lists. The judge then decides on form FW-008.",
@@ -68,7 +113,7 @@
     }
    },
    {
-    "text": "If your money situation gets better during the case, tell the court within 5 days on form FW-010. Your fee waiver ends 60 days after your case is over. If you win or settle for money, you may have to pay the waived fees back."
+    "text": "If your money situation gets better during the case, tell the court within 5 days on form FW-010. Your fee waiver ends 60 days after your case is over. If you win, the court may order the other side to pay the waived fees. If you settle a civil case for $10,000 or more, they are paid to the court out of the settlement."
    }
   ],
   "finish": {
@@ -290,6 +335,14 @@
     "text": "Serve copies of everything you filed except the confidential CLETS form (CLETS-001). Add three papers from your packet: the blank response (DV-120), its info sheet (DV-120-INFO) and the proof of service by mail (DV-250). Serve by the deadline on page 2 of DV-109, or at least 5 days before your court date if no number is written there."
    },
    {
+    "text": "You asked to keep your children's information private (DV-160). Before you serve, read the judge's order on it (DV-165). Item 13 lists the papers to serve and says if parts must be blacked out (redacted) first. Serve only those, with form DV-170 on top.",
+    "if": {
+     "anyForms": [
+      "DV-160"
+     ]
+    }
+   },
+   {
     "text": "You asked for support. Attach copies of your pay stubs from the last 2 months to your money form (FL-150 or FL-155). You can black out your Social Security number. Also serve a blank copy of the money form. It's in your packet.",
     "if": {
      "anyForms": [
@@ -299,7 +352,24 @@
     }
    },
    {
-    "text": "After serving, the server fills out and signs a proof of service. If the sheriff served, the sheriff gives it to you. Otherwise, use the Proof of Personal Service (DV-200) in your packet. If it has no court stamp, file it with the court. Bring a copy to your hearing."
+    "text": "After the sheriff serves the papers, the sheriff gives you a proof of service. If it has no court stamp, file it with the court. Bring a copy to your hearing.",
+    "if": {
+     "answer": {
+      "papers_served_by_sheriff": [
+       "Yes"
+      ]
+     }
+    }
+   },
+   {
+    "text": "After serving, the server fills out and signs the Proof of Personal Service (DV-200) in your packet. If it has no court stamp, file it with the court. Bring a copy to your hearing.",
+    "if": {
+     "answer": {
+      "papers_served_by_sheriff": [
+       "No"
+      ]
+     }
+    }
    },
    {
     "text": "Can't serve the papers in time? Before your hearing, ask for a new court date with forms DV-115 and DV-116. FormStar's \"Move a restraining order hearing\" fills them in."
@@ -313,10 +383,17 @@
     }
    },
    {
-    "text": "Turn in your interpreter request (INT-300) or disability accommodation request (MC-410) early. Give MC-410 to the court's ADA coordinator at least 5 court days ahead, not with your case papers.",
+    "text": "Turn in your request for an interpreter (INT-300) as early as you can, at least 5 days before your hearing. The court then has time to find one.",
     "if": {
      "anyForms": [
-      "INT-300",
+      "INT-300"
+     ]
+    }
+   },
+   {
+    "text": "Give your disability accommodation request (MC-410) to the court's ADA coordinator at least 5 court days before your hearing. Don't file it with your case papers.",
+    "if": {
+     "anyForms": [
       "MC-410"
      ]
     }
@@ -376,10 +453,41 @@
     "text": "Turn in the Civil Case Cover Sheet (CM-010) with your request. It's in your packet, filled in. Ask the clerk if your court also needs local forms."
    },
    {
+    "text": "If you have a copy of the emergency protective order, or of another restraining order now in effect, attach it to your request (CH-100). The request asks for it in items 6b and 7a(6).",
+    "if": {
+     "answerAny": {
+      "ch100_epo": "Yes",
+      "ch100_orders_in_effect": "Yes"
+     }
+    }
+   },
+   {
+    "text": "Turn in your request to keep a minor's information private (CH-160) with the order form (CH-165) from your packet. Items 1 and 2 of CH-165 are filled in. The judge fills in the rest. If the judge says yes, item 10 of CH-165 says who must black out the private information and by when. Item 13 says which papers to serve and how. Put form CH-175 on top of anything you file later.",
+    "if": {
+     "anyForms": [
+      "CH-160",
+      "CH-165"
+     ]
+    }
+   },
+   {
     "text": "File (turn in) your forms with the court clerk. Pay the filing fee, unless your request says there was violence, threats or stalking, or you asked for a fee waiver."
    },
    {
-    "text": "Get your papers back. Form CH-110 shows if the judge gave you a temporary restraining order. Form CH-109 shows your court date."
+    "text": "Get your papers back. Form CH-110 shows if the judge gave you a temporary restraining order. Form CH-109 shows your court date.",
+    "if": {
+     "answer": {
+      "ch100_tro_requested": "Yes"
+     }
+    }
+   },
+   {
+    "text": "Get your papers back. Form CH-109 shows your court date. You didn't ask for a temporary order, so no order protects you until the judge decides at the hearing.",
+    "if": {
+     "answer": {
+      "ch100_tro_requested": "No"
+     }
+    }
    },
    {
     "text": "Have the other person served. Serve means an adult (18 or older) who is not you, and not protected by the order, hands them the papers. The sheriff or marshal serves for free if the case involves violence, threats or stalking, or you have a fee waiver."
@@ -393,14 +501,41 @@
     }
    },
    {
-    "text": "Serve the papers item 6 of CH-109 lists, like your request (CH-100) and the temporary order (CH-110) if the judge signed it. Add the blank response (CH-120), its info sheet (CH-120-INFO) and the blank proof of service by mail (CH-250). All three are in your packet. If a witness wrote a statement (MC-030), have them sign it first and serve a copy too. Don't serve the police form (CLETS-001), the cover sheet (CM-010) or fee waiver forms. Serve by the deadline in item 6 of CH-109, or at least 5 days before court if it's blank."
+    "text": "Serve the papers item 6 of CH-109 lists, like your request (CH-100) and the temporary order (CH-110) if the judge signed it. Add the blank response (CH-120), its info sheet (CH-120-INFO) and the blank proof of service by mail (CH-250). All three are in your packet. If a witness wrote a statement (MC-030), have them sign it first and serve a copy too. Don't serve the police form (CLETS-001), the cover sheet (CM-010) or fee waiver forms. Serve by the deadline in item 6 of CH-109, or at least 5 days before court if it's blank.",
+    "if": {
+     "answer": {
+      "ch100_tro_requested": "Yes"
+     }
+    }
+   },
+   {
+    "text": "Serve the papers item 6 of CH-109 lists, like your request (CH-100). Add the blank response (CH-120), its info sheet (CH-120-INFO) and the blank proof of service by mail (CH-250). All three are in your packet. If a witness wrote a statement (MC-030), have them sign it first and serve a copy too. Don't serve the police form (CLETS-001), the cover sheet (CM-010) or fee waiver forms. Serve by the deadline in item 6 of CH-109, or at least 5 days before court if it's blank.",
+    "if": {
+     "answer": {
+      "ch100_tro_requested": "No"
+     }
+    }
    },
    {
     "text": "After serving, the server fills out and signs the Proof of Personal Service (CH-200). Box 4b (the temporary order, CH-110) is already checked. If the judge did not sign CH-110, the server crosses that box out before signing. File it with the court as soon as you can. Keep a copy.",
     "if": {
      "anyForms": [
       "CH-200"
-     ]
+     ],
+     "answer": {
+      "ch100_tro_requested": "Yes"
+     }
+    }
+   },
+   {
+    "text": "After serving, the server fills out and signs the Proof of Personal Service (CH-200). The boxes for the papers in your packet are already checked. Box 4b stays empty, because you didn't ask for a temporary order. File it with the court as soon as you can. Keep a copy.",
+    "if": {
+     "anyForms": [
+      "CH-200"
+     ],
+     "answer": {
+      "ch100_tro_requested": "No"
+     }
     }
    },
    {
@@ -416,7 +551,20 @@
     }
    },
    {
-    "text": "Go to your hearing. Bring witnesses, their signed statements (MC-030), photos and messages. If you don't go, your temporary order ends. If the judge grants the order, keep a copy of the signed order (CH-130) with you."
+    "text": "Go to your hearing. Bring witnesses, their signed statements (MC-030), photos and messages. If you don't go, your temporary order ends. If the judge grants the order, keep a copy of the signed order (CH-130) with you.",
+    "if": {
+     "answer": {
+      "ch100_tro_requested": "Yes"
+     }
+    }
+   },
+   {
+    "text": "Go to your hearing. Bring witnesses, their signed statements (MC-030), photos and messages. If the judge grants the order, keep a copy of the signed order (CH-130) with you.",
+    "if": {
+     "answer": {
+      "ch100_tro_requested": "No"
+     }
+    }
    }
   ],
   "finish": {
@@ -532,6 +680,22 @@
     "text": "Read your response (DV-120) and any attachments. Make sure they say what you want the judge to know. Sign and date each form that asks for your signature."
    },
    {
+    "text": "Your response says your firearms receipt is attached. Put a copy of it behind your response (DV-120) before you file. Use the receipt the gun dealer or police gave you (DV-800).",
+    "if": {
+     "answer": {
+      "dv120_guns_receipt_i_am_attaching_a_copy_to_this_form": "Yes"
+     }
+    }
+   },
+   {
+    "text": "If a police chief or sheriff gave you a letter that lets you have body armor, put a copy behind your response (DV-120). If you got a temporary order (DV-110), you can't have body armor until you have that letter.",
+    "if": {
+     "answer": {
+      "dv120_armor_i_was_granted_an_exception_or_will_ask_for_one_to_have_body_armor": "Yes"
+     }
+    }
+   },
+   {
     "text": "Check that your response to the custody and visitation requests (DV-125) says what you want for your children.",
     "if": {
      "anyForms": [
@@ -549,7 +713,7 @@
     }
    },
    {
-    "text": "Have each witness read their statement (MC-030), then sign and date it.",
+    "text": "Have each witness read their statement (MC-030), then sign and date it. Put each one behind your response (DV-120), so it is filed and mailed with it.",
     "if": {
      "anyForms": [
       "MC-030"
@@ -1796,7 +1960,20 @@
     "text": "Ask if your court needs any local forms too. Check the court's website, call the clerk, or ask the family law facilitator (a free helper at the court)."
    },
    {
-    "text": "Make 2 copies of every form. File the originals and copies with the court clerk in your county. The clerk stamps them, gives you a case number, and returns your copies: one for you and one for your spouse. Some courts also let you file by mail or online."
+    "text": "Make 2 copies of the petition (FL-100) and the summons (FL-110). File the originals and copies with the court clerk in your county. Don't file the financial forms (FL-140, FL-142 and FL-150). The clerk stamps your forms, gives you a case number, and returns your copies: one for you and one for your spouse. Some courts also let you file by mail or online.",
+    "if": {
+     "answerNot": {
+      "fl100_has_minor_children": "Yes"
+     }
+    }
+   },
+   {
+    "text": "Make 2 copies of the petition (FL-100), the summons (FL-110), and the forms about your children: FL-105 and every page attached to the petition. File the originals and copies with the court clerk in your county. Don't file the financial forms (FL-140, FL-142 and FL-150). The clerk stamps your forms, gives you a case number, and returns your copies: one for you and one for your spouse.",
+    "if": {
+     "answer": {
+      "fl100_has_minor_children": "Yes"
+     }
+    }
    },
    {
     "text": "Pay the filing fee, about $435 to $450. If you can't afford it, ask the court to waive its fees (FW-001) when you file. FormStar's 'Ask the court to waive its fees' form fills it in."
@@ -1811,25 +1988,86 @@
     "text": "The server fills out and signs the Proof of Service of Summons (FL-115). FormStar's 'Proof of service in a family case' fills it in. Make a copy. File the original with the court. Your case can't move forward until it is filed."
    },
    {
-    "text": "Within 60 days after you file, share your financial information with your spouse. Use the Declaration of Disclosure (FL-140), Schedule of Assets and Debts (FL-142), and Income and Expense Declaration (FL-150). Attach your last 2 years of tax returns and last 2 months of pay stubs. Don't file these with the court."
+    "text": "Within 60 days after you file, share your financial information with your spouse. Use the Declaration of Disclosure (FL-140), Schedule of Assets and Debts (FL-142), and Income and Expense Declaration (FL-150). Attach your last 2 years of tax returns and last 2 months of pay stubs. Don't file these with the court.",
+    "if": {
+     "answerNot": {
+      "fl140_served_already": "Yes"
+     }
+    }
    },
    {
-    "text": "Your server (not you) mails or hands the disclosure papers to your spouse. Then file the Declaration Regarding Service (FL-141). It tells the court you shared your information. If FL-141 isn't in your papers yet, come back to this form after the papers are served. Answer Yes to \"Have you already served this declaration of disclosure?\" and FormStar adds it."
+    "text": "Your server (not you) mails or hands the disclosure papers to your spouse. Then file the Declaration Regarding Service (FL-141). It tells the court you shared your information. If FL-141 isn't in your papers yet, come back to this form after the papers are served. Answer Yes to \"Have you already served this declaration of disclosure?\" and FormStar adds it.",
+    "if": {
+     "answerNot": {
+      "fl140_served_already": "Yes"
+     }
+    }
    },
    {
-    "text": "If you need custody, visitation or support orders before the case ends, ask for them with a Request for Order (FL-300). That gets you a court date.",
+    "text": "You said your financial forms were already served on your spouse: the Declaration of Disclosure (FL-140), Schedule of Assets and Debts (FL-142) and Income and Expense Declaration (FL-150). Keep a copy of each, but don't file them. File the Declaration Regarding Service (FL-141) from your packet. It tells the court you shared your information.",
+    "if": {
+     "answer": {
+      "fl140_served_already": "Yes"
+     }
+    }
+   },
+   {
+    "text": "If you learn of another court case about custody of your children, in California or anywhere else, you must tell the court. The notice at the end of your FL-105 says so.",
     "if": {
      "anyForms": [
-      "FL-311",
-      "FL-312",
-      "FL-341(C)",
-      "FL-341(D)",
-      "FL-341(E)"
+      "FL-105/GC-120"
      ]
     }
    },
    {
-    "text": "Wait for your spouse's Response. They have 30 days after being served. A divorce can't become final until at least 6 months after your spouse was served or responded. When you're ready, use FormStar's 'Finish your divorce' packet."
+    "text": "If you need custody, visitation or support orders before the case ends, ask for them with a Request for Order (FL-300). That gets you a court date.",
+    "if": {
+     "answerAny": {
+      "fl100_has_minor_children": "Yes",
+      "fl100_support_requests_order_support_paid_to_one_of_us": "Yes"
+     }
+    }
+   },
+   {
+    "text": "Your request to prevent child abduction (FL-312) is not a court order yet. A judge decides it later. If you are afraid your spouse will take the children before then, ask for the orders now with a Request for Order (FL-300). Your court's self-help center can help.",
+    "if": {
+     "anyForms": [
+      "FL-312"
+     ]
+    }
+   },
+   {
+    "text": "Wait for your spouse's Response. They have 30 days after being served. A divorce can't become final until at least 6 months after your spouse was served or responded. When you're ready, use FormStar's 'Finish your divorce' packet.",
+    "if": {
+     "answer": {
+      "fl100_petition_type": "Divorce (dissolution)"
+     }
+    }
+   },
+   {
+    "text": "Wait for your spouse's Response. They have 30 days after being served. A legal separation has no 6-month waiting period. But the court grants one only if your spouse agrees to it or doesn't file a Response. When you're ready, FormStar's 'Finish your divorce' packet makes the judgment for a legal separation too.",
+    "if": {
+     "answer": {
+      "fl100_petition_type": "Legal separation"
+     }
+    }
+   },
+   {
+    "text": "Once one of you has lived in California for 6 months, and in your county for 3 months, you can ask for a divorce instead. Change (amend) your petition before the court decides your case. After a judgment of legal separation, a divorce takes a new case and another filing fee.",
+    "if": {
+     "answer": {
+      "fl100_petition_type": "Legal separation",
+      "fl100_residency_met": "No"
+     }
+    }
+   },
+   {
+    "text": "Wait for your spouse's Response. They have 30 days after being served. An annulment has no 6-month waiting period: you are single once the court signs your judgment. When you're ready, FormStar's 'Finish your divorce' packet makes the judgment for an annulment too.",
+    "if": {
+     "answer": {
+      "fl100_petition_type": "Nullity (annulment)"
+     }
+    }
    }
   ],
   "finish": {
@@ -1868,7 +2106,20 @@
     "text": "Read every form. Fix anything that is wrong or missing. Sign and date the Response (FL-120) and every form with a signature line."
    },
    {
-    "text": "Ask if your court needs any local forms (check its website, call the clerk, or ask the self-help center). Make 2 copies of everything. File the originals and copies with the court clerk at the address on your Response, within 30 days after you were served. If it has been longer, ask the clerk if a default was entered. If not, you can still file."
+    "text": "Ask if your court needs any local forms (check its website, call the clerk, or ask the self-help center). Make 2 copies of your Response (FL-120) and every page attached to it. File the originals and copies with the court clerk at the address on your Response, within 30 days after you were served. Don't file the financial forms (FL-140, FL-142 and FL-150): they go only to your spouse. If it has been more than 30 days, ask the clerk if a default was entered. If not, you can still file.",
+    "if": {
+     "answerNot": {
+      "fl120_has_minor_children": "Yes"
+     }
+    }
+   },
+   {
+    "text": "Ask if your court needs any local forms (check its website, call the clerk, or ask the self-help center). Make 2 copies of your Response (FL-120) and every page attached to it, including the forms about your children: FL-105 and any custody forms you chose. File the originals and copies with the court clerk at the address on your Response, within 30 days after you were served. Don't file the financial forms (FL-140, FL-142 and FL-150): they go only to your spouse. If it has been more than 30 days, ask the clerk if a default was entered. If not, you can still file.",
+    "if": {
+     "answer": {
+      "fl120_has_minor_children": "Yes"
+     }
+    }
    },
    {
     "text": "Pay the filing fee, usually $435 to $450, unless you ask for a fee waiver. You can file in person, by mail with a stamped envelope addressed to you, or online if your court allows it."
@@ -1892,10 +2143,15 @@
     "text": "The server fills out and signs the Proof of Service by Mail (FL-335). File it with the court and keep a stamped copy."
    },
    {
-    "text": "Within 60 days after you file, share your financial information with your spouse. Use FL-140, FL-142 and FL-150. Attach your last 2 years of tax returns and 2 months of pay stubs. Your server mails them. Don't file them with the court."
+    "text": "Within 60 days after you file, share your financial information with your spouse: the FL-140, FL-142 and FL-150 in your packet. Attach all tax returns you filed in the last 2 years, and your pay stubs from the last 2 months. Your server mails them. Don't file them with the court.",
+    "if": {
+     "answerNot": {
+      "fl120fl140_served_already": "Yes"
+     }
+    }
    },
    {
-    "text": "Then file the Declaration Regarding Service (FL-141) in your packet. It tells the court you shared your information.",
+    "text": "You said your financial forms (FL-140, FL-142 and FL-150) were already served on your spouse. Keep a copy of each, but don't file them. File the Declaration Regarding Service (FL-141) in your packet. It tells the court you shared your information.",
     "if": {
      "anyForms": [
       "FL-141"
@@ -1911,19 +2167,65 @@
     }
    },
    {
-    "text": "If you need custody, visitation or support orders before the case ends, ask with a Request for Order (FL-300).",
+    "text": "If you learn of another court case about custody of your children, in California or anywhere else, you must tell the court. The notice at the end of your FL-105 says so.",
     "if": {
      "anyForms": [
-      "FL-311",
-      "FL-312",
-      "FL-341(C)",
-      "FL-341(D)",
-      "FL-341(E)"
+      "FL-105"
      ]
     }
    },
    {
-    "text": "Next, you and your spouse work toward an agreement, or a judge decides at a trial. The earliest a divorce can end is 6 months after you were served or responded."
+    "text": "If you need custody, visitation or support orders before the case ends, ask with a Request for Order (FL-300). That gets you a court date.",
+    "if": {
+     "answerAny": {
+      "fl120_has_minor_children": "Yes",
+      "fl120_support_requests_order_support_paid_to_one_of_us": "Yes"
+     }
+    }
+   },
+   {
+    "text": "Your request to prevent child abduction (FL-312) is not a court order yet. A judge decides it later. If you are afraid your spouse will take the children before then, ask for the orders now with a Request for Order (FL-300). Your court's self-help center can help.",
+    "if": {
+     "anyForms": [
+      "FL-312"
+     ]
+    }
+   },
+   {
+    "text": "Next, you and your spouse work toward an agreement, or a judge decides at a trial. The earliest a divorce can end is 6 months and 1 day after you were served or filed your Response, whichever came first. You are not divorced until the court enters a judgment.",
+    "if": {
+     "answerAny": {
+      "fl120_petition_asks": "A divorce (dissolution)",
+      "fl120_request": "Yes, a divorce (dissolution)"
+     }
+    }
+   },
+   {
+    "text": "Next, you and your spouse work toward an agreement, or a judge decides at a trial. A legal separation has no waiting period. You stay married, and you are not legally separated until the court enters a judgment.",
+    "if": {
+     "answer": {
+      "fl120_petition_asks": "A legal separation"
+     },
+     "answerNot": {
+      "fl120_request": [
+       "Yes, a divorce (dissolution)",
+       "Yes, a nullity (annulment)"
+      ]
+     }
+    }
+   },
+   {
+    "text": "Next, you and your spouse work toward an agreement, or a judge decides at a trial. An annulment (nullity) has no 6-month waiting period. You are single once the court enters a judgment.",
+    "if": {
+     "answerAny": {
+      "fl120_petition_asks": "A nullity (annulment)",
+      "fl120_request": "Yes, a nullity (annulment)"
+     },
+     "answerNot": {
+      "fl120_petition_asks": "A divorce (dissolution)",
+      "fl120_request": "Yes, a divorce (dissolution)"
+     }
+    }
    }
   ],
   "finish": {
@@ -1965,10 +2267,28 @@
     "text": "Read every form. Make sure your facts are clear and true. Sign and date the Request for Order (FL-300) and every form with a signature line."
    },
    {
-    "text": "Sign your Income and Expense Declaration (FL-150). Attach your pay stubs from the last 2 months.",
+    "text": "Sign your Income and Expense Declaration (FL-150). Attach your pay stubs from the last 2 months, with private numbers like your Social Security number blacked out. Don't attach your tax return, but bring a copy of it to the hearing.",
     "if": {
      "anyForms": [
       "FL-150"
+     ]
+    }
+   },
+   {
+    "text": "Your FL-150 says what you paid or owe a lawyer (item 15). That lawyer prints their name and signs item 15 to confirm it.",
+    "if": {
+     "answer": {
+      "rfofl150_attorney_fees_to_report": [
+       "Yes"
+      ]
+     }
+    }
+   },
+   {
+    "text": "Attorney's fees (FL-319): the judge needs facts about the lawyer, like their hourly rate, their experience, and the fees so far and to come (FL-319, item 6). Ask the lawyer for a short signed statement with these facts. File it with your request.",
+    "if": {
+     "anyForms": [
+      "FL-319"
      ]
     }
    },
@@ -1978,6 +2298,22 @@
      "anyForms": [
       "FL-105"
      ]
+    }
+   },
+   {
+    "text": "You're asking to change an order the court already made. In your facts, say what has changed since then. If that order is a judgment (a final order) and you serve by mail, first make sure of the other side's current address. Form FL-334 can help.",
+    "if": {
+     "answerAny": {
+      "fl300_2d_change": [
+       "Yes"
+      ],
+      "fl300_3b_change": [
+       "Yes"
+      ],
+      "fl300_4b_change_or_end": [
+       "Yes"
+      ]
+     }
     }
    },
    {
@@ -1993,16 +2329,10 @@
     }
    },
    {
-    "text": "Have another adult serve the other party. Serve means deliver the papers in the legal way. The server must be 18 or older and not part of the case. You can't do it yourself. If the other party has a lawyer in the case, serve the lawyer."
+    "text": "Have another adult serve the other party. Serve means deliver the papers in the legal way. The server must be 18 or older and not part of the case. You can't do it yourself. If the other party has a lawyer in the case, serve the lawyer. The server gives them a copy of everything you filed (except fee waiver forms) and the blank Responsive Declaration (FL-320) in your packet. If you filed an FL-150, include the blank FL-150 from your packet too."
    },
    {
-    "text": "The server gives them a copy of everything you filed (except fee waiver forms) and the blank Responsive Declaration (FL-320) in your packet. If you filed an FL-150, include the blank FL-150 from your packet too."
-   },
-   {
-    "text": "Deadline: the server must hand over the papers at least 16 court days before the hearing, unless the judge wrote a different date on page 1 of your FL-300 (item 4). Court days are weekdays the court is open. Mailing takes 5 more calendar days. Mail isn't allowed in every case, and never after the judge makes emergency orders. Ask your self-help center if you're not sure."
-   },
-   {
-    "text": "The server fills out and signs a proof of service: FL-330 if handed over, FL-335 if mailed. File it at least 5 court days before the hearing."
+    "text": "Deadline: the server must hand over the papers at least 16 court days before the hearing, unless the judge wrote a different date on page 1 of your FL-300 (item 4). Court days are weekdays the court is open. Mailing takes 5 more calendar days. Mail isn't allowed in every case, and never after the judge makes emergency orders. Ask your self-help center if you're not sure. Then the server fills out and signs a proof of service: FL-330 if handed over, FL-335 if mailed. File it at least 5 court days before the hearing."
    },
    {
     "text": "Supervised visits: the person who supervises must meet the rules on form FL-324(NP) if they are a friend or relative, or FL-324(P) if they are paid (your FL-311, item 6c). Give them a copy of the judge's order once it is made.",
@@ -2068,10 +2398,125 @@
   ],
   "steps": [
    {
-    "text": "Read every form. Sign the petition (GC-210(P)). If more than one person is asking, each one signs. Each proposed guardian fills out their own Confidential Guardian Screening Form (GC-212)."
+    "text": "Read every form. Sign the petition (GC-210(P)) on its last page. Fill out and sign your own Confidential Guardian Screening Form (GC-212). The court keeps it out of the public file.",
+    "if": {
+     "answer": {
+      "gc210_self_count": "One (just me)"
+     }
+    }
+   },
+   {
+    "text": "Read every form. You and {{gc210_self_2_name}} both sign the petition (GC-210(P)) on its last page. Each of you fills out and signs your own Confidential Guardian Screening Form (GC-212). The court keeps them out of the public file.",
+    "if": {
+     "answer": {
+      "gc210_self_count": "Two (me and one other person)"
+     }
+    }
+   },
+   {
+    "text": "Read every form. Sign the petition (GC-210(P)) on its last page. Anyone filing it with you signs too. Each proposed guardian fills out and signs their own Confidential Guardian Screening Form (GC-212). The court keeps it out of the public file.",
+    "if": {
+     "answerAny": {
+      "gc210_guardian_who": [
+       "Someone else",
+       "I am the child*"
+      ]
+     }
+    }
+   },
+   {
+    "text": "{{gc210_ward_print_name}} reads the petition and signs it on its last page, under the words that say they agree. A guardian can be named for someone 18 to 20 only if they agree.",
+    "if": {
+     "answer": {
+      "gc210_adult_ward": "Yes"
+     }
+    }
    },
    {
     "text": "Every proposed guardian reads the Duties of Guardian (GC-248) in your packet. Then each one dates and signs page 5."
+   },
+   {
+    "text": "Each proposed guardian signs item 1 of the Consent of Proposed Guardian (GC-211) in your packet.",
+    "if": {
+     "answer": {
+      "gc210_item11_consent": "Yes"
+     }
+    }
+   },
+   {
+    "text": "{{gc211_nominator_name}} signs item 2 of GC-211. That is where a parent nominates (chooses) the guardian.",
+    "if": {
+     "answer": {
+      "gc210_item11_nomination": "Yes"
+     }
+    }
+   },
+   {
+    "text": "Each relative listed in item 4 of GC-211 dates and signs beside their name. By signing, they agree to the guardianship and give up notice of the hearing, so they don't need to be served.",
+    "if": {
+     "answer": {
+      "gc210_item11_waiver": "Yes"
+     }
+    }
+   },
+   {
+    "text": "A parent chose the guardian in writing (GC-210(CA), item 3c). Put a copy of that writing, such as the signed GC-211 or a will, behind that child's GC-210(CA). Write \"Attachment 3c\" at the top.",
+    "if": {
+     "answerAny": {
+      "gc210ca_c1_parent_nominated": "Yes",
+      "gc210ca_c2_parent_nominated": "Yes",
+      "gc210ca_c3_parent_nominated": "Yes",
+      "gc210ca_c4_parent_nominated": "Yes",
+      "gc210ca_c5_parent_nominated": "Yes"
+     }
+    }
+   },
+   {
+    "text": "Someone named a different guardian in a will or other writing. Put a copy of it behind the petition and write \"Attachment 7\" at the top. Give that person notice too.",
+    "if": {
+     "answerAny": {
+      "gc210ca_c1_nominated": "Yes",
+      "gc210ca_c2_nominated": "Yes",
+      "gc210ca_c3_nominated": "Yes",
+      "gc210ca_c4_nominated": "Yes",
+      "gc210ca_c5_nominated": "Yes"
+     }
+    }
+   },
+   {
+    "text": "The explanations on a screening form (GC-212) continue on extra pages (MC-025) in your packet. Put them right behind that GC-212. They stay with it, out of the public file.",
+    "if": {
+     "answerAny": {
+      "gc212_g1_sex_offender": "Yes",
+      "gc212_g1_crime": "Yes",
+      "gc212_g1_restraining_order": "Yes",
+      "gc212_g1_mental_health": "Yes",
+      "gc212_g1_social_worker": "Yes",
+      "gc212_g1_child_abuse_charge": "Yes",
+      "gc212_g1_child_abuse_report": "Yes",
+      "gc212_g1_substance_use": "Yes",
+      "gc212_g1_substance_crime": "Yes",
+      "gc212_g1_mental_illness": "Yes",
+      "gc212_g1_disability": "Yes",
+      "gc212_g1_adverse_interest": "Yes",
+      "gc212_g1_previously_appointed": "Yes",
+      "gc212_g1_removed": "Yes",
+      "gc212_g2_sex_offender": "Yes",
+      "gc212_g2_crime": "Yes",
+      "gc212_g2_restraining_order": "Yes",
+      "gc212_g2_mental_health": "Yes",
+      "gc212_g2_social_worker": "Yes",
+      "gc212_g2_child_abuse_charge": "Yes",
+      "gc212_g2_child_abuse_report": "Yes",
+      "gc212_g2_substance_use": "Yes",
+      "gc212_g2_substance_crime": "Yes",
+      "gc212_g2_mental_illness": "Yes",
+      "gc212_g2_disability": "Yes",
+      "gc212_g2_adverse_interest": "Yes",
+      "gc212_g2_previously_appointed": "Yes",
+      "gc212_g2_removed": "Yes"
+     }
+    }
    },
    {
     "text": "Ask if your court has local forms, and make at least 3 copies of everything. File in the county where the child lives, usually with the probate clerk. Pay $225, or ask for a fee waiver based on the child's income. The clerk gives you a hearing date."
@@ -2088,7 +2533,15 @@
     "text": "Notify the family at least 15 days before the hearing. Another adult (18 or older, not you) gives or mails each person copies. Send the petition, the Notice of Hearing (GC-020), and the court's info sheet GC-207-INFO, which is in your packet (it compares guardians with other caregivers)."
    },
    {
-    "text": "The server must hand the papers to the parents, the child if 12 or older, anyone with legal custody, and any nominated guardian. Grandparents, siblings 12 or older (or the adults caring for younger siblings), and other caregivers can get them by mail. Mail sooner if they live in another county, state, or country. If you're not related to the child, also mail them to the California Department of Social Services, Director of Social Services, 744 P Street, Sacramento, CA 95814."
+    "text": "The server must hand the papers to the parents, the child if 12 or older, anyone with legal custody, and any nominated guardian. Grandparents, siblings 12 or older (or the adults caring for younger siblings), and other caregivers can get them by mail. Mail sooner if they live in another county, state, or country."
+   },
+   {
+    "text": "You're not related to the child, so the server also mails the papers to the state. Send them to: Director of the Department of Social Services, Children's Services Operations and Evaluation Branch, 744 P Street MS 3-34, Sacramento, CA 95814.",
+    "if": {
+     "ticked": [
+      "gc210_item5_not_related_to_the_child"
+     ]
+    }
    },
    {
     "text": "The server fills out the proofs: GC-020(P) for papers handed over, and page 2 of the Notice of Hearing for papers mailed. File them at least 5 court days before the hearing."
@@ -2110,7 +2563,20 @@
     }
    },
    {
-    "text": "Meet with the court investigator. They visit the home, talk with you and the child, and check the background of every adult in your home. If the parents will help, ask each one to fill out ICWA-020."
+    "text": "Meet with the court investigator. They visit the home, talk with you and the child, and check the background of every adult in your home. If the parents will help, ask each one to fill out ICWA-020.",
+    "if": {
+     "answerNot": {
+      "gc210_item5_not_related_to_the_child": "Yes"
+     }
+    }
+   },
+   {
+    "text": "Meet with the county social worker. When a proposed guardian isn't related to the child, the county's social services agency looks into the home and reports to the judge. If the parents will help, ask each one to fill out ICWA-020.",
+    "if": {
+     "ticked": [
+      "gc210_item5_not_related_to_the_child"
+     ]
+    }
    },
    {
     "text": "You asked for special immigrant juvenile findings (GC-220). There are extra steps. Get help from your court's self-help center or a lawyer.",
@@ -2332,7 +2798,7 @@
     "text": "Read every form. Make sure each fact is true and clear. Sign and date the Responsive Declaration (FL-320) and every form with a signature line."
    },
    {
-    "text": "Sign your Income and Expense Declaration (FL-150). Attach your pay stubs from the last 2 months.",
+    "text": "Sign your Income and Expense Declaration (FL-150). Attach proof of the income you listed, like a benefits letter or a record of support payments, with private numbers like your Social Security number blacked out. Don't attach your tax return, but bring a copy of it to the hearing.",
     "if": {
      "anyForms": [
       "FL-150"
@@ -2340,10 +2806,57 @@
     }
    },
    {
-    "text": "Sign the Spousal or Partner Support Declaration (FL-157) in your packet. Attach any papers you said you would, like court orders about domestic violence.",
+    "text": "Attach your pay stubs from the last 2 months to your FL-150, with your Social Security number blacked out.",
+    "if": {
+     "ticked": [
+      "fl320fl150_income_kinds_salary_or_wages",
+      "fl320fl150_income_kinds_overtime",
+      "fl320fl150_income_kinds_commissions_or_bonuses"
+     ]
+    }
+   },
+   {
+    "text": "Your FL-150 lists income from your own business (item 7). Attach a profit and loss statement for the last 2 years, or Schedule C from your last federal tax return, to your FL-150.",
+    "if": {
+     "ticked": [
+      "fl320fl150_income_kinds_income_from_self_employment"
+     ]
+    }
+   },
+   {
+    "text": "Your FL-150 lists investment income (item 6). Attach a page showing, for each property or investment, what it brought in and the cash you spent on it.",
+    "if": {
+     "ticked": [
+      "fl320fl150_income_kinds_dividends_or_interest",
+      "fl320fl150_income_kinds_rental_property_income",
+      "fl320fl150_income_kinds_trust_income",
+      "fl320fl150_income_kinds_other_investment_income"
+     ]
+    }
+   },
+   {
+    "text": "Your FL-150 says what you paid or owe a lawyer (item 15). That lawyer prints their name and signs item 15 to confirm it.",
+    "if": {
+     "answer": {
+      "fl320fl150_attorney_fees_to_report": [
+       "Yes"
+      ]
+     }
+    }
+   },
+   {
+    "text": "Read the Spousal or Partner Support Declaration (FL-157) in your packet. It has no signature line: your signature on the Responsive Declaration (FL-320) covers it. Attach any papers you said you would, like court orders about domestic violence.",
     "if": {
      "anyForms": [
       "FL-157"
+     ]
+    }
+   },
+   {
+    "text": "Your packet has the Declaration Under UCCJEA (FL-105). It tells the judge where the children have lived for the last 5 years. Check every address and date, then sign it. File it with your response.",
+    "if": {
+     "anyForms": [
+      "FL-105"
      ]
     }
    },
@@ -2372,15 +2885,42 @@
     "text": "The server fills out and signs a proof of service: FL-335 if mailed, FL-330 if handed over. File it with the court and keep a stamped copy."
    },
    {
-    "text": "Custody or visitation: go to mediation or child custody recommending counseling. Many courts require an orientation first. Check your court's website.",
+    "text": "Custody or visitation: go to mediation or child custody recommending counseling. If the court set a date for it, the date, time and place are on page 1 of the Request for Order. Many courts require an orientation first. Check your court's website.",
     "if": {
-     "anyForms": [
-      "FL-311",
-      "FL-312",
-      "FL-341(C)",
-      "FL-341(D)",
-      "FL-341(E)"
+     "answerAny": {
+      "fl320_2_custody_response": [
+       "I*"
+      ],
+      "fl320_2_visitation_response": [
+       "I*"
+      ]
+     }
+    }
+   },
+   {
+    "text": "Supervised visits: the person who supervises must meet the rules on form FL-324(NP) if they are a friend or relative, or FL-324(P) if they are paid (your FL-311, item 6c). Give them a copy of the judge's order once it is made.",
+    "if": {
+     "ticked": [
+      "fl320fl311_supervised"
      ]
+    }
+   },
+   {
+    "text": "A restraining or protective order is in effect. If you are worried about your safety at mediation, tell the mediator right away. You can ask to be in separate rooms, or to meet at a different time.",
+    "if": {
+     "answer": {
+      "fl320_1_ro": [
+       "Yes, one or more are in effect"
+      ]
+     },
+     "answerAny": {
+      "fl320_2_custody_response": [
+       "I*"
+      ],
+      "fl320_2_visitation_response": [
+       "I*"
+      ]
+     }
     }
    },
    {
@@ -2420,7 +2960,55 @@
   ],
   "steps": [
    {
-    "text": "Read every form. Fix anything wrong or missing. Sign and date the petition (FL-200) and the form about where the child has lived (FL-105). Sign every other form with a signature line too, like FL-150."
+    "text": "Read every form. Fix anything wrong or missing. Sign and date the petition (FL-200) and the form about where the child has lived (FL-105). Sign every other form with a signature line too.",
+    "if": {
+     "answer": {
+      "fl200_has_minor_children": [
+       "Yes"
+      ]
+     }
+    }
+   },
+   {
+    "text": "Read every form. Fix anything wrong or missing. Sign and date the petition (FL-200).",
+    "if": {
+     "answer": {
+      "fl200_has_minor_children": [
+       "No"
+      ]
+     }
+    }
+   },
+   {
+    "text": "Sign your Income and Expense Declaration (FL-150). Attach copies of your pay stubs from the last 2 months, with private numbers like your Social Security number blacked out (FL-150, item 1).",
+    "if": {
+     "anyForms": [
+      "FL-150"
+     ]
+    }
+   },
+   {
+    "text": "Child support: the court must base it on both parents' incomes. If you give none, it uses what the other parent gives (the notice at the end of FL-200). You chose not to give yours now. Before a judge decides support, give it on an Income and Expense Declaration (FL-150): answer Yes to giving your income and expenses in this FormStar interview, and it makes one.",
+    "if": {
+     "answer": {
+      "fl200_include_fl150": [
+       "No"
+      ]
+     },
+     "answerNot": {
+      "fl200_about_you_i_want_the_court_to_find_that_i_am_not_a_parent_of_the_children": [
+       "Yes"
+      ]
+     }
+    }
+   },
+   {
+    "text": "Your petition says a voluntary declaration of parentage already decided who the parents are (FL-200, item 5b). Put a copy of the signed declaration right behind the petition, if you have one. If you don't, the California Department of Child Support Services keeps signed declarations and can send you a copy.",
+    "if": {
+     "ticked": [
+      "fl200_claims_parentage_was_already_established_by_a_voluntary_declaration_of_parentage_or_paternity"
+     ]
+    }
    },
    {
     "text": "Ask if your court has local forms. Make 2 copies of everything, plus 1 more copy for each extra person you name on the other side of the case."
@@ -2430,6 +3018,59 @@
    },
    {
     "text": "Filing doesn't give you a court date. If you need custody, visitation or support orders now, ask with a Request for Order (FL-300). That costs about $60 to $85 more."
+   },
+   {
+    "text": "You asked for a genetic (DNA) test (FL-200, item 7c). Filing doesn't get the test ordered. To have a judge order it before the case ends, ask for it with a Request for Order (FL-300).",
+    "if": {
+     "answer": {
+      "fl200_wants_genetic_testing": [
+       "Yes"
+      ]
+     }
+    }
+   },
+   {
+    "text": "Asking the court to find you are not a parent can have strict deadlines, for example if you signed a declaration of parentage or were married to the child's other parent. Talk to your court's self-help center or a lawyer right away.",
+    "if": {
+     "answerAny": {
+      "fl200_about_you_i_want_the_court_to_find_that_i_am_not_a_parent_of_the_children": [
+       "Yes"
+      ]
+     }
+    }
+   },
+   {
+    "text": "Keep copies of the bills and receipts for the pregnancy and birth expenses in your petition (FL-200, items 5d and 9). You may need them to show the judge what they cost and who paid.",
+    "if": {
+     "answerAny": {
+      "fl200_wants_expenses_order": [
+       "Yes"
+      ],
+      "fl200_claims_someone_has_paid_or_is_paying_reasonable_expenses_of_the_pregnancy_and_birth_that_the_respondent_as_a_parent_should_pay": [
+       "Yes"
+      ]
+     }
+    }
+   },
+   {
+    "text": "Your FL-105 lists a restraining or protective order (item 5). Attach a copy of the order to FL-105 if you have one, and add its pages to the number of pages attached (item 7).",
+    "if": {
+     "answer": {
+      "fl200fl105_has_dv_orders": [
+       "Yes"
+      ]
+     }
+    }
+   },
+   {
+    "text": "Your FL-105 lists another court case about the children (item 4). Attach a copy of its orders to FL-105 if you have one, and add their pages to the number of pages attached (item 7).",
+    "if": {
+     "answer": {
+      "fl200fl105_other_case": [
+       "Yes"
+      ]
+     }
+    }
    },
    {
     "text": "Have another adult serve the other parent. Serve means hand them the papers in the legal way. The server must be 18 or older and not part of the case. You can't do it yourself."
@@ -2449,12 +3090,34 @@
    {
     "text": "Custody or visitation: you will go to mediation before a judge decides. If you agree there, the agreement can become a court order.",
     "if": {
+     "answerAny": {
+      "fl200_wants_custody_orders": [
+       "Yes"
+      ],
+      "fl200_wants_visitation": [
+       "Yes"
+      ]
+     }
+    }
+   },
+   {
+    "text": "Supervised visits: the person who supervises must meet the rules on form FL-324(NP) if they are a friend or relative, or FL-324(P) if they are paid (Declaration of Supervised Visitation Provider). Give them a copy of the judge's order once it is made.",
+    "if": {
+     "answerAny": {
+      "fl200fl311_3": [
+       "Supervised visitation"
+      ],
+      "fl200fl311_5c": [
+       "Supervised visitation*"
+      ]
+     }
+    }
+   },
+   {
+    "text": "Child abduction prevention orders (FL-312): the judge decides them at a hearing, after looking at the risks you listed (Family Code section 3048). Bring copies of anything that shows them, like messages or proof of a passport application. If you fear the children could be taken before then, ask the court for emergency orders with a Request for Order (FL-300).",
+    "if": {
      "anyForms": [
-      "FL-311",
-      "FL-312",
-      "FL-341(C)",
-      "FL-341(D)",
-      "FL-341(E)"
+      "FL-312"
      ]
     }
    },
@@ -2495,7 +3158,33 @@
   ],
   "steps": [
    {
-    "text": "Read every form. Fix anything wrong or missing. Sign and date the petition (FL-260) and the form about where the child has lived (FL-105). Sign every other form with a signature line too, like FL-150."
+    "text": "Read every form. Fix anything wrong or missing. Sign and date the petition (FL-260) and the form about where the children have lived (FL-105). Sign every other form with a signature line too."
+   },
+   {
+    "text": "Your petition says a copy of your signed voluntary declaration of parentage is attached (FL-260, item 2b). Make a copy of the signed declaration and put it right behind the petition. If you don't have one, the California Department of Child Support Services keeps signed declarations and can send you a copy.",
+    "if": {
+     "ticked": [
+      "fl260_reasons_we_signed_a_voluntary_declaration_of_parentage_or_paternity_for_the_children_and_no_case_about_the_children_has_been_filed_in_another_court"
+     ]
+    }
+   },
+   {
+    "text": "Sign your Income and Expense Declaration (FL-150). Attach copies of your pay stubs from the last 2 months, with private numbers like your Social Security number blacked out (FL-150, item 5).",
+    "if": {
+     "anyForms": [
+      "FL-150"
+     ]
+    }
+   },
+   {
+    "text": "Child support: the court bases it on both parents' incomes, and only on the other parent's information if you give none (the notice at the end of FL-260). You chose not to give yours now. Before a judge decides support, give it on an Income and Expense Declaration (FL-150): answer Yes to giving your income and expenses in this FormStar interview, and it makes one.",
+    "if": {
+     "answer": {
+      "fl260_include_fl150": [
+       "No"
+      ]
+     }
+    }
    },
    {
     "text": "Ask if your court has local forms. Make 2 copies of everything."
@@ -2524,12 +3213,34 @@
    {
     "text": "Custody or visitation: you will go to mediation before a judge decides. If you agree there, the agreement can become a court order.",
     "if": {
+     "answerAny": {
+      "fl260_wants_custody_orders": [
+       "Yes"
+      ],
+      "fl260_wants_visitation": [
+       "Yes"
+      ]
+     }
+    }
+   },
+   {
+    "text": "Supervised visits: the person who supervises must meet the rules on form FL-324(NP) if they are a friend or relative, or FL-324(P) if they are paid (Declaration of Supervised Visitation Provider). Give them a copy of the judge's order once it is made.",
+    "if": {
+     "answerAny": {
+      "fl260fl311_3": [
+       "Supervised visitation"
+      ],
+      "fl260_wants_supervised": [
+       "Yes"
+      ]
+     }
+    }
+   },
+   {
+    "text": "Child abduction prevention orders (FL-312): the judge decides them at a hearing, after looking at the risks you listed (Family Code section 3048). Bring copies of anything that shows them, like messages or proof of a passport application. If you fear the children could be taken before then, ask the court for emergency orders with a Request for Order (FL-300).",
+    "if": {
      "anyForms": [
-      "FL-311",
-      "FL-312",
-      "FL-341(C)",
-      "FL-341(D)",
-      "FL-341(E)"
+      "FL-312"
      ]
     }
    },
@@ -2586,7 +3297,7 @@
   ],
   "steps": [
    {
-    "text": "Read every form. Check names, dates, and amounts. Sign and date the Declaration for Default or Uncontested Dissolution (FL-170) and every form with a signature line."
+    "text": "Read every form. Check names, dates, and amounts. Sign and date your Declaration for Default or Uncontested Dissolution or Legal Separation (FL-170) and every form with a signature line."
    },
    {
     "text": "Default: make sure at least 30 days have passed since your spouse was served and they didn't respond. File the Request to Enter Default (FL-165) with a stamped envelope addressed to your spouse.",
@@ -2594,6 +3305,15 @@
      "anyForms": [
       "FL-165"
      ]
+    }
+   },
+   {
+    "text": "Your spouse never filed a Response, so their signature on your written agreement must be notarized. Attach the signed agreement to the Judgment (FL-180).",
+    "if": {
+     "answer": {
+      "fl180_responded": "No, the respondent did not respond (a default)",
+      "fl180_agreement_q": "Yes"
+     }
     }
    },
    {
@@ -2605,6 +3325,28 @@
     }
    },
    {
+    "text": "Your spouse's Appearance (FL-130) is their first paper in the case, so their first filing fee is due when you turn it in. It is about $435 to $450. Ask the clerk the exact amount.",
+    "if": {
+     "anyForms": [
+      "FL-130"
+     ],
+     "answer": {
+      "fl182_fee": "Yes"
+     }
+    }
+   },
+   {
+    "text": "Turn in a copy of your spouse's fee waiver order with their Appearance (FL-130), so the court doesn't charge them a first filing fee.",
+    "if": {
+     "anyForms": [
+      "FL-130"
+     ],
+     "answer": {
+      "fl182_fee": "No, the respondent has a fee waiver"
+     }
+    }
+   },
+   {
     "text": "If you both agreed to skip the final financial disclosure, both of you sign the Stipulation and Waiver (FL-144).",
     "if": {
      "anyForms": [
@@ -2613,11 +3355,43 @@
     }
    },
    {
-    "text": "If you haven't filed the Declaration Regarding Service of your disclosures (FL-141), file it with these forms. The court can't finish your case without it.",
+    "text": "Before you turn in these papers, share your financial information with your spouse. Use the Declaration of Disclosure (FL-140), Schedule of Assets and Debts (FL-142) and Income and Expense Declaration (FL-150) in your packet.",
+    "if": {
+     "anyForms": [
+      "FL-140"
+     ],
+     "answerAny": {
+      "fl180_prelim_d": "I have not served it yet",
+      "fl180_prelim_u": "I have not served it yet"
+     }
+    }
+   },
+   {
+    "text": "Attach your tax returns from the last 2 years. Your server (not you) mails or hands them to your spouse. Don't file FL-140 or FL-142 with the court.",
+    "if": {
+     "anyForms": [
+      "FL-140"
+     ],
+     "answerAny": {
+      "fl180_prelim_d": "I have not served it yet",
+      "fl180_prelim_u": "I have not served it yet"
+     }
+    }
+   },
+   {
+    "text": "If you haven't filed the Declaration Regarding Service of your disclosures (FL-141), sign and date it once they are served, and file it with these forms. The court can't finish your case without it.",
     "if": {
      "anyForms": [
       "FL-141"
      ]
+    }
+   },
+   {
+    "text": "You both chose to serve final disclosures, so your spouse must also serve theirs on you. Your spouse files their own Declaration Regarding Service (FL-141) and Income and Expense Declaration (FL-150) before the judge can sign.",
+    "if": {
+     "answer": {
+      "fl180_final_u": "We both serve final declarations of disclosure"
+     }
     }
    },
    {
@@ -2639,10 +3413,18 @@
     }
    },
    {
-    "text": "Check the Judgment Checklist (FL-182). Ask the clerk or self-help center if your court needs other local forms."
+    "text": "Check your papers against the Judgment Checklist (FL-182). It lists what the court may want in your kind of case.",
+    "if": {
+     "anyForms": [
+      "FL-182"
+     ]
+    }
    },
    {
-    "text": "Make 3 copies of all your judgment papers. Give the clerk the originals and 2 copies, and keep 1. (FL-182 lists 5 copies of the Judgment, so ask the clerk how many your court wants.)"
+    "text": "Ask the clerk or self-help center if your court needs any local forms of its own."
+   },
+   {
+    "text": "Make 3 copies of all your judgment papers. Give the clerk the originals and 2 copies, and keep 1. The court's judgment checklist lists 5 copies of the Judgment, so ask the clerk how many your court wants."
    },
    {
     "text": "Prepare 2 large envelopes with enough postage, one addressed to you and one to your spouse. Some courts want a third small envelope. Ask the clerk."
@@ -2651,7 +3433,39 @@
     "text": "Mail or bring everything to the court clerk. A judge reviews it, which can take weeks or months. If papers come back, fix what the note says and turn them in again."
    },
    {
-    "text": "You're done when you get the Notice of Entry of Judgment (FL-190) marked 'Filed.' A divorce ends on the date it shows. Then update your will, insurance, and bank accounts that list your ex-spouse."
+    "text": "Your judgment says your marriage or partnership ends on {{fl180_status_date}}. By law it can't end sooner (Family Code section 2339), so you are still married until that day, even if the judge signs earlier.",
+    "if": {
+     "answerNot": {
+      "fl180_kind_a": "Legal separation"
+     }
+    }
+   },
+   {
+    "text": "The judgment gives back the former name {{fl180_former_name}}. Order a certified copy of it from the court, and use it to change the name with Social Security, the DMV and banks.",
+    "if": {
+     "answer": {
+      "fl180_name_restore": [
+       "Yes, the petitioner's",
+       "Yes, the respondent's"
+      ]
+     }
+    }
+   },
+   {
+    "text": "You're done when you get the Notice of Entry of Judgment (FL-190) marked 'Filed.' A divorce ends on the date it shows. Then update your will, insurance, and bank accounts that list your ex-spouse.",
+    "if": {
+     "answerNot": {
+      "fl180_kind_a": "Legal separation"
+     }
+    }
+   },
+   {
+    "text": "You're done when you get the Notice of Entry of Judgment (FL-190) marked 'Filed.' A legal separation doesn't end your marriage or partnership: you are still married. Then update your will, insurance and accounts as your judgment says.",
+    "if": {
+     "answer": {
+      "fl180_kind_a": "Legal separation"
+     }
+    }
    }
   ],
   "finish": {
@@ -3393,14 +4207,100 @@
     "text": "Read your Answer (UD-105). For each defense you checked, make sure it gives short facts that back it up."
    },
    {
-    "text": "Each tenant named in the Answer signs and dates it."
+    "text": "Each person named in item 1 of your Answer signs it on page 4, or on the attached page that continues it.",
+    "if": {
+     "answerAny": {
+      "ud105_biz_answering": "No",
+      "ud105_people_too": "Yes"
+     },
+     "answerNot": {
+      "ud105_lawyer_signs": "Yes, my lawyer will sign it"
+     }
+    }
    },
    {
-    "text": "Read and sign the statement in your packet (MC-030) that says your Answer is true. You sign under penalty of perjury, which means you swear it's true.",
+    "text": "{{ud105_biz_1_signer}} signs the Answer on page 4 for {{ud105_biz_1_name}}.",
+    "if": {
+     "answer": {
+      "ud105_biz_answering": "Yes"
+     },
+     "answerNot": {
+      "ud105_lawyer_signs": "Yes, my lawyer will sign it"
+     }
+    }
+   },
+   {
+    "text": "{{ud105_biz_2_signer}} signs the Answer on page 4 for {{ud105_biz_2_name}}.",
+    "if": {
+     "answer": {
+      "ud105_biz_answering": "Yes",
+      "ud105_biz_2_answering": "Yes"
+     },
+     "answerNot": {
+      "ud105_lawyer_signs": "Yes, my lawyer will sign it"
+     }
+    }
+   },
+   {
+    "text": "Your lawyer, {{ud105_lawyer_name}}, signs the Answer on page 4 for everyone named in item 1.",
+    "if": {
+     "answer": {
+      "ud105_has_lawyer": "Yes",
+      "ud105_lawyer_signs": "Yes, my lawyer will sign it"
+     }
+    }
+   },
+   {
+    "text": "Each person named in item 1 also signs under VERIFICATION on page 4, or on the attached page that continues it. Read the whole Answer first. You sign under penalty of perjury, which means you swear it's true.",
+    "if": {
+     "answerAny": {
+      "ud105_biz_answering": "No",
+      "ud105_people_too": "Yes"
+     },
+     "answerNot": {
+      "ud105_lawyer_verifies": "The lawyer, for the defendants"
+     }
+    }
+   },
+   {
+    "text": "{{ud105_biz_1_signer}} reads the Answer and signs the statement in your packet that it is true, for {{ud105_biz_1_name}} (MC-030). It is signed under penalty of perjury, which means swearing it's true.",
     "if": {
      "anyForms": [
       "MC-030"
-     ]
+     ],
+     "answer": {
+      "ud105_biz_answering": "Yes"
+     },
+     "answerNot": {
+      "ud105_lawyer_verifies": "The lawyer, for the defendants"
+     }
+    }
+   },
+   {
+    "text": "{{ud105_biz_2_signer}} signs the second statement (MC-030) for {{ud105_biz_2_name}} the same way.",
+    "if": {
+     "anyForms": [
+      "MC-030"
+     ],
+     "answer": {
+      "ud105_biz_answering": "Yes",
+      "ud105_biz_2_answering": "Yes"
+     },
+     "answerNot": {
+      "ud105_lawyer_verifies": "The lawyer, for the defendants"
+     }
+    }
+   },
+   {
+    "text": "Your lawyer reads the Answer and signs the statement in your packet that it is true, for the defendants (MC-030). It is signed under penalty of perjury.",
+    "if": {
+     "anyForms": [
+      "MC-030"
+     ],
+     "answer": {
+      "ud105_has_lawyer": "Yes",
+      "ud105_lawyer_verifies": "The lawyer, for the defendants"
+     }
     }
    },
    {
@@ -3409,6 +4309,29 @@
      "anyForms": [
       "MC-025"
      ]
+    }
+   },
+   {
+    "text": "Put your proof of the abuse or violence behind the Answer, such as a restraining order or a police report. Your Answer counts it as {{ud105_abuse_proof_pages}} page(s) attached (item 6). A restraining order or police report must be no more than 180 days old.",
+    "if": {
+     "answer": {
+      "ud105_claims_abuse": "Yes"
+     },
+     "answerNot": {
+      "ud105_abuse_proof_pages": "0"
+     },
+     "ticked": [
+      "ud105_abuse_proof_pages"
+     ]
+    }
+   },
+   {
+    "text": "Item 3k of your Answer needs proof of the abuse or violence. It can be a restraining order or police report no more than 180 days old. It can also be a signed statement from someone like a doctor, counselor or victim advocate, or other papers that show it happened. Bring 3 copies to your trial.",
+    "if": {
+     "answer": {
+      "ud105_claims_abuse": "Yes",
+      "ud105_abuse_proof_pages": "0"
+     }
     }
    },
    {
@@ -3421,10 +4344,83 @@
     "text": "The person who mailed it fills out, signs and dates a Proof of Service by First-Class Mail (POS-030). A blank one is in your packet."
    },
    {
-    "text": "File your Answer and the signed proof of service with the clerk before your deadline. Pay the fee, or ask the court to waive it with a fee waiver request (FW-001). FormStar's 'Ask the court to waive its fees' form fills it in."
+    "text": "File your Answer and the signed proof of service with the clerk before your deadline. Pay the fee, or ask the court to waive it with a fee waiver request (FW-001). FormStar's 'Ask the court to waive its fees' form fills it in.",
+    "if": {
+     "answer": {
+      "ud105_biz_answering": "No"
+     },
+     "answerNot": {
+      "ud105_defendant_2_name": "*"
+     }
+    }
+   },
+   {
+    "text": "File the Answer with its signed statement (MC-030) and the signed proof of service with the clerk before your deadline. Pay the filing fee.",
+    "if": {
+     "answer": {
+      "ud105_biz_answering": "Yes"
+     },
+     "answerNot": {
+      "ud105_biz_2_answering": "Yes",
+      "ud105_people_too": "Yes"
+     }
+    }
+   },
+   {
+    "text": "File your Answer, with everything attached to it, and the signed proof of service with the clerk before your deadline. Each defendant named in item 1 pays a filing fee. A person who can't afford it can ask the court to waive it with their own fee waiver request (FW-001). FormStar's 'Ask the court to waive its fees' form fills it in.",
+    "if": {
+     "answerAny": {
+      "ud105_defendant_2_name": "*",
+      "ud105_biz_2_answering": "Yes",
+      "ud105_people_too": "Yes"
+     }
+    }
    },
    {
     "text": "Watch for a trial date. Either side can ask for one with a Request to Set Case for Trial (UD-150). The court usually sets trial about a month later and mails you a notice."
+   },
+   {
+    "text": "For your defense about repairs (item 3a or 3b), gather proof of the problems and of when and how you told your landlord. Photos or videos, your repair requests, and any inspection report or repair receipts all help.",
+    "if": {
+     "answerAny": {
+      "ud105_claims_habitability": "Yes",
+      "ud105_claims_repair_deduct": "Yes"
+     }
+    }
+   },
+   {
+    "text": "For your defense about the rent (item 3c, 3j or 3q), gather proof of each payment or offer: how much, when, and how. Money order or check copies, receipts, bank records and texts or emails all help.",
+    "if": {
+     "answerAny": {
+      "ud105_claims_rent_offered": "Yes",
+      "ud105_claims_rent_accepted": "Yes",
+      "ud105_claims_third_party_rent": "Yes"
+     }
+    }
+   },
+   {
+    "text": "For retaliation (item 3f), write down the dates: when you reported a problem or used your rights, and when your landlord served the notice. Bring any letters, texts or reports that show them.",
+    "if": {
+     "answer": {
+      "ud105_claims_retaliation": "Yes"
+     }
+    }
+   },
+   {
+    "text": "For discrimination (item 3g), write down why you think your landlord is treating you unfairly, and any other unfair things they have done.",
+    "if": {
+     "answer": {
+      "ud105_claims_discrimination": "Yes"
+     }
+    }
+   },
+   {
+    "text": "For the Tenant Protection Act (item 3i), gather proof of how long you have lived there, like your lease or old rent receipts. Keep the notice your landlord gave you.",
+    "if": {
+     "answer": {
+      "ud105_claims_tpa": "Yes"
+     }
+    }
    },
    {
     "text": "Get ready for trial. Bring 3 copies of each piece of proof, like photos, receipts, texts and the landlord's notice. Bring witnesses who saw what happened."
@@ -3459,14 +4455,73 @@
   ],
   "steps": [
    {
-    "text": "Read every page of your answer (PLD-C-010). Make sure your name, the case number, and the court match your Summons. Then sign it. The forms you sign are dated today. If you sign on a later day, cross out the date and write the day you sign. If others answer with you and none of you has a lawyer, each of you signs."
+    "text": "Read every page of your answer (PLD-C-010). Make sure your name, the case number, and the court match your Summons. Then sign it at the end of page 2.",
+    "if": {
+     "answer": {
+      "pldc010_answering_to": "A complaint"
+     },
+     "answerNot": {
+      "pldc010_has_lawyer": "Yes"
+     }
+    }
    },
    {
-    "text": "Your complaint is verified, so your answer must be verified too. Sign the verification (MC-030): each of you answering signs it, under penalty of perjury. Keep it right behind the answer, and serve and file it with the answer.",
+    "text": "Read every page of your answer (PLD-C-010). Make sure the names, the case number, and the court match the cross-complaint you were served. Then sign it at the end of page 2.",
+    "if": {
+     "answer": {
+      "pldc010_answering_to": "A cross-complaint"
+     },
+     "answerNot": {
+      "pldc010_has_lawyer": "Yes"
+     }
+    }
+   },
+   {
+    "text": "Read every page of your answer (PLD-C-010) with your lawyer, {{pldc010_lawyer_name}}. Your lawyer signs it at the end of page 2.",
+    "if": {
+     "answer": {
+      "pldc010_has_lawyer": "Yes"
+     }
+    }
+   },
+   {
+    "text": "Each person answering with you signs too, on the signature page right behind the answer (MC-025).",
+    "if": {
+     "answer": {
+      "pldc010_more_def_1": "Yes",
+      "pldc010_has_lawyer": "No"
+     }
+    }
+   },
+   {
+    "text": "The forms you sign are dated today. If you sign on a later day, cross out the date and write the day you sign.",
+    "if": {
+     "anyForms": [
+      "MC-030",
+      "DISC-010"
+     ]
+    }
+   },
+   {
+    "text": "Your complaint is verified, so FormStar verified your answer too. Sign the verification (MC-030), under penalty of perjury. That means you swear the answer is true. Keep it right behind the answer, and serve and file it with the answer.",
     "if": {
      "anyForms": [
       "MC-030"
-     ]
+     ],
+     "answerNot": {
+      "pldc010_more_def_1": "Yes"
+     }
+    }
+   },
+   {
+    "text": "Your complaint is verified, so FormStar verified your answer too. Sign the verification (MC-030): each of you answering signs it, under penalty of perjury. That means you swear the answer is true. Keep it right behind the answer, and serve and file it with the answer.",
+    "if": {
+     "anyForms": [
+      "MC-030"
+     ],
+     "answer": {
+      "pldc010_more_def_1": "Yes"
+     }
     }
    },
    {
@@ -3478,13 +4533,26 @@
     }
    },
    {
-    "text": "Make 2 copies of everything. Keep one for yourself."
+    "text": "Make copies of everything: one for each person named on your proof of service, and one more for the clerk to stamp and give back to you. Keep that one."
    },
    {
-    "text": "Have an adult who is 18 or older and not in the case serve the answer. You can't do it yourself. The usual way is first-class mail (not certified mail) to the plaintiff's lawyer, or to the plaintiff if they have no lawyer. Mail a copy, never the original."
+    "text": "Have an adult who is 18 or older and not in the case mail a copy to each person named on your proof of service. You can't do it yourself. Use first-class mail, not certified mail. Mail a copy of the answer, never the original.",
+    "if": {
+     "answer": {
+      "pldc010_serve_how": "By mail"
+     }
+    }
    },
    {
-    "text": "If you got a Case Questionnaire, sign your filled-in one (DISC-010) and serve it on the plaintiff with your answer. The court doesn't get a copy. The proof of service lists it.",
+    "text": "Have an adult who is 18 or older and not in the case hand a copy to each person named on your proof of service. You can't do it yourself. Hand over a copy of the answer, never the original.",
+    "if": {
+     "answer": {
+      "pldc010_serve_how": "By hand (personal delivery)"
+     }
+    }
+   },
+   {
+    "text": "Sign your filled-in Case Questionnaire (DISC-010). Send the signed original with your answer to the one who sent it to you, and keep a copy. The court doesn't get one. The proof of service lists it.",
     "if": {
      "anyForms": [
       "DISC-010"
@@ -3492,16 +4560,83 @@
     }
    },
    {
-    "text": "If the answer was mailed, the person who mailed it fills out and signs the Proof of Service by First-Class Mail (POS-030). If it was handed over in person, they use the Proof of Personal Service (POS-020) instead. If more than one person or lawyer was served, they list them all on the attachment page (POS-030(P) or POS-020(P))."
+    "text": "After mailing, that person fills in the rest of the Proof of Service by First-Class Mail (POS-030) in your packet and signs it. They write the date, the city they mailed from, and their own name and address.",
+    "if": {
+     "anyForms": [
+      "POS-030"
+     ]
+    }
    },
    {
-    "text": "File the original answer and proof of service, plus a copy of each, with the clerk at the court on your Summons. The clerk keeps the originals and stamps and returns your copies. If you mail them, include a stamped envelope addressed to you. Some courts let you file online."
+    "text": "After handing it over, that person fills in the rest of the Proof of Personal Service (POS-020) in your packet and signs it. They write the date, the time, and their own name and address.",
+    "if": {
+     "anyForms": [
+      "POS-020"
+     ]
+    }
    },
    {
-    "text": "Do all of this within 30 days after you were served, or 40 days after the papers were mailed to you if they were left with someone else. If the last day is a weekend or court holiday, you have until the next court day. Serve first, then file."
+    "text": "Keep the page that lists everyone who got a copy (POS-030(P)) right behind the proof of service.",
+    "if": {
+     "anyForms": [
+      "POS-030(P)"
+     ]
+    }
    },
    {
-    "text": "Pay the filing fee: $225, $370, or $435, depending on how much the plaintiff is asking for. Some of these fees are a little higher in Riverside, San Bernardino and San Francisco counties. If you can't afford it, ask the court to waive it: file a Request to Waive Court Fees (FW-001) with your answer. FormStar's \"Ask the court to waive its fees\" interview fills one in."
+    "text": "Keep the page that lists everyone who got a copy (POS-020(P)) right behind the proof of service.",
+    "if": {
+     "anyForms": [
+      "POS-020(P)"
+     ]
+    }
+   },
+   {
+    "text": "File the original answer and proof of service, plus a copy of each, with the clerk at the court named at the top of your answer. The clerk keeps the originals and stamps and returns your copies. If you mail them, include a stamped envelope addressed to you. Some courts let you file online."
+   },
+   {
+    "text": "Do all of this within 30 days after you were served, or 40 days after the papers were mailed to you if they were left with someone else. If the last day is a weekend or court holiday, you have until the next court day. Serve first, then file.",
+    "if": {
+     "answer": {
+      "pldc010_answering_to": "A complaint"
+     }
+    }
+   },
+   {
+    "text": "Do all of this within 30 days after the cross-complaint was served on you (Code of Civil Procedure section 432.10). If the last day is a weekend or court holiday, you have until the next court day. Serve first, then file.",
+    "if": {
+     "answer": {
+      "pldc010_answering_to": "A cross-complaint"
+     }
+    }
+   },
+   {
+    "text": "Pay the filing fee: $225, $370, or $435, depending on how much the plaintiff is asking for. Some of these fees are a little higher in Riverside, San Bernardino and San Francisco counties. If you can't afford it, ask the court to waive it: file a Request to Waive Court Fees (FW-001) with your answer. FormStar's \"Ask the court to waive its fees\" interview fills one in.",
+    "if": {
+     "answer": {
+      "pldc010_answering_to": "A complaint"
+     },
+     "answerNot": {
+      "pldc010_more_def_1": "Yes"
+     }
+    }
+   },
+   {
+    "text": "Each of you answering pays a filing fee, even on one answer: $225, $370, or $435 each, depending on how much the plaintiff is asking for. Some of these fees are a little higher in Riverside, San Bernardino and San Francisco counties. Anyone who can't afford it can ask the court to waive it with their own Request to Waive Court Fees (FW-001). FormStar's \"Ask the court to waive its fees\" interview fills one in.",
+    "if": {
+     "answer": {
+      "pldc010_answering_to": "A complaint",
+      "pldc010_more_def_1": "Yes"
+     }
+    }
+   },
+   {
+    "text": "The filing fee is paid once, with each party's first paper in the case. If you started the case as the plaintiff, or already filed a paper in it, there is no fee for this answer. If this answer is your first paper, pay the fee: $225, $370, or $435, depending on how much the case is for. If you can't afford it, ask the court to waive it with a Request to Waive Court Fees (FW-001). FormStar's \"Ask the court to waive its fees\" interview fills one in.",
+    "if": {
+     "answer": {
+      "pldc010_answering_to": "A cross-complaint"
+     }
+    }
    },
    {
     "text": "Watch your mail. If the other side sends you written questions or requests (discovery), answer by the deadline. If you don't, you could lose your case or owe more money. If you move, file and serve a Notice of Change of Address (MC-040)."
@@ -3750,11 +4885,25 @@
     "text": "Sign and date the complaint (PLD-C-001) and the cover sheet (CM-010) where they ask. If more than one plaintiff has no lawyer, each of them signs the complaint."
    },
    {
-    "text": "Keep each cause of action page right behind the complaint: breach of contract (PLD-C-001(1)), common counts (PLD-C-001(2)), or fraud (PLD-C-001(3)). A cause of action is your legal reason for suing.",
+    "text": "Keep the breach of contract page (PLD-C-001(1)) right behind the complaint. A cause of action is your legal reason for suing.",
     "if": {
      "anyForms": [
-      "PLD-C-001(1)",
-      "PLD-C-001(2)",
+      "PLD-C-001(1)"
+     ]
+    }
+   },
+   {
+    "text": "Keep the common counts page (PLD-C-001(2)) right behind the complaint, after any other cause of action page. A cause of action is your legal reason for suing.",
+    "if": {
+     "anyForms": [
+      "PLD-C-001(2)"
+     ]
+    }
+   },
+   {
+    "text": "Keep the fraud page (PLD-C-001(3)) right behind the complaint, after any other cause of action page. A cause of action is your legal reason for suing.",
+    "if": {
+     "anyForms": [
       "PLD-C-001(3)"
      ]
     }
@@ -3777,7 +4926,24 @@
     "text": "File the summons (SUM-100), the complaint, and the cover sheet (CM-010) at the superior court in the county where you are suing. If you mail them, send the original and 2 copies, the fee, and a stamped envelope addressed to you. Some courts allow online filing."
    },
    {
-    "text": "Pay the filing fee when you file: $225, $370, or $435, depending on how much you are asking for. Some of these fees are a little higher in Riverside, San Bernardino and San Francisco counties. You don't pay it if you are asking for a fee waiver."
+    "text": "Pay the filing fee when you file: $225, $370, or $435, depending on how much you are asking for. Some of these fees are a little higher in Riverside, San Bernardino and San Francisco counties.",
+    "if": {
+     "answer": {
+      "civ_fee_waiver": [
+       "No"
+      ]
+     }
+    }
+   },
+   {
+    "text": "File your fee waiver request (FW-001) with your papers and pay nothing now. The clerk takes no fee while the judge decides it. If the judge turns the request down you will be told what to pay and by when.",
+    "if": {
+     "answer": {
+      "civ_fee_waiver": [
+       "Yes"
+      ]
+     }
+    }
    },
    {
     "text": "Sign your fee waiver request (FW-001). You sign it under penalty of perjury. File it with your other forms instead of paying the fee. Also give the clerk its order (FW-003). Its top is filled in, and the judge fills in the rest.",
@@ -4298,6 +5464,16 @@
     "text": "Sign and date the Defendant's Claim (SC-120) where it says 'Defendant signs here.' By signing, you swear the facts are true."
    },
    {
+    "text": "Everyone filing this claim with you signs it too: the second defendant on the SC-120, and any others on the SC-120A where their names are.",
+    "if": {
+     "answer": {
+      "dclaim_has_second_defendant": [
+       "Yes"
+      ]
+     }
+    }
+   },
+   {
     "text": "Sign the fictitious business name page (SC-103). Only the owner, president, CEO, or another qualified officer may sign it.",
     "if": {
      "anyForms": [
@@ -4306,11 +5482,29 @@
     }
    },
    {
-    "text": "Sign the attorney fee page (SC-101). Attach a copy of the arbitration agreement and the arbitrator's decision (Notice of Award).",
+    "text": "Sign the attorney fee page (SC-101). Put the copies of the arbitration agreement and the Notice of Award from your packet right behind it.",
     "if": {
      "anyForms": [
       "SC-101"
-     ]
+     ],
+     "answer": {
+      "dclaim_feearb_attaching": [
+       "Yes"
+      ]
+     }
+    }
+   },
+   {
+    "text": "Sign the attorney fee page (SC-101). Item 7 says why the arbitration agreement and the Notice of Award aren't attached. If you find copies, bring them to the trial.",
+    "if": {
+     "anyForms": [
+      "SC-101"
+     ],
+     "answer": {
+      "dclaim_feearb_attaching": [
+       "No"
+      ]
+     }
     }
    },
    {
@@ -4325,16 +5519,62 @@
     }
    },
    {
-    "text": "Make a copy for you and one for each plaintiff you are suing. File the original and the copies with the small claims clerk, in person or by mail with a stamped envelope addressed to you. Some courts let you file online."
+    "text": "Make copies: one for each person or business named in the case (every plaintiff and any other defendant), and one for you. File the original and the copies with the small claims clerk, in person or by mail with a stamped envelope addressed to you. Some courts let you file online."
    },
    {
-    "text": "Pay the filing fee: $30 if you ask for $1,500 or less, $50 for up to $5,000, or $75 for more. It's $100 if you filed more than 12 small claims in California in the last 12 months. Can't afford it? Ask for a fee waiver (FW-001) when you file."
+    "text": "Pay the filing fee: $30 if you ask for $1,500 or less, or $50 if you ask for more. Can't afford it? Ask for a fee waiver (FW-001) when you file.",
+    "if": {
+     "answer": {
+      "dclaim_many_claims": [
+       "No"
+      ],
+      "dclaim_big_claims": [
+       "No, it's $2,500 or less"
+      ]
+     }
+    }
    },
    {
-    "text": "Have each plaintiff served at least 5 days before the trial. If you were served 10 days or less before the trial, the deadline is 1 day before. You can't serve the papers yourself."
+    "text": "Pay the filing fee: $50 if you ask for $5,000 or less, or $75 if you ask for more. Can't afford it? Ask for a fee waiver (FW-001) when you file.",
+    "if": {
+     "answer": {
+      "dclaim_many_claims": [
+       "No"
+      ],
+      "dclaim_big_claims": [
+       "Yes*"
+      ]
+     }
+    }
    },
    {
-    "text": "Your server fills out and signs the blank Proof of Service (SC-104) in your packet. File the original and a copy with the clerk before the trial."
+    "text": "Pay the filing fee: $100, because you filed more than 12 small claims in California in the last 12 months. Can't afford it? Ask for a fee waiver (FW-001) when you file.",
+    "if": {
+     "answer": {
+      "dclaim_many_claims": [
+       "Yes"
+      ]
+     }
+    }
+   },
+   {
+    "text": "Have each plaintiff served at least 5 days before the trial. If you were served 10 days or less before the trial, the deadline is 1 day before. If the deadline falls on a weekend or court holiday, count back to a day the court is open. You can't serve the papers yourself. Can't serve in time? Talk to the small claims clerk."
+   },
+   {
+    "text": "Suing back a business or a government agency? The papers must go to the right person, like its owner, an officer, or the person it named to receive court papers. Form SC-104C, How to Serve a Business or Public Entity, explains who.",
+    "if": {
+     "answerAny": {
+      "dclaim_plaintiff_is_business": [
+       "Yes"
+      ],
+      "dclaim_public_entity": [
+       "Yes"
+      ]
+     }
+    }
+   },
+   {
+    "text": "Your server fills out and signs the blank Proof of Service (SC-104) in your packet. Use a separate one for each plaintiff served. File the original and a copy with the clerk before the trial."
    },
    {
     "text": "A company, partnership or agency can't have a lawyer at the trial. An officer, director or regular employee goes for it. That person files an Authorization to Appear (SC-109) at or before the trial.",
@@ -5631,19 +6871,99 @@
     "text": "Read every form. Check the spelling of the current and new names. Each petitioner signs and dates page 2 of the last NC-110. An adult whose name is changing also signs the declaration on page 2 of their own NC-110. The petition (NC-100) has no signature line."
    },
    {
-    "text": "Make sure the newspaper on the Order to Show Cause (NC-120) publishes legal notices in your county. Call it to ask the price."
+    "text": "Make sure the newspaper on the Order to Show Cause (NC-120) publishes legal notices in your county. Call it to ask the price.",
+    "if": {
+     "answer": {
+      "nc120_paper_known": [
+       "Yes"
+      ],
+      "nc100_residence": [
+       "They live in this county",
+       "It is different for different people"
+      ]
+     }
+    }
    },
    {
-    "text": "Ask if your court has local forms (some courts don't need the cover sheet, CM-010). Make at least 2 copies of everything."
+    "text": "Choose a newspaper that publishes legal notices in your county. The court can give you a list. Call the paper to ask the price. Write its name in item 3a of the Order to Show Cause (NC-120) before you file.",
+    "if": {
+     "answer": {
+      "nc120_paper_known": [
+       "No"
+      ],
+      "nc100_residence": [
+       "They live in this county",
+       "It is different for different people"
+      ]
+     }
+    }
    },
    {
-    "text": "File in the county where you live. Pay about $435 to $450, or ask the court to waive its fees (FW-001). FormStar's 'Ask the court to waive its fees' form fills it in. The clerk writes your court date on the NC-120. Ask if you must come to court, or if the judge may decide without a hearing."
+    "text": "You live outside California, so the Order to Show Cause (NC-120) is published in a newspaper where you live. Find one that prints legal notices there, and call it to ask the price.",
+    "if": {
+     "answer": {
+      "nc100_residence": [
+       "They live outside California and want the name changed on a marriage license; the marriage was in this county",
+       "They live outside California and want the name changed on a birth certificate issued in this county"
+      ]
+     }
+    }
    },
    {
-    "text": "Give the newspaper the stamped NC-120 and pay them. It must run once a week for 4 weeks in a row before your court date. Make sure the proof of publication gets filed with the court."
+    "text": "Ask if your court has local forms (some courts don't need the cover sheet, CM-010). Make at least 2 copies of everything.",
+    "if": {
+     "answer": {
+      "nc100_who": [
+       "My own name"
+      ]
+     }
+    }
    },
    {
-    "text": "Safe at Home: don't file until Safe at Home confirms you are an active participant. You don't publish, and the court keeps your names private. There is no filing fee for minors in Safe at Home.",
+    "text": "Ask if your court has local forms (some courts don't need the cover sheet, CM-010). Make at least 3 copies of everything.",
+    "if": {
+     "answer": {
+      "nc100_who": [
+       "A child's name, or several children's names",
+       "My own name and one or more children's names"
+      ]
+     }
+    }
+   },
+   {
+    "text": "File in the county where you live. Pay about $435 to $450, or ask the court to waive its fees (FW-001). FormStar's 'Ask the court to waive its fees' form fills it in. The clerk writes your court date on the NC-120. Ask if you must come to court, or if the judge may decide without a hearing.",
+    "if": {
+     "answerNot": {
+      "nc100_residence": [
+       "They live outside California and want the name changed on a marriage license; the marriage was in this county",
+       "They live outside California and want the name changed on a birth certificate issued in this county"
+      ]
+     }
+    }
+   },
+   {
+    "text": "File in this county, where the marriage took place or the birth certificate was issued. Pay about $435 to $450, or ask the court to waive its fees (FW-001). FormStar's 'Ask the court to waive its fees' form fills it in. The clerk writes your court date on the NC-120. Ask if you must come to court.",
+    "if": {
+     "answer": {
+      "nc100_residence": [
+       "They live outside California and want the name changed on a marriage license; the marriage was in this county",
+       "They live outside California and want the name changed on a birth certificate issued in this county"
+      ]
+     }
+    }
+   },
+   {
+    "text": "Give the newspaper the stamped NC-120 and pay them. It must run once a week for 4 weeks in a row before your court date. Make sure the proof of publication gets filed with the court.",
+    "if": {
+     "answerNot": {
+      "nc100_sah": [
+       "Yes"
+      ]
+     }
+    }
+   },
+   {
+    "text": "Safe at Home: don't file until Safe at Home sends you a letter. It confirms you are an active participant and your notice of name change is on file with the program. Bring a copy of the letter when you file. Put the Confidential Cover Sheet (NC-400) on top of every paper you file in this case. You don't publish, and the court keeps your names private. There is no filing fee for minors in Safe at Home.",
     "if": {
      "anyForms": [
       "NC-400",
@@ -5654,10 +6974,25 @@
     }
    },
    {
-    "text": "Changing a child's name, and a living parent didn't sign? Another adult must hand that parent the NC-120 at least 30 days before the court date. If the parent lives outside California, it can be mailed with a return receipt at least 40 days before. The server fills out the blank proof (NC-121) in your packet. File it at least 5 court days before the hearing."
+    "text": "To ask for your papers to be sealed, sign the NC-410 and NC-420. Put the papers you want sealed in an envelope with the NC-400 on top. Seal it and mark it \"Conditionally Under Seal\". Give it to the clerk with the NC-410 (this is called lodging). If the judge says no, the clerk returns those papers, unless within 10 days you file a written notice asking to file them unsealed.",
+    "if": {
+     "anyForms": [
+      "NC-410"
+     ]
+    }
    },
    {
-    "text": "Guardian: have the child's living parents served in person at least 30 days before the hearing. If both parents have died or can't be found, serve the grandparents.",
+    "text": "A living parent who didn't sign must be served with the NC-120 at least 30 days before the court date. Another adult hands it to them, not you. If the parent lives outside California, it can be mailed first class with a return receipt at least 40 days before. The server fills out the blank proof (NC-121) in your packet. File it at least 5 court days before the hearing.",
+    "if": {
+     "answer": {
+      "nc100_requester": [
+       "One parent"
+      ]
+     }
+    }
+   },
+   {
+    "text": "Guardian: sign and date each Declaration of Guardian (NC-110G). Have each living parent served in person with the NC-120 at least 30 days before the hearing. If a parent has died or can't be found, serve the child's living grandparents at least 30 days before instead. Another adult serves them and fills out the blank proof (NC-121) in your packet. File it before the hearing.",
     "if": {
      "anyForms": [
       "NC-110G",
@@ -5674,7 +7009,31 @@
     }
    },
    {
-    "text": "If there is a hearing, bring copies of everything and the Decree (NC-130). Make sure your new name is spelled right on the signed decree."
+    "text": "If there is a hearing, bring copies of everything and the Decree (NC-130). Make sure each new name is spelled right on the signed decree.",
+    "if": {
+     "answerAny": {
+      "nc100_who": [
+       "My own name",
+       "My own name and one or more children's names"
+      ],
+      "nc100_requester": [
+       "Both parents, filing together",
+       "One parent"
+      ],
+      "nc100_requester_who": [
+       "A near relative",
+       "Someone else"
+      ]
+     }
+    }
+   },
+   {
+    "text": "If there is a hearing, bring copies of everything and a Decree Changing Name of Minor (NC-130G) for each child. Make sure each new name is spelled right on the signed decrees.",
+    "if": {
+     "anyForms": [
+      "NC-130G"
+     ]
+    }
    },
    {
     "text": "Get certified copies of the signed decree from the clerk. They cost $40 each, or nothing with a fee waiver."
@@ -5841,7 +7200,44 @@
     "text": "File the original with the clerk at the court where you were convicted. There is usually no fee, but ask about local forms. The clerk keeps the original and stamps your copies."
    },
    {
-    "text": "Serve a stamped copy on the prosecutor's office (usually the district attorney in that county), by mail or by hand, right away. The prosecutor must get at least 15 days' notice before the court decides. In most cases you can do this yourself. Some courts want it served before you file, so ask the clerk."
+    "text": "Serve a stamped copy on BOTH the prosecutor's office and the probation department, at the addresses already on your proof of service (CR-106), right away. The prosecutor must get at least 15 days' notice before the court decides. Some courts want it served before you file, so ask the clerk.",
+    "if": {
+     "answer": {
+      "cr180cr106_probation_copy": [
+       "Yes"
+      ]
+     }
+    }
+   },
+   {
+    "text": "Serve a stamped copy on the prosecutor's office (usually the district attorney in that county) right away. The prosecutor must get at least 15 days' notice before the court decides. Some courts want it served before you file, so ask the clerk.",
+    "if": {
+     "answer": {
+      "cr180cr106_probation_copy": [
+       "No"
+      ]
+     }
+    }
+   },
+   {
+    "text": "Put one copy in an envelope addressed to each office above, seal it, put first-class postage on it, and mail it. Anyone 18 or older can do this, including you. Write down the date and the place you posted it — the proof of service asks for both.",
+    "if": {
+     "answer": {
+      "cr180cr106_method": [
+       "By mail"
+      ]
+     }
+    }
+   },
+   {
+    "text": "Hand one copy to each office above. Anyone 18 or older can do this, including you. Write down the date and the place it was handed over — the proof of service asks for both.",
+    "if": {
+     "answer": {
+      "cr180cr106_method": [
+       "By hand (personal delivery)"
+      ]
+     }
+    }
    },
    {
     "text": "Whoever served it (18 or older) fills out and signs the proof of service (CR-106). File it with the court and keep a copy."
@@ -5878,7 +7274,24 @@
   ],
   "steps": [
    {
-    "text": "Read your petition (CR-409). Check the arrest date, the arresting agency, and the case number."
+    "text": "Read your petition (CR-409). Check the arrest date, the arresting agency and the case number.",
+    "if": {
+     "answer": {
+      "cr409_case_filed": [
+       "Yes"
+      ]
+     }
+    }
+   },
+   {
+    "text": "Read your petition (CR-409). Check the arrest date and the arresting agency. There is no case number yet — the clerk gives the petition one when you file it.",
+    "if": {
+     "answer": {
+      "cr409_case_filed": [
+       "No"
+      ]
+     }
+    }
    },
    {
     "text": "Sign and date the petition."
@@ -6666,7 +8079,9 @@
     "text": "At the notary, each owner named on your current deed signs the Trust Transfer Deed too. Staple Exhibit A to the Certification of Trust.",
     "if": {
      "anyForms": [
-      "FS-DEED"
+      "FS-DEED",
+      "FS-DEED2",
+      "FS-DEED3"
      ]
     }
    },
@@ -6690,7 +8105,9 @@
     "text": "Tell your home insurance company, and your lender if you have a mortgage, that your home is now in your trust. Tell your successor trustee about Proposition 19. A home that goes to a child is reassessed for property tax unless the child moves in, claims the homeowners' exemption within a year and files form BOE-19-P.",
     "if": {
      "anyForms": [
-      "FS-DEED"
+      "FS-DEED",
+      "FS-DEED2",
+      "FS-DEED3"
      ]
     }
    },

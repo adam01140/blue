@@ -1857,6 +1857,11 @@
       setTimeout(apply, 1500);   // after a saved draft or a test's answers are put back
     });
   }
+  /* ---- A question asked only while a box holds something (December 13, 2026) ---- */
+  // The GUI JSON's "askedOnlyWhen": { filled: <box id> } is written into the page itself now (generate.js getFormHTML:
+  // window.__FW_ASKED_ONLY_WHEN__ and window.fwAskedOnlyWhenOpen), which the page's own checks ask. A copy here, read
+  // late from gui.json, made the website's page shut questions the fill recorded when the page was built had answered,
+  // and the guardianship's publish was turned back. So nothing of it here. Test: tools/tests/asked-only-when.test.js.
   (function () {
     var url = 'gui.json';
     try {

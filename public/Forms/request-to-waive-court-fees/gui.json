@@ -824,8 +824,8 @@
           "required": false
         },
         {
-          "questionId": 6,
-          "text": "Which court's fees do you want waived?",
+          "questionId": 38,
+          "text": "Who is this fee waiver for?",
           "type": "dropdown",
           "logic": {
             "enabled": true,
@@ -837,6 +837,115 @@
               {
                 "prevQuestion": "3",
                 "prevAnswer": "No"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "Me, for my own case",
+                "type": "checkbox",
+                "nodeId": "fw001_whose_fees_me",
+                "textboxText": ""
+              },
+              {
+                "trigger": "A child or adult in a guardianship or conservatorship",
+                "type": "checkbox",
+                "nodeId": "fw001_whose_fees_ward",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "38",
+                "prevAnswer": "A child or adult in a guardianship or conservatorship",
+                "message": "You can't use this form for a guardianship or conservatorship. If you are a guardian or conservator, or are asking the court to name one, use Request to Waive Court Fees (Ward or Conservatee), form FW-001-GC. Use it in the guardianship or conservatorship case, and in any other case where you act for the child or adult. That form asks about the child's or adult's money. Forms FW-001-GC and FW-001-INFO say so (California Rules of Court, rule 7.5). FormStar's \"Request to Waive Court Fees (Ward or Conservatee)\" interview helps you ask for that fee waiver."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Pick the second answer if you are a guardian or conservator, or are asking the court to name one, and the fees are for that case or for another case where you act for the child or adult."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "Me, for my own case",
+            "A child or adult in a guardianship or conservatorship"
+          ],
+          "labels": [],
+          "nameId": "fw001_whose_fees",
+          "placeholder": ""
+        },
+        {
+          "questionId": 6,
+          "text": "Which court's fees do you want waived?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "38",
+                "prevAnswer": "Me, for my own case"
               }
             ]
           },
@@ -2432,7 +2541,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "Choose all that apply. Form FW-001-INFO explains each one."
+            "text": "Choose all that apply. SSI is Supplemental Security Income. It is not the same as Social Security. Form FW-001-INFO explains each one."
           },
           "infoBox": {
             "enabled": false,
@@ -2991,7 +3100,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "Monthly household income limits before taxes: 1 person $2,660.00; 2 people $3,606.67; 3 people $4,553.33; 4 people $5,500.00; 5 people $6,446.67; 6 people $7,393.33; add $946.67 for each person over 6."
+            "text": "Your household is you plus the people you listed above, if any. Its income is your income plus theirs, before taxes. The monthly limits are: 1 person $2,660.00; 2 people $3,606.67; 3 people $4,553.33; 4 people $5,500.00; 5 people $6,446.67; 6 people $7,393.33; add $946.67 for each person over 6."
           },
           "infoBox": {
             "enabled": false,
@@ -4640,7 +4749,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 7,
-  "questionCounter": 38,
+  "questionCounter": 39,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Request to Waive Court Fees",
@@ -5011,6 +5120,52 @@
           "fw001_name"
         ]
       }
+    },
+    {
+      "nameId": "fw001_5b_limit_check",
+      "_why": "FW-001 item 5b (Rev. March 1, 2026): \"My gross monthly household income (before deductions for taxes) is less than the amount listed below\": family size 1 $2,660.00, 2 $3,606.67, 3 $4,553.33, 4 $5,500.00, 5 $6,446.67, 6 $7,393.33, \"If more than 6 people at home, add $946.67 for each extra person\" (the same table in FW-001-INFO and APP-015/FW-015-INFO, Rev. March 1, 2026). The household is the filer and item 9's people (1 + fw001_household_member); its income is 8b plus 9b (fw001_total_household_income, worked out above). Next is held while 5b is chosen and that income is not less than the limit, so no one swears to 5b over it (scenario rollout, December 12, 2026).",
+      "formula": {
+        "expr": "fw001_reason_income_below_limit && fw001_total_household_income >= if(fw001_household_member + 1 <= 6, table(fw001_5b_limits, fw001_household_member + 1, 0), 7393.33 + (fw001_household_member - 5) * 946.67)",
+        "tables": {
+          "fw001_5b_limits": {
+            "rows": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "columns": [
+              0
+            ],
+            "values": [
+              [
+                2660
+              ],
+              [
+                3606.67
+              ],
+              [
+                4553.33
+              ],
+              [
+                5500
+              ],
+              [
+                6446.67
+              ],
+              [
+                7393.33
+              ]
+            ]
+          }
+        }
+      },
+      "holdWhere": [
+        "fw001_reason"
+      ],
+      "holdNext": "Your household's income is not under the limit for this answer. For a household of your size, the monthly income before taxes must be less than the limit listed above (form FW-001, item 5b). Check how many people you listed and the amounts you entered. If they are right, choose \"I don't have enough income to pay for my household's basic needs and the court fees\" instead."
     }
   ],
   "formActivations": [
@@ -5063,6 +5218,8 @@
             "fw001_has_case_number_dropdown": "Yes",
             "case_number": "case_number Maria Elena Ro[end]",
             "fw001_case_name": "fw001_case_name Maria Elena Rodriguez-[end]",
+            "fw001_whose_fees": "Me, for my own case",
+            "fw001_whose_fees_dropdown": "Me, for my own case",
             "fw001_court_fees": "Both",
             "fw001_court_fees_dropdown": "Both",
             "fw001_name": "fw001_name Maria Elena Rodriguez-Vasquez 1847 N[end]",
@@ -5386,6 +5543,7 @@
             "fw001_reason_not_enough_income": true,
             "fw001_request_payments": true,
             "fw001_other_facts_yes": true,
+            "fw001_whose_fees_me": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -5401,6 +5559,7 @@
             "question-container-3",
             "question-container-4",
             "question-container-5",
+            "question-container-38",
             "question-container-6",
             "question-container-7",
             "question-container-8",
@@ -5433,7 +5592,7 @@
             "question-container-35"
           ],
           "markers": true,
-          "logic": "9885:1yvzvy2"
+          "logic": "10119:fjj4xm"
         },
         "minimum": {
           "values": {
@@ -5450,6 +5609,8 @@
             "fw001_has_case_number": "No",
             "fw001_has_case_number_dropdown": "No",
             "fw001_case_name": "fw001_case_name",
+            "fw001_whose_fees": "Me, for my own case",
+            "fw001_whose_fees_dropdown": "Me, for my own case",
             "fw001_court_fees": "Supreme Court, Court of Appeal, or Appellate Division of the Superior Court",
             "fw001_court_fees_dropdown": "Supreme Court, Court of Appeal, or Appellate Division of the Superior Court",
             "fw001_name": "fw001_name",
@@ -5551,6 +5712,7 @@
             "fw001_reason_not_enough_income": true,
             "fw001_request_payments": true,
             "fw001_other_facts_no": true,
+            "fw001_whose_fees_me": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -5565,6 +5727,7 @@
             "question-container-2",
             "question-container-3",
             "question-container-5",
+            "question-container-38",
             "question-container-6",
             "question-container-7",
             "question-container-8",
@@ -5591,9 +5754,9 @@
             "question-container-34"
           ],
           "markers": true,
-          "logic": "9885:1yvzvy2"
+          "logic": "10119:fjj4xm"
         },
-        "bakedAt": "2026-12-10T16:21:27.450Z"
+        "bakedAt": "2026-12-12T20:02:23.945Z"
       },
       "section": {
         "maximum": {
@@ -5612,6 +5775,8 @@
             "fw001_has_case_number_dropdown": "Yes",
             "case_number": "case_number Maria Elena Ro[end]",
             "fw001_case_name": "fw001_case_name Maria Elena Rodriguez-[end]",
+            "fw001_whose_fees": "Me, for my own case",
+            "fw001_whose_fees_dropdown": "Me, for my own case",
             "fw001_court_fees": "Both",
             "fw001_court_fees_dropdown": "Both",
             "fw001_name": "fw001_name Maria Elena Rodriguez-Vasquez 1847 N[end]",
@@ -5935,6 +6100,7 @@
             "fw001_reason_not_enough_income": true,
             "fw001_request_payments": true,
             "fw001_other_facts_yes": true,
+            "fw001_whose_fees_me": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -5950,6 +6116,7 @@
             "question-container-3",
             "question-container-4",
             "question-container-5",
+            "question-container-38",
             "question-container-6",
             "question-container-7",
             "question-container-8",
@@ -5982,7 +6149,7 @@
             "question-container-35"
           ],
           "markers": true,
-          "logic": "9883:7vdjgk"
+          "logic": "10117:158lkec"
         },
         "minimum": {
           "values": {
@@ -5999,6 +6166,8 @@
             "fw001_has_case_number": "No",
             "fw001_has_case_number_dropdown": "No",
             "fw001_case_name": "fw001_case_name",
+            "fw001_whose_fees": "Me, for my own case",
+            "fw001_whose_fees_dropdown": "Me, for my own case",
             "fw001_court_fees": "Supreme Court, Court of Appeal, or Appellate Division of the Superior Court",
             "fw001_court_fees_dropdown": "Supreme Court, Court of Appeal, or Appellate Division of the Superior Court",
             "fw001_name": "fw001_name",
@@ -6100,6 +6269,7 @@
             "fw001_reason_not_enough_income": true,
             "fw001_request_payments": true,
             "fw001_other_facts_no": true,
+            "fw001_whose_fees_me": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -6114,6 +6284,7 @@
             "question-container-2",
             "question-container-3",
             "question-container-5",
+            "question-container-38",
             "question-container-6",
             "question-container-7",
             "question-container-8",
@@ -6140,11 +6311,11 @@
             "question-container-34"
           ],
           "markers": true,
-          "logic": "9883:7vdjgk"
+          "logic": "10117:158lkec"
         },
-        "bakedAt": "2026-12-10T16:21:41.783Z"
+        "bakedAt": "2026-12-12T20:02:38.380Z"
       }
     },
-    "bakedAt": "2026-12-10T16:21:41.783Z"
+    "bakedAt": "2026-12-12T20:02:38.380Z"
   }
 }

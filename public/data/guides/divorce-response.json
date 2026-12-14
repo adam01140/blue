@@ -272,7 +272,20 @@
         "text": "Read every form. Fix anything that is wrong or missing. Sign and date the Response (FL-120) and every form with a signature line."
       },
       {
-        "text": "Ask if your court needs any local forms (check its website, call the clerk, or ask the self-help center). Make 2 copies of everything. File the originals and copies with the court clerk at the address on your Response, within 30 days after you were served. If it has been longer, ask the clerk if a default was entered. If not, you can still file."
+        "text": "Ask if your court needs any local forms (check its website, call the clerk, or ask the self-help center). Make 2 copies of your Response (FL-120) and every page attached to it. File the originals and copies with the court clerk at the address on your Response, within 30 days after you were served. Don't file the financial forms (FL-140, FL-142 and FL-150): they go only to your spouse. If it has been more than 30 days, ask the clerk if a default was entered. If not, you can still file.",
+        "if": {
+          "answerNot": {
+            "fl120_has_minor_children": "Yes"
+          }
+        }
+      },
+      {
+        "text": "Ask if your court needs any local forms (check its website, call the clerk, or ask the self-help center). Make 2 copies of your Response (FL-120) and every page attached to it, including the forms about your children: FL-105 and any custody forms you chose. File the originals and copies with the court clerk at the address on your Response, within 30 days after you were served. Don't file the financial forms (FL-140, FL-142 and FL-150): they go only to your spouse. If it has been more than 30 days, ask the clerk if a default was entered. If not, you can still file.",
+        "if": {
+          "answer": {
+            "fl120_has_minor_children": "Yes"
+          }
+        }
       },
       {
         "text": "Pay the filing fee, usually $435 to $450, unless you ask for a fee waiver. You can file in person, by mail with a stamped envelope addressed to you, or online if your court allows it."
@@ -296,10 +309,15 @@
         "text": "The server fills out and signs the Proof of Service by Mail (FL-335). File it with the court and keep a stamped copy."
       },
       {
-        "text": "Within 60 days after you file, share your financial information with your spouse. Use FL-140, FL-142 and FL-150. Attach your last 2 years of tax returns and 2 months of pay stubs. Your server mails them. Don't file them with the court."
+        "text": "Within 60 days after you file, share your financial information with your spouse: the FL-140, FL-142 and FL-150 in your packet. Attach all tax returns you filed in the last 2 years, and your pay stubs from the last 2 months. Your server mails them. Don't file them with the court.",
+        "if": {
+          "answerNot": {
+            "fl120fl140_served_already": "Yes"
+          }
+        }
       },
       {
-        "text": "Then file the Declaration Regarding Service (FL-141) in your packet. It tells the court you shared your information.",
+        "text": "You said your financial forms (FL-140, FL-142 and FL-150) were already served on your spouse. Keep a copy of each, but don't file them. File the Declaration Regarding Service (FL-141) in your packet. It tells the court you shared your information.",
         "if": {
           "anyForms": [
             "FL-141"
@@ -315,19 +333,65 @@
         }
       },
       {
-        "text": "If you need custody, visitation or support orders before the case ends, ask with a Request for Order (FL-300).",
+        "text": "If you learn of another court case about custody of your children, in California or anywhere else, you must tell the court. The notice at the end of your FL-105 says so.",
         "if": {
           "anyForms": [
-            "FL-311",
-            "FL-312",
-            "FL-341(C)",
-            "FL-341(D)",
-            "FL-341(E)"
+            "FL-105"
           ]
         }
       },
       {
-        "text": "Next, you and your spouse work toward an agreement, or a judge decides at a trial. The earliest a divorce can end is 6 months after you were served or responded."
+        "text": "If you need custody, visitation or support orders before the case ends, ask with a Request for Order (FL-300). That gets you a court date.",
+        "if": {
+          "answerAny": {
+            "fl120_has_minor_children": "Yes",
+            "fl120_support_requests_order_support_paid_to_one_of_us": "Yes"
+          }
+        }
+      },
+      {
+        "text": "Your request to prevent child abduction (FL-312) is not a court order yet. A judge decides it later. If you are afraid your spouse will take the children before then, ask for the orders now with a Request for Order (FL-300). Your court's self-help center can help.",
+        "if": {
+          "anyForms": [
+            "FL-312"
+          ]
+        }
+      },
+      {
+        "text": "Next, you and your spouse work toward an agreement, or a judge decides at a trial. The earliest a divorce can end is 6 months and 1 day after you were served or filed your Response, whichever came first. You are not divorced until the court enters a judgment.",
+        "if": {
+          "answerAny": {
+            "fl120_petition_asks": "A divorce (dissolution)",
+            "fl120_request": "Yes, a divorce (dissolution)"
+          }
+        }
+      },
+      {
+        "text": "Next, you and your spouse work toward an agreement, or a judge decides at a trial. A legal separation has no waiting period. You stay married, and you are not legally separated until the court enters a judgment.",
+        "if": {
+          "answer": {
+            "fl120_petition_asks": "A legal separation"
+          },
+          "answerNot": {
+            "fl120_request": [
+              "Yes, a divorce (dissolution)",
+              "Yes, a nullity (annulment)"
+            ]
+          }
+        }
+      },
+      {
+        "text": "Next, you and your spouse work toward an agreement, or a judge decides at a trial. An annulment (nullity) has no 6-month waiting period. You are single once the court enters a judgment.",
+        "if": {
+          "answerAny": {
+            "fl120_petition_asks": "A nullity (annulment)",
+            "fl120_request": "Yes, a nullity (annulment)"
+          },
+          "answerNot": {
+            "fl120_petition_asks": "A divorce (dissolution)",
+            "fl120_request": "Yes, a divorce (dissolution)"
+          }
+        }
       }
     ]
   }

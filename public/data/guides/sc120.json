@@ -227,6 +227,16 @@
         "text": "Sign and date the Defendant's Claim (SC-120) where it says 'Defendant signs here.' By signing, you swear the facts are true."
       },
       {
+        "text": "Everyone filing this claim with you signs it too: the second defendant on the SC-120, and any others on the SC-120A where their names are.",
+        "if": {
+          "answer": {
+            "dclaim_has_second_defendant": [
+              "Yes"
+            ]
+          }
+        }
+      },
+      {
         "text": "Sign the fictitious business name page (SC-103). Only the owner, president, CEO, or another qualified officer may sign it.",
         "if": {
           "anyForms": [
@@ -235,11 +245,29 @@
         }
       },
       {
-        "text": "Sign the attorney fee page (SC-101). Attach a copy of the arbitration agreement and the arbitrator's decision (Notice of Award).",
+        "text": "Sign the attorney fee page (SC-101). Put the copies of the arbitration agreement and the Notice of Award from your packet right behind it.",
         "if": {
           "anyForms": [
             "SC-101"
-          ]
+          ],
+          "answer": {
+            "dclaim_feearb_attaching": [
+              "Yes"
+            ]
+          }
+        }
+      },
+      {
+        "text": "Sign the attorney fee page (SC-101). Item 7 says why the arbitration agreement and the Notice of Award aren't attached. If you find copies, bring them to the trial.",
+        "if": {
+          "anyForms": [
+            "SC-101"
+          ],
+          "answer": {
+            "dclaim_feearb_attaching": [
+              "No"
+            ]
+          }
         }
       },
       {
@@ -254,16 +282,62 @@
         }
       },
       {
-        "text": "Make a copy for you and one for each plaintiff you are suing. File the original and the copies with the small claims clerk, in person or by mail with a stamped envelope addressed to you. Some courts let you file online."
+        "text": "Make copies: one for each person or business named in the case (every plaintiff and any other defendant), and one for you. File the original and the copies with the small claims clerk, in person or by mail with a stamped envelope addressed to you. Some courts let you file online."
       },
       {
-        "text": "Pay the filing fee: $30 if you ask for $1,500 or less, $50 for up to $5,000, or $75 for more. It's $100 if you filed more than 12 small claims in California in the last 12 months. Can't afford it? Ask for a fee waiver (FW-001) when you file."
+        "text": "Pay the filing fee: $30 if you ask for $1,500 or less, or $50 if you ask for more. Can't afford it? Ask for a fee waiver (FW-001) when you file.",
+        "if": {
+          "answer": {
+            "dclaim_many_claims": [
+              "No"
+            ],
+            "dclaim_big_claims": [
+              "No, it's $2,500 or less"
+            ]
+          }
+        }
       },
       {
-        "text": "Have each plaintiff served at least 5 days before the trial. If you were served 10 days or less before the trial, the deadline is 1 day before. You can't serve the papers yourself."
+        "text": "Pay the filing fee: $50 if you ask for $5,000 or less, or $75 if you ask for more. Can't afford it? Ask for a fee waiver (FW-001) when you file.",
+        "if": {
+          "answer": {
+            "dclaim_many_claims": [
+              "No"
+            ],
+            "dclaim_big_claims": [
+              "Yes*"
+            ]
+          }
+        }
       },
       {
-        "text": "Your server fills out and signs the blank Proof of Service (SC-104) in your packet. File the original and a copy with the clerk before the trial."
+        "text": "Pay the filing fee: $100, because you filed more than 12 small claims in California in the last 12 months. Can't afford it? Ask for a fee waiver (FW-001) when you file.",
+        "if": {
+          "answer": {
+            "dclaim_many_claims": [
+              "Yes"
+            ]
+          }
+        }
+      },
+      {
+        "text": "Have each plaintiff served at least 5 days before the trial. If you were served 10 days or less before the trial, the deadline is 1 day before. If the deadline falls on a weekend or court holiday, count back to a day the court is open. You can't serve the papers yourself. Can't serve in time? Talk to the small claims clerk."
+      },
+      {
+        "text": "Suing back a business or a government agency? The papers must go to the right person, like its owner, an officer, or the person it named to receive court papers. Form SC-104C, How to Serve a Business or Public Entity, explains who.",
+        "if": {
+          "answerAny": {
+            "dclaim_plaintiff_is_business": [
+              "Yes"
+            ],
+            "dclaim_public_entity": [
+              "Yes"
+            ]
+          }
+        }
+      },
+      {
+        "text": "Your server fills out and signs the blank Proof of Service (SC-104) in your packet. Use a separate one for each plaintiff served. File the original and a copy with the clerk before the trial."
       },
       {
         "text": "A company, partnership or agency can't have a lawyer at the trial. An officer, director or regular employee goes for it. That person files an Authorization to Appear (SC-109) at or before the trial.",

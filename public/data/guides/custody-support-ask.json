@@ -264,7 +264,55 @@
   "checklists": {
     "petition-to-determine-parental-relationship": [
       {
-        "text": "Read every form. Fix anything wrong or missing. Sign and date the petition (FL-200) and the form about where the child has lived (FL-105). Sign every other form with a signature line too, like FL-150."
+        "text": "Read every form. Fix anything wrong or missing. Sign and date the petition (FL-200) and the form about where the child has lived (FL-105). Sign every other form with a signature line too.",
+        "if": {
+          "answer": {
+            "fl200_has_minor_children": [
+              "Yes"
+            ]
+          }
+        }
+      },
+      {
+        "text": "Read every form. Fix anything wrong or missing. Sign and date the petition (FL-200).",
+        "if": {
+          "answer": {
+            "fl200_has_minor_children": [
+              "No"
+            ]
+          }
+        }
+      },
+      {
+        "text": "Sign your Income and Expense Declaration (FL-150). Attach copies of your pay stubs from the last 2 months, with private numbers like your Social Security number blacked out (FL-150, item 1).",
+        "if": {
+          "anyForms": [
+            "FL-150"
+          ]
+        }
+      },
+      {
+        "text": "Child support: the court must base it on both parents' incomes. If you give none, it uses what the other parent gives (the notice at the end of FL-200). You chose not to give yours now. Before a judge decides support, give it on an Income and Expense Declaration (FL-150): answer Yes to giving your income and expenses in this FormStar interview, and it makes one.",
+        "if": {
+          "answer": {
+            "fl200_include_fl150": [
+              "No"
+            ]
+          },
+          "answerNot": {
+            "fl200_about_you_i_want_the_court_to_find_that_i_am_not_a_parent_of_the_children": [
+              "Yes"
+            ]
+          }
+        }
+      },
+      {
+        "text": "Your petition says a voluntary declaration of parentage already decided who the parents are (FL-200, item 5b). Put a copy of the signed declaration right behind the petition, if you have one. If you don't, the California Department of Child Support Services keeps signed declarations and can send you a copy.",
+        "if": {
+          "ticked": [
+            "fl200_claims_parentage_was_already_established_by_a_voluntary_declaration_of_parentage_or_paternity"
+          ]
+        }
       },
       {
         "text": "Ask if your court has local forms. Make 2 copies of everything, plus 1 more copy for each extra person you name on the other side of the case."
@@ -274,6 +322,59 @@
       },
       {
         "text": "Filing doesn't give you a court date. If you need custody, visitation or support orders now, ask with a Request for Order (FL-300). That costs about $60 to $85 more."
+      },
+      {
+        "text": "You asked for a genetic (DNA) test (FL-200, item 7c). Filing doesn't get the test ordered. To have a judge order it before the case ends, ask for it with a Request for Order (FL-300).",
+        "if": {
+          "answer": {
+            "fl200_wants_genetic_testing": [
+              "Yes"
+            ]
+          }
+        }
+      },
+      {
+        "text": "Asking the court to find you are not a parent can have strict deadlines, for example if you signed a declaration of parentage or were married to the child's other parent. Talk to your court's self-help center or a lawyer right away.",
+        "if": {
+          "answerAny": {
+            "fl200_about_you_i_want_the_court_to_find_that_i_am_not_a_parent_of_the_children": [
+              "Yes"
+            ]
+          }
+        }
+      },
+      {
+        "text": "Keep copies of the bills and receipts for the pregnancy and birth expenses in your petition (FL-200, items 5d and 9). You may need them to show the judge what they cost and who paid.",
+        "if": {
+          "answerAny": {
+            "fl200_wants_expenses_order": [
+              "Yes"
+            ],
+            "fl200_claims_someone_has_paid_or_is_paying_reasonable_expenses_of_the_pregnancy_and_birth_that_the_respondent_as_a_parent_should_pay": [
+              "Yes"
+            ]
+          }
+        }
+      },
+      {
+        "text": "Your FL-105 lists a restraining or protective order (item 5). Attach a copy of the order to FL-105 if you have one, and add its pages to the number of pages attached (item 7).",
+        "if": {
+          "answer": {
+            "fl200fl105_has_dv_orders": [
+              "Yes"
+            ]
+          }
+        }
+      },
+      {
+        "text": "Your FL-105 lists another court case about the children (item 4). Attach a copy of its orders to FL-105 if you have one, and add their pages to the number of pages attached (item 7).",
+        "if": {
+          "answer": {
+            "fl200fl105_other_case": [
+              "Yes"
+            ]
+          }
+        }
       },
       {
         "text": "Have another adult serve the other parent. Serve means hand them the papers in the legal way. The server must be 18 or older and not part of the case. You can't do it yourself."
@@ -293,12 +394,34 @@
       {
         "text": "Custody or visitation: you will go to mediation before a judge decides. If you agree there, the agreement can become a court order.",
         "if": {
+          "answerAny": {
+            "fl200_wants_custody_orders": [
+              "Yes"
+            ],
+            "fl200_wants_visitation": [
+              "Yes"
+            ]
+          }
+        }
+      },
+      {
+        "text": "Supervised visits: the person who supervises must meet the rules on form FL-324(NP) if they are a friend or relative, or FL-324(P) if they are paid (Declaration of Supervised Visitation Provider). Give them a copy of the judge's order once it is made.",
+        "if": {
+          "answerAny": {
+            "fl200fl311_3": [
+              "Supervised visitation"
+            ],
+            "fl200fl311_5c": [
+              "Supervised visitation*"
+            ]
+          }
+        }
+      },
+      {
+        "text": "Child abduction prevention orders (FL-312): the judge decides them at a hearing, after looking at the risks you listed (Family Code section 3048). Bring copies of anything that shows them, like messages or proof of a passport application. If you fear the children could be taken before then, ask the court for emergency orders with a Request for Order (FL-300).",
+        "if": {
           "anyForms": [
-            "FL-311",
-            "FL-312",
-            "FL-341(C)",
-            "FL-341(D)",
-            "FL-341(E)"
+            "FL-312"
           ]
         }
       },
@@ -311,7 +434,33 @@
     ],
     "petition-for-custody-and-support-of-minor-children": [
       {
-        "text": "Read every form. Fix anything wrong or missing. Sign and date the petition (FL-260) and the form about where the child has lived (FL-105). Sign every other form with a signature line too, like FL-150."
+        "text": "Read every form. Fix anything wrong or missing. Sign and date the petition (FL-260) and the form about where the children have lived (FL-105). Sign every other form with a signature line too."
+      },
+      {
+        "text": "Your petition says a copy of your signed voluntary declaration of parentage is attached (FL-260, item 2b). Make a copy of the signed declaration and put it right behind the petition. If you don't have one, the California Department of Child Support Services keeps signed declarations and can send you a copy.",
+        "if": {
+          "ticked": [
+            "fl260_reasons_we_signed_a_voluntary_declaration_of_parentage_or_paternity_for_the_children_and_no_case_about_the_children_has_been_filed_in_another_court"
+          ]
+        }
+      },
+      {
+        "text": "Sign your Income and Expense Declaration (FL-150). Attach copies of your pay stubs from the last 2 months, with private numbers like your Social Security number blacked out (FL-150, item 5).",
+        "if": {
+          "anyForms": [
+            "FL-150"
+          ]
+        }
+      },
+      {
+        "text": "Child support: the court bases it on both parents' incomes, and only on the other parent's information if you give none (the notice at the end of FL-260). You chose not to give yours now. Before a judge decides support, give it on an Income and Expense Declaration (FL-150): answer Yes to giving your income and expenses in this FormStar interview, and it makes one.",
+        "if": {
+          "answer": {
+            "fl260_include_fl150": [
+              "No"
+            ]
+          }
+        }
       },
       {
         "text": "Ask if your court has local forms. Make 2 copies of everything."
@@ -340,12 +489,34 @@
       {
         "text": "Custody or visitation: you will go to mediation before a judge decides. If you agree there, the agreement can become a court order.",
         "if": {
+          "answerAny": {
+            "fl260_wants_custody_orders": [
+              "Yes"
+            ],
+            "fl260_wants_visitation": [
+              "Yes"
+            ]
+          }
+        }
+      },
+      {
+        "text": "Supervised visits: the person who supervises must meet the rules on form FL-324(NP) if they are a friend or relative, or FL-324(P) if they are paid (Declaration of Supervised Visitation Provider). Give them a copy of the judge's order once it is made.",
+        "if": {
+          "answerAny": {
+            "fl260fl311_3": [
+              "Supervised visitation"
+            ],
+            "fl260_wants_supervised": [
+              "Yes"
+            ]
+          }
+        }
+      },
+      {
+        "text": "Child abduction prevention orders (FL-312): the judge decides them at a hearing, after looking at the risks you listed (Family Code section 3048). Bring copies of anything that shows them, like messages or proof of a passport application. If you fear the children could be taken before then, ask the court for emergency orders with a Request for Order (FL-300).",
+        "if": {
           "anyForms": [
-            "FL-311",
-            "FL-312",
-            "FL-341(C)",
-            "FL-341(D)",
-            "FL-341(E)"
+            "FL-312"
           ]
         }
       },

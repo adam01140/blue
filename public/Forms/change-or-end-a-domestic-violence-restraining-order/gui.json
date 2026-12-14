@@ -36301,111 +36301,6 @@
           ]
         },
         {
-          "questionId": 324,
-          "text": "What is the total of the monthly payments on those debts?",
-          "type": "money",
-          "logic": {
-            "enabled": true,
-            "conditions": [
-              {
-                "prevQuestion": "318",
-                "prevAnswer": "Rent"
-              },
-              {
-                "prevQuestion": "318",
-                "prevAnswer": "Mortgage"
-              },
-              {
-                "prevQuestion": "316",
-                "prevAnswer": "No"
-              }
-            ]
-          },
-          "jump": {
-            "enabled": false,
-            "conditions": []
-          },
-          "conditionalPDF": {
-            "enabled": false,
-            "pdfName": "",
-            "answer": "Yes"
-          },
-          "hiddenLogic": {
-            "enabled": false,
-            "configs": []
-          },
-          "pdfLogic": {
-            "enabled": false,
-            "conditions": [],
-            "pdfs": []
-          },
-          "alertLogic": {
-            "enabled": false,
-            "message": "",
-            "conditions": []
-          },
-          "checklistLogic": {
-            "enabled": false,
-            "conditions": []
-          },
-          "conditionalAlert": {
-            "enabled": false,
-            "prevQuestion": "",
-            "prevAnswer": "",
-            "text": ""
-          },
-          "subtitle": {
-            "enabled": false,
-            "text": ""
-          },
-          "infoBox": {
-            "enabled": false,
-            "text": ""
-          },
-          "pdfPreview": {
-            "enabled": false,
-            "trigger": "",
-            "title": "",
-            "file": "",
-            "priceId": "",
-            "attachment": "Preview Only",
-            "filename": ""
-          },
-          "latexPreview": {
-            "enabled": false,
-            "trigger": "",
-            "title": "",
-            "filename": "",
-            "content": "",
-            "priceId": "",
-            "attachment": "Preview Only"
-          },
-          "status": {
-            "enabled": false,
-            "trigger": "",
-            "title": ""
-          },
-          "hardAlert": {
-            "enabled": false,
-            "trigger": "",
-            "title": ""
-          },
-          "options": [],
-          "labels": [],
-          "linking": {
-            "enabled": false,
-            "targetId": ""
-          },
-          "image": {
-            "url": "",
-            "width": 0,
-            "height": 0
-          },
-          "nameId": "dv300fl150_expense_installment_payments_total",
-          "placeholder": "",
-          "required": false
-        },
-        {
           "questionId": 325,
           "text": "Do you have another monthly expense that none of these questions has covered?",
           "type": "dropdown",
@@ -36642,8 +36537,8 @@
           "nodeId": "dv300fl150_expense_other"
         },
         {
-          "questionId": 327,
-          "text": "What do all your monthly expenses add up to, counting your rent or mortgage payment once?",
+          "questionId": 328,
+          "text": "How much of your monthly expenses do other people pay?",
           "type": "money",
           "logic": {
             "enabled": true,
@@ -36655,102 +36550,6 @@
               {
                 "prevQuestion": "325",
                 "prevAnswer": "No"
-              }
-            ]
-          },
-          "jump": {
-            "enabled": false,
-            "conditions": []
-          },
-          "conditionalPDF": {
-            "enabled": false,
-            "pdfName": "",
-            "answer": "Yes"
-          },
-          "hiddenLogic": {
-            "enabled": false,
-            "configs": []
-          },
-          "pdfLogic": {
-            "enabled": false,
-            "conditions": [],
-            "pdfs": []
-          },
-          "alertLogic": {
-            "enabled": false,
-            "message": "",
-            "conditions": []
-          },
-          "checklistLogic": {
-            "enabled": false,
-            "conditions": []
-          },
-          "conditionalAlert": {
-            "enabled": false,
-            "prevQuestion": "",
-            "prevAnswer": "",
-            "text": ""
-          },
-          "subtitle": {
-            "enabled": false,
-            "text": ""
-          },
-          "infoBox": {
-            "enabled": false,
-            "text": ""
-          },
-          "pdfPreview": {
-            "enabled": false,
-            "trigger": "",
-            "title": "",
-            "file": "",
-            "priceId": "",
-            "attachment": "Preview Only",
-            "filename": ""
-          },
-          "latexPreview": {
-            "enabled": false,
-            "trigger": "",
-            "title": "",
-            "filename": "",
-            "content": "",
-            "priceId": "",
-            "attachment": "Preview Only"
-          },
-          "status": {
-            "enabled": false,
-            "trigger": "",
-            "title": ""
-          },
-          "hardAlert": {
-            "enabled": false,
-            "trigger": "",
-            "title": ""
-          },
-          "options": [],
-          "labels": [],
-          "linking": {
-            "enabled": false,
-            "targetId": ""
-          },
-          "image": {
-            "url": "",
-            "width": 0,
-            "height": 0
-          },
-          "nameId": "dv300fl150_expense_total",
-          "placeholder": ""
-        },
-        {
-          "questionId": 328,
-          "text": "How much of your monthly expenses do other people pay?",
-          "type": "money",
-          "logic": {
-            "enabled": true,
-            "conditions": [
-              {
-                "prevQuestion": "327",
-                "prevAnswer": "Any Text"
               }
             ]
           },
@@ -49153,6 +48952,44 @@
       }
     },
     {
+      "nameId": "dv300fl150_expense_installment_payments_total",
+      "_why": "FL-150 item 13p: \"Monthly payments listed in item 14 (itemize below in 14 and insert total here)\". Added up from the debts in item 14, never asked (tools/fl150-totals.js).",
+      "sumOf": [
+        "dv300fl150_debt_1_monthly_payment",
+        "dv300fl150_debt_2_monthly_payment",
+        "dv300fl150_debt_3_monthly_payment",
+        "dv300fl150_debt_4_monthly_payment",
+        "dv300fl150_debt_5_monthly_payment",
+        "dv300fl150_debt_6_monthly_payment"
+      ]
+    },
+    {
+      "nameId": "dv300fl150_expense_total",
+      "_why": "FL-150 item 13r: \"TOTAL EXPENSES (a-q) (do not add in the amounts in a(1)(a) and (b))\". Lines a(1) to q, p read after the 13p rule above works it out; the mortgage's principal and interest are parts of a(1) and are not added again. Never asked (tools/fl150-totals.js).",
+      "sumOf": [
+        "dv300fl150_expense_rent_or_mortgage",
+        "dv300fl150_expense_property_taxes",
+        "dv300fl150_expense_home_insurance",
+        "dv300fl150_expense_maintenance",
+        "dv300fl150_expense_health_care",
+        "dv300fl150_expense_child_care",
+        "dv300fl150_expense_groceries",
+        "dv300fl150_expense_eating_out",
+        "dv300fl150_expense_utilities",
+        "dv300fl150_expense_telephone_cost",
+        "dv300fl150_expense_laundry",
+        "dv300fl150_expense_clothes",
+        "dv300fl150_expense_education",
+        "dv300fl150_expense_entertainment",
+        "dv300fl150_expense_auto",
+        "dv300fl150_expense_insurance",
+        "dv300fl150_expense_savings",
+        "dv300fl150_expense_charitable",
+        "dv300fl150_expense_installment_payments_total",
+        "dv300fl150_expense_other_amount"
+      ]
+    },
+    {
       "nameId": "dv300_box_protected",
       "_why": "Item 1b, \"Protected person\".",
       "tickWhen": {
@@ -52974,12 +52811,10 @@
             "dv300fl150_debt_6_monthly_payment": "$100",
             "dv300fl150_debt_6_balance": "$100",
             "dv300fl150_debt_6_last_payment_date": "2024-06-15",
-            "dv300fl150_expense_installment_payments_total": "100",
             "dv300fl150_has_other_expense": "Yes",
             "dv300fl150_has_other_expense_dropdown": "Yes",
             "dv300fl150_expense_other_description": "~_other_description[end]",
             "dv300fl150_expense_other_amount": "100",
-            "dv300fl150_expense_total": "100",
             "dv300fl150_expense_paid_by_others": "100",
             "dv300fl150_attorney_fees_to_report": "Yes",
             "dv300fl150_attorney_fees_to_report_dropdown": "Yes",
@@ -53174,6 +53009,8 @@
             "dv300fl150_block_lawyer": "dv300_lawyer_name Maria Elena R[end]",
             "dv300fl150_block_name": "dv300_lawyer_name Maria Elena R[end]",
             "dv300fl150_attorney_for": "dv300_name Maria Elena Rodriguez-Vas[end]",
+            "dv300fl150_expense_installment_payments_total": "600",
+            "dv300fl150_expense_total": "2,400",
             "dv300ser001_person_dob_or_age": "06-15-2024",
             "dv300ser001_serve_person": true,
             "dv300ser001_type_of_papers": "Domestic violence restraining order: request to change or end",
@@ -53798,10 +53635,8 @@
             "question-container-321",
             "question-container-322",
             "question-container-323",
-            "question-container-324",
             "question-container-325",
             "question-container-326",
-            "question-container-327",
             "question-container-328",
             "question-container-352",
             "question-container-353",
@@ -53886,7 +53721,7 @@
             "question-container-504"
           ],
           "markers": true,
-          "logic": "92183:8r5dhm"
+          "logic": "91785:15lyfc9"
         },
         "minimum": {
           "values": {
@@ -54044,9 +53879,9 @@
             "question-container-499"
           ],
           "markers": true,
-          "logic": "92183:8r5dhm"
+          "logic": "91785:15lyfc9"
         },
-        "bakedAt": "2026-12-09T23:32:49.379Z"
+        "bakedAt": "2026-12-14T13:26:44.059Z"
       },
       "section": {
         "maximum": {
@@ -54908,12 +54743,10 @@
             "dv300fl150_debt_6_monthly_payment": "$100",
             "dv300fl150_debt_6_balance": "$100",
             "dv300fl150_debt_6_last_payment_date": "2024-06-15",
-            "dv300fl150_expense_installment_payments_total": "100",
             "dv300fl150_has_other_expense": "Yes",
             "dv300fl150_has_other_expense_dropdown": "Yes",
             "dv300fl150_expense_other_description": "~_other_description[end]",
             "dv300fl150_expense_other_amount": "100",
-            "dv300fl150_expense_total": "100",
             "dv300fl150_expense_paid_by_others": "100",
             "dv300fl150_attorney_fees_to_report": "Yes",
             "dv300fl150_attorney_fees_to_report_dropdown": "Yes",
@@ -55108,6 +54941,8 @@
             "dv300fl150_block_lawyer": "dv300_lawyer_name Maria Elena R[end]",
             "dv300fl150_block_name": "dv300_lawyer_name Maria Elena R[end]",
             "dv300fl150_attorney_for": "dv300_name Maria Elena Rodriguez-Vas[end]",
+            "dv300fl150_expense_installment_payments_total": "600",
+            "dv300fl150_expense_total": "2,400",
             "dv300ser001_person_dob_or_age": "06-15-2024",
             "dv300ser001_serve_person": true,
             "dv300ser001_type_of_papers": "Domestic violence restraining order: request to change or end",
@@ -55732,10 +55567,8 @@
             "question-container-321",
             "question-container-322",
             "question-container-323",
-            "question-container-324",
             "question-container-325",
             "question-container-326",
-            "question-container-327",
             "question-container-328",
             "question-container-352",
             "question-container-353",
@@ -55820,7 +55653,7 @@
             "question-container-504"
           ],
           "markers": true,
-          "logic": "92148:11v8h2h"
+          "logic": "91750:mbgaco"
         },
         "minimum": {
           "values": {
@@ -55991,11 +55824,11 @@
             "question-container-503"
           ],
           "markers": true,
-          "logic": "92148:11v8h2h"
+          "logic": "91750:mbgaco"
         },
-        "bakedAt": "2026-12-09T23:33:08.776Z"
+        "bakedAt": "2026-12-14T13:27:03.898Z"
       }
     },
-    "bakedAt": "2026-12-09T23:33:08.776Z"
+    "bakedAt": "2026-12-14T13:27:03.898Z"
   }
 }

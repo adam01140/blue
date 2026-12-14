@@ -237,19 +237,99 @@
         "text": "Read every form. Check the spelling of the current and new names. Each petitioner signs and dates page 2 of the last NC-110. An adult whose name is changing also signs the declaration on page 2 of their own NC-110. The petition (NC-100) has no signature line."
       },
       {
-        "text": "Make sure the newspaper on the Order to Show Cause (NC-120) publishes legal notices in your county. Call it to ask the price."
+        "text": "Make sure the newspaper on the Order to Show Cause (NC-120) publishes legal notices in your county. Call it to ask the price.",
+        "if": {
+          "answer": {
+            "nc120_paper_known": [
+              "Yes"
+            ],
+            "nc100_residence": [
+              "They live in this county",
+              "It is different for different people"
+            ]
+          }
+        }
       },
       {
-        "text": "Ask if your court has local forms (some courts don't need the cover sheet, CM-010). Make at least 2 copies of everything."
+        "text": "Choose a newspaper that publishes legal notices in your county. The court can give you a list. Call the paper to ask the price. Write its name in item 3a of the Order to Show Cause (NC-120) before you file.",
+        "if": {
+          "answer": {
+            "nc120_paper_known": [
+              "No"
+            ],
+            "nc100_residence": [
+              "They live in this county",
+              "It is different for different people"
+            ]
+          }
+        }
       },
       {
-        "text": "File in the county where you live. Pay about $435 to $450, or ask the court to waive its fees (FW-001). FormStar's 'Ask the court to waive its fees' form fills it in. The clerk writes your court date on the NC-120. Ask if you must come to court, or if the judge may decide without a hearing."
+        "text": "You live outside California, so the Order to Show Cause (NC-120) is published in a newspaper where you live. Find one that prints legal notices there, and call it to ask the price.",
+        "if": {
+          "answer": {
+            "nc100_residence": [
+              "They live outside California and want the name changed on a marriage license; the marriage was in this county",
+              "They live outside California and want the name changed on a birth certificate issued in this county"
+            ]
+          }
+        }
       },
       {
-        "text": "Give the newspaper the stamped NC-120 and pay them. It must run once a week for 4 weeks in a row before your court date. Make sure the proof of publication gets filed with the court."
+        "text": "Ask if your court has local forms (some courts don't need the cover sheet, CM-010). Make at least 2 copies of everything.",
+        "if": {
+          "answer": {
+            "nc100_who": [
+              "My own name"
+            ]
+          }
+        }
       },
       {
-        "text": "Safe at Home: don't file until Safe at Home confirms you are an active participant. You don't publish, and the court keeps your names private. There is no filing fee for minors in Safe at Home.",
+        "text": "Ask if your court has local forms (some courts don't need the cover sheet, CM-010). Make at least 3 copies of everything.",
+        "if": {
+          "answer": {
+            "nc100_who": [
+              "A child's name, or several children's names",
+              "My own name and one or more children's names"
+            ]
+          }
+        }
+      },
+      {
+        "text": "File in the county where you live. Pay about $435 to $450, or ask the court to waive its fees (FW-001). FormStar's 'Ask the court to waive its fees' form fills it in. The clerk writes your court date on the NC-120. Ask if you must come to court, or if the judge may decide without a hearing.",
+        "if": {
+          "answerNot": {
+            "nc100_residence": [
+              "They live outside California and want the name changed on a marriage license; the marriage was in this county",
+              "They live outside California and want the name changed on a birth certificate issued in this county"
+            ]
+          }
+        }
+      },
+      {
+        "text": "File in this county, where the marriage took place or the birth certificate was issued. Pay about $435 to $450, or ask the court to waive its fees (FW-001). FormStar's 'Ask the court to waive its fees' form fills it in. The clerk writes your court date on the NC-120. Ask if you must come to court.",
+        "if": {
+          "answer": {
+            "nc100_residence": [
+              "They live outside California and want the name changed on a marriage license; the marriage was in this county",
+              "They live outside California and want the name changed on a birth certificate issued in this county"
+            ]
+          }
+        }
+      },
+      {
+        "text": "Give the newspaper the stamped NC-120 and pay them. It must run once a week for 4 weeks in a row before your court date. Make sure the proof of publication gets filed with the court.",
+        "if": {
+          "answerNot": {
+            "nc100_sah": [
+              "Yes"
+            ]
+          }
+        }
+      },
+      {
+        "text": "Safe at Home: don't file until Safe at Home sends you a letter. It confirms you are an active participant and your notice of name change is on file with the program. Bring a copy of the letter when you file. Put the Confidential Cover Sheet (NC-400) on top of every paper you file in this case. You don't publish, and the court keeps your names private. There is no filing fee for minors in Safe at Home.",
         "if": {
           "anyForms": [
             "NC-400",
@@ -260,10 +340,25 @@
         }
       },
       {
-        "text": "Changing a child's name, and a living parent didn't sign? Another adult must hand that parent the NC-120 at least 30 days before the court date. If the parent lives outside California, it can be mailed with a return receipt at least 40 days before. The server fills out the blank proof (NC-121) in your packet. File it at least 5 court days before the hearing."
+        "text": "To ask for your papers to be sealed, sign the NC-410 and NC-420. Put the papers you want sealed in an envelope with the NC-400 on top. Seal it and mark it \"Conditionally Under Seal\". Give it to the clerk with the NC-410 (this is called lodging). If the judge says no, the clerk returns those papers, unless within 10 days you file a written notice asking to file them unsealed.",
+        "if": {
+          "anyForms": [
+            "NC-410"
+          ]
+        }
       },
       {
-        "text": "Guardian: have the child's living parents served in person at least 30 days before the hearing. If both parents have died or can't be found, serve the grandparents.",
+        "text": "A living parent who didn't sign must be served with the NC-120 at least 30 days before the court date. Another adult hands it to them, not you. If the parent lives outside California, it can be mailed first class with a return receipt at least 40 days before. The server fills out the blank proof (NC-121) in your packet. File it at least 5 court days before the hearing.",
+        "if": {
+          "answer": {
+            "nc100_requester": [
+              "One parent"
+            ]
+          }
+        }
+      },
+      {
+        "text": "Guardian: sign and date each Declaration of Guardian (NC-110G). Have each living parent served in person with the NC-120 at least 30 days before the hearing. If a parent has died or can't be found, serve the child's living grandparents at least 30 days before instead. Another adult serves them and fills out the blank proof (NC-121) in your packet. File it before the hearing.",
         "if": {
           "anyForms": [
             "NC-110G",
@@ -280,7 +375,31 @@
         }
       },
       {
-        "text": "If there is a hearing, bring copies of everything and the Decree (NC-130). Make sure your new name is spelled right on the signed decree."
+        "text": "If there is a hearing, bring copies of everything and the Decree (NC-130). Make sure each new name is spelled right on the signed decree.",
+        "if": {
+          "answerAny": {
+            "nc100_who": [
+              "My own name",
+              "My own name and one or more children's names"
+            ],
+            "nc100_requester": [
+              "Both parents, filing together",
+              "One parent"
+            ],
+            "nc100_requester_who": [
+              "A near relative",
+              "Someone else"
+            ]
+          }
+        }
+      },
+      {
+        "text": "If there is a hearing, bring copies of everything and a Decree Changing Name of Minor (NC-130G) for each child. Make sure each new name is spelled right on the signed decrees.",
+        "if": {
+          "anyForms": [
+            "NC-130G"
+          ]
+        }
       },
       {
         "text": "Get certified copies of the signed decree from the clerk. They cost $40 each, or nothing with a fee waiver."

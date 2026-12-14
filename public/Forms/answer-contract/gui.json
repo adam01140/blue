@@ -5,12 +5,136 @@
       "sectionName": "Your Case",
       "questions": [
         {
+          "questionId": 87,
+          "text": "Has the court already entered a default or a judgment against you in this case?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "No",
+                "type": "checkbox",
+                "nodeId": "pldc010_default_no",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Yes",
+                "type": "checkbox",
+                "nodeId": "pldc010_default_yes",
+                "textboxText": ""
+              },
+              {
+                "trigger": "I'm not sure",
+                "type": "checkbox",
+                "nodeId": "pldc010_default_unsure",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "87",
+                "prevAnswer": "Yes",
+                "message": "Once a default is entered, the court won't let you file an Answer by itself (California Courts Self-Help Guide). To have your side heard, you would first ask the court to cancel the default. This is called a set aside. The rules are in Code of Civil Procedure sections 473 and 473.5. You would turn in your Answer with that request. FormStar can't make that request. There are time limits to ask, so call your court's self-help center or a legal aid office today."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "A default means the court can decide the case without hearing your side, because the time to answer ran out. The plaintiff would first mail you a request for it. You have 30 days to answer after the papers were handed to you. If they were left with someone else and mailed to you, you have 40 days after the mailing. If more than 30 days have passed, you may still answer if there is no default yet. Check with the court clerk or your court's website today."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "No",
+            "Yes",
+            "I'm not sure"
+          ],
+          "labels": [],
+          "nameId": "pldc010_default_entered",
+          "placeholder": ""
+        },
+        {
           "questionId": 1,
           "text": "Which court is your case in?",
           "type": "multipleTextboxes",
           "logic": {
-            "enabled": false,
-            "conditions": []
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "87",
+                "prevAnswer": "No"
+              },
+              {
+                "prevQuestion": "87",
+                "prevAnswer": "Yes"
+              },
+              {
+                "prevQuestion": "87",
+                "prevAnswer": "I'm not sure"
+              }
+            ]
           },
           "jump": {
             "enabled": false,
@@ -155,8 +279,21 @@
           "text": "What is the case number?",
           "type": "text",
           "logic": {
-            "enabled": false,
-            "conditions": []
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "87",
+                "prevAnswer": "No"
+              },
+              {
+                "prevQuestion": "87",
+                "prevAnswer": "Yes"
+              },
+              {
+                "prevQuestion": "87",
+                "prevAnswer": "I'm not sure"
+              }
+            ]
           },
           "jump": {
             "enabled": false,
@@ -434,8 +571,8 @@
           "placeholder": ""
         },
         {
-          "questionId": 5,
-          "text": "Are you answering a complaint or a cross-complaint?",
+          "questionId": 88,
+          "text": "What is the lawsuit about?",
           "type": "dropdown",
           "logic": {
             "enabled": true,
@@ -443,6 +580,119 @@
               {
                 "prevQuestion": "4",
                 "prevAnswer": "Any Text"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "A debt, a loan or another agreement (a contract)",
+                "type": "checkbox",
+                "nodeId": "pldc010_case_kind_contract",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Something else, like an injury, damage to property or an eviction",
+                "type": "checkbox",
+                "nodeId": "pldc010_case_kind_other",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "88",
+                "prevAnswer": "Something else, like an injury, damage to property or an eviction",
+                "message": "This interview makes the Answer—Contract (form PLD-C-010). It answers a lawsuit about a contract or a debt (Code of Civil Procedure section 425.12). A lawsuit about an injury or damaged property is answered on a different form, made for those cases (California Courts Self-Help Guide). If the complaint isn't verified (signed under penalty of perjury), FormStar's \"General Denial\" interview can answer it, whatever the lawsuit is about. If you're being evicted, use FormStar's \"Answer to an eviction case\" interview. You have much less time to answer an eviction. Your court's self-help center can help too."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "The complaint says why the plaintiff is suing you. A debt counts as a contract: a credit card, a loan, a medical bill or another account you agreed to pay."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "A debt, a loan or another agreement (a contract)",
+            "Something else, like an injury, damage to property or an eviction"
+          ],
+          "labels": [],
+          "nameId": "pldc010_case_kind",
+          "placeholder": ""
+        },
+        {
+          "questionId": 5,
+          "text": "Are you answering a complaint or a cross-complaint?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "88",
+                "prevAnswer": "A debt, a loan or another agreement (a contract)"
+              },
+              {
+                "prevQuestion": "88",
+                "prevAnswer": "Something else, like an injury, damage to property or an eviction"
               }
             ]
           },
@@ -1842,8 +2092,8 @@
           "placeholder": ""
         },
         {
-          "questionId": 18,
-          "text": "Is a lawyer representing you in this case?",
+          "questionId": 89,
+          "text": "Is a corporation or a limited liability company (LLC) that was sued answering, alone or with you?",
           "type": "dropdown",
           "logic": {
             "enabled": true,
@@ -1871,6 +2121,113 @@
               {
                 "prevQuestion": "8",
                 "prevAnswer": "No"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "No",
+                "type": "checkbox",
+                "nodeId": "pldc010_business_no",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Yes",
+                "type": "checkbox",
+                "nodeId": "pldc010_business_yes",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Answer No if only people are answering, such as you and your spouse. If you run a business in your own name, not as a corporation or an LLC, answer No."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "No",
+            "Yes"
+          ],
+          "labels": [],
+          "nameId": "pldc010_business_answering",
+          "placeholder": ""
+        },
+        {
+          "questionId": 18,
+          "text": "Is a lawyer representing you in this case?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "89",
+                "prevAnswer": "No"
+              },
+              {
+                "prevQuestion": "89",
+                "prevAnswer": "Yes"
               }
             ]
           },
@@ -2349,7 +2706,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "Look at the end of the complaint. A verified complaint has a statement, signed under penalty of perjury, that what it says is true. It's often on a page titled Verification. If the complaint is verified, your answer must be verified too (Code of Civil Procedure section 446). FormStar then adds a verification (form MC-030) for you to sign."
+            "text": "Look at the end of the complaint. A verified complaint has a statement, signed under penalty of perjury, that what it says is true. It's often on a page titled Verification. If it's verified, FormStar adds a verification of your answer (form MC-030) for you to sign. The law requires one when a verified complaint asks for more than $35,000 (Code of Civil Procedure section 446)."
           },
           "infoBox": {
             "enabled": false,
@@ -4004,7 +4361,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "Your answer is filed with the court, and a copy goes to each plaintiff's lawyer, and to each plaintiff who has no lawyer, by personal delivery or by mail. Someone 18 or older who is not you or anyone else in the case mails it or hands it over, and then completes and signs the proof of service: their own name and address, the date and place, and their signature. FormStar fills in the rest of the proof of service from your answers."
+            "text": "Your answer is filed with the court, and a copy goes to each plaintiff's lawyer, and to each plaintiff who has no lawyer, by personal delivery or by mail. If you're answering a cross-complaint, the plaintiff here means the one who filed it. Someone 18 or older who is not you or anyone else in the case mails it or hands it over. Then they complete and sign the proof of service: their own name and address, the date and place, and their signature. FormStar fills in the rest of the proof of service from your answers."
           },
           "infoBox": {
             "enabled": false,
@@ -8172,7 +8529,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 8,
-  "questionCounter": 87,
+  "questionCounter": 90,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Answer—Contract",
@@ -8196,7 +8553,7 @@
       "id": "alertRule0",
       "alertNodeId": "319",
       "mode": "all",
-      "message": "With a verified complaint, choose the second answer, and list the statements you say are false. This form doesn't allow a general denial when a verified complaint asks for more than $1,000 (form PLD-C-010). If a verified complaint asks for $1,000 or less, a general denial goes on the General Denial (form PLD-050) instead. FormStar makes it in its \"General Denial\" interview.",
+      "message": "You can't choose a general denial on this form when the complaint is verified (signed under penalty of perjury). This form doesn't allow one when a verified complaint asks for more than $1,000 (form PLD-C-010, item 3a). Choose the second answer instead, and list the statements you say are false. A general denial of a verified complaint goes on a different form, the General Denial (form PLD-050). It's allowed there if the complaint asks for $35,000 or less, unless the plaintiff is collecting a debt over $1,000 that someone else passed to it (Code of Civil Procedure section 431.30). FormStar makes that form in its \"General Denial\" interview.",
       "conditions": [
         {
           "questionId": "78",
@@ -8207,6 +8564,24 @@
           "questionId": "21",
           "op": "is",
           "value": "I generally deny each statement of the complaint"
+        }
+      ]
+    },
+    {
+      "id": "alertRule1",
+      "alertNodeId": "358",
+      "mode": "all",
+      "message": "A corporation or an LLC (limited liability company) must have a lawyer to file an Answer in this court. California courts don't let a business like this speak for itself in court, except in small claims court (Merco Construction Engineers v. Municipal Court, 1978, and Code of Civil Procedure section 116.540). If the business answers without a lawyer, the court may not accept its Answer. Talk to a lawyer before you file. Your county bar's lawyer referral service or your court's self-help center can help you find one. People who were sued can still answer for themselves.",
+      "conditions": [
+        {
+          "questionId": "89",
+          "op": "is",
+          "value": "Yes"
+        },
+        {
+          "questionId": "18",
+          "op": "is",
+          "value": "No"
         }
       ]
     }
@@ -12798,6 +13173,8 @@
       "question": {
         "maximum": {
           "values": {
+            "pldc010_default_entered": "I'm not sure",
+            "pldc010_default_entered_dropdown": "I'm not sure",
             "pldc010_court_county": "pldc010_court_county Maria Elena Rodriguez-Vasquez 1847 North Willo[end]",
             "pldc010_court_branch": "pldc010_court_branch Maria Elena Rodrigue[end]",
             "pldc010_court_street": "pldc010_court_street Maria Elena Rodrigue[end]",
@@ -12805,6 +13182,8 @@
             "case_number": "case_number Maria Elena Rodriguez[end]",
             "pldc010_plaintiff_name": "pldc010_plaintiff_name Maria Elena R[end]",
             "pldc010_defendant_names": "pldc010_defendant_names Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210x[end]",
+            "pldc010_case_kind": "A debt, a loan or another agreement (a contract)",
+            "pldc010_case_kind_dropdown": "A debt, a loan or another agreement (a contract)",
             "pldc010_answering_to": "A cross-complaint",
             "pldc010_answering_to_dropdown": "A cross-complaint",
             "pldc010_cross_complaint_of": "pldc010_cross_complaint_of Maria Ele[end]",
@@ -12826,6 +13205,8 @@
             "pldc010_more_def_5": "Yes",
             "pldc010_more_def_5_dropdown": "Yes",
             "pldc010_defendant_6_name": "pldc010_defendant_6_name",
+            "pldc010_business_answering": "Yes",
+            "pldc010_business_answering_dropdown": "Yes",
             "pldc010_has_lawyer": "Yes",
             "pldc010_has_lawyer_dropdown": "Yes",
             "pldc010_lawyer_name": "pldc010_lawyer_name",
@@ -13129,6 +13510,9 @@
             "pldc010_case_questionnaire_yes": true,
             "pldc010_cq_business_yes": true,
             "pldc010_verified_yes": true,
+            "pldc010_default_unsure": true,
+            "pldc010_case_kind_contract": true,
+            "pldc010_business_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -13139,10 +13523,12 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-87",
             "question-container-1",
             "question-container-2",
             "question-container-3",
             "question-container-4",
+            "question-container-88",
             "question-container-5",
             "question-container-6",
             "question-container-67",
@@ -13157,6 +13543,7 @@
             "question-container-15",
             "question-container-16",
             "question-container-17",
+            "question-container-89",
             "question-container-18",
             "question-container-20",
             "question-container-78",
@@ -13213,10 +13600,12 @@
             "question-container-77"
           ],
           "markers": true,
-          "logic": "12127:12kzb2k"
+          "logic": "13094:1fkakx7"
         },
         "minimum": {
           "values": {
+            "pldc010_default_entered": "No",
+            "pldc010_default_entered_dropdown": "No",
             "pldc010_court_county": "pldc010_court_county",
             "pldc010_court_branch": "pldc010_court_branch",
             "pldc010_court_street": "pldc010_court_street",
@@ -13224,6 +13613,8 @@
             "case_number": "case_number",
             "pldc010_plaintiff_name": "pldc010_plaintiff_name",
             "pldc010_defendant_names": "pldc010_defendant_names",
+            "pldc010_case_kind": "A debt, a loan or another agreement (a contract)",
+            "pldc010_case_kind_dropdown": "A debt, a loan or another agreement (a contract)",
             "pldc010_answering_to": "A cross-complaint",
             "pldc010_answering_to_dropdown": "A cross-complaint",
             "pldc010_cross_complaint_of": "pldc010_cross_complaint_of",
@@ -13232,6 +13623,8 @@
             "pldc010_defendant_1_name": "pldc010_defendant_1_name",
             "pldc010_more_def_1": "No",
             "pldc010_more_def_1_dropdown": "No",
+            "pldc010_business_answering": "No",
+            "pldc010_business_answering_dropdown": "No",
             "pldc010_has_lawyer": "No",
             "pldc010_has_lawyer_dropdown": "No",
             "pldc010_filer_street": "pldc010_filer_street",
@@ -13324,6 +13717,9 @@
             "pldc010_more_served_1_no": true,
             "pldc010_case_questionnaire_no": true,
             "pldc010_verified_no": true,
+            "pldc010_default_no": true,
+            "pldc010_case_kind_contract": true,
+            "pldc010_business_no": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -13334,15 +13730,18 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-87",
             "question-container-1",
             "question-container-2",
             "question-container-3",
             "question-container-4",
+            "question-container-88",
             "question-container-5",
             "question-container-6",
             "question-container-67",
             "question-container-7",
             "question-container-8",
+            "question-container-89",
             "question-container-18",
             "question-container-19",
             "question-container-78",
@@ -13360,13 +13759,15 @@
             "question-container-68"
           ],
           "markers": true,
-          "logic": "12127:12kzb2k"
+          "logic": "13094:1fkakx7"
         },
-        "bakedAt": "2026-12-11T00:32:58.499Z"
+        "bakedAt": "2026-12-14T09:04:35.035Z"
       },
       "section": {
         "maximum": {
           "values": {
+            "pldc010_default_entered": "I'm not sure",
+            "pldc010_default_entered_dropdown": "I'm not sure",
             "pldc010_court_county": "pldc010_court_county Maria Elena Rodriguez-Vasquez 1847 North Willo[end]",
             "pldc010_court_branch": "pldc010_court_branch Maria Elena Rodrigue[end]",
             "pldc010_court_street": "pldc010_court_street Maria Elena Rodrigue[end]",
@@ -13374,6 +13775,8 @@
             "case_number": "case_number Maria Elena Rodriguez[end]",
             "pldc010_plaintiff_name": "pldc010_plaintiff_name Maria Elena R[end]",
             "pldc010_defendant_names": "pldc010_defendant_names Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210x[end]",
+            "pldc010_case_kind": "A debt, a loan or another agreement (a contract)",
+            "pldc010_case_kind_dropdown": "A debt, a loan or another agreement (a contract)",
             "pldc010_answering_to": "A cross-complaint",
             "pldc010_answering_to_dropdown": "A cross-complaint",
             "pldc010_cross_complaint_of": "pldc010_cross_complaint_of Maria Ele[end]",
@@ -13395,6 +13798,8 @@
             "pldc010_more_def_5": "Yes",
             "pldc010_more_def_5_dropdown": "Yes",
             "pldc010_defendant_6_name": "pldc010_defendant_6_name",
+            "pldc010_business_answering": "Yes",
+            "pldc010_business_answering_dropdown": "Yes",
             "pldc010_has_lawyer": "Yes",
             "pldc010_has_lawyer_dropdown": "Yes",
             "pldc010_lawyer_name": "pldc010_lawyer_name",
@@ -13698,6 +14103,9 @@
             "pldc010_case_questionnaire_yes": true,
             "pldc010_cq_business_yes": true,
             "pldc010_verified_yes": true,
+            "pldc010_default_unsure": true,
+            "pldc010_case_kind_contract": true,
+            "pldc010_business_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -13708,10 +14116,12 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-87",
             "question-container-1",
             "question-container-2",
             "question-container-3",
             "question-container-4",
+            "question-container-88",
             "question-container-5",
             "question-container-6",
             "question-container-67",
@@ -13726,6 +14136,7 @@
             "question-container-15",
             "question-container-16",
             "question-container-17",
+            "question-container-89",
             "question-container-18",
             "question-container-20",
             "question-container-78",
@@ -13782,10 +14193,12 @@
             "question-container-77"
           ],
           "markers": true,
-          "logic": "12123:umxfj4"
+          "logic": "13087:1l15hby"
         },
         "minimum": {
           "values": {
+            "pldc010_default_entered": "No",
+            "pldc010_default_entered_dropdown": "No",
             "pldc010_court_county": "pldc010_court_county",
             "pldc010_court_branch": "pldc010_court_branch",
             "pldc010_court_street": "pldc010_court_street",
@@ -13793,6 +14206,8 @@
             "case_number": "case_number",
             "pldc010_plaintiff_name": "pldc010_plaintiff_name",
             "pldc010_defendant_names": "pldc010_defendant_names",
+            "pldc010_case_kind": "A debt, a loan or another agreement (a contract)",
+            "pldc010_case_kind_dropdown": "A debt, a loan or another agreement (a contract)",
             "pldc010_answering_to": "A cross-complaint",
             "pldc010_answering_to_dropdown": "A cross-complaint",
             "pldc010_cross_complaint_of": "pldc010_cross_complaint_of",
@@ -13801,6 +14216,8 @@
             "pldc010_defendant_1_name": "pldc010_defendant_1_name",
             "pldc010_more_def_1": "No",
             "pldc010_more_def_1_dropdown": "No",
+            "pldc010_business_answering": "No",
+            "pldc010_business_answering_dropdown": "No",
             "pldc010_has_lawyer": "No",
             "pldc010_has_lawyer_dropdown": "No",
             "pldc010_filer_street": "pldc010_filer_street",
@@ -13893,6 +14310,9 @@
             "pldc010_more_served_1_no": true,
             "pldc010_case_questionnaire_no": true,
             "pldc010_verified_no": true,
+            "pldc010_default_no": true,
+            "pldc010_case_kind_contract": true,
+            "pldc010_business_no": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -13903,15 +14323,18 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-87",
             "question-container-1",
             "question-container-2",
             "question-container-3",
             "question-container-4",
+            "question-container-88",
             "question-container-5",
             "question-container-6",
             "question-container-67",
             "question-container-7",
             "question-container-8",
+            "question-container-89",
             "question-container-18",
             "question-container-19",
             "question-container-78",
@@ -13930,11 +14353,11 @@
             "question-container-69"
           ],
           "markers": true,
-          "logic": "12123:umxfj4"
+          "logic": "13087:1l15hby"
         },
-        "bakedAt": "2026-12-11T00:33:14.395Z"
+        "bakedAt": "2026-12-14T09:04:51.070Z"
       }
     },
-    "bakedAt": "2026-12-11T00:33:14.395Z"
+    "bakedAt": "2026-12-14T09:04:51.070Z"
   }
 }

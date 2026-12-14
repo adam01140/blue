@@ -298,14 +298,100 @@
         "text": "Read your Answer (UD-105). For each defense you checked, make sure it gives short facts that back it up."
       },
       {
-        "text": "Each tenant named in the Answer signs and dates it."
+        "text": "Each person named in item 1 of your Answer signs it on page 4, or on the attached page that continues it.",
+        "if": {
+          "answerAny": {
+            "ud105_biz_answering": "No",
+            "ud105_people_too": "Yes"
+          },
+          "answerNot": {
+            "ud105_lawyer_signs": "Yes, my lawyer will sign it"
+          }
+        }
       },
       {
-        "text": "Read and sign the statement in your packet (MC-030) that says your Answer is true. You sign under penalty of perjury, which means you swear it's true.",
+        "text": "{{ud105_biz_1_signer}} signs the Answer on page 4 for {{ud105_biz_1_name}}.",
+        "if": {
+          "answer": {
+            "ud105_biz_answering": "Yes"
+          },
+          "answerNot": {
+            "ud105_lawyer_signs": "Yes, my lawyer will sign it"
+          }
+        }
+      },
+      {
+        "text": "{{ud105_biz_2_signer}} signs the Answer on page 4 for {{ud105_biz_2_name}}.",
+        "if": {
+          "answer": {
+            "ud105_biz_answering": "Yes",
+            "ud105_biz_2_answering": "Yes"
+          },
+          "answerNot": {
+            "ud105_lawyer_signs": "Yes, my lawyer will sign it"
+          }
+        }
+      },
+      {
+        "text": "Your lawyer, {{ud105_lawyer_name}}, signs the Answer on page 4 for everyone named in item 1.",
+        "if": {
+          "answer": {
+            "ud105_has_lawyer": "Yes",
+            "ud105_lawyer_signs": "Yes, my lawyer will sign it"
+          }
+        }
+      },
+      {
+        "text": "Each person named in item 1 also signs under VERIFICATION on page 4, or on the attached page that continues it. Read the whole Answer first. You sign under penalty of perjury, which means you swear it's true.",
+        "if": {
+          "answerAny": {
+            "ud105_biz_answering": "No",
+            "ud105_people_too": "Yes"
+          },
+          "answerNot": {
+            "ud105_lawyer_verifies": "The lawyer, for the defendants"
+          }
+        }
+      },
+      {
+        "text": "{{ud105_biz_1_signer}} reads the Answer and signs the statement in your packet that it is true, for {{ud105_biz_1_name}} (MC-030). It is signed under penalty of perjury, which means swearing it's true.",
         "if": {
           "anyForms": [
             "MC-030"
-          ]
+          ],
+          "answer": {
+            "ud105_biz_answering": "Yes"
+          },
+          "answerNot": {
+            "ud105_lawyer_verifies": "The lawyer, for the defendants"
+          }
+        }
+      },
+      {
+        "text": "{{ud105_biz_2_signer}} signs the second statement (MC-030) for {{ud105_biz_2_name}} the same way.",
+        "if": {
+          "anyForms": [
+            "MC-030"
+          ],
+          "answer": {
+            "ud105_biz_answering": "Yes",
+            "ud105_biz_2_answering": "Yes"
+          },
+          "answerNot": {
+            "ud105_lawyer_verifies": "The lawyer, for the defendants"
+          }
+        }
+      },
+      {
+        "text": "Your lawyer reads the Answer and signs the statement in your packet that it is true, for the defendants (MC-030). It is signed under penalty of perjury.",
+        "if": {
+          "anyForms": [
+            "MC-030"
+          ],
+          "answer": {
+            "ud105_has_lawyer": "Yes",
+            "ud105_lawyer_verifies": "The lawyer, for the defendants"
+          }
         }
       },
       {
@@ -314,6 +400,29 @@
           "anyForms": [
             "MC-025"
           ]
+        }
+      },
+      {
+        "text": "Put your proof of the abuse or violence behind the Answer, such as a restraining order or a police report. Your Answer counts it as {{ud105_abuse_proof_pages}} page(s) attached (item 6). A restraining order or police report must be no more than 180 days old.",
+        "if": {
+          "answer": {
+            "ud105_claims_abuse": "Yes"
+          },
+          "answerNot": {
+            "ud105_abuse_proof_pages": "0"
+          },
+          "ticked": [
+            "ud105_abuse_proof_pages"
+          ]
+        }
+      },
+      {
+        "text": "Item 3k of your Answer needs proof of the abuse or violence. It can be a restraining order or police report no more than 180 days old. It can also be a signed statement from someone like a doctor, counselor or victim advocate, or other papers that show it happened. Bring 3 copies to your trial.",
+        "if": {
+          "answer": {
+            "ud105_claims_abuse": "Yes",
+            "ud105_abuse_proof_pages": "0"
+          }
         }
       },
       {
@@ -326,10 +435,83 @@
         "text": "The person who mailed it fills out, signs and dates a Proof of Service by First-Class Mail (POS-030). A blank one is in your packet."
       },
       {
-        "text": "File your Answer and the signed proof of service with the clerk before your deadline. Pay the fee, or ask the court to waive it with a fee waiver request (FW-001). FormStar's 'Ask the court to waive its fees' form fills it in."
+        "text": "File your Answer and the signed proof of service with the clerk before your deadline. Pay the fee, or ask the court to waive it with a fee waiver request (FW-001). FormStar's 'Ask the court to waive its fees' form fills it in.",
+        "if": {
+          "answer": {
+            "ud105_biz_answering": "No"
+          },
+          "answerNot": {
+            "ud105_defendant_2_name": "*"
+          }
+        }
+      },
+      {
+        "text": "File the Answer with its signed statement (MC-030) and the signed proof of service with the clerk before your deadline. Pay the filing fee.",
+        "if": {
+          "answer": {
+            "ud105_biz_answering": "Yes"
+          },
+          "answerNot": {
+            "ud105_biz_2_answering": "Yes",
+            "ud105_people_too": "Yes"
+          }
+        }
+      },
+      {
+        "text": "File your Answer, with everything attached to it, and the signed proof of service with the clerk before your deadline. Each defendant named in item 1 pays a filing fee. A person who can't afford it can ask the court to waive it with their own fee waiver request (FW-001). FormStar's 'Ask the court to waive its fees' form fills it in.",
+        "if": {
+          "answerAny": {
+            "ud105_defendant_2_name": "*",
+            "ud105_biz_2_answering": "Yes",
+            "ud105_people_too": "Yes"
+          }
+        }
       },
       {
         "text": "Watch for a trial date. Either side can ask for one with a Request to Set Case for Trial (UD-150). The court usually sets trial about a month later and mails you a notice."
+      },
+      {
+        "text": "For your defense about repairs (item 3a or 3b), gather proof of the problems and of when and how you told your landlord. Photos or videos, your repair requests, and any inspection report or repair receipts all help.",
+        "if": {
+          "answerAny": {
+            "ud105_claims_habitability": "Yes",
+            "ud105_claims_repair_deduct": "Yes"
+          }
+        }
+      },
+      {
+        "text": "For your defense about the rent (item 3c, 3j or 3q), gather proof of each payment or offer: how much, when, and how. Money order or check copies, receipts, bank records and texts or emails all help.",
+        "if": {
+          "answerAny": {
+            "ud105_claims_rent_offered": "Yes",
+            "ud105_claims_rent_accepted": "Yes",
+            "ud105_claims_third_party_rent": "Yes"
+          }
+        }
+      },
+      {
+        "text": "For retaliation (item 3f), write down the dates: when you reported a problem or used your rights, and when your landlord served the notice. Bring any letters, texts or reports that show them.",
+        "if": {
+          "answer": {
+            "ud105_claims_retaliation": "Yes"
+          }
+        }
+      },
+      {
+        "text": "For discrimination (item 3g), write down why you think your landlord is treating you unfairly, and any other unfair things they have done.",
+        "if": {
+          "answer": {
+            "ud105_claims_discrimination": "Yes"
+          }
+        }
+      },
+      {
+        "text": "For the Tenant Protection Act (item 3i), gather proof of how long you have lived there, like your lease or old rent receipts. Keep the notice your landlord gave you.",
+        "if": {
+          "answer": {
+            "ud105_claims_tpa": "Yes"
+          }
+        }
       },
       {
         "text": "Get ready for trial. Bring 3 copies of each piece of proof, like photos, receipts, texts and the landlord's notice. Bring witnesses who saw what happened."

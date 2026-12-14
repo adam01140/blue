@@ -711,6 +711,34 @@
                 min-width: 44px;
             }
         }
+        /* Paper, last of all so nothing later overrides it. Nothing a filer
+           presses or uses to find their way belongs on paper, the sheet is
+           white, and every answer box is an outline wide enough to write in. */
+        @media print {
+          header, footer, nav, .mobile-nav, .mobile-nav-overlay, .mobile-menu-toggle,
+          .desktop-nav, .cart-circle, .sign-in-btn, .pro-footer, .signin-modal,
+          .signin-modal-overlay, .question-progress, .stepper-step, .stepper-line,
+          .stepper-progress-bar, .question-nav, .question-nav-btn { display: none !important; }
+          html, body, #box, #questions, .section-form-card, .question-container,
+          .entry-container, .address-field, .text-input-container, .date-input-container {
+            background: #fff !important; background-image: none !important;
+            box-shadow: none !important; }
+          body, .section-title, .question-text, .fw-question-title { color: #000 !important; }
+          #box, .section-form-card, .question-container { border: 0 !important;
+            margin: 0 !important; padding-top: 0 !important; }
+          .entry-container { border: 1px solid #bbb !important; }
+          input, select, textarea, .address-input, .address-select,
+          .address-select-main, .address-select-trigger {
+            background: #fff !important; color: #000 !important;
+            border: 1px solid #666 !important; box-shadow: none !important;
+            print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+          .question-container, .entry-container { break-inside: avoid; page-break-inside: avoid; }
+          /* The page is one screen tall on screen, which on paper is one sheet:
+             left as it was, a form two sheets long printed a third, blank. */
+          html, body { height: auto !important; min-height: 0 !important; }
+          #questions, #box { height: auto !important; min-height: 0 !important;
+            padding-bottom: 0 !important; }
+        }
     </style>
     <script>
       // Is the form moving because a person moved it?
@@ -3259,7 +3287,9 @@ window.formId = 'SC-104 Proof of Service';
 var questionSlugMap = {"1":"which_county_is_the_court_in","2":"what_is_the_court_s_street_address","3":"when_is_the_hearing","4":"what_is_the_case_number","5":"what_is_the_case_name","6":"which_papers_did_you_serve","7":"which_order_for_examination_did_you_serve","8":"what_other_papers_did_you_serve","9":"did_you_serve_a_person_or_a_business_or_public_entity","10":"what_is_the_full_name_of_the_person_you_served","11":"what_is_the_name_of_the_business_or_public_entity","12":"who_did_you_serve_for_the_business_or_entity","13":"how_did_you_serve_the_papers","14":"when_did_you_give_them_the_papers","15":"who_did_you_leave_the_papers_with","16":"at_what_address_did_you_give_them_the_papers","17":"when_did_you_leave_the_papers_with_that_adult","18":"at_what_address_did_you_leave_the_papers","19":"what_is_the_name_of_the_adult_you_gave_the_papers_to_or_what_do_they_look_like","20":"when_and_where_did_you_mail_the_copies","21":"where_did_you_leave_the_envelope_to_be_mailed","22":"what_is_your_full_name","23":"what_is_your_phone_number","24":"what_is_your_address","25":"how_much_did_you_charge_to_serve_the_papers","26":"are_you_a_registered_process_server","27":"in_which_county_are_you_registered_as_a_process_server","28":"what_is_your_registration_number","29":"what_is_the_name_of_the_person_who_mailed_the_envelope","30":"what_is_their_address","31":"where_did_they_leave_the_envelope_to_be_mailed","32":"when_and_where_did_they_mail_it","40":"is_the_person_who_served_the_papers_18_or_older_and_not_a_plaintiff_or_defendant_in_this_case"};
 var questionNameIds = {"1":"court_name","2":"court_location","3":"proof_hearing","4":"proof_case_number","5":"proof_case_name","6":"which_papers_did_you_serve","7":"proof_exam_order_form","8":"proof_served_other_specify","9":"proof_served_kind","10":"proof_served_person_name","11":"proof_served_business_name","12":"proof_served_agent_both","13":"proof_service_kind","14":"proof_personal_when","15":"proof_substituted_adult_kind","16":"proof_personal_address","17":"proof_substituted_when","18":"proof_substituted_address","19":"proof_substituted_adult_description","20":"proof_mailed","21":"proof_mailed_how","22":"proof_server_name","23":"proof_server_phone","24":"proof_server_address","25":"proof_server_fee","26":"proof_registered","27":"proof_server_registration_county","28":"proof_server_registration_number","29":"proof_mailer_name","30":"proof_mailer_address","31":"proof_mailer_how","32":"proof_mailer_when","40":"proof_server_ok"};
 window.__FORM_LOGIC__ = {"1":{"type":"dropdown","nameId":"court_name","logic":[],"alwaysVisibleStacked":false,"options":["Alameda","Alpine","Amador","Butte","Calaveras","Colusa","Contra Costa","Del Norte","El Dorado","Fresno","Glenn","Humboldt","Imperial","Inyo","Kern","Kings","Lake","Lassen","Los Angeles","Madera","Marin","Mariposa","Mendocino","Merced","Modoc","Mono","Monterey","Napa","Nevada","Orange","Placer","Plumas","Riverside","Sacramento","San Benito","San Bernardino","San Diego","San Francisco","San Joaquin","San Luis Obispo","San Mateo","Santa Barbara","Santa Clara","Santa Cruz","Shasta","Sierra","Siskiyou","Solano","Sonoma","Stanislaus","Sutter","Tehama","Trinity","Tulare","Tuolumne","Ventura","Yolo","Yuba"]},"2":{"type":"multipleTextboxes","nameId":"court_location","logic":[{"q":"1","a":"Alameda","t":"dropdown"},{"q":"1","a":"Alpine","t":"dropdown"},{"q":"1","a":"Amador","t":"dropdown"},{"q":"1","a":"Butte","t":"dropdown"},{"q":"1","a":"Calaveras","t":"dropdown"},{"q":"1","a":"Colusa","t":"dropdown"},{"q":"1","a":"Contra Costa","t":"dropdown"},{"q":"1","a":"Del Norte","t":"dropdown"},{"q":"1","a":"El Dorado","t":"dropdown"},{"q":"1","a":"Fresno","t":"dropdown"},{"q":"1","a":"Glenn","t":"dropdown"},{"q":"1","a":"Humboldt","t":"dropdown"},{"q":"1","a":"Imperial","t":"dropdown"},{"q":"1","a":"Inyo","t":"dropdown"},{"q":"1","a":"Kern","t":"dropdown"},{"q":"1","a":"Kings","t":"dropdown"},{"q":"1","a":"Lake","t":"dropdown"},{"q":"1","a":"Lassen","t":"dropdown"},{"q":"1","a":"Los Angeles","t":"dropdown"},{"q":"1","a":"Madera","t":"dropdown"},{"q":"1","a":"Marin","t":"dropdown"},{"q":"1","a":"Mariposa","t":"dropdown"},{"q":"1","a":"Mendocino","t":"dropdown"},{"q":"1","a":"Merced","t":"dropdown"},{"q":"1","a":"Modoc","t":"dropdown"},{"q":"1","a":"Mono","t":"dropdown"},{"q":"1","a":"Monterey","t":"dropdown"},{"q":"1","a":"Napa","t":"dropdown"},{"q":"1","a":"Nevada","t":"dropdown"},{"q":"1","a":"Orange","t":"dropdown"},{"q":"1","a":"Placer","t":"dropdown"},{"q":"1","a":"Plumas","t":"dropdown"},{"q":"1","a":"Riverside","t":"dropdown"},{"q":"1","a":"Sacramento","t":"dropdown"},{"q":"1","a":"San Benito","t":"dropdown"},{"q":"1","a":"San Bernardino","t":"dropdown"},{"q":"1","a":"San Diego","t":"dropdown"},{"q":"1","a":"San Francisco","t":"dropdown"},{"q":"1","a":"San Joaquin","t":"dropdown"},{"q":"1","a":"San Luis Obispo","t":"dropdown"},{"q":"1","a":"San Mateo","t":"dropdown"},{"q":"1","a":"Santa Barbara","t":"dropdown"},{"q":"1","a":"Santa Clara","t":"dropdown"},{"q":"1","a":"Santa Cruz","t":"dropdown"},{"q":"1","a":"Shasta","t":"dropdown"},{"q":"1","a":"Sierra","t":"dropdown"},{"q":"1","a":"Siskiyou","t":"dropdown"},{"q":"1","a":"Solano","t":"dropdown"},{"q":"1","a":"Sonoma","t":"dropdown"},{"q":"1","a":"Stanislaus","t":"dropdown"},{"q":"1","a":"Sutter","t":"dropdown"},{"q":"1","a":"Tehama","t":"dropdown"},{"q":"1","a":"Trinity","t":"dropdown"},{"q":"1","a":"Tulare","t":"dropdown"},{"q":"1","a":"Tuolumne","t":"dropdown"},{"q":"1","a":"Ventura","t":"dropdown"},{"q":"1","a":"Yolo","t":"dropdown"},{"q":"1","a":"Yuba","t":"dropdown"}],"alwaysVisibleStacked":false,"options":[]},"3":{"type":"multipleTextboxes","nameId":"proof_hearing","logic":[{"q":"2","a":"Any Text","t":"multipleTextboxes"}],"alwaysVisibleStacked":false,"options":[]},"4":{"type":"text","nameId":"proof_case_number","logic":[{"q":"2","a":"Any Text","t":"multipleTextboxes"}],"alwaysVisibleStacked":false,"options":[]},"5":{"type":"text","nameId":"proof_case_name","logic":[{"q":"4","a":"Any Text","t":"text"}],"alwaysVisibleStacked":false,"options":[]},"6":{"type":"checkbox","nameId":"which_papers_did_you_serve","logic":[{"q":"5","a":"Any Text","t":"text"}],"alwaysVisibleStacked":false,"options":["SC-100, Plaintiff's Claim and ORDER to Go to Small Claims Court","SC-120, Defendant's Claim and ORDER to Go to Small Claims Court","An order for examination (to appear in court about assets)","Other papers"]},"7":{"type":"dropdown","nameId":"proof_exam_order_form","logic":[{"q":"6","a":"An order for examination (to appear in court about assets)","t":"checkbox"}],"alwaysVisibleStacked":false,"options":["SC-134, Application and Order to Produce Statement of Assets and to Appear for Examination","AT-138/EJ-125, Application and Order for Appearance and Examination"]},"8":{"type":"bigParagraph","nameId":"proof_served_other_specify","logic":[{"q":"6","a":"Other papers","t":"checkbox"}],"alwaysVisibleStacked":false,"options":[]},"9":{"type":"dropdown","nameId":"proof_served_kind","logic":[{"q":"6","a":"SC-100, Plaintiff's Claim and ORDER to Go to Small Claims Court","t":"checkbox"},{"q":"6","a":"SC-120, Defendant's Claim and ORDER to Go to Small Claims Court","t":"checkbox"},{"q":"7","a":"SC-134, Application and Order to Produce Statement of Assets and to Appear for Examination","t":"dropdown"},{"q":"7","a":"AT-138/EJ-125, Application and Order for Appearance and Examination","t":"dropdown"},{"q":"8","a":"Any Text","t":"bigParagraph"}],"alwaysVisibleStacked":false,"options":["A person","A business or public entity"]},"10":{"type":"text","nameId":"proof_served_person_name","logic":[{"q":"9","a":"A person","t":"dropdown"}],"alwaysVisibleStacked":false,"options":[]},"11":{"type":"text","nameId":"proof_served_business_name","logic":[{"q":"9","a":"A business or public entity","t":"dropdown"}],"alwaysVisibleStacked":false,"options":[]},"12":{"type":"multipleTextboxes","nameId":"proof_served_agent_both","logic":[{"q":"11","a":"Any Text","t":"text"}],"alwaysVisibleStacked":false,"options":[]},"13":{"type":"dropdown","nameId":"proof_service_kind","logic":[{"q":"10","a":"Any Text","t":"text"},{"q":"11","a":"Any Text","t":"text"}],"alwaysVisibleStacked":false,"options":["I gave them to the person I was serving myself (personal service)","I left them with another adult and mailed copies (substituted service)"]},"14":{"type":"multipleTextboxes","nameId":"proof_personal_when","logic":[{"q":"13","a":"I gave them to the person I was serving myself (personal service)","t":"dropdown"}],"alwaysVisibleStacked":false,"options":[]},"15":{"type":"dropdown","nameId":"proof_substituted_adult_kind","logic":[{"q":"13","a":"I left them with another adult and mailed copies (substituted service)","t":"dropdown"}],"alwaysVisibleStacked":false,"options":["A competent adult (at least 18) at the home of, and living with, the person I was serving","An adult who seemed to be in charge where the person I was serving usually works","An adult who seemed to be in charge where the person I was serving usually gets mail (not a U.S. Post Office box), because there is no known physical address for them"]},"16":{"type":"multipleTextboxes","nameId":"proof_personal_address","logic":[{"q":"13","a":"I gave them to the person I was serving myself (personal service)","t":"dropdown"}],"alwaysVisibleStacked":false,"options":[]},"17":{"type":"multipleTextboxes","nameId":"proof_substituted_when","logic":[{"q":"15","a":"A competent adult (at least 18) at the home of, and living with, the person I was serving","t":"dropdown"},{"q":"15","a":"An adult who seemed to be in charge where the person I was serving usually works","t":"dropdown"},{"q":"15","a":"An adult who seemed to be in charge where the person I was serving usually gets mail (not a U.S. Post Office box), because there is no known physical address for them","t":"dropdown"}],"alwaysVisibleStacked":false,"options":[]},"18":{"type":"multipleTextboxes","nameId":"proof_substituted_address","logic":[{"q":"15","a":"A competent adult (at least 18) at the home of, and living with, the person I was serving","t":"dropdown"},{"q":"15","a":"An adult who seemed to be in charge where the person I was serving usually works","t":"dropdown"},{"q":"15","a":"An adult who seemed to be in charge where the person I was serving usually gets mail (not a U.S. Post Office box), because there is no known physical address for them","t":"dropdown"}],"alwaysVisibleStacked":false,"options":[]},"19":{"type":"bigParagraph","nameId":"proof_substituted_adult_description","logic":[{"q":"15","a":"A competent adult (at least 18) at the home of, and living with, the person I was serving","t":"dropdown"},{"q":"15","a":"An adult who seemed to be in charge where the person I was serving usually works","t":"dropdown"},{"q":"15","a":"An adult who seemed to be in charge where the person I was serving usually gets mail (not a U.S. Post Office box), because there is no known physical address for them","t":"dropdown"}],"alwaysVisibleStacked":false,"options":[]},"20":{"type":"multipleTextboxes","nameId":"proof_mailed","logic":[{"q":"19","a":"Any Text","t":"bigParagraph"}],"alwaysVisibleStacked":false,"options":[]},"21":{"type":"dropdown","nameId":"proof_mailed_how","logic":[{"q":"19","a":"Any Text","t":"bigParagraph"}],"alwaysVisibleStacked":false,"options":["At a U.S. Postal Service mail drop","At an office or business mail drop where I know the mail is picked up every day and deposited with the U.S. Postal Service","With someone else I asked to mail the documents"]},"22":{"type":"text","nameId":"proof_server_name","logic":[{"q":"40","a":"Yes","t":"dropdown"}],"alwaysVisibleStacked":false,"options":[]},"23":{"type":"phone","nameId":"proof_server_phone","logic":[{"q":"22","a":"Any Text","t":"text"}],"alwaysVisibleStacked":false,"options":[]},"24":{"type":"multipleTextboxes","nameId":"proof_server_address","logic":[{"q":"23","a":"Any Text","t":"phone"}],"alwaysVisibleStacked":false,"options":[]},"25":{"type":"money","nameId":"proof_server_fee","logic":[{"q":"23","a":"Any Text","t":"phone"}],"alwaysVisibleStacked":false,"options":[]},"26":{"type":"dropdown","nameId":"proof_registered","logic":[{"q":"23","a":"Any Text","t":"phone"}],"alwaysVisibleStacked":false,"options":["Yes","No"]},"27":{"type":"text","nameId":"proof_server_registration_county","logic":[{"q":"26","a":"Yes","t":"dropdown"}],"alwaysVisibleStacked":false,"options":[]},"28":{"type":"text","nameId":"proof_server_registration_number","logic":[{"q":"27","a":"Any Text","t":"text"}],"alwaysVisibleStacked":false,"options":[]},"29":{"type":"text","nameId":"proof_mailer_name","logic":[],"alwaysVisibleStacked":false,"options":[]},"30":{"type":"text","nameId":"proof_mailer_address","logic":[{"q":"29","a":"Any Text","t":"text"}],"alwaysVisibleStacked":false,"options":[]},"31":{"type":"dropdown","nameId":"proof_mailer_how","logic":[{"q":"30","a":"Any Text","t":"text"}],"alwaysVisibleStacked":false,"options":["At a U.S. Postal Service mail drop","At an office or business mail drop where they know the mail is picked up every day and deposited with the U.S. Postal Service"]},"32":{"type":"multipleTextboxes","nameId":"proof_mailer_when","logic":[{"q":"31","a":"At a U.S. Postal Service mail drop","t":"dropdown"},{"q":"31","a":"At an office or business mail drop where they know the mail is picked up every day and deposited with the U.S. Postal Service","t":"dropdown"}],"alwaysVisibleStacked":false,"options":[]},"40":{"type":"dropdown","nameId":"proof_server_ok","logic":[{"q":"13","a":"I gave them to the person I was serving myself (personal service)","t":"dropdown"},{"q":"21","a":"At a U.S. Postal Service mail drop","t":"dropdown"},{"q":"21","a":"At an office or business mail drop where I know the mail is picked up every day and deposited with the U.S. Postal Service","t":"dropdown"},{"q":"21","a":"With someone else I asked to mail the documents","t":"dropdown"}],"alwaysVisibleStacked":false,"options":["Yes","No"]}};
-window.__BAKED_FILLS__ = {"maximum":{"values":{"court_name":"Yuba","court_name_yuba":true,"court_name_dropdown":"Yuba","court_street":"court_street","court_city":"court_city","court_state":"California","court_state_california":true,"court_state_hidden":"California","court_state_short":"CA","court_zip_code":"90210","proof_hearing_date":"2024-06-15","proof_hearing_time":"~g_time[end]","proof_hearing_department":"~rtment","proof_case_number":"proof_case_number Maria Elena[end]","proof_case_name":"proof_case_name Maria Elena Rodriguez-Va[end]","proof_documents_sc_100_plaintiff_s_claim_and_order_to_go_to_small_claims_court":true,"proof_documents_sc_120_defendant_s_claim_and_order_to_go_to_small_claims_court":true,"proof_documents_an_order_for_examination_to_appear_in_court_about_assets":true,"proof_documents_other_papers":true,"proof_exam_order_form":"AT-138/EJ-125, Application and Order for Appearance and Examination","proof_exam_order_form_dropdown":"AT-138/EJ-125, Application and Order for Appearance and Examination","proof_served_other_specify":"Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angele[end]","proof_served_kind":"A business or public entity","proof_served_kind_dropdown":"A business or public entity","proof_served_business_name":"proof_served_business_name Maria Elenax[end]","proof_served_agent_name":"Test User","proof_served_agent_job_title":"Test Value","proof_service_kind":"I gave them to the person I was serving myself (personal service)","proof_service_kind_dropdown":"I gave them to the person I was serving myself (personal service)","proof_personal_date":"2024-06-15","proof_personal_time":"~l_time","proof_personal_ampm":"p.m.","proof_personal_ampm_p_m":true,"proof_personal_street":"proof_personal_street Maria Elena Rodriguez-Vasquez 1847 North W[end]","proof_personal_city":"proof_personal_city Maria Elena Rodriguez[end]","proof_personal_state":"Wyoming","proof_personal_state_wyoming":true,"proof_personal_state_hidden":"Wyoming","proof_personal_state_short":"WY","proof_personal_zip":"90210","proof_server_ok":"Yes","proof_server_ok_dropdown":"Yes","proof_server_name":"proof_server_name Maria Elena Rodriguez-Vasquez 1847 N[end]","proof_server_phone":"(555) 555-5555","proof_server_street":"proof_server_street Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue L[end]","proof_server_city":"proof_server_city Maria Elena Rodriguez-Vasquez[end]","proof_server_state":"Wyoming","proof_server_state_wyoming":true,"proof_server_state_hidden":"Wyoming","proof_server_state_short":"WY","proof_server_zip":"90210","proof_server_fee":"100","proof_registered":"Yes","proof_registered_dropdown":"Yes","proof_server_registration_county":"~rver_registration_county[end]","proof_server_registration_number":"~egistration_number[end]","proof_of_service_small_claims__default_checkbox":true,"__projectId":"p_sc104_proof_of_service","court_state_zip":"CA 90210","court_street_address":"court_street, court_city, CA 90210","user_county":"Los Angeles County","proof_personal_county":"Los Angeles County","proof_server_county":"Los Angeles County","court_name_and_street_address":"Yuba, court_street, court_city, CA 90210","proof_served_agent":"Test User, Test Value","proof_signature_name":"proof_server_name Maria Elena Rodriguez-Vasquez 1847 N[end]","proof_served_sc100":true,"proof_served_sc120":true,"proof_served_exam_order":true,"proof_served_other":true,"proof_served_at138":true,"proof_served_kind_business":true,"proof_personal_service":true,"proof_registered_yes":true,"proof_server_ok_yes":true,"user_firstname":"user_firstname","user_lastname":"user_lastname","user_email":"test@example.com","user_phone":"(555) 555-5555","user_street":"user_street","user_city":"user_city","user_state":"Test Value","user_zip":"90210"},"shown":["question-container-1","question-container-2","question-container-3","question-container-4","question-container-5","question-container-6","question-container-7","question-container-8","question-container-9","question-container-11","question-container-12","question-container-13","question-container-14","question-container-16","question-container-40","question-container-22","question-container-23","question-container-24","question-container-25","question-container-26","question-container-27","question-container-28","question-container-29"],"markers":true,"logic":"11453:10h0e7t"},"minimum":{"values":{"court_name":"Del Norte","court_name_del_norte":true,"court_name_dropdown":"Del Norte","court_street":"court_street","court_city":"court_city","court_state":"California","court_state_california":true,"court_state_hidden":"California","court_state_short":"CA","court_zip_code":"90210","proof_hearing_date":"2024-06-15","proof_hearing_time":"proof_hearing_time","proof_hearing_department":"proof_hearing_department","proof_case_number":"proof_case_number","proof_case_name":"proof_case_name","proof_documents_sc_100_plaintiff_s_claim_and_order_to_go_to_small_claims_court":true,"proof_served_kind":"A business or public entity","proof_served_kind_dropdown":"A business or public entity","proof_served_business_name":"proof_served_business_name","proof_served_agent_name":"Test User","proof_served_agent_job_title":"Test Value","proof_service_kind":"I left them with another adult and mailed copies (substituted service)","proof_service_kind_dropdown":"I left them with another adult and mailed copies (substituted service)","proof_substituted_adult_kind":"An adult who seemed to be in charge where the person I was serving usually gets mail (not a U.S. Post Office box), because there is no known physical address for them","proof_substituted_adult_kind_dropdown":"An adult who seemed to be in charge where the person I was serving usually gets mail (not a U.S. Post Office box), because there is no known physical address for them","proof_substituted_date":"2024-06-15","proof_substituted_time":"proof_substituted_time","proof_substituted_ampm":"a.m.","proof_substituted_ampm_a_m":true,"proof_substituted_street":"proof_substituted_street","proof_substituted_city":"proof_substituted_city","proof_substituted_state":"Illinois","proof_substituted_state_illinois":true,"proof_substituted_state_hidden":"Illinois","proof_substituted_state_short":"IL","proof_substituted_zip":"90210","proof_substituted_adult_description":"proof_substituted_adult_description","proof_mailed_date":"2024-06-15","proof_mailed_from_city":"proof_mailed_from_city","proof_mailed_from_state":"Illinois","proof_mailed_from_state_illinois":true,"proof_mailed_from_state_hidden":"Illinois","proof_mailed_from_state_short":"IL","proof_mailed_how":"At an office or business mail drop where I know the mail is picked up every day and deposited with the U.S. Postal Service","proof_mailed_how_dropdown":"At an office or business mail drop where I know the mail is picked up every day and deposited with the U.S. Postal Service","proof_server_ok":"Yes","proof_server_ok_dropdown":"Yes","proof_server_name":"proof_server_name","proof_server_phone":"(555) 555-5555","proof_server_street":"proof_server_street","proof_server_city":"proof_server_city","proof_server_state":"Illinois","proof_server_state_illinois":true,"proof_server_state_hidden":"Illinois","proof_server_state_short":"IL","proof_server_zip":"90210","proof_server_fee":"100","proof_registered":"No","proof_registered_dropdown":"No","__projectId":"p_sc104_proof_of_service","court_state_zip":"CA 90210","court_street_address":"court_street, court_city, CA 90210","proof_mailed_business_street":"proof_substituted_street","proof_mailed_business_city":"proof_substituted_city","proof_mailed_business_state":"IL","proof_mailed_business_zip":"90210","user_county":"Los Angeles County","proof_substituted_county":"Los Angeles County","proof_server_county":"Los Angeles County","court_name_and_street_address":"Del Norte, court_street, court_city, CA 90210","proof_served_agent":"Test User, Test Value","proof_mailed_from":"proof_mailed_from_city, IL","proof_signature_name":"proof_server_name","proof_served_sc100":true,"proof_served_kind_business":true,"proof_substituted_service":true,"proof_substituted_mail":true,"proof_mailed_office_drop":true,"proof_registered_no":true,"proof_server_ok_yes":true,"user_firstname":"user_firstname","user_lastname":"user_lastname","user_email":"test@example.com","user_phone":"(555) 555-5555","user_street":"user_street","user_city":"user_city","user_state":"Test Value","user_zip":"90210"},"shown":["question-container-1","question-container-2","question-container-3","question-container-4","question-container-5","question-container-6","question-container-9","question-container-11","question-container-12","question-container-13","question-container-15","question-container-17","question-container-18","question-container-19","question-container-20","question-container-21","question-container-40","question-container-22","question-container-23","question-container-24","question-container-25","question-container-26","question-container-29"],"markers":true,"logic":"11453:10h0e7t"},"bakedAt":"2026-12-11T01:35:34.652Z"};
+window.__FW_ASKED_ONLY_WHEN__ = {};
+window.fwAskedOnlyWhenOpen = function (qid) { var held = window.__FW_ASKED_ONLY_WHEN_HELD__; if (held && Object.prototype.hasOwnProperty.call(held, String(qid))) return !!held[String(qid)]; var box = (window.__FW_ASKED_ONLY_WHEN__ || {})[String(qid)]; if (!box) return true; var el = document.getElementById(box); if (!el) return false; if (el.type === 'checkbox' || el.type === 'radio') return !!el.checked; return String(el.value || '').trim() !== ''; };
+window.__BAKED_FILLS__ = {"maximum":{"values":{"court_name":"Yuba","court_name_yuba":true,"court_name_dropdown":"Yuba","court_street":"court_street","court_city":"court_city","court_state":"California","court_state_california":true,"court_state_hidden":"California","court_state_short":"CA","court_zip_code":"90210","proof_hearing_date":"2024-06-15","proof_hearing_time":"~g_time[end]","proof_hearing_department":"~rtment","proof_case_number":"proof_case_number Maria Elena[end]","proof_case_name":"proof_case_name Maria Elena Rodriguez-Va[end]","proof_documents_sc_100_plaintiff_s_claim_and_order_to_go_to_small_claims_court":true,"proof_documents_sc_120_defendant_s_claim_and_order_to_go_to_small_claims_court":true,"proof_documents_an_order_for_examination_to_appear_in_court_about_assets":true,"proof_documents_other_papers":true,"proof_exam_order_form":"AT-138/EJ-125, Application and Order for Appearance and Examination","proof_exam_order_form_dropdown":"AT-138/EJ-125, Application and Order for Appearance and Examination","proof_served_other_specify":"Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angele[end]","proof_served_kind":"A business or public entity","proof_served_kind_dropdown":"A business or public entity","proof_served_business_name":"proof_served_business_name Maria Elenax[end]","proof_served_agent_name":"Test User","proof_served_agent_job_title":"Test Value","proof_service_kind":"I gave them to the person I was serving myself (personal service)","proof_service_kind_dropdown":"I gave them to the person I was serving myself (personal service)","proof_personal_date":"2024-06-15","proof_personal_time":"~l_time","proof_personal_ampm":"p.m.","proof_personal_ampm_p_m":true,"proof_personal_street":"proof_personal_street Maria Elena Rodriguez-Vasquez 1847 North W[end]","proof_personal_city":"proof_personal_city Maria Elena Rodriguez[end]","proof_personal_state":"Wyoming","proof_personal_state_wyoming":true,"proof_personal_state_hidden":"Wyoming","proof_personal_state_short":"WY","proof_personal_zip":"90210","proof_server_ok":"Yes","proof_server_ok_dropdown":"Yes","proof_server_name":"proof_server_name Maria Elena Rodriguez-Vasquez 1847 N[end]","proof_server_phone":"(555) 555-5555","proof_server_street":"proof_server_street Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue L[end]","proof_server_city":"proof_server_city Maria Elena Rodriguez-Vasquez[end]","proof_server_state":"Wyoming","proof_server_state_wyoming":true,"proof_server_state_hidden":"Wyoming","proof_server_state_short":"WY","proof_server_zip":"90210","proof_server_fee":"100","proof_registered":"Yes","proof_registered_dropdown":"Yes","proof_server_registration_county":"~rver_registration_county[end]","proof_server_registration_number":"~egistration_number[end]","proof_of_service_small_claims__default_checkbox":true,"__projectId":"p_sc104_proof_of_service","court_state_zip":"CA 90210","court_street_address":"court_street, court_city, CA 90210","user_county":"Los Angeles County","proof_personal_county":"Los Angeles County","proof_server_county":"Los Angeles County","court_name_and_street_address":"Yuba, court_street, court_city, CA 90210","proof_served_agent":"Test User, Test Value","proof_signature_name":"proof_server_name Maria Elena Rodriguez-Vasquez 1847 N[end]","proof_served_sc100":true,"proof_served_sc120":true,"proof_served_exam_order":true,"proof_served_other":true,"proof_served_at138":true,"proof_served_kind_business":true,"proof_personal_service":true,"proof_registered_yes":true,"proof_server_ok_yes":true,"user_firstname":"user_firstname","user_lastname":"user_lastname","user_email":"test@example.com","user_phone":"(555) 555-5555","user_street":"user_street","user_city":"user_city","user_state":"Test Value","user_zip":"90210"},"shown":["question-container-1","question-container-2","question-container-3","question-container-4","question-container-5","question-container-6","question-container-7","question-container-8","question-container-9","question-container-11","question-container-12","question-container-13","question-container-14","question-container-16","question-container-40","question-container-22","question-container-23","question-container-24","question-container-25","question-container-26","question-container-27","question-container-28","question-container-29"],"markers":true,"logic":"11453:10h0e7t"},"minimum":{"values":{"court_name":"Del Norte","court_name_del_norte":true,"court_name_dropdown":"Del Norte","court_street":"court_street","court_city":"court_city","court_state":"California","court_state_california":true,"court_state_hidden":"California","court_state_short":"CA","court_zip_code":"90210","proof_hearing_date":"2024-06-15","proof_hearing_time":"proof_hearing_time","proof_hearing_department":"proof_hearing_department","proof_case_number":"proof_case_number","proof_case_name":"proof_case_name","proof_documents_sc_100_plaintiff_s_claim_and_order_to_go_to_small_claims_court":true,"proof_served_kind":"A business or public entity","proof_served_kind_dropdown":"A business or public entity","proof_served_business_name":"proof_served_business_name","proof_served_agent_name":"Test User","proof_served_agent_job_title":"Test Value","proof_service_kind":"I left them with another adult and mailed copies (substituted service)","proof_service_kind_dropdown":"I left them with another adult and mailed copies (substituted service)","proof_substituted_adult_kind":"An adult who seemed to be in charge where the person I was serving usually gets mail (not a U.S. Post Office box), because there is no known physical address for them","proof_substituted_adult_kind_dropdown":"An adult who seemed to be in charge where the person I was serving usually gets mail (not a U.S. Post Office box), because there is no known physical address for them","proof_substituted_date":"2024-06-15","proof_substituted_time":"proof_substituted_time","proof_substituted_ampm":"a.m.","proof_substituted_ampm_a_m":true,"proof_substituted_street":"proof_substituted_street","proof_substituted_city":"proof_substituted_city","proof_substituted_state":"Illinois","proof_substituted_state_illinois":true,"proof_substituted_state_hidden":"Illinois","proof_substituted_state_short":"IL","proof_substituted_zip":"90210","proof_substituted_adult_description":"proof_substituted_adult_description","proof_mailed_date":"2024-06-15","proof_mailed_from_city":"proof_mailed_from_city","proof_mailed_from_state":"Illinois","proof_mailed_from_state_illinois":true,"proof_mailed_from_state_hidden":"Illinois","proof_mailed_from_state_short":"IL","proof_mailed_how":"At an office or business mail drop where I know the mail is picked up every day and deposited with the U.S. Postal Service","proof_mailed_how_dropdown":"At an office or business mail drop where I know the mail is picked up every day and deposited with the U.S. Postal Service","proof_server_ok":"Yes","proof_server_ok_dropdown":"Yes","proof_server_name":"proof_server_name","proof_server_phone":"(555) 555-5555","proof_server_street":"proof_server_street","proof_server_city":"proof_server_city","proof_server_state":"Illinois","proof_server_state_illinois":true,"proof_server_state_hidden":"Illinois","proof_server_state_short":"IL","proof_server_zip":"90210","proof_server_fee":"100","proof_registered":"No","proof_registered_dropdown":"No","__projectId":"p_sc104_proof_of_service","court_state_zip":"CA 90210","court_street_address":"court_street, court_city, CA 90210","proof_mailed_business_street":"proof_substituted_street","proof_mailed_business_city":"proof_substituted_city","proof_mailed_business_state":"IL","proof_mailed_business_zip":"90210","user_county":"Los Angeles County","proof_substituted_county":"Los Angeles County","proof_server_county":"Los Angeles County","court_name_and_street_address":"Del Norte, court_street, court_city, CA 90210","proof_served_agent":"Test User, Test Value","proof_mailed_from":"proof_mailed_from_city, IL","proof_signature_name":"proof_server_name","proof_served_sc100":true,"proof_served_kind_business":true,"proof_substituted_service":true,"proof_substituted_mail":true,"proof_mailed_office_drop":true,"proof_registered_no":true,"proof_server_ok_yes":true,"user_firstname":"user_firstname","user_lastname":"user_lastname","user_email":"test@example.com","user_phone":"(555) 555-5555","user_street":"user_street","user_city":"user_city","user_state":"Test Value","user_zip":"90210"},"shown":["question-container-1","question-container-2","question-container-3","question-container-4","question-container-5","question-container-6","question-container-9","question-container-11","question-container-12","question-container-13","question-container-15","question-container-17","question-container-18","question-container-19","question-container-20","question-container-21","question-container-40","question-container-22","question-container-23","question-container-24","question-container-25","question-container-26","question-container-29"],"markers":true,"logic":"11453:10h0e7t"},"bakedAt":"2026-12-14T05:59:01.063Z"};
 var linkedCheckboxes = [];
 var inverseCheckboxes = [];
 var checkboxRequiredMap = {"6":true};
@@ -5336,7 +5366,7 @@ window.pdfPreviewQuestions = [];
             ];
             const defaultOption = document.createElement('option');
             defaultOption.value = '';
-            defaultOption.textContent = 'Select State';
+            defaultOption.textContent = 'Select a state (or country)';
             input.appendChild(defaultOption);
             states.forEach(state => {
               const option = document.createElement('option');
@@ -5344,6 +5374,18 @@ window.pdfPreviewQuestions = [];
               option.textContent = state;
               input.appendChild(option);
             });
+            // A home outside the U.S. (December 13, 2026): FL-105/GC-120 lists every place a child lived for five
+            // years, and a child who lived in another country (most special immigrant juvenile cases) could not be
+            // entered. The countries follow the states; the papers print the country's name.
+            const abroad = document.createElement('optgroup');
+            abroad.label = 'Countries outside the U.S.';
+            ['Afghanistan','Albania','Algeria','Andorra','Angola','Antigua and Barbuda','Argentina','Armenia','Australia','Austria','Azerbaijan','Bahamas','Bahrain','Bangladesh','Barbados','Belarus','Belgium','Belize','Benin','Bhutan','Bolivia','Bosnia and Herzegovina','Botswana','Brazil','Brunei','Bulgaria','Burkina Faso','Burundi','Cabo Verde','Cambodia','Cameroon','Canada','Central African Republic','Chad','Chile','China','Colombia','Comoros','Congo','Costa Rica','Croatia','Cuba','Cyprus','Czechia','Democratic Republic of the Congo','Denmark','Djibouti','Dominica','Dominican Republic','Ecuador','Egypt','El Salvador','Equatorial Guinea','Eritrea','Estonia','Eswatini','Ethiopia','Fiji','Finland','France','Gabon','Gambia','Georgia (country)','Germany','Ghana','Greece','Grenada','Guatemala','Guinea','Guinea-Bissau','Guyana','Haiti','Honduras','Hong Kong','Hungary','Iceland','India','Indonesia','Iran','Iraq','Ireland','Israel','Italy','Ivory Coast','Jamaica','Japan','Jordan','Kazakhstan','Kenya','Kiribati','Kosovo','Kuwait','Kyrgyzstan','Laos','Latvia','Lebanon','Lesotho','Liberia','Libya','Liechtenstein','Lithuania','Luxembourg','Madagascar','Malawi','Malaysia','Maldives','Mali','Malta','Marshall Islands','Mauritania','Mauritius','Mexico','Micronesia','Moldova','Monaco','Mongolia','Montenegro','Morocco','Mozambique','Myanmar','Namibia','Nauru','Nepal','Netherlands','New Zealand','Nicaragua','Niger','Nigeria','North Korea','North Macedonia','Norway','Oman','Pakistan','Palau','Palestine','Panama','Papua New Guinea','Paraguay','Peru','Philippines','Poland','Portugal','Qatar','Romania','Russia','Rwanda','Saint Kitts and Nevis','Saint Lucia','Saint Vincent and the Grenadines','Samoa','San Marino','Sao Tome and Principe','Saudi Arabia','Senegal','Serbia','Seychelles','Sierra Leone','Singapore','Slovakia','Slovenia','Solomon Islands','Somalia','South Africa','South Korea','South Sudan','Spain','Sri Lanka','Sudan','Suriname','Sweden','Switzerland','Syria','Taiwan','Tajikistan','Tanzania','Thailand','Timor-Leste','Togo','Tonga','Trinidad and Tobago','Tunisia','Turkey','Turkmenistan','Tuvalu','Uganda','Ukraine','United Arab Emirates','United Kingdom','Uruguay','Uzbekistan','Vanuatu','Vatican City','Venezuela','Vietnam','Yemen','Zambia','Zimbabwe'].forEach(country => {
+              const option = document.createElement('option');
+              option.value = country;
+              option.textContent = country;
+              abroad.appendChild(option);
+            });
+            input.appendChild(abroad);
 
             // CRITICAL FIX: Use inline onchange attribute instead of addEventListener
             // addEventListener does NOT persist when DOM is serialized to HTML via outerHTML
@@ -5610,10 +5652,16 @@ function isFieldPartOfTriggerSequence(fieldName, fieldId) {
       'South Carolina','South Dakota','Tennessee','Texas','Utah','Vermont','Virginia',
       'Washington','West Virginia','Wisconsin','Wyoming'
     ];
-    let options = '<option value="">Select State</option>';
+    let options = '<option value="">Select a state (or country)</option>';
     states.forEach(state => {
       options += '<option value="' + state + '">' + state + '</option>';
     });
+    // A home outside the U.S. (December 13, 2026): the countries follow the states; the papers print the name.
+    options += '<optgroup label="Countries outside the U.S.">';
+    ['Afghanistan','Albania','Algeria','Andorra','Angola','Antigua and Barbuda','Argentina','Armenia','Australia','Austria','Azerbaijan','Bahamas','Bahrain','Bangladesh','Barbados','Belarus','Belgium','Belize','Benin','Bhutan','Bolivia','Bosnia and Herzegovina','Botswana','Brazil','Brunei','Bulgaria','Burkina Faso','Burundi','Cabo Verde','Cambodia','Cameroon','Canada','Central African Republic','Chad','Chile','China','Colombia','Comoros','Congo','Costa Rica','Croatia','Cuba','Cyprus','Czechia','Democratic Republic of the Congo','Denmark','Djibouti','Dominica','Dominican Republic','Ecuador','Egypt','El Salvador','Equatorial Guinea','Eritrea','Estonia','Eswatini','Ethiopia','Fiji','Finland','France','Gabon','Gambia','Georgia (country)','Germany','Ghana','Greece','Grenada','Guatemala','Guinea','Guinea-Bissau','Guyana','Haiti','Honduras','Hong Kong','Hungary','Iceland','India','Indonesia','Iran','Iraq','Ireland','Israel','Italy','Ivory Coast','Jamaica','Japan','Jordan','Kazakhstan','Kenya','Kiribati','Kosovo','Kuwait','Kyrgyzstan','Laos','Latvia','Lebanon','Lesotho','Liberia','Libya','Liechtenstein','Lithuania','Luxembourg','Madagascar','Malawi','Malaysia','Maldives','Mali','Malta','Marshall Islands','Mauritania','Mauritius','Mexico','Micronesia','Moldova','Monaco','Mongolia','Montenegro','Morocco','Mozambique','Myanmar','Namibia','Nauru','Nepal','Netherlands','New Zealand','Nicaragua','Niger','Nigeria','North Korea','North Macedonia','Norway','Oman','Pakistan','Palau','Palestine','Panama','Papua New Guinea','Paraguay','Peru','Philippines','Poland','Portugal','Qatar','Romania','Russia','Rwanda','Saint Kitts and Nevis','Saint Lucia','Saint Vincent and the Grenadines','Samoa','San Marino','Sao Tome and Principe','Saudi Arabia','Senegal','Serbia','Seychelles','Sierra Leone','Singapore','Slovakia','Slovenia','Solomon Islands','Somalia','South Africa','South Korea','South Sudan','Spain','Sri Lanka','Sudan','Suriname','Sweden','Switzerland','Syria','Taiwan','Tajikistan','Tanzania','Thailand','Timor-Leste','Togo','Tonga','Trinidad and Tobago','Tunisia','Turkey','Turkmenistan','Tuvalu','Uganda','Ukraine','United Arab Emirates','United Kingdom','Uruguay','Uzbekistan','Vanuatu','Vatican City','Venezuela','Vietnam','Yemen','Zambia','Zimbabwe'].forEach(country => {
+      options += '<option value="' + country + '">' + country + '</option>';
+    });
+    options += '</optgroup>';
     // Hidden full-state input id (always different from the <select> id)
     const hiddenFullId = id + '_hidden';
     // Hidden short-state input id:
@@ -5679,7 +5727,7 @@ function isFieldPartOfTriggerSequence(fieldName, fieldId) {
       'Tennessee': 'TN','Texas': 'TX','Utah': 'UT','Vermont': 'VT','Virginia': 'VA','Washington': 'WA',
       'West Virginia': 'WV','Wisconsin': 'WI','Wyoming': 'WY'
     };
-    const short = map[full] || '';
+    const short = map[full] || full;   // a country is written out (December 13, 2026)
 
     fullField.value  = full;
     shortField.value = short;
@@ -7290,6 +7338,7 @@ var hiddenTextCalculations = [];
       if(val2Lower===cPrevAns){ anyMatch=true; } else { } } else { }
     } else { var boxQ=document.getElementById('question-container-' + cPrevQNum); if(boxQ && !boxQ.classList.contains('hidden')){ var boxes=boxQ.querySelectorAll('input, select, textarea'); for(var bi=0; bi<boxes.length; bi++){ var bx=boxes[bi]; if(bx.type==='hidden' || bx.disabled) continue; var bv=(bx.type==='checkbox' || bx.type==='radio') ? (bx.checked ? String(bx.value || '') : '') : String(bx.value || '').trim(); if(bv==='' || bv.toLowerCase()==='select an option') continue; if(bv.toLowerCase()===cPrevAns){ anyMatch=true; break; } } } }
   })();
+ if(anyMatch && typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen("2")){ anyMatch=false; }
  if(anyMatch){ thisQ.classList.remove("hidden"); } else { 
    if(!(window.__fwSettling && thisQ.classList.contains('hidden'))){
    if(typeof fwQuestionRuledOut !== 'function' || fwQuestionRuledOut("2")){
@@ -7667,6 +7716,7 @@ var hiddenTextCalculations = [];
       if(val2Lower !== ""){ anyMatch=true; } else { } }
     } else { var boxQ=document.getElementById('question-container-' + cPrevQNum); if(boxQ && !boxQ.classList.contains('hidden')){ var boxes=boxQ.querySelectorAll('input, select, textarea'); for(var bi=0; bi<boxes.length; bi++){ var bx=boxes[bi]; if(bx.type==='hidden' || bx.disabled) continue; var bv=(bx.type==='checkbox' || bx.type==='radio') ? (bx.checked ? String(bx.value || '') : '') : String(bx.value || '').trim(); if(bv==='' || bv.toLowerCase()==='select an option') continue; anyMatch=true; break; } } }
   })();
+ if(anyMatch && typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen("3")){ anyMatch=false; }
  if(anyMatch){ thisQ.classList.remove("hidden"); } else { 
    if(!(window.__fwSettling && thisQ.classList.contains('hidden'))){
    if(typeof fwQuestionRuledOut !== 'function' || fwQuestionRuledOut("3")){
@@ -7759,6 +7809,7 @@ var hiddenTextCalculations = [];
       if(val2Lower !== ""){ anyMatch=true; } else { } }
     } else { var boxQ=document.getElementById('question-container-' + cPrevQNum); if(boxQ && !boxQ.classList.contains('hidden')){ var boxes=boxQ.querySelectorAll('input, select, textarea'); for(var bi=0; bi<boxes.length; bi++){ var bx=boxes[bi]; if(bx.type==='hidden' || bx.disabled) continue; var bv=(bx.type==='checkbox' || bx.type==='radio') ? (bx.checked ? String(bx.value || '') : '') : String(bx.value || '').trim(); if(bv==='' || bv.toLowerCase()==='select an option') continue; anyMatch=true; break; } } }
   })();
+ if(anyMatch && typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen("4")){ anyMatch=false; }
  if(anyMatch){ thisQ.classList.remove("hidden"); } else { 
    if(!(window.__fwSettling && thisQ.classList.contains('hidden'))){
    if(typeof fwQuestionRuledOut !== 'function' || fwQuestionRuledOut("4")){
@@ -7851,6 +7902,7 @@ var hiddenTextCalculations = [];
       if(val2Lower !== ""){ anyMatch=true; } else { } }
     } else { var boxQ=document.getElementById('question-container-' + cPrevQNum); if(boxQ && !boxQ.classList.contains('hidden')){ var boxes=boxQ.querySelectorAll('input, select, textarea'); for(var bi=0; bi<boxes.length; bi++){ var bx=boxes[bi]; if(bx.type==='hidden' || bx.disabled) continue; var bv=(bx.type==='checkbox' || bx.type==='radio') ? (bx.checked ? String(bx.value || '') : '') : String(bx.value || '').trim(); if(bv==='' || bv.toLowerCase()==='select an option') continue; anyMatch=true; break; } } }
   })();
+ if(anyMatch && typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen("5")){ anyMatch=false; }
  if(anyMatch){ thisQ.classList.remove("hidden"); } else { 
    if(!(window.__fwSettling && thisQ.classList.contains('hidden'))){
    if(typeof fwQuestionRuledOut !== 'function' || fwQuestionRuledOut("5")){
@@ -7945,6 +7997,7 @@ allAreRequiredMap[6] = false;
       if(val2Lower !== ""){ anyMatch=true; } else { } }
     } else { var boxQ=document.getElementById('question-container-' + cPrevQNum); if(boxQ && !boxQ.classList.contains('hidden')){ var boxes=boxQ.querySelectorAll('input, select, textarea'); for(var bi=0; bi<boxes.length; bi++){ var bx=boxes[bi]; if(bx.type==='hidden' || bx.disabled) continue; var bv=(bx.type==='checkbox' || bx.type==='radio') ? (bx.checked ? String(bx.value || '') : '') : String(bx.value || '').trim(); if(bv==='' || bv.toLowerCase()==='select an option') continue; anyMatch=true; break; } } }
   })();
+ if(anyMatch && typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen("6")){ anyMatch=false; }
  if(anyMatch){ thisQ.classList.remove("hidden"); } else { 
    if(!(window.__fwSettling && thisQ.classList.contains('hidden'))){
    if(typeof fwQuestionRuledOut !== 'function' || fwQuestionRuledOut("6")){
@@ -8047,6 +8100,7 @@ allAreRequiredMap[6] = false;
       if(el2){ var val2= el2.value.trim().toLowerCase(); if(val2===cPrevAns){ anyMatch=true; } else { } }
     }
   })();
+ if(anyMatch && typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen("7")){ anyMatch=false; }
  if(anyMatch){ thisQ.classList.remove("hidden"); } else { 
    if(!(window.__fwSettling && thisQ.classList.contains('hidden'))){
    if(typeof fwQuestionRuledOut !== 'function' || fwQuestionRuledOut("7")){
@@ -8150,6 +8204,7 @@ allAreRequiredMap[6] = false;
       if(el2){ var val2= el2.value.trim().toLowerCase(); if(val2===cPrevAns){ anyMatch=true; } else { } }
     }
   })();
+ if(anyMatch && typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen("8")){ anyMatch=false; }
  if(anyMatch){ thisQ.classList.remove("hidden"); } else { 
    if(!(window.__fwSettling && thisQ.classList.contains('hidden'))){
    if(typeof fwQuestionRuledOut !== 'function' || fwQuestionRuledOut("8")){
@@ -8299,6 +8354,7 @@ allAreRequiredMap[6] = false;
       if(val2Lower !== ""){ anyMatch=true; } else { } }
     } else { var boxQ=document.getElementById('question-container-' + cPrevQNum); if(boxQ && !boxQ.classList.contains('hidden')){ var boxes=boxQ.querySelectorAll('input, select, textarea'); for(var bi=0; bi<boxes.length; bi++){ var bx=boxes[bi]; if(bx.type==='hidden' || bx.disabled) continue; var bv=(bx.type==='checkbox' || bx.type==='radio') ? (bx.checked ? String(bx.value || '') : '') : String(bx.value || '').trim(); if(bv==='' || bv.toLowerCase()==='select an option') continue; anyMatch=true; break; } } }
   })();
+ if(anyMatch && typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen("9")){ anyMatch=false; }
  if(anyMatch){ thisQ.classList.remove("hidden"); } else { 
    if(!(window.__fwSettling && thisQ.classList.contains('hidden'))){
    if(typeof fwQuestionRuledOut !== 'function' || fwQuestionRuledOut("9")){
@@ -8413,6 +8469,7 @@ allAreRequiredMap[6] = false;
       if(val2Lower===cPrevAns){ anyMatch=true; } else { } } else { }
     } else { var boxQ=document.getElementById('question-container-' + cPrevQNum); if(boxQ && !boxQ.classList.contains('hidden')){ var boxes=boxQ.querySelectorAll('input, select, textarea'); for(var bi=0; bi<boxes.length; bi++){ var bx=boxes[bi]; if(bx.type==='hidden' || bx.disabled) continue; var bv=(bx.type==='checkbox' || bx.type==='radio') ? (bx.checked ? String(bx.value || '') : '') : String(bx.value || '').trim(); if(bv==='' || bv.toLowerCase()==='select an option') continue; if(bv.toLowerCase()===cPrevAns){ anyMatch=true; break; } } } }
   })();
+ if(anyMatch && typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen("10")){ anyMatch=false; }
  if(anyMatch){ thisQ.classList.remove("hidden"); } else { 
    if(!(window.__fwSettling && thisQ.classList.contains('hidden'))){
    if(typeof fwQuestionRuledOut !== 'function' || fwQuestionRuledOut("10")){
@@ -8505,6 +8562,7 @@ allAreRequiredMap[6] = false;
       if(val2Lower===cPrevAns){ anyMatch=true; } else { } } else { }
     } else { var boxQ=document.getElementById('question-container-' + cPrevQNum); if(boxQ && !boxQ.classList.contains('hidden')){ var boxes=boxQ.querySelectorAll('input, select, textarea'); for(var bi=0; bi<boxes.length; bi++){ var bx=boxes[bi]; if(bx.type==='hidden' || bx.disabled) continue; var bv=(bx.type==='checkbox' || bx.type==='radio') ? (bx.checked ? String(bx.value || '') : '') : String(bx.value || '').trim(); if(bv==='' || bv.toLowerCase()==='select an option') continue; if(bv.toLowerCase()===cPrevAns){ anyMatch=true; break; } } } }
   })();
+ if(anyMatch && typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen("11")){ anyMatch=false; }
  if(anyMatch){ thisQ.classList.remove("hidden"); } else { 
    if(!(window.__fwSettling && thisQ.classList.contains('hidden'))){
    if(typeof fwQuestionRuledOut !== 'function' || fwQuestionRuledOut("11")){
@@ -8597,6 +8655,7 @@ allAreRequiredMap[6] = false;
       if(val2Lower !== ""){ anyMatch=true; } else { } }
     } else { var boxQ=document.getElementById('question-container-' + cPrevQNum); if(boxQ && !boxQ.classList.contains('hidden')){ var boxes=boxQ.querySelectorAll('input, select, textarea'); for(var bi=0; bi<boxes.length; bi++){ var bx=boxes[bi]; if(bx.type==='hidden' || bx.disabled) continue; var bv=(bx.type==='checkbox' || bx.type==='radio') ? (bx.checked ? String(bx.value || '') : '') : String(bx.value || '').trim(); if(bv==='' || bv.toLowerCase()==='select an option') continue; anyMatch=true; break; } } }
   })();
+ if(anyMatch && typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen("12")){ anyMatch=false; }
  if(anyMatch){ thisQ.classList.remove("hidden"); } else { 
    if(!(window.__fwSettling && thisQ.classList.contains('hidden'))){
    if(typeof fwQuestionRuledOut !== 'function' || fwQuestionRuledOut("12")){
@@ -8698,6 +8757,7 @@ allAreRequiredMap[6] = false;
       if(val2Lower !== ""){ anyMatch=true; } else { } }
     } else { var boxQ=document.getElementById('question-container-' + cPrevQNum); if(boxQ && !boxQ.classList.contains('hidden')){ var boxes=boxQ.querySelectorAll('input, select, textarea'); for(var bi=0; bi<boxes.length; bi++){ var bx=boxes[bi]; if(bx.type==='hidden' || bx.disabled) continue; var bv=(bx.type==='checkbox' || bx.type==='radio') ? (bx.checked ? String(bx.value || '') : '') : String(bx.value || '').trim(); if(bv==='' || bv.toLowerCase()==='select an option') continue; anyMatch=true; break; } } }
   })();
+ if(anyMatch && typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen("13")){ anyMatch=false; }
  if(anyMatch){ thisQ.classList.remove("hidden"); } else { 
    if(!(window.__fwSettling && thisQ.classList.contains('hidden'))){
    if(typeof fwQuestionRuledOut !== 'function' || fwQuestionRuledOut("13")){
@@ -8795,6 +8855,7 @@ allAreRequiredMap[6] = false;
       if(val2Lower===cPrevAns){ anyMatch=true; } else { } } else { }
     } else { var boxQ=document.getElementById('question-container-' + cPrevQNum); if(boxQ && !boxQ.classList.contains('hidden')){ var boxes=boxQ.querySelectorAll('input, select, textarea'); for(var bi=0; bi<boxes.length; bi++){ var bx=boxes[bi]; if(bx.type==='hidden' || bx.disabled) continue; var bv=(bx.type==='checkbox' || bx.type==='radio') ? (bx.checked ? String(bx.value || '') : '') : String(bx.value || '').trim(); if(bv==='' || bv.toLowerCase()==='select an option') continue; if(bv.toLowerCase()===cPrevAns){ anyMatch=true; break; } } } }
   })();
+ if(anyMatch && typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen("14")){ anyMatch=false; }
  if(anyMatch){ thisQ.classList.remove("hidden"); } else { 
    if(!(window.__fwSettling && thisQ.classList.contains('hidden'))){
    if(typeof fwQuestionRuledOut !== 'function' || fwQuestionRuledOut("14")){
@@ -8887,6 +8948,7 @@ allAreRequiredMap[6] = false;
       if(val2Lower===cPrevAns){ anyMatch=true; } else { } } else { }
     } else { var boxQ=document.getElementById('question-container-' + cPrevQNum); if(boxQ && !boxQ.classList.contains('hidden')){ var boxes=boxQ.querySelectorAll('input, select, textarea'); for(var bi=0; bi<boxes.length; bi++){ var bx=boxes[bi]; if(bx.type==='hidden' || bx.disabled) continue; var bv=(bx.type==='checkbox' || bx.type==='radio') ? (bx.checked ? String(bx.value || '') : '') : String(bx.value || '').trim(); if(bv==='' || bv.toLowerCase()==='select an option') continue; if(bv.toLowerCase()===cPrevAns){ anyMatch=true; break; } } } }
   })();
+ if(anyMatch && typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen("15")){ anyMatch=false; }
  if(anyMatch){ thisQ.classList.remove("hidden"); } else { 
    if(!(window.__fwSettling && thisQ.classList.contains('hidden'))){
    if(typeof fwQuestionRuledOut !== 'function' || fwQuestionRuledOut("15")){
@@ -8979,6 +9041,7 @@ allAreRequiredMap[6] = false;
       if(val2Lower===cPrevAns){ anyMatch=true; } else { } } else { }
     } else { var boxQ=document.getElementById('question-container-' + cPrevQNum); if(boxQ && !boxQ.classList.contains('hidden')){ var boxes=boxQ.querySelectorAll('input, select, textarea'); for(var bi=0; bi<boxes.length; bi++){ var bx=boxes[bi]; if(bx.type==='hidden' || bx.disabled) continue; var bv=(bx.type==='checkbox' || bx.type==='radio') ? (bx.checked ? String(bx.value || '') : '') : String(bx.value || '').trim(); if(bv==='' || bv.toLowerCase()==='select an option') continue; if(bv.toLowerCase()===cPrevAns){ anyMatch=true; break; } } } }
   })();
+ if(anyMatch && typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen("16")){ anyMatch=false; }
  if(anyMatch){ thisQ.classList.remove("hidden"); } else { 
    if(!(window.__fwSettling && thisQ.classList.contains('hidden'))){
    if(typeof fwQuestionRuledOut !== 'function' || fwQuestionRuledOut("16")){
@@ -9089,6 +9152,7 @@ allAreRequiredMap[6] = false;
       if(val2Lower===cPrevAns){ anyMatch=true; } else { } } else { }
     } else { var boxQ=document.getElementById('question-container-' + cPrevQNum); if(boxQ && !boxQ.classList.contains('hidden')){ var boxes=boxQ.querySelectorAll('input, select, textarea'); for(var bi=0; bi<boxes.length; bi++){ var bx=boxes[bi]; if(bx.type==='hidden' || bx.disabled) continue; var bv=(bx.type==='checkbox' || bx.type==='radio') ? (bx.checked ? String(bx.value || '') : '') : String(bx.value || '').trim(); if(bv==='' || bv.toLowerCase()==='select an option') continue; if(bv.toLowerCase()===cPrevAns){ anyMatch=true; break; } } } }
   })();
+ if(anyMatch && typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen("17")){ anyMatch=false; }
  if(anyMatch){ thisQ.classList.remove("hidden"); } else { 
    if(!(window.__fwSettling && thisQ.classList.contains('hidden'))){
    if(typeof fwQuestionRuledOut !== 'function' || fwQuestionRuledOut("17")){
@@ -9209,6 +9273,7 @@ allAreRequiredMap[6] = false;
       if(val2Lower===cPrevAns){ anyMatch=true; } else { } } else { }
     } else { var boxQ=document.getElementById('question-container-' + cPrevQNum); if(boxQ && !boxQ.classList.contains('hidden')){ var boxes=boxQ.querySelectorAll('input, select, textarea'); for(var bi=0; bi<boxes.length; bi++){ var bx=boxes[bi]; if(bx.type==='hidden' || bx.disabled) continue; var bv=(bx.type==='checkbox' || bx.type==='radio') ? (bx.checked ? String(bx.value || '') : '') : String(bx.value || '').trim(); if(bv==='' || bv.toLowerCase()==='select an option') continue; if(bv.toLowerCase()===cPrevAns){ anyMatch=true; break; } } } }
   })();
+ if(anyMatch && typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen("18")){ anyMatch=false; }
  if(anyMatch){ thisQ.classList.remove("hidden"); } else { 
    if(!(window.__fwSettling && thisQ.classList.contains('hidden'))){
    if(typeof fwQuestionRuledOut !== 'function' || fwQuestionRuledOut("18")){
@@ -9329,6 +9394,7 @@ allAreRequiredMap[6] = false;
       if(val2Lower===cPrevAns){ anyMatch=true; } else { } } else { }
     } else { var boxQ=document.getElementById('question-container-' + cPrevQNum); if(boxQ && !boxQ.classList.contains('hidden')){ var boxes=boxQ.querySelectorAll('input, select, textarea'); for(var bi=0; bi<boxes.length; bi++){ var bx=boxes[bi]; if(bx.type==='hidden' || bx.disabled) continue; var bv=(bx.type==='checkbox' || bx.type==='radio') ? (bx.checked ? String(bx.value || '') : '') : String(bx.value || '').trim(); if(bv==='' || bv.toLowerCase()==='select an option') continue; if(bv.toLowerCase()===cPrevAns){ anyMatch=true; break; } } } }
   })();
+ if(anyMatch && typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen("19")){ anyMatch=false; }
  if(anyMatch){ thisQ.classList.remove("hidden"); } else { 
    if(!(window.__fwSettling && thisQ.classList.contains('hidden'))){
    if(typeof fwQuestionRuledOut !== 'function' || fwQuestionRuledOut("19")){
@@ -9431,6 +9497,7 @@ allAreRequiredMap[6] = false;
       if(val2Lower !== ""){ anyMatch=true; } else { } }
     } else { var boxQ=document.getElementById('question-container-' + cPrevQNum); if(boxQ && !boxQ.classList.contains('hidden')){ var boxes=boxQ.querySelectorAll('input, select, textarea'); for(var bi=0; bi<boxes.length; bi++){ var bx=boxes[bi]; if(bx.type==='hidden' || bx.disabled) continue; var bv=(bx.type==='checkbox' || bx.type==='radio') ? (bx.checked ? String(bx.value || '') : '') : String(bx.value || '').trim(); if(bv==='' || bv.toLowerCase()==='select an option') continue; anyMatch=true; break; } } }
   })();
+ if(anyMatch && typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen("20")){ anyMatch=false; }
  if(anyMatch){ thisQ.classList.remove("hidden"); } else { 
    if(!(window.__fwSettling && thisQ.classList.contains('hidden'))){
    if(typeof fwQuestionRuledOut !== 'function' || fwQuestionRuledOut("20")){
@@ -9523,6 +9590,7 @@ allAreRequiredMap[6] = false;
       if(val2Lower !== ""){ anyMatch=true; } else { } }
     } else { var boxQ=document.getElementById('question-container-' + cPrevQNum); if(boxQ && !boxQ.classList.contains('hidden')){ var boxes=boxQ.querySelectorAll('input, select, textarea'); for(var bi=0; bi<boxes.length; bi++){ var bx=boxes[bi]; if(bx.type==='hidden' || bx.disabled) continue; var bv=(bx.type==='checkbox' || bx.type==='radio') ? (bx.checked ? String(bx.value || '') : '') : String(bx.value || '').trim(); if(bv==='' || bv.toLowerCase()==='select an option') continue; anyMatch=true; break; } } }
   })();
+ if(anyMatch && typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen("21")){ anyMatch=false; }
  if(anyMatch){ thisQ.classList.remove("hidden"); } else { 
    if(!(window.__fwSettling && thisQ.classList.contains('hidden'))){
    if(typeof fwQuestionRuledOut !== 'function' || fwQuestionRuledOut("21")){
@@ -9642,6 +9710,7 @@ allAreRequiredMap[6] = false;
       if(val2Lower===cPrevAns){ anyMatch=true; } else { } } else { }
     } else { var boxQ=document.getElementById('question-container-' + cPrevQNum); if(boxQ && !boxQ.classList.contains('hidden')){ var boxes=boxQ.querySelectorAll('input, select, textarea'); for(var bi=0; bi<boxes.length; bi++){ var bx=boxes[bi]; if(bx.type==='hidden' || bx.disabled) continue; var bv=(bx.type==='checkbox' || bx.type==='radio') ? (bx.checked ? String(bx.value || '') : '') : String(bx.value || '').trim(); if(bv==='' || bv.toLowerCase()==='select an option') continue; if(bv.toLowerCase()===cPrevAns){ anyMatch=true; break; } } } }
   })();
+ if(anyMatch && typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen("40")){ anyMatch=false; }
  if(anyMatch){ thisQ.classList.remove("hidden"); } else { 
    if(!(window.__fwSettling && thisQ.classList.contains('hidden'))){
    if(typeof fwQuestionRuledOut !== 'function' || fwQuestionRuledOut("40")){
@@ -9749,6 +9818,7 @@ allAreRequiredMap[6] = false;
       if(val2Lower===cPrevAns){ anyMatch=true; } else { } } else { }
     } else { var boxQ=document.getElementById('question-container-' + cPrevQNum); if(boxQ && !boxQ.classList.contains('hidden')){ var boxes=boxQ.querySelectorAll('input, select, textarea'); for(var bi=0; bi<boxes.length; bi++){ var bx=boxes[bi]; if(bx.type==='hidden' || bx.disabled) continue; var bv=(bx.type==='checkbox' || bx.type==='radio') ? (bx.checked ? String(bx.value || '') : '') : String(bx.value || '').trim(); if(bv==='' || bv.toLowerCase()==='select an option') continue; if(bv.toLowerCase()===cPrevAns){ anyMatch=true; break; } } } }
   })();
+ if(anyMatch && typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen("22")){ anyMatch=false; }
  if(anyMatch){ thisQ.classList.remove("hidden"); } else { 
    if(!(window.__fwSettling && thisQ.classList.contains('hidden'))){
    if(typeof fwQuestionRuledOut !== 'function' || fwQuestionRuledOut("22")){
@@ -9841,6 +9911,7 @@ allAreRequiredMap[6] = false;
       if(val2Lower !== ""){ anyMatch=true; } else { } }
     } else { var boxQ=document.getElementById('question-container-' + cPrevQNum); if(boxQ && !boxQ.classList.contains('hidden')){ var boxes=boxQ.querySelectorAll('input, select, textarea'); for(var bi=0; bi<boxes.length; bi++){ var bx=boxes[bi]; if(bx.type==='hidden' || bx.disabled) continue; var bv=(bx.type==='checkbox' || bx.type==='radio') ? (bx.checked ? String(bx.value || '') : '') : String(bx.value || '').trim(); if(bv==='' || bv.toLowerCase()==='select an option') continue; anyMatch=true; break; } } }
   })();
+ if(anyMatch && typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen("23")){ anyMatch=false; }
  if(anyMatch){ thisQ.classList.remove("hidden"); } else { 
    if(!(window.__fwSettling && thisQ.classList.contains('hidden'))){
    if(typeof fwQuestionRuledOut !== 'function' || fwQuestionRuledOut("23")){
@@ -9933,6 +10004,7 @@ allAreRequiredMap[6] = false;
       if(val2Lower !== ""){ anyMatch=true; } else { } }
     } else { var boxQ=document.getElementById('question-container-' + cPrevQNum); if(boxQ && !boxQ.classList.contains('hidden')){ var boxes=boxQ.querySelectorAll('input, select, textarea'); for(var bi=0; bi<boxes.length; bi++){ var bx=boxes[bi]; if(bx.type==='hidden' || bx.disabled) continue; var bv=(bx.type==='checkbox' || bx.type==='radio') ? (bx.checked ? String(bx.value || '') : '') : String(bx.value || '').trim(); if(bv==='' || bv.toLowerCase()==='select an option') continue; anyMatch=true; break; } } }
   })();
+ if(anyMatch && typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen("24")){ anyMatch=false; }
  if(anyMatch){ thisQ.classList.remove("hidden"); } else { 
    if(!(window.__fwSettling && thisQ.classList.contains('hidden'))){
    if(typeof fwQuestionRuledOut !== 'function' || fwQuestionRuledOut("24")){
@@ -10025,6 +10097,7 @@ allAreRequiredMap[6] = false;
       if(val2Lower !== ""){ anyMatch=true; } else { } }
     } else { var boxQ=document.getElementById('question-container-' + cPrevQNum); if(boxQ && !boxQ.classList.contains('hidden')){ var boxes=boxQ.querySelectorAll('input, select, textarea'); for(var bi=0; bi<boxes.length; bi++){ var bx=boxes[bi]; if(bx.type==='hidden' || bx.disabled) continue; var bv=(bx.type==='checkbox' || bx.type==='radio') ? (bx.checked ? String(bx.value || '') : '') : String(bx.value || '').trim(); if(bv==='' || bv.toLowerCase()==='select an option') continue; anyMatch=true; break; } } }
   })();
+ if(anyMatch && typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen("25")){ anyMatch=false; }
  if(anyMatch){ thisQ.classList.remove("hidden"); } else { 
    if(!(window.__fwSettling && thisQ.classList.contains('hidden'))){
    if(typeof fwQuestionRuledOut !== 'function' || fwQuestionRuledOut("25")){
@@ -10117,6 +10190,7 @@ allAreRequiredMap[6] = false;
       if(val2Lower !== ""){ anyMatch=true; } else { } }
     } else { var boxQ=document.getElementById('question-container-' + cPrevQNum); if(boxQ && !boxQ.classList.contains('hidden')){ var boxes=boxQ.querySelectorAll('input, select, textarea'); for(var bi=0; bi<boxes.length; bi++){ var bx=boxes[bi]; if(bx.type==='hidden' || bx.disabled) continue; var bv=(bx.type==='checkbox' || bx.type==='radio') ? (bx.checked ? String(bx.value || '') : '') : String(bx.value || '').trim(); if(bv==='' || bv.toLowerCase()==='select an option') continue; anyMatch=true; break; } } }
   })();
+ if(anyMatch && typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen("26")){ anyMatch=false; }
  if(anyMatch){ thisQ.classList.remove("hidden"); } else { 
    if(!(window.__fwSettling && thisQ.classList.contains('hidden'))){
    if(typeof fwQuestionRuledOut !== 'function' || fwQuestionRuledOut("26")){
@@ -10209,6 +10283,7 @@ allAreRequiredMap[6] = false;
       if(val2Lower===cPrevAns){ anyMatch=true; } else { } } else { }
     } else { var boxQ=document.getElementById('question-container-' + cPrevQNum); if(boxQ && !boxQ.classList.contains('hidden')){ var boxes=boxQ.querySelectorAll('input, select, textarea'); for(var bi=0; bi<boxes.length; bi++){ var bx=boxes[bi]; if(bx.type==='hidden' || bx.disabled) continue; var bv=(bx.type==='checkbox' || bx.type==='radio') ? (bx.checked ? String(bx.value || '') : '') : String(bx.value || '').trim(); if(bv==='' || bv.toLowerCase()==='select an option') continue; if(bv.toLowerCase()===cPrevAns){ anyMatch=true; break; } } } }
   })();
+ if(anyMatch && typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen("27")){ anyMatch=false; }
  if(anyMatch){ thisQ.classList.remove("hidden"); } else { 
    if(!(window.__fwSettling && thisQ.classList.contains('hidden'))){
    if(typeof fwQuestionRuledOut !== 'function' || fwQuestionRuledOut("27")){
@@ -10301,6 +10376,7 @@ allAreRequiredMap[6] = false;
       if(val2Lower !== ""){ anyMatch=true; } else { } }
     } else { var boxQ=document.getElementById('question-container-' + cPrevQNum); if(boxQ && !boxQ.classList.contains('hidden')){ var boxes=boxQ.querySelectorAll('input, select, textarea'); for(var bi=0; bi<boxes.length; bi++){ var bx=boxes[bi]; if(bx.type==='hidden' || bx.disabled) continue; var bv=(bx.type==='checkbox' || bx.type==='radio') ? (bx.checked ? String(bx.value || '') : '') : String(bx.value || '').trim(); if(bv==='' || bv.toLowerCase()==='select an option') continue; anyMatch=true; break; } } }
   })();
+ if(anyMatch && typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen("28")){ anyMatch=false; }
  if(anyMatch){ thisQ.classList.remove("hidden"); } else { 
    if(!(window.__fwSettling && thisQ.classList.contains('hidden'))){
    if(typeof fwQuestionRuledOut !== 'function' || fwQuestionRuledOut("28")){
@@ -10393,6 +10469,7 @@ allAreRequiredMap[6] = false;
       if(val2Lower !== ""){ anyMatch=true; } else { } }
     } else { var boxQ=document.getElementById('question-container-' + cPrevQNum); if(boxQ && !boxQ.classList.contains('hidden')){ var boxes=boxQ.querySelectorAll('input, select, textarea'); for(var bi=0; bi<boxes.length; bi++){ var bx=boxes[bi]; if(bx.type==='hidden' || bx.disabled) continue; var bv=(bx.type==='checkbox' || bx.type==='radio') ? (bx.checked ? String(bx.value || '') : '') : String(bx.value || '').trim(); if(bv==='' || bv.toLowerCase()==='select an option') continue; anyMatch=true; break; } } }
   })();
+ if(anyMatch && typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen("30")){ anyMatch=false; }
  if(anyMatch){ thisQ.classList.remove("hidden"); } else { 
    if(!(window.__fwSettling && thisQ.classList.contains('hidden'))){
    if(typeof fwQuestionRuledOut !== 'function' || fwQuestionRuledOut("30")){
@@ -10485,6 +10562,7 @@ allAreRequiredMap[6] = false;
       if(val2Lower !== ""){ anyMatch=true; } else { } }
     } else { var boxQ=document.getElementById('question-container-' + cPrevQNum); if(boxQ && !boxQ.classList.contains('hidden')){ var boxes=boxQ.querySelectorAll('input, select, textarea'); for(var bi=0; bi<boxes.length; bi++){ var bx=boxes[bi]; if(bx.type==='hidden' || bx.disabled) continue; var bv=(bx.type==='checkbox' || bx.type==='radio') ? (bx.checked ? String(bx.value || '') : '') : String(bx.value || '').trim(); if(bv==='' || bv.toLowerCase()==='select an option') continue; anyMatch=true; break; } } }
   })();
+ if(anyMatch && typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen("31")){ anyMatch=false; }
  if(anyMatch){ thisQ.classList.remove("hidden"); } else { 
    if(!(window.__fwSettling && thisQ.classList.contains('hidden'))){
    if(typeof fwQuestionRuledOut !== 'function' || fwQuestionRuledOut("31")){
@@ -10586,6 +10664,7 @@ allAreRequiredMap[6] = false;
       if(val2Lower===cPrevAns){ anyMatch=true; } else { } } else { }
     } else { var boxQ=document.getElementById('question-container-' + cPrevQNum); if(boxQ && !boxQ.classList.contains('hidden')){ var boxes=boxQ.querySelectorAll('input, select, textarea'); for(var bi=0; bi<boxes.length; bi++){ var bx=boxes[bi]; if(bx.type==='hidden' || bx.disabled) continue; var bv=(bx.type==='checkbox' || bx.type==='radio') ? (bx.checked ? String(bx.value || '') : '') : String(bx.value || '').trim(); if(bv==='' || bv.toLowerCase()==='select an option') continue; if(bv.toLowerCase()===cPrevAns){ anyMatch=true; break; } } } }
   })();
+ if(anyMatch && typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen("32")){ anyMatch=false; }
  if(anyMatch){ thisQ.classList.remove("hidden"); } else { 
    if(!(window.__fwSettling && thisQ.classList.contains('hidden'))){
    if(typeof fwQuestionRuledOut !== 'function' || fwQuestionRuledOut("32")){
@@ -13256,7 +13335,7 @@ function showTextboxLabels(questionId, count){
                         const optionalBox = entryContainer.lastElementChild;
                         optionalBox.setAttribute('data-optional', '1');
                         const optionalInput = optionalBox.querySelector('input, textarea');
-                        if (optionalInput && optionalInput.placeholder) optionalInput.placeholder += ' (optional)';
+                        if (optionalInput && optionalInput.placeholder && optionalInput.placeholder.indexOf('(optional)') === -1) optionalInput.placeholder += ' (optional)';
                     }
                     // Verify the input was created with correct value (after a slight delay)
                     setTimeout(() => {
@@ -14006,9 +14085,11 @@ function showTextboxLabels(questionId, count){
             if (box.getAttribute('data-optional') === '1') return;
             box.setAttribute('data-optional', '1');
             var caption = box.querySelector('.fw-date-caption');
-            if (el.tagName === 'SELECT' && el.options.length) el.options[0].textContent += ' (optional)';
-            else if (caption) caption.textContent += ' (optional)';
-            else if (el.placeholder) el.placeholder += ' (optional)';
+            // Said once: a name that already ends "(optional)" is left as it is.
+            var unsaid = function (t) { return String(t || '').indexOf('(optional)') === -1; };
+            if (el.tagName === 'SELECT' && el.options.length) { if (unsaid(el.options[0].textContent)) el.options[0].textContent += ' (optional)'; }
+            else if (caption) { if (unsaid(caption.textContent)) caption.textContent += ' (optional)'; }
+            else if (el.placeholder && unsaid(el.placeholder)) el.placeholder += ' (optional)';
         });
         // Append the entry container to the main container
         container.appendChild(entryContainer);
@@ -23395,6 +23476,9 @@ function fwQuestionRuledOut(qid, memo) {
   memo = memo || {};
   qid = String(qid);
   if (memo[qid] !== undefined) return memo[qid];
+  // Shut because the box it waits for is empty (askedOnlyWhen): the third child's page once the third child is gone is
+  // ruled out, and emptied, so nothing of it reaches the papers.
+  if (typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen(qid)) { memo[qid] = true; return true; }
   var model = (window.__FORM_LOGIC__ || {})[qid];
   if (!model || !model.logic || !model.logic.length) { memo[qid] = false; return false; }
   // A question cannot rule itself out through a loop of conditions: it waits.
@@ -24960,6 +25044,8 @@ function solverVisible(qid, model, answers, cache, stack) {
     if (typeof val !== 'string' || val.trim() === '') continue;
     match = SOLVER_ANY.indexOf(want) !== -1 || val.trim().toLowerCase() === want;
   }
+  // The same "asked only while a box holds something" gate as the emitted updateVisibility (askedOnlyWhen).
+  if (match && typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen(String(qid))) match = false;
   stack[qid] = false;
   cache[qid] = match;
   return match;
@@ -26078,6 +26164,11 @@ async function settleSolvedPath(plan) {
  */
 async function fillSolvedPath(options) {
   const minimum = !!(options && options.minimum);
+  // The questions asked only while a box holds something are open or shut by what is on the page, and the solve
+  // plans before it writes: on the guardianship's maximum path the third child's name was not written yet, so the
+  // third child's page was left out of the plan and then opened by the names the plan wrote. So the path is solved
+  // again whenever writing it opened or shut one of them (below), as it is for the forms it switched off.
+  let askedOnlyWhen = solverAskedOnlyWhenState();
   let plan = solveFillPath({ minimum: minimum });
   if (!plan) return null;
   await writeSolvedPath(plan);
@@ -26099,7 +26190,9 @@ async function fillSolvedPath(options) {
     // it is brought up to date before the forms are read.
     if (typeof applyOverflowLinks === 'function') { try { applyOverflowLinks(); } catch (e) { /* ignore */ } }
     const offSections = solverSwitchedOffSections();
-    if (solverSameSections(offSections, plan.offSections || {})) break;
+    const askedNow = solverAskedOnlyWhenState();
+    if (solverSameSections(offSections, plan.offSections || {}) && askedNow === askedOnlyWhen) break;
+    askedOnlyWhen = askedNow;
     const next = solveFillPath({ minimum: minimum, off: solverQuestionsIn(plan.ids, offSections) });
     if (!next) break;
     next.offSections = offSections;
@@ -26113,9 +26206,46 @@ async function fillSolvedPath(options) {
 }
 
 /**
+ * Which of the questions asked only while a box holds something (askedOnlyWhen) are open on the page now, as one
+ * string to compare. Empty on a form with none, so such a form solves exactly as before.
+ */
+function solverAskedOnlyWhenState() {
+  const rules = window.__FW_ASKED_ONLY_WHEN__ || {};
+  if (typeof fwAskedOnlyWhenOpen !== 'function') return '';
+  return Object.keys(rules).sort().map(function (qid) { return qid + (fwAskedOnlyWhenOpen(qid) ? '+' : '-'); }).join(',');
+}
+
+/**
  * Write one solved path to the page and hold it there until the page is quiet.
  */
 async function writeSolvedPath(plan, label) {
+  // The questions asked only while a box holds something are held open or shut as the plan has them (answered or not)
+  // while it is written; the page reads the boxes again once it is quiet.
+  return fwHoldAskedOnlyWhen(function (qid) {
+    var a = plan && plan.answers ? plan.answers[qid] : undefined;
+    return a !== undefined && a !== null && a !== '' && !(a && a.size === 0);
+  }, function () { return writeSolvedPathHeld(plan, label); });
+}
+
+/**
+ * Run a fill's write with each askedOnlyWhen question held open or shut by open(qid); afterwards the page reads its boxes
+ * again. The hold is always taken off, whatever the write does. No settle here: run inside the fill, a whole-page settle
+ * emptied the children's entries the write had just filled (tests/asked-only-when-fill.test.js); the next change settles.
+ */
+async function fwHoldAskedOnlyWhen(open, write) {
+  var rules = window.__FW_ASKED_ONLY_WHEN__ || {};
+  var qids = Object.keys(rules);
+  if (!qids.length) return write();
+  var held = {};
+  qids.forEach(function (qid) { held[qid] = !!open(qid); });
+  window.__FW_ASKED_ONLY_WHEN_HELD__ = held;
+  try { return await write(); }
+  finally {
+    window.__FW_ASKED_ONLY_WHEN_HELD__ = null;
+  }
+}
+
+async function writeSolvedPathHeld(plan, label) {
   // The long one. Writing the answers takes most of the run, so the bar has
   // to be told that before the main thread is taken rather than after - and
   // it has to be drawn before, too.
@@ -27600,7 +27730,10 @@ async function fillMaximumPath(options) {
     if (baked) {
       fillProgress({ text: 'Filling from the recorded path', percent: 50 });
       await fillPaint();
-      window.__lastBakedRepairs = await applyBakedFill(baked);   // the settle's repairs: 0 on a page in step (tests/baked-fill-settle.test.js)
+      // The questions asked only while a box holds something: open or shut as the recording had them on screen.
+      var bakedShown = new Set(baked.shown || []);
+      window.__lastBakedRepairs = await fwHoldAskedOnlyWhen(function (qid) { return bakedShown.has('question-container-' + qid); },
+        function () { return applyBakedFill(baked); });   // the settle's repairs: 0 on a page in step (tests/baked-fill-settle.test.js)
     } else if (solvable) {
       fillProgress({ text: 'Working out the path', percent: 4 });
       await fillPaint();
@@ -28008,7 +28141,8 @@ function updateStateHiddenFields(dropdown, hiddenFullId, hiddenShortId) {
         'Tennessee': 'TN', 'Texas': 'TX', 'Utah': 'UT', 'Vermont': 'VT', 'Virginia': 'VA', 'Washington': 'WA',
         'West Virginia': 'WV', 'Wisconsin': 'WI', 'Wyoming': 'WY'
     };
-    const abbreviation = selectedState ? (stateAbbreviations[selectedState] || '') : '';
+    // A country (a home outside the U.S.) has no two-letter code: it is written out (December 13, 2026).
+    const abbreviation = selectedState ? (stateAbbreviations[selectedState] || selectedState) : '';
 
     if (shortField) {
         shortField.value = abbreviation;

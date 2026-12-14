@@ -56,7 +56,7 @@
               {
                 "prevQuestion": "86",
                 "prevAnswer": "Yes",
-                "message": "Once a default is entered, the court won't accept an Answer by itself. To have your side heard, you would first ask the court to cancel the default (this is called a set aside). You would turn in an Answer with that request. FormStar can't make that request. You have only one chance to ask, so call your court's self-help center or a legal aid office today."
+                "message": "Once a default is entered, the court won’t accept an Answer by itself. To have your side heard, you would first ask the court to cancel the default (this is called a set aside; the rules are in Code of Civil Procedure sections 473 and 473.5). You would turn in an Answer with that request. FormStar can’t make that request. You have only one chance to ask, so call your court’s self-help center or a legal aid office today."
               }
             ]
           },
@@ -4465,8 +4465,8 @@
       "sectionName": "Your Denials",
       "questions": [
         {
-          "questionId": 34,
-          "text": "Which kind of denial does your answer make?",
+          "questionId": 87,
+          "text": "How much money does the complaint ask for?",
           "type": "dropdown",
           "logic": {
             "enabled": true,
@@ -4474,6 +4474,124 @@
               {
                 "prevQuestion": "32",
                 "prevAnswer": "Any Text"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "More than $1,000",
+                "type": "checkbox",
+                "nodeId": "ud105_demand_over_1000",
+                "textboxText": ""
+              },
+              {
+                "trigger": "$1,000 or less",
+                "type": "checkbox",
+                "nodeId": "ud105_demand_1000_or_less",
+                "textboxText": ""
+              },
+              {
+                "trigger": "I'm not sure",
+                "type": "checkbox",
+                "nodeId": "ud105_demand_not_sure",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Look near the end of the complaint, where it lists what the landlord asks for (item 20 on form UD-100). Add up the past-due rent and any other dollar amounts. If you can't tell, answer I'm not sure. Your answer decides which kind of denial you can use next."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "More than $1,000",
+            "$1,000 or less",
+            "I'm not sure"
+          ],
+          "labels": [],
+          "nameId": "ud105_demand_amount",
+          "placeholder": ""
+        },
+        {
+          "questionId": 34,
+          "text": "Which kind of denial does your answer make?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "87",
+                "prevAnswer": "More than $1,000"
+              },
+              {
+                "prevQuestion": "87",
+                "prevAnswer": "$1,000 or less"
+              },
+              {
+                "prevQuestion": "87",
+                "prevAnswer": "I'm not sure"
               }
             ]
           },
@@ -9929,7 +10047,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 11,
-  "questionCounter": 87,
+  "questionCounter": 88,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Answer—Unlawful Detainer",
@@ -9974,7 +10092,7 @@
       "id": "alertRule0",
       "alertNodeId": "683",
       "mode": "all",
-      "message": "A corporation or an LLC (limited liability company) must have a lawyer to file an Answer in this court. Only small claims court is different. If the business answers without a lawyer, the court may not accept its Answer. Talk to a lawyer before you file. People who were sued can still answer for themselves.",
+      "message": "A corporation or an LLC (limited liability company) must have a lawyer to file an Answer in this court. California courts don’t let a business like this speak for itself in court, except in small claims court (Merco Construction Engineers v. Municipal Court, 1978, and Code of Civil Procedure section 116.540). If the business answers without a lawyer, the court may not accept its Answer. Talk to a lawyer before you file. Your county bar’s lawyer referral service or your court’s self-help center can help you find one. People who were sued can still answer for themselves.",
       "conditions": [
         {
           "questionId": "7",
@@ -9985,6 +10103,24 @@
           "questionId": "21",
           "op": "is",
           "value": "No"
+        }
+      ]
+    },
+    {
+      "id": "alertRule1",
+      "alertNodeId": "698",
+      "mode": "all",
+      "message": "You can't use a general denial here. The Answer form says not to use one when the complaint asks for more than $1,000 (form UD-105, item 2a). If you're not sure of the amount, don't use one either. Choose Specific denials instead. Then list the statements in the complaint that you say are false. Specific denials work for any amount.",
+      "conditions": [
+        {
+          "questionId": "34",
+          "op": "is",
+          "value": "General denial: I deny every statement in the complaint"
+        },
+        {
+          "questionId": "87",
+          "op": "isNot",
+          "value": "$1,000 or less"
         }
       ]
     }
@@ -10577,9 +10713,9 @@
           "ud105_defendant_9_name",
           "ud105_defendant_10_name"
         ],
-        "separator": ", "
+        "separator": "; "
       },
-      "_why": "Item 1 names every defendant this answer is filed for: the businesses and then the people given in Who Is Answering."
+      "_why": "Item 1 names every defendant this answer is filed for: the businesses and then the people given in Who Is Answering. Separated by semicolons, because a business's name can hold a comma (Harbor Light Coffee, LLC)."
     },
     {
       "nameId": "ud105_first_party",
@@ -11665,9 +11801,9 @@
           "ud105_defendant_9_name",
           "ud105_defendant_10_name"
         ],
-        "separator": ", "
+        "separator": "; "
       },
-      "_why": "Item 1 names every defendant this answer is filed for: the businesses and then the people given in Who Is Answering."
+      "_why": "Item 1 names every defendant this answer is filed for: the businesses and then the people given in Who Is Answering. Separated by semicolons, because a business's name can hold a comma (Harbor Light Coffee, LLC)."
     },
     {
       "nameId": "ud105_first_party",
@@ -12888,6 +13024,8 @@
             "ud105_caption_zip_code": "90210",
             "ud105_caption_phone": "(555) 555-5555",
             "ud105_caption_email": "test@example.com",
+            "ud105_demand_amount": "I'm not sure",
+            "ud105_demand_amount_dropdown": "I'm not sure",
             "ud105_denial": "Specific denials: I say which statements in the complaint are false",
             "ud105_denial_dropdown": "Specific denials: I say which statements in the complaint are false",
             "ud105_denied_false": "Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to m[cont] Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring forx[end]",
@@ -13001,7 +13139,7 @@
             "ud105_verify_name_8": "ud105_defendant_8_name",
             "ud105_verify_name_9": "ud105_defendant_9_name",
             "ud105_verify_name_10": "ud105_defendant_10_name",
-            "ud105_defendant_names": "ud105_biz_1_name, ud105_biz_2_name, ud105_defendant_1_name, ud105_defendant_2_name, ud105_defendant_3_name, ud105_defendant_4_name, ud105_defendant_5_name, ud105_defendant_6_name, ud105_defendant_7_name, ud105_defendant_8_name, ud105_defendant_9_name, ud105_defendant_10_name",
+            "ud105_defendant_names": "ud105_biz_1_name; ud105_biz_2_name; ud105_defendant_1_name; ud105_defendant_2_name; ud105_defendant_3_name; ud105_defendant_4_name; ud105_defendant_5_name; ud105_defendant_6_name; ud105_defendant_7_name; ud105_defendant_8_name; ud105_defendant_9_name; ud105_defendant_10_name",
             "ud105_first_party": "ud105_biz_1_name",
             "case_short_title": "ud105_plaintiff_name Maria Elena Rod[end] v. ud105_biz_1_name",
             "ud105_caption_name": "ud105_lawyer_name",
@@ -13073,8 +13211,8 @@
             "ud105_dw_dot": "the defendants.",
             "ud105_dw_are": "The defendants are",
             "ud105_dw_in": "the defendants in this proceeding.",
-            "ud105_lv1": "I am the attorney for ud105_biz_1_name, ud105_biz_2_name, ud105_defendant_1_name, ud105_defendant_2_name, ud105_defendant_3_name, ud105_defendant_4_name, ud105_defendant_5_name, ud105_defendant_6_name, ud105_defendant_7_name, ud105_defendant_8_name, ud105_defendant_9_name, ud105_defendant_10_name",
-            "ud105_lv2": "I am the attorney for ud105_biz_1_name, ud105_biz_2_name, ud105_defendant_1_name, ud105_defendant_2_name, ud105_defendant_3_name, ud105_defendant_4_name, ud105_defendant_5_name, ud105_defendant_6_name, ud105_defendant_7_name, ud105_defendant_8_name, ud105_defendant_9_name, ud105_defendant_10_name, the defendants in this proceeding.",
+            "ud105_lv1": "I am the attorney for ud105_biz_1_name; ud105_biz_2_name; ud105_defendant_1_name; ud105_defendant_2_name; ud105_defendant_3_name; ud105_defendant_4_name; ud105_defendant_5_name; ud105_defendant_6_name; ud105_defendant_7_name; ud105_defendant_8_name; ud105_defendant_9_name; ud105_defendant_10_name",
+            "ud105_lv2": "I am the attorney for ud105_biz_1_name; ud105_biz_2_name; ud105_defendant_1_name; ud105_defendant_2_name; ud105_defendant_3_name; ud105_defendant_4_name; ud105_defendant_5_name; ud105_defendant_6_name; ud105_defendant_7_name; ud105_defendant_8_name; ud105_defendant_9_name; ud105_defendant_10_name, the defendants in this proceeding.",
             "ud105_word_absent": "absent from the county where I have my office, and for that reason I am making this verification for and on behalf of",
             "ud105_word_unable": "unable to verify this answer because",
             "ud105_word_reason": "and for that reason I am making this verification for and on behalf of",
@@ -13147,6 +13285,7 @@
             "ud105_request_other_yes": true,
             "ud105_uda_did": true,
             "ud105_default_entered_not_sure": true,
+            "ud105_demand_not_sure": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -13189,6 +13328,7 @@
             "question-container-31",
             "question-container-32",
             "question-container-33",
+            "question-container-87",
             "question-container-34",
             "question-container-35",
             "question-container-36",
@@ -13241,7 +13381,7 @@
             "question-container-83"
           ],
           "markers": true,
-          "logic": "26749:3difds"
+          "logic": "27048:17dsm87"
         },
         "minimum": {
           "values": {
@@ -13285,6 +13425,8 @@
             "ud105_caption_zip_code": "90210",
             "ud105_caption_phone": "(555) 555-5555",
             "ud105_caption_email": "test@example.com",
+            "ud105_demand_amount": "I'm not sure",
+            "ud105_demand_amount_dropdown": "I'm not sure",
             "ud105_denial": "Specific denials: I say which statements in the complaint are false",
             "ud105_denial_dropdown": "Specific denials: I say which statements in the complaint are false",
             "ud105_denied_false": "ud105_denied_false",
@@ -13366,7 +13508,7 @@
             "ud105_verify_name_9": "ud105_defendant_9_name",
             "ud105_person_10_sig": "ud105_defendant_10_name",
             "ud105_verify_name_10": "ud105_defendant_10_name",
-            "ud105_defendant_names": "ud105_defendant_1_name, ud105_defendant_2_name, ud105_defendant_3_name, ud105_defendant_4_name, ud105_defendant_5_name, ud105_defendant_6_name, ud105_defendant_7_name, ud105_defendant_8_name, ud105_defendant_9_name, ud105_defendant_10_name",
+            "ud105_defendant_names": "ud105_defendant_1_name; ud105_defendant_2_name; ud105_defendant_3_name; ud105_defendant_4_name; ud105_defendant_5_name; ud105_defendant_6_name; ud105_defendant_7_name; ud105_defendant_8_name; ud105_defendant_9_name; ud105_defendant_10_name",
             "ud105_first_party": "ud105_defendant_1_name",
             "case_short_title": "ud105_plaintiff_name v. ud105_defendant_1_name",
             "ud105_caption_name": "ud105_defendant_1_name",
@@ -13425,8 +13567,8 @@
             "ud105_dw_dot": "the defendants.",
             "ud105_dw_are": "The defendants are",
             "ud105_dw_in": "the defendants in this proceeding.",
-            "ud105_lv1": "I am the attorney for ud105_defendant_1_name, ud105_defendant_2_name, ud105_defendant_3_name, ud105_defendant_4_name, ud105_defendant_5_name, ud105_defendant_6_name, ud105_defendant_7_name, ud105_defendant_8_name, ud105_defendant_9_name, ud105_defendant_10_name",
-            "ud105_lv2": "I am the attorney for ud105_defendant_1_name, ud105_defendant_2_name, ud105_defendant_3_name, ud105_defendant_4_name, ud105_defendant_5_name, ud105_defendant_6_name, ud105_defendant_7_name, ud105_defendant_8_name, ud105_defendant_9_name, ud105_defendant_10_name, the defendants in this proceeding.",
+            "ud105_lv1": "I am the attorney for ud105_defendant_1_name; ud105_defendant_2_name; ud105_defendant_3_name; ud105_defendant_4_name; ud105_defendant_5_name; ud105_defendant_6_name; ud105_defendant_7_name; ud105_defendant_8_name; ud105_defendant_9_name; ud105_defendant_10_name",
+            "ud105_lv2": "I am the attorney for ud105_defendant_1_name; ud105_defendant_2_name; ud105_defendant_3_name; ud105_defendant_4_name; ud105_defendant_5_name; ud105_defendant_6_name; ud105_defendant_7_name; ud105_defendant_8_name; ud105_defendant_9_name; ud105_defendant_10_name, the defendants in this proceeding.",
             "ud105_word_absent": "absent from the county where I have my office, and for that reason I am making this verification for and on behalf of",
             "ud105_word_unable": "unable to verify this answer because",
             "ud105_word_reason": "and for that reason I am making this verification for and on behalf of",
@@ -13469,6 +13611,7 @@
             "ud105_request_other_no": true,
             "ud105_uda_did_not": true,
             "ud105_default_entered_no": true,
+            "ud105_demand_not_sure": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -13492,6 +13635,7 @@
             "question-container-31",
             "question-container-32",
             "question-container-33",
+            "question-container-87",
             "question-container-34",
             "question-container-35",
             "question-container-36",
@@ -13523,9 +13667,9 @@
             "question-container-77"
           ],
           "markers": true,
-          "logic": "26749:3difds"
+          "logic": "27048:17dsm87"
         },
-        "bakedAt": "2026-12-11T03:49:36.615Z"
+        "bakedAt": "2026-12-13T05:29:29.146Z"
       },
       "section": {
         "maximum": {
@@ -13595,6 +13739,8 @@
             "ud105_caption_zip_code": "90210",
             "ud105_caption_phone": "(555) 555-5555",
             "ud105_caption_email": "test@example.com",
+            "ud105_demand_amount": "I'm not sure",
+            "ud105_demand_amount_dropdown": "I'm not sure",
             "ud105_denial": "Specific denials: I say which statements in the complaint are false",
             "ud105_denial_dropdown": "Specific denials: I say which statements in the complaint are false",
             "ud105_denied_false": "Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to m[cont] Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring forx[end]",
@@ -13708,7 +13854,7 @@
             "ud105_verify_name_8": "ud105_defendant_8_name",
             "ud105_verify_name_9": "ud105_defendant_9_name",
             "ud105_verify_name_10": "ud105_defendant_10_name",
-            "ud105_defendant_names": "ud105_biz_1_name, ud105_biz_2_name, ud105_defendant_1_name, ud105_defendant_2_name, ud105_defendant_3_name, ud105_defendant_4_name, ud105_defendant_5_name, ud105_defendant_6_name, ud105_defendant_7_name, ud105_defendant_8_name, ud105_defendant_9_name, ud105_defendant_10_name",
+            "ud105_defendant_names": "ud105_biz_1_name; ud105_biz_2_name; ud105_defendant_1_name; ud105_defendant_2_name; ud105_defendant_3_name; ud105_defendant_4_name; ud105_defendant_5_name; ud105_defendant_6_name; ud105_defendant_7_name; ud105_defendant_8_name; ud105_defendant_9_name; ud105_defendant_10_name",
             "ud105_first_party": "ud105_biz_1_name",
             "case_short_title": "ud105_plaintiff_name Maria Elena Rod[end] v. ud105_biz_1_name",
             "ud105_caption_name": "ud105_lawyer_name",
@@ -13780,8 +13926,8 @@
             "ud105_dw_dot": "the defendants.",
             "ud105_dw_are": "The defendants are",
             "ud105_dw_in": "the defendants in this proceeding.",
-            "ud105_lv1": "I am the attorney for ud105_biz_1_name, ud105_biz_2_name, ud105_defendant_1_name, ud105_defendant_2_name, ud105_defendant_3_name, ud105_defendant_4_name, ud105_defendant_5_name, ud105_defendant_6_name, ud105_defendant_7_name, ud105_defendant_8_name, ud105_defendant_9_name, ud105_defendant_10_name",
-            "ud105_lv2": "I am the attorney for ud105_biz_1_name, ud105_biz_2_name, ud105_defendant_1_name, ud105_defendant_2_name, ud105_defendant_3_name, ud105_defendant_4_name, ud105_defendant_5_name, ud105_defendant_6_name, ud105_defendant_7_name, ud105_defendant_8_name, ud105_defendant_9_name, ud105_defendant_10_name, the defendants in this proceeding.",
+            "ud105_lv1": "I am the attorney for ud105_biz_1_name; ud105_biz_2_name; ud105_defendant_1_name; ud105_defendant_2_name; ud105_defendant_3_name; ud105_defendant_4_name; ud105_defendant_5_name; ud105_defendant_6_name; ud105_defendant_7_name; ud105_defendant_8_name; ud105_defendant_9_name; ud105_defendant_10_name",
+            "ud105_lv2": "I am the attorney for ud105_biz_1_name; ud105_biz_2_name; ud105_defendant_1_name; ud105_defendant_2_name; ud105_defendant_3_name; ud105_defendant_4_name; ud105_defendant_5_name; ud105_defendant_6_name; ud105_defendant_7_name; ud105_defendant_8_name; ud105_defendant_9_name; ud105_defendant_10_name, the defendants in this proceeding.",
             "ud105_word_absent": "absent from the county where I have my office, and for that reason I am making this verification for and on behalf of",
             "ud105_word_unable": "unable to verify this answer because",
             "ud105_word_reason": "and for that reason I am making this verification for and on behalf of",
@@ -13854,6 +14000,7 @@
             "ud105_request_other_yes": true,
             "ud105_uda_did": true,
             "ud105_default_entered_not_sure": true,
+            "ud105_demand_not_sure": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -13896,6 +14043,7 @@
             "question-container-31",
             "question-container-32",
             "question-container-33",
+            "question-container-87",
             "question-container-34",
             "question-container-35",
             "question-container-36",
@@ -13948,7 +14096,7 @@
             "question-container-83"
           ],
           "markers": true,
-          "logic": "26742:n11eqb"
+          "logic": "27041:ev2o0q"
         },
         "minimum": {
           "values": {
@@ -13992,6 +14140,8 @@
             "ud105_caption_zip_code": "90210",
             "ud105_caption_phone": "(555) 555-5555",
             "ud105_caption_email": "test@example.com",
+            "ud105_demand_amount": "I'm not sure",
+            "ud105_demand_amount_dropdown": "I'm not sure",
             "ud105_denial": "Specific denials: I say which statements in the complaint are false",
             "ud105_denial_dropdown": "Specific denials: I say which statements in the complaint are false",
             "ud105_denied_false": "ud105_denied_false",
@@ -14073,7 +14223,7 @@
             "ud105_verify_name_9": "ud105_defendant_9_name",
             "ud105_person_10_sig": "ud105_defendant_10_name",
             "ud105_verify_name_10": "ud105_defendant_10_name",
-            "ud105_defendant_names": "ud105_defendant_1_name, ud105_defendant_2_name, ud105_defendant_3_name, ud105_defendant_4_name, ud105_defendant_5_name, ud105_defendant_6_name, ud105_defendant_7_name, ud105_defendant_8_name, ud105_defendant_9_name, ud105_defendant_10_name",
+            "ud105_defendant_names": "ud105_defendant_1_name; ud105_defendant_2_name; ud105_defendant_3_name; ud105_defendant_4_name; ud105_defendant_5_name; ud105_defendant_6_name; ud105_defendant_7_name; ud105_defendant_8_name; ud105_defendant_9_name; ud105_defendant_10_name",
             "ud105_first_party": "ud105_defendant_1_name",
             "case_short_title": "ud105_plaintiff_name v. ud105_defendant_1_name",
             "ud105_caption_name": "ud105_defendant_1_name",
@@ -14132,8 +14282,8 @@
             "ud105_dw_dot": "the defendants.",
             "ud105_dw_are": "The defendants are",
             "ud105_dw_in": "the defendants in this proceeding.",
-            "ud105_lv1": "I am the attorney for ud105_defendant_1_name, ud105_defendant_2_name, ud105_defendant_3_name, ud105_defendant_4_name, ud105_defendant_5_name, ud105_defendant_6_name, ud105_defendant_7_name, ud105_defendant_8_name, ud105_defendant_9_name, ud105_defendant_10_name",
-            "ud105_lv2": "I am the attorney for ud105_defendant_1_name, ud105_defendant_2_name, ud105_defendant_3_name, ud105_defendant_4_name, ud105_defendant_5_name, ud105_defendant_6_name, ud105_defendant_7_name, ud105_defendant_8_name, ud105_defendant_9_name, ud105_defendant_10_name, the defendants in this proceeding.",
+            "ud105_lv1": "I am the attorney for ud105_defendant_1_name; ud105_defendant_2_name; ud105_defendant_3_name; ud105_defendant_4_name; ud105_defendant_5_name; ud105_defendant_6_name; ud105_defendant_7_name; ud105_defendant_8_name; ud105_defendant_9_name; ud105_defendant_10_name",
+            "ud105_lv2": "I am the attorney for ud105_defendant_1_name; ud105_defendant_2_name; ud105_defendant_3_name; ud105_defendant_4_name; ud105_defendant_5_name; ud105_defendant_6_name; ud105_defendant_7_name; ud105_defendant_8_name; ud105_defendant_9_name; ud105_defendant_10_name, the defendants in this proceeding.",
             "ud105_word_absent": "absent from the county where I have my office, and for that reason I am making this verification for and on behalf of",
             "ud105_word_unable": "unable to verify this answer because",
             "ud105_word_reason": "and for that reason I am making this verification for and on behalf of",
@@ -14176,6 +14326,7 @@
             "ud105_request_other_no": true,
             "ud105_uda_did_not": true,
             "ud105_default_entered_no": true,
+            "ud105_demand_not_sure": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -14199,6 +14350,7 @@
             "question-container-31",
             "question-container-32",
             "question-container-33",
+            "question-container-87",
             "question-container-34",
             "question-container-35",
             "question-container-36",
@@ -14230,11 +14382,11 @@
             "question-container-77"
           ],
           "markers": true,
-          "logic": "26742:n11eqb"
+          "logic": "27041:ev2o0q"
         },
-        "bakedAt": "2026-12-11T03:49:50.876Z"
+        "bakedAt": "2026-12-13T05:29:43.371Z"
       }
     },
-    "bakedAt": "2026-12-11T03:49:50.876Z"
+    "bakedAt": "2026-12-13T05:29:43.371Z"
   }
 }

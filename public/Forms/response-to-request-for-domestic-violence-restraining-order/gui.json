@@ -5,12 +5,145 @@
       "sectionName": "Your Case",
       "questions": [
         {
-          "questionId": 1,
-          "text": "Which county is the court in?",
+          "questionId": 507,
+          "text": "Which of these is true for you?",
           "type": "dropdown",
           "logic": {
             "enabled": false,
             "conditions": []
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "Someone asked for a domestic violence restraining order against me, and my hearing has not happened yet",
+                "type": "checkbox",
+                "nodeId": "dv120_situation_respond",
+                "textboxText": ""
+              },
+              {
+                "trigger": "I want to ask for my own restraining order",
+                "type": "checkbox",
+                "nodeId": "dv120_situation_own_order",
+                "textboxText": ""
+              },
+              {
+                "trigger": "The judge already made a restraining order after my hearing (form DV-130)",
+                "type": "checkbox",
+                "nodeId": "dv120_situation_order_made",
+                "textboxText": ""
+              },
+              {
+                "trigger": "The papers I was served ask for a different kind of restraining order (civil harassment, elder abuse or gun violence)",
+                "type": "checkbox",
+                "nodeId": "dv120_situation_other_kind",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "507",
+                "prevAnswer": "I want to ask for my own restraining order",
+                "message": "This response can't ask for a restraining order for you. It only answers a request someone made against you (form DV-120, page 1, and DV-120-INFO, page 4). To ask for your own domestic violence restraining order, choose FormStar's \"Domestic violence restraining order\". That order is for a spouse or former spouse, a registered domestic partner, someone you date or dated, someone you live or lived with (more than a roommate), the other parent of your child, or a close relative: a parent, child, brother or sister, grandparent or grandchild (Family Code section 6211). It asks about your relationship first and tells you which order fits. If someone also asked for an order against you, pick the first answer here to respond to it too. Your court's self-help center can help as well, for free."
+              },
+              {
+                "prevQuestion": "507",
+                "prevAnswer": "The judge already made a restraining order after my hearing (form DV-130)",
+                "message": "This response is for before your hearing. It tells the judge your side, so the judge can decide whether to make the order (form DV-120, item 3; DV-120-INFO, page 2). Once the judge has made a Restraining Order After Hearing (form DV-130), a response can't change it, and you must obey the order. To ask the judge to change or end it, use a Request to Change or End Restraining Order (form DV-300, Family Code section 6345). FormStar makes that request: choose \"Change or end a domestic violence restraining order\". Your court's self-help center can help as well, for free. If your hearing was moved to a later date and has not happened yet, pick the first answer here."
+              },
+              {
+                "prevQuestion": "507",
+                "prevAnswer": "The papers I was served ask for a different kind of restraining order (civil harassment, elder abuse or gun violence)",
+                "message": "This response answers only a request for a domestic violence restraining order (form DV-100; form DV-120, page 1). Each other kind of restraining order has its own response, and FormStar makes each one. For a civil harassment request (form CH-100), the response is form CH-120 (Code of Civil Procedure section 527.6). For an elder or dependent adult abuse request (form EA-100), the response is form EA-120 (Welfare and Institutions Code section 15657.03). For a gun violence request (form GV-100), the response is form GV-120 (Penal Code section 18170). Look for that form number on FormStar's list of forms. The number of the request is at the top of the first page of the papers you were served."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Look at the papers you were served. A request for a domestic violence restraining order is on form DV-100, and your hearing date is on form DV-109."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "Someone asked for a domestic violence restraining order against me, and my hearing has not happened yet",
+            "I want to ask for my own restraining order",
+            "The judge already made a restraining order after my hearing (form DV-130)",
+            "The papers I was served ask for a different kind of restraining order (civil harassment, elder abuse or gun violence)"
+          ],
+          "labels": [],
+          "nameId": "dv120_situation",
+          "placeholder": ""
+        },
+        {
+          "questionId": 1,
+          "text": "Which county is the court in?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "507",
+                "prevAnswer": "Someone asked for a domestic violence restraining order against me, and my hearing has not happened yet"
+              }
+            ]
           },
           "jump": {
             "enabled": false,
@@ -19788,7 +19921,11 @@
           ],
           "labels": [],
           "nameId": "dv120dv105a_group_2_home_1_address_private",
-          "placeholder": ""
+          "placeholder": "",
+          "askedOnlyWhen": {
+            "filled": "dv120dv105a_group_2_names",
+            "why": "DV-105(A)'s second group of children: a filer who answers No to \"Did any of the children live somewhere different from the children you just listed?\" (Q173) was still asked whether group 2's current address is private (Q175 had Q173 = No among its conditions), then group 2's homes, which no answer could get past without making up a second group (DV-120 scenario 2, December 13, 2026). Q175 and what waits on it are asked only while group 2's names are filled in."
+          }
         },
         {
           "questionId": 176,
@@ -40454,111 +40591,6 @@
           ]
         },
         {
-          "questionId": 356,
-          "text": "What is the total of the monthly payments on those debts?",
-          "type": "money",
-          "logic": {
-            "enabled": true,
-            "conditions": [
-              {
-                "prevQuestion": "350",
-                "prevAnswer": "Rent"
-              },
-              {
-                "prevQuestion": "350",
-                "prevAnswer": "Mortgage"
-              },
-              {
-                "prevQuestion": "348",
-                "prevAnswer": "No"
-              }
-            ]
-          },
-          "jump": {
-            "enabled": false,
-            "conditions": []
-          },
-          "conditionalPDF": {
-            "enabled": false,
-            "pdfName": "",
-            "answer": "Yes"
-          },
-          "hiddenLogic": {
-            "enabled": false,
-            "configs": []
-          },
-          "pdfLogic": {
-            "enabled": false,
-            "conditions": [],
-            "pdfs": []
-          },
-          "alertLogic": {
-            "enabled": false,
-            "message": "",
-            "conditions": []
-          },
-          "checklistLogic": {
-            "enabled": false,
-            "conditions": []
-          },
-          "conditionalAlert": {
-            "enabled": false,
-            "prevQuestion": "",
-            "prevAnswer": "",
-            "text": ""
-          },
-          "subtitle": {
-            "enabled": false,
-            "text": ""
-          },
-          "infoBox": {
-            "enabled": false,
-            "text": ""
-          },
-          "pdfPreview": {
-            "enabled": false,
-            "trigger": "",
-            "title": "",
-            "file": "",
-            "priceId": "",
-            "attachment": "Preview Only",
-            "filename": ""
-          },
-          "latexPreview": {
-            "enabled": false,
-            "trigger": "",
-            "title": "",
-            "filename": "",
-            "content": "",
-            "priceId": "",
-            "attachment": "Preview Only"
-          },
-          "status": {
-            "enabled": false,
-            "trigger": "",
-            "title": ""
-          },
-          "hardAlert": {
-            "enabled": false,
-            "trigger": "",
-            "title": ""
-          },
-          "options": [],
-          "labels": [],
-          "linking": {
-            "enabled": false,
-            "targetId": ""
-          },
-          "image": {
-            "url": "",
-            "width": 0,
-            "height": 0
-          },
-          "nameId": "dv120fl150_expense_installment_payments_total",
-          "placeholder": "",
-          "required": false
-        },
-        {
           "questionId": 357,
           "text": "Do you have another monthly expense that none of these questions has covered?",
           "type": "dropdown",
@@ -40795,8 +40827,8 @@
           "nodeId": "dv120fl150_expense_other"
         },
         {
-          "questionId": 359,
-          "text": "What do all your monthly expenses add up to, counting your rent or mortgage payment once?",
+          "questionId": 360,
+          "text": "How much of your monthly expenses do other people pay?",
           "type": "money",
           "logic": {
             "enabled": true,
@@ -40808,102 +40840,6 @@
               {
                 "prevQuestion": "357",
                 "prevAnswer": "No"
-              }
-            ]
-          },
-          "jump": {
-            "enabled": false,
-            "conditions": []
-          },
-          "conditionalPDF": {
-            "enabled": false,
-            "pdfName": "",
-            "answer": "Yes"
-          },
-          "hiddenLogic": {
-            "enabled": false,
-            "configs": []
-          },
-          "pdfLogic": {
-            "enabled": false,
-            "conditions": [],
-            "pdfs": []
-          },
-          "alertLogic": {
-            "enabled": false,
-            "message": "",
-            "conditions": []
-          },
-          "checklistLogic": {
-            "enabled": false,
-            "conditions": []
-          },
-          "conditionalAlert": {
-            "enabled": false,
-            "prevQuestion": "",
-            "prevAnswer": "",
-            "text": ""
-          },
-          "subtitle": {
-            "enabled": false,
-            "text": ""
-          },
-          "infoBox": {
-            "enabled": false,
-            "text": ""
-          },
-          "pdfPreview": {
-            "enabled": false,
-            "trigger": "",
-            "title": "",
-            "file": "",
-            "priceId": "",
-            "attachment": "Preview Only",
-            "filename": ""
-          },
-          "latexPreview": {
-            "enabled": false,
-            "trigger": "",
-            "title": "",
-            "filename": "",
-            "content": "",
-            "priceId": "",
-            "attachment": "Preview Only"
-          },
-          "status": {
-            "enabled": false,
-            "trigger": "",
-            "title": ""
-          },
-          "hardAlert": {
-            "enabled": false,
-            "trigger": "",
-            "title": ""
-          },
-          "options": [],
-          "labels": [],
-          "linking": {
-            "enabled": false,
-            "targetId": ""
-          },
-          "image": {
-            "url": "",
-            "width": 0,
-            "height": 0
-          },
-          "nameId": "dv120fl150_expense_total",
-          "placeholder": ""
-        },
-        {
-          "questionId": 360,
-          "text": "How much of your monthly expenses do other people pay?",
-          "type": "money",
-          "logic": {
-            "enabled": true,
-            "conditions": [
-              {
-                "prevQuestion": "359",
-                "prevAnswer": "Any Text"
               }
             ]
           },
@@ -49406,7 +49342,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 49,
-  "questionCounter": 507,
+  "questionCounter": 508,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Response to Request for Domestic Violence Restraining Order",
@@ -50472,7 +50408,7 @@
       "pdfFile": "dv120mc030.pdf",
       "pdfName": "MC-030 Declaration (witness statement)",
       "pdfPages": 1,
-      "attachedTo": "",
+      "attachedTo": "DV-120",
       "asksNothing": false
     },
     {
@@ -50484,7 +50420,7 @@
       "pdfFile": "dv120mc0302.pdf",
       "pdfName": "MC-030 Declaration (witness 2)",
       "pdfPages": 1,
-      "attachedTo": "",
+      "attachedTo": "DV-120",
       "asksNothing": false
     },
     {
@@ -50496,7 +50432,7 @@
       "pdfFile": "dv120mc0303.pdf",
       "pdfName": "MC-030 Declaration (witness 3)",
       "pdfPages": 1,
-      "attachedTo": "",
+      "attachedTo": "DV-120",
       "asksNothing": false
     }
   ],
@@ -51545,6 +51481,44 @@
       }
     },
     {
+      "nameId": "dv120fl150_expense_installment_payments_total",
+      "_why": "FL-150 item 13p: \"Monthly payments listed in item 14 (itemize below in 14 and insert total here)\". Added up from the debts in item 14, never asked (tools/fl150-totals.js).",
+      "sumOf": [
+        "dv120fl150_debt_1_monthly_payment",
+        "dv120fl150_debt_2_monthly_payment",
+        "dv120fl150_debt_3_monthly_payment",
+        "dv120fl150_debt_4_monthly_payment",
+        "dv120fl150_debt_5_monthly_payment",
+        "dv120fl150_debt_6_monthly_payment"
+      ]
+    },
+    {
+      "nameId": "dv120fl150_expense_total",
+      "_why": "FL-150 item 13r: \"TOTAL EXPENSES (a-q) (do not add in the amounts in a(1)(a) and (b))\". Lines a(1) to q, p read after the 13p rule above works it out; the mortgage's principal and interest are parts of a(1) and are not added again. Never asked (tools/fl150-totals.js).",
+      "sumOf": [
+        "dv120fl150_expense_rent_or_mortgage",
+        "dv120fl150_expense_property_taxes",
+        "dv120fl150_expense_home_insurance",
+        "dv120fl150_expense_maintenance",
+        "dv120fl150_expense_health_care",
+        "dv120fl150_expense_child_care",
+        "dv120fl150_expense_groceries",
+        "dv120fl150_expense_eating_out",
+        "dv120fl150_expense_utilities",
+        "dv120fl150_expense_telephone_cost",
+        "dv120fl150_expense_laundry",
+        "dv120fl150_expense_clothes",
+        "dv120fl150_expense_education",
+        "dv120fl150_expense_entertainment",
+        "dv120fl150_expense_auto",
+        "dv120fl150_expense_insurance",
+        "dv120fl150_expense_savings",
+        "dv120fl150_expense_charitable",
+        "dv120fl150_expense_installment_payments_total",
+        "dv120fl150_expense_other_amount"
+      ]
+    },
+    {
       "nameId": "dv120dv250_served_dv120",
       "_why": "Item 4: this paper is mailed with the response.",
       "tickWhen": {
@@ -51908,6 +51882,19 @@
       "tickWhen": {
         "all": [
           "dv120_needs_interpreter_yes"
+        ]
+      }
+    },
+    {
+      "nameId": "dv120int300_item1_name",
+      "_why": "INT-300 item 1's Name: the lawyer's name when the filer has a lawyer (DV-120 item 2, \"If you have a lawyer, give their information\"), otherwise the filer's own name. Written as joinWhenTicked with \"otherwise\" (as UD-105's caption): a formula reads every box as dollars, so if(blank(...), name, name) printed nothing (C try 1, December 13, 2026).",
+      "joinWhenTicked": {
+        "when": "dv120_has_lawyer_yes",
+        "fields": [
+          "dv120_lawyer_name"
+        ],
+        "otherwise": [
+          "dv120_restrained_name"
         ]
       }
     },
@@ -52629,6 +52616,25 @@
       }
     },
     {
+      "nameId": "dv120mc030_signer_role",
+      "_why": "MC-030 in this interview is only ever a witness's own statement (DV-120 'Your Next Steps': prepare for your court date by gathering evidence or witnesses; the interview makes one MC-030 for each witness who wants to give a written statement, up to three), signed by the witness, who is neither party, so the signer box is Other (Specify): Witness. dv120mc030_signer_role is one checkbox field with five boxes whose on-values are 1 Plaintiff, 2 Petitioner, 3 Defendant, 4 Respondent, 5 Other; posting 5 ticks Other alone (tools/fill-checkbox-choice.js). Worked out whenever MC-030 is made, which is when the first witness's statement is answered; the second and third copies share the field name and are made only after it (DV-120 scenarios, December 13, 2026).",
+      "formula": {
+        "expr": "5",
+        "when": "dv120mc030_declaration_text",
+        "plain": true
+      }
+    },
+    {
+      "nameId": "dv120mc030_signer_role_other",
+      "_why": "The words beside Other (Specify): the signer is a witness (every MC-030 copy in this interview is a witness's statement).",
+      "wordsWhenTicked": [
+        {
+          "when": "dv120mc030_declaration_text",
+          "words": "Witness"
+        }
+      ]
+    },
+    {
       "nameId": "dv120mc030_court_county",
       "_why": "The caption prints \"SUPERIOR COURT OF CALIFORNIA, COUNTY OF\" and a box for the county alone, which DV-120 asks first.",
       "joinFields": {
@@ -53294,6 +53300,8 @@
       "question": {
         "maximum": {
           "values": {
+            "dv120_situation": "Someone asked for a domestic violence restraining order against me, and my hearing has not happened yet",
+            "dv120_situation_dropdown": "Someone asked for a domestic violence restraining order against me, and my hearing has not happened yet",
             "dv120_court_county": "Yuba",
             "dv120_court_county_yuba": true,
             "dv120_court_county_dropdown": "Yuba",
@@ -54235,12 +54243,10 @@
             "dv120fl150_debt_6_monthly_payment": "$100",
             "dv120fl150_debt_6_balance": "$100",
             "dv120fl150_debt_6_last_payment_date": "2024-06-15",
-            "dv120fl150_expense_installment_payments_total": "100",
             "dv120fl150_has_other_expense": "Yes",
             "dv120fl150_has_other_expense_dropdown": "Yes",
             "dv120fl150_expense_other_description": "~_other_description[end]",
             "dv120fl150_expense_other_amount": "100",
-            "dv120fl150_expense_total": "100",
             "dv120fl150_expense_paid_by_others": "100",
             "dv120fl150_attorney_fees_to_report": "Yes",
             "dv120fl150_attorney_fees_to_report_dropdown": "Yes",
@@ -54378,11 +54384,6 @@
             "dv120mc030w3_declaration_text": "Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrookx[cont] Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring forx[end]",
             "response_to_request_for_domestic_violence_restraining_order_default_checkbox": true,
             "dv120_reasons_more_space": true,
-            "dv120fl150_household_member_1_pays_expenses_yes": true,
-            "dv120fl150_household_member_2_pays_expenses_yes": true,
-            "dv120fl150_household_member_3_pays_expenses_yes": true,
-            "dv120fl150_household_member_4_pays_expenses_yes": true,
-            "dv120fl150_household_member_5_pays_expenses_yes": true,
             "__projectId": "p_dv120_response",
             "dv120_court_state_zip": "CA 90210",
             "dv120_court_city_zip": "dv120_court_city, CA 90210",
@@ -54414,7 +54415,7 @@
             "dv120_armor_exception": true,
             "dv120_reasons": true,
             "dv120_expenses_mine": true,
-            "dv120_pages_attached": "180",
+            "dv120_pages_attached": "189",
             "case_short_title": "dv120_protected_name Maria Elena Rodriguez-Vas[end] v. dv120_restrained_name Maria Elena Rodrig[end]",
             "dv120dv125_travel": true,
             "dv120dv125_records": true,
@@ -54432,6 +54433,8 @@
             "dv120fl150_block_lawyer": "dv120_lawyer_name Maria Elen[end]",
             "dv120fl150_block_name": "dv120_lawyer_name Maria Elen[end]",
             "dv120fl150_attorney_for": "dv120_restrained_name Maria Elena Rodrig[end]",
+            "dv120fl150_expense_installment_payments_total": "600",
+            "dv120fl150_expense_total": "2,400",
             "dv120dv250_served_dv120": true,
             "dv120dv250_served_fl150": true,
             "dv120dv250_served_name": "dv120dv250_their_lawyer_name",
@@ -54439,6 +54442,7 @@
             "dv120int300_witness_language_other": true,
             "dv120int300_witness_language_other_name": "Test Value",
             "dv120int300_party_role_respondent": true,
+            "dv120int300_item1_name": "dv120_lawyer_name Maria Elen[end]",
             "dv120int300w2_witness_language_other": true,
             "dv120int300w2_witness_language_other_name": "Test Value",
             "dv120int300w3_witness_language_other": true,
@@ -54449,6 +54453,13 @@
             "dv120mc030_attorney_for": "dv120_restrained_name Maria Elena Rodrig[end]",
             "dv120mc030_party_lawyer_line": "dv120_lawyer_name Maria Elen[end], ~_number[end], dv120_lawyer_firm Maria Elena Rodriguez-Vasquez 184[end]",
             "dv120mc030_court_city_and_zip": "dv120_court_city 90210",
+            "dv120mc030_signer_role": "5",
+            "dv120mc030_signer_role_other": "Witness",
+            "dv120fl150_household_member_1_pays_expenses_yes": true,
+            "dv120fl150_household_member_2_pays_expenses_yes": true,
+            "dv120fl150_household_member_3_pays_expenses_yes": true,
+            "dv120fl150_household_member_4_pays_expenses_yes": true,
+            "dv120fl150_household_member_5_pays_expenses_yes": true,
             "user_county": "Los Angeles County",
             "dv120_signature_name": "dv120_restrained_name Maria Elena Rodrig[end]",
             "dv120_lawyer_signature_name": "dv120_lawyer_name Maria Elen[end]",
@@ -54569,20 +54580,6 @@
             "dv120dv105a_group_1_home_6_lived_with_other": true,
             "dv120dv105a_group_1_home_7_lived_with_person_asking": true,
             "dv120dv105a_group_1_home_7_lived_with_other": true,
-            "dv120dv105a_group_2_home_1_lived_with_person_asking": true,
-            "dv120dv105a_group_2_home_1_lived_with_other": true,
-            "dv120dv105a_group_2_home_2_lived_with_person_asking": true,
-            "dv120dv105a_group_2_home_2_lived_with_other": true,
-            "dv120dv105a_group_2_home_3_lived_with_person_asking": true,
-            "dv120dv105a_group_2_home_3_lived_with_other": true,
-            "dv120dv105a_group_2_home_4_lived_with_person_asking": true,
-            "dv120dv105a_group_2_home_4_lived_with_other": true,
-            "dv120dv105a_group_2_home_5_lived_with_person_asking": true,
-            "dv120dv105a_group_2_home_5_lived_with_other": true,
-            "dv120dv105a_group_2_home_6_lived_with_person_asking": true,
-            "dv120dv105a_group_2_home_6_lived_with_other": true,
-            "dv120dv105a_group_2_home_7_lived_with_person_asking": true,
-            "dv120dv105a_group_2_home_7_lived_with_other": true,
             "dv120dv105a_group_3_home_1_lived_with_person_asking": true,
             "dv120dv105a_group_3_home_1_lived_with_other": true,
             "dv120dv105a_group_3_home_2_lived_with_person_asking": true,
@@ -54689,14 +54686,6 @@
             "dv120dv105a_group_1_home_6_asked_yes": true,
             "dv120dv105a_group_1_home_7_asked_yes": true,
             "dv120dv105a_group_2_asked_yes": true,
-            "dv120dv105a_group_2_home_1_address_private_yes": true,
-            "dv120dv105a_group_2_home_2_asked_yes": true,
-            "dv120dv105a_group_2_home_3_asked_yes": true,
-            "dv120dv105a_group_2_home_4_asked_yes": true,
-            "dv120dv105a_group_2_home_5_asked_yes": true,
-            "dv120dv105a_group_2_home_6_asked_yes": true,
-            "dv120dv105a_group_2_home_7_asked_yes": true,
-            "dv120dv105a_other_children_on_another_form_yes": true,
             "dv120dv105a_group_3_home_1_address_private_yes": true,
             "dv120dv105a_group_3_home_2_asked_yes": true,
             "dv120dv105a_group_3_home_3_asked_yes": true,
@@ -54758,6 +54747,29 @@
             "dv120mc410_helper_provided_yes": true,
             "dv120mc030_witness_2_needed_yes": true,
             "dv120mc030_witness_3_needed_yes": true,
+            "dv120_situation_respond": true,
+            "dv120dv105a_group_2_home_1_address_private_yes": true,
+            "dv120dv105a_group_2_home_1_lived_with_person_asking": true,
+            "dv120dv105a_group_2_home_1_lived_with_other": true,
+            "dv120dv105a_group_2_home_2_lived_with_person_asking": true,
+            "dv120dv105a_group_2_home_2_lived_with_other": true,
+            "dv120dv105a_group_2_home_3_lived_with_person_asking": true,
+            "dv120dv105a_group_2_home_3_lived_with_other": true,
+            "dv120dv105a_group_2_home_4_lived_with_person_asking": true,
+            "dv120dv105a_group_2_home_4_lived_with_other": true,
+            "dv120dv105a_group_2_home_5_lived_with_person_asking": true,
+            "dv120dv105a_group_2_home_5_lived_with_other": true,
+            "dv120dv105a_group_2_home_6_lived_with_person_asking": true,
+            "dv120dv105a_group_2_home_6_lived_with_other": true,
+            "dv120dv105a_group_2_home_7_lived_with_person_asking": true,
+            "dv120dv105a_group_2_home_7_lived_with_other": true,
+            "dv120dv105a_group_2_home_2_asked_yes": true,
+            "dv120dv105a_group_2_home_3_asked_yes": true,
+            "dv120dv105a_group_2_home_4_asked_yes": true,
+            "dv120dv105a_group_2_home_5_asked_yes": true,
+            "dv120dv105a_group_2_home_6_asked_yes": true,
+            "dv120dv105a_group_2_home_7_asked_yes": true,
+            "dv120dv105a_other_children_on_another_form_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -54768,6 +54780,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-507",
             "question-container-1",
             "question-container-2",
             "question-container-4",
@@ -55100,10 +55113,8 @@
             "question-container-353",
             "question-container-354",
             "question-container-355",
-            "question-container-356",
             "question-container-357",
             "question-container-358",
-            "question-container-359",
             "question-container-360",
             "question-container-384",
             "question-container-385",
@@ -55176,10 +55187,12 @@
             "question-container-504"
           ],
           "markers": true,
-          "logic": "98275:1loaxlc"
+          "logic": "98465:ds8jgi"
         },
         "minimum": {
           "values": {
+            "dv120_situation": "Someone asked for a domestic violence restraining order against me, and my hearing has not happened yet",
+            "dv120_situation_dropdown": "Someone asked for a domestic violence restraining order against me, and my hearing has not happened yet",
             "dv120_court_county": "Del Norte",
             "dv120_court_county_del_norte": true,
             "dv120_court_county_dropdown": "Del Norte",
@@ -55294,6 +55307,7 @@
             "dv120fl150_block_name": "dv120_restrained_name",
             "dv120dv250_served_dv120": true,
             "dv120dv250_served_name": "dv120dv250_their_lawyer_name",
+            "dv120int300_item1_name": "dv120_restrained_name",
             "dv120mc410_court_name_and_address": "Superior Court of California, County of Del Norte, dv120_court_street_address, dv120_court_city, CA 90210",
             "dv120mc030_court_county": "Del Norte",
             "dv120mc030_court_city_and_zip": "dv120_court_city 90210",
@@ -55338,6 +55352,7 @@
             "dv120dv250_to_whom_lawyer": true,
             "dv120dv250_other_papers_gate_no": true,
             "dv120dv250_server_known_no": true,
+            "dv120_situation_respond": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -55348,6 +55363,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-507",
             "question-container-1",
             "question-container-2",
             "question-container-4",
@@ -55409,13 +55425,15 @@
             "question-container-503"
           ],
           "markers": true,
-          "logic": "98275:1loaxlc"
+          "logic": "98465:ds8jgi"
         },
-        "bakedAt": "2026-12-09T23:15:20.396Z"
+        "bakedAt": "2026-12-14T05:29:35.120Z"
       },
       "section": {
         "maximum": {
           "values": {
+            "dv120_situation": "Someone asked for a domestic violence restraining order against me, and my hearing has not happened yet",
+            "dv120_situation_dropdown": "Someone asked for a domestic violence restraining order against me, and my hearing has not happened yet",
             "dv120_court_county": "Yuba",
             "dv120_court_county_yuba": true,
             "dv120_court_county_dropdown": "Yuba",
@@ -56357,12 +56375,10 @@
             "dv120fl150_debt_6_monthly_payment": "$100",
             "dv120fl150_debt_6_balance": "$100",
             "dv120fl150_debt_6_last_payment_date": "2024-06-15",
-            "dv120fl150_expense_installment_payments_total": "100",
             "dv120fl150_has_other_expense": "Yes",
             "dv120fl150_has_other_expense_dropdown": "Yes",
             "dv120fl150_expense_other_description": "~_other_description[end]",
             "dv120fl150_expense_other_amount": "100",
-            "dv120fl150_expense_total": "100",
             "dv120fl150_expense_paid_by_others": "100",
             "dv120fl150_attorney_fees_to_report": "Yes",
             "dv120fl150_attorney_fees_to_report_dropdown": "Yes",
@@ -56500,11 +56516,6 @@
             "dv120mc030w3_declaration_text": "Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrookx[cont] Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring forx[end]",
             "response_to_request_for_domestic_violence_restraining_order_default_checkbox": true,
             "dv120_reasons_more_space": true,
-            "dv120fl150_household_member_1_pays_expenses_yes": true,
-            "dv120fl150_household_member_2_pays_expenses_yes": true,
-            "dv120fl150_household_member_3_pays_expenses_yes": true,
-            "dv120fl150_household_member_4_pays_expenses_yes": true,
-            "dv120fl150_household_member_5_pays_expenses_yes": true,
             "__projectId": "p_dv120_response",
             "dv120_court_state_zip": "CA 90210",
             "dv120_court_city_zip": "dv120_court_city, CA 90210",
@@ -56536,7 +56547,7 @@
             "dv120_armor_exception": true,
             "dv120_reasons": true,
             "dv120_expenses_mine": true,
-            "dv120_pages_attached": "180",
+            "dv120_pages_attached": "189",
             "case_short_title": "dv120_protected_name Maria Elena Rodriguez-Vas[end] v. dv120_restrained_name Maria Elena Rodrig[end]",
             "dv120dv125_travel": true,
             "dv120dv125_records": true,
@@ -56554,6 +56565,8 @@
             "dv120fl150_block_lawyer": "dv120_lawyer_name Maria Elen[end]",
             "dv120fl150_block_name": "dv120_lawyer_name Maria Elen[end]",
             "dv120fl150_attorney_for": "dv120_restrained_name Maria Elena Rodrig[end]",
+            "dv120fl150_expense_installment_payments_total": "600",
+            "dv120fl150_expense_total": "2,400",
             "dv120dv250_served_dv120": true,
             "dv120dv250_served_fl150": true,
             "dv120dv250_served_name": "dv120dv250_their_lawyer_name",
@@ -56561,6 +56574,7 @@
             "dv120int300_witness_language_other": true,
             "dv120int300_witness_language_other_name": "Test Value",
             "dv120int300_party_role_respondent": true,
+            "dv120int300_item1_name": "dv120_lawyer_name Maria Elen[end]",
             "dv120int300w2_witness_language_other": true,
             "dv120int300w2_witness_language_other_name": "Test Value",
             "dv120int300w3_witness_language_other": true,
@@ -56571,6 +56585,13 @@
             "dv120mc030_attorney_for": "dv120_restrained_name Maria Elena Rodrig[end]",
             "dv120mc030_party_lawyer_line": "dv120_lawyer_name Maria Elen[end], ~_number[end], dv120_lawyer_firm Maria Elena Rodriguez-Vasquez 184[end]",
             "dv120mc030_court_city_and_zip": "dv120_court_city 90210",
+            "dv120mc030_signer_role": "5",
+            "dv120mc030_signer_role_other": "Witness",
+            "dv120fl150_household_member_1_pays_expenses_yes": true,
+            "dv120fl150_household_member_2_pays_expenses_yes": true,
+            "dv120fl150_household_member_3_pays_expenses_yes": true,
+            "dv120fl150_household_member_4_pays_expenses_yes": true,
+            "dv120fl150_household_member_5_pays_expenses_yes": true,
             "user_county": "Los Angeles County",
             "dv120_signature_name": "dv120_restrained_name Maria Elena Rodrig[end]",
             "dv120_lawyer_signature_name": "dv120_lawyer_name Maria Elen[end]",
@@ -56691,20 +56712,6 @@
             "dv120dv105a_group_1_home_6_lived_with_other": true,
             "dv120dv105a_group_1_home_7_lived_with_person_asking": true,
             "dv120dv105a_group_1_home_7_lived_with_other": true,
-            "dv120dv105a_group_2_home_1_lived_with_person_asking": true,
-            "dv120dv105a_group_2_home_1_lived_with_other": true,
-            "dv120dv105a_group_2_home_2_lived_with_person_asking": true,
-            "dv120dv105a_group_2_home_2_lived_with_other": true,
-            "dv120dv105a_group_2_home_3_lived_with_person_asking": true,
-            "dv120dv105a_group_2_home_3_lived_with_other": true,
-            "dv120dv105a_group_2_home_4_lived_with_person_asking": true,
-            "dv120dv105a_group_2_home_4_lived_with_other": true,
-            "dv120dv105a_group_2_home_5_lived_with_person_asking": true,
-            "dv120dv105a_group_2_home_5_lived_with_other": true,
-            "dv120dv105a_group_2_home_6_lived_with_person_asking": true,
-            "dv120dv105a_group_2_home_6_lived_with_other": true,
-            "dv120dv105a_group_2_home_7_lived_with_person_asking": true,
-            "dv120dv105a_group_2_home_7_lived_with_other": true,
             "dv120dv105a_group_3_home_1_lived_with_person_asking": true,
             "dv120dv105a_group_3_home_1_lived_with_other": true,
             "dv120dv105a_group_3_home_2_lived_with_person_asking": true,
@@ -56811,14 +56818,6 @@
             "dv120dv105a_group_1_home_6_asked_yes": true,
             "dv120dv105a_group_1_home_7_asked_yes": true,
             "dv120dv105a_group_2_asked_yes": true,
-            "dv120dv105a_group_2_home_1_address_private_yes": true,
-            "dv120dv105a_group_2_home_2_asked_yes": true,
-            "dv120dv105a_group_2_home_3_asked_yes": true,
-            "dv120dv105a_group_2_home_4_asked_yes": true,
-            "dv120dv105a_group_2_home_5_asked_yes": true,
-            "dv120dv105a_group_2_home_6_asked_yes": true,
-            "dv120dv105a_group_2_home_7_asked_yes": true,
-            "dv120dv105a_other_children_on_another_form_yes": true,
             "dv120dv105a_group_3_home_1_address_private_yes": true,
             "dv120dv105a_group_3_home_2_asked_yes": true,
             "dv120dv105a_group_3_home_3_asked_yes": true,
@@ -56880,6 +56879,29 @@
             "dv120mc410_helper_provided_yes": true,
             "dv120mc030_witness_2_needed_yes": true,
             "dv120mc030_witness_3_needed_yes": true,
+            "dv120_situation_respond": true,
+            "dv120dv105a_group_2_home_1_address_private_yes": true,
+            "dv120dv105a_group_2_home_1_lived_with_person_asking": true,
+            "dv120dv105a_group_2_home_1_lived_with_other": true,
+            "dv120dv105a_group_2_home_2_lived_with_person_asking": true,
+            "dv120dv105a_group_2_home_2_lived_with_other": true,
+            "dv120dv105a_group_2_home_3_lived_with_person_asking": true,
+            "dv120dv105a_group_2_home_3_lived_with_other": true,
+            "dv120dv105a_group_2_home_4_lived_with_person_asking": true,
+            "dv120dv105a_group_2_home_4_lived_with_other": true,
+            "dv120dv105a_group_2_home_5_lived_with_person_asking": true,
+            "dv120dv105a_group_2_home_5_lived_with_other": true,
+            "dv120dv105a_group_2_home_6_lived_with_person_asking": true,
+            "dv120dv105a_group_2_home_6_lived_with_other": true,
+            "dv120dv105a_group_2_home_7_lived_with_person_asking": true,
+            "dv120dv105a_group_2_home_7_lived_with_other": true,
+            "dv120dv105a_group_2_home_2_asked_yes": true,
+            "dv120dv105a_group_2_home_3_asked_yes": true,
+            "dv120dv105a_group_2_home_4_asked_yes": true,
+            "dv120dv105a_group_2_home_5_asked_yes": true,
+            "dv120dv105a_group_2_home_6_asked_yes": true,
+            "dv120dv105a_group_2_home_7_asked_yes": true,
+            "dv120dv105a_other_children_on_another_form_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -56890,6 +56912,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-507",
             "question-container-1",
             "question-container-2",
             "question-container-4",
@@ -57222,10 +57245,8 @@
             "question-container-353",
             "question-container-354",
             "question-container-355",
-            "question-container-356",
             "question-container-357",
             "question-container-358",
-            "question-container-359",
             "question-container-360",
             "question-container-384",
             "question-container-385",
@@ -57298,10 +57319,12 @@
             "question-container-504"
           ],
           "markers": true,
-          "logic": "98245:c8l2me"
+          "logic": "98465:ds8jgi"
         },
         "minimum": {
           "values": {
+            "dv120_situation": "Someone asked for a domestic violence restraining order against me, and my hearing has not happened yet",
+            "dv120_situation_dropdown": "Someone asked for a domestic violence restraining order against me, and my hearing has not happened yet",
             "dv120_court_county": "Del Norte",
             "dv120_court_county_del_norte": true,
             "dv120_court_county_dropdown": "Del Norte",
@@ -57416,6 +57439,7 @@
             "dv120fl150_block_name": "dv120_restrained_name",
             "dv120dv250_served_dv120": true,
             "dv120dv250_served_name": "dv120dv250_their_lawyer_name",
+            "dv120int300_item1_name": "dv120_restrained_name",
             "dv120mc410_court_name_and_address": "Superior Court of California, County of Del Norte, dv120_court_street_address, dv120_court_city, CA 90210",
             "dv120mc030_court_county": "Del Norte",
             "dv120mc030_court_city_and_zip": "dv120_court_city 90210",
@@ -57460,6 +57484,7 @@
             "dv120dv250_to_whom_lawyer": true,
             "dv120dv250_other_papers_gate_no": true,
             "dv120dv250_server_known_no": true,
+            "dv120_situation_respond": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -57470,6 +57495,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-507",
             "question-container-1",
             "question-container-2",
             "question-container-4",
@@ -57513,13 +57539,7 @@
             "question-container-90",
             "question-container-94",
             "question-container-144",
-            "question-container-145",
-            "question-container-146",
-            "question-container-147",
             "question-container-205",
-            "question-container-206",
-            "question-container-207",
-            "question-container-208",
             "question-container-274",
             "question-container-275",
             "question-container-384",
@@ -57533,20 +57553,15 @@
             "question-container-473",
             "question-container-475",
             "question-container-479",
-            "question-container-480",
-            "question-container-481",
             "question-container-491",
-            "question-container-492",
-            "question-container-493",
-            "question-container-503",
-            "question-container-504"
+            "question-container-503"
           ],
           "markers": true,
-          "logic": "98245:c8l2me"
+          "logic": "98465:ds8jgi"
         },
-        "bakedAt": "2026-12-09T23:15:39.317Z"
+        "bakedAt": "2026-12-14T05:29:35.120Z"
       }
     },
-    "bakedAt": "2026-12-09T23:15:39.317Z"
+    "bakedAt": "2026-12-14T05:29:35.124Z"
   }
 }

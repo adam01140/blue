@@ -3285,9 +3285,9 @@
           "placeholder": ""
         },
         {
-          "questionId": 26,
-          "text": "Why is the case filed in this county?",
-          "type": "checkbox",
+          "questionId": 589,
+          "text": "Do the children live in the county where you are filing?",
+          "type": "dropdown",
           "logic": {
             "enabled": true,
             "conditions": [
@@ -3302,6 +3302,126 @@
               {
                 "prevQuestion": "25",
                 "prevAnswer": "Any Text"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "Yes, or they can be found there",
+                "type": "checkbox",
+                "nodeId": "fl200_children_county_yes",
+                "textboxText": ""
+              },
+              {
+                "trigger": "No, but a parent has died, and that parent's estate case is, or could be, started in this county",
+                "type": "checkbox",
+                "nodeId": "fl200_children_county_estate",
+                "textboxText": ""
+              },
+              {
+                "trigger": "No, they live in another county",
+                "type": "checkbox",
+                "nodeId": "fl200_children_county_elsewhere",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "589",
+                "prevAnswer": "No, they live in another county",
+                "message": "You can't start this case in this county. The law says a parentage case is filed in the county where the children live or can be found (Family Code section 7620). Go back to the first page, choose the county where the children live, and file at that county's court. A few other counties are allowed too. If a parent has died: the county where that parent's estate case is, or could be, started. If the child is being adopted: a county where the adoption agency has an office, or where the agency looking into the adoption is. If the child was born through a surrogate (gestational carrier): the counties listed in Family Code section 7962. If one of these fits you, ask your court's self-help center how to fill out item 4 of the petition (California Courts Self-Help Guide)."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "That is the county you chose on the first page. A parentage case is filed in the county where the children live or can be found (Family Code section 7620). If a parent has died, it can also be filed where that parent's estate case is, or could be, started. If the child is not born yet, answer about where the pregnant parent lives."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "Yes, or they can be found there",
+            "No, but a parent has died, and that parent's estate case is, or could be, started in this county",
+            "No, they live in another county"
+          ],
+          "labels": [],
+          "nameId": "fl200_children_county",
+          "placeholder": ""
+        },
+        {
+          "questionId": 26,
+          "text": "Why is the case filed in this county?",
+          "type": "checkbox",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "589",
+                "prevAnswer": "Yes, or they can be found there"
+              },
+              {
+                "prevQuestion": "589",
+                "prevAnswer": "No, but a parent has died, and that parent's estate case is, or could be, started in this county"
               }
             ]
           },
@@ -61700,111 +61820,6 @@
           ]
         },
         {
-          "questionId": 559,
-          "text": "What is the total of the monthly payments on those debts?",
-          "type": "money",
-          "logic": {
-            "enabled": true,
-            "conditions": [
-              {
-                "prevQuestion": "553",
-                "prevAnswer": "Rent"
-              },
-              {
-                "prevQuestion": "553",
-                "prevAnswer": "Mortgage"
-              },
-              {
-                "prevQuestion": "551",
-                "prevAnswer": "No"
-              }
-            ]
-          },
-          "jump": {
-            "enabled": false,
-            "conditions": []
-          },
-          "conditionalPDF": {
-            "enabled": false,
-            "pdfName": "",
-            "answer": "Yes"
-          },
-          "hiddenLogic": {
-            "enabled": false,
-            "configs": []
-          },
-          "pdfLogic": {
-            "enabled": false,
-            "conditions": [],
-            "pdfs": []
-          },
-          "alertLogic": {
-            "enabled": false,
-            "message": "",
-            "conditions": []
-          },
-          "checklistLogic": {
-            "enabled": false,
-            "conditions": []
-          },
-          "conditionalAlert": {
-            "enabled": false,
-            "prevQuestion": "",
-            "prevAnswer": "",
-            "text": ""
-          },
-          "subtitle": {
-            "enabled": true,
-            "text": "Add up the monthly payments of the debts you just listed."
-          },
-          "infoBox": {
-            "enabled": false,
-            "text": ""
-          },
-          "pdfPreview": {
-            "enabled": false,
-            "trigger": "",
-            "title": "",
-            "file": "",
-            "priceId": "",
-            "attachment": "Preview Only",
-            "filename": ""
-          },
-          "latexPreview": {
-            "enabled": false,
-            "trigger": "",
-            "title": "",
-            "filename": "",
-            "content": "",
-            "priceId": "",
-            "attachment": "Preview Only"
-          },
-          "status": {
-            "enabled": false,
-            "trigger": "",
-            "title": ""
-          },
-          "hardAlert": {
-            "enabled": false,
-            "trigger": "",
-            "title": ""
-          },
-          "options": [],
-          "labels": [],
-          "linking": {
-            "enabled": false,
-            "targetId": ""
-          },
-          "image": {
-            "url": "",
-            "width": 0,
-            "height": 0
-          },
-          "nameId": "fl200fl150_expense_installment_payments_total",
-          "placeholder": "",
-          "required": false
-        },
-        {
           "questionId": 560,
           "text": "Do you have another monthly expense that none of these questions has covered?",
           "type": "dropdown",
@@ -62041,8 +62056,8 @@
           "nodeId": "fl200fl150_expense_other"
         },
         {
-          "questionId": 562,
-          "text": "What do all your monthly expenses add up to, counting your rent or mortgage payment once?",
+          "questionId": 563,
+          "text": "How much of your monthly expenses do other people pay?",
           "type": "money",
           "logic": {
             "enabled": true,
@@ -62054,102 +62069,6 @@
               {
                 "prevQuestion": "560",
                 "prevAnswer": "No"
-              }
-            ]
-          },
-          "jump": {
-            "enabled": false,
-            "conditions": []
-          },
-          "conditionalPDF": {
-            "enabled": false,
-            "pdfName": "",
-            "answer": "Yes"
-          },
-          "hiddenLogic": {
-            "enabled": false,
-            "configs": []
-          },
-          "pdfLogic": {
-            "enabled": false,
-            "conditions": [],
-            "pdfs": []
-          },
-          "alertLogic": {
-            "enabled": false,
-            "message": "",
-            "conditions": []
-          },
-          "checklistLogic": {
-            "enabled": false,
-            "conditions": []
-          },
-          "conditionalAlert": {
-            "enabled": false,
-            "prevQuestion": "",
-            "prevAnswer": "",
-            "text": ""
-          },
-          "subtitle": {
-            "enabled": true,
-            "text": "Add up every monthly amount you gave on this page: your rent or mortgage payment (once), the other home costs, everyday costs, other costs, debt payments and any other expense."
-          },
-          "infoBox": {
-            "enabled": false,
-            "text": ""
-          },
-          "pdfPreview": {
-            "enabled": false,
-            "trigger": "",
-            "title": "",
-            "file": "",
-            "priceId": "",
-            "attachment": "Preview Only",
-            "filename": ""
-          },
-          "latexPreview": {
-            "enabled": false,
-            "trigger": "",
-            "title": "",
-            "filename": "",
-            "content": "",
-            "priceId": "",
-            "attachment": "Preview Only"
-          },
-          "status": {
-            "enabled": false,
-            "trigger": "",
-            "title": ""
-          },
-          "hardAlert": {
-            "enabled": false,
-            "trigger": "",
-            "title": ""
-          },
-          "options": [],
-          "labels": [],
-          "linking": {
-            "enabled": false,
-            "targetId": ""
-          },
-          "image": {
-            "url": "",
-            "width": 0,
-            "height": 0
-          },
-          "nameId": "fl200fl150_expense_total",
-          "placeholder": ""
-        },
-        {
-          "questionId": 563,
-          "text": "How much of your monthly expenses do other people pay?",
-          "type": "money",
-          "logic": {
-            "enabled": true,
-            "conditions": [
-              {
-                "prevQuestion": "562",
-                "prevAnswer": "Any Text"
               }
             ]
           },
@@ -62251,8 +62170,12 @@
             "enabled": true,
             "conditions": [
               {
-                "prevQuestion": "562",
-                "prevAnswer": "Any Text"
+                "prevQuestion": "560",
+                "prevAnswer": "Yes"
+              },
+              {
+                "prevQuestion": "560",
+                "prevAnswer": "No"
               }
             ]
           },
@@ -65116,7 +65039,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 63,
-  "questionCounter": 589,
+  "questionCounter": 590,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Petition to Determine Parental Relationship",
@@ -75126,6 +75049,44 @@
           "fl200_petitioner_phone"
         ]
       }
+    },
+    {
+      "nameId": "fl200fl150_expense_installment_payments_total",
+      "_why": "FL-150 item 13p: \"Monthly payments listed in item 14 (itemize below in 14 and insert total here)\". Added up from the debts in item 14, never asked (tools/fl150-totals.js).",
+      "sumOf": [
+        "fl200fl150_debt_1_monthly_payment",
+        "fl200fl150_debt_2_monthly_payment",
+        "fl200fl150_debt_3_monthly_payment",
+        "fl200fl150_debt_4_monthly_payment",
+        "fl200fl150_debt_5_monthly_payment",
+        "fl200fl150_debt_6_monthly_payment"
+      ]
+    },
+    {
+      "nameId": "fl200fl150_expense_total",
+      "_why": "FL-150 item 13r: \"TOTAL EXPENSES (a-q) (do not add in the amounts in a(1)(a) and (b))\". Lines a(1) to q, p read after the 13p rule above works it out; the mortgage's principal and interest are parts of a(1) and are not added again. Never asked (tools/fl150-totals.js).",
+      "sumOf": [
+        "fl200fl150_expense_rent_or_mortgage",
+        "fl200fl150_expense_property_taxes",
+        "fl200fl150_expense_home_insurance",
+        "fl200fl150_expense_maintenance",
+        "fl200fl150_expense_health_care",
+        "fl200fl150_expense_child_care",
+        "fl200fl150_expense_groceries",
+        "fl200fl150_expense_eating_out",
+        "fl200fl150_expense_utilities",
+        "fl200fl150_expense_telephone_cost",
+        "fl200fl150_expense_laundry",
+        "fl200fl150_expense_clothes",
+        "fl200fl150_expense_education",
+        "fl200fl150_expense_entertainment",
+        "fl200fl150_expense_auto",
+        "fl200fl150_expense_insurance",
+        "fl200fl150_expense_savings",
+        "fl200fl150_expense_charitable",
+        "fl200fl150_expense_installment_payments_total",
+        "fl200fl150_expense_other_amount"
+      ]
     }
   ],
   "formActivations": [
@@ -75663,6 +75624,8 @@
             "fl200_jurisdiction_the_respondent_had_sexual_intercourse_in_california_which_resulted_in_the_conception_of_the_children": true,
             "fl200_jurisdiction_another_reason": true,
             "fl200_3c_text": "fl200_3c_text Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 9[cont] Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring forx[end]",
+            "fl200_children_county": "Yes, or they can be found there",
+            "fl200_children_county_dropdown": "Yes, or they can be found there",
             "fl200_venue_the_children_live_in_this_county_or_can_be_found_here": true,
             "fl200_venue_a_parent_has_died_and_proceedings_for_that_parent_s_estate_have_been_or_could_be_started_in_this_county": true,
             "fl200_claims_the_respondent_is_the_parent_of_the_children": true,
@@ -77650,12 +77613,10 @@
             "fl200fl150_debt_6_monthly_payment": "$100",
             "fl200fl150_debt_6_balance": "$100",
             "fl200fl150_debt_6_last_payment_date": "2024-06-15",
-            "fl200fl150_expense_installment_payments_total": "100",
             "fl200fl150_has_other_expense": "Yes",
             "fl200fl150_has_other_expense_dropdown": "Yes",
             "fl200fl150_expense_other_description": "~_other_description[end]",
             "fl200fl150_expense_other_amount": "100",
-            "fl200fl150_expense_total": "100",
             "fl200fl150_expense_paid_by_others": "100",
             "fl200fl150_attorney_fees_to_report": "Yes",
             "fl200fl150_attorney_fees_to_report_dropdown": "Yes",
@@ -78000,6 +77961,8 @@
             "fl200fl150_email": "test@example.com",
             "fl200fl150_case_number": "fl200_case_number Maria E[end]",
             "fl200fl150_phone": "(555) 555-5555",
+            "fl200fl150_expense_installment_payments_total": "600",
+            "fl200fl150_expense_total": "2,400",
             "fl200fl341c_other_holiday_1_petitioner_every_year": true,
             "fl200fl341c_other_holiday_2_petitioner_every_year": true,
             "fl200fl341c_other_holiday_3_petitioner_every_year": true,
@@ -78430,6 +78393,7 @@
             "fl200fl150_time_share_known_yes": true,
             "fl200fl150_child_health_insurance_available_yes": true,
             "fl200fl150_has_hardship_yes": true,
+            "fl200_children_county_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -78465,6 +78429,7 @@
             "question-container-23",
             "question-container-24",
             "question-container-25",
+            "question-container-589",
             "question-container-26",
             "question-container-27",
             "question-container-28",
@@ -78910,10 +78875,8 @@
             "question-container-556",
             "question-container-557",
             "question-container-558",
-            "question-container-559",
             "question-container-560",
             "question-container-561",
-            "question-container-562",
             "question-container-563",
             "question-container-564",
             "question-container-565",
@@ -78940,7 +78903,7 @@
             "question-container-588"
           ],
           "markers": true,
-          "logic": "161403:mphb8n"
+          "logic": "161511:1kk5xnt"
         },
         "minimum": {
           "values": {
@@ -78976,6 +78939,8 @@
             "fl200_has_minor_children": "No",
             "fl200_has_minor_children_dropdown": "No",
             "fl200_jurisdiction_the_respondent_lives_in_california": true,
+            "fl200_children_county": "No, but a parent has died, and that parent's estate case is, or could be, started in this county",
+            "fl200_children_county_dropdown": "No, but a parent has died, and that parent's estate case is, or could be, started in this county",
             "fl200_venue_the_children_live_in_this_county_or_can_be_found_here": true,
             "fl200_wants_genetic_testing": "No",
             "fl200_wants_genetic_testing_dropdown": "No",
@@ -79053,6 +79018,7 @@
             "fl200_wants_name_change_no": true,
             "fl200_include_fl150_no": true,
             "fl200_wants_other_orders_no": true,
+            "fl200_children_county_estate": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -79078,6 +79044,7 @@
             "question-container-15",
             "question-container-21",
             "question-container-24",
+            "question-container-589",
             "question-container-26",
             "question-container-27",
             "question-container-31",
@@ -79112,9 +79079,9 @@
             "question-container-475"
           ],
           "markers": true,
-          "logic": "161403:mphb8n"
+          "logic": "161511:1kk5xnt"
         },
-        "bakedAt": "2026-12-10T03:07:12.334Z"
+        "bakedAt": "2026-12-14T01:51:31.052Z"
       },
       "section": {
         "maximum": {
@@ -79206,6 +79173,8 @@
             "fl200_jurisdiction_the_respondent_had_sexual_intercourse_in_california_which_resulted_in_the_conception_of_the_children": true,
             "fl200_jurisdiction_another_reason": true,
             "fl200_3c_text": "fl200_3c_text Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 9[cont] Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring forx[end]",
+            "fl200_children_county": "Yes, or they can be found there",
+            "fl200_children_county_dropdown": "Yes, or they can be found there",
             "fl200_venue_the_children_live_in_this_county_or_can_be_found_here": true,
             "fl200_venue_a_parent_has_died_and_proceedings_for_that_parent_s_estate_have_been_or_could_be_started_in_this_county": true,
             "fl200_claims_the_respondent_is_the_parent_of_the_children": true,
@@ -81193,12 +81162,10 @@
             "fl200fl150_debt_6_monthly_payment": "$100",
             "fl200fl150_debt_6_balance": "$100",
             "fl200fl150_debt_6_last_payment_date": "2024-06-15",
-            "fl200fl150_expense_installment_payments_total": "100",
             "fl200fl150_has_other_expense": "Yes",
             "fl200fl150_has_other_expense_dropdown": "Yes",
             "fl200fl150_expense_other_description": "~_other_description[end]",
             "fl200fl150_expense_other_amount": "100",
-            "fl200fl150_expense_total": "100",
             "fl200fl150_expense_paid_by_others": "100",
             "fl200fl150_attorney_fees_to_report": "Yes",
             "fl200fl150_attorney_fees_to_report_dropdown": "Yes",
@@ -81543,6 +81510,8 @@
             "fl200fl150_email": "test@example.com",
             "fl200fl150_case_number": "fl200_case_number Maria E[end]",
             "fl200fl150_phone": "(555) 555-5555",
+            "fl200fl150_expense_installment_payments_total": "600",
+            "fl200fl150_expense_total": "2,400",
             "fl200fl341c_other_holiday_1_petitioner_every_year": true,
             "fl200fl341c_other_holiday_2_petitioner_every_year": true,
             "fl200fl341c_other_holiday_3_petitioner_every_year": true,
@@ -81973,6 +81942,7 @@
             "fl200fl150_time_share_known_yes": true,
             "fl200fl150_child_health_insurance_available_yes": true,
             "fl200fl150_has_hardship_yes": true,
+            "fl200_children_county_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -82008,6 +81978,7 @@
             "question-container-23",
             "question-container-24",
             "question-container-25",
+            "question-container-589",
             "question-container-26",
             "question-container-27",
             "question-container-28",
@@ -82455,10 +82426,8 @@
             "question-container-556",
             "question-container-557",
             "question-container-558",
-            "question-container-559",
             "question-container-560",
             "question-container-561",
-            "question-container-562",
             "question-container-563",
             "question-container-564",
             "question-container-565",
@@ -82485,7 +82454,7 @@
             "question-container-588"
           ],
           "markers": true,
-          "logic": "161399:1cl1ajf"
+          "logic": "161507:1oct7bx"
         },
         "minimum": {
           "values": {
@@ -82521,6 +82490,8 @@
             "fl200_has_minor_children": "No",
             "fl200_has_minor_children_dropdown": "No",
             "fl200_jurisdiction_the_respondent_lives_in_california": true,
+            "fl200_children_county": "No, but a parent has died, and that parent's estate case is, or could be, started in this county",
+            "fl200_children_county_dropdown": "No, but a parent has died, and that parent's estate case is, or could be, started in this county",
             "fl200_venue_the_children_live_in_this_county_or_can_be_found_here": true,
             "fl200_wants_genetic_testing": "No",
             "fl200_wants_genetic_testing_dropdown": "No",
@@ -82598,6 +82569,7 @@
             "fl200_wants_name_change_no": true,
             "fl200_include_fl150_no": true,
             "fl200_wants_other_orders_no": true,
+            "fl200_children_county_estate": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -82623,6 +82595,7 @@
             "question-container-15",
             "question-container-21",
             "question-container-24",
+            "question-container-589",
             "question-container-26",
             "question-container-27",
             "question-container-31",
@@ -82659,11 +82632,11 @@
             "question-container-475"
           ],
           "markers": true,
-          "logic": "161399:1cl1ajf"
+          "logic": "161507:1oct7bx"
         },
-        "bakedAt": "2026-12-10T03:07:49.023Z"
+        "bakedAt": "2026-12-14T01:51:55.880Z"
       }
     },
-    "bakedAt": "2026-12-10T03:07:49.023Z"
+    "bakedAt": "2026-12-14T01:51:55.880Z"
   }
 }

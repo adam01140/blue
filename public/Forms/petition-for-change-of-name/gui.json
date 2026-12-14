@@ -1908,8 +1908,8 @@
       "sectionName": "Whose Names Are Changing",
       "questions": [
         {
-          "questionId": 11,
-          "text": "Whose name are you asking the court to change?",
+          "questionId": 266,
+          "text": "Are you asking for any of these name changes so the name matches the person's gender identity?",
           "type": "dropdown",
           "logic": {
             "enabled": true,
@@ -1917,6 +1917,115 @@
               {
                 "prevQuestion": "9",
                 "prevAnswer": "Any Text"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "No",
+                "type": "checkbox",
+                "nodeId": "nc100_gender_screen_no",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Yes",
+                "type": "checkbox",
+                "nodeId": "nc100_gender_screen_yes",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "266",
+                "prevAnswer": "Yes",
+                "message": "This petition (form NC-100) can't be used for a name change to match gender identity. The form itself says so. It points to form NC-200 instead, or to form NC-300 (adults) or NC-500 (children) if you also ask the court to recognize a change of gender. Those petitions are not printed in a newspaper (form NC-200-INFO). FormStar's \"Change your gender and name\" interview fills them in."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Form NC-100 is not used for that. A name change to match gender identity has its own petition, and it is not printed in a newspaper."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "No",
+            "Yes"
+          ],
+          "labels": [],
+          "nameId": "nc100_gender_screen",
+          "placeholder": ""
+        },
+        {
+          "questionId": 11,
+          "text": "Whose name are you asking the court to change?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "266",
+                "prevAnswer": "No"
               }
             ]
           },
@@ -3069,6 +3178,18 @@
                 "type": "checkbox",
                 "nodeId": "nc100_res_differs",
                 "textboxText": ""
+              },
+              {
+                "trigger": "They live in a different California county",
+                "type": "checkbox",
+                "nodeId": "nc100_res_other_county",
+                "textboxText": ""
+              },
+              {
+                "trigger": "They live outside California, and it isn't about a marriage license or birth certificate from this county",
+                "type": "checkbox",
+                "nodeId": "nc100_res_out_of_state_other",
+                "textboxText": ""
               }
             ]
           },
@@ -3078,9 +3199,20 @@
             "pdfs": []
           },
           "alertLogic": {
-            "enabled": false,
+            "enabled": true,
             "message": "",
-            "conditions": []
+            "conditions": [
+              {
+                "prevQuestion": "21",
+                "prevAnswer": "They live in a different California county",
+                "message": "A name change is filed in the superior court of the county where the person lives (Code of Civil Procedure section 1276; form NC-100-INFO, item 1). Go back to the first page and choose the county where they live."
+              },
+              {
+                "prevQuestion": "21",
+                "prevAnswer": "They live outside California, and it isn't about a marriage license or birth certificate from this county",
+                "message": "A California court can change the name of someone who lives in another state only to change a California marriage license or birth certificate. The petition is filed in the county where the marriage took place or the birth certificate was issued (Code of Civil Procedure section 1276; form NC-100-INFO, item 1). If that is a different county, go back to the first page and choose it. Otherwise, ask a court in the state where you live."
+              }
+            ]
           },
           "checklistLogic": {
             "enabled": false,
@@ -3132,7 +3264,9 @@
             "They live in this county",
             "They live outside California and want the name changed on a marriage license; the marriage was in this county",
             "They live outside California and want the name changed on a birth certificate issued in this county",
-            "It is different for different people"
+            "It is different for different people",
+            "They live in a different California county",
+            "They live outside California, and it isn't about a marriage license or birth certificate from this county"
           ],
           "labels": [],
           "nameId": "nc100_residence",
@@ -4225,7 +4359,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "You declare this under penalty of perjury."
+            "text": "You declare this under penalty of perjury. If you must register, the law says the judge has to say no unless the judge decides the new name is in the interest of justice and won't put public safety at risk (Code of Civil Procedure section 1279.5). When you give your reasons for the change, explain why it should be allowed. If the judge grants it, you must tell the police chief of your city, or the county sheriff if you don't live in a city, within 5 working days."
           },
           "infoBox": {
             "enabled": false,
@@ -17041,7 +17175,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "In most cases the order is published once a week for four weeks in a newspaper the court accepts. The court's self-help center or the clerk can give you the list. If you don't know yet, answer No: the court completes item 3."
+            "text": "In most cases the order is published once a week for four weeks in a newspaper that prints legal notices. The court or its self-help center can give you a list. If you don't know yet, answer No: the newspaper's name is left blank on the order, and you write it in before you file. If you live outside California, the order is published where you live, and the form doesn't need the paper's name."
           },
           "infoBox": {
             "enabled": false,
@@ -18348,7 +18482,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 30,
-  "questionCounter": 266,
+  "questionCounter": 267,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Petition for Change of Name",
@@ -26327,7 +26461,7 @@
       "nameId": "nc120_publish",
       "tickWhen": {
         "all": [
-          "nc120_paper_name"
+          "nc100_sah_no"
         ]
       }
     },
@@ -26335,7 +26469,7 @@
       "nameId": "nc120_publish_here",
       "tickWhen": {
         "all": [
-          "nc120_paper_name"
+          "nc100_sah_no"
         ],
         "none": [
           "nc100_res_marriage",
@@ -26346,7 +26480,7 @@
     {
       "nameId": "nc120_newspaper",
       "joinWhenTicked": {
-        "when": "nc120_publish_here",
+        "when": "nc120_publish",
         "fields": [
           "nc120_paper_name"
         ],
@@ -26357,13 +26491,30 @@
       "nameId": "nc120_publish_elsewhere",
       "tickWhen": {
         "all": [
-          "nc120_paper_name"
+          "nc100_sah_no"
         ],
         "any": [
           "nc100_res_marriage",
           "nc100_res_birth"
         ]
       }
+    },
+    {
+      "nameId": "nc120_order_other",
+      "tickWhen": {
+        "all": [
+          "nc100_sah_yes"
+        ]
+      }
+    },
+    {
+      "nameId": "nc120_order_other_text",
+      "wordsWhenTicked": [
+        {
+          "when": "nc120_order_other",
+          "words": "Not to be published. The petitioner is a Safe at Home participant asking for this name change to avoid domestic violence, stalking, sexual assault or human trafficking (Code Civ. Proc., § 1277(b))."
+        }
+      ]
     },
     {
       "nameId": "nc100_me_on",
@@ -28995,6 +29146,8 @@
             "nc100_sah_zip_code": "90210",
             "nc100_party_phone": "(555) 555-5555",
             "nc100_party_email": "test@example.com",
+            "nc100_gender_screen": "No",
+            "nc100_gender_screen_dropdown": "No",
             "nc100_who": "My own name and one or more children's names",
             "nc100_who_dropdown": "My own name and one or more children's names",
             "nc100_requester": "Someone else, such as a grandparent or another relative",
@@ -29470,6 +29623,8 @@
             "nc110g_c4_gp4_name": "nc110g_c4_q_b_gm_name",
             "nc110g_c4_gp4_street": "nc110g_c4_q_b_gm_street",
             "nc110g_c4_gp4_city": "nc110g_c4_q_b_gm_city",
+            "nc120_order_other": true,
+            "nc120_order_other_text": "Not to be published. The petitioner is a Safe at Home participant asking for this name change to avoid domestic violence, stalking, sexual assault or human trafficking (Code Civ. Proc., § 1277(b)).",
             "nc130_row_1_current": "nc100_party_name Maria Elena R[end]",
             "nc130_row_1_proposed": "Confidential, on file with Secretary of State",
             "nc130g_c1_child_name": "nc110_c1_current Maria Elena Rodriguez-Vasquez 1847 North Willowbr[end]",
@@ -29562,6 +29717,7 @@
             "nc420_reason_stalking": true,
             "nc420_reason_sexual_assault": true,
             "nc420_reason_trafficking": true,
+            "nc100_gender_screen_no": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -29581,6 +29737,7 @@
             "question-container-8",
             "question-container-9",
             "question-container-10",
+            "question-container-266",
             "question-container-11",
             "question-container-12",
             "question-container-14",
@@ -29708,7 +29865,7 @@
             "question-container-258"
           ],
           "markers": true,
-          "logic": "34368:1o24myn"
+          "logic": "34676:94f6cd"
         },
         "minimum": {
           "values": {
@@ -29736,6 +29893,8 @@
             "nc100_home_zip_code": "90210",
             "nc100_party_phone": "(555) 555-5555",
             "nc100_party_email": "test@example.com",
+            "nc100_gender_screen": "No",
+            "nc100_gender_screen_dropdown": "No",
             "nc100_who": "My own name and one or more children's names",
             "nc100_who_dropdown": "My own name and one or more children's names",
             "nc100_requester": "Someone else, such as a grandparent or another relative",
@@ -30002,6 +30161,8 @@
             "nc110_c4_line2": "nc110_c4_city, nc110_c4_county County, IL 90210",
             "nc110g_c4_child_line1": "nc110_c4_street",
             "nc110g_c4_child_line2": "nc110_c4_city, nc110_c4_county County, IL 90210",
+            "nc120_publish": true,
+            "nc120_publish_here": true,
             "nc130_row_1_current": "nc100_party_name",
             "nc130_row_1_proposed": "nc110_me_new_name",
             "nc130_row_2_current": "nc110_c1_current",
@@ -30072,6 +30233,7 @@
             "nc110_c4_same_np_no": true,
             "nc110_c4_parents_died_no": true,
             "nc120_paper_known_no": true,
+            "nc100_gender_screen_no": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -30090,6 +30252,7 @@
             "question-container-6",
             "question-container-9",
             "question-container-10",
+            "question-container-266",
             "question-container-11",
             "question-container-12",
             "question-container-14",
@@ -30167,9 +30330,9 @@
             "question-container-253"
           ],
           "markers": true,
-          "logic": "34368:1o24myn"
+          "logic": "34676:94f6cd"
         },
-        "bakedAt": "2026-12-10T23:20:36.984Z"
+        "bakedAt": "2026-12-13T09:40:21.439Z"
       },
       "section": {
         "maximum": {
@@ -30200,6 +30363,8 @@
             "nc100_sah_zip_code": "90210",
             "nc100_party_phone": "(555) 555-5555",
             "nc100_party_email": "test@example.com",
+            "nc100_gender_screen": "No",
+            "nc100_gender_screen_dropdown": "No",
             "nc100_who": "My own name and one or more children's names",
             "nc100_who_dropdown": "My own name and one or more children's names",
             "nc100_requester": "Someone else, such as a grandparent or another relative",
@@ -30675,6 +30840,8 @@
             "nc110g_c4_gp4_name": "nc110g_c4_q_b_gm_name",
             "nc110g_c4_gp4_street": "nc110g_c4_q_b_gm_street",
             "nc110g_c4_gp4_city": "nc110g_c4_q_b_gm_city",
+            "nc120_order_other": true,
+            "nc120_order_other_text": "Not to be published. The petitioner is a Safe at Home participant asking for this name change to avoid domestic violence, stalking, sexual assault or human trafficking (Code Civ. Proc., § 1277(b)).",
             "nc130_row_1_current": "nc100_party_name Maria Elena R[end]",
             "nc130_row_1_proposed": "Confidential, on file with Secretary of State",
             "nc130g_c1_child_name": "nc110_c1_current Maria Elena Rodriguez-Vasquez 1847 North Willowbr[end]",
@@ -30767,6 +30934,7 @@
             "nc420_reason_stalking": true,
             "nc420_reason_sexual_assault": true,
             "nc420_reason_trafficking": true,
+            "nc100_gender_screen_no": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -30786,6 +30954,7 @@
             "question-container-8",
             "question-container-9",
             "question-container-10",
+            "question-container-266",
             "question-container-11",
             "question-container-12",
             "question-container-14",
@@ -30913,7 +31082,7 @@
             "question-container-258"
           ],
           "markers": true,
-          "logic": "34352:sf2p8v"
+          "logic": "34660:i6qo31"
         },
         "minimum": {
           "values": {
@@ -30941,6 +31110,8 @@
             "nc100_home_zip_code": "90210",
             "nc100_party_phone": "(555) 555-5555",
             "nc100_party_email": "test@example.com",
+            "nc100_gender_screen": "No",
+            "nc100_gender_screen_dropdown": "No",
             "nc100_who": "My own name and one or more children's names",
             "nc100_who_dropdown": "My own name and one or more children's names",
             "nc100_requester": "Someone else, such as a grandparent or another relative",
@@ -31207,6 +31378,8 @@
             "nc110_c4_line2": "nc110_c4_city, nc110_c4_county County, IL 90210",
             "nc110g_c4_child_line1": "nc110_c4_street",
             "nc110g_c4_child_line2": "nc110_c4_city, nc110_c4_county County, IL 90210",
+            "nc120_publish": true,
+            "nc120_publish_here": true,
             "nc130_row_1_current": "nc100_party_name",
             "nc130_row_1_proposed": "nc110_me_new_name",
             "nc130_row_2_current": "nc110_c1_current",
@@ -31277,6 +31450,7 @@
             "nc110_c4_same_np_no": true,
             "nc110_c4_parents_died_no": true,
             "nc120_paper_known_no": true,
+            "nc100_gender_screen_no": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -31295,6 +31469,7 @@
             "question-container-6",
             "question-container-9",
             "question-container-10",
+            "question-container-266",
             "question-container-11",
             "question-container-12",
             "question-container-14",
@@ -31380,11 +31555,11 @@
             "question-container-253"
           ],
           "markers": true,
-          "logic": "34352:sf2p8v"
+          "logic": "34660:i6qo31"
         },
-        "bakedAt": "2026-12-10T23:20:53.276Z"
+        "bakedAt": "2026-12-13T09:40:37.596Z"
       }
     },
-    "bakedAt": "2026-12-10T23:20:53.276Z"
+    "bakedAt": "2026-12-13T09:40:37.597Z"
   }
 }

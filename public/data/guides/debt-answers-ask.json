@@ -126,7 +126,7 @@
    },
    {
     "name": "A verification (MC-030), if the complaint is verified",
-    "text": "Your statement, under penalty of perjury, that your answer is true. The law requires it when the complaint you were served is verified."
+    "text": "Your statement, under penalty of perjury, that your answer is true. FormStar adds it when the complaint is verified. A verified complaint for more than $35,000 needs one by law."
    },
    {
     "name": "Extra pages, if needed",
@@ -178,7 +178,7 @@
      },
      {
       "type": "p",
-      "text": "There are exceptions, such as some debts over $1,000 that were handed to someone else to collect. FormStar asks about your complaint and picks the form that fits. If the complaint is verified, your answer must be verified too, and FormStar adds the verification."
+      "text": "There are exceptions, such as some debts over $1,000 that were handed to someone else to collect. FormStar asks about your complaint and picks the form that fits. If the complaint is verified, FormStar adds a verification to your answer. The law requires one when a verified complaint asks for more than $35,000."
      }
     ]
    },
@@ -294,14 +294,73 @@
  "checklists": {
   "answer-contract": [
    {
-    "text": "Read every page of your answer (PLD-C-010). Make sure your name, the case number, and the court match your Summons. Then sign it. The forms you sign are dated today. If you sign on a later day, cross out the date and write the day you sign. If others answer with you and none of you has a lawyer, each of you signs."
+    "text": "Read every page of your answer (PLD-C-010). Make sure your name, the case number, and the court match your Summons. Then sign it at the end of page 2.",
+    "if": {
+     "answer": {
+      "pldc010_answering_to": "A complaint"
+     },
+     "answerNot": {
+      "pldc010_has_lawyer": "Yes"
+     }
+    }
    },
    {
-    "text": "Your complaint is verified, so your answer must be verified too. Sign the verification (MC-030): each of you answering signs it, under penalty of perjury. Keep it right behind the answer, and serve and file it with the answer.",
+    "text": "Read every page of your answer (PLD-C-010). Make sure the names, the case number, and the court match the cross-complaint you were served. Then sign it at the end of page 2.",
+    "if": {
+     "answer": {
+      "pldc010_answering_to": "A cross-complaint"
+     },
+     "answerNot": {
+      "pldc010_has_lawyer": "Yes"
+     }
+    }
+   },
+   {
+    "text": "Read every page of your answer (PLD-C-010) with your lawyer, {{pldc010_lawyer_name}}. Your lawyer signs it at the end of page 2.",
+    "if": {
+     "answer": {
+      "pldc010_has_lawyer": "Yes"
+     }
+    }
+   },
+   {
+    "text": "Each person answering with you signs too, on the signature page right behind the answer (MC-025).",
+    "if": {
+     "answer": {
+      "pldc010_more_def_1": "Yes",
+      "pldc010_has_lawyer": "No"
+     }
+    }
+   },
+   {
+    "text": "The forms you sign are dated today. If you sign on a later day, cross out the date and write the day you sign.",
+    "if": {
+     "anyForms": [
+      "MC-030",
+      "DISC-010"
+     ]
+    }
+   },
+   {
+    "text": "Your complaint is verified, so FormStar verified your answer too. Sign the verification (MC-030), under penalty of perjury. That means you swear the answer is true. Keep it right behind the answer, and serve and file it with the answer.",
     "if": {
      "anyForms": [
       "MC-030"
-     ]
+     ],
+     "answerNot": {
+      "pldc010_more_def_1": "Yes"
+     }
+    }
+   },
+   {
+    "text": "Your complaint is verified, so FormStar verified your answer too. Sign the verification (MC-030): each of you answering signs it, under penalty of perjury. That means you swear the answer is true. Keep it right behind the answer, and serve and file it with the answer.",
+    "if": {
+     "anyForms": [
+      "MC-030"
+     ],
+     "answer": {
+      "pldc010_more_def_1": "Yes"
+     }
     }
    },
    {
@@ -313,13 +372,26 @@
     }
    },
    {
-    "text": "Make 2 copies of everything. Keep one for yourself."
+    "text": "Make copies of everything: one for each person named on your proof of service, and one more for the clerk to stamp and give back to you. Keep that one."
    },
    {
-    "text": "Have an adult who is 18 or older and not in the case serve the answer. You can't do it yourself. The usual way is first-class mail (not certified mail) to the plaintiff's lawyer, or to the plaintiff if they have no lawyer. Mail a copy, never the original."
+    "text": "Have an adult who is 18 or older and not in the case mail a copy to each person named on your proof of service. You can't do it yourself. Use first-class mail, not certified mail. Mail a copy of the answer, never the original.",
+    "if": {
+     "answer": {
+      "pldc010_serve_how": "By mail"
+     }
+    }
    },
    {
-    "text": "If you got a Case Questionnaire, sign your filled-in one (DISC-010) and serve it on the plaintiff with your answer. The court doesn't get a copy. The proof of service lists it.",
+    "text": "Have an adult who is 18 or older and not in the case hand a copy to each person named on your proof of service. You can't do it yourself. Hand over a copy of the answer, never the original.",
+    "if": {
+     "answer": {
+      "pldc010_serve_how": "By hand (personal delivery)"
+     }
+    }
+   },
+   {
+    "text": "Sign your filled-in Case Questionnaire (DISC-010). Send the signed original with your answer to the one who sent it to you, and keep a copy. The court doesn't get one. The proof of service lists it.",
     "if": {
      "anyForms": [
       "DISC-010"
@@ -327,16 +399,83 @@
     }
    },
    {
-    "text": "If the answer was mailed, the person who mailed it fills out and signs the Proof of Service by First-Class Mail (POS-030). If it was handed over in person, they use the Proof of Personal Service (POS-020) instead. If more than one person or lawyer was served, they list them all on the attachment page (POS-030(P) or POS-020(P))."
+    "text": "After mailing, that person fills in the rest of the Proof of Service by First-Class Mail (POS-030) in your packet and signs it. They write the date, the city they mailed from, and their own name and address.",
+    "if": {
+     "anyForms": [
+      "POS-030"
+     ]
+    }
    },
    {
-    "text": "File the original answer and proof of service, plus a copy of each, with the clerk at the court on your Summons. The clerk keeps the originals and stamps and returns your copies. If you mail them, include a stamped envelope addressed to you. Some courts let you file online."
+    "text": "After handing it over, that person fills in the rest of the Proof of Personal Service (POS-020) in your packet and signs it. They write the date, the time, and their own name and address.",
+    "if": {
+     "anyForms": [
+      "POS-020"
+     ]
+    }
    },
    {
-    "text": "Do all of this within 30 days after you were served, or 40 days after the papers were mailed to you if they were left with someone else. If the last day is a weekend or court holiday, you have until the next court day. Serve first, then file."
+    "text": "Keep the page that lists everyone who got a copy (POS-030(P)) right behind the proof of service.",
+    "if": {
+     "anyForms": [
+      "POS-030(P)"
+     ]
+    }
    },
    {
-    "text": "Pay the filing fee: $225, $370, or $435, depending on how much the plaintiff is asking for. Some of these fees are a little higher in Riverside, San Bernardino and San Francisco counties. If you can't afford it, ask the court to waive it: file a Request to Waive Court Fees (FW-001) with your answer. FormStar's \"Ask the court to waive its fees\" interview fills one in."
+    "text": "Keep the page that lists everyone who got a copy (POS-020(P)) right behind the proof of service.",
+    "if": {
+     "anyForms": [
+      "POS-020(P)"
+     ]
+    }
+   },
+   {
+    "text": "File the original answer and proof of service, plus a copy of each, with the clerk at the court named at the top of your answer. The clerk keeps the originals and stamps and returns your copies. If you mail them, include a stamped envelope addressed to you. Some courts let you file online."
+   },
+   {
+    "text": "Do all of this within 30 days after you were served, or 40 days after the papers were mailed to you if they were left with someone else. If the last day is a weekend or court holiday, you have until the next court day. Serve first, then file.",
+    "if": {
+     "answer": {
+      "pldc010_answering_to": "A complaint"
+     }
+    }
+   },
+   {
+    "text": "Do all of this within 30 days after the cross-complaint was served on you (Code of Civil Procedure section 432.10). If the last day is a weekend or court holiday, you have until the next court day. Serve first, then file.",
+    "if": {
+     "answer": {
+      "pldc010_answering_to": "A cross-complaint"
+     }
+    }
+   },
+   {
+    "text": "Pay the filing fee: $225, $370, or $435, depending on how much the plaintiff is asking for. Some of these fees are a little higher in Riverside, San Bernardino and San Francisco counties. If you can't afford it, ask the court to waive it: file a Request to Waive Court Fees (FW-001) with your answer. FormStar's \"Ask the court to waive its fees\" interview fills one in.",
+    "if": {
+     "answer": {
+      "pldc010_answering_to": "A complaint"
+     },
+     "answerNot": {
+      "pldc010_more_def_1": "Yes"
+     }
+    }
+   },
+   {
+    "text": "Each of you answering pays a filing fee, even on one answer: $225, $370, or $435 each, depending on how much the plaintiff is asking for. Some of these fees are a little higher in Riverside, San Bernardino and San Francisco counties. Anyone who can't afford it can ask the court to waive it with their own Request to Waive Court Fees (FW-001). FormStar's \"Ask the court to waive its fees\" interview fills one in.",
+    "if": {
+     "answer": {
+      "pldc010_answering_to": "A complaint",
+      "pldc010_more_def_1": "Yes"
+     }
+    }
+   },
+   {
+    "text": "The filing fee is paid once, with each party's first paper in the case. If you started the case as the plaintiff, or already filed a paper in it, there is no fee for this answer. If this answer is your first paper, pay the fee: $225, $370, or $435, depending on how much the case is for. If you can't afford it, ask the court to waive it with a Request to Waive Court Fees (FW-001). FormStar's \"Ask the court to waive its fees\" interview fills one in.",
+    "if": {
+     "answer": {
+      "pldc010_answering_to": "A cross-complaint"
+     }
+    }
    },
    {
     "text": "Watch your mail. If the other side sends you written questions or requests (discovery), answer by the deadline. If you don't, you could lose your case or owe more money. If you move, file and serve a Notice of Change of Address (MC-040)."

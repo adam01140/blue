@@ -96,102 +96,6 @@
           "placeholder": ""
         },
         {
-          "questionId": 2,
-          "text": "How old are you?",
-          "type": "money",
-          "logic": {
-            "enabled": true,
-            "conditions": [
-              {
-                "prevQuestion": "1",
-                "prevAnswer": "Any Text"
-              }
-            ]
-          },
-          "jump": {
-            "enabled": false,
-            "conditions": []
-          },
-          "conditionalPDF": {
-            "enabled": false,
-            "pdfName": "",
-            "answer": "Yes"
-          },
-          "hiddenLogic": {
-            "enabled": false,
-            "configs": []
-          },
-          "pdfLogic": {
-            "enabled": false,
-            "conditions": [],
-            "pdfs": []
-          },
-          "alertLogic": {
-            "enabled": false,
-            "message": "",
-            "conditions": []
-          },
-          "checklistLogic": {
-            "enabled": false,
-            "conditions": []
-          },
-          "conditionalAlert": {
-            "enabled": false,
-            "prevQuestion": "",
-            "prevAnswer": "",
-            "text": ""
-          },
-          "subtitle": {
-            "enabled": false,
-            "text": ""
-          },
-          "infoBox": {
-            "enabled": false,
-            "text": ""
-          },
-          "pdfPreview": {
-            "enabled": false,
-            "trigger": "",
-            "title": "",
-            "file": "",
-            "priceId": "",
-            "attachment": "Preview Only",
-            "filename": ""
-          },
-          "latexPreview": {
-            "enabled": false,
-            "trigger": "",
-            "title": "",
-            "filename": "",
-            "content": "",
-            "priceId": "",
-            "attachment": "Preview Only"
-          },
-          "status": {
-            "enabled": false,
-            "trigger": "",
-            "title": ""
-          },
-          "hardAlert": {
-            "enabled": false,
-            "trigger": "",
-            "title": ""
-          },
-          "options": [],
-          "labels": [],
-          "linking": {
-            "enabled": false,
-            "targetId": ""
-          },
-          "image": {
-            "url": "",
-            "width": 0,
-            "height": 0
-          },
-          "nameId": "ch100_protected_age",
-          "placeholder": ""
-        },
-        {
           "questionId": 3,
           "text": "Do you have a lawyer for this case?",
           "type": "dropdown",
@@ -840,6 +744,115 @@
           "placeholder": ""
         },
         {
+          "questionId": 337,
+          "text": "Is the person you want protection from your spouse or ex, someone you dated, your child's other parent, or a close relative?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "7",
+                "prevAnswer": "Any Text"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "No",
+                "type": "checkbox",
+                "nodeId": "ch100_close_relationship_no",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Yes",
+                "type": "checkbox",
+                "nodeId": "ch100_close_relationship_yes",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "337",
+                "prevAnswer": "Yes",
+                "message": "This form is not for someone close to you. The court's guide says a civil harassment restraining order (Code of Civil Procedure section 527.6) is for someone you are not close to, like a neighbor or coworker. For a spouse or ex, someone you dated, your child's other parent, a close relative, or someone you lived with as a family, the law has a domestic violence restraining order instead (Family Code sections 6211 and 6300). If you file the wrong type, the judge can't decide your request and you have to start over. A domestic violence order has no filing fee. It can also order the person to move out and make orders about your children. FormStar's \"Ask for a domestic violence restraining order\" interview helps you ask for one."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "A close relative is a parent, child, brother, sister, grandparent or grandchild, or one of these by marriage, like a mother-in-law or stepchild. Also answer Yes if you live or lived with them as a family, more than just roommates. Answer No for a neighbor, coworker, roommate, landlord, friend or stranger, or an aunt, uncle, cousin, niece or nephew."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "No",
+            "Yes"
+          ],
+          "labels": [],
+          "nameId": "ch100_close_relationship",
+          "placeholder": ""
+        },
+        {
           "questionId": 8,
           "text": "How old is the person you want protection from?",
           "type": "money",
@@ -847,8 +860,8 @@
             "enabled": true,
             "conditions": [
               {
-                "prevQuestion": "7",
-                "prevAnswer": "Any Text"
+                "prevQuestion": "337",
+                "prevAnswer": "No"
               }
             ]
           },
@@ -943,8 +956,8 @@
             "enabled": true,
             "conditions": [
               {
-                "prevQuestion": "7",
-                "prevAnswer": "Any Text"
+                "prevQuestion": "337",
+                "prevAnswer": "No"
               }
             ]
           },
@@ -10534,8 +10547,7 @@
             "height": 0
           },
           "nameId": "chclets_protected_date_of_birth",
-          "placeholder": "",
-          "required": false
+          "placeholder": ""
         },
         {
           "questionId": 90,
@@ -10545,16 +10557,8 @@
             "enabled": true,
             "conditions": [
               {
-                "prevQuestion": "86",
-                "prevAnswer": "Male"
-              },
-              {
-                "prevQuestion": "86",
-                "prevAnswer": "Female"
-              },
-              {
-                "prevQuestion": "86",
-                "prevAnswer": "Nonbinary"
+                "prevQuestion": "89",
+                "prevAnswer": "Any Text"
               }
             ]
           },
@@ -22911,326 +22915,6 @@
       "sectionName": "A Witness's Statement",
       "questions": [
         {
-          "questionId": 302,
-          "text": "What is the court's mailing address?",
-          "type": "text",
-          "logic": {
-            "enabled": true,
-            "conditions": [
-              {
-                "prevQuestion": "18",
-                "prevAnswer": "Any Text"
-              }
-            ]
-          },
-          "jump": {
-            "enabled": false,
-            "conditions": []
-          },
-          "conditionalPDF": {
-            "enabled": false,
-            "pdfName": "",
-            "answer": "Yes"
-          },
-          "hiddenLogic": {
-            "enabled": false,
-            "configs": []
-          },
-          "pdfLogic": {
-            "enabled": false,
-            "conditions": [],
-            "pdfs": []
-          },
-          "alertLogic": {
-            "enabled": false,
-            "message": "",
-            "conditions": []
-          },
-          "checklistLogic": {
-            "enabled": false,
-            "conditions": []
-          },
-          "conditionalAlert": {
-            "enabled": false,
-            "prevQuestion": "",
-            "prevAnswer": "",
-            "text": ""
-          },
-          "subtitle": {
-            "enabled": true,
-            "text": "Leave this empty when the court gets mail at its street address."
-          },
-          "infoBox": {
-            "enabled": false,
-            "text": ""
-          },
-          "pdfPreview": {
-            "enabled": false,
-            "trigger": "",
-            "title": "",
-            "file": "",
-            "priceId": "",
-            "attachment": "Preview Only",
-            "filename": ""
-          },
-          "latexPreview": {
-            "enabled": false,
-            "trigger": "",
-            "title": "",
-            "filename": "",
-            "content": "",
-            "priceId": "",
-            "attachment": "Preview Only"
-          },
-          "status": {
-            "enabled": false,
-            "trigger": "",
-            "title": ""
-          },
-          "hardAlert": {
-            "enabled": false,
-            "trigger": "",
-            "title": ""
-          },
-          "options": [],
-          "labels": [],
-          "linking": {
-            "enabled": false,
-            "targetId": ""
-          },
-          "image": {
-            "url": "",
-            "width": 0,
-            "height": 0
-          },
-          "nameId": "chmc030_court_mailing_address",
-          "placeholder": "",
-          "required": false
-        },
-        {
-          "questionId": 303,
-          "text": "What city and ZIP code is the court in?",
-          "type": "multipleTextboxes",
-          "logic": {
-            "enabled": true,
-            "conditions": [
-              {
-                "prevQuestion": "18",
-                "prevAnswer": "Any Text"
-              }
-            ]
-          },
-          "jump": {
-            "enabled": false,
-            "conditions": []
-          },
-          "conditionalPDF": {
-            "enabled": false,
-            "pdfName": "",
-            "answer": "Yes"
-          },
-          "hiddenLogic": {
-            "enabled": false,
-            "configs": []
-          },
-          "pdfLogic": {
-            "enabled": false,
-            "pdfName": "",
-            "pdfDisplayName": "",
-            "stripePriceId": "",
-            "conditions": []
-          },
-          "alertLogic": {
-            "enabled": false,
-            "message": "",
-            "conditions": []
-          },
-          "checklistLogic": {
-            "enabled": false,
-            "conditions": []
-          },
-          "conditionalAlert": {
-            "enabled": false,
-            "prevQuestion": "",
-            "prevAnswer": "",
-            "text": ""
-          },
-          "subtitle": {
-            "enabled": false,
-            "text": ""
-          },
-          "infoBox": {
-            "enabled": false,
-            "text": ""
-          },
-          "pdfPreview": {
-            "enabled": false,
-            "trigger": "",
-            "title": "",
-            "file": "",
-            "priceId": "",
-            "attachment": "Preview Only",
-            "filename": ""
-          },
-          "latexPreview": {
-            "enabled": false,
-            "trigger": "",
-            "title": "",
-            "filename": "",
-            "content": "",
-            "priceId": "",
-            "attachment": "Preview Only"
-          },
-          "status": {
-            "enabled": false,
-            "trigger": "",
-            "title": ""
-          },
-          "hardAlert": {
-            "enabled": false,
-            "trigger": "",
-            "title": ""
-          },
-          "options": [],
-          "labels": [],
-          "linking": {
-            "enabled": false,
-            "targetId": ""
-          },
-          "image": {
-            "url": "",
-            "width": 0,
-            "height": 0
-          },
-          "allFieldsInOrder": [
-            {
-              "type": "label",
-              "label": "City",
-              "nodeId": "chmc030_court_city",
-              "order": 1,
-              "prefill": ""
-            },
-            {
-              "type": "label",
-              "label": "ZIP code",
-              "nodeId": "chmc030_court_zip_code",
-              "order": 2,
-              "prefill": ""
-            }
-          ],
-          "textboxes": [
-            {
-              "label": "",
-              "nameId": "chmc030_court_city",
-              "placeholder": "chmc030_court_city"
-            },
-            {
-              "label": "",
-              "nameId": "chmc030_court_zip_code",
-              "placeholder": "chmc030_court_zip_code"
-            }
-          ],
-          "amounts": [],
-          "nodeId": "chmc030_court_location"
-        },
-        {
-          "questionId": 304,
-          "text": "What is the name of the court's branch or courthouse?",
-          "type": "text",
-          "logic": {
-            "enabled": true,
-            "conditions": [
-              {
-                "prevQuestion": "18",
-                "prevAnswer": "Any Text"
-              }
-            ]
-          },
-          "jump": {
-            "enabled": false,
-            "conditions": []
-          },
-          "conditionalPDF": {
-            "enabled": false,
-            "pdfName": "",
-            "answer": "Yes"
-          },
-          "hiddenLogic": {
-            "enabled": false,
-            "configs": []
-          },
-          "pdfLogic": {
-            "enabled": false,
-            "conditions": [],
-            "pdfs": []
-          },
-          "alertLogic": {
-            "enabled": false,
-            "message": "",
-            "conditions": []
-          },
-          "checklistLogic": {
-            "enabled": false,
-            "conditions": []
-          },
-          "conditionalAlert": {
-            "enabled": false,
-            "prevQuestion": "",
-            "prevAnswer": "",
-            "text": ""
-          },
-          "subtitle": {
-            "enabled": false,
-            "text": ""
-          },
-          "infoBox": {
-            "enabled": false,
-            "text": ""
-          },
-          "pdfPreview": {
-            "enabled": false,
-            "trigger": "",
-            "title": "",
-            "file": "",
-            "priceId": "",
-            "attachment": "Preview Only",
-            "filename": ""
-          },
-          "latexPreview": {
-            "enabled": false,
-            "trigger": "",
-            "title": "",
-            "filename": "",
-            "content": "",
-            "priceId": "",
-            "attachment": "Preview Only"
-          },
-          "status": {
-            "enabled": false,
-            "trigger": "",
-            "title": ""
-          },
-          "hardAlert": {
-            "enabled": false,
-            "trigger": "",
-            "title": ""
-          },
-          "options": [],
-          "labels": [],
-          "linking": {
-            "enabled": false,
-            "targetId": ""
-          },
-          "image": {
-            "url": "",
-            "width": 0,
-            "height": 0
-          },
-          "nameId": "chmc030_court_branch_name",
-          "placeholder": "",
-          "required": false
-        },
-        {
           "questionId": 309,
           "text": "What is your witness's full name?",
           "type": "text",
@@ -24399,7 +24083,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 42,
-  "questionCounter": 337,
+  "questionCounter": 338,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Civil Harassment Restraining Order Packet",
@@ -24616,15 +24300,6 @@
     },
     {
       "id": "linkedField0",
-      "linkedFieldId": "chmc030_court_city_and_zip",
-      "fields": [
-        "chmc030_court_city",
-        "chmc030_court_zip_code"
-      ],
-      "join": " "
-    },
-    {
-      "id": "linkedField1",
       "linkedFieldId": "chmc030_party_city_state_zip",
       "fields": [
         "ch100_protected_city",
@@ -25918,6 +25593,15 @@
       ]
     },
     {
+      "nameId": "ch100_protected_age",
+      "_why": "CH-100 item 1 (your age), worked out from the date of birth the filer gives for CLETS-001 and today's date; asked both, the two could disagree.",
+      "timeBetween": {
+        "from": "chclets_protected_date_of_birth",
+        "to": "current_date",
+        "part": "years"
+      }
+    },
+    {
       "nameId": "chclets_protected_phone",
       "_why": "Item 3 asks for the filer's own telephone. CH-100 item 1b asked for it already, except when the filer has a lawyer, where item 1b holds the lawyer's number; then this box is left blank rather than print the lawyer's phone as the filer's.",
       "joinWhenTicked": {
@@ -27071,6 +26755,19 @@
       }
     },
     {
+      "nameId": "chint300_item1_name",
+      "_why": "INT-300 item 1's Name: the lawyer's name when the filer has a lawyer (the form: \"If you have a lawyer, give your lawyer's information\"; the address, State Bar number and firm beside it are the lawyer's), otherwise the filer's own name. A joined answer, not a formula: a formula reads every box as an amount, so a name came out blank (DV-120 helper, December 13, 2026).",
+      "joinWhenTicked": {
+        "when": "ch100_lawyer_name",
+        "fields": [
+          "ch100_lawyer_name"
+        ],
+        "otherwise": [
+          "ch100_protected_name"
+        ]
+      }
+    },
+    {
       "nameId": "chint300_party_role_petitioner",
       "_why": "Item 2: the filer asks for the interpreter and is the petitioner in this case, so the box is ticked whenever the answer that brings INT-300 in is given.",
       "tickWhen": {
@@ -27774,6 +27471,56 @@
       }
     },
     {
+      "nameId": "chmc030_signer_role",
+      "_why": "MC-030 in this packet is only ever a witness's own statement (CH-100-INFO: bring witnesses' written statements under oath; form MC-030), signed by the witness, who is neither party, so the signer box is Other (Specify): Witness. chmc030_signer_role is one checkbox field with five boxes whose on-values are 1 Plaintiff, 2 Petitioner, 3 Defendant, 4 Respondent, 5 Other; posting 5 ticks Other alone (tools/fill-checkbox-choice.js). Worked out whenever MC-030 is made, which is when the first witness's statement is answered; the second and third copies share the field name and are made only after it (CH scenarios, December 12, 2026).",
+      "formula": {
+        "expr": "5",
+        "when": "chmc030_declaration_text",
+        "plain": true
+      }
+    },
+    {
+      "nameId": "chmc030_signer_role_other",
+      "_why": "The words beside Other (Specify): the signer is a witness (every MC-030 copy in this packet is a witness's statement).",
+      "wordsWhenTicked": [
+        {
+          "when": "chmc030_declaration_text",
+          "words": "Witness"
+        }
+      ]
+    },
+    {
+      "nameId": "chmc030_court_city_and_zip",
+      "_why": "CITY AND ZIP CODE: the court's city and ZIP from CH-100's court address (as CM-010 writes it), not asked a second time.",
+      "joinFields": {
+        "fields": [
+          "ch100_court_city",
+          "ch100_court_zip_code"
+        ],
+        "separator": " "
+      }
+    },
+    {
+      "nameId": "chmc030_court_mailing_address",
+      "_why": "MAILING ADDRESS: the court's mailing address the filer gives for the cover sheet (CM-010, asked of every filer); empty when the court gets mail at its street address.",
+      "joinFields": {
+        "fields": [
+          "chcm010_court_mailing"
+        ],
+        "separator": " "
+      }
+    },
+    {
+      "nameId": "chmc030_court_branch_name",
+      "_why": "BRANCH NAME: the courthouse the filer names for the cover sheet (CM-010, asked of every filer).",
+      "joinFields": {
+        "fields": [
+          "chcm010_court_branch"
+        ],
+        "separator": " "
+      }
+    },
+    {
       "nameId": "chmc030_court_county",
       "_why": "The caption prints \"SUPERIOR COURT OF CALIFORNIA, COUNTY OF\" and a box for the county alone, which CH-100 asks first (\"Which county's Superior Court are you filing in?\").",
       "joinFields": {
@@ -28174,17 +27921,6 @@
         {
           "questionId": 327,
           "section": 40
-        }
-      ]
-    },
-    {
-      "nameId": "ch100_protected_age",
-      "askedInSection": 1,
-      "questionId": 2,
-      "alsoAnswers": [
-        {
-          "questionId": 88,
-          "section": 15
         }
       ]
     },
@@ -28838,51 +28574,6 @@
           "section": 49
         }
       ]
-    },
-    {
-      "nameId": "chmc030_court_mailing_address",
-      "askedInSection": 38,
-      "questionId": 302,
-      "alsoAnswers": [
-        {
-          "questionId": 313,
-          "section": 39
-        },
-        {
-          "questionId": 324,
-          "section": 40
-        }
-      ]
-    },
-    {
-      "nameId": "chmc030_court_location",
-      "askedInSection": 38,
-      "questionId": 303,
-      "alsoAnswers": [
-        {
-          "questionId": 314,
-          "section": 39
-        },
-        {
-          "questionId": 325,
-          "section": 40
-        }
-      ]
-    },
-    {
-      "nameId": "chmc030_court_branch_name",
-      "askedInSection": 38,
-      "questionId": 304,
-      "alsoAnswers": [
-        {
-          "questionId": 315,
-          "section": 39
-        },
-        {
-          "questionId": 326,
-          "section": 40
-        }
-      ]
     }
   ],
   "courtLookups": [
@@ -28903,7 +28594,6 @@
         "maximum": {
           "values": {
             "ch100_protected_name": "ch100_protected_name Maria Elena Rod[end]",
-            "ch100_protected_age": "100",
             "ch100_has_lawyer": "Yes",
             "ch100_has_lawyer_dropdown": "Yes",
             "ch100_lawyer_name": "ch100_lawyer_name Maria Elena Rodr[end]",
@@ -28920,6 +28610,8 @@
             "ch100_protected_fax": "(555) 555-5555",
             "ch100_protected_email": "test@example.com",
             "ch100_restrained_name": "ch100_restrained_name Maria Elena R[end]",
+            "ch100_close_relationship": "No",
+            "ch100_close_relationship_dropdown": "No",
             "ch100_restrained_age": "100",
             "ch100_knows_restrained_address": "Yes",
             "ch100_knows_restrained_address_dropdown": "Yes",
@@ -29704,10 +29396,6 @@
             "chmc410_helper_name": "chmc410_helper_name Maria Ele[end]",
             "chmc410_helper_email": "test@example.com",
             "chmc410_helper_phone": "(555) 555-5555",
-            "chmc030_court_mailing_address": "chmc030_court_mailing_address Maria Elena[end]",
-            "chmc030_court_city": "~mc030_court_city[end]",
-            "chmc030_court_zip_code": "90210",
-            "chmc030_court_branch_name": "chmc030_court_branch_name Maria Elena Rod[end]",
             "chmc030_witness_name": "chmc030_witness_name Maria Elena Rod[end]",
             "chmc030_declaration_text": "Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrookx[cont] Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring forx[end]",
             "chmc030_witness_2_needed": "Yes",
@@ -29806,6 +29494,7 @@
             "chint300_party_role_petitioner": true,
             "chint300_witness_language_other": true,
             "chint300_witness_language_other_name": "Test Value",
+            "chint300_item1_name": "ch100_lawyer_name Maria Elena Rodr[end]",
             "chint300w2_witness_language_other": true,
             "chint300w2_witness_language_other_name": "Test Value",
             "chint300w3_witness_language_other": true,
@@ -29815,6 +29504,11 @@
             "chmc030_court_county": "Yuba",
             "chmc030_attorney_for": "ch100_protected_name Maria Elena Rod[end]",
             "chmc030_party_lawyer_line": "ch100_lawyer_name Maria Elena Rodr[end], ~_number, ch100_lawyer_firm Maria Elena Rodriguez-V[end]",
+            "chmc030_signer_role": "5",
+            "chmc030_signer_role_other": "Witness",
+            "chmc030_court_city_and_zip": "ch100_court_city 90210",
+            "chmc030_court_mailing_address": "chcm010_court_mailing Maria Elena Rodriguez-Vasquez 1847 Nort[end]",
+            "chmc030_court_branch_name": "chcm010_court_branch Maria Elena Rodriguez-Vasquez 1847 North[end]",
             "chcm010_party_name": "ch100_lawyer_name Maria Elena Rodr[end]",
             "chcm010_party_state": "WY",
             "chcm010_attorney_for": "ch100_protected_name Maria Elena Rod[end]",
@@ -29846,7 +29540,6 @@
             "chmc410_city_state_zip": "ch100_protected_city[end] WY 90210",
             "chmc410_when_and_where": "chmc410_accommodation_when Maria Elena R[end]; chmc410_accommodation_where Maria Elenax[end]",
             "chmc410_signature_printed_name": "ch100_protected_name Maria Elena Rod[end]",
-            "chmc030_court_city_and_zip": "~mc030_court_city[end] 90210",
             "chmc030_party_city_state_zip": "ch100_protected_city[end] WY 90210",
             "ch100_has_lawyer_yes": true,
             "ch100_knows_restrained_address_yes": true,
@@ -29976,6 +29669,7 @@
             "chmc410_helper_provided_yes": true,
             "chmc030_witness_2_needed_yes": true,
             "chmc030_witness_3_needed_yes": true,
+            "ch100_close_relationship_no": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -29987,12 +29681,12 @@
           },
           "shown": [
             "question-container-1",
-            "question-container-2",
             "question-container-3",
             "question-container-4",
             "question-container-5",
             "question-container-6",
             "question-container-7",
+            "question-container-337",
             "question-container-8",
             "question-container-9",
             "question-container-10",
@@ -30173,9 +29867,6 @@
             "question-container-298",
             "question-container-299",
             "question-container-300",
-            "question-container-302",
-            "question-container-303",
-            "question-container-304",
             "question-container-309",
             "question-container-310",
             "question-container-311",
@@ -30188,12 +29879,11 @@
             "question-container-336"
           ],
           "markers": true,
-          "logic": "48863:hgw1qt"
+          "logic": "48305:6s85ep"
         },
         "minimum": {
           "values": {
             "ch100_protected_name": "ch100_protected_name",
-            "ch100_protected_age": "100",
             "ch100_has_lawyer": "No",
             "ch100_has_lawyer_dropdown": "No",
             "ch100_protected_street": "ch100_protected_street",
@@ -30207,6 +29897,8 @@
             "ch100_protected_fax": "(555) 555-5555",
             "ch100_protected_email": "test@example.com",
             "ch100_restrained_name": "ch100_restrained_name",
+            "ch100_close_relationship": "No",
+            "ch100_close_relationship_dropdown": "No",
             "ch100_restrained_age": "100",
             "ch100_knows_restrained_address": "No",
             "ch100_knows_restrained_address_dropdown": "No",
@@ -30322,8 +30014,12 @@
             "chser001_forms_to_serve": "CH-109, CH-100, blank CH-120, CH-120-INFO, blank CH-250",
             "chser001_person_date_of_birth_or_age": "06-15-2024, age 100",
             "chser001_court_case_name": "ch100_protected_name v. ch100_restrained_name",
+            "chint300_item1_name": "ch100_protected_name",
             "chmc410_court_name_and_address": "Superior Court of California, County of Del Norte, ch100_court_street, ch100_court_city, CA 90210",
             "chmc030_court_county": "Del Norte",
+            "chmc030_court_city_and_zip": "ch100_court_city 90210",
+            "chmc030_court_mailing_address": "chcm010_court_mailing",
+            "chmc030_court_branch_name": "chcm010_court_branch",
             "chcm010_party_name": "ch100_protected_name",
             "chcm010_party_state": "IL",
             "chcm010_case_name": "ch100_protected_name v. ch100_restrained_name",
@@ -30375,6 +30071,7 @@
             "chclets_protected_gender_nonbinary": true,
             "chclets_protected_english_no": true,
             "ch110_restrained_gender_nonbinary": true,
+            "ch100_close_relationship_no": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -30386,11 +30083,11 @@
           },
           "shown": [
             "question-container-1",
-            "question-container-2",
             "question-container-3",
             "question-container-5",
             "question-container-6",
             "question-container-7",
+            "question-container-337",
             "question-container-8",
             "question-container-9",
             "question-container-11",
@@ -30443,9 +30140,6 @@
             "question-container-220",
             "question-container-246",
             "question-container-294",
-            "question-container-302",
-            "question-container-303",
-            "question-container-304",
             "question-container-309",
             "question-container-320",
             "question-container-331",
@@ -30453,15 +30147,14 @@
             "question-container-336"
           ],
           "markers": true,
-          "logic": "48863:hgw1qt"
+          "logic": "48305:6s85ep"
         },
-        "bakedAt": "2026-12-09T18:37:10.191Z"
+        "bakedAt": "2026-12-14T01:34:30.956Z"
       },
       "section": {
         "maximum": {
           "values": {
             "ch100_protected_name": "ch100_protected_name Maria Elena Rod[end]",
-            "ch100_protected_age": "100",
             "ch100_has_lawyer": "Yes",
             "ch100_has_lawyer_dropdown": "Yes",
             "ch100_lawyer_name": "ch100_lawyer_name Maria Elena Rodr[end]",
@@ -30478,6 +30171,8 @@
             "ch100_protected_fax": "(555) 555-5555",
             "ch100_protected_email": "test@example.com",
             "ch100_restrained_name": "ch100_restrained_name Maria Elena R[end]",
+            "ch100_close_relationship": "No",
+            "ch100_close_relationship_dropdown": "No",
             "ch100_restrained_age": "100",
             "ch100_knows_restrained_address": "Yes",
             "ch100_knows_restrained_address_dropdown": "Yes",
@@ -31262,10 +30957,6 @@
             "chmc410_helper_name": "chmc410_helper_name Maria Ele[end]",
             "chmc410_helper_email": "test@example.com",
             "chmc410_helper_phone": "(555) 555-5555",
-            "chmc030_court_mailing_address": "chmc030_court_mailing_address Maria Elena[end]",
-            "chmc030_court_city": "~mc030_court_city[end]",
-            "chmc030_court_zip_code": "90210",
-            "chmc030_court_branch_name": "chmc030_court_branch_name Maria Elena Rod[end]",
             "chmc030_witness_name": "chmc030_witness_name Maria Elena Rod[end]",
             "chmc030_declaration_text": "Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrookx[cont] Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring forx[end]",
             "chmc030_witness_2_needed": "Yes",
@@ -31364,6 +31055,7 @@
             "chint300_party_role_petitioner": true,
             "chint300_witness_language_other": true,
             "chint300_witness_language_other_name": "Test Value",
+            "chint300_item1_name": "ch100_lawyer_name Maria Elena Rodr[end]",
             "chint300w2_witness_language_other": true,
             "chint300w2_witness_language_other_name": "Test Value",
             "chint300w3_witness_language_other": true,
@@ -31373,6 +31065,11 @@
             "chmc030_court_county": "Yuba",
             "chmc030_attorney_for": "ch100_protected_name Maria Elena Rod[end]",
             "chmc030_party_lawyer_line": "ch100_lawyer_name Maria Elena Rodr[end], ~_number, ch100_lawyer_firm Maria Elena Rodriguez-V[end]",
+            "chmc030_signer_role": "5",
+            "chmc030_signer_role_other": "Witness",
+            "chmc030_court_city_and_zip": "ch100_court_city 90210",
+            "chmc030_court_mailing_address": "chcm010_court_mailing Maria Elena Rodriguez-Vasquez 1847 Nort[end]",
+            "chmc030_court_branch_name": "chcm010_court_branch Maria Elena Rodriguez-Vasquez 1847 North[end]",
             "chcm010_party_name": "ch100_lawyer_name Maria Elena Rodr[end]",
             "chcm010_party_state": "WY",
             "chcm010_attorney_for": "ch100_protected_name Maria Elena Rod[end]",
@@ -31404,7 +31101,6 @@
             "chmc410_city_state_zip": "ch100_protected_city[end] WY 90210",
             "chmc410_when_and_where": "chmc410_accommodation_when Maria Elena R[end]; chmc410_accommodation_where Maria Elenax[end]",
             "chmc410_signature_printed_name": "ch100_protected_name Maria Elena Rod[end]",
-            "chmc030_court_city_and_zip": "~mc030_court_city[end] 90210",
             "chmc030_party_city_state_zip": "ch100_protected_city[end] WY 90210",
             "ch100_has_lawyer_yes": true,
             "ch100_knows_restrained_address_yes": true,
@@ -31534,6 +31230,7 @@
             "chmc410_helper_provided_yes": true,
             "chmc030_witness_2_needed_yes": true,
             "chmc030_witness_3_needed_yes": true,
+            "ch100_close_relationship_no": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -31545,12 +31242,12 @@
           },
           "shown": [
             "question-container-1",
-            "question-container-2",
             "question-container-3",
             "question-container-4",
             "question-container-5",
             "question-container-6",
             "question-container-7",
+            "question-container-337",
             "question-container-8",
             "question-container-9",
             "question-container-10",
@@ -31731,9 +31428,6 @@
             "question-container-298",
             "question-container-299",
             "question-container-300",
-            "question-container-302",
-            "question-container-303",
-            "question-container-304",
             "question-container-309",
             "question-container-310",
             "question-container-311",
@@ -31746,12 +31440,11 @@
             "question-container-336"
           ],
           "markers": true,
-          "logic": "48829:17pkxbz"
+          "logic": "48283:1apzhf3"
         },
         "minimum": {
           "values": {
             "ch100_protected_name": "ch100_protected_name",
-            "ch100_protected_age": "100",
             "ch100_has_lawyer": "No",
             "ch100_has_lawyer_dropdown": "No",
             "ch100_protected_street": "ch100_protected_street",
@@ -31765,6 +31458,8 @@
             "ch100_protected_fax": "(555) 555-5555",
             "ch100_protected_email": "test@example.com",
             "ch100_restrained_name": "ch100_restrained_name",
+            "ch100_close_relationship": "No",
+            "ch100_close_relationship_dropdown": "No",
             "ch100_restrained_age": "100",
             "ch100_knows_restrained_address": "No",
             "ch100_knows_restrained_address_dropdown": "No",
@@ -31880,8 +31575,12 @@
             "chser001_forms_to_serve": "CH-109, CH-100, blank CH-120, CH-120-INFO, blank CH-250",
             "chser001_person_date_of_birth_or_age": "06-15-2024, age 100",
             "chser001_court_case_name": "ch100_protected_name v. ch100_restrained_name",
+            "chint300_item1_name": "ch100_protected_name",
             "chmc410_court_name_and_address": "Superior Court of California, County of Del Norte, ch100_court_street, ch100_court_city, CA 90210",
             "chmc030_court_county": "Del Norte",
+            "chmc030_court_city_and_zip": "ch100_court_city 90210",
+            "chmc030_court_mailing_address": "chcm010_court_mailing",
+            "chmc030_court_branch_name": "chcm010_court_branch",
             "chcm010_party_name": "ch100_protected_name",
             "chcm010_party_state": "IL",
             "chcm010_case_name": "ch100_protected_name v. ch100_restrained_name",
@@ -31933,6 +31632,7 @@
             "chclets_protected_gender_nonbinary": true,
             "chclets_protected_english_no": true,
             "ch110_restrained_gender_nonbinary": true,
+            "ch100_close_relationship_no": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -31944,11 +31644,11 @@
           },
           "shown": [
             "question-container-1",
-            "question-container-2",
             "question-container-3",
             "question-container-5",
             "question-container-6",
             "question-container-7",
+            "question-container-337",
             "question-container-8",
             "question-container-9",
             "question-container-11",
@@ -31998,13 +31698,9 @@
             "question-container-179",
             "question-container-199",
             "question-container-211",
-            "question-container-212",
             "question-container-220",
             "question-container-246",
             "question-container-294",
-            "question-container-302",
-            "question-container-303",
-            "question-container-304",
             "question-container-309",
             "question-container-310",
             "question-container-311",
@@ -32017,11 +31713,11 @@
             "question-container-336"
           ],
           "markers": true,
-          "logic": "48829:17pkxbz"
+          "logic": "48283:1apzhf3"
         },
-        "bakedAt": "2026-12-09T18:37:27.716Z"
+        "bakedAt": "2026-12-14T01:34:47.916Z"
       }
     },
-    "bakedAt": "2026-12-09T18:37:27.718Z"
+    "bakedAt": "2026-12-14T01:34:47.917Z"
   }
 }

@@ -262,7 +262,20 @@
         "text": "Ask if your court needs any local forms too. Check the court's website, call the clerk, or ask the family law facilitator (a free helper at the court)."
       },
       {
-        "text": "Make 2 copies of every form. File the originals and copies with the court clerk in your county. The clerk stamps them, gives you a case number, and returns your copies: one for you and one for your spouse. Some courts also let you file by mail or online."
+        "text": "Make 2 copies of the petition (FL-100) and the summons (FL-110). File the originals and copies with the court clerk in your county. Don't file the financial forms (FL-140, FL-142 and FL-150). The clerk stamps your forms, gives you a case number, and returns your copies: one for you and one for your spouse. Some courts also let you file by mail or online.",
+        "if": {
+          "answerNot": {
+            "fl100_has_minor_children": "Yes"
+          }
+        }
+      },
+      {
+        "text": "Make 2 copies of the petition (FL-100), the summons (FL-110), and the forms about your children: FL-105 and every page attached to the petition. File the originals and copies with the court clerk in your county. Don't file the financial forms (FL-140, FL-142 and FL-150). The clerk stamps your forms, gives you a case number, and returns your copies: one for you and one for your spouse.",
+        "if": {
+          "answer": {
+            "fl100_has_minor_children": "Yes"
+          }
+        }
       },
       {
         "text": "Pay the filing fee, about $435 to $450. If you can't afford it, ask the court to waive its fees (FW-001) when you file. FormStar's 'Ask the court to waive its fees' form fills it in."
@@ -277,25 +290,86 @@
         "text": "The server fills out and signs the Proof of Service of Summons (FL-115). FormStar's 'Proof of service in a family case' fills it in. Make a copy. File the original with the court. Your case can't move forward until it is filed."
       },
       {
-        "text": "Within 60 days after you file, share your financial information with your spouse. Use the Declaration of Disclosure (FL-140), Schedule of Assets and Debts (FL-142), and Income and Expense Declaration (FL-150). Attach your last 2 years of tax returns and last 2 months of pay stubs. Don't file these with the court."
+        "text": "Within 60 days after you file, share your financial information with your spouse. Use the Declaration of Disclosure (FL-140), Schedule of Assets and Debts (FL-142), and Income and Expense Declaration (FL-150). Attach your last 2 years of tax returns and last 2 months of pay stubs. Don't file these with the court.",
+        "if": {
+          "answerNot": {
+            "fl140_served_already": "Yes"
+          }
+        }
       },
       {
-        "text": "Your server (not you) mails or hands the disclosure papers to your spouse. Then file the Declaration Regarding Service (FL-141). It tells the court you shared your information. If FL-141 isn't in your papers yet, come back to this form after the papers are served. Answer Yes to \"Have you already served this declaration of disclosure?\" and FormStar adds it."
+        "text": "Your server (not you) mails or hands the disclosure papers to your spouse. Then file the Declaration Regarding Service (FL-141). It tells the court you shared your information. If FL-141 isn't in your papers yet, come back to this form after the papers are served. Answer Yes to \"Have you already served this declaration of disclosure?\" and FormStar adds it.",
+        "if": {
+          "answerNot": {
+            "fl140_served_already": "Yes"
+          }
+        }
       },
       {
-        "text": "If you need custody, visitation or support orders before the case ends, ask for them with a Request for Order (FL-300). That gets you a court date.",
+        "text": "You said your financial forms were already served on your spouse: the Declaration of Disclosure (FL-140), Schedule of Assets and Debts (FL-142) and Income and Expense Declaration (FL-150). Keep a copy of each, but don't file them. File the Declaration Regarding Service (FL-141) from your packet. It tells the court you shared your information.",
+        "if": {
+          "answer": {
+            "fl140_served_already": "Yes"
+          }
+        }
+      },
+      {
+        "text": "If you learn of another court case about custody of your children, in California or anywhere else, you must tell the court. The notice at the end of your FL-105 says so.",
         "if": {
           "anyForms": [
-            "FL-311",
-            "FL-312",
-            "FL-341(C)",
-            "FL-341(D)",
-            "FL-341(E)"
+            "FL-105/GC-120"
           ]
         }
       },
       {
-        "text": "Wait for your spouse's Response. They have 30 days after being served. A divorce can't become final until at least 6 months after your spouse was served or responded. When you're ready, use FormStar's 'Finish your divorce' packet."
+        "text": "If you need custody, visitation or support orders before the case ends, ask for them with a Request for Order (FL-300). That gets you a court date.",
+        "if": {
+          "answerAny": {
+            "fl100_has_minor_children": "Yes",
+            "fl100_support_requests_order_support_paid_to_one_of_us": "Yes"
+          }
+        }
+      },
+      {
+        "text": "Your request to prevent child abduction (FL-312) is not a court order yet. A judge decides it later. If you are afraid your spouse will take the children before then, ask for the orders now with a Request for Order (FL-300). Your court's self-help center can help.",
+        "if": {
+          "anyForms": [
+            "FL-312"
+          ]
+        }
+      },
+      {
+        "text": "Wait for your spouse's Response. They have 30 days after being served. A divorce can't become final until at least 6 months after your spouse was served or responded. When you're ready, use FormStar's 'Finish your divorce' packet.",
+        "if": {
+          "answer": {
+            "fl100_petition_type": "Divorce (dissolution)"
+          }
+        }
+      },
+      {
+        "text": "Wait for your spouse's Response. They have 30 days after being served. A legal separation has no 6-month waiting period. But the court grants one only if your spouse agrees to it or doesn't file a Response. When you're ready, FormStar's 'Finish your divorce' packet makes the judgment for a legal separation too.",
+        "if": {
+          "answer": {
+            "fl100_petition_type": "Legal separation"
+          }
+        }
+      },
+      {
+        "text": "Once one of you has lived in California for 6 months, and in your county for 3 months, you can ask for a divorce instead. Change (amend) your petition before the court decides your case. After a judgment of legal separation, a divorce takes a new case and another filing fee.",
+        "if": {
+          "answer": {
+            "fl100_petition_type": "Legal separation",
+            "fl100_residency_met": "No"
+          }
+        }
+      },
+      {
+        "text": "Wait for your spouse's Response. They have 30 days after being served. An annulment has no 6-month waiting period: you are single once the court signs your judgment. When you're ready, FormStar's 'Finish your divorce' packet makes the judgment for an annulment too.",
+        "if": {
+          "answer": {
+            "fl100_petition_type": "Nullity (annulment)"
+          }
+        }
       }
     ]
   }

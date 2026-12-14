@@ -100,8 +100,8 @@
         "text": "Read every form and fix anything wrong. Sign and date where it asks. Make 2 copies of everything. The court keeps the original."
       },
       {
-        "title": "Ask about other forms",
-        "text": "Ask if your court also needs a cover sheet (CM-010) or local forms. With a fee waiver request, bring a blank order (FW-003) with item 1 filled in."
+        "title": "Ask about local forms",
+        "text": "Your cover sheet (CM-010) is in your packet. Some courts don't need it. Ask if yours needs local forms. With a fee waiver request, also turn in the order (FW-003)."
       },
       {
         "title": "File your forms",
@@ -274,10 +274,41 @@
         "text": "Turn in the Civil Case Cover Sheet (CM-010) with your request. It's in your packet, filled in. Ask the clerk if your court also needs local forms."
       },
       {
+        "text": "If you have a copy of the emergency protective order, or of another restraining order now in effect, attach it to your request (CH-100). The request asks for it in items 6b and 7a(6).",
+        "if": {
+          "answerAny": {
+            "ch100_epo": "Yes",
+            "ch100_orders_in_effect": "Yes"
+          }
+        }
+      },
+      {
+        "text": "Turn in your request to keep a minor's information private (CH-160) with the order form (CH-165) from your packet. Items 1 and 2 of CH-165 are filled in. The judge fills in the rest. If the judge says yes, item 10 of CH-165 says who must black out the private information and by when. Item 13 says which papers to serve and how. Put form CH-175 on top of anything you file later.",
+        "if": {
+          "anyForms": [
+            "CH-160",
+            "CH-165"
+          ]
+        }
+      },
+      {
         "text": "File (turn in) your forms with the court clerk. Pay the filing fee, unless your request says there was violence, threats or stalking, or you asked for a fee waiver."
       },
       {
-        "text": "Get your papers back. Form CH-110 shows if the judge gave you a temporary restraining order. Form CH-109 shows your court date."
+        "text": "Get your papers back. Form CH-110 shows if the judge gave you a temporary restraining order. Form CH-109 shows your court date.",
+        "if": {
+          "answer": {
+            "ch100_tro_requested": "Yes"
+          }
+        }
+      },
+      {
+        "text": "Get your papers back. Form CH-109 shows your court date. You didn't ask for a temporary order, so no order protects you until the judge decides at the hearing.",
+        "if": {
+          "answer": {
+            "ch100_tro_requested": "No"
+          }
+        }
       },
       {
         "text": "Have the other person served. Serve means an adult (18 or older) who is not you, and not protected by the order, hands them the papers. The sheriff or marshal serves for free if the case involves violence, threats or stalking, or you have a fee waiver."
@@ -291,14 +322,41 @@
         }
       },
       {
-        "text": "Serve the papers item 6 of CH-109 lists, like your request (CH-100) and the temporary order (CH-110) if the judge signed it. Add the blank response (CH-120), its info sheet (CH-120-INFO) and the blank proof of service by mail (CH-250). All three are in your packet. If a witness wrote a statement (MC-030), have them sign it first and serve a copy too. Don't serve the police form (CLETS-001), the cover sheet (CM-010) or fee waiver forms. Serve by the deadline in item 6 of CH-109, or at least 5 days before court if it's blank."
+        "text": "Serve the papers item 6 of CH-109 lists, like your request (CH-100) and the temporary order (CH-110) if the judge signed it. Add the blank response (CH-120), its info sheet (CH-120-INFO) and the blank proof of service by mail (CH-250). All three are in your packet. If a witness wrote a statement (MC-030), have them sign it first and serve a copy too. Don't serve the police form (CLETS-001), the cover sheet (CM-010) or fee waiver forms. Serve by the deadline in item 6 of CH-109, or at least 5 days before court if it's blank.",
+        "if": {
+          "answer": {
+            "ch100_tro_requested": "Yes"
+          }
+        }
+      },
+      {
+        "text": "Serve the papers item 6 of CH-109 lists, like your request (CH-100). Add the blank response (CH-120), its info sheet (CH-120-INFO) and the blank proof of service by mail (CH-250). All three are in your packet. If a witness wrote a statement (MC-030), have them sign it first and serve a copy too. Don't serve the police form (CLETS-001), the cover sheet (CM-010) or fee waiver forms. Serve by the deadline in item 6 of CH-109, or at least 5 days before court if it's blank.",
+        "if": {
+          "answer": {
+            "ch100_tro_requested": "No"
+          }
+        }
       },
       {
         "text": "After serving, the server fills out and signs the Proof of Personal Service (CH-200). Box 4b (the temporary order, CH-110) is already checked. If the judge did not sign CH-110, the server crosses that box out before signing. File it with the court as soon as you can. Keep a copy.",
         "if": {
           "anyForms": [
             "CH-200"
-          ]
+          ],
+          "answer": {
+            "ch100_tro_requested": "Yes"
+          }
+        }
+      },
+      {
+        "text": "After serving, the server fills out and signs the Proof of Personal Service (CH-200). The boxes for the papers in your packet are already checked. Box 4b stays empty, because you didn't ask for a temporary order. File it with the court as soon as you can. Keep a copy.",
+        "if": {
+          "anyForms": [
+            "CH-200"
+          ],
+          "answer": {
+            "ch100_tro_requested": "No"
+          }
         }
       },
       {
@@ -314,7 +372,20 @@
         }
       },
       {
-        "text": "Go to your hearing. Bring witnesses, their signed statements (MC-030), photos and messages. If you don't go, your temporary order ends. If the judge grants the order, keep a copy of the signed order (CH-130) with you."
+        "text": "Go to your hearing. Bring witnesses, their signed statements (MC-030), photos and messages. If you don't go, your temporary order ends. If the judge grants the order, keep a copy of the signed order (CH-130) with you.",
+        "if": {
+          "answer": {
+            "ch100_tro_requested": "Yes"
+          }
+        }
+      },
+      {
+        "text": "Go to your hearing. Bring witnesses, their signed statements (MC-030), photos and messages. If the judge grants the order, keep a copy of the signed order (CH-130) with you.",
+        "if": {
+          "answer": {
+            "ch100_tro_requested": "No"
+          }
+        }
       }
     ]
   }

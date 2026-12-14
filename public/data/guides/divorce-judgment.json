@@ -243,7 +243,7 @@
   "checklists": {
     "divorce-or-legal-separation-finishing-the-case-judgment": [
       {
-        "text": "Read every form. Check names, dates, and amounts. Sign and date the Declaration for Default or Uncontested Dissolution (FL-170) and every form with a signature line."
+        "text": "Read every form. Check names, dates, and amounts. Sign and date your Declaration for Default or Uncontested Dissolution or Legal Separation (FL-170) and every form with a signature line."
       },
       {
         "text": "Default: make sure at least 30 days have passed since your spouse was served and they didn't respond. File the Request to Enter Default (FL-165) with a stamped envelope addressed to your spouse.",
@@ -251,6 +251,15 @@
           "anyForms": [
             "FL-165"
           ]
+        }
+      },
+      {
+        "text": "Your spouse never filed a Response, so their signature on your written agreement must be notarized. Attach the signed agreement to the Judgment (FL-180).",
+        "if": {
+          "answer": {
+            "fl180_responded": "No, the respondent did not respond (a default)",
+            "fl180_agreement_q": "Yes"
+          }
         }
       },
       {
@@ -262,6 +271,28 @@
         }
       },
       {
+        "text": "Your spouse's Appearance (FL-130) is their first paper in the case, so their first filing fee is due when you turn it in. It is about $435 to $450. Ask the clerk the exact amount.",
+        "if": {
+          "anyForms": [
+            "FL-130"
+          ],
+          "answer": {
+            "fl182_fee": "Yes"
+          }
+        }
+      },
+      {
+        "text": "Turn in a copy of your spouse's fee waiver order with their Appearance (FL-130), so the court doesn't charge them a first filing fee.",
+        "if": {
+          "anyForms": [
+            "FL-130"
+          ],
+          "answer": {
+            "fl182_fee": "No, the respondent has a fee waiver"
+          }
+        }
+      },
+      {
         "text": "If you both agreed to skip the final financial disclosure, both of you sign the Stipulation and Waiver (FL-144).",
         "if": {
           "anyForms": [
@@ -270,11 +301,43 @@
         }
       },
       {
-        "text": "If you haven't filed the Declaration Regarding Service of your disclosures (FL-141), file it with these forms. The court can't finish your case without it.",
+        "text": "Before you turn in these papers, share your financial information with your spouse. Use the Declaration of Disclosure (FL-140), Schedule of Assets and Debts (FL-142) and Income and Expense Declaration (FL-150) in your packet.",
+        "if": {
+          "anyForms": [
+            "FL-140"
+          ],
+          "answerAny": {
+            "fl180_prelim_d": "I have not served it yet",
+            "fl180_prelim_u": "I have not served it yet"
+          }
+        }
+      },
+      {
+        "text": "Attach your tax returns from the last 2 years. Your server (not you) mails or hands them to your spouse. Don't file FL-140 or FL-142 with the court.",
+        "if": {
+          "anyForms": [
+            "FL-140"
+          ],
+          "answerAny": {
+            "fl180_prelim_d": "I have not served it yet",
+            "fl180_prelim_u": "I have not served it yet"
+          }
+        }
+      },
+      {
+        "text": "If you haven't filed the Declaration Regarding Service of your disclosures (FL-141), sign and date it once they are served, and file it with these forms. The court can't finish your case without it.",
         "if": {
           "anyForms": [
             "FL-141"
           ]
+        }
+      },
+      {
+        "text": "You both chose to serve final disclosures, so your spouse must also serve theirs on you. Your spouse files their own Declaration Regarding Service (FL-141) and Income and Expense Declaration (FL-150) before the judge can sign.",
+        "if": {
+          "answer": {
+            "fl180_final_u": "We both serve final declarations of disclosure"
+          }
         }
       },
       {
@@ -296,10 +359,18 @@
         }
       },
       {
-        "text": "Check the Judgment Checklist (FL-182). Ask the clerk or self-help center if your court needs other local forms."
+        "text": "Check your papers against the Judgment Checklist (FL-182). It lists what the court may want in your kind of case.",
+        "if": {
+          "anyForms": [
+            "FL-182"
+          ]
+        }
       },
       {
-        "text": "Make 3 copies of all your judgment papers. Give the clerk the originals and 2 copies, and keep 1. (FL-182 lists 5 copies of the Judgment, so ask the clerk how many your court wants.)"
+        "text": "Ask the clerk or self-help center if your court needs any local forms of its own."
+      },
+      {
+        "text": "Make 3 copies of all your judgment papers. Give the clerk the originals and 2 copies, and keep 1. The court's judgment checklist lists 5 copies of the Judgment, so ask the clerk how many your court wants."
       },
       {
         "text": "Prepare 2 large envelopes with enough postage, one addressed to you and one to your spouse. Some courts want a third small envelope. Ask the clerk."
@@ -308,7 +379,39 @@
         "text": "Mail or bring everything to the court clerk. A judge reviews it, which can take weeks or months. If papers come back, fix what the note says and turn them in again."
       },
       {
-        "text": "You're done when you get the Notice of Entry of Judgment (FL-190) marked 'Filed.' A divorce ends on the date it shows. Then update your will, insurance, and bank accounts that list your ex-spouse."
+        "text": "Your judgment says your marriage or partnership ends on {{fl180_status_date}}. By law it can't end sooner (Family Code section 2339), so you are still married until that day, even if the judge signs earlier.",
+        "if": {
+          "answerNot": {
+            "fl180_kind_a": "Legal separation"
+          }
+        }
+      },
+      {
+        "text": "The judgment gives back the former name {{fl180_former_name}}. Order a certified copy of it from the court, and use it to change the name with Social Security, the DMV and banks.",
+        "if": {
+          "answer": {
+            "fl180_name_restore": [
+              "Yes, the petitioner's",
+              "Yes, the respondent's"
+            ]
+          }
+        }
+      },
+      {
+        "text": "You're done when you get the Notice of Entry of Judgment (FL-190) marked 'Filed.' A divorce ends on the date it shows. Then update your will, insurance, and bank accounts that list your ex-spouse.",
+        "if": {
+          "answerNot": {
+            "fl180_kind_a": "Legal separation"
+          }
+        }
+      },
+      {
+        "text": "You're done when you get the Notice of Entry of Judgment (FL-190) marked 'Filed.' A legal separation doesn't end your marriage or partnership: you are still married. Then update your will, insurance and accounts as your judgment says.",
+        "if": {
+          "answer": {
+            "fl180_kind_a": "Legal separation"
+          }
+        }
       }
     ]
   }

@@ -206,6 +206,14 @@
     }
     return guideSteps;
   }
+  // A document is a form's when its name starts with the form's number and the number ends there: "NC-130 Decree"
+  // is NC-130's, "NC-130G Decree" and "FL-105(A) Attachment" are not NC-130's or FL-105's (December 13, 2026: a step
+  // only for NC-130 showed in a guardian's NC-130G-only packet, because the number was matched as any start of the
+  // name; name change scenarios, tools/tests/checklist-form-numbers.test.js).
+  function namedFor(name, code) {
+    name = String(name || ''); code = String(code || '');
+    return !!code && name.indexOf(code) === 0 && !/^[A-Za-z0-9(]/.test(name.slice(code.length));
+  }
   // The forms this packet has, by their numbers (a form named "FL-105/GC-120" under either), from the page's
   // own list of its documents; a page drawn for more space counts as MC-025.
   async function packetHas() {
@@ -216,7 +224,7 @@
     list.forEach(function (e) { var m = String(e.displayName || '').match(/^([A-Z]{1,5}-[A-Z0-9]{2,6}(?:\([A-Z0-9-]+\))?)/); if (m) codes.push(m[1]); });
     codes.forEach(function (code) {
       var parts = String(code).split('/');
-      var shown = list.some(function (e) { var n = String(e.displayName || ''); return parts.some(function (c) { return n.indexOf(c) === 0; }); });
+      var shown = list.some(function (e) { var n = String(e.displayName || ''); return parts.some(function (c) { return namedFor(n, c); }); });
       if (shown) { has[code] = true; parts.forEach(function (c) { has[c] = true; }); }
     });
     if (list.some(function (e) { return e.attachmentPage || e.tier === 3 && /,\s/.test(e.displayName || ''); })) has['MC-025'] = true;
@@ -231,6 +239,12 @@
   function answerOf(name) {
     var el = document.getElementById(name);
     if (!el) return '';
+    // An answer on a question that later answers hid counts for nothing, as in the filled forms: FW-001's checklist
+    // still told a person to attach an earlier fee waiver request after they switched "Have you asked before?" back
+    // to No, because the hidden follow-up kept its value on the page (fee waiver scenarios, December 12, 2026;
+    // tests/checklist-hidden-answers.test.js).
+    var holder = el.closest ? el.closest('.question-container') : null;
+    if (holder && holder.classList.contains('hidden')) return '';
     if (el.type === 'checkbox' || el.type === 'radio') return el.checked ? 'Yes' : '';
     return String(el.value || '').trim();
   }
@@ -794,5 +808,5 @@
   new MutationObserver(check).observe(thanks, { attributes: true, attributeFilter: ['style', 'class'] });
   check();
   // checklist: "Your Filing Checklist.pdf" as the download makes it, for tools/tests/content-audit.js.
-  window.FormStarDocuments = { save: run, makeForms: makeForms, download: downloadForms, checklist: checklistPdf };
+  window.FormStarDocuments = { save: run, makeForms: makeForms, download: downloadForms, checklist: checklistPdf, answerOf: answerOf, namedFor: namedFor /* tests */ };
 })();

@@ -5,12 +5,145 @@
       "sectionName": "Your Court Case",
       "questions": [
         {
-          "questionId": 1,
-          "text": "Which county is your case in?",
+          "questionId": 751,
+          "text": "Which court papers are you responding to?",
           "type": "dropdown",
           "logic": {
             "enabled": false,
             "conditions": []
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "A Request for Order (form FL-300)",
+                "type": "checkbox",
+                "nodeId": "fl320_papers_received_fl300",
+                "textboxText": ""
+              },
+              {
+                "trigger": "A Request for Domestic Violence Restraining Order (form DV-100)",
+                "type": "checkbox",
+                "nodeId": "fl320_papers_received_dv100",
+                "textboxText": ""
+              },
+              {
+                "trigger": "A Request to Change or End Restraining Order (form DV-300)",
+                "type": "checkbox",
+                "nodeId": "fl320_papers_received_dv300",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Other papers, such as a petition that starts a case",
+                "type": "checkbox",
+                "nodeId": "fl320_papers_received_other",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "751",
+                "prevAnswer": "A Request for Domestic Violence Restraining Order (form DV-100)",
+                "message": "Form FL-320, which this interview makes, answers a Request for Order (form FL-300) only. A request for a domestic violence restraining order is answered on its own form, the Response to Request for Domestic Violence Restraining Order (form DV-120). The court's instructions say not to use form FL-320 for it (FL-320-INFO, item 3). FormStar makes that response: choose \"Response to a domestic violence restraining order request\". Your hearing date is on the Notice of Court Hearing (form DV-109) you were served. Go to that hearing: if you do not, the judge can make orders without hearing your side (DV-120-INFO). Your court's self-help center can also help, for free."
+              },
+              {
+                "prevQuestion": "751",
+                "prevAnswer": "A Request to Change or End Restraining Order (form DV-300)",
+                "message": "Form FL-320, which this interview makes, answers a Request for Order (form FL-300) only. A request to change or end a domestic violence restraining order (form DV-300) is answered on a different form, the Response to Request to Change or End Restraining Order (form DV-320) (California Rules of Court, rule 5.92(a)(2); FL-320-INFO, item 3). FormStar does not make that response. Your court's self-help center can help you with it, for free. Your hearing date is on the papers you were served."
+              },
+              {
+                "prevQuestion": "751",
+                "prevAnswer": "Other papers, such as a petition that starts a case",
+                "message": "Form FL-320, which this interview makes, answers a Request for Order (form FL-300) only (California Rules of Court, rule 5.92(a)(1)). Other court papers are answered in other ways. If you were served a petition for divorce or legal separation (form FL-100), choose FormStar's \"Response to a divorce or legal separation\". For any other papers, your court's self-help center can tell you how to respond, for free."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Look at the form number at the top right of the first page you were served, for example FL-300."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "A Request for Order (form FL-300)",
+            "A Request for Domestic Violence Restraining Order (form DV-100)",
+            "A Request to Change or End Restraining Order (form DV-300)",
+            "Other papers, such as a petition that starts a case"
+          ],
+          "labels": [],
+          "nameId": "fl320_papers_received",
+          "placeholder": ""
+        },
+        {
+          "questionId": 1,
+          "text": "Which county is your case in?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "751",
+                "prevAnswer": "A Request for Order (form FL-300)"
+              }
+            ]
           },
           "jump": {
             "enabled": false,
@@ -76615,13 +76748,8 @@
             "conditions": []
           },
           "jump": {
-            "enabled": true,
-            "conditions": [
-              {
-                "option": "I am the person asking for support, or I receive it",
-                "to": "76"
-              }
-            ]
+            "enabled": false,
+            "conditions": []
           },
           "conditionalPDF": {
             "enabled": false,
@@ -76716,6 +76844,10 @@
           "logic": {
             "enabled": true,
             "conditions": [
+              {
+                "prevQuestion": "699",
+                "prevAnswer": "I am the person asking for support, or I receive it"
+              },
               {
                 "prevQuestion": "699",
                 "prevAnswer": "I am the person being asked to pay support, or I pay it"
@@ -80747,205 +80879,6 @@
       "sectionName": "Ability to Pay Support",
       "questions": [
         {
-          "questionId": 700,
-          "text": "About how much earned income does your spouse or partner have each month?",
-          "type": "money",
-          "logic": {
-            "enabled": true,
-            "conditions": [
-              {
-                "prevQuestion": "699",
-                "prevAnswer": "I am the person asking for support, or I receive it"
-              }
-            ]
-          },
-          "jump": {
-            "enabled": false,
-            "conditions": []
-          },
-          "conditionalPDF": {
-            "enabled": false,
-            "pdfName": "",
-            "answer": "Yes"
-          },
-          "hiddenLogic": {
-            "enabled": false,
-            "configs": []
-          },
-          "pdfLogic": {
-            "enabled": false,
-            "conditions": [],
-            "pdfs": []
-          },
-          "alertLogic": {
-            "enabled": false,
-            "message": "",
-            "conditions": []
-          },
-          "checklistLogic": {
-            "enabled": false,
-            "conditions": []
-          },
-          "conditionalAlert": {
-            "enabled": false,
-            "prevQuestion": "",
-            "prevAnswer": "",
-            "text": ""
-          },
-          "subtitle": {
-            "enabled": true,
-            "text": "Item 16a. Earned income is pay from work, including self-employment. Leave it empty when you do not know; the form then marks it unknown."
-          },
-          "infoBox": {
-            "enabled": false,
-            "text": ""
-          },
-          "pdfPreview": {
-            "enabled": false,
-            "trigger": "",
-            "title": "",
-            "file": "",
-            "priceId": "",
-            "attachment": "Preview Only",
-            "filename": ""
-          },
-          "latexPreview": {
-            "enabled": false,
-            "trigger": "",
-            "title": "",
-            "filename": "",
-            "content": "",
-            "priceId": "",
-            "attachment": "Preview Only"
-          },
-          "status": {
-            "enabled": false,
-            "trigger": "",
-            "title": ""
-          },
-          "hardAlert": {
-            "enabled": false,
-            "trigger": "",
-            "title": ""
-          },
-          "options": [],
-          "labels": [],
-          "linking": {
-            "enabled": false,
-            "targetId": ""
-          },
-          "image": {
-            "url": "",
-            "width": 0,
-            "height": 0
-          },
-          "nameId": "fl320fl157_16_spouse_earned",
-          "placeholder": "",
-          "required": false
-        },
-        {
-          "questionId": 701,
-          "text": "About how much unearned income does your spouse or partner have each month?",
-          "type": "money",
-          "logic": {
-            "enabled": true,
-            "conditions": [
-              {
-                "prevQuestion": "699",
-                "prevAnswer": "I am the person asking for support, or I receive it"
-              }
-            ]
-          },
-          "jump": {
-            "enabled": true,
-            "conditions": [
-              {
-                "option": "Any Text",
-                "to": "70"
-              }
-            ]
-          },
-          "conditionalPDF": {
-            "enabled": false,
-            "pdfName": "",
-            "answer": "Yes"
-          },
-          "hiddenLogic": {
-            "enabled": false,
-            "configs": []
-          },
-          "pdfLogic": {
-            "enabled": false,
-            "conditions": [],
-            "pdfs": []
-          },
-          "alertLogic": {
-            "enabled": false,
-            "message": "",
-            "conditions": []
-          },
-          "checklistLogic": {
-            "enabled": false,
-            "conditions": []
-          },
-          "conditionalAlert": {
-            "enabled": false,
-            "prevQuestion": "",
-            "prevAnswer": "",
-            "text": ""
-          },
-          "subtitle": {
-            "enabled": true,
-            "text": "Item 16b. Unearned income is money that is not pay for work, such as interest, dividends, rent, pensions or benefits. Leave it empty when you do not know; the form then marks it unknown."
-          },
-          "infoBox": {
-            "enabled": false,
-            "text": ""
-          },
-          "pdfPreview": {
-            "enabled": false,
-            "trigger": "",
-            "title": "",
-            "file": "",
-            "priceId": "",
-            "attachment": "Preview Only",
-            "filename": ""
-          },
-          "latexPreview": {
-            "enabled": false,
-            "trigger": "",
-            "title": "",
-            "filename": "",
-            "content": "",
-            "priceId": "",
-            "attachment": "Preview Only"
-          },
-          "status": {
-            "enabled": false,
-            "trigger": "",
-            "title": ""
-          },
-          "hardAlert": {
-            "enabled": false,
-            "trigger": "",
-            "title": ""
-          },
-          "options": [],
-          "labels": [],
-          "linking": {
-            "enabled": false,
-            "targetId": ""
-          },
-          "image": {
-            "url": "",
-            "width": 0,
-            "height": 0
-          },
-          "nameId": "fl320fl157_16_spouse_unearned",
-          "placeholder": "",
-          "required": false
-        },
-        {
           "questionId": 740,
           "text": "Can the person being asked to pay earn enough to keep the standard of living of the marriage or partnership for both of you?",
           "type": "dropdown",
@@ -82070,7 +82003,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 78,
-  "questionCounter": 751,
+  "questionCounter": 752,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Responsive Declaration to Request for Order",
@@ -82525,27 +82458,27 @@
     "fl320_child_4_birthplace": 41,
     "fl320fl105_home_now_from": 12,
     "fl320fl105_home_now_residence": 28,
-    "fl320fl105_home_now_person": 32,
+    "fl320fl105_home_now_person": 63,
     "fl320fl105_home_now_relationship": 18,
     "fl320fl105_prior_home_1_from": 12,
     "fl320fl105_prior_home_1_to": 12,
     "fl320fl105_prior_home_1_residence": 28,
-    "fl320fl105_prior_home_1_person": 32,
+    "fl320fl105_prior_home_1_person": 63,
     "fl320fl105_prior_home_1_relationship": 18,
     "fl320fl105_prior_home_2_from": 12,
     "fl320fl105_prior_home_2_to": 12,
     "fl320fl105_prior_home_2_residence": 28,
-    "fl320fl105_prior_home_2_person": 32,
+    "fl320fl105_prior_home_2_person": 63,
     "fl320fl105_prior_home_2_relationship": 18,
     "fl320fl105_prior_home_3_from": 12,
     "fl320fl105_prior_home_3_to": 12,
     "fl320fl105_prior_home_3_residence": 28,
-    "fl320fl105_prior_home_3_person": 32,
+    "fl320fl105_prior_home_3_person": 63,
     "fl320fl105_prior_home_3_relationship": 18,
     "fl320fl105_prior_home_4_from": 12,
     "fl320fl105_prior_home_4_to": 12,
     "fl320fl105_prior_home_4_residence": 28,
-    "fl320fl105_prior_home_4_person": 32,
+    "fl320fl105_prior_home_4_person": 63,
     "fl320fl105_prior_home_4_relationship": 18,
     "fl320fl105_case_name": 89,
     "fl320fl105_case_family_number": 12,
@@ -96197,8 +96130,9 @@
     },
     {
       "nameId": "fl320fl157_x_spouse_earned",
+      "_why": "Item 16a when the filer asks for or receives support: their own estimate of the other party's monthly income before taxes, from FL-150 item 4 (FL-150 is in the packet whenever FL-157 is). Asked once there, not again.",
       "sumOf": [
-        "fl320fl157_16_spouse_earned"
+        "fl320fl150_other_party_monthly_income"
       ]
     },
     {
@@ -96237,13 +96171,13 @@
     },
     {
       "nameId": "fl320fl157_16a_unknown",
-      "_why": "Item 16a \"unknown\": the filer asks for support and left their spouse's or partner's amount empty.",
+      "_why": "Item 16a \"unknown\": the filer asks for or receives support and gave no estimate of the other party's income on FL-150 item 4.",
       "tickWhen": {
         "all": [
           "fl320fl157_1a_payee"
         ],
         "none": [
-          "fl320fl157_16_spouse_earned"
+          "fl320fl150_other_party_monthly_income"
         ]
       }
     },
@@ -96255,14 +96189,12 @@
     },
     {
       "nameId": "fl320fl157_x_payor_unearned",
+      "_why": "Item 16b: the filer's own FL-150 unearned income when they are the party being asked to pay. A filer who asks for or receives support is not asked the other party's unearned income, so 16b is marked unknown for them.",
       "joinWhenTicked": {
         "when": "fl320fl157_1a_payor",
         "separator": "",
         "fields": [
           "fl320fl157_x_filer_unearned"
-        ],
-        "otherwise": [
-          "fl320fl157_x_spouse_unearned"
         ]
       }
     },
@@ -96289,13 +96221,10 @@
     },
     {
       "nameId": "fl320fl157_16b_unknown",
-      "_why": "Item 16b \"unknown\": the filer asks for support and left their spouse's or partner's amount empty.",
+      "_why": "Item 16b \"unknown\": the filer asks for or receives support, so the other party's unearned income is not known to the form.",
       "tickWhen": {
         "all": [
           "fl320fl157_1a_payee"
-        ],
-        "none": [
-          "fl320fl157_16_spouse_unearned"
         ]
       }
     },
@@ -97012,6 +96941,8 @@
       "question": {
         "maximum": {
           "values": {
+            "fl320_papers_received": "A Request for Order (form FL-300)",
+            "fl320_papers_received_dropdown": "A Request for Order (form FL-300)",
             "fl320_court_county": "Yuba",
             "fl320_court_county_yuba": true,
             "fl320_court_county_dropdown": "Yuba",
@@ -99945,6 +99876,7 @@
             "fl320fl157_7b2a_not_rebutted": true,
             "fl320fl157_x_filer_earned": "400",
             "fl320fl157_x_filer_unearned": "1,300",
+            "fl320fl157_x_spouse_earned": "100",
             "fl320fl157_x_payor_earned": "400",
             "fl320fl157_x_payor_earned_per": "mo",
             "fl320fl157_16a_earned": "$400/mo",
@@ -100471,6 +100403,7 @@
             "fl320fl157_15b_is_not": true,
             "fl320fl157_16c_does_not": true,
             "fl320fl157_16d_is": true,
+            "fl320_papers_received_fl300": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -100481,6 +100414,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-751",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -101101,10 +101035,12 @@
             "question-container-748"
           ],
           "markers": true,
-          "logic": "250533:1r94h5i"
+          "logic": "250612:1uun7xq"
         },
         "minimum": {
           "values": {
+            "fl320_papers_received": "A Request for Order (form FL-300)",
+            "fl320_papers_received_dropdown": "A Request for Order (form FL-300)",
             "fl320_court_county": "Del Norte",
             "fl320_court_county_del_norte": true,
             "fl320_court_county_dropdown": "Del Norte",
@@ -101241,6 +101177,7 @@
             "fl320fl105_other_case_no": true,
             "fl320fl105_has_dv_orders_no": true,
             "fl320fl105_other_person_no": true,
+            "fl320_papers_received_fl300": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -101251,6 +101188,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-751",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -101313,13 +101251,15 @@
             "question-container-699"
           ],
           "markers": true,
-          "logic": "250533:1r94h5i"
+          "logic": "250612:1uun7xq"
         },
-        "bakedAt": "2026-12-11T05:32:33.132Z"
+        "bakedAt": "2026-12-13T23:28:44.720Z"
       },
       "section": {
         "maximum": {
           "values": {
+            "fl320_papers_received": "A Request for Order (form FL-300)",
+            "fl320_papers_received_dropdown": "A Request for Order (form FL-300)",
             "fl320_court_county": "Yuba",
             "fl320_court_county_yuba": true,
             "fl320_court_county_dropdown": "Yuba",
@@ -104253,6 +104193,7 @@
             "fl320fl157_7b2a_not_rebutted": true,
             "fl320fl157_x_filer_earned": "400",
             "fl320fl157_x_filer_unearned": "1,300",
+            "fl320fl157_x_spouse_earned": "100",
             "fl320fl157_x_payor_earned": "400",
             "fl320fl157_x_payor_earned_per": "mo",
             "fl320fl157_16a_earned": "$400/mo",
@@ -104779,6 +104720,7 @@
             "fl320fl157_15b_is_not": true,
             "fl320fl157_16c_does_not": true,
             "fl320fl157_16d_is": true,
+            "fl320_papers_received_fl300": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -104789,6 +104731,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-751",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -105411,10 +105354,12 @@
             "question-container-748"
           ],
           "markers": true,
-          "logic": "250517:q4slae"
+          "logic": "250608:1mruaqq"
         },
         "minimum": {
           "values": {
+            "fl320_papers_received": "A Request for Order (form FL-300)",
+            "fl320_papers_received_dropdown": "A Request for Order (form FL-300)",
             "fl320_court_county": "Del Norte",
             "fl320_court_county_del_norte": true,
             "fl320_court_county_dropdown": "Del Norte",
@@ -105551,6 +105496,7 @@
             "fl320fl105_other_case_no": true,
             "fl320fl105_has_dv_orders_no": true,
             "fl320fl105_other_person_no": true,
+            "fl320_papers_received_fl300": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -105561,6 +105507,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-751",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -105622,14 +105569,16 @@
             "question-container-560",
             "question-container-667",
             "question-container-673",
-            "question-container-699"
+            "question-container-699",
+            "question-container-702",
+            "question-container-703"
           ],
           "markers": true,
-          "logic": "250517:q4slae"
+          "logic": "250608:1mruaqq"
         },
-        "bakedAt": "2026-12-11T05:33:01.919Z"
+        "bakedAt": "2026-12-13T23:29:14.485Z"
       }
     },
-    "bakedAt": "2026-12-11T05:33:01.921Z"
+    "bakedAt": "2026-12-13T23:29:14.485Z"
   }
 }
