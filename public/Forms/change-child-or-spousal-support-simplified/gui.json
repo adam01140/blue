@@ -5,12 +5,133 @@
       "sectionName": "Your Court and Case",
       "questions": [
         {
-          "questionId": 1,
-          "text": "In which county's Superior Court is your case?",
+          "questionId": 275,
+          "text": "Which of these fits your case?",
           "type": "dropdown",
           "logic": {
             "enabled": false,
             "conditions": []
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "There is a support order, and I want only the amount changed",
+                "type": "checkbox",
+                "nodeId": "fl390_support_order_amount",
+                "textboxText": ""
+              },
+              {
+                "trigger": "There is a support order, and I want custody, visitation, or something else changed too",
+                "type": "checkbox",
+                "nodeId": "fl390_support_order_more",
+                "textboxText": ""
+              },
+              {
+                "trigger": "There is no support order yet",
+                "type": "checkbox",
+                "nodeId": "fl390_support_order_none",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "275",
+                "prevAnswer": "There is a support order, and I want custody, visitation, or something else changed too",
+                "message": "This motion can only change the amount of child, spousal, or family support (form FL-390, item 2). Other orders, such as custody or visitation, are asked for on a Request for Order (California Rules of Court, rule 5.92(a)(1)). A Request for Order can ask to change support at the same time, so you need only one request. Use FormStar's \"Request for Order: custody, visitation or support\" instead."
+              },
+              {
+                "prevQuestion": "275",
+                "prevAnswer": "There is no support order yet",
+                "message": "This motion can only change a support order a judge already made. It asks the judge to raise or lower what someone pays now (form FL-390, item 2; Family Code section 3651). Without a support order, there is nothing to change. To ask for support for the first time in a family case you already have, such as a divorce or parentage case, use FormStar's \"Request for Order: custody, visitation or support\". If you have no family case yet, use \"Custody and support (no family case yet)\", or \"Divorce or legal separation\" if you are married. The local child support agency can also help you ask for a child support order, for free."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "This motion changes the amount of a support order a judge already made. A support order says who pays child, spousal, or family support, and how much. It may be part of a judgment, such as a divorce judgment."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "There is a support order, and I want only the amount changed",
+            "There is a support order, and I want custody, visitation, or something else changed too",
+            "There is no support order yet"
+          ],
+          "labels": [],
+          "nameId": "fl390_support_order",
+          "placeholder": ""
+        },
+        {
+          "questionId": 1,
+          "text": "In which county's Superior Court is your case?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "275",
+                "prevAnswer": "There is a support order, and I want only the amount changed"
+              }
+            ]
           },
           "jump": {
             "enabled": false,
@@ -2969,8 +3090,8 @@
             "text": ""
           },
           "subtitle": {
-            "enabled": false,
-            "text": ""
+            "enabled": true,
+            "text": "Support can change starting the day you file this motion, or a later day. It can't start before the day you file (Family Code section 3653)."
           },
           "infoBox": {
             "enabled": false,
@@ -3094,8 +3215,8 @@
             "text": ""
           },
           "subtitle": {
-            "enabled": false,
-            "text": ""
+            "enabled": true,
+            "text": "Support can change starting the day you file this motion, or a later day. It can't start before the day you file (Family Code section 3653)."
           },
           "infoBox": {
             "enabled": false,
@@ -3335,7 +3456,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "FL-390 item 4. The court then issues a Health Insurance Coverage Assignment (form FL-470)."
+            "text": "FL-390 item 4. The court then issues a Health Insurance Coverage Assignment (form FL-470). Choose No if there are no children in this case."
           },
           "infoBox": {
             "enabled": false,
@@ -3566,7 +3687,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "FL-390 item 5."
+            "text": "FL-390 item 5. TANF is cash aid for families. In California it is called CalWORKs. Choose No if there are no children in this case."
           },
           "infoBox": {
             "enabled": false,
@@ -4634,7 +4755,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "FL-390 item 6a: you attach a Financial Statement (Simplified) (form FL-155) or an Income and Expense Declaration (form FL-150). FL-155 says: \"If your answer is YES to any of the following questions, you may NOT use this form:\" Are you self-employed? Is your spouse or former spouse asking for spousal support (alimony) or a change in spousal support? Are you asking for spousal support (alimony) or a change in spousal support? Are you asking the other party to pay your attorney fees? Is the other party asking you to pay his or her attorney fees? Do you receive money (income) from any source other than the following? Welfare (such as TANF, GR, or GA), Salary or wages, Disability, Unemployment, Workers' compensation, Social security, Retirement"
+            "text": "Answer Yes if any of these is true. You are self-employed. You or the other party is asking for spousal support or a change in it. Family support counts, because it includes spousal support. One of you is asking the other to pay lawyer's fees. You get money from anything other than wages, welfare (such as TANF, GR or GA), disability, unemployment, workers' compensation, Social Security, retirement or interest. If any is true, you can't use the short Financial Statement (Simplified) (form FL-155), so FormStar makes the Income and Expense Declaration (form FL-150)."
           },
           "infoBox": {
             "enabled": false,
@@ -5377,7 +5498,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "FL-391 says a filer pays a first appearance fee or a motion fee, or applies for a fee waiver. If you choose Yes, this packet fills out a Request to Waive Court Fees (form FW-001)."
+            "text": "The fee to file this motion is $60, or the first-paper fee if this is your first paper in the case (Government Code sections 70670 and 70677). There is no fee if the local child support agency started your case or gives services in it (Government Code section 70672). If you choose Yes, FormStar makes a Request to Waive Court Fees (form FW-001) for you."
           },
           "infoBox": {
             "enabled": false,
@@ -27074,7 +27195,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 31,
-  "questionCounter": 275,
+  "questionCounter": 276,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Change Child or Spousal Support (Simplified)",
@@ -27170,7 +27291,62 @@
       "join": " "
     }
   ],
-  "alertRules": [],
+  "alertRules": [
+    {
+      "id": "alertRule0",
+      "alertNodeId": "457",
+      "mode": "all",
+      "message": "You said the children receive public assistance. Then the motion must also be served on the local child support agency, or it can't be filed (form FL-390, page 2). Choose Yes for serving the agency, and give its name and address. They are on the agency's letters to you.",
+      "conditions": [
+        {
+          "questionId": "29",
+          "op": "is",
+          "value": "The children are receiving public assistance"
+        },
+        {
+          "questionId": "41",
+          "op": "is",
+          "value": "No"
+        }
+      ]
+    },
+    {
+      "id": "alertRule1",
+      "alertNodeId": "460",
+      "mode": "all",
+      "message": "You asked to change spousal support, so the short Financial Statement (Simplified) (form FL-155) can't be used (FL-155, page 2, step 1). Answer Yes here. FormStar then makes the Income and Expense Declaration (form FL-150) for you instead.",
+      "conditions": [
+        {
+          "questionId": "22",
+          "op": "is",
+          "value": "Spousal support"
+        },
+        {
+          "questionId": "37",
+          "op": "is",
+          "value": "No"
+        }
+      ]
+    },
+    {
+      "id": "alertRule2",
+      "alertNodeId": "463",
+      "mode": "all",
+      "message": "You asked to change family support, which includes spousal support. So the short Financial Statement (Simplified) (form FL-155) can't be used (FL-155, page 2, step 1). Answer Yes here. FormStar then makes the Income and Expense Declaration (form FL-150) for you instead.",
+      "conditions": [
+        {
+          "questionId": "22",
+          "op": "is",
+          "value": "Family support"
+        },
+        {
+          "questionId": "37",
+          "op": "is",
+          "value": "No"
+        }
+      ]
+    }
+  ],
   "linkedCheckboxes": [],
   "inverseCheckboxes": [],
   "fieldCapacity": {
@@ -29709,6 +29885,8 @@
       "question": {
         "maximum": {
           "values": {
+            "fl390_support_order": "There is a support order, and I want only the amount changed",
+            "fl390_support_order_dropdown": "There is a support order, and I want only the amount changed",
             "fl390_court_county": "Yuba",
             "fl390_court_county_yuba": true,
             "fl390_court_county_dropdown": "Yuba",
@@ -29778,10 +29956,8 @@
             "fl390_has_other_basis": "Yes",
             "fl390_has_other_basis_dropdown": "Yes",
             "fl390_other_basis_text": "Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him[cont] Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring forx[end]",
-            "fl390_fl155_any": "No",
-            "fl390_fl155_any_dropdown": "No",
-            "fl390_fin_form": "Income and Expense Declaration (form FL-150)",
-            "fl390_fin_form_dropdown": "Income and Expense Declaration (form FL-150)",
+            "fl390_fl155_any": "Yes",
+            "fl390_fl155_any_dropdown": "Yes",
             "fl390_serve_how": "By mail",
             "fl390_serve_how_dropdown": "By mail",
             "fl390_other_street": "fl390_other_street",
@@ -30515,8 +30691,7 @@
             "fl390_income_changed_yes": true,
             "fl390_has_guideline_yes": true,
             "fl390_has_other_basis_yes": true,
-            "fl390_fl155_any_no": true,
-            "fl390_fin_fl150": true,
+            "fl390_fl155_any_yes": true,
             "fl390_serve_mail": true,
             "fl390_lcsa_yes": true,
             "fl390_fee_waiver_yes": true,
@@ -30558,6 +30733,7 @@
             "fl390fw001_reason_not_enough_income": true,
             "fl390fw001_request_payments": true,
             "fl390fw001_other_facts_yes": true,
+            "fl390_support_order_amount": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -30568,6 +30744,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-275",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -30605,7 +30782,6 @@
             "question-container-35",
             "question-container-36",
             "question-container-37",
-            "question-container-38",
             "question-container-39",
             "question-container-40",
             "question-container-41",
@@ -30751,10 +30927,12 @@
             "question-container-271"
           ],
           "markers": true,
-          "logic": "55625:svne6z"
+          "logic": "56012:1yltvc"
         },
         "minimum": {
           "values": {
+            "fl390_support_order": "There is a support order, and I want only the amount changed",
+            "fl390_support_order_dropdown": "There is a support order, and I want only the amount changed",
             "fl390_court_county": "Del Norte",
             "fl390_court_county_del_norte": true,
             "fl390_court_county_dropdown": "Del Norte",
@@ -30882,6 +31060,7 @@
             "fl390fl155_ever_worked_no": true,
             "fl390fl155_other_party_income_known_no": true,
             "fl390fl155_has_new_spouse_no": true,
+            "fl390_support_order_amount": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -30892,6 +31071,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-275",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -30937,13 +31117,15 @@
             "question-container-246"
           ],
           "markers": true,
-          "logic": "55625:svne6z"
+          "logic": "56012:1yltvc"
         },
-        "bakedAt": "2026-12-14T13:41:09.459Z"
+        "bakedAt": "2026-12-14T20:54:07.855Z"
       },
       "section": {
         "maximum": {
           "values": {
+            "fl390_support_order": "There is a support order, and I want only the amount changed",
+            "fl390_support_order_dropdown": "There is a support order, and I want only the amount changed",
             "fl390_court_county": "Yuba",
             "fl390_court_county_yuba": true,
             "fl390_court_county_dropdown": "Yuba",
@@ -31013,10 +31195,8 @@
             "fl390_has_other_basis": "Yes",
             "fl390_has_other_basis_dropdown": "Yes",
             "fl390_other_basis_text": "Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him[cont] Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring forx[end]",
-            "fl390_fl155_any": "No",
-            "fl390_fl155_any_dropdown": "No",
-            "fl390_fin_form": "Income and Expense Declaration (form FL-150)",
-            "fl390_fin_form_dropdown": "Income and Expense Declaration (form FL-150)",
+            "fl390_fl155_any": "Yes",
+            "fl390_fl155_any_dropdown": "Yes",
             "fl390_serve_how": "By mail",
             "fl390_serve_how_dropdown": "By mail",
             "fl390_other_street": "fl390_other_street",
@@ -31750,8 +31930,7 @@
             "fl390_income_changed_yes": true,
             "fl390_has_guideline_yes": true,
             "fl390_has_other_basis_yes": true,
-            "fl390_fl155_any_no": true,
-            "fl390_fin_fl150": true,
+            "fl390_fl155_any_yes": true,
             "fl390_serve_mail": true,
             "fl390_lcsa_yes": true,
             "fl390_fee_waiver_yes": true,
@@ -31793,6 +31972,7 @@
             "fl390fw001_reason_not_enough_income": true,
             "fl390fw001_request_payments": true,
             "fl390fw001_other_facts_yes": true,
+            "fl390_support_order_amount": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -31803,6 +31983,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-275",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -31840,7 +32021,6 @@
             "question-container-35",
             "question-container-36",
             "question-container-37",
-            "question-container-38",
             "question-container-39",
             "question-container-40",
             "question-container-41",
@@ -31986,10 +32166,12 @@
             "question-container-271"
           ],
           "markers": true,
-          "logic": "55623:ih1zd1"
+          "logic": "56012:1yltvc"
         },
         "minimum": {
           "values": {
+            "fl390_support_order": "There is a support order, and I want only the amount changed",
+            "fl390_support_order_dropdown": "There is a support order, and I want only the amount changed",
             "fl390_court_county": "Del Norte",
             "fl390_court_county_del_norte": true,
             "fl390_court_county_dropdown": "Del Norte",
@@ -32117,6 +32299,7 @@
             "fl390fl155_ever_worked_no": true,
             "fl390fl155_other_party_income_known_no": true,
             "fl390fl155_has_new_spouse_no": true,
+            "fl390_support_order_amount": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -32127,6 +32310,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-275",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -32172,11 +32356,11 @@
             "question-container-246"
           ],
           "markers": true,
-          "logic": "55623:ih1zd1"
+          "logic": "56012:1yltvc"
         },
-        "bakedAt": "2026-12-14T13:41:28.166Z"
+        "bakedAt": "2026-12-14T20:54:07.855Z"
       }
     },
-    "bakedAt": "2026-12-14T13:41:28.166Z"
+    "bakedAt": "2026-12-14T20:54:07.858Z"
   }
 }

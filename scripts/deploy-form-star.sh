@@ -31,9 +31,16 @@ if [ "$SHA" != "$(git rev-parse origin/main)" ]; then
   echo "HEAD ($(git rev-parse --short HEAD)) is not origin/main ($(git rev-parse --short origin/main)): push FormStar first, so the site matches main." >&2
   exit 1
 fi
+# While the scenario rollout publishes all day, website/ is never clean: a form is always mid-publish. The deploy takes
+# the committed tree only (git archive below), so with FORMSTAR_DEPLOY_ALLOW_DIRTY=1 (set by website/scripts/
+# commit-finished.sh, which commits only forms whose publish finished) uncommitted changes are reported, not refused.
 if [ -n "$(git status --porcelain -- website)" ]; then
-  echo "website/ has uncommitted changes; the deploy takes the committed tree only. Commit or stash them first." >&2
-  exit 1
+  if [ "${FORMSTAR_DEPLOY_ALLOW_DIRTY:-}" = "1" ]; then
+    echo "website/ has uncommitted changes (a publish in progress); deploying the committed tree $(git rev-parse --short HEAD) only." >&2
+  else
+    echo "website/ has uncommitted changes; the deploy takes the committed tree only. Commit or stash them first." >&2
+    exit 1
+  fi
 fi
 
 if [ ! -d "$CLONE/.git" ]; then

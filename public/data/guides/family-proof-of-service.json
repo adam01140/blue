@@ -1,6 +1,6 @@
 {
   "card": "family-proof-of-service",
-  "destination": "court",
+  "destination": "court-sign-later",
   "referral": "court",
   "intro": {
     "format": 4,
@@ -46,6 +46,10 @@
         {
           "text": "Your papers are in a regular civil case, not a family case",
           "card": "pos-040"
+        },
+        {
+          "text": "Your papers are about a restraining order. Those have their own proof of service, which FormStar's restraining order interviews make",
+          "card": null
         },
         {
           "text": "The papers haven't been served yet. The server must deliver them first. The proof comes after",
@@ -105,7 +109,11 @@
       },
       {
         "title": "Summons and petition",
-        "text": "File the FL-115. Your case can't move forward until it's filed. The other side has 30 days to respond after service."
+        "text": "File the FL-115 before you ask for a default or a judgment. Your case can't move forward until it's filed. The other side has 30 days to respond after service."
+      },
+      {
+        "title": "Mailed with a notice",
+        "text": "Staple the Notice and Acknowledgment of Receipt (FL-117) the respondent signed to the FL-115. Service counts on the day they signed it."
       },
       {
         "title": "File it",
@@ -195,7 +203,10 @@
         "text": "The server makes sure the list of papers, the date, the time, and the address are right."
       },
       {
-        "text": "The server signs and dates it. Each person served needs their own proof of service."
+        "text": "The server signs and dates it. Don't sign it yourself. Each person served needs their own proof of service."
+      },
+      {
+        "text": "The papers are dated today. If the server signs on a later day, they cross out the date and write the day they sign."
       },
       {
         "text": "Mail service: the server must live or work in the county where the papers were mailed.",
@@ -206,7 +217,7 @@
         }
       },
       {
-        "text": "Papers left with someone else (substituted service): the server signs a Declaration of Diligence (MC-031) listing every try. File it with the proof. Service counts 10 days after the mailing, so the other side has 40 days to respond.",
+        "text": "Papers left with someone else (substituted service): the server signs the Declaration of Diligence (MC-031) listing every try. File it with the proof. Service counts 10 days after the copies were mailed, so the other side has 40 days from the mailing to file a Response.",
         "if": {
           "anyForms": [
             "MC-031"
@@ -214,7 +225,31 @@
         }
       },
       {
-        "text": "Summons and petition: file the Proof of Service of Summons (FL-115). Your case can't move forward until it is filed. The other side has 30 days to respond after service.",
+        "text": "The summons and petition were handed to the respondent, so they have 30 days from that day to file a Response.",
+        "if": {
+          "answer": {
+            "fl115_way": "Handed to the respondent in person (personal service)"
+          }
+        }
+      },
+      {
+        "text": "Staple the Notice and Acknowledgment of Receipt (FL-117) that the respondent signed and sent back to the proof. File them together. Service counts on the day the respondent signed it, and they have 30 days from then to file a Response.",
+        "if": {
+          "answer": {
+            "fl115_way": "Mailed with two copies of a Notice and Acknowledgment of Receipt (form FL-117)"
+          }
+        }
+      },
+      {
+        "text": "Staple the return receipt the respondent signed, or the other proof the papers were delivered, to the proof. File them together.",
+        "if": {
+          "answer": {
+            "fl115_way": "Mailed to an address outside California by registered or certified mail, return receipt requested"
+          }
+        }
+      },
+      {
+        "text": "File the Proof of Service of Summons (FL-115) before you ask the court for a default or a judgment. The court can't move your case forward until it is filed.",
         "if": {
           "anyForms": [
             "FL-115"
@@ -222,15 +257,15 @@
         }
       },
       {
-        "text": "Make copies. File the original with the court clerk where your case is. The clerk stamps your copy."
+        "text": "Make copies. You file the original with the court clerk where your case is. The clerk stamps your copy."
       },
       {
-        "text": "For a Request for Order hearing, file the proof at least 5 court days before the hearing.",
+        "text": "If you asked for the hearing (a Request for Order), file the proof at least 5 court days before it. Court days don't count weekends or court holidays. If you are answering a request (a Responsive Declaration), file the proof before the hearing.",
         "if": {
-          "anyForms": [
-            "FL-330",
-            "FL-335"
-          ]
+          "answerAny": {
+            "fl330_hearing": "Yes",
+            "fl335_hearing": "Yes"
+          }
         }
       },
       {

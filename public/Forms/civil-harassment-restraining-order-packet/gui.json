@@ -5,12 +5,119 @@
       "sectionName": "About You",
       "questions": [
         {
+          "questionId": 338,
+          "text": "Are you asking for this order for a child under 12?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "Yes",
+                "type": "checkbox",
+                "nodeId": "ch100_for_child_under_12_yes",
+                "textboxText": ""
+              },
+              {
+                "trigger": "No",
+                "type": "checkbox",
+                "nodeId": "ch100_for_child_under_12_no",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "A child under 12 can't ask for this order alone. An adult, usually a parent, asks for the child as the child's guardian ad litem: an adult the judge names to act for the child in this case (Code of Civil Procedure sections 372 and 374). If that's you, answer Yes. Then answer the questions about the child: where they say \"you\", they mean the child. FormStar adds the request to name you guardian ad litem (CIV-010) and the judge's order for it, and asks about you near the end. A child 12 or older can ask on their own: answer No. If the person harassed you too, you can also answer No, ask for yourself, and list the child as someone to protect."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "labels": [],
+          "nameId": "ch100_for_child_under_12",
+          "placeholder": ""
+        },
+        {
           "questionId": 1,
           "text": "What is your full name?",
           "type": "text",
           "logic": {
-            "enabled": false,
-            "conditions": []
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "338",
+                "prevAnswer": "Yes"
+              },
+              {
+                "prevQuestion": "338",
+                "prevAnswer": "No"
+              }
+            ]
           },
           "jump": {
             "enabled": false,
@@ -47,7 +154,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "The court's guide to this form (CH-100-INFO) says you can ask for a civil harassment restraining order if you are worried about your safety because someone is harassing you, is stalking you, has committed acts of violence against you, or has threatened you with violence. It also says that in a civil harassment case the court cannot order a person to move out of your residence, order a person to pay child support to you, or make orders for custody and visitation; those orders come under the Domestic Violence Protection Act (form DV-100)."
+            "text": "Asking for a child under 12? Give the child's name. The court's guide to this form (CH-100-INFO) says you can ask for a civil harassment restraining order if you are worried about your safety because someone is harassing you, is stalking you, has committed acts of violence against you, or has threatened you with violence. It also says that in a civil harassment case the court cannot order a person to move out of your residence, order a person to pay child support to you, or make orders for custody and visitation; those orders come under the Domestic Violence Protection Act (form DV-100)."
           },
           "infoBox": {
             "enabled": false,
@@ -24083,7 +24190,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 42,
-  "questionCounter": 338,
+  "questionCounter": 339,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Civil Harassment Restraining Order Packet",
@@ -28593,6 +28700,8 @@
       "question": {
         "maximum": {
           "values": {
+            "ch100_for_child_under_12": "Yes",
+            "ch100_for_child_under_12_dropdown": "Yes",
             "ch100_protected_name": "ch100_protected_name Maria Elena Rod[end]",
             "ch100_has_lawyer": "Yes",
             "ch100_has_lawyer_dropdown": "Yes",
@@ -29670,6 +29779,7 @@
             "chmc030_witness_2_needed_yes": true,
             "chmc030_witness_3_needed_yes": true,
             "ch100_close_relationship_no": true,
+            "ch100_for_child_under_12_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -29680,6 +29790,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-338",
             "question-container-1",
             "question-container-3",
             "question-container-4",
@@ -29879,10 +29990,12 @@
             "question-container-336"
           ],
           "markers": true,
-          "logic": "48305:6s85ep"
+          "logic": "48502:jj8y4t"
         },
         "minimum": {
           "values": {
+            "ch100_for_child_under_12": "No",
+            "ch100_for_child_under_12_dropdown": "No",
             "ch100_protected_name": "ch100_protected_name",
             "ch100_has_lawyer": "No",
             "ch100_has_lawyer_dropdown": "No",
@@ -30072,6 +30185,7 @@
             "chclets_protected_english_no": true,
             "ch110_restrained_gender_nonbinary": true,
             "ch100_close_relationship_no": true,
+            "ch100_for_child_under_12_no": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -30082,6 +30196,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-338",
             "question-container-1",
             "question-container-3",
             "question-container-5",
@@ -30147,13 +30262,15 @@
             "question-container-336"
           ],
           "markers": true,
-          "logic": "48305:6s85ep"
+          "logic": "48502:jj8y4t"
         },
-        "bakedAt": "2026-12-14T01:34:30.956Z"
+        "bakedAt": "2026-12-14T19:12:59.680Z"
       },
       "section": {
         "maximum": {
           "values": {
+            "ch100_for_child_under_12": "Yes",
+            "ch100_for_child_under_12_dropdown": "Yes",
             "ch100_protected_name": "ch100_protected_name Maria Elena Rod[end]",
             "ch100_has_lawyer": "Yes",
             "ch100_has_lawyer_dropdown": "Yes",
@@ -31231,6 +31348,7 @@
             "chmc030_witness_2_needed_yes": true,
             "chmc030_witness_3_needed_yes": true,
             "ch100_close_relationship_no": true,
+            "ch100_for_child_under_12_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -31241,6 +31359,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-338",
             "question-container-1",
             "question-container-3",
             "question-container-4",
@@ -31440,10 +31559,12 @@
             "question-container-336"
           ],
           "markers": true,
-          "logic": "48283:1apzhf3"
+          "logic": "48479:15eh2ds"
         },
         "minimum": {
           "values": {
+            "ch100_for_child_under_12": "No",
+            "ch100_for_child_under_12_dropdown": "No",
             "ch100_protected_name": "ch100_protected_name",
             "ch100_has_lawyer": "No",
             "ch100_has_lawyer_dropdown": "No",
@@ -31633,6 +31754,7 @@
             "chclets_protected_english_no": true,
             "ch110_restrained_gender_nonbinary": true,
             "ch100_close_relationship_no": true,
+            "ch100_for_child_under_12_no": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -31643,6 +31765,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-338",
             "question-container-1",
             "question-container-3",
             "question-container-5",
@@ -31713,11 +31836,11 @@
             "question-container-336"
           ],
           "markers": true,
-          "logic": "48283:1apzhf3"
+          "logic": "48479:15eh2ds"
         },
-        "bakedAt": "2026-12-14T01:34:47.916Z"
+        "bakedAt": "2026-12-14T19:13:16.955Z"
       }
     },
-    "bakedAt": "2026-12-14T01:34:47.917Z"
+    "bakedAt": "2026-12-14T19:13:16.957Z"
   }
 }

@@ -2205,8 +2205,8 @@
           "nodeId": "de111_death_place_q"
         },
         {
-          "questionId": 15,
-          "text": "Where did the decedent live when they died?",
+          "questionId": 326,
+          "text": "Does everything the decedent left go to a surviving spouse or registered domestic partner?",
           "type": "dropdown",
           "logic": {
             "enabled": true,
@@ -2214,6 +2214,130 @@
               {
                 "prevQuestion": "13",
                 "prevAnswer": "Any Text"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "No",
+                "type": "checkbox",
+                "nodeId": "de111_all_to_spouse_no",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Yes",
+                "type": "checkbox",
+                "nodeId": "de111_all_to_spouse_yes",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Yes, but the spouse or partner chooses probate",
+                "type": "checkbox",
+                "nodeId": "de111_all_to_spouse_chooses_probate",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "326",
+                "prevAnswer": "Yes",
+                "message": "Probate isn't needed for property that goes to a surviving spouse or registered domestic partner (Probate Code section 13500). The spouse or partner can ask the court to confirm the property is theirs with a Spousal or Domestic Partner Property Petition (DE-221, Probate Code section 13650). It's faster and simpler than probate, and FormStar's 'Spousal or domestic partner property petition' interview makes it. The spouse or partner may still choose probate (Probate Code section 13502). Then choose the answer that says so."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Count what the will leaves to the spouse or partner, or what they inherit by law when there's no will, and their own half of the community property. Answer No when some of it goes to anyone else, or when no spouse or registered domestic partner survived the decedent."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "No",
+            "Yes",
+            "Yes, but the spouse or partner chooses probate"
+          ],
+          "labels": [],
+          "nameId": "de111_all_to_spouse",
+          "placeholder": ""
+        },
+        {
+          "questionId": 15,
+          "text": "Where did the decedent live when they died?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "326",
+                "prevAnswer": "No"
+              },
+              {
+                "prevQuestion": "326",
+                "prevAnswer": "Yes"
+              },
+              {
+                "prevQuestion": "326",
+                "prevAnswer": "Yes, but the spouse or partner chooses probate"
               }
             ]
           },
@@ -2546,8 +2670,8 @@
           "nodeId": "de111_residence_q"
         },
         {
-          "questionId": 18,
-          "text": "Was the decedent a citizen of a country other than the United States?",
+          "questionId": 327,
+          "text": "Is the decedent's property in California worth more than the small estate limit?",
           "type": "dropdown",
           "logic": {
             "enabled": true,
@@ -2559,6 +2683,130 @@
               {
                 "prevQuestion": "16",
                 "prevAnswer": "Any Text"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "Yes, it's worth more than the limit",
+                "type": "checkbox",
+                "nodeId": "de111_small_estate_over",
+                "textboxText": ""
+              },
+              {
+                "trigger": "No, it's worth the limit or less",
+                "type": "checkbox",
+                "nodeId": "de111_small_estate_under",
+                "textboxText": ""
+              },
+              {
+                "trigger": "No, but some of it can't pass without probate",
+                "type": "checkbox",
+                "nodeId": "de111_small_estate_needs_probate",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "327",
+                "prevAnswer": "No, it's worth the limit or less",
+                "message": "You may not need probate. When the decedent's property in California is worth the limit or less, the people who inherit it can collect it without probate. They sign a small estate affidavit once 40 days have passed since the death (Probate Code section 13100). For a death on or after April 1, 2025, a main home worth $750,000 or less can pass with a Petition to Determine Succession to Primary Residence (DE-310). Other land or buildings worth $69,625 or less can pass with an Affidavit re Real Property of Small Value (DE-305). FormStar has an interview for each of those two. Some of the property can't pass these ways? Then choose the answer that says so. The court's self-help center can help you decide."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "The limit is $208,850 when the death was on or after April 1, 2025. It was $184,500 for a death from April 1, 2022 to March 31, 2025, and $166,250 before that. Add up what the decedent owned in California, without taking off debts or mortgages. Leave out cars, boats and mobile homes; property in a living trust; property owned in joint tenancy; property that goes to a surviving spouse or registered domestic partner; accounts and insurance that name a beneficiary; and unpaid pay from work up to $20,875. Leave out their main home too when it passes with a Petition to Determine Succession to Primary Residence (DE-310). Some estates under the limit still need probate: for example, land or a building that isn't the main home and is worth more than $69,625, or a bank or company that won't accept a small estate affidavit."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "Yes, it's worth more than the limit",
+            "No, it's worth the limit or less",
+            "No, but some of it can't pass without probate"
+          ],
+          "labels": [],
+          "nameId": "de111_small_estate",
+          "placeholder": ""
+        },
+        {
+          "questionId": 18,
+          "text": "Was the decedent a citizen of a country other than the United States?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "327",
+                "prevAnswer": "Yes, it's worth more than the limit"
+              },
+              {
+                "prevQuestion": "327",
+                "prevAnswer": "No, it's worth the limit or less"
+              },
+              {
+                "prevQuestion": "327",
+                "prevAnswer": "No, but some of it can't pass without probate"
               }
             ]
           },
@@ -5813,7 +6061,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "Item 3g(2). The law lists who is entitled to be appointed administrator, in order of priority (Probate Code section 8461). \"Related\" prints each petitioner's relationship from item 8."
+            "text": "Item 3g(2). The law lists who may be appointed administrator, in order: the spouse or registered domestic partner, then children, grandchildren, parents, brothers and sisters, other relatives, the public administrator, creditors, and others (Probate Code section 8461). A relative has a place on that list as a relative only when they inherit from the decedent (section 8462). Someone on the list can nominate you in a signed writing instead (section 8465). \"Related\" prints each petitioner's relationship from item 8."
           },
           "infoBox": {
             "enabled": false,
@@ -7881,7 +8129,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "Item 3h. When two people are asking, check where each of them lives."
+            "text": "Item 3h. When two people are asking, check where each of them lives. Someone who lives outside the United States can be appointed only as an executor the will names (Probate Code section 8402). For someone who lives in another state, the court may ask for a bond even when the will or the family waives it (Probate Code section 8571)."
           },
           "infoBox": {
             "enabled": false,
@@ -9258,7 +9506,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "Item 3d(1). Personal property is everything that is not real estate: for example bank accounts, cars, stocks and household goods. Item 3d asks for the character and estimated value of the estate's property. Enter 0 when there is none. The form adds up the subtotal, the net value of real property and the total."
+            "text": "Item 3d(1). Personal property is everything that is not real estate: for example bank accounts, cars, stocks and household goods. Count only what goes through probate. Leave out property in a living trust, property owned in joint tenancy, and accounts or insurance that name a beneficiary. Enter 0 when there is none. The form adds up the subtotal, the net value of real property and the total."
           },
           "infoBox": {
             "enabled": false,
@@ -9546,7 +9794,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "Item 3d(4). Real property is land and buildings. Gross value is the full value, before subtracting what is owed on it."
+            "text": "Item 3d(4). Real property is land and buildings. Gross value is the full value, before subtracting what is owed on it. Count only what goes through probate: leave out property in a living trust, property owned in joint tenancy, and property with a transfer on death deed. When the decedent owned only part of a property, count their share."
           },
           "infoBox": {
             "enabled": false,
@@ -18689,7 +18937,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 23,
-  "questionCounter": 326,
+  "questionCounter": 328,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Petition for Probate",
@@ -18726,7 +18974,72 @@
       "join": " "
     }
   ],
-  "alertRules": [],
+  "alertRules": [
+    {
+      "id": "alertRule0",
+      "alertNodeId": "906",
+      "mode": "all",
+      "message": "The petition has to show why you may be appointed administrator. The law lists who may be appointed, in order: the spouse or registered domestic partner, then children, grandchildren, parents, brothers and sisters, other relatives, the public administrator, creditors, and others (Probate Code section 8461). A relative has a place on that list as a relative only when they inherit from the decedent (section 8462). You're on the list? Then choose that answer. Someone ahead of you agrees to you serving? They can nominate you in a signed writing (section 8465): choose that answer, and FormStar prints the nomination for them to sign. Or they can file the petition themselves. The court's self-help center can help.",
+      "conditions": [
+        {
+          "questionId": "28",
+          "op": "is",
+          "value": "Administrator"
+        },
+        {
+          "questionId": "36",
+          "op": "is",
+          "value": "The petitioner is related to the decedent"
+        },
+        {
+          "questionId": "36",
+          "op": "isNot",
+          "value": "The petitioner is a person entitled to be appointed"
+        },
+        {
+          "questionId": "36",
+          "op": "isNot",
+          "value": "The petitioner was nominated by someone entitled to be appointed"
+        }
+      ]
+    },
+    {
+      "id": "alertRule1",
+      "alertNodeId": "911",
+      "mode": "all",
+      "message": "Someone who lives outside the United States can't be appointed to handle the estate when there's no will (Probate Code section 8402). Only an executor the will names may live in another country. If you have a right to be appointed, you can nominate someone who lives in California to serve instead, in a signed writing (section 8465). Or another person with a right to be appointed who lives in the United States can ask to be appointed. The court's self-help center can help.",
+      "conditions": [
+        {
+          "questionId": "26",
+          "op": "is",
+          "value": "No"
+        },
+        {
+          "questionId": "64",
+          "op": "is",
+          "value": "Outside the United States"
+        }
+      ]
+    },
+    {
+      "id": "alertRule2",
+      "alertNodeId": "914",
+      "mode": "all",
+      "message": "Someone who lives outside the United States can't be appointed administrator with the will annexed (Probate Code section 8402). Only an executor the will names may live in another country. If you have a right to be appointed, you can nominate someone who lives in California to serve instead, in a signed writing (section 8465). Or another person with a right to be appointed who lives in the United States can ask to be appointed. The court's self-help center can help.",
+      "conditions": [
+        {
+          "questionId": "51",
+          "op": "is",
+          "value": "Administrator with will annexed: someone else, because no executor named in the will is serving"
+        },
+        {
+          "questionId": "64",
+          "op": "is",
+          "value": "Outside the United States"
+        }
+      ]
+    }
+  ],
   "linkedCheckboxes": [],
   "inverseCheckboxes": [],
   "fieldCapacity": {
@@ -30510,12 +30823,16 @@
             "de111_death_date": "2024-06-15",
             "de111_death_city": "de111_death_city Mariax[end]",
             "de111_death_region": "de111_death_region Mari[end]",
+            "de111_all_to_spouse": "Yes, but the spouse or partner chooses probate",
+            "de111_all_to_spouse_dropdown": "Yes, but the spouse or partner chooses probate",
             "de111_residence": "They lived outside California and left property in this county",
             "de111_residence_dropdown": "They lived outside California and left property in this county",
             "de111_estate_location": "Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children sinc[end]",
             "de111_residence_street": "de111_residence_street",
             "de111_residence_city": "de111_residence_city",
             "de111_residence_county": "de111_residence_county",
+            "de111_small_estate": "Yes, it's worth more than the limit",
+            "de111_small_estate_dropdown": "Yes, it's worth more than the limit",
             "de111_foreign_citizen": "Yes",
             "de111_foreign_citizen_dropdown": "Yes",
             "de111_citizen_country": "de111_citizen_country Mari[end]",
@@ -31389,6 +31706,8 @@
             "de135_related_yes": true,
             "de135c1_related_yes": true,
             "de135c2_related_yes": true,
+            "de111_all_to_spouse_chooses_probate": true,
+            "de111_small_estate_over": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -31413,9 +31732,11 @@
             "question-container-12",
             "question-container-13",
             "question-container-14",
+            "question-container-326",
             "question-container-15",
             "question-container-16",
             "question-container-17",
+            "question-container-327",
             "question-container-18",
             "question-container-19",
             "question-container-20",
@@ -31532,7 +31853,7 @@
             "question-container-295"
           ],
           "markers": true,
-          "logic": "45660:jm18qm"
+          "logic": "46423:s9yna7"
         },
         "minimum": {
           "values": {
@@ -31557,12 +31878,16 @@
             "de111_death_date": "2024-06-15",
             "de111_death_city": "de111_death_city",
             "de111_death_region": "de111_death_region",
+            "de111_all_to_spouse": "No",
+            "de111_all_to_spouse_dropdown": "No",
             "de111_residence": "They lived outside California and left property in this county",
             "de111_residence_dropdown": "They lived outside California and left property in this county",
             "de111_estate_location": "de111_estate_location",
             "de111_residence_street": "de111_residence_street",
             "de111_residence_city": "de111_residence_city",
             "de111_residence_county": "de111_residence_county",
+            "de111_small_estate": "No, but some of it can't pass without probate",
+            "de111_small_estate_dropdown": "No, but some of it can't pass without probate",
             "de111_foreign_citizen": "No",
             "de111_foreign_citizen_dropdown": "No",
             "de111_pet1_name": "de111_pet1_name",
@@ -31794,6 +32119,8 @@
             "de111_has_lawyer_no": true,
             "de121_proof_now_no": true,
             "de147s_required_one_no": true,
+            "de111_all_to_spouse_no": true,
+            "de111_small_estate_needs_probate": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -31813,9 +32140,11 @@
             "question-container-12",
             "question-container-13",
             "question-container-14",
+            "question-container-326",
             "question-container-15",
             "question-container-16",
             "question-container-17",
+            "question-container-327",
             "question-container-18",
             "question-container-20",
             "question-container-21",
@@ -31867,9 +32196,9 @@
             "question-container-288"
           ],
           "markers": true,
-          "logic": "45660:jm18qm"
+          "logic": "46423:s9yna7"
         },
-        "bakedAt": "2026-12-09T20:26:52.246Z"
+        "bakedAt": "2026-12-14T21:43:21.261Z"
       },
       "section": {
         "maximum": {
@@ -31900,12 +32229,16 @@
             "de111_death_date": "2024-06-15",
             "de111_death_city": "de111_death_city Mariax[end]",
             "de111_death_region": "de111_death_region Mari[end]",
+            "de111_all_to_spouse": "Yes, but the spouse or partner chooses probate",
+            "de111_all_to_spouse_dropdown": "Yes, but the spouse or partner chooses probate",
             "de111_residence": "They lived outside California and left property in this county",
             "de111_residence_dropdown": "They lived outside California and left property in this county",
             "de111_estate_location": "Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children sinc[end]",
             "de111_residence_street": "de111_residence_street",
             "de111_residence_city": "de111_residence_city",
             "de111_residence_county": "de111_residence_county",
+            "de111_small_estate": "Yes, it's worth more than the limit",
+            "de111_small_estate_dropdown": "Yes, it's worth more than the limit",
             "de111_foreign_citizen": "Yes",
             "de111_foreign_citizen_dropdown": "Yes",
             "de111_citizen_country": "de111_citizen_country Mari[end]",
@@ -32779,6 +33112,8 @@
             "de135_related_yes": true,
             "de135c1_related_yes": true,
             "de135c2_related_yes": true,
+            "de111_all_to_spouse_chooses_probate": true,
+            "de111_small_estate_over": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -32803,9 +33138,11 @@
             "question-container-12",
             "question-container-13",
             "question-container-14",
+            "question-container-326",
             "question-container-15",
             "question-container-16",
             "question-container-17",
+            "question-container-327",
             "question-container-18",
             "question-container-19",
             "question-container-20",
@@ -32931,7 +33268,7 @@
             "question-container-295"
           ],
           "markers": true,
-          "logic": "45635:1t912bv"
+          "logic": "46398:nhwci4"
         },
         "minimum": {
           "values": {
@@ -32956,12 +33293,16 @@
             "de111_death_date": "2024-06-15",
             "de111_death_city": "de111_death_city",
             "de111_death_region": "de111_death_region",
+            "de111_all_to_spouse": "No",
+            "de111_all_to_spouse_dropdown": "No",
             "de111_residence": "They lived outside California and left property in this county",
             "de111_residence_dropdown": "They lived outside California and left property in this county",
             "de111_estate_location": "de111_estate_location",
             "de111_residence_street": "de111_residence_street",
             "de111_residence_city": "de111_residence_city",
             "de111_residence_county": "de111_residence_county",
+            "de111_small_estate": "No, but some of it can't pass without probate",
+            "de111_small_estate_dropdown": "No, but some of it can't pass without probate",
             "de111_foreign_citizen": "No",
             "de111_foreign_citizen_dropdown": "No",
             "de111_pet1_name": "de111_pet1_name",
@@ -33193,6 +33534,8 @@
             "de111_has_lawyer_no": true,
             "de121_proof_now_no": true,
             "de147s_required_one_no": true,
+            "de111_all_to_spouse_no": true,
+            "de111_small_estate_needs_probate": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -33212,9 +33555,11 @@
             "question-container-12",
             "question-container-13",
             "question-container-14",
+            "question-container-326",
             "question-container-15",
             "question-container-16",
             "question-container-17",
+            "question-container-327",
             "question-container-18",
             "question-container-20",
             "question-container-21",
@@ -33288,11 +33633,11 @@
             "question-container-291"
           ],
           "markers": true,
-          "logic": "45635:1t912bv"
+          "logic": "46398:nhwci4"
         },
-        "bakedAt": "2026-12-09T20:27:12.742Z"
+        "bakedAt": "2026-12-14T21:43:40.646Z"
       }
     },
-    "bakedAt": "2026-12-09T20:27:12.742Z"
+    "bakedAt": "2026-12-14T21:43:40.646Z"
   }
 }

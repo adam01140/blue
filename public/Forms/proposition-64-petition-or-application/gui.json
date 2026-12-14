@@ -5,12 +5,133 @@
       "sectionName": "Your Case",
       "questions": [
         {
+          "questionId": 47,
+          "text": "Which of these is the conviction you want to change?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "A marijuana crime, like having, growing, selling or carrying marijuana, in adult court",
+                "type": "checkbox",
+                "nodeId": "cr400_kind_marijuana_adult",
+                "textboxText": ""
+              },
+              {
+                "trigger": "A marijuana offense from juvenile court, from when I was under 18",
+                "type": "checkbox",
+                "nodeId": "cr400_kind_juvenile",
+                "textboxText": ""
+              },
+              {
+                "trigger": "A different crime, like driving under the influence or a crime about another drug",
+                "type": "checkbox",
+                "nodeId": "cr400_kind_other_crime",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "47",
+                "prevAnswer": "A marijuana offense from juvenile court, from when I was under 18",
+                "message": "This request is only for cases in adult criminal court. For a marijuana offense from juvenile court, Proposition 64 lets you ask the juvenile court instead (Health and Safety Code section 11361.8(m)). FormStar's \"Reduce a juvenile marijuana offense\" interview makes that request (form JV-744)."
+              },
+              {
+                "prevQuestion": "47",
+                "prevAnswer": "A different crime, like driving under the influence or a crime about another drug",
+                "message": "Proposition 64 changed only certain marijuana crimes, so this request can't change a different conviction (Health and Safety Code section 11361.8). You may be able to ask the court to dismiss it instead. FormStar's \"Petition for Dismissal (clear a conviction)\" interview makes that request (form CR-180). Your court's self-help center can also tell you what fits."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Proposition 64 changed the law for having, growing, selling, carrying and giving away marijuana. People convicted of those crimes in adult court can ask the court to apply the new law to their case."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "A marijuana crime, like having, growing, selling or carrying marijuana, in adult court",
+            "A marijuana offense from juvenile court, from when I was under 18",
+            "A different crime, like driving under the influence or a crime about another drug"
+          ],
+          "labels": [],
+          "nameId": "cr400_case_kind",
+          "placeholder": ""
+        },
+        {
           "questionId": 1,
           "text": "What is the case number of the criminal case with your marijuana conviction?",
           "type": "text",
           "logic": {
-            "enabled": false,
-            "conditions": []
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "47",
+                "prevAnswer": "A marijuana crime, like having, growing, selling or carrying marijuana, in adult court"
+              }
+            ]
           },
           "jump": {
             "enabled": false,
@@ -47,7 +168,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "It's on the court papers from your case. The form notes your conviction may already have been dismissed or redesignated automatically, and that filing can still have other benefits."
+            "text": "It's on the court papers from your case. Many marijuana convictions were already reduced or dismissed by the courts on their own, so it's worth asking the clerk first. You can still file either way."
           },
           "infoBox": {
             "enabled": false,
@@ -143,7 +264,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "The form already prints \"Superior Court of California, County of\"."
+            "text": "Choose the county of the court where you were convicted. That's the court you file with."
           },
           "infoBox": {
             "enabled": false,
@@ -907,7 +1028,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "You were the defendant. The form calls you the petitioner or applicant."
+            "text": "You were the defendant in the case. In this request, you're called the petitioner or the applicant."
           },
           "infoBox": {
             "enabled": false,
@@ -1993,7 +2114,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "Item 1, conviction information. The form lists these five sections."
+            "text": "Check each section you were convicted under in this case. Your court papers or your criminal record (RAP sheet) list them."
           },
           "infoBox": {
             "enabled": false,
@@ -2202,7 +2323,7 @@
         },
         {
           "questionId": 15,
-          "text": "Are you filing a petition to recall and resentence or dismiss the conviction?",
+          "text": "Are you still serving the sentence in this case?",
           "type": "dropdown",
           "logic": {
             "enabled": true,
@@ -2265,7 +2386,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "Item 2a: the form says a petition is for someone currently serving a sentence in this case (Health and Safety Code section 11361.8(b))."
+            "text": "For example, you're in jail or prison, or on probation, parole or other supervision. Then your request is a petition: you ask the court for a new sentence or to dismiss the conviction (Health and Safety Code section 11361.8(a))."
           },
           "infoBox": {
             "enabled": false,
@@ -2309,7 +2430,7 @@
         },
         {
           "questionId": 16,
-          "text": "Are you filing an application to redesignate or dismiss and seal the conviction?",
+          "text": "Have you finished the sentence in this case?",
           "type": "dropdown",
           "logic": {
             "enabled": true,
@@ -2372,7 +2493,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "Item 2b: the form says an application is for someone who has completed the sentence in this case (Health and Safety Code section 11361.8(f))."
+            "text": "That means all of it, including any probation or parole. Then your request is an application: you ask the court to reduce the conviction to a misdemeanor or an infraction, or to dismiss and seal it (Health and Safety Code section 11361.8(e))."
           },
           "infoBox": {
             "enabled": false,
@@ -2416,7 +2537,7 @@
         },
         {
           "questionId": 17,
-          "text": "Do you give up the right to have the original sentencing judge hear this?",
+          "text": "Do you give up the right to have the judge who sentenced you decide this?",
           "type": "dropdown",
           "logic": {
             "enabled": true,
@@ -2479,7 +2600,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "Item 3: the form says the presiding judge may then have any judge rule on it."
+            "text": "If you say Yes, the court's presiding judge can choose any judge to decide it."
           },
           "infoBox": {
             "enabled": false,
@@ -2523,7 +2644,7 @@
         },
         {
           "questionId": 18,
-          "text": "Do you give up your right to attend any hearing on this?",
+          "text": "Do you give up your right to be at any hearing on this?",
           "type": "dropdown",
           "logic": {
             "enabled": true,
@@ -2595,7 +2716,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "Item 4: the form says the matter may then be heard without you there."
+            "text": "If you say Yes, the court can decide without you there."
           },
           "infoBox": {
             "enabled": false,
@@ -2645,7 +2766,7 @@
       "questions": [
         {
           "questionId": 31,
-          "text": "How will a copy of the petition or application be served?",
+          "text": "How will a copy be given to the prosecutor?",
           "type": "dropdown",
           "logic": {
             "enabled": true,
@@ -2704,7 +2825,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "CR-400 says the proof of service (form CR-401) may be used to show it was served. The person who serves it must be over 18 and not a party to the case; they complete and sign CR-401."
+            "text": "An adult (18 or older) who isn't you hands it over or mails it. Afterward, that person fills out and signs the proof of service (CR-401) that comes with your papers."
           },
           "infoBox": {
             "enabled": false,
@@ -2748,7 +2869,7 @@
         },
         {
           "questionId": 32,
-          "text": "Who will be served a copy?",
+          "text": "Which prosecutor's office will get a copy?",
           "type": "text",
           "logic": {
             "enabled": true,
@@ -2798,7 +2919,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "Item 2a, the name of the person or office served - for example, the district attorney's office for the county where you were convicted."
+            "text": "The office that prosecuted your case, usually the district attorney for the county where you were convicted."
           },
           "infoBox": {
             "enabled": false,
@@ -2848,7 +2969,7 @@
         },
         {
           "questionId": 33,
-          "text": "At what address will the copy be served?",
+          "text": "What is that office's address?",
           "type": "text",
           "logic": {
             "enabled": true,
@@ -2899,7 +3020,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "Item 2b. Street, city, state and ZIP code, on one line."
+            "text": "Street, city, state and ZIP code, on one line."
           },
           "infoBox": {
             "enabled": false,
@@ -2975,7 +3096,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 5,
-  "questionCounter": 47,
+  "questionCounter": 48,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Proposition 64 Petition or Application",
@@ -3008,7 +3129,7 @@
       "id": "alertRule0",
       "alertNodeId": "293",
       "mode": "all",
-      "message": "Your form must ask for at least one: a petition if you are still serving the sentence in this case (jail, probation or parole), or an application if you finished it (form CR-400, item 2). Go back and answer Yes to the one that fits.",
+      "message": "You said you're not serving the sentence in this case and haven't finished it. To ask the court under Proposition 64, one of those must be true (Health and Safety Code section 11361.8(a) and (e); form CR-400, item 2). Go back and answer Yes to at least one. If you're not sure, ask your court's self-help center.",
       "conditions": [
         {
           "questionId": "15",
@@ -3493,6 +3614,8 @@
       "question": {
         "maximum": {
           "values": {
+            "cr400_case_kind": "A marijuana crime, like having, growing, selling or carrying marijuana, in adult court",
+            "cr400_case_kind_dropdown": "A marijuana crime, like having, growing, selling or carrying marijuana, in adult court",
             "case_number": "case_number Maria Elena Rodriguez[end]",
             "cr400_court_county": "Yuba",
             "cr400_court_county_yuba": true,
@@ -3566,6 +3689,7 @@
             "cr400_waive_appearance_yes": true,
             "cr401_method_mail": true,
             "cr400_before_yes": true,
+            "cr400_kind_marijuana_adult": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -3576,6 +3700,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-47",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -3600,10 +3725,12 @@
             "question-container-33"
           ],
           "markers": true,
-          "logic": "9401:1gt3e2"
+          "logic": "9864:zcjv3l"
         },
         "minimum": {
           "values": {
+            "cr400_case_kind": "A marijuana crime, like having, growing, selling or carrying marijuana, in adult court",
+            "cr400_case_kind_dropdown": "A marijuana crime, like having, growing, selling or carrying marijuana, in adult court",
             "case_number": "case_number",
             "cr400_court_county": "Del Norte",
             "cr400_court_county_del_norte": true,
@@ -3659,6 +3786,7 @@
             "cr400_waive_appearance_no": true,
             "cr401_method_mail": true,
             "cr400_before_yes": true,
+            "cr400_kind_marijuana_adult": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -3669,6 +3797,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-47",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -3688,13 +3817,15 @@
             "question-container-33"
           ],
           "markers": true,
-          "logic": "9401:1gt3e2"
+          "logic": "9864:zcjv3l"
         },
-        "bakedAt": "2026-12-09T20:09:38.140Z"
+        "bakedAt": "2026-12-14T22:23:23.914Z"
       },
       "section": {
         "maximum": {
           "values": {
+            "cr400_case_kind": "A marijuana crime, like having, growing, selling or carrying marijuana, in adult court",
+            "cr400_case_kind_dropdown": "A marijuana crime, like having, growing, selling or carrying marijuana, in adult court",
             "case_number": "case_number Maria Elena Rodriguez[end]",
             "cr400_court_county": "Yuba",
             "cr400_court_county_yuba": true,
@@ -3768,6 +3899,7 @@
             "cr400_waive_appearance_yes": true,
             "cr401_method_mail": true,
             "cr400_before_yes": true,
+            "cr400_kind_marijuana_adult": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -3778,6 +3910,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-47",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -3802,10 +3935,12 @@
             "question-container-33"
           ],
           "markers": true,
-          "logic": "9397:10hpf32"
+          "logic": "9864:zcjv3l"
         },
         "minimum": {
           "values": {
+            "cr400_case_kind": "A marijuana crime, like having, growing, selling or carrying marijuana, in adult court",
+            "cr400_case_kind_dropdown": "A marijuana crime, like having, growing, selling or carrying marijuana, in adult court",
             "case_number": "case_number",
             "cr400_court_county": "Del Norte",
             "cr400_court_county_del_norte": true,
@@ -3861,6 +3996,7 @@
             "cr400_waive_appearance_no": true,
             "cr401_method_mail": true,
             "cr400_before_yes": true,
+            "cr400_kind_marijuana_adult": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -3871,6 +4007,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-47",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -3890,11 +4027,11 @@
             "question-container-33"
           ],
           "markers": true,
-          "logic": "9397:10hpf32"
+          "logic": "9864:zcjv3l"
         },
-        "bakedAt": "2026-12-09T20:09:52.424Z"
+        "bakedAt": "2026-12-14T22:23:23.914Z"
       }
     },
-    "bakedAt": "2026-12-09T20:09:52.424Z"
+    "bakedAt": "2026-12-14T22:23:23.918Z"
   }
 }

@@ -272,14 +272,43 @@
         }
       },
       {
-        "text": "If there is a will, attach a copy of it and of any codicils to the petition as Attachment 3f(2). Add a typed copy of any handwritten pages, and an English translation of any pages in another language. The original will goes to the clerk."
+        "text": "Attach a copy of the will and of any codicils to the petition as Attachment 3f(2). Add a typed copy of any handwritten pages, and an English translation of any pages in another language. The original will goes to the clerk.",
+        "if": {
+          "answer": {
+            "de111_will": "Yes, the original will is available"
+          }
+        }
       },
       {
-        "text": "Get the proof of the will signed. For a witnessed will, a witness who signed it signs the Proof of Subscribing Witness (DE-131), with a copy of the will attached as Attachment 1 that shows their signature. For a handwritten will, someone who knows the handwriting signs the Proof of Holographic Instrument (DE-135), with a copy of the will attached as Attachment 4.",
+        "text": "The original will is lost. Your copy of it, or what it said, and why you believe the decedent didn't cancel it are on Attachment 3f(3) of the petition. Read that page closely before you sign.",
+        "if": {
+          "answer": {
+            "de111_will": "No, the original will has been lost"
+          }
+        }
+      },
+      {
+        "text": "Get the proof of the will signed. A witness who signed the will signs the Proof of Subscribing Witness (DE-131), with a copy of the will attached as Attachment 1 that shows their signature. A codicil gets its own proof.",
         "if": {
           "anyForms": [
-            "DE-131",
+            "DE-131"
+          ]
+        }
+      },
+      {
+        "text": "Get the proof of the handwritten will signed. Someone who knows the decedent's handwriting signs the Proof of Holographic Instrument (DE-135), with a copy of the will attached as Attachment 4. A handwritten codicil gets its own proof.",
+        "if": {
+          "anyForms": [
             "DE-135"
+          ]
+        }
+      },
+      {
+        "text": "Have the person who nominated you sign and date the nomination page (MC-025) before you file the petition. A nomination lets someone with a right to be appointed ask the court to appoint you instead.",
+        "if": {
+          "ticked": [
+            "de111_g2_the_petitioner_was_nominated_by_someone_entitled_to_be_appointed",
+            "de111_g1_the_person_asking_to_be_appointed_was_nominated_by_someone_entitled_to_be_appointed"
           ]
         }
       },
@@ -295,13 +324,37 @@
         "text": "File the original and at least one copy of each form with the probate clerk in the county where the person lived. Include the original will if there is one. Pay the $435 fee, or ask for a fee waiver. The clerk gives you a hearing date."
       },
       {
+        "text": "When you file, the clerk sets the hearing. Write its date, time, department and room in item 6 of the notice (DE-121). Tick the box that says the court's address is the same as on top, or write the other address. Do this before the notice is published or mailed.",
+        "if": {
+          "answer": {
+            "de111_hearing_known": "No"
+          }
+        }
+      },
+      {
         "text": "Have a newspaper publish the Notice of Petition to Administer Estate (DE-121) 3 times, with at least 5 days between the first and last. The first must be at least 15 days before the hearing. If the city where the person lived has a qualified newspaper, use it. Then file the newspaper's proof (Affidavit of Publication) yourself."
       },
       {
         "text": "Have an adult who is not you mail the notice (DE-121) to everyone listed in the petition, at least 15 days before the hearing. That person signs the proof of mailing on page 2. File it with the clerk."
       },
       {
+        "text": "The person asking to be appointed lives outside California. The court may still order a bond, even when the will or the family waives it (Probate Code section 8571). Check the probate notes for this.",
+        "if": {
+          "ticked": [
+            "de111_lives_in_another_state_of_the_united_states"
+          ]
+        }
+      },
+      {
         "text": "Before the hearing, check whether your court posts probate notes (comments from court staff about your papers). Fix anything they list. Then go to the hearing."
+      },
+      {
+        "text": "You asked the court to set a bond. A bond is a kind of insurance that protects the estate. Once the judge signs the order (DE-140), buy the bond for the amount it sets from a bonding company, and file it. The clerk issues Letters only after the bond is filed (Probate Code section 8480). The estate can pay you back for its cost.",
+        "if": {
+          "answer": {
+            "de111_bond": "That the court set a bond"
+          }
+        }
       },
       {
         "text": "If the judge signs the Order for Probate (DE-140), the clerk issues your Letters (DE-150). Get certified copies; banks and others will ask for them. There is a fee for each one."

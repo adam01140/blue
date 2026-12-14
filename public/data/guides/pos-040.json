@@ -201,19 +201,64 @@
   "checklists": {
     "proof-of-service-civil": [
       {
-        "text": "Make sure the person who served the papers is the one who signs this form. They must be over 18 and not a party in the case."
+        "text": "The person who served the papers signs this proof, not the person they were served for. The server must be 18 or older and not a party in the case."
       },
       {
         "text": "Check that the case name, case number and court match the papers that were served."
       },
       {
-        "text": "Check that only one way of serving is marked. If papers were served more than one way, use a separate form for each way."
+        "text": "Check that only one way of serving is marked. If papers were served more than one way, use a separate proof for each way."
       },
       {
-        "text": "Some papers must be handed to the person, not mailed. Make sure the way they were served is allowed for those papers. Fax service usually needs the other side's agreement first."
+        "text": "Hand delivery counts when the papers went to the person or their lawyer. They may also be left at the lawyer's office with the receptionist or the person in charge. At the person's home, they may be left with someone 18 or older between 8 a.m. and 8 p.m. (Code of Civil Procedure section 1011).",
+        "if": {
+          "answer": {
+            "pos040s_method": "By personal service (handing them over)"
+          }
+        }
       },
       {
-        "text": "List every paper served on the attachment (POS-040(D)) and attach it to the form.",
+        "text": "Some papers, like an order to show cause or a temporary restraining order, usually must be handed to the person. Make sure the way they were served is allowed for those papers.",
+        "if": {
+          "answerNot": {
+            "pos040s_method": "By personal service (handing them over)"
+          }
+        }
+      },
+      {
+        "text": "Mail adds time. Most deadlines that start when papers are served get 5 more calendar days when they were mailed within California. They get 10 more days when mailed to or from another state (Code of Civil Procedure section 1013). Check that the papers were mailed early enough before the hearing.",
+        "if": {
+          "answer": {
+            "pos040s_method": "By mail"
+          }
+        }
+      },
+      {
+        "text": "Overnight delivery adds 2 court days to most deadlines that start when papers are served (Code of Civil Procedure section 1013). Check that the papers were sent early enough before the hearing.",
+        "if": {
+          "answer": {
+            "pos040s_method": "By overnight delivery"
+          }
+        }
+      },
+      {
+        "text": "The messenger who delivered the papers signs the Declaration of Messenger on page 2 of the proof. A proof of service by messenger needs the messenger's signed declaration.",
+        "if": {
+          "answer": {
+            "pos040s_method": "By messenger service"
+          }
+        }
+      },
+      {
+        "text": "Staple the fax machine's printed record of the fax to the proof. The proof says it is attached. Fax adds 2 court days to most deadlines that start when papers are served (California Rules of Court, rule 2.306).",
+        "if": {
+          "answer": {
+            "pos040s_method": "By fax"
+          }
+        }
+      },
+      {
+        "text": "Check that every paper served is listed on the attachment (POS-040(D)), and staple it to the proof.",
         "if": {
           "anyForms": [
             "POS-040(D)"
@@ -221,7 +266,7 @@
         }
       },
       {
-        "text": "List every person served on the attachment (POS-040(P)) and attach it to the form.",
+        "text": "Check that every person served is listed on the attachment (POS-040(P)), and staple it to the proof.",
         "if": {
           "anyForms": [
             "POS-040(P)"
@@ -229,13 +274,16 @@
         }
       },
       {
-        "text": "The server signs and dates it under penalty of perjury."
+        "text": "The server signs and dates it under penalty of perjury. That means they swear it's true."
       },
       {
-        "text": "Make a copy. Take the original and the copy to the court clerk. The clerk stamps the copy Filed and gives it back."
+        "text": "The person the papers were served for files the signed proof. Make a copy. Take the original and the copy to the court clerk. The clerk stamps the copy Filed and gives it back."
       },
       {
-        "text": "Keep the stamped copy and bring it to your court date."
+        "text": "If the papers are for a motion, file the proof at least 5 court days before the hearing (California Rules of Court, rule 3.1300)."
+      },
+      {
+        "text": "Keep the stamped copy and bring it to the court date."
       }
     ]
   }

@@ -26826,18 +26826,13 @@
             ]
           },
           "jump": {
-            "enabled": true,
-            "conditions": [
-              {
-                "option": "No",
-                "to": "end"
-              }
-            ]
+            "enabled": false,
+            "conditions": []
           },
           "conditionalPDF": {
             "enabled": false,
             "pdfName": "",
-            "answer": "No"
+            "answer": "Yes"
           },
           "hiddenLogic": {
             "enabled": true,
@@ -27430,6 +27425,142 @@
           ],
           "amounts": [],
           "nodeId": "ic30_8c_q"
+        },
+        {
+          "questionId": 307,
+          "text": "Is your spouse or partner the child's biological mother or biological father?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "218",
+                "prevAnswer": "The 1906 Final Roll"
+              },
+              {
+                "prevQuestion": "218",
+                "prevAnswer": "The Roll of 1924"
+              },
+              {
+                "prevQuestion": "218",
+                "prevAnswer": "The California Judgment Roll"
+              },
+              {
+                "prevQuestion": "217",
+                "prevAnswer": "No"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": true,
+            "conditions": [
+              {
+                "option": "Biological mother",
+                "to": "end"
+              },
+              {
+                "option": "Biological father",
+                "to": "end"
+              },
+              {
+                "option": "Neither: they are the child's parent another way, such as by adoption",
+                "to": "end"
+              }
+            ]
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Neither: they are the child's parent another way, such as by adoption"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "Biological mother",
+                "type": "checkbox",
+                "nodeId": "adopt_ic30_sp_col_mother",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Biological father",
+                "type": "checkbox",
+                "nodeId": "adopt_ic30_sp_col_father",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Neither: they are the child's parent another way, such as by adoption",
+                "type": "checkbox",
+                "nodeId": "adopt_ic30_sp_col_neither",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "You chose Parent for them. The notice to the tribe has a column for the child's biological mother and one for the biological father, so the tribe can trace the child's family (Welfare and Institutions Code section 224.3). Biological means the parent by birth or by genes. Your answer only decides where your spouse or partner goes on this notice and on Adoption of Indian Child (ADOPT-220)."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "Biological mother",
+            "Biological father",
+            "Neither: they are the child's parent another way, such as by adoption"
+          ],
+          "labels": [],
+          "nameId": "adopt_ic30_spouse_column",
+          "placeholder": "",
+          "_why": "ICWA-030 item 5d lists the child's biological mother and biological father (Fam. Code 180, Prob. Code 1460.2, Welf. & Inst. Code 224.3; 25 U.S.C. 1912(a)). A spouse or partner who answered Parent (Q50) was in neither column, so the notice left a parent out (owner decision, December 14, 2026). Asked only when ICWA-030 is made and the spouse or partner is Parent (askedOnlyWhen adopt_spouse_role_parent, next version)."
         }
       ]
     },
@@ -34450,7 +34581,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 36,
-  "questionCounter": 307,
+  "questionCounter": 308,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Stepparent or Relative Adoption",
@@ -45089,6 +45220,8 @@
             "ic30_8b_rel": "ic30_8b_rel Maria Elena Rodriguez-Vasquez 1847 Nort[end]",
             "ic30_8c_name": "ic30_8c_name Maria Elena Rodriguez-Vasquez 1847 North[end]",
             "ic30_8c_rel": "ic30_8c_rel Maria Elena Rodriguez-Vasquez 1847 Nort[end]",
+            "adopt_ic30_spouse_column": "Biological mother",
+            "adopt_ic30_spouse_column_dropdown": "Biological mother",
             "a220_tribe": "a220_tribe Maria Elena Rodriguez-Vasq[end]",
             "a220_enroll_known": "Yes",
             "a220_enroll_known_dropdown": "Yes",
@@ -46057,6 +46190,7 @@
             "adfw001_reason_not_enough_income": true,
             "adfw001_request_payments": true,
             "adfw001_other_facts_yes": true,
+            "adopt_ic30_sp_col_mother": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -46236,6 +46370,7 @@
             "question-container-219",
             "question-container-220",
             "question-container-221",
+            "question-container-307",
             "question-container-222",
             "question-container-223",
             "question-container-224",
@@ -46294,7 +46429,7 @@
             "question-container-290"
           ],
           "markers": true,
-          "logic": "73584:19d73ud"
+          "logic": "74010:1uxxsyy"
         },
         "minimum": {
           "values": {
@@ -46711,9 +46846,9 @@
             "question-container-265"
           ],
           "markers": true,
-          "logic": "73584:19d73ud"
+          "logic": "74010:1uxxsyy"
         },
-        "bakedAt": "2026-12-10T23:56:48.444Z"
+        "bakedAt": "2026-12-14T19:52:51.378Z"
       },
       "section": {
         "maximum": {
@@ -47545,6 +47680,8 @@
             "ic30_8b_rel": "ic30_8b_rel Maria Elena Rodriguez-Vasquez 1847 Nort[end]",
             "ic30_8c_name": "ic30_8c_name Maria Elena Rodriguez-Vasquez 1847 North[end]",
             "ic30_8c_rel": "ic30_8c_rel Maria Elena Rodriguez-Vasquez 1847 Nort[end]",
+            "adopt_ic30_spouse_column": "Biological mother",
+            "adopt_ic30_spouse_column_dropdown": "Biological mother",
             "a220_tribe": "a220_tribe Maria Elena Rodriguez-Vasq[end]",
             "a220_enroll_known": "Yes",
             "a220_enroll_known_dropdown": "Yes",
@@ -48513,6 +48650,7 @@
             "adfw001_reason_not_enough_income": true,
             "adfw001_request_payments": true,
             "adfw001_other_facts_yes": true,
+            "adopt_ic30_sp_col_mother": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -48694,6 +48832,7 @@
             "question-container-219",
             "question-container-220",
             "question-container-221",
+            "question-container-307",
             "question-container-222",
             "question-container-223",
             "question-container-224",
@@ -48752,7 +48891,7 @@
             "question-container-290"
           ],
           "markers": true,
-          "logic": "73572:1aadlw1"
+          "logic": "73998:am44p2"
         },
         "minimum": {
           "values": {
@@ -49176,11 +49315,11 @@
             "question-container-267"
           ],
           "markers": true,
-          "logic": "73572:1aadlw1"
+          "logic": "73998:am44p2"
         },
-        "bakedAt": "2026-12-10T23:57:08.381Z"
+        "bakedAt": "2026-12-14T19:53:12.493Z"
       }
     },
-    "bakedAt": "2026-12-10T23:57:08.381Z"
+    "bakedAt": "2026-12-14T19:53:12.493Z"
   }
 }

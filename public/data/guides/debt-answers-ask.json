@@ -126,7 +126,7 @@
    },
    {
     "name": "A verification (MC-030), if the complaint is verified",
-    "text": "Your statement, under penalty of perjury, that your answer is true. FormStar adds it when the complaint is verified. A verified complaint for more than $35,000 needs one by law."
+    "text": "Your statement, under penalty of perjury, that your answer is true. The contract answer gets one when the complaint is verified. A verified complaint over $35,000 needs one by law."
    },
    {
     "name": "Extra pages, if needed",
@@ -178,7 +178,7 @@
      },
      {
       "type": "p",
-      "text": "There are exceptions, such as some debts over $1,000 that were handed to someone else to collect. FormStar asks about your complaint and picks the form that fits. If the complaint is verified, FormStar adds a verification to your answer. The law requires one when a verified complaint asks for more than $35,000."
+      "text": "There are exceptions, such as some debts over $1,000 that were handed to someone else to collect. FormStar asks about your complaint and picks the form that fits. If the complaint is verified and you answer each point, FormStar adds a verification to your answer. The law requires one when a verified complaint asks for more than $35,000."
      }
     ]
    },
@@ -486,27 +486,104 @@
   ],
   "general-denial": [
    {
-    "text": "Read your General Denial (PLD-050). Make sure your name, the case number, and the court match your Summons. Then sign and date it. If others answer with you and none of you has a lawyer, each of you signs."
+    "text": "Read your General Denial (PLD-050). Make sure your name, the case number, and the court match your Summons. Then sign it at the bottom.",
+    "if": {
+     "answer": {
+      "pld050_has_lawyer": "No"
+     },
+     "answerNot": {
+      "pld050_more_def_1": "Yes"
+     }
+    }
    },
    {
-    "text": "Check any defenses you listed in item 2. These are facts that give you a legal reason you may not have to pay. The judge may not consider a defense you leave out."
+    "text": "Read your General Denial (PLD-050) together. Make sure your names, the case number, and the court match your Summons. {{pld050_defendant_1_name}} signs it at the bottom.",
+    "if": {
+     "answer": {
+      "pld050_has_lawyer": "No",
+      "pld050_more_def_1": "Yes"
+     }
+    }
+   },
+   {
+    "text": "Each person answering with you signs too, on the signature page right behind the General Denial (MC-025).",
+    "if": {
+     "answer": {
+      "pld050_has_lawyer": "No",
+      "pld050_more_def_1": "Yes"
+     }
+    }
+   },
+   {
+    "text": "Read your General Denial (PLD-050) with your lawyer, {{pld050_lawyer_name}}. Your lawyer signs it at the bottom.",
+    "if": {
+     "answer": {
+      "pld050_has_lawyer": "Yes"
+     }
+    }
+   },
+   {
+    "text": "The forms you sign are dated today. If you sign on a later day, cross out the date and write the day you sign."
+   },
+   {
+    "text": "Check the defenses you listed in item 2, each with its facts. A defense is a legal reason you may not have to pay. The judge may not consider a defense you leave out.",
+    "if": {
+     "answer": {
+      "pld050_affirmative_defenses_stated": "Yes"
+     }
+    }
+   },
+   {
+    "text": "You listed no defenses. A defense is a legal reason you may not have to pay, like the time limit to sue had passed. The judge may not consider a defense you leave out. If you have one, add it before you file.",
+    "if": {
+     "answer": {
+      "pld050_affirmative_defenses_stated": "No"
+     }
+    }
    },
    {
     "text": "Keep any extra pages (MC-025) right behind the General Denial. Copy, serve, and file them with it.",
     "if": {
      "anyForms": [
       "MC-025"
-     ]
+     ],
+     "answerNot": {
+      "pld050_case_questionnaire": "Yes"
+     }
     }
    },
    {
-    "text": "Make 2 copies of everything. Keep one for yourself."
+    "text": "Keep each extra page (MC-025) right behind the form its heading names. Pages for the General Denial are copied, served, and filed with it. Pages for the Case Questionnaire are served with it, never filed.",
+    "if": {
+     "anyForms": [
+      "MC-025"
+     ],
+     "answer": {
+      "pld050_case_questionnaire": "Yes"
+     }
+    }
    },
    {
-    "text": "Have an adult who is 18 or older and not in the case serve a copy. It goes to the plaintiff's lawyer, or to the plaintiff if they have no lawyer. You can't do it yourself. It can be mailed by first-class mail or handed to them in person."
+    "text": "Make copies of everything: one for each person named on your proof of service, and one more for the clerk to stamp and give back to you. Keep that one."
    },
    {
-    "text": "If you got a Case Questionnaire, sign your filled-in one (DISC-010) and serve it on the plaintiff with your answer. The court doesn't get a copy. The proof of service lists it.",
+    "text": "Have an adult who is 18 or older and not in the case mail a copy to each person named on your proof of service. You can't do it yourself. They must live or work in the county they mail it from. Use first-class mail, not certified mail. Mail a copy, never the original.",
+    "if": {
+     "answer": {
+      "pld050_serve_how": "By mail"
+     }
+    }
+   },
+   {
+    "text": "Have an adult who is 18 or older and not in the case hand a copy to each person named on your proof of service. You can't do it yourself. Hand over a copy, never the original.",
+    "if": {
+     "answer": {
+      "pld050_serve_how": "By hand (personal delivery)"
+     }
+    }
+   },
+   {
+    "text": "Sign your filled-in Case Questionnaire (DISC-010). Send the signed original with your General Denial to the one who sent it to you, and keep a copy. The court doesn't get one. The proof of service lists it.",
     "if": {
      "anyForms": [
       "DISC-010"
@@ -514,16 +591,77 @@
     }
    },
    {
-    "text": "If it was mailed, the person who mailed it fills out and signs the Proof of Service by First-Class Mail (POS-030). If it was handed over in person, they use the Proof of Personal Service (POS-020) instead. If more than one person was served, they list them on the attachment page (POS-030(P) or POS-020(P))."
+    "text": "Each person answering with you signs the Case Questionnaire too, on the page right behind it (MC-025).",
+    "if": {
+     "anyForms": [
+      "DISC-010"
+     ],
+     "answer": {
+      "pld050_more_def_1": "Yes"
+     }
+    }
    },
    {
-    "text": "File the original General Denial and proof of service, plus a copy of each, with the clerk at the court on your Summons. The clerk keeps the originals and returns stamped copies. If you mail them, include a stamped envelope addressed to you."
+    "text": "After mailing, that person fills in the rest of the Proof of Service by First-Class Mail (POS-030) in your packet and signs it. They write the date, the city they mailed from, and their own name and address, and tick how they mailed it.",
+    "if": {
+     "anyForms": [
+      "POS-030"
+     ]
+    }
+   },
+   {
+    "text": "After handing it over, that person fills in the rest of the Proof of Personal Service (POS-020) in your packet and signs it. They write the date, the time, and their own name and address, and tick the boxes that describe them.",
+    "if": {
+     "anyForms": [
+      "POS-020"
+     ]
+    }
+   },
+   {
+    "text": "Keep the page that lists everyone who got a copy (POS-030(P)) right behind the proof of service.",
+    "if": {
+     "anyForms": [
+      "POS-030(P)"
+     ]
+    }
+   },
+   {
+    "text": "Keep the page that lists everyone who got a copy (POS-020(P)) right behind the proof of service.",
+    "if": {
+     "anyForms": [
+      "POS-020(P)"
+     ]
+    }
+   },
+   {
+    "text": "File the original General Denial and proof of service, plus a copy of each, with the clerk at the court named at the top of your General Denial. The clerk keeps the originals and stamps and returns your copies. If you mail them, include a stamped envelope addressed to you. Some courts let you file online."
+   },
+   {
+    "text": "You weren't sure whether the court has entered a default. Ask the court clerk or check the court's website before you file. If there is a default, the court won't take your General Denial by itself, so call your court's self-help center right away.",
+    "if": {
+     "answer": {
+      "pld050_default_entered": "I'm not sure"
+     }
+    }
    },
    {
     "text": "Do all of this within 30 days after you were served, or 40 days after the papers were mailed to you if they were left with someone else. If the last day is a weekend or court holiday, you have until the next court day. Serve first, then file."
    },
    {
-    "text": "Pay the filing fee: $225, $370, or $435, depending on how much the plaintiff is asking for. Some of these fees are a little higher in Riverside, San Bernardino and San Francisco counties. If you can't afford it, ask the court to waive it: file a Request to Waive Court Fees (FW-001) with your General Denial. FormStar's \"Ask the court to waive its fees\" interview fills one in."
+    "text": "Pay the filing fee: $225, $370, or $435, depending on how much the plaintiff is asking for. Some of these fees are a little higher in Riverside, San Bernardino and San Francisco counties. If a company that bought the debt sued for a small amount, the fee may be $181. The clerk can tell you the exact fee. If you can't afford it, ask the court to waive it: file a Request to Waive Court Fees (FW-001) with your General Denial. FormStar's \"Ask the court to waive its fees\" interview fills one in.",
+    "if": {
+     "answerNot": {
+      "pld050_more_def_1": "Yes"
+     }
+    }
+   },
+   {
+    "text": "Each of you answering pays a filing fee, even on one General Denial: $225, $370, or $435 each, depending on how much the plaintiff is asking for. Some of these fees are a little higher in Riverside, San Bernardino and San Francisco counties. If a company that bought the debt sued for a small amount, the fee may be $181. The clerk can tell you the exact fee. Anyone who can't afford it can ask the court to waive it with their own Request to Waive Court Fees (FW-001). FormStar's \"Ask the court to waive its fees\" interview fills one in.",
+    "if": {
+     "answer": {
+      "pld050_more_def_1": "Yes"
+     }
+    }
    },
    {
     "text": "Watch your mail. If the other side sends you written questions or requests (discovery), answer by the deadline. If you don't, you could lose your case or owe more money. If you move, file and serve a Notice of Change of Address (MC-040)."

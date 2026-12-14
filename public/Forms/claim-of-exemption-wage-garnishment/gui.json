@@ -218,7 +218,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "It is in the box at the top right of the Earnings Withholding Order."
+            "text": "It's on the right side of the Earnings Withholding Order, below the levying officer's name and address, next to the levying officer's file number."
           },
           "infoBox": {
             "enabled": false,
@@ -1717,12 +1717,12 @@
               {
                 "prevQuestion": "44",
                 "prevAnswer": "Past-due child support or spousal support",
-                "message": "This claim can't be used when the garnishment collects child support or spousal support. There is no exemption for past-due support (form WG-003). Only the family court that ordered the support can change it. Your court's family law facilitator or self-help center can help, for free."
+                "message": "This claim can't be used when the garnishment collects child support or spousal support. The law doesn't let you keep pay you need for support from an order that collects support, and this claim's rules don't apply to it (Code of Civil Procedure sections 706.051(c)(3) and 706.105(k); form WG-003). Half of your pay after the deductions the law requires is already protected (section 706.052). You can ask the family court that ordered the support to change it, or to divide your pay fairly among everyone you must support. FormStar's \"Request for Order: custody, visitation or support\" can start that request. Your court's family law facilitator or self-help center can help, for free."
               },
               {
                 "prevQuestion": "44",
                 "prevAnswer": "Taxes owed to a California state tax agency",
-                "message": "This claim isn't for a withholding for state taxes. If a California tax agency sent you an Application for Earnings Withholding Order for Taxes (form WG-020), FormStar's \"Claim an exemption from a state tax wage withholding\" (form WG-026) is the claim for that. If the agency sent the order straight to your employer, follow the instructions on that order."
+                "message": "This claim isn't for a withholding for state taxes: this claim's rules don't apply to a tax order (Code of Civil Procedure section 706.105(k)). If a California tax agency sent you an Application for Earnings Withholding Order for Taxes (form WG-020), FormStar's \"Claim an exemption from a state tax wage withholding\" (form WG-026) is the claim for that. If the agency sent the order straight to your employer, follow the instructions on that order, or ask the agency."
               }
             ]
           },
@@ -1784,8 +1784,8 @@
           "placeholder": ""
         },
         {
-          "questionId": 14,
-          "text": "Why are you claiming an exemption?",
+          "questionId": 45,
+          "text": "Has a judge already held a hearing on a claim of exemption about this same Earnings Withholding Order?",
           "type": "dropdown",
           "logic": {
             "enabled": true,
@@ -1809,6 +1809,124 @@
               {
                 "prevQuestion": "44",
                 "prevAnswer": "Something else, or I'm not sure"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "No",
+                "type": "checkbox",
+                "nodeId": "wg006_prior_hearing_no",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Yes, but my money situation has gotten a lot worse since then",
+                "type": "checkbox",
+                "nodeId": "wg006_prior_hearing_worse",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Yes, and my money situation is about the same or better",
+                "type": "checkbox",
+                "nodeId": "wg006_prior_hearing_same",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "A hearing happens when the creditor objects to a claim and a judge decides it. After a hearing, the law lets you ask again to keep pay you need for support only if your money situation has gotten a lot worse since then (Code of Civil Procedure section 706.105(a))."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "No",
+            "Yes, but my money situation has gotten a lot worse since then",
+            "Yes, and my money situation is about the same or better"
+          ],
+          "labels": [],
+          "nameId": "wg006_prior_hearing",
+          "placeholder": ""
+        },
+        {
+          "questionId": 14,
+          "text": "Why are you claiming an exemption?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "45",
+                "prevAnswer": "No"
+              },
+              {
+                "prevQuestion": "45",
+                "prevAnswer": "Yes, but my money situation has gotten a lot worse since then"
+              },
+              {
+                "prevQuestion": "45",
+                "prevAnswer": "Yes, and my money situation is about the same or better"
               }
             ]
           },
@@ -5285,7 +5403,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 9,
-  "questionCounter": 45,
+  "questionCounter": 46,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Claim of Exemption (Wage Garnishment)",
@@ -5332,6 +5450,24 @@
           "questionId": "44",
           "op": "is",
           "value": "Lawyer's fees a family court ordered me to pay, or wages I owe someone who worked for me"
+        },
+        {
+          "questionId": "14",
+          "op": "isNot",
+          "value": "My earnings are below the legal minimum amount for an earnings withholding order"
+        }
+      ]
+    },
+    {
+      "id": "alertRule1",
+      "alertNodeId": "145",
+      "mode": "all",
+      "message": "A judge already held a hearing on a claim about this same Earnings Withholding Order. After that, you can ask again to keep pay you need for support only if your money situation has gotten a lot worse since the hearing (Code of Civil Procedure section 706.105(a); form WG-003). You can still claim that your earnings are below the legal minimum, if they are. If you think the judge was wrong, a lawyer or your court's self-help center can tell you about an appeal.",
+      "conditions": [
+        {
+          "questionId": "45",
+          "op": "is",
+          "value": "Yes, and my money situation is about the same or better"
         },
         {
           "questionId": "14",
@@ -6269,6 +6405,8 @@
             "wg006_other_zip_code": "90210",
             "wg006_debt_kind": "Something else, or I'm not sure",
             "wg006_debt_kind_dropdown": "Something else, or I'm not sure",
+            "wg006_prior_hearing": "Yes, but my money situation has gotten a lot worse since then",
+            "wg006_prior_hearing_dropdown": "Yes, but my money situation has gotten a lot worse since then",
             "wg006_claim": "I need part of my earnings each pay period to support myself or my family",
             "wg006_claim_dropdown": "I need part of my earnings each pay period to support myself or my family",
             "wg006_amount_needed": "$100",
@@ -6626,6 +6764,7 @@
             "wg007_ewo_in_effect_yes": true,
             "wg007_assignment_in_effect_yes": true,
             "wg006_debt_kind_other": true,
+            "wg006_prior_hearing_worse": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -6648,6 +6787,7 @@
             "question-container-12",
             "question-container-13",
             "question-container-44",
+            "question-container-45",
             "question-container-14",
             "question-container-15",
             "question-container-16",
@@ -6680,7 +6820,7 @@
             "question-container-43"
           ],
           "markers": true,
-          "logic": "8520:uuhbcb"
+          "logic": "8971:ldtywa"
         },
         "minimum": {
           "values": {
@@ -6720,6 +6860,8 @@
             "wg006_other_zip_code": "90210",
             "wg006_debt_kind": "Something else, or I'm not sure",
             "wg006_debt_kind_dropdown": "Something else, or I'm not sure",
+            "wg006_prior_hearing": "No",
+            "wg006_prior_hearing_dropdown": "No",
             "wg006_claim": "I need part of my earnings each pay period to support myself or my family",
             "wg006_claim_dropdown": "I need part of my earnings each pay period to support myself or my family",
             "wg006_amount_needed": "$100",
@@ -6834,6 +6976,7 @@
             "wg007_ewo_in_effect_no": true,
             "wg007_assignment_in_effect_no": true,
             "wg006_debt_kind_other": true,
+            "wg006_prior_hearing_no": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -6856,6 +6999,7 @@
             "question-container-12",
             "question-container-13",
             "question-container-44",
+            "question-container-45",
             "question-container-14",
             "question-container-15",
             "question-container-16",
@@ -6880,9 +7024,9 @@
             "question-container-42"
           ],
           "markers": true,
-          "logic": "8520:uuhbcb"
+          "logic": "8971:ldtywa"
         },
-        "bakedAt": "2026-12-11T03:58:21.227Z"
+        "bakedAt": "2026-12-14T20:13:34.260Z"
       },
       "section": {
         "maximum": {
@@ -6929,6 +7073,8 @@
             "wg006_other_zip_code": "90210",
             "wg006_debt_kind": "Something else, or I'm not sure",
             "wg006_debt_kind_dropdown": "Something else, or I'm not sure",
+            "wg006_prior_hearing": "Yes, but my money situation has gotten a lot worse since then",
+            "wg006_prior_hearing_dropdown": "Yes, but my money situation has gotten a lot worse since then",
             "wg006_claim": "I need part of my earnings each pay period to support myself or my family",
             "wg006_claim_dropdown": "I need part of my earnings each pay period to support myself or my family",
             "wg006_amount_needed": "$100",
@@ -7286,6 +7432,7 @@
             "wg007_ewo_in_effect_yes": true,
             "wg007_assignment_in_effect_yes": true,
             "wg006_debt_kind_other": true,
+            "wg006_prior_hearing_worse": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -7308,6 +7455,7 @@
             "question-container-12",
             "question-container-13",
             "question-container-44",
+            "question-container-45",
             "question-container-14",
             "question-container-15",
             "question-container-16",
@@ -7340,7 +7488,7 @@
             "question-container-43"
           ],
           "markers": true,
-          "logic": "8516:srh7wf"
+          "logic": "8967:jii3um"
         },
         "minimum": {
           "values": {
@@ -7380,6 +7528,8 @@
             "wg006_other_zip_code": "90210",
             "wg006_debt_kind": "Something else, or I'm not sure",
             "wg006_debt_kind_dropdown": "Something else, or I'm not sure",
+            "wg006_prior_hearing": "No",
+            "wg006_prior_hearing_dropdown": "No",
             "wg006_claim": "I need part of my earnings each pay period to support myself or my family",
             "wg006_claim_dropdown": "I need part of my earnings each pay period to support myself or my family",
             "wg006_amount_needed": "$100",
@@ -7494,6 +7644,7 @@
             "wg007_ewo_in_effect_no": true,
             "wg007_assignment_in_effect_no": true,
             "wg006_debt_kind_other": true,
+            "wg006_prior_hearing_no": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -7516,6 +7667,7 @@
             "question-container-12",
             "question-container-13",
             "question-container-44",
+            "question-container-45",
             "question-container-14",
             "question-container-15",
             "question-container-16",
@@ -7540,11 +7692,11 @@
             "question-container-42"
           ],
           "markers": true,
-          "logic": "8516:srh7wf"
+          "logic": "8967:jii3um"
         },
-        "bakedAt": "2026-12-11T03:58:35.496Z"
+        "bakedAt": "2026-12-14T20:13:48.708Z"
       }
     },
-    "bakedAt": "2026-12-11T03:58:35.496Z"
+    "bakedAt": "2026-12-14T20:13:48.708Z"
   }
 }

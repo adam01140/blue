@@ -269,12 +269,41 @@
         "text": "Sign and date the claim."
       },
       {
-        "text": "Sign and date the financial statement (WG-007). It shows your income and bills. If you're married or in a registered domestic partnership and you live together, your spouse or partner must sign it too.",
+        "text": "Sign and date the financial statement (WG-007). It shows your income and bills.",
         "if": {
           "anyForms": [
             "WG-007",
             "WG-007/EJ-165"
-          ]
+          ],
+          "answer": {
+            "wg007_married": "No"
+          }
+        }
+      },
+      {
+        "text": "Sign and date the financial statement (WG-007). It shows your income and bills. You live with your spouse or partner, so your spouse or partner must sign it too: {{wg007_spouse_name}} signs and prints their name on the spouse's lines at the end.",
+        "if": {
+          "anyForms": [
+            "WG-007",
+            "WG-007/EJ-165"
+          ],
+          "answer": {
+            "wg007_married": "Yes",
+            "wg007_separate": "No"
+          }
+        }
+      },
+      {
+        "text": "Sign and date the financial statement (WG-007). It shows your income and bills. You and your spouse or partner live apart, so they don't sign it. Item 9 says so.",
+        "if": {
+          "anyForms": [
+            "WG-007",
+            "WG-007/EJ-165"
+          ],
+          "answer": {
+            "wg007_married": "Yes",
+            "wg007_separate": "Yes"
+          }
         }
       },
       {
@@ -289,16 +318,48 @@
         "text": "Make 2 copies of everything. Keep one for yourself."
       },
       {
-        "text": "Take or mail the original and one copy to the levying officer named in the upper right corner of your Earnings Withholding Order (WG-002). This is usually the sheriff, but it may not be your local sheriff. Don't file it at the court."
+        "text": "Take or mail the original and one copy to the levying officer named in the upper right corner of your Earnings Withholding Order (WG-002). This is usually the sheriff, but it may not be your local sheriff. Don't file it at the court. The levying officer sends a copy to the creditor, so you don't have to."
+      },
+      {
+        "text": "Tell your employer that you filed your claim, and when. If your employer hears about it within 29 days after getting the Earnings Withholding Order, it waits longer to start taking money from your pay: 45 days instead of 30 (form WG-002)."
       },
       {
         "text": "File as soon as you can. Your employer may keep taking money while you wait, but you get it back if you win. Your employer can't fire you for a single wage garnishment."
       },
       {
-        "text": "If a judge already decided a claim about this same Earnings Withholding Order, file another one only if your money situation got a lot worse since then (form WG-003)."
+        "text": "A judge already decided a claim about this same Earnings Withholding Order. This claim rests on how your money situation got a lot worse since that hearing (Code of Civil Procedure section 706.105(a)). Keep proof of what changed, like new bills or a pay cut, and bring it if there is a hearing.",
+        "if": {
+          "answer": {
+            "wg006_prior_hearing": "Yes, but my money situation has gotten a lot worse since then"
+          },
+          "answerNot": {
+            "wg006_claim": "My earnings are below the legal minimum amount for an earnings withholding order"
+          }
+        }
       },
       {
-        "text": "Watch your mail. The creditor has 10 days to respond. If they don't, your claim is granted, and the sheriff tells your employer to stop or take less."
+        "text": "You offered to have an amount taken from each paycheck (item 4). If the creditor accepts by not objecting, that amount is taken from each paycheck until the amount due is paid.",
+        "if": {
+          "answer": {
+            "wg006_offer": "An amount I name"
+          }
+        }
+      },
+      {
+        "text": "Watch your mail. The creditor has 10 days to respond. If they don't, your claim is granted, and the sheriff tells your employer to stop or take less.",
+        "if": {
+          "answerNot": {
+            "wg006_send_to": "Your lawyer"
+          }
+        }
+      },
+      {
+        "text": "Papers about your claim go to your lawyer, {{wg006_lawyer_name}}. The creditor has 10 days to respond. If they don't, your claim is granted, and the sheriff tells your employer to stop or take less.",
+        "if": {
+          "answer": {
+            "wg006_send_to": "Your lawyer"
+          }
+        }
       },
       {
         "text": "If the creditor disagrees, you'll get a Notice of Opposition (WG-009) and a Notice of Hearing (WG-010) with the date, time, and place."
@@ -307,7 +368,20 @@
         "text": "If you want to answer the creditor in writing, use a declaration (MC-030) and attach proof like pay stubs or bills. Black out account numbers. Serve the creditor a copy, then file the original and 2 copies with the court at least 5 court days before the hearing."
       },
       {
-        "text": "Ask the clerk if your court posts tentative rulings. In some courts, the hearing is canceled unless you call to say you still want it. Go to the hearing. Bring pay stubs, bank statements, and bills that show you need the money for your family's basic needs."
+        "text": "Ask the clerk if your court posts tentative rulings. In some courts, the hearing is canceled unless you call to say you still want it. Go to the hearing. Bring pay stubs, bank statements, and bills that show you need the money for your family's basic needs.",
+        "if": {
+          "answerNot": {
+            "wg006_claim": "My earnings are below the legal minimum amount for an earnings withholding order"
+          }
+        }
+      },
+      {
+        "text": "Ask the clerk if your court posts tentative rulings. In some courts, the hearing is canceled unless you call to say you still want it. Go to the hearing. Bring your recent pay stubs. They show your pay after the deductions the law requires, which is what is compared with the legal minimum (item 3a).",
+        "if": {
+          "answer": {
+            "wg006_claim": "My earnings are below the legal minimum amount for an earnings withholding order"
+          }
+        }
       }
     ],
     "claim-of-exemption-bank-account-or-property-levy": [

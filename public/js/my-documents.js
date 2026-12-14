@@ -275,12 +275,60 @@
       return Array.prototype.map.call(document.querySelectorAll('#checklistItems label'), function (l) { return l.textContent; }).filter(Boolean);
     }
     var has = await packetHas();
-    return g.steps.filter(function (st) {
+    var steps = g.steps.filter(function (st) {
       if (st.if && st.if.ticked && !st.if.ticked.some(function (n) { return !!answerOf(n); })) return false;
       if (st.if && !answersHold(st.if)) return false;
       if (!st.if || !st.if.anyForms) return true;
       return st.if.anyForms.some(function (c) { return has[c] || String(c).split('/').some(function (x) { return has[x]; }); });
     }).map(function (st) { return stepText(st.text); }).filter(Boolean);
+    return withDatedStep(steps);
+  }
+  // Papers dated today (owner's decision, December 14, 2026): a signature date the page fills is today's date, since
+  // most people sign when they finish; a paper signed later (before a notary or a judge, or by someone else) prints it
+  // blank (generate.js fwSignedLaterEntry). Sixteen guides said so in their signing step and 68 did not, so a person who
+  // signed days later had nothing telling them to fix the date. Whenever a paper made holds today's date in a box and
+  // no step says so, the step goes in right after the first step about signing. tests/checklist-dated-today.test.js.
+  var DATED_TODAY = 'The forms you sign are dated today. If you sign on a later day, cross out the date and write the day you sign.';
+  // Read from the papers made, not the page: the page works out a date for every form it might make (the contract
+  // answer's Case Questionnaire and verification) and prints only the ones in the packet. Set by makeForms.
+  var papersDatedToday = false;
+  function todayOnPage() {
+    var t = document.getElementById('current_date');
+    return t ? String(t.value || '').trim() : '';
+  }
+  function pageHasTodayDate(today) {
+    var all = document.querySelectorAll('input, textarea');
+    for (var i = 0; i < all.length; i++) {
+      var el = all[i];
+      if (el.id && el.id !== 'current_date' && /date/i.test(el.id) && String(el.value || '').trim() === today) return true;
+    }
+    return false;
+  }
+  async function anyPaperDatedToday(files) {
+    var today = todayOnPage();
+    if (!today || !pageHasTodayDate(today)) return false;
+    if (!window.PDFLib) await load(ROOT + 'vendor/pdf-lib/pdf-lib.min.js');
+    for (var i = 0; i < files.length; i++) {
+      if (!/\.pdf$/i.test(files[i].name || '')) continue;
+      var doc;
+      try { doc = await window.PDFLib.PDFDocument.load(await files[i].blob.arrayBuffer(), { ignoreEncryption: true }); } catch (e) { continue; }
+      var fields = doc.getForm().getFields();
+      for (var j = 0; j < fields.length; j++) {
+        var v = '';
+        try { v = typeof fields[j].getText === 'function' ? String(fields[j].getText() || '').trim() : ''; } catch (e) { v = ''; }
+        if (v && v === today) return true;
+      }
+    }
+    return false;
+  }
+  function predatesSignatures() { return papersDatedToday; }
+  function withDatedStep(steps) {
+    if (!steps.length || !predatesSignatures() || steps.some(function (s) { return /dated today/i.test(s); })) return steps;
+    var at = -1;
+    for (var i = 0; i < steps.length; i++) { if (/\bsign/i.test(steps[i])) { at = i; break; } }
+    var out = steps.slice();
+    if (at >= 0) out.splice(at + 1, 0, DATED_TODAY); else out.push(DATED_TODAY);
+    return out;
   }
   async function drawChecklist() {
     var box = document.getElementById('checklistDisplay');
@@ -463,6 +511,9 @@
         if (onFile) { try { onFile(files.length); } catch (e) {} }
       }
     } catch (err) { console.error('A blank form to serve couldn’t be added', err); }
+    // Whether a paper made carries today's date (the dated-today step, above), then the checklist drawn again with it.
+    try { papersDatedToday = await anyPaperDatedToday(files); } catch (e) { papersDatedToday = false; }
+    try { await drawChecklist(); } catch (e) { /* the screen's copy is hidden; the PDF below is the one handed over */ }
     // The packet's last document: what to do next (Your filing checklist, above).
     try {
       var list = await checklistPdf();
