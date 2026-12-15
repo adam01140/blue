@@ -681,7 +681,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "The phone number goes at the top of each form. The fax and email are optional."
+            "text": "Each form prints these at the top. Leave the phone number blank if you have no phone, for example while you're in jail or prison. With a lawyer, give the lawyer's."
           },
           "infoBox": {
             "enabled": false,
@@ -732,7 +732,8 @@
               "label": "Phone number",
               "nodeId": "cvd_phone",
               "order": 1,
-              "prefill": ""
+              "prefill": "",
+              "required": "optional"
             },
             {
               "type": "phone",
@@ -17565,6 +17566,73 @@
           "cvd_pl_3_signer"
         ]
       }
+    },
+    {
+      "nameId": "cvd_filed_ymd",
+      "_why": "Scenario rollout, December 14, 2026: a request for default is too early unless the defendant's 30 days to respond, counted from service, have passed (Code Civ. Proc. sec. 412.20(a)(3), the summons SUM-100; sec. 585). Service comes after the complaint is filed, so a complaint filed less than 30 days ago can have no defendant in default yet. The interview asks no date of service (CIV-100 asks none, and FormStar's flowchart tools draw no new date question), so the filing date of item 1a is the date the page compares with today. The filing date as one number, YYYYMMDD.",
+      "formula": {
+        "expr": "digits(cvd_filed_date)",
+        "when": "cvd_filed_date"
+      }
+    },
+    {
+      "nameId": "cvd_filed_yy",
+      "_why": "Scenario rollout, December 14, 2026: a request for default is too early unless the defendant's 30 days to respond, counted from service, have passed (Code Civ. Proc. sec. 412.20(a)(3), the summons SUM-100; sec. 585). Service comes after the complaint is filed, so a complaint filed less than 30 days ago can have no defendant in default yet. The interview asks no date of service (CIV-100 asks none, and FormStar's flowchart tools draw no new date question), so the filing date of item 1a is the date the page compares with today. Its year, counted from March so a leap day falls at the end (the days-from-civil count).",
+      "formula": {
+        "expr": "floor(cvd_filed_ymd / 10000) - if((floor(cvd_filed_ymd / 100) - 100 * floor(cvd_filed_ymd / 10000)) <= 2, 1, 0)",
+        "when": "cvd_filed_date",
+        "decimals": 0,
+        "plain": true
+      }
+    },
+    {
+      "nameId": "cvd_filed_day",
+      "_why": "Scenario rollout, December 14, 2026: a request for default is too early unless the defendant's 30 days to respond, counted from service, have passed (Code Civ. Proc. sec. 412.20(a)(3), the summons SUM-100; sec. 585). Service comes after the complaint is filed, so a complaint filed less than 30 days ago can have no defendant in default yet. The interview asks no date of service (CIV-100 asks none, and FormStar's flowchart tools draw no new date question), so the filing date of item 1a is the date the page compares with today. The filing date as a count of days, so two dates subtract to the days between them.",
+      "formula": {
+        "expr": "365 * cvd_filed_yy + floor(cvd_filed_yy / 4) - floor(cvd_filed_yy / 100) + floor(cvd_filed_yy / 400) + floor((153 * ((floor(cvd_filed_ymd / 100) - 100 * floor(cvd_filed_ymd / 10000)) + if((floor(cvd_filed_ymd / 100) - 100 * floor(cvd_filed_ymd / 10000)) <= 2, 9, -3)) + 2) / 5) + cvd_filed_ymd - 100 * floor(cvd_filed_ymd / 100)",
+        "when": "cvd_filed_date",
+        "decimals": 0,
+        "plain": true
+      }
+    },
+    {
+      "nameId": "cvd_today_ymd",
+      "_why": "Scenario rollout, December 14, 2026: a request for default is too early unless the defendant's 30 days to respond, counted from service, have passed (Code Civ. Proc. sec. 412.20(a)(3), the summons SUM-100; sec. 585). Service comes after the complaint is filed, so a complaint filed less than 30 days ago can have no defendant in default yet. The interview asks no date of service (CIV-100 asks none, and FormStar's flowchart tools draw no new date question), so the filing date of item 1a is the date the page compares with today. Today as one number, YYYYMMDD (current_date is MM-DD-YYYY).",
+      "formula": {
+        "expr": "digits(current_date, 5, 4) * 10000 + digits(current_date, 1, 2) * 100 + digits(current_date, 3, 2)",
+        "decimals": 0,
+        "plain": true
+      }
+    },
+    {
+      "nameId": "cvd_today_yy",
+      "_why": "Scenario rollout, December 14, 2026: a request for default is too early unless the defendant's 30 days to respond, counted from service, have passed (Code Civ. Proc. sec. 412.20(a)(3), the summons SUM-100; sec. 585). Service comes after the complaint is filed, so a complaint filed less than 30 days ago can have no defendant in default yet. The interview asks no date of service (CIV-100 asks none, and FormStar's flowchart tools draw no new date question), so the filing date of item 1a is the date the page compares with today. Its year, counted from March.",
+      "formula": {
+        "expr": "floor(cvd_today_ymd / 10000) - if((floor(cvd_today_ymd / 100) - 100 * floor(cvd_today_ymd / 10000)) <= 2, 1, 0)",
+        "decimals": 0,
+        "plain": true
+      }
+    },
+    {
+      "nameId": "cvd_today_day",
+      "_why": "Scenario rollout, December 14, 2026: a request for default is too early unless the defendant's 30 days to respond, counted from service, have passed (Code Civ. Proc. sec. 412.20(a)(3), the summons SUM-100; sec. 585). Service comes after the complaint is filed, so a complaint filed less than 30 days ago can have no defendant in default yet. The interview asks no date of service (CIV-100 asks none, and FormStar's flowchart tools draw no new date question), so the filing date of item 1a is the date the page compares with today. Today as a count of days.",
+      "formula": {
+        "expr": "365 * cvd_today_yy + floor(cvd_today_yy / 4) - floor(cvd_today_yy / 100) + floor(cvd_today_yy / 400) + floor((153 * ((floor(cvd_today_ymd / 100) - 100 * floor(cvd_today_ymd / 10000)) + if((floor(cvd_today_ymd / 100) - 100 * floor(cvd_today_ymd / 10000)) <= 2, 9, -3)) + 2) / 5) + cvd_today_ymd - 100 * floor(cvd_today_ymd / 100)",
+        "decimals": 0,
+        "plain": true
+      }
+    },
+    {
+      "nameId": "cvd_too_soon_check",
+      "_why": "Scenario rollout, December 14, 2026: a request for default is too early unless the defendant's 30 days to respond, counted from service, have passed (Code Civ. Proc. sec. 412.20(a)(3), the summons SUM-100; sec. 585). Service comes after the complaint is filed, so a complaint filed less than 30 days ago can have no defendant in default yet. The interview asks no date of service (CIV-100 asks none, and FormStar's flowchart tools draw no new date question), so the filing date of item 1a is the date the page compares with today. Fewer than 30 days from the filing date to today (or a filing date still to come) holds Next on the filing date's page, with why and what to do.",
+      "formula": {
+        "expr": "cvd_today_day - cvd_filed_day < 30",
+        "when": "cvd_filed_date"
+      },
+      "holdWhere": [
+        "cvd_filed_date"
+      ],
+      "holdNext": "Your complaint was filed less than 30 days ago, so no defendant can be in default yet. A defendant has 30 days to respond after being served, and they can be served only after the complaint is filed (Code of Civil Procedure section 412.20; the Summons, form SUM-100). If the papers were left with someone else and mailed to them, they have 10 more days (Code of Civil Procedure section 415.20). Come back once the defendant's time to respond has passed with no response. If the date is wrong, fix it to go on."
     },
     {
       "nameId": "cvd_pl_1_on",
@@ -36691,6 +36759,12 @@
             "cvd_word_plaintiff": "plaintiff",
             "cvd_pl_2_signer": "cvd_pl_2_name, plaintiff",
             "cvd_pl_3_signer": "cvd_pl_3_name, plaintiff",
+            "cvd_filed_ymd": "20240615",
+            "cvd_filed_yy": "2024",
+            "cvd_filed_day": "739358",
+            "cvd_today_ymd": "20261215",
+            "cvd_today_yy": "2026",
+            "cvd_today_day": "740271",
             "cvd_jud_5a_more": true,
             "user_county": "Los Angeles County",
             "cvd_debt_buyer_no": true,
@@ -36954,6 +37028,12 @@
             "cvd_sum_2a": "Defendant against whom judgment is requested: cvd_df_1_name",
             "cvd_sep_1a": "Plaintiff applies under Code of Civil Procedure section 579 for a separate judgment against defendant cvd_df_1_name",
             "cvd_word_plaintiff": "plaintiff",
+            "cvd_filed_ymd": "20240615",
+            "cvd_filed_yy": "2024",
+            "cvd_filed_day": "739358",
+            "cvd_today_ymd": "20261215",
+            "cvd_today_yy": "2026",
+            "cvd_today_day": "740271",
             "user_county": "Los Angeles County",
             "cvd_debt_buyer_no": true,
             "cvd_has_lawyer_no": true,
@@ -37003,7 +37083,7 @@
           "markers": true,
           "logic": "25034:1kj3gsa"
         },
-        "bakedAt": "2026-12-09T19:37:27.446Z"
+        "bakedAt": "2026-12-15T09:15:08.152Z"
       },
       "section": {
         "maximum": {
@@ -37467,6 +37547,12 @@
             "cvd_word_plaintiff": "plaintiff",
             "cvd_pl_2_signer": "cvd_pl_2_name, plaintiff",
             "cvd_pl_3_signer": "cvd_pl_3_name, plaintiff",
+            "cvd_filed_ymd": "20240615",
+            "cvd_filed_yy": "2024",
+            "cvd_filed_day": "739358",
+            "cvd_today_ymd": "20261215",
+            "cvd_today_yy": "2026",
+            "cvd_today_day": "740271",
             "cvd_jud_5a_more": true,
             "user_county": "Los Angeles County",
             "cvd_debt_buyer_no": true,
@@ -37730,6 +37816,12 @@
             "cvd_sum_2a": "Defendant against whom judgment is requested: cvd_df_1_name",
             "cvd_sep_1a": "Plaintiff applies under Code of Civil Procedure section 579 for a separate judgment against defendant cvd_df_1_name",
             "cvd_word_plaintiff": "plaintiff",
+            "cvd_filed_ymd": "20240615",
+            "cvd_filed_yy": "2024",
+            "cvd_filed_day": "739358",
+            "cvd_today_ymd": "20261215",
+            "cvd_today_yy": "2026",
+            "cvd_today_day": "740271",
             "user_county": "Los Angeles County",
             "cvd_debt_buyer_no": true,
             "cvd_has_lawyer_no": true,
@@ -37779,9 +37871,9 @@
           "markers": true,
           "logic": "25026:14syr9e"
         },
-        "bakedAt": "2026-12-09T19:37:42.267Z"
+        "bakedAt": "2026-12-15T09:15:23.629Z"
       }
     },
-    "bakedAt": "2026-12-09T19:37:42.267Z"
+    "bakedAt": "2026-12-15T09:15:23.630Z"
   }
 }

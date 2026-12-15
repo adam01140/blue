@@ -49,6 +49,12 @@ if [ -n "$SKIP" ]; then
   echo "left out (mid-publish):"
   echo "$SKIP" | while read -r p; do [ -e "$p" ] || git ls-files --error-unmatch -- "$p" >/dev/null 2>&1 || continue; git reset -q -- "$p" 2>/dev/null; echo "  $p"; done
 fi
+# Held back by name (December 15, 2026): work that must not reach www.form-star.com yet, such as a fill-engine change
+# waiting for its :8080 restart and tests. FORMSTAR_COMMIT_HOLD="tools/fill-engine.js tools/dev-server.js ..." (spaces).
+if [ -n "$FORMSTAR_COMMIT_HOLD" ]; then
+  echo "held back (FORMSTAR_COMMIT_HOLD):"
+  for p in ${=FORMSTAR_COMMIT_HOLD}; do git reset -q -- "$p" 2>/dev/null; echo "  $p"; done
+fi
 N=$(git diff --cached --name-only | wc -l | tr -d ' ')
 echo "staged $N file(s)"
 [ "$N" = "0" ] && { echo "nothing to commit"; exit 0; }

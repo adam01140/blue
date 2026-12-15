@@ -5,12 +5,145 @@
       "sectionName": "Your Case",
       "questions": [
         {
-          "questionId": 1,
-          "text": "Which county is the court in?",
+          "questionId": 193,
+          "text": "Which of these is true for you?",
           "type": "dropdown",
           "logic": {
             "enabled": false,
             "conditions": []
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "Someone asked for a civil harassment restraining order against me, and my hearing has not happened yet",
+                "type": "checkbox",
+                "nodeId": "ch120_situation_respond",
+                "textboxText": ""
+              },
+              {
+                "trigger": "I want to ask for my own restraining order",
+                "type": "checkbox",
+                "nodeId": "ch120_situation_own_order",
+                "textboxText": ""
+              },
+              {
+                "trigger": "The judge already made a restraining order after my hearing (form CH-130)",
+                "type": "checkbox",
+                "nodeId": "ch120_situation_order_made",
+                "textboxText": ""
+              },
+              {
+                "trigger": "The papers I was served ask for a different kind of restraining order (domestic violence, elder abuse, gun violence, workplace or school violence)",
+                "type": "checkbox",
+                "nodeId": "ch120_situation_other_kind",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "193",
+                "prevAnswer": "I want to ask for my own restraining order",
+                "message": "This response can't ask for a restraining order for you. It only answers the request someone made against you (form CH-120, page 1, and CH-120-INFO). To ask for your own civil harassment restraining order, choose FormStar's \"Civil harassment restraining order\". It makes the request (form CH-100, Code of Civil Procedure section 527.6). That order is for someone you are not close to, like a neighbor, a coworker or a roommate. Someone close to you is different. If the person is your spouse or ex, someone you date or dated, or someone you live or lived with as more than roommates, choose \"Domestic violence restraining order\" instead. The same goes for the other parent of your child or a close relative (Family Code section 6211). If someone also asked for an order against you, pick the first answer here to respond to it too. Your court's self-help center can help as well, for free."
+              },
+              {
+                "prevQuestion": "193",
+                "prevAnswer": "The judge already made a restraining order after my hearing (form CH-130)",
+                "message": "This response is for before your hearing. It tells the judge your side, so the judge can decide whether to make the order (form CH-120; CH-120-INFO, page 1). Once the judge has made a Civil Harassment Restraining Order After Hearing (form CH-130), a response can't change it, and you must obey the order. Only the judge can change or end it (CH-120-INFO, page 2). To ask, use a request to change or end the order (form CH-600, Code of Civil Procedure section 527.6(j)). FormStar makes that request: choose \"Change or end a civil harassment restraining order\". Your court's self-help center can help as well, for free. If your hearing was moved to a later date and has not happened yet, pick the first answer here."
+              },
+              {
+                "prevQuestion": "193",
+                "prevAnswer": "The papers I was served ask for a different kind of restraining order (domestic violence, elder abuse, gun violence, workplace or school violence)",
+                "message": "This response answers only a request for a civil harassment restraining order (form CH-100; form CH-120, page 1). Each other kind of restraining order has its own response. FormStar makes three of them. A domestic violence request (form DV-100) is answered on form DV-120 (Family Code section 6200 and after). An elder or dependent adult abuse request (form EA-100) is answered on form EA-120 (Welfare and Institutions Code section 15657.03). A gun violence petition (form GV-100) is answered on form GV-120 (Penal Code section 18170). Look for that form number on FormStar's list of forms. A workplace violence petition (form WV-100) is answered on form WV-120 (Code of Civil Procedure section 527.8). A school violence petition (form SV-100) is answered on form SV-120 (section 527.85). FormStar doesn't make those two, so ask your court's self-help center for help, for free. The number of the request is at the top of the first page of the papers you were served."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Look at the papers you were served. A request for a civil harassment restraining order is on form CH-100, and your hearing date is on form CH-109."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "Someone asked for a civil harassment restraining order against me, and my hearing has not happened yet",
+            "I want to ask for my own restraining order",
+            "The judge already made a restraining order after my hearing (form CH-130)",
+            "The papers I was served ask for a different kind of restraining order (domestic violence, elder abuse, gun violence, workplace or school violence)"
+          ],
+          "labels": [],
+          "nameId": "ch120_situation",
+          "placeholder": ""
+        },
+        {
+          "questionId": 1,
+          "text": "Which county is the court in?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "193",
+                "prevAnswer": "Someone asked for a civil harassment restraining order against me, and my hearing has not happened yet"
+              }
+            ]
           },
           "jump": {
             "enabled": false,
@@ -5182,7 +5315,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "The court's guide (CH-120-INFO) says you can bring witnesses to the hearing, and should also bring their written statements of what they saw or heard, made under penalty of perjury. Your papers include a declaration (form MC-030) for each witness, up to three, which the witness reads and signs."
+            "text": "The court's guide (CH-120-INFO) says you can bring witnesses to the hearing, and should also bring their written statements of what they saw or heard, made under penalty of perjury. Your papers include a declaration (form MC-030) for each witness, up to three, which the witness reads and signs. Each one is attached to your response, so it is filed and mailed with it."
           },
           "infoBox": {
             "enabled": false,
@@ -9226,7 +9359,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "For example, a declaration or other papers you are filing for the hearing. Pages attached to your response go with it already."
+            "text": "For example, other papers you are filing for the hearing. Pages attached to your response, such as your witnesses' statements (MC-030), go with it already, so don't list them here."
           },
           "infoBox": {
             "enabled": false,
@@ -14533,7 +14666,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 27,
-  "questionCounter": 193,
+  "questionCounter": 194,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Response to Request for Civil Harassment Restraining Orders",
@@ -14690,7 +14823,26 @@
       "join": " "
     }
   ],
-  "alertRules": [],
+  "alertRules": [
+    {
+      "id": "alertRule0",
+      "alertNodeId": "331",
+      "mode": "all",
+      "message": "Your request for an interpreter (form INT-300) asks the court for an interpreter for you, for a witness, or both (its items 3 and 4). As answered, it asks for neither, so the court would get an empty request. Answer Yes to one of these two questions. If no one needs an interpreter, go back to the page Witnesses and Court Help and answer No to the interpreter question there.",
+      "conditions": [
+        {
+          "questionId": "98",
+          "op": "is",
+          "value": "No"
+        },
+        {
+          "questionId": "103",
+          "op": "is",
+          "value": "No"
+        }
+      ]
+    }
+  ],
   "linkedCheckboxes": [],
   "inverseCheckboxes": [],
   "fieldCapacity": {
@@ -15059,7 +15211,7 @@
       "pdfFile": "ch120mc030.pdf",
       "pdfName": "MC-030 Declaration (witness statement)",
       "pdfPages": 1,
-      "attachedTo": "",
+      "attachedTo": "CH-120",
       "asksNothing": false
     },
     {
@@ -15071,7 +15223,7 @@
       "pdfFile": "ch120mc0302.pdf",
       "pdfName": "MC-030 Declaration (witness 2)",
       "pdfPages": 1,
-      "attachedTo": "",
+      "attachedTo": "CH-120",
       "asksNothing": false
     },
     {
@@ -15083,7 +15235,7 @@
       "pdfFile": "ch120mc0303.pdf",
       "pdfName": "MC-030 Declaration (witness 3)",
       "pdfPages": 1,
-      "attachedTo": "",
+      "attachedTo": "CH-120",
       "asksNothing": false
     },
     {
@@ -16188,6 +16340,19 @@
       }
     },
     {
+      "nameId": "ch120int300_item1_name",
+      "_why": "INT-300 item 1's Name: the lawyer's name when the filer has a lawyer (CH-120 item 2a, 'Your Lawyer (if you have one for this case)'; INT-300 item 1, 'If you have a lawyer, give your lawyer's information'), otherwise the filer's own name. A joined answer with 'otherwise' (as DV-120's), never a formula: a formula reads every box as an amount and prints a name as blank.",
+      "joinWhenTicked": {
+        "when": "ch120_has_lawyer_yes",
+        "fields": [
+          "ch120_lawyer_name"
+        ],
+        "otherwise": [
+          "ch120_restrained_name"
+        ]
+      }
+    },
+    {
       "nameId": "ch120int300w2_witness_same_spanish",
       "_why": "The witness needs Spanish, the language item 3 marks for the filer.",
       "tickWhen": {
@@ -16893,6 +17058,25 @@
       }
     },
     {
+      "nameId": "ch120mc030_signer_role",
+      "_why": "MC-030 in this interview is only ever a witness's own statement (CH-120-INFO page 2: 'you should also bring the witnesses' written statements of what they saw or heard ... You can use form MC-030 for this'; the interview makes one MC-030 for each witness, up to three), signed by the witness, who is neither party, so the signer box is Other (Specify): Witness. ch120mc030_signer_role is one checkbox field with five boxes whose on-values are 1 Plaintiff, 2 Petitioner, 3 Defendant, 4 Respondent, 5 Other; posting 5 ticks Other alone (tools/fill-checkbox-choice.js). Worked out whenever MC-030 is made, which is when the first witness's statement is answered; the second and third copies share the field name and are made only after it (CH-120 scenarios, December 14, 2026).",
+      "formula": {
+        "expr": "5",
+        "when": "ch120mc030_declaration_text",
+        "plain": true
+      }
+    },
+    {
+      "nameId": "ch120mc030_signer_role_other",
+      "_why": "The words beside Other (Specify): the signer is a witness (every MC-030 copy in this interview is a witness's statement).",
+      "wordsWhenTicked": [
+        {
+          "when": "ch120mc030_declaration_text",
+          "words": "Witness"
+        }
+      ]
+    },
+    {
       "nameId": "ch120mc030_court_county",
       "_why": "The caption prints \"SUPERIOR COURT OF CALIFORNIA, COUNTY OF\" and a box for the county alone, which CH-120 asks first.",
       "joinFields": {
@@ -17490,6 +17674,8 @@
       "question": {
         "maximum": {
           "values": {
+            "ch120_situation": "Someone asked for a civil harassment restraining order against me, and my hearing has not happened yet",
+            "ch120_situation_dropdown": "Someone asked for a civil harassment restraining order against me, and my hearing has not happened yet",
             "ch120_court_county": "Yuba",
             "ch120_court_county_yuba": true,
             "ch120_court_county_dropdown": "Yuba",
@@ -18021,7 +18207,7 @@
             "ch120_no_fee": true,
             "ch120_fees_pay_me": true,
             "ch120_fees": true,
-            "ch120_pages_attached": "117",
+            "ch120_pages_attached": "126",
             "case_short_title": "ch120_protected_name Maria Elena Rodriguez-Vasquez 1847[end] v. ch120_restrained_name Maria Elena Rodrigu[end]",
             "ch120fw001_street_address": "ch120fw001_own_street",
             "ch120fw001_city": "ch120fw001_own_city",
@@ -18044,6 +18230,7 @@
             "ch120int300_witness_language_other": true,
             "ch120int300_witness_language_other_name": "Test Value",
             "ch120int300_party_role_respondent": true,
+            "ch120int300_item1_name": "ch120_lawyer_name Maria Elena Rodri[end]",
             "ch120int300w2_witness_language_other": true,
             "ch120int300w2_witness_language_other_name": "Test Value",
             "ch120int300w3_witness_language_other": true,
@@ -18053,6 +18240,8 @@
             "ch120mc030_court_county": "Yuba",
             "ch120mc030_attorney_for": "ch120_restrained_name Maria Elena Rodrigu[end]",
             "ch120mc030_party_lawyer_line": "ch120_lawyer_name Maria Elena Rodri[end], ~_number, ch120_lawyer_firm Maria Elena Rodriguez-Va[end]",
+            "ch120mc030_signer_role": "5",
+            "ch120mc030_signer_role_other": "Witness",
             "user_county": "Los Angeles County",
             "ch120fw001_own_county": "Los Angeles County",
             "ch120_signature_name": "ch120_restrained_name Maria Elena Rodrigu[end]",
@@ -18128,6 +18317,7 @@
             "ch120mc410_helper_provided_yes": true,
             "ch120mc030_witness_2_needed_yes": true,
             "ch120mc030_witness_3_needed_yes": true,
+            "ch120_situation_respond": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -18138,6 +18328,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-193",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -18256,10 +18447,12 @@
             "question-container-190"
           ],
           "markers": true,
-          "logic": "30866:wmizqy"
+          "logic": "31481:lnjkgq"
         },
         "minimum": {
           "values": {
+            "ch120_situation": "Someone asked for a civil harassment restraining order against me, and my hearing has not happened yet",
+            "ch120_situation_dropdown": "Someone asked for a civil harassment restraining order against me, and my hearing has not happened yet",
             "ch120_court_county": "Del Norte",
             "ch120_court_county_del_norte": true,
             "ch120_court_county_dropdown": "Del Norte",
@@ -18353,6 +18546,7 @@
             "ch120fw001_case_name": "ch120_protected_name v. ch120_restrained_name",
             "ch120ch250_served_ch120": true,
             "ch120ch250_served_name": "ch120ch250_their_lawyer_name",
+            "ch120int300_item1_name": "ch120_restrained_name",
             "ch120mc410_court_name_and_address": "Superior Court of California, County of Del Norte, ch120_court_street, ch120_court_city, CA 90210",
             "ch120mc030_court_county": "Del Norte",
             "user_county": "Los Angeles County",
@@ -18379,6 +18573,7 @@
             "ch120ch250_to_whom_lawyer": true,
             "ch120ch250_other_papers_gate_no": true,
             "ch120ch250_server_known_no": true,
+            "ch120_situation_respond": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -18389,6 +18584,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-193",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -18429,13 +18625,15 @@
             "question-container-189"
           ],
           "markers": true,
-          "logic": "30866:wmizqy"
+          "logic": "31481:lnjkgq"
         },
-        "bakedAt": "2026-12-09T18:50:48.649Z"
+        "bakedAt": "2026-12-15T07:53:08.302Z"
       },
       "section": {
         "maximum": {
           "values": {
+            "ch120_situation": "Someone asked for a civil harassment restraining order against me, and my hearing has not happened yet",
+            "ch120_situation_dropdown": "Someone asked for a civil harassment restraining order against me, and my hearing has not happened yet",
             "ch120_court_county": "Yuba",
             "ch120_court_county_yuba": true,
             "ch120_court_county_dropdown": "Yuba",
@@ -18967,7 +19165,7 @@
             "ch120_no_fee": true,
             "ch120_fees_pay_me": true,
             "ch120_fees": true,
-            "ch120_pages_attached": "117",
+            "ch120_pages_attached": "126",
             "case_short_title": "ch120_protected_name Maria Elena Rodriguez-Vasquez 1847[end] v. ch120_restrained_name Maria Elena Rodrigu[end]",
             "ch120fw001_street_address": "ch120fw001_own_street",
             "ch120fw001_city": "ch120fw001_own_city",
@@ -18990,6 +19188,7 @@
             "ch120int300_witness_language_other": true,
             "ch120int300_witness_language_other_name": "Test Value",
             "ch120int300_party_role_respondent": true,
+            "ch120int300_item1_name": "ch120_lawyer_name Maria Elena Rodri[end]",
             "ch120int300w2_witness_language_other": true,
             "ch120int300w2_witness_language_other_name": "Test Value",
             "ch120int300w3_witness_language_other": true,
@@ -18999,6 +19198,8 @@
             "ch120mc030_court_county": "Yuba",
             "ch120mc030_attorney_for": "ch120_restrained_name Maria Elena Rodrigu[end]",
             "ch120mc030_party_lawyer_line": "ch120_lawyer_name Maria Elena Rodri[end], ~_number, ch120_lawyer_firm Maria Elena Rodriguez-Va[end]",
+            "ch120mc030_signer_role": "5",
+            "ch120mc030_signer_role_other": "Witness",
             "user_county": "Los Angeles County",
             "ch120fw001_own_county": "Los Angeles County",
             "ch120_signature_name": "ch120_restrained_name Maria Elena Rodrigu[end]",
@@ -19074,6 +19275,7 @@
             "ch120mc410_helper_provided_yes": true,
             "ch120mc030_witness_2_needed_yes": true,
             "ch120mc030_witness_3_needed_yes": true,
+            "ch120_situation_respond": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -19084,6 +19286,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-193",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -19202,10 +19405,12 @@
             "question-container-190"
           ],
           "markers": true,
-          "logic": "30845:1hlnej7"
+          "logic": "31481:lnjkgq"
         },
         "minimum": {
           "values": {
+            "ch120_situation": "Someone asked for a civil harassment restraining order against me, and my hearing has not happened yet",
+            "ch120_situation_dropdown": "Someone asked for a civil harassment restraining order against me, and my hearing has not happened yet",
             "ch120_court_county": "Del Norte",
             "ch120_court_county_del_norte": true,
             "ch120_court_county_dropdown": "Del Norte",
@@ -19299,6 +19504,7 @@
             "ch120fw001_case_name": "ch120_protected_name v. ch120_restrained_name",
             "ch120ch250_served_ch120": true,
             "ch120ch250_served_name": "ch120ch250_their_lawyer_name",
+            "ch120int300_item1_name": "ch120_restrained_name",
             "ch120mc410_court_name_and_address": "Superior Court of California, County of Del Norte, ch120_court_street, ch120_court_city, CA 90210",
             "ch120mc030_court_county": "Del Norte",
             "user_county": "Los Angeles County",
@@ -19325,6 +19531,7 @@
             "ch120ch250_to_whom_lawyer": true,
             "ch120ch250_other_papers_gate_no": true,
             "ch120ch250_server_known_no": true,
+            "ch120_situation_respond": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -19335,6 +19542,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-193",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -19371,20 +19579,15 @@
             "question-container-160",
             "question-container-161",
             "question-container-165",
-            "question-container-166",
-            "question-container-167",
             "question-container-177",
-            "question-container-178",
-            "question-container-179",
-            "question-container-189",
-            "question-container-190"
+            "question-container-189"
           ],
           "markers": true,
-          "logic": "30845:1hlnej7"
+          "logic": "31481:lnjkgq"
         },
-        "bakedAt": "2026-12-09T18:51:05.373Z"
+        "bakedAt": "2026-12-15T07:53:08.302Z"
       }
     },
-    "bakedAt": "2026-12-09T18:51:05.374Z"
+    "bakedAt": "2026-12-15T07:53:08.305Z"
   }
 }

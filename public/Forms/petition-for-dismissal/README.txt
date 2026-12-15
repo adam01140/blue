@@ -6,8 +6,8 @@ Open it through the dev server (npm start, or the flowchart-dev launch config):
   One section at a time: http://localhost:8080/live-sites/petition-for-dismissal/index.html?mode=section
 
 By project id (the links to hand out - they follow the project, not this folder):
-  One question at a time: http://localhost:8080/form/petition-for-dismissal/question.html?saved=12-13-26_5-22pm
-  One section at a time: http://localhost:8080/form/petition-for-dismissal/section.html?saved=12-13-26_5-22pm
+  One question at a time: http://localhost:8080/form/petition-for-dismissal/question.html?saved=12-15-26_1-08am
+  One section at a time: http://localhost:8080/form/petition-for-dismissal/section.html?saved=12-15-26_1-08am
 
 The PDFs are filled by the dev server's POST /edit_pdf, so opening index.html
 as a file shows the form but cannot produce PDFs. This folder keeps its own

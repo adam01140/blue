@@ -1068,9 +1068,9 @@
           "nodeId": "gc210_lawyer"
         },
         {
-          "questionId": 8,
-          "text": "What is the guardianship case number?",
-          "type": "text",
+          "questionId": 388,
+          "text": "Which court made the guardianship?",
+          "type": "dropdown",
           "logic": {
             "enabled": true,
             "conditions": [
@@ -1081,6 +1081,115 @@
               {
                 "prevQuestion": "6",
                 "prevAnswer": "No"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "A probate court",
+                "type": "checkbox",
+                "nodeId": "gc255_court_kind_probate",
+                "textboxText": ""
+              },
+              {
+                "trigger": "A juvenile court",
+                "type": "checkbox",
+                "nodeId": "gc255_court_kind_juvenile",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "388",
+                "prevAnswer": "A juvenile court",
+                "message": "A guardianship that a juvenile court made is ended by that juvenile court, not with this petition in probate court (Welfare and Institutions Code section 366.4). Anyone can ask the juvenile court to end it with a Request to Change Court Order, JV-180 (Welfare and Institutions Code section 388; information sheet JV-350-INFO). The juvenile court clerk, your lawyer from the juvenile case, or your court's self-help center can help."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "A probate court gives the guardian Letters of Guardianship (form GC-250). A juvenile court makes a guardianship in a case that Child Protective Services or a social worker brought, and its letters are form JV-330."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "A probate court",
+            "A juvenile court"
+          ],
+          "labels": [],
+          "nameId": "gc255_court_kind",
+          "placeholder": ""
+        },
+        {
+          "questionId": 8,
+          "text": "What is the guardianship case number?",
+          "type": "text",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "388",
+                "prevAnswer": "A probate court"
               }
             ]
           },
@@ -1816,7 +1925,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "You are the petitioner: the person asking the court to end the guardianship. Give the address where the court can send you papers; if two of you are filing, the address where you both get mail."
+            "text": "You are the petitioner: the person asking the court to end the guardianship. Give the address where the court can send you papers; if two of you are filing, the address where you both get mail. Leave the phone blank if you have no phone."
           },
           "infoBox": {
             "enabled": false,
@@ -1878,7 +1987,7 @@
             },
             {
               "type": "label",
-              "label": "Apartment or unit number",
+              "label": "Apartment or unit (for example, Apt 12 or Unit B)",
               "nodeId": "gc210_petitioner_apt",
               "order": 3,
               "prefill": "",
@@ -1910,7 +2019,8 @@
               "label": "Phone",
               "nodeId": "gc210_petitioner_phone",
               "order": 7,
-              "prefill": ""
+              "prefill": "",
+              "required": "optional"
             },
             {
               "type": "email",
@@ -2215,6 +2325,12 @@
                 "type": "checkbox",
                 "nodeId": "gc255_c1_role_minor",
                 "textboxText": ""
+              },
+              {
+                "trigger": "Someone else, like a grandparent or other relative",
+                "type": "checkbox",
+                "nodeId": "gc255_role_someone_else",
+                "textboxText": ""
               }
             ]
           },
@@ -2224,9 +2340,15 @@
             "pdfs": []
           },
           "alertLogic": {
-            "enabled": false,
+            "enabled": true,
             "message": "",
-            "conditions": []
+            "conditions": [
+              {
+                "prevQuestion": "18",
+                "prevAnswer": "Someone else, like a grandparent or other relative",
+                "message": "Only the guardian, a parent or the child can ask the court to end a guardianship (Probate Code section 1601). A grandparent or another relative who is not the guardian can't ask for it with this petition. You can still help: when the guardian, a parent or the child asks, you can sign the consent in their petition to say you agree. If you are worried about how the child is cared for, contact the court that has the guardianship case, or your court's self-help center (selfhelp.courts.ca.gov)."
+              }
+            ]
           },
           "checklistLogic": {
             "enabled": false,
@@ -2240,7 +2362,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "The guardian, a parent or the child can ask (Probate Code section 1601). If two of you are filing together, for example both guardians or both parents, choose what you are."
+            "text": "The guardian, a parent or the child can ask (Probate Code section 1601). A grandparent or other relative who is the guardian chooses \"I am the guardian\". If two of you are filing together, for example both guardians or both parents, choose what you are."
           },
           "infoBox": {
             "enabled": false,
@@ -2277,7 +2399,8 @@
           "options": [
             "I am the guardian",
             "I am a parent of the child",
-            "I am the child"
+            "I am the child",
+            "Someone else, like a grandparent or other relative"
           ],
           "labels": [],
           "nameId": "gc255_role",
@@ -2489,9 +2612,9 @@
       "sectionName": "Children and the guardianship",
       "questions": [
         {
-          "questionId": 21,
-          "text": "How many children does the guardianship you want to end cover?",
-          "type": "numberedDropdown",
+          "questionId": 389,
+          "text": "Has the child, or any of the children, turned 18?",
+          "type": "dropdown",
           "logic": {
             "enabled": true,
             "conditions": [
@@ -2510,6 +2633,126 @@
               {
                 "prevQuestion": "18",
                 "prevAnswer": "I am the child"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "No",
+                "type": "checkbox",
+                "nodeId": "gc255_child_18_no",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Yes, but the court kept the guardianship going past 18",
+                "type": "checkbox",
+                "nodeId": "gc255_child_18_kept",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Yes, and the guardianship ended then",
+                "type": "checkbox",
+                "nodeId": "gc255_child_18_ended",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "389",
+                "prevAnswer": "Yes, and the guardianship ended then",
+                "message": "A guardianship ends by itself on the child's 18th birthday, so no petition or court order is needed to end it (Probate Code section 1600). If there is a guardian of the child's money or property (the estate), that guardian still must file a final account or report with the court. Your court's self-help center can help with that. If you are asking for more than one child, leave out the one who turned 18, change your answer to No, and go on for the others."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "A guardianship ends by itself when the child turns 18. The court can keep it going until 21 only when the young adult agrees, to help them ask for special immigrant juvenile status (Probate Code sections 1600 and 1510.1)."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "No",
+            "Yes, but the court kept the guardianship going past 18",
+            "Yes, and the guardianship ended then"
+          ],
+          "labels": [],
+          "nameId": "gc255_child_18",
+          "placeholder": ""
+        },
+        {
+          "questionId": 21,
+          "text": "How many children does the guardianship you want to end cover?",
+          "type": "numberedDropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "389",
+                "prevAnswer": "No"
+              },
+              {
+                "prevQuestion": "389",
+                "prevAnswer": "Yes, but the court kept the guardianship going past 18"
               }
             ]
           },
@@ -2669,20 +2912,12 @@
             "enabled": true,
             "conditions": [
               {
-                "prevQuestion": "20",
-                "prevAnswer": "Any Text"
-              },
-              {
-                "prevQuestion": "19",
+                "prevQuestion": "389",
                 "prevAnswer": "No"
               },
               {
-                "prevQuestion": "18",
-                "prevAnswer": "I am a parent of the child"
-              },
-              {
-                "prevQuestion": "18",
-                "prevAnswer": "I am the child"
+                "prevQuestion": "389",
+                "prevAnswer": "Yes, but the court kept the guardianship going past 18"
               }
             ]
           },
@@ -31928,7 +32163,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 22,
-  "questionCounter": 388,
+  "questionCounter": 390,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "End a Guardianship",
@@ -34289,7 +34524,7 @@
           "gc210_petitioner_street",
           "gc210_petitioner_apt"
         ],
-        "separator": ", Apt. "
+        "separator": ", "
       }
     },
     {
@@ -39456,6 +39691,8 @@
             "gc210_lawyer_phone": "(555) 555-5555",
             "gc210_lawyer_fax": "(555) 555-5555",
             "gc210_lawyer_email": "test@example.com",
+            "gc255_court_kind": "A probate court",
+            "gc255_court_kind_dropdown": "A probate court",
             "case_number": "case_number Maria[end]",
             "gc210_hearing_known": "Yes",
             "gc210_hearing_known_dropdown": "Yes",
@@ -39484,6 +39721,8 @@
             "gc255_visit": "Yes",
             "gc255_visit_dropdown": "Yes",
             "gc255_visit_text": "gc255_visit_text",
+            "gc255_child_18": "Yes, but the court kept the guardianship going past 18",
+            "gc255_child_18_dropdown": "Yes, but the court kept the guardianship going past 18",
             "gc210_child": "5",
             "gc210_child_5": true,
             "gc210_child_1_first_name": "gc210_child_1_first_name",
@@ -40563,7 +40802,7 @@
             "gc210_petitioner_2_name": "gc210_cofiler_name",
             "gc210_child_1_full_name": "gc210_child_1_first_name gc210_child_1_middle_name gc210_child_1_last_name",
             "gc210_petitioner_names": "gc210_petitioner_1_name and gc210_cofiler_name",
-            "gc210_pet_street_line": "gc210_petitioner_street, Apt. gc210_petitioner_apt",
+            "gc210_pet_street_line": "gc210_petitioner_street, gc210_petitioner_apt",
             "gc210_pet_cityline": "gc210_petitioner_city WY 90210",
             "gc210_lawyer_street_line": "gc210_lawyer_street, Suite gc210_lawyer_suite",
             "gc210_lawyer_cityline": "gc210_lawyer_city WY 90210",
@@ -40592,7 +40831,7 @@
             "gc255_estate": true,
             "gc255_gp_known": true,
             "gc255_gp_names": "gc255_gp_other_name",
-            "gc255_pet_address": "gc210_petitioner_street, Apt. gc210_petitioner_apt, gc210_petitioner_city WY 90210",
+            "gc255_pet_address": "gc210_petitioner_street, gc210_petitioner_apt, gc210_petitioner_city WY 90210",
             "gc255_gp_address": "gc255_gp_other_address",
             "gc255_ge_names_rest": "gc255_ge_other_name",
             "gc255_ge_names": "gc255_ge_other_name",
@@ -41144,6 +41383,8 @@
             "gc020px_s1_served_other_yes": true,
             "gc020px_s2_served_petition_yes": true,
             "gc020px_s2_served_other_yes": true,
+            "gc255_court_kind_probate": true,
+            "gc255_child_18_kept": true,
             "gc120a_c3_same_q_no": true,
             "gc120a_c3_confidential_no": true,
             "gc120a_c3_home_2_asked_yes": true,
@@ -41174,6 +41415,7 @@
             "question-container-5",
             "question-container-6",
             "question-container-7",
+            "question-container-388",
             "question-container-8",
             "question-container-9",
             "question-container-10",
@@ -41187,6 +41429,7 @@
             "question-container-18",
             "question-container-19",
             "question-container-20",
+            "question-container-389",
             "question-container-21",
             "question-container-22",
             "question-container-23",
@@ -41452,7 +41695,7 @@
             "question-container-387"
           ],
           "markers": true,
-          "logic": "54360:1lbvr60"
+          "logic": "54870:12m7s9f"
         },
         "minimum": {
           "values": {
@@ -41470,6 +41713,8 @@
             "gc210_court_mail_differs_dropdown": "No",
             "gc210_has_lawyer": "No",
             "gc210_has_lawyer_dropdown": "No",
+            "gc255_court_kind": "A probate court",
+            "gc255_court_kind_dropdown": "A probate court",
             "case_number": "case_number",
             "gc210_hearing_known": "No",
             "gc210_hearing_known_dropdown": "No",
@@ -41490,6 +41735,8 @@
             "gc210_cofiler_dropdown": "No",
             "gc255_role": "I am the child",
             "gc255_role_dropdown": "I am the child",
+            "gc255_child_18": "No",
+            "gc255_child_18_dropdown": "No",
             "gc210_child": "1",
             "gc210_child_1": true,
             "gc210_child_1_first_name": "gc210_child_1_first_name",
@@ -41517,29 +41764,28 @@
             "gc255_c1_pgm": "gc255_c1_pgm",
             "gc255_c1_has_sibs": "No",
             "gc255_c1_has_sibs_dropdown": "No",
-            "gc255_c1_item9_more": true,
             "__projectId": "p_gc255_end_guardianship",
             "gc210_court_state_zip": "CA 90210",
             "gc210_court_cityzip": "gc210_court_city 90210",
             "gc210_child_1_full_name": "gc210_child_1_first_name gc210_child_1_middle_name gc210_child_1_last_name",
             "gc210_petitioner_names": "gc210_petitioner_1_name",
-            "gc210_pet_street_line": "gc210_petitioner_street, Apt. gc210_petitioner_apt",
+            "gc210_pet_street_line": "gc210_petitioner_street, gc210_petitioner_apt",
             "gc210_pet_cityline": "gc210_petitioner_city IL 90210",
             "gc210_party_name": "gc210_petitioner_1_name",
-            "gc210_party_street": "gc210_petitioner_street, Apt. gc210_petitioner_apt",
+            "gc210_party_street": "gc210_petitioner_street, gc210_petitioner_apt",
             "gc210_party_cityline": "gc210_petitioner_city IL 90210",
             "gc210_party_phone": "(555) 555-5555",
             "gc210_party_email": "test@example.com",
             "gc210_party_name_bar": "gc210_petitioner_1_name",
-            "gc210_party_box": "gc210_petitioner_1_name, gc210_petitioner_street, Apt. gc210_petitioner_apt, gc210_petitioner_city IL 90210",
+            "gc210_party_box": "gc210_petitioner_1_name, gc210_petitioner_street, gc210_petitioner_apt, gc210_petitioner_city IL 90210",
             "gc255_person": true,
             "gc255_gp_known": true,
             "gc255_gp_names": "gc210_petitioner_1_name",
-            "gc255_pet_address": "gc210_petitioner_street, Apt. gc210_petitioner_apt, gc210_petitioner_city IL 90210",
-            "gc255_gp_address": "gc210_petitioner_street, Apt. gc210_petitioner_apt, gc210_petitioner_city IL 90210",
+            "gc255_pet_address": "gc210_petitioner_street, gc210_petitioner_apt, gc210_petitioner_city IL 90210",
+            "gc255_gp_address": "gc210_petitioner_street, gc210_petitioner_apt, gc210_petitioner_city IL 90210",
             "gc255_gp_label": "gc210_petitioner_1_name",
-            "gc255_gp_line": "gc210_petitioner_1_name, gc210_petitioner_street, Apt. gc210_petitioner_apt, gc210_petitioner_city IL 90210",
-            "gc255_guardian_box": "gc210_petitioner_1_name, gc210_petitioner_street, Apt. gc210_petitioner_apt, gc210_petitioner_city IL 90210",
+            "gc255_gp_line": "gc210_petitioner_1_name, gc210_petitioner_street, gc210_petitioner_apt, gc210_petitioner_city IL 90210",
+            "gc255_guardian_box": "gc210_petitioner_1_name, gc210_petitioner_street, gc210_petitioner_apt, gc210_petitioner_city IL 90210",
             "gc210_petitioner_1_print_name": "gc210_petitioner_1_name",
             "gc255_cap_person": true,
             "gc255_c1_item1a_name": "gc210_child_1_first_name gc210_child_1_middle_name gc210_child_1_last_name",
@@ -41548,9 +41794,9 @@
             "gc255_c1_item5_person": true,
             "gc255_c1_item5_below": true,
             "gc255_c1_item6a": true,
-            "gc255_c1_r_guardian": "gc210_petitioner_1_name, gc210_petitioner_street, Apt. gc210_petitioner_apt, gc210_petitioner_city IL 90210",
+            "gc255_c1_r_guardian": "gc210_petitioner_1_name, gc210_petitioner_street, gc210_petitioner_apt, gc210_petitioner_city IL 90210",
             "gc255_c1_r_minor": "gc210_child_1_first_name gc210_child_1_middle_name gc210_child_1_last_name, gc255_c1_address",
-            "gc255_c1_pages_attached": "1",
+            "gc255_c1_pages_attached": "0",
             "gc255_c2_item1a": true,
             "gc255_c2_role_minor": true,
             "gc255_c2_reasons": "gc255_reasons",
@@ -41559,7 +41805,7 @@
             "gc255_c2_item5_person": true,
             "gc255_c2_item5_below": true,
             "gc255_c2_item6a": true,
-            "gc255_c2_r_guardian": "gc210_petitioner_1_name, gc210_petitioner_street, Apt. gc210_petitioner_apt, gc210_petitioner_city IL 90210",
+            "gc255_c2_r_guardian": "gc210_petitioner_1_name, gc210_petitioner_street, gc210_petitioner_apt, gc210_petitioner_city IL 90210",
             "gc255_c2_pages_attached": "0",
             "gc255_c3_item1a": true,
             "gc255_c3_role_minor": true,
@@ -41569,7 +41815,7 @@
             "gc255_c3_item5_person": true,
             "gc255_c3_item5_below": true,
             "gc255_c3_item6a": true,
-            "gc255_c3_r_guardian": "gc210_petitioner_1_name, gc210_petitioner_street, Apt. gc210_petitioner_apt, gc210_petitioner_city IL 90210",
+            "gc255_c3_r_guardian": "gc210_petitioner_1_name, gc210_petitioner_street, gc210_petitioner_apt, gc210_petitioner_city IL 90210",
             "gc255_c3_pages_attached": "0",
             "gc255_c4_item1a": true,
             "gc255_c4_role_minor": true,
@@ -41579,7 +41825,7 @@
             "gc255_c4_item5_person": true,
             "gc255_c4_item5_below": true,
             "gc255_c4_item6a": true,
-            "gc255_c4_r_guardian": "gc210_petitioner_1_name, gc210_petitioner_street, Apt. gc210_petitioner_apt, gc210_petitioner_city IL 90210",
+            "gc255_c4_r_guardian": "gc210_petitioner_1_name, gc210_petitioner_street, gc210_petitioner_apt, gc210_petitioner_city IL 90210",
             "gc255_c4_pages_attached": "0",
             "gc255_c5_item1a": true,
             "gc255_c5_role_minor": true,
@@ -41589,7 +41835,7 @@
             "gc255_c5_item5_person": true,
             "gc255_c5_item5_below": true,
             "gc255_c5_item6a": true,
-            "gc255_c5_r_guardian": "gc210_petitioner_1_name, gc210_petitioner_street, Apt. gc210_petitioner_apt, gc210_petitioner_city IL 90210",
+            "gc255_c5_r_guardian": "gc210_petitioner_1_name, gc210_petitioner_street, gc210_petitioner_apt, gc210_petitioner_city IL 90210",
             "gc255_c5_pages_attached": "0",
             "gc260_c1_name_petitioner": "gc210_petitioner_1_name",
             "gc260_c1_name_minor": "gc210_child_1_first_name gc210_child_1_middle_name gc210_child_1_last_name",
@@ -41633,7 +41879,7 @@
             "gc020x_person": true,
             "gc020x_minor": true,
             "gc020_party_line_1": "gc210_petitioner_1_name",
-            "gc020_party_line_2": "gc210_petitioner_street, Apt. gc210_petitioner_apt",
+            "gc020_party_line_2": "gc210_petitioner_street, gc210_petitioner_apt",
             "gc020_party_line_3": "gc210_petitioner_city IL 90210",
             "gc020px_s1_guardianship": true,
             "gc020px_s1_person": true,
@@ -41659,6 +41905,8 @@
             "gc255_dispense_no": true,
             "gc255_consent_no": true,
             "gc255_c1_has_sibs_no": true,
+            "gc255_court_kind_probate": true,
+            "gc255_child_18_no": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -41673,12 +41921,14 @@
             "question-container-2",
             "question-container-4",
             "question-container-6",
+            "question-container-388",
             "question-container-8",
             "question-container-9",
             "question-container-14",
             "question-container-15",
             "question-container-16",
             "question-container-18",
+            "question-container-389",
             "question-container-21",
             "question-container-22",
             "question-container-23",
@@ -41710,9 +41960,9 @@
             "question-container-374"
           ],
           "markers": true,
-          "logic": "54360:1lbvr60"
+          "logic": "54870:12m7s9f"
         },
-        "bakedAt": "2026-12-14T00:09:34.906Z"
+        "bakedAt": "2026-12-15T08:57:02.110Z"
       },
       "section": {
         "maximum": {
@@ -41747,6 +41997,8 @@
             "gc210_lawyer_phone": "(555) 555-5555",
             "gc210_lawyer_fax": "(555) 555-5555",
             "gc210_lawyer_email": "test@example.com",
+            "gc255_court_kind": "A probate court",
+            "gc255_court_kind_dropdown": "A probate court",
             "case_number": "case_number Maria[end]",
             "gc210_hearing_known": "Yes",
             "gc210_hearing_known_dropdown": "Yes",
@@ -41775,6 +42027,8 @@
             "gc255_visit": "Yes",
             "gc255_visit_dropdown": "Yes",
             "gc255_visit_text": "gc255_visit_text",
+            "gc255_child_18": "Yes, but the court kept the guardianship going past 18",
+            "gc255_child_18_dropdown": "Yes, but the court kept the guardianship going past 18",
             "gc210_child": "5",
             "gc210_child_5": true,
             "gc210_child_1_first_name": "gc210_child_1_first_name",
@@ -42854,7 +43108,7 @@
             "gc210_petitioner_2_name": "gc210_cofiler_name",
             "gc210_child_1_full_name": "gc210_child_1_first_name gc210_child_1_middle_name gc210_child_1_last_name",
             "gc210_petitioner_names": "gc210_petitioner_1_name and gc210_cofiler_name",
-            "gc210_pet_street_line": "gc210_petitioner_street, Apt. gc210_petitioner_apt",
+            "gc210_pet_street_line": "gc210_petitioner_street, gc210_petitioner_apt",
             "gc210_pet_cityline": "gc210_petitioner_city WY 90210",
             "gc210_lawyer_street_line": "gc210_lawyer_street, Suite gc210_lawyer_suite",
             "gc210_lawyer_cityline": "gc210_lawyer_city WY 90210",
@@ -42883,7 +43137,7 @@
             "gc255_estate": true,
             "gc255_gp_known": true,
             "gc255_gp_names": "gc255_gp_other_name",
-            "gc255_pet_address": "gc210_petitioner_street, Apt. gc210_petitioner_apt, gc210_petitioner_city WY 90210",
+            "gc255_pet_address": "gc210_petitioner_street, gc210_petitioner_apt, gc210_petitioner_city WY 90210",
             "gc255_gp_address": "gc255_gp_other_address",
             "gc255_ge_names_rest": "gc255_ge_other_name",
             "gc255_ge_names": "gc255_ge_other_name",
@@ -43435,6 +43689,8 @@
             "gc020px_s1_served_other_yes": true,
             "gc020px_s2_served_petition_yes": true,
             "gc020px_s2_served_other_yes": true,
+            "gc255_court_kind_probate": true,
+            "gc255_child_18_kept": true,
             "gc120a_c3_same_q_no": true,
             "gc120a_c3_confidential_no": true,
             "gc120a_c3_home_2_asked_yes": true,
@@ -43465,6 +43721,7 @@
             "question-container-5",
             "question-container-6",
             "question-container-7",
+            "question-container-388",
             "question-container-8",
             "question-container-9",
             "question-container-10",
@@ -43478,6 +43735,7 @@
             "question-container-18",
             "question-container-19",
             "question-container-20",
+            "question-container-389",
             "question-container-21",
             "question-container-22",
             "question-container-23",
@@ -43743,7 +44001,7 @@
             "question-container-387"
           ],
           "markers": true,
-          "logic": "54349:h4xegf"
+          "logic": "54859:m88xbu"
         },
         "minimum": {
           "values": {
@@ -43761,6 +44019,8 @@
             "gc210_court_mail_differs_dropdown": "No",
             "gc210_has_lawyer": "No",
             "gc210_has_lawyer_dropdown": "No",
+            "gc255_court_kind": "A probate court",
+            "gc255_court_kind_dropdown": "A probate court",
             "case_number": "case_number",
             "gc210_hearing_known": "No",
             "gc210_hearing_known_dropdown": "No",
@@ -43781,6 +44041,8 @@
             "gc210_cofiler_dropdown": "No",
             "gc255_role": "I am the child",
             "gc255_role_dropdown": "I am the child",
+            "gc255_child_18": "No",
+            "gc255_child_18_dropdown": "No",
             "gc210_child": "1",
             "gc210_child_1": true,
             "gc210_child_1_first_name": "gc210_child_1_first_name",
@@ -43808,29 +44070,28 @@
             "gc255_c1_pgm": "gc255_c1_pgm",
             "gc255_c1_has_sibs": "No",
             "gc255_c1_has_sibs_dropdown": "No",
-            "gc255_c1_item9_more": true,
             "__projectId": "p_gc255_end_guardianship",
             "gc210_court_state_zip": "CA 90210",
             "gc210_court_cityzip": "gc210_court_city 90210",
             "gc210_child_1_full_name": "gc210_child_1_first_name gc210_child_1_middle_name gc210_child_1_last_name",
             "gc210_petitioner_names": "gc210_petitioner_1_name",
-            "gc210_pet_street_line": "gc210_petitioner_street, Apt. gc210_petitioner_apt",
+            "gc210_pet_street_line": "gc210_petitioner_street, gc210_petitioner_apt",
             "gc210_pet_cityline": "gc210_petitioner_city IL 90210",
             "gc210_party_name": "gc210_petitioner_1_name",
-            "gc210_party_street": "gc210_petitioner_street, Apt. gc210_petitioner_apt",
+            "gc210_party_street": "gc210_petitioner_street, gc210_petitioner_apt",
             "gc210_party_cityline": "gc210_petitioner_city IL 90210",
             "gc210_party_phone": "(555) 555-5555",
             "gc210_party_email": "test@example.com",
             "gc210_party_name_bar": "gc210_petitioner_1_name",
-            "gc210_party_box": "gc210_petitioner_1_name, gc210_petitioner_street, Apt. gc210_petitioner_apt, gc210_petitioner_city IL 90210",
+            "gc210_party_box": "gc210_petitioner_1_name, gc210_petitioner_street, gc210_petitioner_apt, gc210_petitioner_city IL 90210",
             "gc255_person": true,
             "gc255_gp_known": true,
             "gc255_gp_names": "gc210_petitioner_1_name",
-            "gc255_pet_address": "gc210_petitioner_street, Apt. gc210_petitioner_apt, gc210_petitioner_city IL 90210",
-            "gc255_gp_address": "gc210_petitioner_street, Apt. gc210_petitioner_apt, gc210_petitioner_city IL 90210",
+            "gc255_pet_address": "gc210_petitioner_street, gc210_petitioner_apt, gc210_petitioner_city IL 90210",
+            "gc255_gp_address": "gc210_petitioner_street, gc210_petitioner_apt, gc210_petitioner_city IL 90210",
             "gc255_gp_label": "gc210_petitioner_1_name",
-            "gc255_gp_line": "gc210_petitioner_1_name, gc210_petitioner_street, Apt. gc210_petitioner_apt, gc210_petitioner_city IL 90210",
-            "gc255_guardian_box": "gc210_petitioner_1_name, gc210_petitioner_street, Apt. gc210_petitioner_apt, gc210_petitioner_city IL 90210",
+            "gc255_gp_line": "gc210_petitioner_1_name, gc210_petitioner_street, gc210_petitioner_apt, gc210_petitioner_city IL 90210",
+            "gc255_guardian_box": "gc210_petitioner_1_name, gc210_petitioner_street, gc210_petitioner_apt, gc210_petitioner_city IL 90210",
             "gc210_petitioner_1_print_name": "gc210_petitioner_1_name",
             "gc255_cap_person": true,
             "gc255_c1_item1a_name": "gc210_child_1_first_name gc210_child_1_middle_name gc210_child_1_last_name",
@@ -43839,9 +44100,9 @@
             "gc255_c1_item5_person": true,
             "gc255_c1_item5_below": true,
             "gc255_c1_item6a": true,
-            "gc255_c1_r_guardian": "gc210_petitioner_1_name, gc210_petitioner_street, Apt. gc210_petitioner_apt, gc210_petitioner_city IL 90210",
+            "gc255_c1_r_guardian": "gc210_petitioner_1_name, gc210_petitioner_street, gc210_petitioner_apt, gc210_petitioner_city IL 90210",
             "gc255_c1_r_minor": "gc210_child_1_first_name gc210_child_1_middle_name gc210_child_1_last_name, gc255_c1_address",
-            "gc255_c1_pages_attached": "1",
+            "gc255_c1_pages_attached": "0",
             "gc255_c2_item1a": true,
             "gc255_c2_role_minor": true,
             "gc255_c2_reasons": "gc255_reasons",
@@ -43850,7 +44111,7 @@
             "gc255_c2_item5_person": true,
             "gc255_c2_item5_below": true,
             "gc255_c2_item6a": true,
-            "gc255_c2_r_guardian": "gc210_petitioner_1_name, gc210_petitioner_street, Apt. gc210_petitioner_apt, gc210_petitioner_city IL 90210",
+            "gc255_c2_r_guardian": "gc210_petitioner_1_name, gc210_petitioner_street, gc210_petitioner_apt, gc210_petitioner_city IL 90210",
             "gc255_c2_pages_attached": "0",
             "gc255_c3_item1a": true,
             "gc255_c3_role_minor": true,
@@ -43860,7 +44121,7 @@
             "gc255_c3_item5_person": true,
             "gc255_c3_item5_below": true,
             "gc255_c3_item6a": true,
-            "gc255_c3_r_guardian": "gc210_petitioner_1_name, gc210_petitioner_street, Apt. gc210_petitioner_apt, gc210_petitioner_city IL 90210",
+            "gc255_c3_r_guardian": "gc210_petitioner_1_name, gc210_petitioner_street, gc210_petitioner_apt, gc210_petitioner_city IL 90210",
             "gc255_c3_pages_attached": "0",
             "gc255_c4_item1a": true,
             "gc255_c4_role_minor": true,
@@ -43870,7 +44131,7 @@
             "gc255_c4_item5_person": true,
             "gc255_c4_item5_below": true,
             "gc255_c4_item6a": true,
-            "gc255_c4_r_guardian": "gc210_petitioner_1_name, gc210_petitioner_street, Apt. gc210_petitioner_apt, gc210_petitioner_city IL 90210",
+            "gc255_c4_r_guardian": "gc210_petitioner_1_name, gc210_petitioner_street, gc210_petitioner_apt, gc210_petitioner_city IL 90210",
             "gc255_c4_pages_attached": "0",
             "gc255_c5_item1a": true,
             "gc255_c5_role_minor": true,
@@ -43880,7 +44141,7 @@
             "gc255_c5_item5_person": true,
             "gc255_c5_item5_below": true,
             "gc255_c5_item6a": true,
-            "gc255_c5_r_guardian": "gc210_petitioner_1_name, gc210_petitioner_street, Apt. gc210_petitioner_apt, gc210_petitioner_city IL 90210",
+            "gc255_c5_r_guardian": "gc210_petitioner_1_name, gc210_petitioner_street, gc210_petitioner_apt, gc210_petitioner_city IL 90210",
             "gc255_c5_pages_attached": "0",
             "gc260_c1_name_petitioner": "gc210_petitioner_1_name",
             "gc260_c1_name_minor": "gc210_child_1_first_name gc210_child_1_middle_name gc210_child_1_last_name",
@@ -43924,7 +44185,7 @@
             "gc020x_person": true,
             "gc020x_minor": true,
             "gc020_party_line_1": "gc210_petitioner_1_name",
-            "gc020_party_line_2": "gc210_petitioner_street, Apt. gc210_petitioner_apt",
+            "gc020_party_line_2": "gc210_petitioner_street, gc210_petitioner_apt",
             "gc020_party_line_3": "gc210_petitioner_city IL 90210",
             "gc020px_s1_guardianship": true,
             "gc020px_s1_person": true,
@@ -43950,6 +44211,8 @@
             "gc255_dispense_no": true,
             "gc255_consent_no": true,
             "gc255_c1_has_sibs_no": true,
+            "gc255_court_kind_probate": true,
+            "gc255_child_18_no": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -43964,12 +44227,14 @@
             "question-container-2",
             "question-container-4",
             "question-container-6",
+            "question-container-388",
             "question-container-8",
             "question-container-9",
             "question-container-14",
             "question-container-15",
             "question-container-16",
             "question-container-18",
+            "question-container-389",
             "question-container-21",
             "question-container-22",
             "question-container-23",
@@ -44010,11 +44275,11 @@
             "question-container-377"
           ],
           "markers": true,
-          "logic": "54349:h4xegf"
+          "logic": "54859:m88xbu"
         },
-        "bakedAt": "2026-12-14T00:09:54.715Z"
+        "bakedAt": "2026-12-15T08:57:22.136Z"
       }
     },
-    "bakedAt": "2026-12-14T00:09:54.715Z"
+    "bakedAt": "2026-12-15T08:57:22.136Z"
   }
 }

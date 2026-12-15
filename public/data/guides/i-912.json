@@ -149,7 +149,7 @@
       },
       {
         "title": "Watch your mail",
-        "text": "If USCIS doesn't approve the waiver, it may send the whole package back. Read the notice to see what to do next."
+        "text": "If USCIS doesn't approve the waiver, it may send the whole package back. You can't appeal that, but the notice says how to send it again with the fee."
       }
     ],
     "faq": [
@@ -258,19 +258,74 @@
   "checklists": {
     "request-a-fee-waiver-from-uscis": [
       {
-        "text": "Read every page. Check your name, your A-Number, and the form the waiver is for."
+        "text": "Read every page. Check the name, the A-Number, and the form numbers in Part 3 ({{i912_p3_self_forms_all}})."
       },
       {
-        "text": "Sign the I-912 by hand in ink (Part 7). Part 7 is dated today. If you sign on a later day, cross out the date and write the day you sign. USCIS rejects the request if it isn't signed. A typed name doesn't count. If someone read it to you in your language, they sign Part 8. If someone filled it in for you, they sign Part 9."
+        "text": "Sign the I-912 by hand in ink (Part 7). Part 7 is dated today. If you sign on a later day, cross out the date and write the day you sign. USCIS rejects the request if it isn't signed. A typed name doesn't count. If someone read it to you in your language, they sign Part 8. If someone filled it in for you, they sign Part 9.",
+        "if": {
+          "answerNot": {
+            "i912_is_guardian": "Yes"
+          }
+        }
       },
       {
-        "text": "Add proof for every reason you chose. Benefit: a current letter or notice from the agency. Income: tax returns or pay stubs. Hardship: papers that show it, like bills or bank statements."
+        "text": "Sign the I-912 by hand in ink (Part 7). If {{i912_given_name}} is under 14, you sign it for {{i912_given_name}}, as the parent or legal guardian. If {{i912_given_name}} is 14 or older, {{i912_given_name}} signs it, unless you're the legal guardian of a person who can't sign because of a mental impairment. Part 7 is dated today. If you sign on a later day, cross out the date and write the day you sign. USCIS rejects the request if it isn't signed. A typed name doesn't count. If someone read it to you in your language, they sign Part 8. If someone filled it in for you, they sign Part 9.",
+        "if": {
+          "answer": {
+            "i912_is_guardian": "Yes"
+          }
+        }
+      },
+      {
+        "text": "Add proof of each benefit listed in Part 4: a letter, notice or other paper from the agency. It must show who gets the benefit, the agency, the kind of benefit, and that it's being received now, like a recent letter with the dates it covers. If the paper is more than 12 months old, add newer proof that the benefit is still being received.",
+        "if": {
+          "ticked": [
+            "i912_basis_a_i_am_my_spouse_is_or_the_head_of_household_living_in_my_household_is_currently_receiving_a_means_tested_benefit"
+          ]
+        }
+      },
+      {
+        "text": "Add proof of the household's income: a copy of the most recent federal tax return of the applicant and of each person whose income you counted. Didn't someone file one, or does it not show what they get now? Add their pay stubs for at least the past month, a recent W-2 or SSA-1099, or a letter from the employer. Add proof of other money that comes in regularly too, like unemployment benefits, child support or Social Security.",
+        "if": {
+          "ticked": [
+            "i912_basis_b_my_household_income_is_at_or_below_150_percent_of_the_federal_poverty_guidelines"
+          ]
+        }
+      },
+      {
+        "text": "Compare the household total in Part 5, item 8 (${{i912_agi_total}}) with 150% of the federal poverty guidelines for a household of {{i912_household_size}}, on Form I-912P at uscis.gov/i-912p. USCIS grants a fee waiver for income only at or below that amount (8 C.F.R. 106.3). If the total is higher because the income dropped since the last tax return, make sure item 9 says why, and add proof, like a letter that a job ended. If you also get a means-tested benefit or have a financial hardship, go back and choose that reason too.",
+        "if": {
+          "ticked": [
+            "i912_basis_b_my_household_income_is_at_or_below_150_percent_of_the_federal_poverty_guidelines"
+          ]
+        }
+      },
+      {
+        "text": "Add proof of the hardship, like medical bills, a letter that a job ended or an unemployment benefits notice, an eviction letter, a letter from a shelter, or insurance or FEMA papers. Add proof of income, copies of your monthly bills, and statements for the bank accounts and other assets listed in Part 6.",
+        "if": {
+          "ticked": [
+            "i912_basis_c_i_have_a_financial_hardship"
+          ]
+        }
       },
       {
         "text": "If any paper is in another language, add a full English translation. The translator signs a statement that it is complete and correct."
       },
       {
-        "text": "Put the I-912 with the application it is for. Don't mail the I-912 by itself, or after you mail the application."
+        "text": "Put the signed I-912 with your {{i912_p3_self_forms_all}}, in the same envelope. Don't mail the I-912 by itself, or after you mail the application.",
+        "if": {
+          "answerNot": {
+            "i912_has_family": "Yes"
+          }
+        }
+      },
+      {
+        "text": "Put the signed I-912 with your {{i912_p3_self_forms_all}} and the forms of every family member listed in Part 3, all in the same envelope. One request covers them only when they're sent together. Don't mail the I-912 by itself, or after you mail the applications.",
+        "if": {
+          "answer": {
+            "i912_has_family": "Yes"
+          }
+        }
       },
       {
         "text": "If the form also has an extra fee under the 2025 law (H.R. 1), pay that fee anyway. It can't be waived. Pay it on its own, by card (Form G-1450) or from a U.S. bank account (Form G-1650). USCIS doesn't take checks for most mailed forms."
@@ -282,7 +337,7 @@
         "text": "Keep a copy of everything you send."
       },
       {
-        "text": "Watch your mail. If USCIS does not approve the fee waiver, it may send the whole package back. Read the notice to see what to do next."
+        "text": "Watch your mail. If USCIS does not approve the fee waiver, it may send the whole package back. You can't appeal a denied fee waiver (8 C.F.R. 106.3(a)(2)). Read the notice to see how to send the application again with the fee. For some forms you have only a short time, so act quickly."
       }
     ]
   }

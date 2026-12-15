@@ -4019,8 +4019,8 @@
           "placeholder": ""
         },
         {
-          "questionId": 38,
-          "text": "Please read what the form says about this answer.",
+          "questionId": 310,
+          "text": "Before you turned 18, did you have a Green Card and live in the United States in the custody of your U.S. citizen parent, all at the same time?",
           "type": "dropdown",
           "logic": {
             "enabled": true,
@@ -4028,6 +4028,124 @@
               {
                 "prevQuestion": "37",
                 "prevAnswer": "Yes"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "Yes",
+                "type": "checkbox",
+                "nodeId": "n400_parent_cca_yes",
+                "textboxText": ""
+              },
+              {
+                "trigger": "No",
+                "type": "checkbox",
+                "nodeId": "n400_parent_cca_no",
+                "textboxText": ""
+              },
+              {
+                "trigger": "I'm not sure",
+                "type": "checkbox",
+                "nodeId": "n400_parent_cca_unsure",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "A child born outside the United States became a U.S. citizen automatically when all of these were true at once, before age 18 and on or after February 27, 2001 (Child Citizenship Act, 8 U.S.C. 1431). Custody means the law or a court gave that parent the right to raise you, as with married parents living together. An adopted child counts too when the adoption meets the law's rules."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "Yes",
+            "No",
+            "I'm not sure"
+          ],
+          "labels": [],
+          "nameId": "n400_parent_cca",
+          "placeholder": ""
+        },
+        {
+          "questionId": 38,
+          "text": "Please read what the form says about this answer.",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "310",
+                "prevAnswer": "Yes"
+              },
+              {
+                "prevQuestion": "310",
+                "prevAnswer": "No"
+              },
+              {
+                "prevQuestion": "310",
+                "prevAnswer": "I'm not sure"
               }
             ]
           },
@@ -31292,7 +31410,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 26,
-  "questionCounter": 310,
+  "questionCounter": 311,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Become a U.S. citizen",
@@ -31302,7 +31420,82 @@
   "additionalPDFs": [],
   "checklistItems": [],
   "linkedFields": [],
-  "alertRules": [],
+  "alertRules": [
+    {
+      "id": "alertRule0",
+      "alertNodeId": "1432",
+      "mode": "all",
+      "message": "To apply on the basis you chose in Part 1, you must already be a lawful permanent resident, which means you have a Green Card (8 U.S.C. 1427(a), 1430 and 1445(b)). Only people who served in the U.S. armed forces during a period of hostilities can apply without one (Part 1, box E; 8 U.S.C. 1440). A work permit, TPS, asylum, a visa or a Green Card application that is still pending isn't enough. A nonprofit with DOJ-accredited representatives or an immigration lawyer can tell you whether and when you can get a Green Card (justice.gov/eoir lists them). If you do have a Green Card, change your answer to Yes.",
+      "conditions": [
+        {
+          "questionId": "31",
+          "op": "is",
+          "value": "No"
+        },
+        {
+          "questionId": "2",
+          "op": "isNot",
+          "value": "E. Military Service During Period of Hostilities"
+        },
+        {
+          "questionId": "2",
+          "op": "isNot",
+          "value": "F. At Least One Year of Honorable Military Service at Any Time"
+        },
+        {
+          "questionId": "2",
+          "op": "isNot",
+          "value": "G. Other Reason for Filing Not Listed Above"
+        }
+      ]
+    },
+    {
+      "id": "alertRule1",
+      "alertNodeId": "1437",
+      "mode": "all",
+      "message": "To apply as the spouse of a U.S. citizen (Part 1, box B), you must be married to that citizen when you file and stay married until you take the oath (8 U.S.C. 1430(a); 8 C.F.R. 319.1(b)(2)). A divorce, a spouse's death or an annulment ends that basis. You may be able to apply under the general rule (box A) once you've had your Green Card for 5 years. A nonprofit with DOJ-accredited representatives or an immigration lawyer can tell you whether another basis fits you (justice.gov/eoir lists them). If you're still married, change your marital status answer.",
+      "conditions": [
+        {
+          "questionId": "2",
+          "op": "is",
+          "value": "B. Spouse of U.S. Citizen"
+        },
+        {
+          "questionId": "56",
+          "op": "isNot",
+          "value": "Married"
+        },
+        {
+          "questionId": "56",
+          "op": "isNot",
+          "value": "Separated"
+        }
+      ]
+    },
+    {
+      "id": "alertRule2",
+      "alertNodeId": "1441",
+      "mode": "all",
+      "message": "Only people applying based on military service (Part 1, box E or F) pay no fee (Form G-1055, Fee Schedule; 8 U.S.C. 1439 and 1440). You chose another basis in Part 1, so USCIS rejects the application without its fee: $760, or $380 if you ask for the reduced fee. Choose how you'll pay, or ask USCIS to waive the fee with Form I-912. If you are applying based on military service, change your Part 1 answer to box E or F.",
+      "conditions": [
+        {
+          "questionId": "299",
+          "op": "is",
+          "value": "No fee: I am applying based on military service (Part 1, box E or F)"
+        },
+        {
+          "questionId": "2",
+          "op": "isNot",
+          "value": "E. Military Service During Period of Hostilities"
+        },
+        {
+          "questionId": "2",
+          "op": "isNot",
+          "value": "F. At Least One Year of Honorable Military Service at Any Time"
+        }
+      ]
+    }
+  ],
   "linkedCheckboxes": [],
   "inverseCheckboxes": [],
   "fieldCapacity": {
@@ -43914,6 +44107,8 @@
             "n400_other_nationalities": "n400_other_nationalities Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security aske[end]",
             "n400_parent_citizen": "Yes",
             "n400_parent_citizen_dropdown": "Yes",
+            "n400_parent_cca": "Yes",
+            "n400_parent_cca_dropdown": "Yes",
             "n400_note_parent": "I've read this",
             "n400_note_parent_dropdown": "I've read this",
             "n400_disability": "Yes",
@@ -46101,6 +46296,7 @@
             "i912_has_preparer_yes": true,
             "i912_note_sign_read": true,
             "n400n648_note_read": true,
+            "n400_parent_cca_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -46147,6 +46343,7 @@
             "question-container-35",
             "question-container-36",
             "question-container-37",
+            "question-container-310",
             "question-container-38",
             "question-container-39",
             "question-container-40",
@@ -46393,7 +46590,7 @@
             "question-container-309"
           ],
           "markers": true,
-          "logic": "56231:1nv93z3"
+          "logic": "56480:n8h1xp"
         },
         "minimum": {
           "values": {
@@ -46852,9 +47049,9 @@
             "question-container-309"
           ],
           "markers": true,
-          "logic": "56231:1nv93z3"
+          "logic": "56480:n8h1xp"
         },
-        "bakedAt": "2026-12-09T17:33:59.208Z"
+        "bakedAt": "2026-12-15T09:47:36.879Z"
       },
       "section": {
         "maximum": {
@@ -46946,6 +47143,8 @@
             "n400_other_nationalities": "n400_other_nationalities Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security aske[end]",
             "n400_parent_citizen": "Yes",
             "n400_parent_citizen_dropdown": "Yes",
+            "n400_parent_cca": "Yes",
+            "n400_parent_cca_dropdown": "Yes",
             "n400_note_parent": "I've read this",
             "n400_note_parent_dropdown": "I've read this",
             "n400_disability": "Yes",
@@ -49133,6 +49332,7 @@
             "i912_has_preparer_yes": true,
             "i912_note_sign_read": true,
             "n400n648_note_read": true,
+            "n400_parent_cca_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -49179,6 +49379,7 @@
             "question-container-35",
             "question-container-36",
             "question-container-37",
+            "question-container-310",
             "question-container-38",
             "question-container-39",
             "question-container-40",
@@ -49426,7 +49627,7 @@
             "question-container-309"
           ],
           "markers": true,
-          "logic": "56226:mpml9k"
+          "logic": "56475:lkolti"
         },
         "minimum": {
           "values": {
@@ -49889,11 +50090,11 @@
             "question-container-309"
           ],
           "markers": true,
-          "logic": "56226:mpml9k"
+          "logic": "56475:lkolti"
         },
-        "bakedAt": "2026-12-09T17:34:21.246Z"
+        "bakedAt": "2026-12-15T09:47:57.998Z"
       }
     },
-    "bakedAt": "2026-12-09T17:34:21.246Z"
+    "bakedAt": "2026-12-15T09:47:57.999Z"
   }
 }

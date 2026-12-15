@@ -30,6 +30,10 @@
         {
           "text": "You want to become a U.S. citizen",
           "card": "n-400"
+        },
+        {
+          "text": "You're already a U.S. citizen: you don't need a Green Card. A lost citizenship certificate is replaced with Form N-565",
+          "card": null
         }
       ]
     },
@@ -205,35 +209,168 @@
         "text": "Read every page. Check your name, A-Number, and dates. Send all pages, all from the same edition (01/20/25 at the bottom)."
       },
       {
-        "text": "Sign the I-90 by hand in black ink (Part 5). USCIS rejects an application that isn't signed. A typed name doesn't count. If someone read it to you in your language, they sign Part 6. If someone filled it in for you, they sign Part 7."
+        "text": "Sign the I-90 by hand in black ink (Part 5). USCIS rejects an application that isn't signed. A typed name doesn't count."
+      },
+      {
+        "text": "Your interpreter fills in Part 6 of the I-90 (their name, address and phone) and signs it. Part 5 already names {{i90_language}}.",
+        "if": {
+          "answer": {
+            "i90_read": "An interpreter read to me every question and instruction on this application and my answer to every question, in a language in which I am fluent, and I understood everything"
+          }
+        }
+      },
+      {
+        "text": "{{i90_prep_name}} prepared your application, so they fill in Part 7 of the I-90 (their address, phone and email) and sign it.",
+        "if": {
+          "answer": {
+            "i90_prep": "Yes"
+          }
+        }
       },
       {
         "text": "If you wrote on an extra sheet, put your name and A-Number at the top. Then sign and date it."
       },
       {
-        "text": "Add copies of the proof for your reason. Card lost, stolen, damaged, or expiring? Add a copy of your card, or a photo ID if you don't have it. Card never came? Add your latest I-797 notice and a photo ID. USCIS made a mistake on your card? Send the original card, not a copy, with proof of the right details. Changed your name? Add the court order, marriage certificate, or other paper that changed it. Starting or ending commuter status (living in Canada or Mexico and working here)? Add proof of your U.S. job or home from the last 6 months. The I-90 instructions list the proof for every reason. Add a full English translation of anything in another language, signed by the translator."
-      },
-      {
-        "text": "Sign the fee waiver request (I-912) in ink, in Part 7. Add proof for each reason you chose.",
+        "text": "Your card was lost, stolen, or destroyed: add a copy of your Green Card if you have one. If not, add a copy of a government photo ID with your name, birth date, photo and signature, like a passport or driver's license.",
         "if": {
-          "anyForms": [
-            "I-912"
-          ]
+          "answerAny": {
+            "i90_reason_a": "My previous card has been lost, stolen, or destroyed",
+            "i90_reason_b": "My previous card has been lost, stolen, or destroyed"
+          }
         }
       },
       {
-        "text": "Paying by card: on the G-1450, add the card number, security code (CVV), and expiration date in ink. The card holder signs it. FormStar never asks for these numbers. Put the G-1450 on top of your I-90. The $465 fee is filled in.",
+        "text": "Your card never reached you: add a copy of your latest I-797 notice for the application that should have brought it, like your I-485 or I-90. Also add a copy of a government photo ID.",
+        "if": {
+          "answer": {
+            "i90_nr": "USCIS got it back as undeliverable, or it was mailed to an address I did not give"
+          }
+        }
+      },
+      {
+        "text": "Your card is damaged: add a copy of it, or a copy of a government photo ID with your name, birth date, photo and signature.",
+        "if": {
+          "answerAny": {
+            "i90_reason_a": "My existing card has been mutilated",
+            "i90_reason_b": "My existing card has been mutilated"
+          }
+        }
+      },
+      {
+        "text": "USCIS made a mistake on your card: send the original card, not a copy. Add a copy of a paper that shows the right details, like your passport, birth certificate or marriage certificate.",
+        "if": {
+          "answerAny": {
+            "i90_reason_a": "My existing card has incorrect data because of Department of Homeland Security (DHS) error",
+            "i90_reason_b": "My existing card has incorrect data because of DHS error"
+          }
+        }
+      },
+      {
+        "text": "You believe you should have a 10-year card: send your original 2-year card, not a copy. Add a copy of your marriage certificate. It shows you had been married 2 years or more when you got your residence.",
+        "if": {
+          "answer": {
+            "i90_reason_b": "I believe I was misclassified*"
+          }
+        }
+      },
+      {
+        "text": "Your name or other details changed: add a copy of the paper that changed them, like a marriage certificate, divorce decree, or court order. It must be registered with the government office that keeps such records.",
+        "if": {
+          "answerAny": {
+            "i90_reason_a": "My name or other biographic information has been legally changed*",
+            "i90_reason_b": "My name or other biographic information has legally changed*"
+          }
+        }
+      },
+      {
+        "text": "You're renewing: add a copy of your Green Card that has expired or will soon expire.",
+        "if": {
+          "answer": {
+            "i90_exp": "It has expired, or it will expire within six months"
+          }
+        }
+      },
+      {
+        "text": "You turned 14: add a copy of your current Green Card. Mail it so it reaches USCIS within 30 days after your 14th birthday.",
+        "if": {
+          "answer": {
+            "i90_t14": "Within 30 days after my 14th birthday, and my card has not expired"
+          }
+        }
+      },
+      {
+        "text": "Add the proof the I-90 instructions list for your reason (uscis.gov/i-90). Starting or ending commuter status? Add proof of your U.S. job or U.S. home from the last 6 months. Converted from temporary residence? Add your I-797 for Form I-700 and a photo ID. Otherwise, add a copy of your old card.",
+        "if": {
+          "answerAny": {
+            "i90_reason_a": [
+              "I am a permanent resident who is taking up commuter status",
+              "I am a commuter who is taking up actual residence in the United States",
+              "I have been automatically converted to lawful permanent resident status",
+              "I have a prior edition of the Alien Registration Card*"
+            ]
+          }
+        }
+      },
+      {
+        "text": "Add a full English translation of any paper in another language. The translator signs a statement that it is complete and correct, and that they know both languages."
+      },
+      {
+        "text": "Paying by card: on the G-1450, add your card number, security code (CVV), and expiration date in ink, and sign it. FormStar never asks for these numbers. Put the G-1450 on top of your I-90. The $465 fee is filled in.",
         "if": {
           "anyForms": [
             "G-1450"
-          ]
+          ],
+          "answer": {
+            "i90g1450_own": "Yes"
+          }
         }
       },
       {
-        "text": "Paying from a bank account: on the G-1650, add the routing number and account number in ink. The account holder signs it. FormStar never asks for these numbers. Put the G-1650 on top of your I-90. The $465 fee is filled in.",
+        "text": "Paying with someone else's card: on the G-1450, the card holder fills in their name, billing address, phone and email. They add the card number, security code (CVV), and expiration date in ink, and sign it. Put it on top of your I-90. The $465 fee is filled in.",
+        "if": {
+          "anyForms": [
+            "G-1450"
+          ],
+          "answer": {
+            "i90g1450_own": "No, it is someone else's card"
+          }
+        }
+      },
+      {
+        "text": "Paying from your bank account: on the G-1650, add the routing number and account number in ink, and sign it. FormStar never asks for these numbers. Put the G-1650 on top of your I-90. The $465 fee is filled in.",
         "if": {
           "anyForms": [
             "G-1650"
+          ],
+          "answer": {
+            "i90g1650_whose": "My own personal account"
+          }
+        }
+      },
+      {
+        "text": "Paying from someone else's account: on the G-1650, the account holder fills in their own part. They add the routing number and account number in ink, and sign it. Put it on top of your I-90. The $465 fee is filled in.",
+        "if": {
+          "anyForms": [
+            "G-1650"
+          ],
+          "answer": {
+            "i90g1650_whose": "Someone else's account, or a business account"
+          }
+        }
+      },
+      {
+        "text": "Your reason has no fee, so send no payment with your I-90 (Form G-1055, at uscis.gov/g-1055).",
+        "if": {
+          "answer": {
+            "i90_pay_method": "I don't have to pay a fee"
+          }
+        }
+      },
+      {
+        "text": "Sign the fee waiver request (I-912) in ink, in Part 7. If someone interpreted or prepared it for you, they fill in and sign Part 8 or Part 9. Add proof for each reason you chose. Put it on top of your I-90, in the same envelope.",
+        "if": {
+          "anyForms": [
+            "I-912"
           ]
         }
       },
@@ -244,10 +381,26 @@
         "text": "Want an email or text when USCIS accepts it? Put Form G-1145 on top of your application."
       },
       {
-        "text": "Watch your mail for the receipt notice. If you are renewing, keep it with your expired card. Together they prove your status for 36 months after the expiration date."
+        "text": "Watch your mail for the receipt notice from USCIS, and keep it in a safe place."
+      },
+      {
+        "text": "Keep the receipt notice with your old card. Together they prove your status for 36 months after the card's expiration date.",
+        "if": {
+          "answer": {
+            "i90_exp": "It has expired, or it will expire within six months"
+          }
+        }
       },
       {
         "text": "If USCIS sends a biometrics notice, go to that appointment. Bring the notice and a photo ID."
+      },
+      {
+        "text": "Your new card is still a 2-year card. In the 90 days before your 2-year status ends, ask USCIS to remove the conditions with Form I-751 (or Form I-829 for investors). The I-90 doesn't do that.",
+        "if": {
+          "answer": {
+            "i90_status": "Conditional permanent resident"
+          }
+        }
       },
       {
         "text": "Planning to travel abroad soon? USCIS suggests getting your new card before you leave. It mails cards only to U.S. addresses."
