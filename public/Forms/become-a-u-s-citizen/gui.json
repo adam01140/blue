@@ -26085,8 +26085,8 @@
             "text": ""
           },
           "subtitle": {
-            "enabled": false,
-            "text": ""
+            "enabled": true,
+            "text": "Leave it blank if you have no phone. USCIS may call you at this number."
           },
           "infoBox": {
             "enabled": false,
@@ -26132,7 +26132,8 @@
             "height": 0
           },
           "nameId": "n400_phone_day",
-          "placeholder": ""
+          "placeholder": "",
+          "required": false
         },
         {
           "questionId": 244,
@@ -26142,8 +26143,12 @@
             "enabled": true,
             "conditions": [
               {
-                "prevQuestion": "243",
-                "prevAnswer": "Any Text"
+                "prevQuestion": "242",
+                "prevAnswer": "I've read this"
+              },
+              {
+                "prevQuestion": "236",
+                "prevAnswer": "No"
               }
             ]
           },
@@ -26239,8 +26244,12 @@
             "enabled": true,
             "conditions": [
               {
-                "prevQuestion": "243",
-                "prevAnswer": "Any Text"
+                "prevQuestion": "242",
+                "prevAnswer": "I've read this"
+              },
+              {
+                "prevQuestion": "236",
+                "prevAnswer": "No"
               }
             ]
           },
@@ -26336,8 +26345,12 @@
             "enabled": true,
             "conditions": [
               {
-                "prevQuestion": "243",
-                "prevAnswer": "Any Text"
+                "prevQuestion": "242",
+                "prevAnswer": "I've read this"
+              },
+              {
+                "prevQuestion": "236",
+                "prevAnswer": "No"
               }
             ]
           },
@@ -39051,6 +39064,75 @@
       }
     },
     {
+      "nameId": "n400_check_citizen_through_parent",
+      "_why": "Child Citizenship Act (8 U.S.C. 1431, INA 320, in force February 27, 2001): a child under 18 with a Green Card, living in the U.S. in the legal and physical custody of a U.S. citizen parent, became a citizen automatically; it reaches only people under 18 on that date (born after February 27, 1983). A Yes from someone born then or later holds Next; an older person keeps the notice (N-400 page 1: \"you may already be a U.S. citizen\").",
+      "formula": {
+        "expr": "n400_parent_cca_yes && digits(n400_dob) > 19830227",
+        "when": "n400_parent_cca_yes"
+      },
+      "holdNext": "From your answers, you most likely became a U.S. citizen automatically, as a child, through your parent (Child Citizenship Act, 8 U.S.C. 1431). A citizen can't apply to naturalize, so Form N-400 isn't the right application for you. For proof that you're already a citizen, you can apply to USCIS for a Certificate of Citizenship (Form N-600, uscis.gov/n-600) or apply for a U.S. passport. If you're not sure all of this was true, a nonprofit with DOJ-accredited representatives or an immigration lawyer can check for free or at low cost (justice.gov/eoir lists them). If your answer or your date of birth is wrong, fix it to go on."
+    },
+    {
+      "nameId": "n400_check_under_18",
+      "_why": "You must be 18 to file (8 U.S.C. 1445(b); N-400 Instructions, \"List of General Eligibility Requirements\"); box E may file at any age (8 U.S.C. 1440(b)(1); 8 C.F.R. 329.2(e)(1)). Today minus the birth date, both as YYYYMMDD, is under 180000 until the 18th birthday. The fill buttons date the birth 900 months back: the maximum path answers Yes to the parent question and No to Selective Service, so its person must be born before February 27, 1983 and be over 26 (the default sample date, 2024-06-15, held every filled path).",
+      "formula": {
+        "expr": "(digits(current_date, 5, 4) * 10000 + digits(current_date, 1, 2) * 100 + digits(current_date, 3, 2)) - digits(n400_dob) < 180000 && !n400_elig_e",
+        "when": "n400_dob"
+      },
+      "fillDate": {
+        "months": -900
+      },
+      "holdNext": "You must be at least 18 to apply to naturalize (8 U.S.C. 1445(b); Form N-400 Instructions, \"List of General Eligibility Requirements\"). From your date of birth, you are not 18 yet. A child under 18 who has a Green Card and lives in the United States with a parent who is a U.S. citizen may already be a citizen: that parent can ask USCIS for proof with Form N-600 (uscis.gov/n-600). Otherwise, you can apply once you turn 18. Only people applying based on military service during a period of hostilities (Part 1, box E) can apply younger (8 U.S.C. 1440(b)). If the date is wrong, fix it to go on."
+    },
+    {
+      "nameId": "n400_check_lpr_5_years",
+      "_why": "Box A: 5 years as a permanent resident (8 U.S.C. 1427(a)), and the application may be filed up to 90 days before (8 U.S.C. 1445(a): \"3 months\"; 8 C.F.R. 334.2(b): 90 days; N-400 Instructions, \"Early Filing\"). Holds while today + 90 days is before the 5th anniversary of the Green Card date (day counts, leap years included).",
+      "formula": {
+        "expr": "n400_elig_a && (365 * (digits(current_date, 5, 4) - (digits(current_date, 1, 2) <= 2)) + floor((digits(current_date, 5, 4) - (digits(current_date, 1, 2) <= 2)) / 4) - floor((digits(current_date, 5, 4) - (digits(current_date, 1, 2) <= 2)) / 100) + floor((digits(current_date, 5, 4) - (digits(current_date, 1, 2) <= 2)) / 400) + floor((153 * (digits(current_date, 1, 2) + 12 * (digits(current_date, 1, 2) <= 2) - 3) + 2) / 5) + digits(current_date, 3, 2)) + 90 < (365 * ((floor(digits(n400_lpr_date) / 10000) + 5) - ((floor(digits(n400_lpr_date) / 100) - floor(digits(n400_lpr_date) / 10000) * 100) <= 2)) + floor(((floor(digits(n400_lpr_date) / 10000) + 5) - ((floor(digits(n400_lpr_date) / 100) - floor(digits(n400_lpr_date) / 10000) * 100) <= 2)) / 4) - floor(((floor(digits(n400_lpr_date) / 10000) + 5) - ((floor(digits(n400_lpr_date) / 100) - floor(digits(n400_lpr_date) / 10000) * 100) <= 2)) / 100) + floor(((floor(digits(n400_lpr_date) / 10000) + 5) - ((floor(digits(n400_lpr_date) / 100) - floor(digits(n400_lpr_date) / 10000) * 100) <= 2)) / 400) + floor((153 * ((floor(digits(n400_lpr_date) / 100) - floor(digits(n400_lpr_date) / 10000) * 100) + 12 * ((floor(digits(n400_lpr_date) / 100) - floor(digits(n400_lpr_date) / 10000) * 100) <= 2) - 3) + 2) / 5) + (digits(n400_lpr_date) - floor(digits(n400_lpr_date) / 100) * 100))",
+        "when": "n400_lpr_date"
+      },
+      "holdNext": "You can apply under the general rule (Part 1, box A) after 5 years as a permanent resident, or up to 90 days before that (8 U.S.C. 1427(a) and 1445(a); 8 C.F.R. 334.2(b)). From the date on your Green Card, that day hasn't come yet, and USCIS rejects an application sent too early (Form N-400 Instructions, \"Early Filing\"). The first day you can file is 90 days before the 5th anniversary of that date. USCIS's Early Filing Calculator (uscis.gov/early-filing-calculator) shows it. If you're married to a U.S. citizen and have lived together for 3 years, you may be able to apply after 3 years instead (box B). If the date is wrong, fix it to go on."
+    },
+    {
+      "nameId": "n400_check_lpr_3_years",
+      "_why": "Box B or C: 3 years as a permanent resident (8 U.S.C. 1430(a)), with the same 90-day early filing (8 U.S.C. 1445(a); 8 C.F.R. 334.2(b)). Holds while today + 90 days is before the 3rd anniversary of the Green Card date.",
+      "formula": {
+        "expr": "(n400_elig_b || n400_elig_c) && (365 * (digits(current_date, 5, 4) - (digits(current_date, 1, 2) <= 2)) + floor((digits(current_date, 5, 4) - (digits(current_date, 1, 2) <= 2)) / 4) - floor((digits(current_date, 5, 4) - (digits(current_date, 1, 2) <= 2)) / 100) + floor((digits(current_date, 5, 4) - (digits(current_date, 1, 2) <= 2)) / 400) + floor((153 * (digits(current_date, 1, 2) + 12 * (digits(current_date, 1, 2) <= 2) - 3) + 2) / 5) + digits(current_date, 3, 2)) + 90 < (365 * ((floor(digits(n400_lpr_date) / 10000) + 3) - ((floor(digits(n400_lpr_date) / 100) - floor(digits(n400_lpr_date) / 10000) * 100) <= 2)) + floor(((floor(digits(n400_lpr_date) / 10000) + 3) - ((floor(digits(n400_lpr_date) / 100) - floor(digits(n400_lpr_date) / 10000) * 100) <= 2)) / 4) - floor(((floor(digits(n400_lpr_date) / 10000) + 3) - ((floor(digits(n400_lpr_date) / 100) - floor(digits(n400_lpr_date) / 10000) * 100) <= 2)) / 100) + floor(((floor(digits(n400_lpr_date) / 10000) + 3) - ((floor(digits(n400_lpr_date) / 100) - floor(digits(n400_lpr_date) / 10000) * 100) <= 2)) / 400) + floor((153 * ((floor(digits(n400_lpr_date) / 100) - floor(digits(n400_lpr_date) / 10000) * 100) + 12 * ((floor(digits(n400_lpr_date) / 100) - floor(digits(n400_lpr_date) / 10000) * 100) <= 2) - 3) + 2) / 5) + (digits(n400_lpr_date) - floor(digits(n400_lpr_date) / 100) * 100))",
+        "when": "n400_lpr_date"
+      },
+      "holdNext": "To apply as the spouse of a U.S. citizen or under VAWA (Part 1, box B or C), you need 3 years as a permanent resident, or you can file up to 90 days before that (8 U.S.C. 1430(a) and 1445(a); 8 C.F.R. 334.2(b)). From the date on your Green Card, that day hasn't come yet, and USCIS rejects an application sent too early (Form N-400 Instructions, \"Early Filing\"). The first day you can file is 90 days before the 3rd anniversary of that date. USCIS's Early Filing Calculator (uscis.gov/early-filing-calculator) shows it. If the date is wrong, fix it to go on."
+    },
+    {
+      "nameId": "n400_check_married_3_years",
+      "_why": "Box B: living in marital union with the citizen spouse for the 3 years before filing (8 U.S.C. 1430(a)); \"you must have been married to a U.S. citizen for at least 3 years at the time you file\" (N-400 Instructions, \"Early Filing\"), so no early window. Holds while today is before the 3rd anniversary of the marriage.",
+      "formula": {
+        "expr": "n400_elig_b && (365 * (digits(current_date, 5, 4) - (digits(current_date, 1, 2) <= 2)) + floor((digits(current_date, 5, 4) - (digits(current_date, 1, 2) <= 2)) / 4) - floor((digits(current_date, 5, 4) - (digits(current_date, 1, 2) <= 2)) / 100) + floor((digits(current_date, 5, 4) - (digits(current_date, 1, 2) <= 2)) / 400) + floor((153 * (digits(current_date, 1, 2) + 12 * (digits(current_date, 1, 2) <= 2) - 3) + 2) / 5) + digits(current_date, 3, 2)) < (365 * ((floor(digits(n400_marriage_date) / 10000) + 3) - ((floor(digits(n400_marriage_date) / 100) - floor(digits(n400_marriage_date) / 10000) * 100) <= 2)) + floor(((floor(digits(n400_marriage_date) / 10000) + 3) - ((floor(digits(n400_marriage_date) / 100) - floor(digits(n400_marriage_date) / 10000) * 100) <= 2)) / 4) - floor(((floor(digits(n400_marriage_date) / 10000) + 3) - ((floor(digits(n400_marriage_date) / 100) - floor(digits(n400_marriage_date) / 10000) * 100) <= 2)) / 100) + floor(((floor(digits(n400_marriage_date) / 10000) + 3) - ((floor(digits(n400_marriage_date) / 100) - floor(digits(n400_marriage_date) / 10000) * 100) <= 2)) / 400) + floor((153 * ((floor(digits(n400_marriage_date) / 100) - floor(digits(n400_marriage_date) / 10000) * 100) + 12 * ((floor(digits(n400_marriage_date) / 100) - floor(digits(n400_marriage_date) / 10000) * 100) <= 2) - 3) + 2) / 5) + (digits(n400_marriage_date) - floor(digits(n400_marriage_date) / 100) * 100))",
+        "when": "n400_marriage_date"
+      },
+      "holdNext": "To apply as the spouse of a U.S. citizen (Part 1, box B), you must have been married to, and living with, your U.S. citizen spouse for at least 3 years when you file (8 U.S.C. 1430(a); Form N-400 Instructions, \"Early Filing\"). The 90-day early filing window doesn't cover the marriage. From the date you married, 3 years haven't passed yet. You can apply as the spouse once they have, or under the general rule (box A) after 5 years with a Green Card. If the date is wrong, fix it to go on."
+    },
+    {
+      "nameId": "n400_check_spouse_citizen_3_years",
+      "_why": "Box B: the spouse a U.S. citizen during all of the 3 years before filing (8 U.S.C. 1430(a); N-400 Instructions, \"Eligibility Based on Marriage to a U.S. Citizen\", item 3). Holds while today is before the 3rd anniversary of the date the spouse became a citizen.",
+      "formula": {
+        "expr": "n400_elig_b && (365 * (digits(current_date, 5, 4) - (digits(current_date, 1, 2) <= 2)) + floor((digits(current_date, 5, 4) - (digits(current_date, 1, 2) <= 2)) / 4) - floor((digits(current_date, 5, 4) - (digits(current_date, 1, 2) <= 2)) / 100) + floor((digits(current_date, 5, 4) - (digits(current_date, 1, 2) <= 2)) / 400) + floor((153 * (digits(current_date, 1, 2) + 12 * (digits(current_date, 1, 2) <= 2) - 3) + 2) / 5) + digits(current_date, 3, 2)) < (365 * ((floor(digits(n400_spouse_cit_date) / 10000) + 3) - ((floor(digits(n400_spouse_cit_date) / 100) - floor(digits(n400_spouse_cit_date) / 10000) * 100) <= 2)) + floor(((floor(digits(n400_spouse_cit_date) / 10000) + 3) - ((floor(digits(n400_spouse_cit_date) / 100) - floor(digits(n400_spouse_cit_date) / 10000) * 100) <= 2)) / 4) - floor(((floor(digits(n400_spouse_cit_date) / 10000) + 3) - ((floor(digits(n400_spouse_cit_date) / 100) - floor(digits(n400_spouse_cit_date) / 10000) * 100) <= 2)) / 100) + floor(((floor(digits(n400_spouse_cit_date) / 10000) + 3) - ((floor(digits(n400_spouse_cit_date) / 100) - floor(digits(n400_spouse_cit_date) / 10000) * 100) <= 2)) / 400) + floor((153 * ((floor(digits(n400_spouse_cit_date) / 100) - floor(digits(n400_spouse_cit_date) / 10000) * 100) + 12 * ((floor(digits(n400_spouse_cit_date) / 100) - floor(digits(n400_spouse_cit_date) / 10000) * 100) <= 2) - 3) + 2) / 5) + (digits(n400_spouse_cit_date) - floor(digits(n400_spouse_cit_date) / 100) * 100))",
+        "when": "n400_spouse_cit_date"
+      },
+      "holdNext": "To apply as the spouse of a U.S. citizen (Part 1, box B), your spouse must have been a U.S. citizen for the whole 3 years before you file (8 U.S.C. 1430(a); Form N-400 Instructions, \"Eligibility Based on Marriage to a U.S. Citizen\"). From the date your spouse became a citizen, 3 years haven't passed yet. You can apply as the spouse once they have, or under the general rule (box A) after 5 years with a Green Card. If the date is wrong, fix it to go on."
+    },
+    {
+      "nameId": "n400_check_selective_service",
+      "_why": "A man under 26 who answers No to Item 22.b. \"must register before you apply for naturalization\" (N-400 Instructions, Item Numbers 22.a.-22.c.). Today minus the birth date, as YYYYMMDD, is under 260000 until the 26th birthday. Held on the Selective Service question's page (holdWhere: its answer boxes are off the page).",
+      "formula": {
+        "expr": "n400_p9_22b_no && (digits(current_date, 5, 4) * 10000 + digits(current_date, 1, 2) * 100 + digits(current_date, 3, 2)) - digits(n400_dob) < 260000",
+        "when": "n400_p9_22b_no"
+      },
+      "holdNext": "Men under 26 who must register with Selective Service have to register before they apply to naturalize (Form N-400 Instructions, Item Numbers 22.a. to 22.c.). You can register online at www.sss.gov in a few minutes. Then come back, answer Yes, and give your registration date and number. If your answer or your date of birth is wrong, fix it to go on.",
+      "holdWhere": [
+        "n400_p9_22b"
+      ]
+    },
+    {
       "nameId": "i912_family_name",
       "joinWhenTicked": {
         "when": "n400_family_name",
@@ -44093,7 +44175,6 @@
             "n400_uscis_account": "~ccount[end]",
             "n400_sex": "Female",
             "n400_sex_dropdown": "Female",
-            "n400_dob": "2024-06-15",
             "n400_has_other_dob": "Yes",
             "n400_has_other_dob_dropdown": "Yes",
             "n400_other_dobs": "n400_other_dobs Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him tox[end]",
@@ -45759,7 +45840,6 @@
             "i912_othername_2_middle": "~0_othername_2_middle[end]",
             "i912_a_number": "~ber[end]",
             "i912_uscis_account": "~ccount[end]",
-            "i912_dob": "06-15-2024",
             "i912_phone_day": "(555) 555-5555",
             "i912_phone_mobile": "(555) 555-5555",
             "i912_email": "test@example.com",
@@ -46590,7 +46670,7 @@
             "question-container-309"
           ],
           "markers": true,
-          "logic": "56480:n8h1xp"
+          "logic": "56615:1do8b34"
         },
         "minimum": {
           "values": {
@@ -46611,7 +46691,6 @@
             "n400_has_account_dropdown": "No",
             "n400_sex": "Female",
             "n400_sex_dropdown": "Female",
-            "n400_dob": "2024-06-15",
             "n400_has_other_dob": "No",
             "n400_has_other_dob_dropdown": "No",
             "n400_is_lpr": "No",
@@ -46826,7 +46905,6 @@
             "i912_family_name": "n400_family_name",
             "i912_given_name": "n400_given_name",
             "i912_middle_name": "n400_middle_name",
-            "i912_dob": "06-15-2024",
             "i912_phone_day": "(555) 555-5555",
             "i912_phone_mobile": "(555) 555-5555",
             "i912_email": "test@example.com",
@@ -47049,9 +47127,9 @@
             "question-container-309"
           ],
           "markers": true,
-          "logic": "56480:n8h1xp"
+          "logic": "56615:1do8b34"
         },
-        "bakedAt": "2026-12-15T09:47:36.879Z"
+        "bakedAt": "2026-12-15T13:07:09.400Z"
       },
       "section": {
         "maximum": {
@@ -47129,7 +47207,6 @@
             "n400_uscis_account": "~ccount[end]",
             "n400_sex": "Female",
             "n400_sex_dropdown": "Female",
-            "n400_dob": "2024-06-15",
             "n400_has_other_dob": "Yes",
             "n400_has_other_dob_dropdown": "Yes",
             "n400_other_dobs": "n400_other_dobs Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him tox[end]",
@@ -48795,7 +48872,6 @@
             "i912_othername_2_middle": "~0_othername_2_middle[end]",
             "i912_a_number": "~ber[end]",
             "i912_uscis_account": "~ccount[end]",
-            "i912_dob": "06-15-2024",
             "i912_phone_day": "(555) 555-5555",
             "i912_phone_mobile": "(555) 555-5555",
             "i912_email": "test@example.com",
@@ -49627,7 +49703,7 @@
             "question-container-309"
           ],
           "markers": true,
-          "logic": "56475:lkolti"
+          "logic": "56610:l0q82x"
         },
         "minimum": {
           "values": {
@@ -49648,7 +49724,6 @@
             "n400_has_account_dropdown": "No",
             "n400_sex": "Female",
             "n400_sex_dropdown": "Female",
-            "n400_dob": "2024-06-15",
             "n400_has_other_dob": "No",
             "n400_has_other_dob_dropdown": "No",
             "n400_is_lpr": "No",
@@ -49863,7 +49938,6 @@
             "i912_family_name": "n400_family_name",
             "i912_given_name": "n400_given_name",
             "i912_middle_name": "n400_middle_name",
-            "i912_dob": "06-15-2024",
             "i912_phone_day": "(555) 555-5555",
             "i912_phone_mobile": "(555) 555-5555",
             "i912_email": "test@example.com",
@@ -50090,11 +50164,11 @@
             "question-container-309"
           ],
           "markers": true,
-          "logic": "56475:lkolti"
+          "logic": "56610:l0q82x"
         },
-        "bakedAt": "2026-12-15T09:47:57.998Z"
+        "bakedAt": "2026-12-15T13:07:30.572Z"
       }
     },
-    "bakedAt": "2026-12-15T09:47:57.999Z"
+    "bakedAt": "2026-12-15T13:07:30.573Z"
   }
 }

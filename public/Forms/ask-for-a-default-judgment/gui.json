@@ -267,8 +267,8 @@
           "placeholder": ""
         },
         {
-          "questionId": 3,
-          "text": "Is this case brought by a debt buyer on a debt it bought?",
+          "questionId": 129,
+          "text": "What is your lawsuit about?",
           "type": "dropdown",
           "logic": {
             "enabled": true,
@@ -276,6 +276,151 @@
               {
                 "prevQuestion": "2",
                 "prevAnswer": "Any Text"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "A lawsuit for money owed, a broken contract or damage to property",
+                "type": "checkbox",
+                "nodeId": "cvd_case_kind_money",
+                "textboxText": ""
+              },
+              {
+                "trigger": "A personal injury or a death",
+                "type": "checkbox",
+                "nodeId": "cvd_case_kind_injury",
+                "textboxText": ""
+              },
+              {
+                "trigger": "An eviction (unlawful detainer)",
+                "type": "checkbox",
+                "nodeId": "cvd_case_kind_eviction",
+                "textboxText": ""
+              },
+              {
+                "trigger": "A small claims case",
+                "type": "checkbox",
+                "nodeId": "cvd_case_kind_small_claims",
+                "textboxText": ""
+              },
+              {
+                "trigger": "A family case, like a divorce or a parentage case",
+                "type": "checkbox",
+                "nodeId": "cvd_case_kind_family",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "129",
+                "prevAnswer": "A personal injury or a death",
+                "message": "FormStar can't make the request for an injury or death case yet. In those cases, before a default, the defendant must be served a statement of the damages you ask for, and the request lists them as special and general damages (Code of Civil Procedure section 425.11; form CIV-100, item 2b). Your court's self-help center can help you with that."
+              },
+              {
+                "prevQuestion": "129",
+                "prevAnswer": "An eviction (unlawful detainer)",
+                "message": "This interview is for a lawsuit for money, not an eviction. In an eviction (an unlawful detainer), the request for default asks for the home back too, the tenant's time to respond is counted in court days, and a judgment by a judge needs a declaration about the rent and the tenancy (Code of Civil Procedure sections 1167 and 1169; California Courts Self-Help Guide). FormStar doesn't make an eviction default yet. Your court's self-help center can help you ask for one."
+              },
+              {
+                "prevQuestion": "129",
+                "prevAnswer": "A small claims case",
+                "message": "Small claims court has no request for default. The judge can decide your case at your court date, even if the person you sued doesn't come (California Courts Self-Help Guide; the small claims rules start at Code of Civil Procedure section 116.110). So go to your court date and bring your proof. Your county's free small claims advisor can help you get ready."
+              },
+              {
+                "prevQuestion": "129",
+                "prevAnswer": "A family case, like a divorce or a parentage case",
+                "message": "This interview is for a civil lawsuit, not a family case. In a family case, the request to enter a default is a different paper with its own rules (form FL-165; Code of Civil Procedure section 585; Family Code section 2335.5). FormStar's \"Finish your divorce (judgment)\" interview makes it for a divorce or legal separation. For other family cases, your court's family law facilitator or self-help center can help."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "This request is for a lawsuit in the court's civil division. Choose what your complaint asks for."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "A lawsuit for money owed, a broken contract or damage to property",
+            "A personal injury or a death",
+            "An eviction (unlawful detainer)",
+            "A small claims case",
+            "A family case, like a divorce or a parentage case"
+          ],
+          "labels": [],
+          "nameId": "cvd_case_kind",
+          "placeholder": ""
+        },
+        {
+          "questionId": 3,
+          "text": "Is this case brought by a debt buyer on a debt it bought?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "129",
+                "prevAnswer": "A lawsuit for money owed, a broken contract or damage to property"
               }
             ]
           },
@@ -12289,7 +12434,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 11,
-  "questionCounter": 129,
+  "questionCounter": 130,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Ask for a Default Judgment",
@@ -12313,7 +12458,7 @@
       "id": "alertRule0",
       "alertNodeId": "646",
       "mode": "all",
-      "message": "This request must name at least one defendant whose time to respond passed with no response (form CIV-100, items 1c and 1d). You said the defendant responded, was never served, or was dismissed. So there is no defendant to name. If the defendant's time passed with no response, go back and change that answer. If not, your court's self-help center can tell you what you can do next.",
+      "message": "A default is only for a defendant who was served and didn't respond in time (Code of Civil Procedure section 585; form CIV-100, item 1c). You said the defendant responded, was never served, or was dismissed, so there is no one to name. If they filed an answer or another response, the case goes on toward a trial instead, and your court's self-help center can tell you what comes next. If they haven't been served yet, have them served first: their 30 days to respond start then. If the defendant's time did pass with no response, go back and change that answer.",
       "conditions": [
         {
           "questionId": "15",
@@ -12331,7 +12476,7 @@
       "id": "alertRule1",
       "alertNodeId": "649",
       "mode": "all",
-      "message": "This request must name at least one defendant whose time to respond passed with no response (form CIV-100, items 1c and 1d). You said both defendants responded, were never served, or were dismissed. So there is no defendant to name. If either defendant's time passed with no response, go back and change that answer. If not, your court's self-help center can tell you what you can do next.",
+      "message": "A default is only for a defendant who was served and didn't respond in time (Code of Civil Procedure section 585; form CIV-100, item 1c). You said both defendants responded, were never served, or were dismissed, so there is no one to name. If they filed an answer or another response, the case goes on toward a trial instead, and your court's self-help center can tell you what comes next. If they haven't been served yet, have them served first: their 30 days to respond start then. If either defendant's time did pass with no response, go back and change that answer.",
       "conditions": [
         {
           "questionId": "15",
@@ -12354,7 +12499,7 @@
       "id": "alertRule2",
       "alertNodeId": "653",
       "mode": "all",
-      "message": "This request must name at least one defendant whose time to respond passed with no response (form CIV-100, items 1c and 1d). You said all 3 defendants responded, were never served, or were dismissed. So there is no defendant to name. If any defendant's time passed with no response, go back and change that answer. If not, your court's self-help center can tell you what you can do next.",
+      "message": "A default is only for a defendant who was served and didn't respond in time (Code of Civil Procedure section 585; form CIV-100, item 1c). You said all 3 defendants responded, were never served, or were dismissed, so there is no one to name. If they filed an answer or another response, the case goes on toward a trial instead, and your court's self-help center can tell you what comes next. If they haven't been served yet, have them served first: their 30 days to respond start then. If any defendant's time did pass with no response, go back and change that answer.",
       "conditions": [
         {
           "questionId": "15",
@@ -12382,7 +12527,7 @@
       "id": "alertRule3",
       "alertNodeId": "658",
       "mode": "all",
-      "message": "This request must name at least one defendant whose time to respond passed with no response (form CIV-100, items 1c and 1d). You said all 4 defendants you listed responded, were never served, or were dismissed. So there is no defendant to name. If any defendant's time passed with no response, go back and change that answer. If not, your court's self-help center can tell you what you can do next.",
+      "message": "A default is only for a defendant who was served and didn't respond in time (Code of Civil Procedure section 585; form CIV-100, item 1c). You said all 4 defendants you listed responded, were never served, or were dismissed, so there is no one to name. If they filed an answer or another response, the case goes on toward a trial instead, and your court's self-help center can tell you what comes next. If they haven't been served yet, have them served first: their 30 days to respond start then. If any defendant's time did pass with no response, go back and change that answer.",
       "conditions": [
         {
           "questionId": "15",
@@ -12439,6 +12584,190 @@
           "questionId": "128",
           "op": "is",
           "value": "Yes, and a lawyer represents it"
+        }
+      ]
+    },
+    {
+      "id": "alertRule6",
+      "alertNodeId": "706",
+      "mode": "all",
+      "message": "A clerk can't give a judgment against a defendant who is on active duty in the U.S. military. A judge must first appoint a lawyer to protect their rights (Servicemembers Civil Relief Act, 50 U.S.C. section 3931; form CIV-100, item 8). So go back and choose \"A court judgment\" instead, or ask only for the entry of default for now. The court clerk or your court's self-help center can tell you how to ask for that lawyer.",
+      "conditions": [
+        {
+          "questionId": "19",
+          "op": "is",
+          "value": "Yes, they are in the military"
+        },
+        {
+          "questionId": "67",
+          "op": "isNot",
+          "value": "No, only the entry of default"
+        },
+        {
+          "questionId": "70",
+          "op": "isNot",
+          "value": "A court judgment"
+        }
+      ]
+    },
+    {
+      "id": "alertRule7",
+      "alertNodeId": "710",
+      "mode": "all",
+      "message": "A clerk can't give a judgment against a defendant when you couldn't find out if they are in the U.S. military. A judge decides what to do, and may first ask you to post a bond: money held in case they were on active duty (Servicemembers Civil Relief Act, 50 U.S.C. section 3931; form CIV-100, item 8). So go back and choose \"A court judgment\" instead, or ask only for the entry of default for now.",
+      "conditions": [
+        {
+          "questionId": "19",
+          "op": "is",
+          "value": "I could not find out"
+        },
+        {
+          "questionId": "67",
+          "op": "isNot",
+          "value": "No, only the entry of default"
+        },
+        {
+          "questionId": "70",
+          "op": "isNot",
+          "value": "A court judgment"
+        }
+      ]
+    },
+    {
+      "id": "alertRule8",
+      "alertNodeId": "714",
+      "mode": "all",
+      "message": "A clerk can't give a judgment against a defendant who is on active duty in the U.S. military. A judge must first appoint a lawyer to protect their rights (Servicemembers Civil Relief Act, 50 U.S.C. section 3931; form CIV-100, item 8). So go back and choose \"A court judgment\" instead, or ask only for the entry of default for now. The court clerk or your court's self-help center can tell you how to ask for that lawyer.",
+      "conditions": [
+        {
+          "questionId": "31",
+          "op": "is",
+          "value": "Yes, they are in the military"
+        },
+        {
+          "questionId": "67",
+          "op": "isNot",
+          "value": "No, only the entry of default"
+        },
+        {
+          "questionId": "70",
+          "op": "isNot",
+          "value": "A court judgment"
+        }
+      ]
+    },
+    {
+      "id": "alertRule9",
+      "alertNodeId": "718",
+      "mode": "all",
+      "message": "A clerk can't give a judgment against a defendant when you couldn't find out if they are in the U.S. military. A judge decides what to do, and may first ask you to post a bond: money held in case they were on active duty (Servicemembers Civil Relief Act, 50 U.S.C. section 3931; form CIV-100, item 8). So go back and choose \"A court judgment\" instead, or ask only for the entry of default for now.",
+      "conditions": [
+        {
+          "questionId": "31",
+          "op": "is",
+          "value": "I could not find out"
+        },
+        {
+          "questionId": "67",
+          "op": "isNot",
+          "value": "No, only the entry of default"
+        },
+        {
+          "questionId": "70",
+          "op": "isNot",
+          "value": "A court judgment"
+        }
+      ]
+    },
+    {
+      "id": "alertRule10",
+      "alertNodeId": "722",
+      "mode": "all",
+      "message": "A clerk can't give a judgment against a defendant who is on active duty in the U.S. military. A judge must first appoint a lawyer to protect their rights (Servicemembers Civil Relief Act, 50 U.S.C. section 3931; form CIV-100, item 8). So go back and choose \"A court judgment\" instead, or ask only for the entry of default for now. The court clerk or your court's self-help center can tell you how to ask for that lawyer.",
+      "conditions": [
+        {
+          "questionId": "43",
+          "op": "is",
+          "value": "Yes, they are in the military"
+        },
+        {
+          "questionId": "67",
+          "op": "isNot",
+          "value": "No, only the entry of default"
+        },
+        {
+          "questionId": "70",
+          "op": "isNot",
+          "value": "A court judgment"
+        }
+      ]
+    },
+    {
+      "id": "alertRule11",
+      "alertNodeId": "726",
+      "mode": "all",
+      "message": "A clerk can't give a judgment against a defendant when you couldn't find out if they are in the U.S. military. A judge decides what to do, and may first ask you to post a bond: money held in case they were on active duty (Servicemembers Civil Relief Act, 50 U.S.C. section 3931; form CIV-100, item 8). So go back and choose \"A court judgment\" instead, or ask only for the entry of default for now.",
+      "conditions": [
+        {
+          "questionId": "43",
+          "op": "is",
+          "value": "I could not find out"
+        },
+        {
+          "questionId": "67",
+          "op": "isNot",
+          "value": "No, only the entry of default"
+        },
+        {
+          "questionId": "70",
+          "op": "isNot",
+          "value": "A court judgment"
+        }
+      ]
+    },
+    {
+      "id": "alertRule12",
+      "alertNodeId": "730",
+      "mode": "all",
+      "message": "A clerk can't give a judgment against a defendant who is on active duty in the U.S. military. A judge must first appoint a lawyer to protect their rights (Servicemembers Civil Relief Act, 50 U.S.C. section 3931; form CIV-100, item 8). So go back and choose \"A court judgment\" instead, or ask only for the entry of default for now. The court clerk or your court's self-help center can tell you how to ask for that lawyer.",
+      "conditions": [
+        {
+          "questionId": "55",
+          "op": "is",
+          "value": "Yes, they are in the military"
+        },
+        {
+          "questionId": "67",
+          "op": "isNot",
+          "value": "No, only the entry of default"
+        },
+        {
+          "questionId": "70",
+          "op": "isNot",
+          "value": "A court judgment"
+        }
+      ]
+    },
+    {
+      "id": "alertRule13",
+      "alertNodeId": "734",
+      "mode": "all",
+      "message": "A clerk can't give a judgment against a defendant when you couldn't find out if they are in the U.S. military. A judge decides what to do, and may first ask you to post a bond: money held in case they were on active duty (Servicemembers Civil Relief Act, 50 U.S.C. section 3931; form CIV-100, item 8). So go back and choose \"A court judgment\" instead, or ask only for the entry of default for now.",
+      "conditions": [
+        {
+          "questionId": "55",
+          "op": "is",
+          "value": "I could not find out"
+        },
+        {
+          "questionId": "67",
+          "op": "isNot",
+          "value": "No, only the entry of default"
+        },
+        {
+          "questionId": "70",
+          "op": "isNot",
+          "value": "A court judgment"
         }
       ]
     }
@@ -36308,6 +36637,8 @@
             "cvd_court_postcode": "cvd_court_postcode",
             "cvd_court_branch": "cvd_court_branch Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Ave[end]",
             "case_number": "case_number Maria Elena[end]",
+            "cvd_case_kind": "A lawsuit for money owed, a broken contract or damage to property",
+            "cvd_case_kind_dropdown": "A lawsuit for money owed, a broken contract or damage to property",
             "cvd_debt_buyer": "No",
             "cvd_debt_buyer_dropdown": "No",
             "cvd_filed_date": "2024-06-15",
@@ -36814,6 +37145,7 @@
             "cvd_prejudice_with": true,
             "cvd_separate_q_yes": true,
             "cvd_entity_lawyer": true,
+            "cvd_case_kind_money": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -36826,6 +37158,7 @@
           "shown": [
             "question-container-1",
             "question-container-2",
+            "question-container-129",
             "question-container-3",
             "question-container-4",
             "question-container-5",
@@ -36924,7 +37257,7 @@
             "question-container-107"
           ],
           "markers": true,
-          "logic": "25034:1kj3gsa"
+          "logic": "25442:1ckji72"
         },
         "minimum": {
           "values": {
@@ -36936,6 +37269,8 @@
             "cvd_court_postcode": "cvd_court_postcode",
             "cvd_court_branch": "cvd_court_branch",
             "case_number": "case_number",
+            "cvd_case_kind": "A lawsuit for money owed, a broken contract or damage to property",
+            "cvd_case_kind_dropdown": "A lawsuit for money owed, a broken contract or damage to property",
             "cvd_debt_buyer": "No",
             "cvd_debt_buyer_dropdown": "No",
             "cvd_filed_date": "2024-06-15",
@@ -37048,6 +37383,7 @@
             "cvd_credit395_no": true,
             "cvd_judgment_no": true,
             "cvd_entity_no": true,
+            "cvd_case_kind_money": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -37060,6 +37396,7 @@
           "shown": [
             "question-container-1",
             "question-container-2",
+            "question-container-129",
             "question-container-3",
             "question-container-4",
             "question-container-5",
@@ -37081,9 +37418,9 @@
             "question-container-67"
           ],
           "markers": true,
-          "logic": "25034:1kj3gsa"
+          "logic": "25442:1ckji72"
         },
-        "bakedAt": "2026-12-15T09:15:08.152Z"
+        "bakedAt": "2026-12-15T12:51:45.812Z"
       },
       "section": {
         "maximum": {
@@ -37096,6 +37433,8 @@
             "cvd_court_postcode": "cvd_court_postcode",
             "cvd_court_branch": "cvd_court_branch Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Ave[end]",
             "case_number": "case_number Maria Elena[end]",
+            "cvd_case_kind": "A lawsuit for money owed, a broken contract or damage to property",
+            "cvd_case_kind_dropdown": "A lawsuit for money owed, a broken contract or damage to property",
             "cvd_debt_buyer": "No",
             "cvd_debt_buyer_dropdown": "No",
             "cvd_filed_date": "2024-06-15",
@@ -37602,6 +37941,7 @@
             "cvd_prejudice_with": true,
             "cvd_separate_q_yes": true,
             "cvd_entity_lawyer": true,
+            "cvd_case_kind_money": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -37614,6 +37954,7 @@
           "shown": [
             "question-container-1",
             "question-container-2",
+            "question-container-129",
             "question-container-3",
             "question-container-4",
             "question-container-5",
@@ -37712,7 +38053,7 @@
             "question-container-107"
           ],
           "markers": true,
-          "logic": "25026:14syr9e"
+          "logic": "25441:1wte73n"
         },
         "minimum": {
           "values": {
@@ -37724,6 +38065,8 @@
             "cvd_court_postcode": "cvd_court_postcode",
             "cvd_court_branch": "cvd_court_branch",
             "case_number": "case_number",
+            "cvd_case_kind": "A lawsuit for money owed, a broken contract or damage to property",
+            "cvd_case_kind_dropdown": "A lawsuit for money owed, a broken contract or damage to property",
             "cvd_debt_buyer": "No",
             "cvd_debt_buyer_dropdown": "No",
             "cvd_filed_date": "2024-06-15",
@@ -37836,6 +38179,7 @@
             "cvd_credit395_no": true,
             "cvd_judgment_no": true,
             "cvd_entity_no": true,
+            "cvd_case_kind_money": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -37848,6 +38192,7 @@
           "shown": [
             "question-container-1",
             "question-container-2",
+            "question-container-129",
             "question-container-3",
             "question-container-4",
             "question-container-5",
@@ -37869,11 +38214,11 @@
             "question-container-67"
           ],
           "markers": true,
-          "logic": "25026:14syr9e"
+          "logic": "25441:1wte73n"
         },
-        "bakedAt": "2026-12-15T09:15:23.629Z"
+        "bakedAt": "2026-12-15T12:52:00.257Z"
       }
     },
-    "bakedAt": "2026-12-15T09:15:23.630Z"
+    "bakedAt": "2026-12-15T12:52:00.257Z"
   }
 }
