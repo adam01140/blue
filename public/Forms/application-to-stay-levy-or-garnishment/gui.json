@@ -5,12 +5,157 @@
       "sectionName": "Your Case",
       "questions": [
         {
+          "questionId": 33,
+          "text": "Which of these is true for you?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "A judgment says I owe money, and a levy or garnishment has started",
+                "type": "checkbox",
+                "nodeId": "wg017_situation_started",
+                "textboxText": ""
+              },
+              {
+                "trigger": "A judgment says I owe money, but no levy or garnishment has started",
+                "type": "checkbox",
+                "nodeId": "wg017_situation_not_started",
+                "textboxText": ""
+              },
+              {
+                "trigger": "I've been sued, but there's no judgment yet",
+                "type": "checkbox",
+                "nodeId": "wg017_situation_no_judgment",
+                "textboxText": ""
+              },
+              {
+                "trigger": "I won the judgment and I'm collecting it",
+                "type": "checkbox",
+                "nodeId": "wg017_situation_creditor",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Someone else owes the judgment, but my money or property was taken",
+                "type": "checkbox",
+                "nodeId": "wg017_situation_not_debtor",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "33",
+                "prevAnswer": "A judgment says I owe money, but no levy or garnishment has started",
+                "message": "There's nothing to pause yet. This request pauses a levy or wage garnishment that has already started. It names the papers you got about it (form WG-017, item 2; Code of Civil Procedure sections 684.130, 703.570 and 706.105). If you later get a Notice of Levy or an Earnings Withholding Order for a personal debt, come back then. Your court's self-help center can tell you your choices now, like asking the creditor to agree to payments."
+              },
+              {
+                "prevQuestion": "33",
+                "prevAnswer": "I've been sued, but there's no judgment yet",
+                "message": "There's nothing to pause yet. This request pauses the collection of a judgment, the court's decision that you owe money (form WG-017, items 2 and 3; Code of Civil Procedure section 684.130). With no judgment, there's no levy or garnishment to pause. If you've been sued, respond by the deadline on the papers you were served, or the court can decide against you without hearing your side. FormStar's \"Answer a debt or contract lawsuit\" can help you respond. Your court's self-help center can help too."
+              },
+              {
+                "prevQuestion": "33",
+                "prevAnswer": "I won the judgment and I'm collecting it",
+                "message": "Only the person who owes the judgment, the judgment debtor, can ask the court for this pause (form WG-017, item 1; Code of Civil Procedure section 684.130). A creditor doesn't file it. If you want your own levy or garnishment to stop for a while, for example because the debtor agreed to pay you, ask the levying officer how to release it. If a debtor's pause was granted because your address check was missing, it ends once your Declaration of Address Verification is filed with the court (form WG-018, item 2b). Your court's self-help center can help."
+              },
+              {
+                "prevQuestion": "33",
+                "prevAnswer": "Someone else owes the judgment, but my money or property was taken",
+                "message": "Only the person who owes the judgment, the judgment debtor, can ask for this pause (form WG-017, item 1). If money or property that belongs to you was taken, you can make a third-party claim to the levying officer (Code of Civil Procedure section 720.110; form EJ-150, page 2). The levying officer can then release it. FormStar doesn't prepare it. The levying officer or your court's self-help center can tell you how. If you're married to the person who owes the judgment, FormStar's \"Claim of exemption\" may fit instead."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "A levy or wage garnishment has started once you get papers about it. A Notice of Levy takes money in a bank account or other property. An Earnings Withholding Order takes part of your pay."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "A judgment says I owe money, and a levy or garnishment has started",
+            "A judgment says I owe money, but no levy or garnishment has started",
+            "I've been sued, but there's no judgment yet",
+            "I won the judgment and I'm collecting it",
+            "Someone else owes the judgment, but my money or property was taken"
+          ],
+          "labels": [],
+          "nameId": "wg017_situation",
+          "placeholder": ""
+        },
+        {
           "questionId": 1,
           "text": "Which court is the case in?",
           "type": "multipleTextboxes",
           "logic": {
-            "enabled": false,
-            "conditions": []
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "33",
+                "prevAnswer": "A judgment says I owe money, and a levy or garnishment has started"
+              }
+            ]
           },
           "jump": {
             "enabled": false,
@@ -180,8 +325,13 @@
           "text": "What is the court case number?",
           "type": "text",
           "logic": {
-            "enabled": false,
-            "conditions": []
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "33",
+                "prevAnswer": "A judgment says I owe money, and a levy or garnishment has started"
+              }
+            ]
           },
           "jump": {
             "enabled": false,
@@ -2078,6 +2228,12 @@
                 "type": "checkbox",
                 "nodeId": "wg017_debt_personal",
                 "textboxText": ""
+              },
+              {
+                "trigger": "The judgment is for child support or spousal support",
+                "type": "checkbox",
+                "nodeId": "wg017_debt_support",
+                "textboxText": ""
               }
             ]
           },
@@ -2093,7 +2249,12 @@
               {
                 "prevQuestion": "17",
                 "prevAnswer": "The judgment is for a different kind of debt",
-                "message": "This request to pause a levy or garnishment is only for a judgment for personal debt (Code of Civil Procedure sections 703.570 and 706.105; see also section 684.130). Personal debt doesn't include rent owed, or debts from wrongful or fraudulent acts (Code of Civil Procedure section 683.110). It also doesn't include judgments for unpaid wages, damages or penalties owed to an employee. If your judgment is for a personal debt, go back and change your answer. Your court's self-help center can tell you what else you can do."
+                "message": "This pause is only for a judgment for a personal debt (form WG-017, item 3; Code of Civil Procedure sections 684.130, 703.570 and 706.105). A personal debt is money owed from buying things, insurance or services, or from borrowing money, mainly for yourself, your family or your home (section 683.110). It doesn't include rent owed, a business debt, debts from wrongful or fraudulent acts, or unpaid wages, damages or penalties owed to a worker. If your judgment is for a personal debt, go back and change your answer. If it isn't, you can still claim that money taken is protected by law: FormStar's \"Claim of exemption\" can help. Your court's self-help center can tell you what else you can do."
+              },
+              {
+                "prevQuestion": "17",
+                "prevAnswer": "The judgment is for child support or spousal support",
+                "message": "This pause isn't for support. It's only for a judgment for a personal debt (form WG-017, item 3; Code of Civil Procedure section 683.110). That's money owed from buying things, insurance or services, or from borrowing money, for yourself, your family or your home. Court-ordered child or spousal support isn't that kind of debt. You can ask the family court that ordered the support to change it. FormStar's \"Request for Order: custody, visitation or support\" can start that request. Your court's family law facilitator or self-help center can help, for free."
               }
             ]
           },
@@ -2109,7 +2270,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "Item 3 states it. The form says personal debt is money owed for money, property, insurance or services used mainly for personal, family or household purposes. It does not include rent owed, debts from wrongful or fraudulent acts, or judgments for unpaid wages, damages or penalties owed to an employee."
+            "text": "It is item 3 on the form. A personal debt is money owed from buying things, insurance or services, or from borrowing money, mainly for yourself, your family or your home. Examples are a credit card, a car loan or a medical bill. It doesn't include rent owed, a business debt, or child or spousal support. It also doesn't include debts from wrongful or fraudulent acts, or unpaid wages, damages or penalties owed to a worker."
           },
           "infoBox": {
             "enabled": false,
@@ -2145,7 +2306,8 @@
           },
           "options": [
             "The judgment is for a different kind of debt",
-            "The judgment is for a personal debt"
+            "The judgment is for a personal debt",
+            "The judgment is for child support or spousal support"
           ],
           "labels": [],
           "nameId": "wg017_debt",
@@ -2644,7 +2806,7 @@
               {
                 "prevQuestion": "22",
                 "prevAnswer": "The hearing is 30 days or fewer after the filing date",
-                "message": "A pause until after the hearing is only for a hearing set more than 30 days after the notice was filed (Code of Civil Procedure sections 703.570(a) and 706.105(e)). The notice is the Notice of Hearing on Claim of Exemption (form WG-010/EJ-175). The form's other choice is a pause until the judgment creditor files a Declaration of Address Verification. If that fits, go back and choose it."
+                "message": "A pause until after the hearing is only for a hearing set more than 30 days after the notice was filed (Code of Civil Procedure sections 703.570(a) and 706.105(e)). The notice is the Notice of Hearing on Claim of Exemption. If the creditor didn't check your address and file the declaration that says so, go back and choose a pause until they do. If not, go to your hearing: the judge decides your claim there. Your court's self-help center can help."
               }
             ]
           },
@@ -2724,7 +2886,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 5,
-  "questionCounter": 33,
+  "questionCounter": 34,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Application to Stay Levy or Garnishment",
@@ -3026,6 +3188,105 @@
           "wg017_debtor_name"
         ]
       }
+    },
+    {
+      "nameId": "wg017_today_ymd",
+      "_why": "Scenario rollout, December 15, 2026. WG-017 item 4b asks for a stay until after the claim of exemption hearing, only when that hearing is set more than 30 days after the Notice of Hearing on Claim of Exemption (WG-010/EJ-175) was filed (Code Civ. Proc. 703.570(a), 706.105(e); WG-010's notice to the judgment debtor: \"you can ask the court to stay the levy or garnishment until the hearing occurs\"; WG-018 item 2b(2): stayed until the conclusion of the hearing). Today as one number, YYYYMMDD (current_date is MM-DD-YYYY).",
+      "formula": {
+        "expr": "digits(current_date, 5, 4) * 10000 + digits(current_date, 1, 2) * 100 + digits(current_date, 3, 2)",
+        "decimals": 0,
+        "plain": true
+      }
+    },
+    {
+      "nameId": "wg017_hearing_ymd",
+      "_why": "Scenario rollout, December 15, 2026. WG-017 item 4b asks for a stay until after the claim of exemption hearing, only when that hearing is set more than 30 days after the Notice of Hearing on Claim of Exemption (WG-010/EJ-175) was filed (Code Civ. Proc. 703.570(a), 706.105(e); WG-010's notice to the judgment debtor: \"you can ask the court to stay the levy or garnishment until the hearing occurs\"; WG-018 item 2b(2): stayed until the conclusion of the hearing). The hearing date as one number, YYYYMMDD.",
+      "formula": {
+        "expr": "digits(wg017_hearing_date)",
+        "when": "wg017_hearing_date",
+        "decimals": 0,
+        "plain": true
+      }
+    },
+    {
+      "nameId": "wg017_hearing_yy",
+      "_why": "Scenario rollout, December 15, 2026. WG-017 item 4b asks for a stay until after the claim of exemption hearing, only when that hearing is set more than 30 days after the Notice of Hearing on Claim of Exemption (WG-010/EJ-175) was filed (Code Civ. Proc. 703.570(a), 706.105(e); WG-010's notice to the judgment debtor: \"you can ask the court to stay the levy or garnishment until the hearing occurs\"; WG-018 item 2b(2): stayed until the conclusion of the hearing). Its year, counted from March so a leap day falls at the end (the days-from-civil count).",
+      "formula": {
+        "expr": "floor(wg017_hearing_ymd / 10000) - if((floor(wg017_hearing_ymd / 100) - 100 * floor(wg017_hearing_ymd / 10000)) <= 2, 1, 0)",
+        "when": "wg017_hearing_date",
+        "decimals": 0,
+        "plain": true
+      }
+    },
+    {
+      "nameId": "wg017_hearing_day",
+      "_why": "Scenario rollout, December 15, 2026. WG-017 item 4b asks for a stay until after the claim of exemption hearing, only when that hearing is set more than 30 days after the Notice of Hearing on Claim of Exemption (WG-010/EJ-175) was filed (Code Civ. Proc. 703.570(a), 706.105(e); WG-010's notice to the judgment debtor: \"you can ask the court to stay the levy or garnishment until the hearing occurs\"; WG-018 item 2b(2): stayed until the conclusion of the hearing). The hearing date as a count of days, so two dates subtract to the days between them.",
+      "formula": {
+        "expr": "365 * wg017_hearing_yy + floor(wg017_hearing_yy / 4) - floor(wg017_hearing_yy / 100) + floor(wg017_hearing_yy / 400) + floor((153 * ((floor(wg017_hearing_ymd / 100) - 100 * floor(wg017_hearing_ymd / 10000)) + if((floor(wg017_hearing_ymd / 100) - 100 * floor(wg017_hearing_ymd / 10000)) <= 2, 9, -3)) + 2) / 5) + wg017_hearing_ymd - 100 * floor(wg017_hearing_ymd / 100)",
+        "when": "wg017_hearing_date",
+        "decimals": 0,
+        "plain": true
+      }
+    },
+    {
+      "nameId": "wg017_filed_ymd",
+      "_why": "Scenario rollout, December 15, 2026. WG-017 item 4b asks for a stay until after the claim of exemption hearing, only when that hearing is set more than 30 days after the Notice of Hearing on Claim of Exemption (WG-010/EJ-175) was filed (Code Civ. Proc. 703.570(a), 706.105(e); WG-010's notice to the judgment debtor: \"you can ask the court to stay the levy or garnishment until the hearing occurs\"; WG-018 item 2b(2): stayed until the conclusion of the hearing). The date the Notice of Hearing was filed as one number, YYYYMMDD.",
+      "formula": {
+        "expr": "digits(wg017_notice_filed_date)",
+        "when": "wg017_notice_filed_date",
+        "decimals": 0,
+        "plain": true
+      }
+    },
+    {
+      "nameId": "wg017_filed_yy",
+      "_why": "Scenario rollout, December 15, 2026. WG-017 item 4b asks for a stay until after the claim of exemption hearing, only when that hearing is set more than 30 days after the Notice of Hearing on Claim of Exemption (WG-010/EJ-175) was filed (Code Civ. Proc. 703.570(a), 706.105(e); WG-010's notice to the judgment debtor: \"you can ask the court to stay the levy or garnishment until the hearing occurs\"; WG-018 item 2b(2): stayed until the conclusion of the hearing). Its year, counted from March.",
+      "formula": {
+        "expr": "floor(wg017_filed_ymd / 10000) - if((floor(wg017_filed_ymd / 100) - 100 * floor(wg017_filed_ymd / 10000)) <= 2, 1, 0)",
+        "when": "wg017_notice_filed_date",
+        "decimals": 0,
+        "plain": true
+      }
+    },
+    {
+      "nameId": "wg017_filed_day",
+      "_why": "Scenario rollout, December 15, 2026. WG-017 item 4b asks for a stay until after the claim of exemption hearing, only when that hearing is set more than 30 days after the Notice of Hearing on Claim of Exemption (WG-010/EJ-175) was filed (Code Civ. Proc. 703.570(a), 706.105(e); WG-010's notice to the judgment debtor: \"you can ask the court to stay the levy or garnishment until the hearing occurs\"; WG-018 item 2b(2): stayed until the conclusion of the hearing). The filing date as a count of days.",
+      "formula": {
+        "expr": "365 * wg017_filed_yy + floor(wg017_filed_yy / 4) - floor(wg017_filed_yy / 100) + floor(wg017_filed_yy / 400) + floor((153 * ((floor(wg017_filed_ymd / 100) - 100 * floor(wg017_filed_ymd / 10000)) + if((floor(wg017_filed_ymd / 100) - 100 * floor(wg017_filed_ymd / 10000)) <= 2, 9, -3)) + 2) / 5) + wg017_filed_ymd - 100 * floor(wg017_filed_ymd / 100)",
+        "when": "wg017_notice_filed_date",
+        "decimals": 0,
+        "plain": true
+      }
+    },
+    {
+      "nameId": "wg017_hearing_passed_check",
+      "_why": "Scenario rollout, December 15, 2026. WG-017 item 4b asks for a stay until after the claim of exemption hearing, only when that hearing is set more than 30 days after the Notice of Hearing on Claim of Exemption (WG-010/EJ-175) was filed (Code Civ. Proc. 703.570(a), 706.105(e); WG-010's notice to the judgment debtor: \"you can ask the court to stay the levy or garnishment until the hearing occurs\"; WG-018 item 2b(2): stayed until the conclusion of the hearing). A hearing date before today leaves nothing for the stay to pause: Next is held on the hearing date's page, with why and what to do. fillDate puts a filled path's hearing 45 days ahead, so the fill buttons and recorded paths pass on any day.",
+      "formula": {
+        "expr": "wg017_hearing_ymd < wg017_today_ymd",
+        "when": "wg017_hearing_date"
+      },
+      "holdWhere": [
+        "wg017_hearing_date"
+      ],
+      "fillDate": {
+        "days": 45
+      },
+      "holdNext": "The hearing date you gave has already passed. This pause lasts only until your claim of exemption hearing ends (Code of Civil Procedure sections 703.570 and 706.105; form WG-018, item 2b). After the hearing, there is nothing left for it to pause. The judge's decision at the hearing says what happens to your pay or money. If the hearing was moved to a later day, give the new date. If you missed the hearing, call the court clerk right away and ask what you can do. Your court's self-help center can help too. If the date is wrong, fix it to go on."
+    },
+    {
+      "nameId": "wg017_hearing_gap_check",
+      "_why": "Scenario rollout, December 15, 2026. WG-017 item 4b asks for a stay until after the claim of exemption hearing, only when that hearing is set more than 30 days after the Notice of Hearing on Claim of Exemption (WG-010/EJ-175) was filed (Code Civ. Proc. 703.570(a), 706.105(e); WG-010's notice to the judgment debtor: \"you can ask the court to stay the levy or garnishment until the hearing occurs\"; WG-018 item 2b(2): stayed until the conclusion of the hearing). The page works the days out from the two dates the filer gives, so item 4b never swears to a gap the dates do not show: 30 days or fewer from filing to hearing holds Next on the hearing date's page, with why and what to do. Same fillDate as the passed check (the filed date keeps the fixed sample, far in the past).",
+      "formula": {
+        "expr": "wg017_hearing_day - wg017_filed_day <= 30",
+        "when": "wg017_hearing_date"
+      },
+      "holdWhere": [
+        "wg017_hearing_date"
+      ],
+      "fillDate": {
+        "days": 45
+      },
+      "holdNext": "The two dates you gave put the hearing 30 days or fewer after the Notice of Hearing on Claim of Exemption was filed. A pause until after the hearing is only for a hearing set more than 30 days after that notice was filed (Code of Civil Procedure sections 703.570 and 706.105). If a date is wrong, fix it to go on. If the creditor didn't check your address and file the declaration that says so, choose a pause until they do instead. Otherwise, go to your hearing: the judge decides your claim there. Your court's self-help center can help."
     },
     {
       "nameId": "wg017_caption_street",
@@ -3414,6 +3675,8 @@
       "question": {
         "maximum": {
           "values": {
+            "wg017_situation": "A judgment says I owe money, and a levy or garnishment has started",
+            "wg017_situation_dropdown": "A judgment says I owe money, and a levy or garnishment has started",
             "wg017_court_address": "wg017_court_street Maria Elena Rodriguez-Vasquez 1847 North W[end], wg017_court_city Maria Elen[end], 90210",
             "wg017_court_county_name": "wg017_court_county_name Maria Elenax[end]",
             "wg017_court_branch": "wg017_court_branch Maria Elena Rodriguez-Vasquez 1847 North W[end]",
@@ -3466,7 +3729,6 @@
             "wg017_ask": "Until after the hearing on your claim of exemption",
             "wg017_ask_dropdown": "Until after the hearing on your claim of exemption",
             "wg017_notice_filed_date": "2024-06-15",
-            "wg017_hearing_date": "2024-06-15",
             "wg017_gap": "The hearing is more than 30 days after the filing date",
             "wg017_gap_dropdown": "The hearing is more than 30 days after the filing date",
             "application_to_stay_levy_or_garnishment_default_checkbox": true,
@@ -3485,6 +3747,10 @@
             "wg017_officer_cityline": "wg017_officer_city, WY 90210",
             "wg017_levying_officer": "wg017_officer_name\nwg017_officer_street\nwg017_officer_city, WY 90210",
             "wg017_signature_name": "wg017_lawyer_name",
+            "wg017_today_ymd": "20261215",
+            "wg017_filed_ymd": "20240615",
+            "wg017_filed_yy": "2024",
+            "wg017_filed_day": "739358",
             "wg017_levy_line": "Notice of Levy (form EJ-150) issued on 06-15-2024 to wg017_levy_holder",
             "wg017_ewo_line": "Earnings Withholding Order (form WG-002) issued on 06-15-2024 to wg017_ewo_employer",
             "wg017_levy_part": "Notice of Levy (form EJ-150) issued on 06-15-2024 to wg017_levy_holder",
@@ -3505,6 +3771,7 @@
             "wg017_debt_personal": true,
             "wg017_ask_hearing": true,
             "wg017_gap_long": true,
+            "wg017_situation_started": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -3515,6 +3782,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-33",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -3536,10 +3804,12 @@
             "question-container-22"
           ],
           "markers": true,
-          "logic": "4364:1bort03"
+          "logic": "5016:u8slkm"
         },
         "minimum": {
           "values": {
+            "wg017_situation": "A judgment says I owe money, and a levy or garnishment has started",
+            "wg017_situation_dropdown": "A judgment says I owe money, and a levy or garnishment has started",
             "wg017_court_address": "wg017_court_street, wg017_court_city, 90210",
             "wg017_court_county_name": "wg017_court_county_name",
             "wg017_court_branch": "wg017_court_branch",
@@ -3580,7 +3850,6 @@
             "wg017_ask": "Until after the hearing on your claim of exemption",
             "wg017_ask_dropdown": "Until after the hearing on your claim of exemption",
             "wg017_notice_filed_date": "2024-06-15",
-            "wg017_hearing_date": "2024-06-15",
             "wg017_gap": "The hearing is more than 30 days after the filing date",
             "wg017_gap_dropdown": "The hearing is more than 30 days after the filing date",
             "__projectId": "p_wg017_stay_levy_or_garnishment",
@@ -3597,6 +3866,10 @@
             "wg017_officer_cityline": "wg017_officer_city, IL 90210",
             "wg017_levying_officer": "wg017_officer_name\nwg017_officer_street\nwg017_officer_city, IL 90210",
             "wg017_signature_name": "wg017_debtor_name",
+            "wg017_today_ymd": "20261215",
+            "wg017_filed_ymd": "20240615",
+            "wg017_filed_yy": "2024",
+            "wg017_filed_day": "739358",
             "wg017_more_part": "the other papers listed in Attachment 2 to the application",
             "wg018_stay_described": "the other papers listed in Attachment 2 to the application",
             "user_county": "Los Angeles County",
@@ -3608,6 +3881,7 @@
             "wg017_debt_personal": true,
             "wg017_ask_hearing": true,
             "wg017_gap_long": true,
+            "wg017_situation_started": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -3618,6 +3892,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-33",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -3637,13 +3912,15 @@
             "question-container-22"
           ],
           "markers": true,
-          "logic": "4364:1bort03"
+          "logic": "5016:u8slkm"
         },
-        "bakedAt": "2026-12-11T04:05:53.478Z"
+        "bakedAt": "2026-12-15T18:15:39.057Z"
       },
       "section": {
         "maximum": {
           "values": {
+            "wg017_situation": "A judgment says I owe money, and a levy or garnishment has started",
+            "wg017_situation_dropdown": "A judgment says I owe money, and a levy or garnishment has started",
             "wg017_court_address": "wg017_court_street Maria Elena Rodriguez-Vasquez 1847 North W[end], wg017_court_city Maria Elen[end], 90210",
             "wg017_court_county_name": "wg017_court_county_name Maria Elenax[end]",
             "wg017_court_branch": "wg017_court_branch Maria Elena Rodriguez-Vasquez 1847 North W[end]",
@@ -3696,7 +3973,6 @@
             "wg017_ask": "Until after the hearing on your claim of exemption",
             "wg017_ask_dropdown": "Until after the hearing on your claim of exemption",
             "wg017_notice_filed_date": "2024-06-15",
-            "wg017_hearing_date": "2024-06-15",
             "wg017_gap": "The hearing is more than 30 days after the filing date",
             "wg017_gap_dropdown": "The hearing is more than 30 days after the filing date",
             "application_to_stay_levy_or_garnishment_default_checkbox": true,
@@ -3715,6 +3991,10 @@
             "wg017_officer_cityline": "wg017_officer_city, WY 90210",
             "wg017_levying_officer": "wg017_officer_name\nwg017_officer_street\nwg017_officer_city, WY 90210",
             "wg017_signature_name": "wg017_lawyer_name",
+            "wg017_today_ymd": "20261215",
+            "wg017_filed_ymd": "20240615",
+            "wg017_filed_yy": "2024",
+            "wg017_filed_day": "739358",
             "wg017_levy_line": "Notice of Levy (form EJ-150) issued on 06-15-2024 to wg017_levy_holder",
             "wg017_ewo_line": "Earnings Withholding Order (form WG-002) issued on 06-15-2024 to wg017_ewo_employer",
             "wg017_levy_part": "Notice of Levy (form EJ-150) issued on 06-15-2024 to wg017_levy_holder",
@@ -3735,6 +4015,7 @@
             "wg017_debt_personal": true,
             "wg017_ask_hearing": true,
             "wg017_gap_long": true,
+            "wg017_situation_started": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -3745,6 +4026,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-33",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -3766,10 +4048,12 @@
             "question-container-22"
           ],
           "markers": true,
-          "logic": "4359:m6hx3w"
+          "logic": "5016:u8slkm"
         },
         "minimum": {
           "values": {
+            "wg017_situation": "A judgment says I owe money, and a levy or garnishment has started",
+            "wg017_situation_dropdown": "A judgment says I owe money, and a levy or garnishment has started",
             "wg017_court_address": "wg017_court_street, wg017_court_city, 90210",
             "wg017_court_county_name": "wg017_court_county_name",
             "wg017_court_branch": "wg017_court_branch",
@@ -3810,7 +4094,6 @@
             "wg017_ask": "Until after the hearing on your claim of exemption",
             "wg017_ask_dropdown": "Until after the hearing on your claim of exemption",
             "wg017_notice_filed_date": "2024-06-15",
-            "wg017_hearing_date": "2024-06-15",
             "wg017_gap": "The hearing is more than 30 days after the filing date",
             "wg017_gap_dropdown": "The hearing is more than 30 days after the filing date",
             "__projectId": "p_wg017_stay_levy_or_garnishment",
@@ -3827,6 +4110,10 @@
             "wg017_officer_cityline": "wg017_officer_city, IL 90210",
             "wg017_levying_officer": "wg017_officer_name\nwg017_officer_street\nwg017_officer_city, IL 90210",
             "wg017_signature_name": "wg017_debtor_name",
+            "wg017_today_ymd": "20261215",
+            "wg017_filed_ymd": "20240615",
+            "wg017_filed_yy": "2024",
+            "wg017_filed_day": "739358",
             "wg017_more_part": "the other papers listed in Attachment 2 to the application",
             "wg018_stay_described": "the other papers listed in Attachment 2 to the application",
             "user_county": "Los Angeles County",
@@ -3838,6 +4125,7 @@
             "wg017_debt_personal": true,
             "wg017_ask_hearing": true,
             "wg017_gap_long": true,
+            "wg017_situation_started": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -3848,6 +4136,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-33",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -3867,11 +4156,11 @@
             "question-container-22"
           ],
           "markers": true,
-          "logic": "4359:m6hx3w"
+          "logic": "5016:u8slkm"
         },
-        "bakedAt": "2026-12-11T04:06:07.645Z"
+        "bakedAt": "2026-12-15T18:15:39.057Z"
       }
     },
-    "bakedAt": "2026-12-11T04:06:07.645Z"
+    "bakedAt": "2026-12-15T18:15:39.058Z"
   }
 }

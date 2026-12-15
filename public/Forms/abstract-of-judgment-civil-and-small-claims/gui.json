@@ -1211,9 +1211,9 @@
           "placeholder": ""
         },
         {
-          "questionId": 6,
-          "text": "What is your full name?",
-          "type": "text",
+          "questionId": 32,
+          "text": "Has the judgment debtor filed for bankruptcy?",
+          "type": "dropdown",
           "logic": {
             "enabled": true,
             "conditions": [
@@ -1224,6 +1224,234 @@
               {
                 "prevQuestion": "30",
                 "prevAnswer": "Another kind of judgment that orders someone to pay me money (not support)"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "No",
+                "type": "checkbox",
+                "nodeId": "abstract_bankruptcy_no",
+                "textboxText": ""
+              },
+              {
+                "trigger": "I don't know",
+                "type": "checkbox",
+                "nodeId": "abstract_bankruptcy_unknown",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Yes",
+                "type": "checkbox",
+                "nodeId": "abstract_bankruptcy_yes",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "32",
+                "prevAnswer": "Yes",
+                "message": "A person or business that files for bankruptcy is protected by the automatic stay (11 U.S.C. section 362). While it lasts, no one may take steps to collect from them, and recording an abstract to put a lien on their property is one of those steps. A discharge at the end of the case can wipe out the debt for good. Ask the bankruptcy court that has the case, or a lawyer, whether you may go on. If only one of several debtors filed, ask whether you can go on against the others."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Bankruptcy is a case in federal court that can stop collection and wipe out debts. Answer Yes if any judgment debtor's bankruptcy case is still open, or ended with the debts wiped out (a discharge)."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "No",
+            "I don't know",
+            "Yes"
+          ],
+          "labels": [],
+          "nameId": "abstract_bankruptcy",
+          "placeholder": ""
+        },
+        {
+          "questionId": 33,
+          "text": "On what date did the court mail or hand you the notice of the judgment?",
+          "type": "date",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "32",
+                "prevAnswer": "No"
+              },
+              {
+                "prevQuestion": "32",
+                "prevAnswer": "I don't know"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "It's on the Notice of Entry of Judgment (form SC-130 or SC-200): the date on the clerk's certificate of mailing, or the day you were handed it in court. If you no longer have the notice, give the date the judgment was entered."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "abstract_notice_date",
+          "placeholder": "",
+          "askedOnlyWhen": {
+            "filled": "abstract_kind_small_claims",
+            "why": "Follow-up, December 15, 2026: the 30 days in which a small claims judgment can't be collected run from the day the notice of entry was mailed or handed out (Code Civ. Proc. secs. 116.750, 116.810; SC-130 item 12; SC-200-INFO). Other civil money judgments can be enforced once entered (sec. 683.010), so only a small claims judgment asks it."
+          }
+        },
+        {
+          "questionId": 6,
+          "text": "What is your full name?",
+          "type": "text",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "33",
+                "prevAnswer": "Any Text"
+              },
+              {
+                "prevQuestion": "32",
+                "prevAnswer": "No"
+              },
+              {
+                "prevQuestion": "32",
+                "prevAnswer": "I don't know"
               }
             ]
           },
@@ -2156,8 +2384,8 @@
             "text": ""
           },
           "subtitle": {
-            "enabled": false,
-            "text": ""
+            "enabled": true,
+            "text": "Leave the phone number blank if you have no phone, for example while you're in jail or prison. The court can write to you at your mailing address."
           },
           "infoBox": {
             "enabled": false,
@@ -2208,7 +2436,8 @@
               "label": "Phone",
               "nodeId": "abstract_filer_phone",
               "order": 1,
-              "prefill": ""
+              "prefill": "",
+              "required": "optional"
             },
             {
               "type": "email",
@@ -2334,7 +2563,20 @@
             "itemTitle": "Information on Additional Judgment Debtors",
             "marks": "abstract_debtors_attachment",
             "most": 12,
-            "numbering": "number"
+            "numbering": "number",
+            "fields": [
+              "{n}_name",
+              "{n}_address",
+              {
+                "field": "abstract_debtor_{n}_dl_print",
+                "label": "Driver's license no. [last 4 digits] and state"
+              },
+              {
+                "field": "abstract_debtor_{n}_ssn_print",
+                "label": "Social security no. [last 4 digits]"
+              },
+              "{n}_served_at"
+            ]
           },
           "allFieldsInOrder": [
             {
@@ -2377,7 +2619,7 @@
             },
             {
               "type": "label",
-              "label": "Claim served at or mailed to",
+              "label": "Address where the claim or summons was served or mailed",
               "nodeId": "abstract_debtor_{n}_served_at",
               "order": 6,
               "prefill": ""
@@ -4126,7 +4368,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 4,
-  "questionCounter": 32,
+  "questionCounter": 34,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Abstract of Judgment (Civil and Small Claims)",
@@ -4764,28 +5006,6 @@
       }
     },
     {
-      "nameId": "abstract_creditor_2_box",
-      "_why": "Item 13: another judgment creditor's name and address.",
-      "joinFields": {
-        "separator": ", ",
-        "fields": [
-          "abstract_creditor_1_name",
-          "abstract_creditor_1_address"
-        ]
-      }
-    },
-    {
-      "nameId": "abstract_creditor_3_box",
-      "_why": "Item 14: another judgment creditor's name and address.",
-      "joinFields": {
-        "separator": ", ",
-        "fields": [
-          "abstract_creditor_2_name",
-          "abstract_creditor_2_address"
-        ]
-      }
-    },
-    {
       "nameId": "abstract_more_creditors_page2",
       "_why": "Item 4: ticked when another judgment creditor is listed on page 2.",
       "tickWhen": {
@@ -4813,6 +5033,415 @@
       "tickWhen": {
         "all": [
           "abstract_amended_yes"
+        ]
+      }
+    },
+    {
+      "nameId": "abstract_judgment_ymd",
+      "_why": "Scenario rollout, December 15, 2026: a small claims judgment can't be collected until the other side's 30 days to appeal or ask to cancel it are over, counted from the day the court mailed or handed out the Notice of Entry of Judgment (Code Civ. Proc. sec. 116.810; SC-130 item 12; SC-200-INFO), so the clerk issues no abstract before then. The interview asks no mailing date (EJ-001 asks none, and FormStar's flowchart tools draw no new date question); the notice is mailed or handed out no earlier than the judgment is entered, so a small claims judgment entered less than 30 days ago is always too soon. The judgment date of item 8a is the date the page compares with today. The judgment date as one number, YYYYMMDD.",
+      "formula": {
+        "expr": "digits(abstract_judgment_date)",
+        "when": "abstract_judgment_date"
+      }
+    },
+    {
+      "nameId": "abstract_judgment_yy",
+      "_why": "Scenario rollout, December 15, 2026: a small claims judgment can't be collected until the other side's 30 days to appeal or ask to cancel it are over, counted from the day the court mailed or handed out the Notice of Entry of Judgment (Code Civ. Proc. sec. 116.810; SC-130 item 12; SC-200-INFO), so the clerk issues no abstract before then. The interview asks no mailing date (EJ-001 asks none, and FormStar's flowchart tools draw no new date question); the notice is mailed or handed out no earlier than the judgment is entered, so a small claims judgment entered less than 30 days ago is always too soon. The judgment date of item 8a is the date the page compares with today. Its year, counted from March so a leap day falls at the end (the days-from-civil count).",
+      "formula": {
+        "expr": "floor(abstract_judgment_ymd / 10000) - if((floor(abstract_judgment_ymd / 100) - 100 * floor(abstract_judgment_ymd / 10000)) <= 2, 1, 0)",
+        "when": "abstract_judgment_date",
+        "decimals": 0,
+        "plain": true
+      }
+    },
+    {
+      "nameId": "abstract_judgment_day",
+      "_why": "Scenario rollout, December 15, 2026: a small claims judgment can't be collected until the other side's 30 days to appeal or ask to cancel it are over, counted from the day the court mailed or handed out the Notice of Entry of Judgment (Code Civ. Proc. sec. 116.810; SC-130 item 12; SC-200-INFO), so the clerk issues no abstract before then. The interview asks no mailing date (EJ-001 asks none, and FormStar's flowchart tools draw no new date question); the notice is mailed or handed out no earlier than the judgment is entered, so a small claims judgment entered less than 30 days ago is always too soon. The judgment date of item 8a is the date the page compares with today. The judgment date as a count of days, so two dates subtract to the days between them.",
+      "formula": {
+        "expr": "365 * abstract_judgment_yy + floor(abstract_judgment_yy / 4) - floor(abstract_judgment_yy / 100) + floor(abstract_judgment_yy / 400) + floor((153 * ((floor(abstract_judgment_ymd / 100) - 100 * floor(abstract_judgment_ymd / 10000)) + if((floor(abstract_judgment_ymd / 100) - 100 * floor(abstract_judgment_ymd / 10000)) <= 2, 9, -3)) + 2) / 5) + abstract_judgment_ymd - 100 * floor(abstract_judgment_ymd / 100)",
+        "when": "abstract_judgment_date",
+        "decimals": 0,
+        "plain": true
+      }
+    },
+    {
+      "nameId": "abstract_today_ymd",
+      "_why": "Scenario rollout, December 15, 2026: a small claims judgment can't be collected until the other side's 30 days to appeal or ask to cancel it are over, counted from the day the court mailed or handed out the Notice of Entry of Judgment (Code Civ. Proc. sec. 116.810; SC-130 item 12; SC-200-INFO), so the clerk issues no abstract before then. The interview asks no mailing date (EJ-001 asks none, and FormStar's flowchart tools draw no new date question); the notice is mailed or handed out no earlier than the judgment is entered, so a small claims judgment entered less than 30 days ago is always too soon. The judgment date of item 8a is the date the page compares with today. Today as one number, YYYYMMDD (current_date is MM-DD-YYYY).",
+      "formula": {
+        "expr": "digits(current_date, 5, 4) * 10000 + digits(current_date, 1, 2) * 100 + digits(current_date, 3, 2)",
+        "decimals": 0,
+        "plain": true
+      }
+    },
+    {
+      "nameId": "abstract_today_yy",
+      "_why": "Scenario rollout, December 15, 2026: a small claims judgment can't be collected until the other side's 30 days to appeal or ask to cancel it are over, counted from the day the court mailed or handed out the Notice of Entry of Judgment (Code Civ. Proc. sec. 116.810; SC-130 item 12; SC-200-INFO), so the clerk issues no abstract before then. The interview asks no mailing date (EJ-001 asks none, and FormStar's flowchart tools draw no new date question); the notice is mailed or handed out no earlier than the judgment is entered, so a small claims judgment entered less than 30 days ago is always too soon. The judgment date of item 8a is the date the page compares with today. Its year, counted from March.",
+      "formula": {
+        "expr": "floor(abstract_today_ymd / 10000) - if((floor(abstract_today_ymd / 100) - 100 * floor(abstract_today_ymd / 10000)) <= 2, 1, 0)",
+        "decimals": 0,
+        "plain": true
+      }
+    },
+    {
+      "nameId": "abstract_today_day",
+      "_why": "Scenario rollout, December 15, 2026: a small claims judgment can't be collected until the other side's 30 days to appeal or ask to cancel it are over, counted from the day the court mailed or handed out the Notice of Entry of Judgment (Code Civ. Proc. sec. 116.810; SC-130 item 12; SC-200-INFO), so the clerk issues no abstract before then. The interview asks no mailing date (EJ-001 asks none, and FormStar's flowchart tools draw no new date question); the notice is mailed or handed out no earlier than the judgment is entered, so a small claims judgment entered less than 30 days ago is always too soon. The judgment date of item 8a is the date the page compares with today. Today as a count of days.",
+      "formula": {
+        "expr": "365 * abstract_today_yy + floor(abstract_today_yy / 4) - floor(abstract_today_yy / 100) + floor(abstract_today_yy / 400) + floor((153 * ((floor(abstract_today_ymd / 100) - 100 * floor(abstract_today_ymd / 10000)) + if((floor(abstract_today_ymd / 100) - 100 * floor(abstract_today_ymd / 10000)) <= 2, 9, -3)) + 2) / 5) + abstract_today_ymd - 100 * floor(abstract_today_ymd / 100)",
+        "decimals": 0,
+        "plain": true
+      }
+    },
+    {
+      "nameId": "abstract_item13_creditor",
+      "_why": "Scenario rollout, December 15, 2026: EJ-001 page 2 printed no other judgment creditor. Items 13 and 14 were boxes named abstract_creditor_2_box and abstract_creditor_3_box, the names of entries 2 and 3 of the other-creditors list, and the page empties every box named for an entry past the count before the papers are made (fwSweepBlockEntries). So with one other creditor item 13 was emptied, and item 14 never printed, while item 4 said they are shown on page 2 and item 7 that every creditor is listed (Code Civ. Proc. sec. 674(a): the abstract names the judgment creditor). The boxes now have names of their own. Item 13: the first other judgment creditor's name and address.",
+      "joinFields": {
+        "separator": ", ",
+        "fields": [
+          "abstract_creditor_1_name",
+          "abstract_creditor_1_address"
+        ]
+      }
+    },
+    {
+      "nameId": "abstract_item14_creditor",
+      "_why": "Scenario rollout, December 15, 2026: EJ-001 page 2 printed no other judgment creditor. Items 13 and 14 were boxes named abstract_creditor_2_box and abstract_creditor_3_box, the names of entries 2 and 3 of the other-creditors list, and the page empties every box named for an entry past the count before the papers are made (fwSweepBlockEntries). So with one other creditor item 13 was emptied, and item 14 never printed, while item 4 said they are shown on page 2 and item 7 that every creditor is listed (Code Civ. Proc. sec. 674(a): the abstract names the judgment creditor). The boxes now have names of their own. Item 14: the second other judgment creditor's name and address.",
+      "joinFields": {
+        "separator": ", ",
+        "fields": [
+          "abstract_creditor_2_name",
+          "abstract_creditor_2_address"
+        ]
+      }
+    },
+    {
+      "nameId": "abstract_notice_ymd",
+      "_why": "Follow-up, December 15, 2026: a small claims judgment can't be collected until the other side's 30 days to appeal or ask to cancel it are over, counted from the day the court mailed or handed out the notice of entry of judgment (Code Civ. Proc. secs. 116.750, 116.810; SC-130 item 12; SC-200-INFO), so the clerk issues no abstract before then. The interview asks that date, only for a small claims judgment (abstract_notice_date). The notice date as one number, YYYYMMDD.",
+      "formula": {
+        "expr": "digits(abstract_notice_date)",
+        "when": "abstract_notice_date"
+      }
+    },
+    {
+      "nameId": "abstract_notice_yy",
+      "_why": "Follow-up, December 15, 2026: a small claims judgment can't be collected until the other side's 30 days to appeal or ask to cancel it are over, counted from the day the court mailed or handed out the notice of entry of judgment (Code Civ. Proc. secs. 116.750, 116.810; SC-130 item 12; SC-200-INFO), so the clerk issues no abstract before then. The interview asks that date, only for a small claims judgment (abstract_notice_date). Its year, counted from March so a leap day falls at the end (the days-from-civil count).",
+      "formula": {
+        "expr": "floor(abstract_notice_ymd / 10000) - if((floor(abstract_notice_ymd / 100) - 100 * floor(abstract_notice_ymd / 10000)) <= 2, 1, 0)",
+        "when": "abstract_notice_date",
+        "decimals": 0,
+        "plain": true
+      }
+    },
+    {
+      "nameId": "abstract_notice_day",
+      "_why": "Follow-up, December 15, 2026: a small claims judgment can't be collected until the other side's 30 days to appeal or ask to cancel it are over, counted from the day the court mailed or handed out the notice of entry of judgment (Code Civ. Proc. secs. 116.750, 116.810; SC-130 item 12; SC-200-INFO), so the clerk issues no abstract before then. The interview asks that date, only for a small claims judgment (abstract_notice_date). The notice date as a count of days, so two dates subtract to the days between them.",
+      "formula": {
+        "expr": "365 * abstract_notice_yy + floor(abstract_notice_yy / 4) - floor(abstract_notice_yy / 100) + floor(abstract_notice_yy / 400) + floor((153 * ((floor(abstract_notice_ymd / 100) - 100 * floor(abstract_notice_ymd / 10000)) + if((floor(abstract_notice_ymd / 100) - 100 * floor(abstract_notice_ymd / 10000)) <= 2, 9, -3)) + 2) / 5) + abstract_notice_ymd - 100 * floor(abstract_notice_ymd / 100)",
+        "when": "abstract_notice_date",
+        "decimals": 0,
+        "plain": true
+      }
+    },
+    {
+      "nameId": "abstract_notice_too_soon_check",
+      "_why": "Follow-up, December 15, 2026: a small claims judgment can't be collected until the other side's 30 days to appeal or ask to cancel it are over, counted from the day the court mailed or handed out the notice of entry of judgment (Code Civ. Proc. secs. 116.750, 116.810; SC-130 item 12; SC-200-INFO), so the clerk issues no abstract before then. The interview asks that date, only for a small claims judgment (abstract_notice_date). Thirty days or fewer from the notice date to today (or a notice date still to come) holds Next on the notice date's page, with why and what to do.",
+      "formula": {
+        "expr": "abstract_kind_small_claims == 1 && abstract_today_day - abstract_notice_day <= 30",
+        "when": "abstract_notice_date"
+      },
+      "holdWhere": [
+        "abstract_notice_date"
+      ],
+      "holdNext": "For 30 days after the court mails or hands out the notice of the judgment, the other side can appeal or ask the court to cancel it, and a small claims judgment can't be collected until that time is over (Code of Civil Procedure sections 116.750 and 116.810; form SC-130, item 12). Your notice went out 30 days ago or less, so the clerk won't issue an abstract yet. Come back once more than 30 days have passed since that date. If the date is wrong, fix it to go on."
+    },
+    {
+      "nameId": "abstract_notice_before_judgment_check",
+      "_why": "Follow-up, December 15, 2026: a small claims judgment can't be collected until the other side's 30 days to appeal or ask to cancel it are over, counted from the day the court mailed or handed out the notice of entry of judgment (Code Civ. Proc. secs. 116.750, 116.810; SC-130 item 12; SC-200-INFO), so the clerk issues no abstract before then. The interview asks that date, only for a small claims judgment (abstract_notice_date). The notice can't go out before the judgment is entered: a notice date before the judgment date of item 8a holds Next on the judgment date, so the two are checked against each other (it took the place of the check of the judgment date alone, which the notice date now covers).",
+      "formula": {
+        "expr": "abstract_kind_small_claims == 1 && !blank(abstract_notice_date) && abstract_notice_day < abstract_judgment_day",
+        "when": "abstract_judgment_date"
+      },
+      "holdWhere": [
+        "abstract_judgment_date"
+      ],
+      "holdNext": "The notice of a judgment is mailed or handed out on the day the judgment is entered or later. The notice date you gave earlier comes before this judgment date, so one of them is wrong. Check both against the notice, and fix the one that's wrong to go on."
+    },
+    {
+      "nameId": "abstract_debtor_6_unknown_word",
+      "_why": "Follow-up, December 15, 2026: debtors 6 to 12 are listed on Attachment 20 (MC-025). Page 2 ticks Unknown for a debtor's driver's license and Social Security number when they aren't known, as Code Civ. Proc. sec. 674(a) asks, but the attachment printed nothing for them. 'Unknown', for debtor 6's columns below when the digits weren't given.",
+      "separator": "",
+      "wordsWhenTicked": [
+        {
+          "when": "abstract_debtor_6_name",
+          "words": "Unknown"
+        }
+      ]
+    },
+    {
+      "nameId": "abstract_debtor_6_dl_print",
+      "_why": "Follow-up, December 15, 2026: debtors 6 to 12 are listed on Attachment 20 (MC-025). Page 2 ticks Unknown for a debtor's driver's license and Social Security number when they aren't known, as Code Civ. Proc. sec. 674(a) asks, but the attachment printed nothing for them. Debtor 6's driver's license column: the last 4 digits and the state, or Unknown.",
+      "joinWhenTicked": {
+        "when": "abstract_debtor_6_dl_last4",
+        "separator": " ",
+        "fields": [
+          "abstract_debtor_6_dl_last4",
+          "abstract_debtor_6_dl_state"
+        ],
+        "otherwise": [
+          "abstract_debtor_6_unknown_word"
+        ]
+      }
+    },
+    {
+      "nameId": "abstract_debtor_6_ssn_print",
+      "_why": "Follow-up, December 15, 2026: debtors 6 to 12 are listed on Attachment 20 (MC-025). Page 2 ticks Unknown for a debtor's driver's license and Social Security number when they aren't known, as Code Civ. Proc. sec. 674(a) asks, but the attachment printed nothing for them. Debtor 6's Social Security column: the last 4 digits, or Unknown.",
+      "joinWhenTicked": {
+        "when": "abstract_debtor_6_ssn",
+        "separator": " ",
+        "fields": [
+          "abstract_debtor_6_ssn"
+        ],
+        "otherwise": [
+          "abstract_debtor_6_unknown_word"
+        ]
+      }
+    },
+    {
+      "nameId": "abstract_debtor_7_unknown_word",
+      "_why": "Follow-up, December 15, 2026: debtors 6 to 12 are listed on Attachment 20 (MC-025). Page 2 ticks Unknown for a debtor's driver's license and Social Security number when they aren't known, as Code Civ. Proc. sec. 674(a) asks, but the attachment printed nothing for them. 'Unknown', for debtor 7's columns below when the digits weren't given.",
+      "separator": "",
+      "wordsWhenTicked": [
+        {
+          "when": "abstract_debtor_7_name",
+          "words": "Unknown"
+        }
+      ]
+    },
+    {
+      "nameId": "abstract_debtor_7_dl_print",
+      "_why": "Follow-up, December 15, 2026: debtors 6 to 12 are listed on Attachment 20 (MC-025). Page 2 ticks Unknown for a debtor's driver's license and Social Security number when they aren't known, as Code Civ. Proc. sec. 674(a) asks, but the attachment printed nothing for them. Debtor 7's driver's license column: the last 4 digits and the state, or Unknown.",
+      "joinWhenTicked": {
+        "when": "abstract_debtor_7_dl_last4",
+        "separator": " ",
+        "fields": [
+          "abstract_debtor_7_dl_last4",
+          "abstract_debtor_7_dl_state"
+        ],
+        "otherwise": [
+          "abstract_debtor_7_unknown_word"
+        ]
+      }
+    },
+    {
+      "nameId": "abstract_debtor_7_ssn_print",
+      "_why": "Follow-up, December 15, 2026: debtors 6 to 12 are listed on Attachment 20 (MC-025). Page 2 ticks Unknown for a debtor's driver's license and Social Security number when they aren't known, as Code Civ. Proc. sec. 674(a) asks, but the attachment printed nothing for them. Debtor 7's Social Security column: the last 4 digits, or Unknown.",
+      "joinWhenTicked": {
+        "when": "abstract_debtor_7_ssn",
+        "separator": " ",
+        "fields": [
+          "abstract_debtor_7_ssn"
+        ],
+        "otherwise": [
+          "abstract_debtor_7_unknown_word"
+        ]
+      }
+    },
+    {
+      "nameId": "abstract_debtor_8_unknown_word",
+      "_why": "Follow-up, December 15, 2026: debtors 6 to 12 are listed on Attachment 20 (MC-025). Page 2 ticks Unknown for a debtor's driver's license and Social Security number when they aren't known, as Code Civ. Proc. sec. 674(a) asks, but the attachment printed nothing for them. 'Unknown', for debtor 8's columns below when the digits weren't given.",
+      "separator": "",
+      "wordsWhenTicked": [
+        {
+          "when": "abstract_debtor_8_name",
+          "words": "Unknown"
+        }
+      ]
+    },
+    {
+      "nameId": "abstract_debtor_8_dl_print",
+      "_why": "Follow-up, December 15, 2026: debtors 6 to 12 are listed on Attachment 20 (MC-025). Page 2 ticks Unknown for a debtor's driver's license and Social Security number when they aren't known, as Code Civ. Proc. sec. 674(a) asks, but the attachment printed nothing for them. Debtor 8's driver's license column: the last 4 digits and the state, or Unknown.",
+      "joinWhenTicked": {
+        "when": "abstract_debtor_8_dl_last4",
+        "separator": " ",
+        "fields": [
+          "abstract_debtor_8_dl_last4",
+          "abstract_debtor_8_dl_state"
+        ],
+        "otherwise": [
+          "abstract_debtor_8_unknown_word"
+        ]
+      }
+    },
+    {
+      "nameId": "abstract_debtor_8_ssn_print",
+      "_why": "Follow-up, December 15, 2026: debtors 6 to 12 are listed on Attachment 20 (MC-025). Page 2 ticks Unknown for a debtor's driver's license and Social Security number when they aren't known, as Code Civ. Proc. sec. 674(a) asks, but the attachment printed nothing for them. Debtor 8's Social Security column: the last 4 digits, or Unknown.",
+      "joinWhenTicked": {
+        "when": "abstract_debtor_8_ssn",
+        "separator": " ",
+        "fields": [
+          "abstract_debtor_8_ssn"
+        ],
+        "otherwise": [
+          "abstract_debtor_8_unknown_word"
+        ]
+      }
+    },
+    {
+      "nameId": "abstract_debtor_9_unknown_word",
+      "_why": "Follow-up, December 15, 2026: debtors 6 to 12 are listed on Attachment 20 (MC-025). Page 2 ticks Unknown for a debtor's driver's license and Social Security number when they aren't known, as Code Civ. Proc. sec. 674(a) asks, but the attachment printed nothing for them. 'Unknown', for debtor 9's columns below when the digits weren't given.",
+      "separator": "",
+      "wordsWhenTicked": [
+        {
+          "when": "abstract_debtor_9_name",
+          "words": "Unknown"
+        }
+      ]
+    },
+    {
+      "nameId": "abstract_debtor_9_dl_print",
+      "_why": "Follow-up, December 15, 2026: debtors 6 to 12 are listed on Attachment 20 (MC-025). Page 2 ticks Unknown for a debtor's driver's license and Social Security number when they aren't known, as Code Civ. Proc. sec. 674(a) asks, but the attachment printed nothing for them. Debtor 9's driver's license column: the last 4 digits and the state, or Unknown.",
+      "joinWhenTicked": {
+        "when": "abstract_debtor_9_dl_last4",
+        "separator": " ",
+        "fields": [
+          "abstract_debtor_9_dl_last4",
+          "abstract_debtor_9_dl_state"
+        ],
+        "otherwise": [
+          "abstract_debtor_9_unknown_word"
+        ]
+      }
+    },
+    {
+      "nameId": "abstract_debtor_9_ssn_print",
+      "_why": "Follow-up, December 15, 2026: debtors 6 to 12 are listed on Attachment 20 (MC-025). Page 2 ticks Unknown for a debtor's driver's license and Social Security number when they aren't known, as Code Civ. Proc. sec. 674(a) asks, but the attachment printed nothing for them. Debtor 9's Social Security column: the last 4 digits, or Unknown.",
+      "joinWhenTicked": {
+        "when": "abstract_debtor_9_ssn",
+        "separator": " ",
+        "fields": [
+          "abstract_debtor_9_ssn"
+        ],
+        "otherwise": [
+          "abstract_debtor_9_unknown_word"
+        ]
+      }
+    },
+    {
+      "nameId": "abstract_debtor_10_unknown_word",
+      "_why": "Follow-up, December 15, 2026: debtors 6 to 12 are listed on Attachment 20 (MC-025). Page 2 ticks Unknown for a debtor's driver's license and Social Security number when they aren't known, as Code Civ. Proc. sec. 674(a) asks, but the attachment printed nothing for them. 'Unknown', for debtor 10's columns below when the digits weren't given.",
+      "separator": "",
+      "wordsWhenTicked": [
+        {
+          "when": "abstract_debtor_10_name",
+          "words": "Unknown"
+        }
+      ]
+    },
+    {
+      "nameId": "abstract_debtor_10_dl_print",
+      "_why": "Follow-up, December 15, 2026: debtors 6 to 12 are listed on Attachment 20 (MC-025). Page 2 ticks Unknown for a debtor's driver's license and Social Security number when they aren't known, as Code Civ. Proc. sec. 674(a) asks, but the attachment printed nothing for them. Debtor 10's driver's license column: the last 4 digits and the state, or Unknown.",
+      "joinWhenTicked": {
+        "when": "abstract_debtor_10_dl_last4",
+        "separator": " ",
+        "fields": [
+          "abstract_debtor_10_dl_last4",
+          "abstract_debtor_10_dl_state"
+        ],
+        "otherwise": [
+          "abstract_debtor_10_unknown_word"
+        ]
+      }
+    },
+    {
+      "nameId": "abstract_debtor_10_ssn_print",
+      "_why": "Follow-up, December 15, 2026: debtors 6 to 12 are listed on Attachment 20 (MC-025). Page 2 ticks Unknown for a debtor's driver's license and Social Security number when they aren't known, as Code Civ. Proc. sec. 674(a) asks, but the attachment printed nothing for them. Debtor 10's Social Security column: the last 4 digits, or Unknown.",
+      "joinWhenTicked": {
+        "when": "abstract_debtor_10_ssn",
+        "separator": " ",
+        "fields": [
+          "abstract_debtor_10_ssn"
+        ],
+        "otherwise": [
+          "abstract_debtor_10_unknown_word"
+        ]
+      }
+    },
+    {
+      "nameId": "abstract_debtor_11_unknown_word",
+      "_why": "Follow-up, December 15, 2026: debtors 6 to 12 are listed on Attachment 20 (MC-025). Page 2 ticks Unknown for a debtor's driver's license and Social Security number when they aren't known, as Code Civ. Proc. sec. 674(a) asks, but the attachment printed nothing for them. 'Unknown', for debtor 11's columns below when the digits weren't given.",
+      "separator": "",
+      "wordsWhenTicked": [
+        {
+          "when": "abstract_debtor_11_name",
+          "words": "Unknown"
+        }
+      ]
+    },
+    {
+      "nameId": "abstract_debtor_11_dl_print",
+      "_why": "Follow-up, December 15, 2026: debtors 6 to 12 are listed on Attachment 20 (MC-025). Page 2 ticks Unknown for a debtor's driver's license and Social Security number when they aren't known, as Code Civ. Proc. sec. 674(a) asks, but the attachment printed nothing for them. Debtor 11's driver's license column: the last 4 digits and the state, or Unknown.",
+      "joinWhenTicked": {
+        "when": "abstract_debtor_11_dl_last4",
+        "separator": " ",
+        "fields": [
+          "abstract_debtor_11_dl_last4",
+          "abstract_debtor_11_dl_state"
+        ],
+        "otherwise": [
+          "abstract_debtor_11_unknown_word"
+        ]
+      }
+    },
+    {
+      "nameId": "abstract_debtor_11_ssn_print",
+      "_why": "Follow-up, December 15, 2026: debtors 6 to 12 are listed on Attachment 20 (MC-025). Page 2 ticks Unknown for a debtor's driver's license and Social Security number when they aren't known, as Code Civ. Proc. sec. 674(a) asks, but the attachment printed nothing for them. Debtor 11's Social Security column: the last 4 digits, or Unknown.",
+      "joinWhenTicked": {
+        "when": "abstract_debtor_11_ssn",
+        "separator": " ",
+        "fields": [
+          "abstract_debtor_11_ssn"
+        ],
+        "otherwise": [
+          "abstract_debtor_11_unknown_word"
+        ]
+      }
+    },
+    {
+      "nameId": "abstract_debtor_12_unknown_word",
+      "_why": "Follow-up, December 15, 2026: debtors 6 to 12 are listed on Attachment 20 (MC-025). Page 2 ticks Unknown for a debtor's driver's license and Social Security number when they aren't known, as Code Civ. Proc. sec. 674(a) asks, but the attachment printed nothing for them. 'Unknown', for debtor 12's columns below when the digits weren't given.",
+      "separator": "",
+      "wordsWhenTicked": [
+        {
+          "when": "abstract_debtor_12_name",
+          "words": "Unknown"
+        }
+      ]
+    },
+    {
+      "nameId": "abstract_debtor_12_dl_print",
+      "_why": "Follow-up, December 15, 2026: debtors 6 to 12 are listed on Attachment 20 (MC-025). Page 2 ticks Unknown for a debtor's driver's license and Social Security number when they aren't known, as Code Civ. Proc. sec. 674(a) asks, but the attachment printed nothing for them. Debtor 12's driver's license column: the last 4 digits and the state, or Unknown.",
+      "joinWhenTicked": {
+        "when": "abstract_debtor_12_dl_last4",
+        "separator": " ",
+        "fields": [
+          "abstract_debtor_12_dl_last4",
+          "abstract_debtor_12_dl_state"
+        ],
+        "otherwise": [
+          "abstract_debtor_12_unknown_word"
+        ]
+      }
+    },
+    {
+      "nameId": "abstract_debtor_12_ssn_print",
+      "_why": "Follow-up, December 15, 2026: debtors 6 to 12 are listed on Attachment 20 (MC-025). Page 2 ticks Unknown for a debtor's driver's license and Social Security number when they aren't known, as Code Civ. Proc. sec. 674(a) asks, but the attachment printed nothing for them. Debtor 12's Social Security column: the last 4 digits, or Unknown.",
+      "joinWhenTicked": {
+        "when": "abstract_debtor_12_ssn",
+        "separator": " ",
+        "fields": [
+          "abstract_debtor_12_ssn"
+        ],
+        "otherwise": [
+          "abstract_debtor_12_unknown_word"
         ]
       }
     }
@@ -4856,6 +5485,8 @@
             "abstract_defendant": "abstract_defendant Maria Elena Rodriguez-Vasquez 1847 No[end]",
             "abstract_judgment_kind": "Another kind of judgment that orders someone to pay me money (not support)",
             "abstract_judgment_kind_dropdown": "Another kind of judgment that orders someone to pay me money (not support)",
+            "abstract_bankruptcy": "I don't know",
+            "abstract_bankruptcy_dropdown": "I don't know",
             "abstract_filer_name": "abstract_filer_name",
             "abstract_lawyer": "Yes",
             "abstract_lawyer_dropdown": "Yes",
@@ -5042,11 +5673,38 @@
             "abstract_debtor_5_dl": "abstract_debtor_5_dl_last4 Test Value",
             "abstract_debtor_5_served_box": "abstract_debtor_5_served_at",
             "abstract_more_debtors_page2": true,
-            "abstract_creditor_2_box": "abstract_creditor_1_name, abstract_creditor_1_address",
-            "abstract_creditor_3_box": "abstract_creditor_2_name, abstract_creditor_2_address",
             "abstract_more_creditors_page2": true,
             "abstract_lien_holder_box": "abstract_lien_holder_name, abstract_lien_holder_address",
             "abstract_original_recorded": true,
+            "abstract_judgment_ymd": "20240615",
+            "abstract_judgment_yy": "2024",
+            "abstract_judgment_day": "739358",
+            "abstract_today_ymd": "20261215",
+            "abstract_today_yy": "2026",
+            "abstract_today_day": "740271",
+            "abstract_item13_creditor": "abstract_creditor_1_name, abstract_creditor_1_address",
+            "abstract_item14_creditor": "abstract_creditor_2_name, abstract_creditor_2_address",
+            "abstract_debtor_6_unknown_word": "Unknown",
+            "abstract_debtor_6_dl_print": "abstract_debtor_6_dl_last4 Test Value",
+            "abstract_debtor_6_ssn_print": "123-45-6789",
+            "abstract_debtor_7_unknown_word": "Unknown",
+            "abstract_debtor_7_dl_print": "abstract_debtor_7_dl_last4 Test Value",
+            "abstract_debtor_7_ssn_print": "123-45-6789",
+            "abstract_debtor_8_unknown_word": "Unknown",
+            "abstract_debtor_8_dl_print": "abstract_debtor_8_dl_last4 Test Value",
+            "abstract_debtor_8_ssn_print": "123-45-6789",
+            "abstract_debtor_9_unknown_word": "Unknown",
+            "abstract_debtor_9_dl_print": "abstract_debtor_9_dl_last4 Test Value",
+            "abstract_debtor_9_ssn_print": "123-45-6789",
+            "abstract_debtor_10_unknown_word": "Unknown",
+            "abstract_debtor_10_dl_print": "abstract_debtor_10_dl_last4 Test Value",
+            "abstract_debtor_10_ssn_print": "123-45-6789",
+            "abstract_debtor_11_unknown_word": "Unknown",
+            "abstract_debtor_11_dl_print": "abstract_debtor_11_dl_last4 Test Value",
+            "abstract_debtor_11_ssn_print": "123-45-6789",
+            "abstract_debtor_12_unknown_word": "Unknown",
+            "abstract_debtor_12_dl_print": "abstract_debtor_12_dl_last4 Test Value",
+            "abstract_debtor_12_ssn_print": "123-45-6789",
             "user_county": "Los Angeles County",
             "court_county": "Los Angeles County",
             "abstract_lawyer_county": "Los Angeles County",
@@ -5063,6 +5721,7 @@
             "abstract_amended_yes": true,
             "abstract_kind_civil": true,
             "abstract_appeal_waiting_yes": true,
+            "abstract_bankruptcy_unknown": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -5079,6 +5738,7 @@
             "question-container-4",
             "question-container-5",
             "question-container-30",
+            "question-container-32",
             "question-container-6",
             "question-container-7",
             "question-container-8",
@@ -5106,7 +5766,7 @@
             "question-container-29"
           ],
           "markers": true,
-          "logic": "10898:h6tvzb"
+          "logic": "11333:1st71bg"
         },
         "minimum": {
           "values": {
@@ -5127,6 +5787,8 @@
             "abstract_defendant": "abstract_defendant",
             "abstract_judgment_kind": "Another kind of judgment that orders someone to pay me money (not support)",
             "abstract_judgment_kind_dropdown": "Another kind of judgment that orders someone to pay me money (not support)",
+            "abstract_bankruptcy": "No",
+            "abstract_bankruptcy_dropdown": "No",
             "abstract_filer_name": "abstract_filer_name",
             "abstract_lawyer": "No",
             "abstract_lawyer_dropdown": "No",
@@ -5179,6 +5841,12 @@
             "abstract_debtor_1_box": "abstract_debtor_1_name, abstract_debtor_1_address",
             "abstract_debtor_1_dl": "abstract_debtor_1_dl_last4 Test Value",
             "abstract_debtor_1_served_box": "abstract_debtor_1_name, abstract_debtor_1_served_at",
+            "abstract_judgment_ymd": "20240615",
+            "abstract_judgment_yy": "2024",
+            "abstract_judgment_day": "739358",
+            "abstract_today_ymd": "20261215",
+            "abstract_today_yy": "2026",
+            "abstract_today_day": "740271",
             "user_county": "Los Angeles County",
             "court_county": "Los Angeles County",
             "abstract_filer_county": "Los Angeles County",
@@ -5193,6 +5861,7 @@
             "abstract_amended_no": true,
             "abstract_kind_civil": true,
             "abstract_appeal_waiting_no": true,
+            "abstract_bankruptcy_no": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -5209,6 +5878,7 @@
             "question-container-4",
             "question-container-5",
             "question-container-30",
+            "question-container-32",
             "question-container-6",
             "question-container-7",
             "question-container-11",
@@ -5226,9 +5896,9 @@
             "question-container-28"
           ],
           "markers": true,
-          "logic": "10898:h6tvzb"
+          "logic": "11333:1st71bg"
         },
-        "bakedAt": "2026-12-15T14:48:58.561Z"
+        "bakedAt": "2026-12-15T18:43:11.579Z"
       },
       "section": {
         "maximum": {
@@ -5250,6 +5920,8 @@
             "abstract_defendant": "abstract_defendant Maria Elena Rodriguez-Vasquez 1847 No[end]",
             "abstract_judgment_kind": "Another kind of judgment that orders someone to pay me money (not support)",
             "abstract_judgment_kind_dropdown": "Another kind of judgment that orders someone to pay me money (not support)",
+            "abstract_bankruptcy": "I don't know",
+            "abstract_bankruptcy_dropdown": "I don't know",
             "abstract_filer_name": "abstract_filer_name",
             "abstract_lawyer": "Yes",
             "abstract_lawyer_dropdown": "Yes",
@@ -5436,11 +6108,38 @@
             "abstract_debtor_5_dl": "abstract_debtor_5_dl_last4 Test Value",
             "abstract_debtor_5_served_box": "abstract_debtor_5_served_at",
             "abstract_more_debtors_page2": true,
-            "abstract_creditor_2_box": "abstract_creditor_1_name, abstract_creditor_1_address",
-            "abstract_creditor_3_box": "abstract_creditor_2_name, abstract_creditor_2_address",
             "abstract_more_creditors_page2": true,
             "abstract_lien_holder_box": "abstract_lien_holder_name, abstract_lien_holder_address",
             "abstract_original_recorded": true,
+            "abstract_judgment_ymd": "20240615",
+            "abstract_judgment_yy": "2024",
+            "abstract_judgment_day": "739358",
+            "abstract_today_ymd": "20261215",
+            "abstract_today_yy": "2026",
+            "abstract_today_day": "740271",
+            "abstract_item13_creditor": "abstract_creditor_1_name, abstract_creditor_1_address",
+            "abstract_item14_creditor": "abstract_creditor_2_name, abstract_creditor_2_address",
+            "abstract_debtor_6_unknown_word": "Unknown",
+            "abstract_debtor_6_dl_print": "abstract_debtor_6_dl_last4 Test Value",
+            "abstract_debtor_6_ssn_print": "123-45-6789",
+            "abstract_debtor_7_unknown_word": "Unknown",
+            "abstract_debtor_7_dl_print": "abstract_debtor_7_dl_last4 Test Value",
+            "abstract_debtor_7_ssn_print": "123-45-6789",
+            "abstract_debtor_8_unknown_word": "Unknown",
+            "abstract_debtor_8_dl_print": "abstract_debtor_8_dl_last4 Test Value",
+            "abstract_debtor_8_ssn_print": "123-45-6789",
+            "abstract_debtor_9_unknown_word": "Unknown",
+            "abstract_debtor_9_dl_print": "abstract_debtor_9_dl_last4 Test Value",
+            "abstract_debtor_9_ssn_print": "123-45-6789",
+            "abstract_debtor_10_unknown_word": "Unknown",
+            "abstract_debtor_10_dl_print": "abstract_debtor_10_dl_last4 Test Value",
+            "abstract_debtor_10_ssn_print": "123-45-6789",
+            "abstract_debtor_11_unknown_word": "Unknown",
+            "abstract_debtor_11_dl_print": "abstract_debtor_11_dl_last4 Test Value",
+            "abstract_debtor_11_ssn_print": "123-45-6789",
+            "abstract_debtor_12_unknown_word": "Unknown",
+            "abstract_debtor_12_dl_print": "abstract_debtor_12_dl_last4 Test Value",
+            "abstract_debtor_12_ssn_print": "123-45-6789",
             "user_county": "Los Angeles County",
             "court_county": "Los Angeles County",
             "abstract_lawyer_county": "Los Angeles County",
@@ -5457,6 +6156,7 @@
             "abstract_amended_yes": true,
             "abstract_kind_civil": true,
             "abstract_appeal_waiting_yes": true,
+            "abstract_bankruptcy_unknown": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -5473,6 +6173,7 @@
             "question-container-4",
             "question-container-5",
             "question-container-30",
+            "question-container-32",
             "question-container-6",
             "question-container-7",
             "question-container-8",
@@ -5500,7 +6201,7 @@
             "question-container-29"
           ],
           "markers": true,
-          "logic": "10893:iz85yo"
+          "logic": "11328:1x43pp1"
         },
         "minimum": {
           "values": {
@@ -5521,6 +6222,8 @@
             "abstract_defendant": "abstract_defendant",
             "abstract_judgment_kind": "Another kind of judgment that orders someone to pay me money (not support)",
             "abstract_judgment_kind_dropdown": "Another kind of judgment that orders someone to pay me money (not support)",
+            "abstract_bankruptcy": "No",
+            "abstract_bankruptcy_dropdown": "No",
             "abstract_filer_name": "abstract_filer_name",
             "abstract_lawyer": "No",
             "abstract_lawyer_dropdown": "No",
@@ -5573,6 +6276,12 @@
             "abstract_debtor_1_box": "abstract_debtor_1_name, abstract_debtor_1_address",
             "abstract_debtor_1_dl": "abstract_debtor_1_dl_last4 Test Value",
             "abstract_debtor_1_served_box": "abstract_debtor_1_name, abstract_debtor_1_served_at",
+            "abstract_judgment_ymd": "20240615",
+            "abstract_judgment_yy": "2024",
+            "abstract_judgment_day": "739358",
+            "abstract_today_ymd": "20261215",
+            "abstract_today_yy": "2026",
+            "abstract_today_day": "740271",
             "user_county": "Los Angeles County",
             "court_county": "Los Angeles County",
             "abstract_filer_county": "Los Angeles County",
@@ -5587,6 +6296,7 @@
             "abstract_amended_no": true,
             "abstract_kind_civil": true,
             "abstract_appeal_waiting_no": true,
+            "abstract_bankruptcy_no": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -5603,6 +6313,7 @@
             "question-container-4",
             "question-container-5",
             "question-container-30",
+            "question-container-32",
             "question-container-6",
             "question-container-7",
             "question-container-11",
@@ -5620,11 +6331,11 @@
             "question-container-28"
           ],
           "markers": true,
-          "logic": "10893:iz85yo"
+          "logic": "11328:1x43pp1"
         },
-        "bakedAt": "2026-12-15T14:49:12.730Z"
+        "bakedAt": "2026-12-15T18:43:25.871Z"
       }
     },
-    "bakedAt": "2026-12-15T14:49:12.730Z"
+    "bakedAt": "2026-12-15T18:43:25.871Z"
   }
 }

@@ -6653,10 +6653,36 @@
     "text": "Read the application (WG-017/EJ-137). Check the dates of your Notice of Levy or Earnings Withholding Order."
    },
    {
-    "text": "Make sure only one reason is checked in item 4: the missing address declaration, or the late claim of exemption hearing."
+    "text": "Check item 4a. It says what the creditor didn't do: give the levying officer the declaration that they checked your address, or file it with the court in time.",
+    "if": {
+     "answer": {
+      "wg017_ask": "Until the judgment creditor files a Declaration of Address Verification"
+     }
+    }
    },
    {
-    "text": "Sign and date the application. You sign under penalty of perjury."
+    "text": "Check item 4b. It gives the date the Notice of Hearing on Claim of Exemption was filed, and your hearing date.",
+    "if": {
+     "answer": {
+      "wg017_ask": "Until after the hearing on your claim of exemption"
+     }
+    }
+   },
+   {
+    "text": "Sign and date the application. You sign under penalty of perjury.",
+    "if": {
+     "answerNot": {
+      "wg017_signer": "Your lawyer"
+     }
+    }
+   },
+   {
+    "text": "Your lawyer signs and dates the application, under penalty of perjury. Their name is printed under the signature line.",
+    "if": {
+     "answer": {
+      "wg017_signer": "Your lawyer"
+     }
+    }
    },
    {
     "text": "Keep any extra pages (MC-025) right behind the application.",
@@ -6676,16 +6702,64 @@
     "text": "File the original application and the order with the clerk at the court that made the judgment. Ask if there is a fee, and whether you must also give the creditor a copy."
    },
    {
-    "text": "Keep going with your claim of exemption. A stay only pauses the garnishment or levy. It doesn't decide your claim."
-   },
-   {
     "text": "Get a copy of the order once the judge decides."
    },
    {
     "text": "If the stay is granted, ask the clerk whether you must give copies to the levying officer and the creditor. If so, do it right away."
    },
    {
-    "text": "If you have a claim of exemption hearing, go to it. Bring pay stubs, bank statements, and bills."
+    "text": "A stay only pauses the garnishment or levy, until the creditor files the declaration that they checked your address. It doesn't decide whether you keep the money.",
+    "if": {
+     "answer": {
+      "wg017_ask": "Until the judgment creditor files a Declaration of Address Verification"
+     }
+    }
+   },
+   {
+    "text": "If the law protects the money taken, you can also ask to keep it with a claim of exemption, made to the levying officer. FormStar's \"Claim of exemption\" can help.",
+    "if": {
+     "answer": {
+      "wg017_ask": "Until the judgment creditor files a Declaration of Address Verification"
+     }
+    }
+   },
+   {
+    "text": "Claim bank money or other property soon. Once 20 days pass after the Notice of Levy was mailed to you, the levying officer can hand it to the creditor.",
+    "if": {
+     "answer": {
+      "wg017_ask": "Until the judgment creditor files a Declaration of Address Verification"
+     },
+     "ticked": [
+      "wg017_received_a_notice_of_levy_form_ej_150"
+     ]
+    }
+   },
+   {
+    "text": "Claim your pay as soon as you can. The sooner you make the claim, the more of your pay it can protect.",
+    "if": {
+     "answer": {
+      "wg017_ask": "Until the judgment creditor files a Declaration of Address Verification"
+     },
+     "ticked": [
+      "wg017_received_an_earnings_withholding_order_form_wg_002"
+     ]
+    }
+   },
+   {
+    "text": "Keep going with your claim of exemption. A stay only pauses the garnishment or levy until your hearing ends. It doesn't decide your claim.",
+    "if": {
+     "answer": {
+      "wg017_ask": "Until after the hearing on your claim of exemption"
+     }
+    }
+   },
+   {
+    "text": "Go to your claim of exemption hearing. Bring pay stubs, bank statements and bills that show what you need to live on.",
+    "if": {
+     "answer": {
+      "wg017_ask": "Until after the hearing on your claim of exemption"
+     }
+    }
    }
   ],
   "finish": {
@@ -7291,6 +7365,14 @@
     "if": {
      "answer": {
       "abstract_judgment_kind": "Another kind of judgment*"
+     }
+    }
+   },
+   {
+    "text": "You don't know whether the debtor filed for bankruptcy. Check before you record the abstract: search the debtor's name in the federal courts' online records (PACER, pacer.uscourts.gov), or ask the bankruptcy court's clerk. A bankruptcy stops collection (11 U.S.C. section 362).",
+    "if": {
+     "answer": {
+      "abstract_bankruptcy": "I don't know"
      }
     }
    },
@@ -8042,7 +8124,7 @@
     }
    },
    {
-    "text": "Keep copies of everything you filed and recorded."
+    "text": "Keep copies of everything you file, and of anything you record."
    }
   ],
   "finish": {
@@ -8087,6 +8169,15 @@
    },
    {
     "text": "Read the application on page 2 of SC-136. Sign and date it. If the creditor is a business, the person who signs for it also prints their own name and job title next to the signature."
+   },
+   {
+    "text": "Put the extra page that lists the other parties right behind SC-136. It goes with the original and every copy.",
+    "if": {
+     "answerAny": {
+      "cdexam_more_plaintiffs": "Yes",
+      "cdexam_more_defendants": "Yes"
+     }
+    }
    },
    {
     "text": "Make 2 copies of the SC-136."
@@ -10109,6 +10200,14 @@
     }
    },
    {
+    "text": "This request doesn't cover the form you marked as not on the fee waiver list, like Form I-130. Pay that form's fee as its own instructions say (8 C.F.R. 106.3(a)(3)).",
+    "if": {
+     "ticked": [
+      "i912_forms_a_form_that_isn_t_on_this_list_for_example_form_i_130_or_form_i_129f"
+     ]
+    }
+   },
+   {
     "text": "If the form also has an extra fee under the 2025 law (H.R. 1), pay that fee anyway. It can't be waived. Pay it on its own, by card (Form G-1450) or from a U.S. bank account (Form G-1650). USCIS doesn't take checks for most mailed forms."
    },
    {
@@ -10451,7 +10550,7 @@
     }
    },
    {
-    "text": "All {{de305_declarant}} people claiming the property sign the affidavit in front of a notary. The dates by the signatures are left blank: each person writes theirs in then. Each one brings a photo ID.",
+    "text": "Each of the {{de305_declarant}} people claiming the property signs the affidavit in front of a notary. The dates by the signatures are left blank: each person writes theirs in then. Each one brings a photo ID.",
     "if": {
      "answerNot": {
       "de305_declarant": "1"
@@ -10567,25 +10666,151 @@
     "text": "Read every page. Check the names, the date of death, and the description of the home."
    },
    {
-    "text": "Wait until at least 40 days have passed since the death."
+    "text": "Send the inventory and appraisal (DE-160 and DE-161) to a probate referee appointed for the county. The State Controller lists referees by county at sco.ca.gov. The referee fills in the home's value, signs, and sends it back."
    },
    {
-    "text": "Send the inventory and appraisal (DE-160 and DE-161) to a probate referee appointed for the county. The State Controller lists referees by county at sco.ca.gov. The referee fills in the home's value and signs. Also file a change in ownership statement for the death of the owner with the assessor of the county where the property is. Then check box 5b on page 1 of the inventory (DE-160)."
+    "text": "File a change in ownership statement for the owner's death with the assessor of the county where the home is. Then mark box 5b on page 1 of the inventory (DE-160).",
+    "if": {
+     "answer": {
+      "de160_tax_filed": "No"
+     }
+    }
    },
    {
-    "text": "When the appraisal comes back, check that the value is within the limit on the value limits sheet (DE-300). For deaths on or after April 1, 2025, it is $750,000."
+    "text": "When the appraisal comes back, check that the value is $750,000 or less, the limit for deaths from April 1, 2025 through March 31, 2028 (form DE-300). If it is more, this petition can't be used.",
+    "if": {
+     "answer": {
+      "de310_value_limit": "$750,000*"
+     }
+    }
    },
    {
-    "text": "Every person asking for the home signs the petition (DE-310). The forms you sign are dated today. If you sign on a later day, cross out the date and write the day you sign. Attach the signed appraisal, the DE-300 sheet, and a copy of the will if there is one. Many courts also want a certified death certificate; ask the clerk."
+    "text": "When the appraisal comes back, check that the value is $184,500 or less, the limit for deaths from April 1, 2022 through March 31, 2025 (form DE-300). If it is more, this petition can't be used.",
+    "if": {
+     "answer": {
+      "de310_value_limit": "$184,500*"
+     }
+    }
    },
    {
-    "text": "File the original and copies with the probate clerk in the county where the person lived. Pay the $435 fee, or ask for a fee waiver. The clerk gives you a hearing date. Write it on the notice of hearing (DE-120)."
+    "text": "When the appraisal comes back, check that the value is $166,250 or less, the limit for deaths before April 1, 2022. If it is more, this petition can't be used.",
+    "if": {
+     "answer": {
+      "de310_value_limit": "$166,250*"
+     }
+    }
    },
    {
-    "text": "Have an adult who is not you mail a copy of the petition and the notice of hearing to everyone listed in the petition. Do it at least 15 days before the hearing. Some courts also want a copy mailed to the home's address."
+    "text": "Sign the petition (DE-310) and the inventory (DE-160).",
+    "if": {
+     "answer": {
+      "de310_petitioner": "1"
+     }
+    }
    },
    {
-    "text": "The person who mailed the papers fills in and signs the proof of mailing on page 2 of the notice of hearing. File it with the clerk before the hearing."
+    "text": "Each of the {{de310_petitioner}} people asking for the home signs the petition (DE-310). The first one also signs the inventory (DE-160).",
+    "if": {
+     "answerNot": {
+      "de310_petitioner": "1"
+     }
+    }
+   },
+   {
+    "text": "The third and later people sign on the page of added signatures, right behind page 2 of the petition.",
+    "if": {
+     "answer": {
+      "de310_petitioner": [
+       "3",
+       "4",
+       "5",
+       "6"
+      ]
+     }
+    }
+   },
+   {
+    "text": "Your lawyer, {{de310_lawyer_name}}, also signs the petition.",
+    "if": {
+     "answer": {
+      "de310_has_lawyer": "Yes"
+     }
+    }
+   },
+   {
+    "text": "Attach the signed inventory and appraisal (DE-160 and DE-161) to the petition. Many courts also want a certified copy of the death certificate; ask the clerk."
+   },
+   {
+    "text": "Also attach the value limits sheet (DE-300). The law requires it for deaths on or after April 1, 2022.",
+    "if": {
+     "anyForms": [
+      "DE-300"
+     ]
+    }
+   },
+   {
+    "text": "Attach a copy of the will, as item 5 says.",
+    "if": {
+     "answer": {
+      "de310_will": "Yes*"
+     }
+    }
+   },
+   {
+    "text": "Attach the personal representative's written consent, as item 6b says.",
+    "if": {
+     "answer": {
+      "de310_admin": "A probate case was started, and the personal representative consented*"
+     }
+    }
+   },
+   {
+    "text": "File the original and copies with the probate clerk of the {{de310_court_county}} County Superior Court, where the person lived. Pay the $435 fee, or ask for a fee waiver.",
+    "if": {
+     "answer": {
+      "de310_residence": "They lived in this county"
+     }
+    }
+   },
+   {
+    "text": "File the original and copies with the probate clerk of the {{de310_court_county}} County Superior Court, where the home is, since the person lived outside California. Pay the $435 fee, or ask for a fee waiver.",
+    "if": {
+     "answer": {
+      "de310_residence": "They lived outside California*"
+     }
+    }
+   },
+   {
+    "text": "The clerk gives you a hearing date, time and department. Write them at the top of the petition, on the proposed order (DE-315) and on the notice of hearing (DE-120).",
+    "if": {
+     "answer": {
+      "de310_hearing_known": "No"
+     }
+    }
+   },
+   {
+    "text": "Have an adult who is not you mail a copy of the petition and the notice of hearing (DE-120) to everyone listed in the petition. Do it at least 15 days before the hearing.",
+    "if": {
+     "answerNot": {
+      "de120_proof_now": "Yes"
+     }
+    }
+   },
+   {
+    "text": "{{de120_server_name}} mailed the notice, and signs the proof of mailing already filled in on page 2. Check that it went out at least 15 days before the hearing. File the proof with the clerk before the hearing.",
+    "if": {
+     "answer": {
+      "de120_proof_now": "Yes"
+     }
+    }
+   },
+   {
+    "text": "The person who mails the papers fills in and signs the proof of mailing on page 2 of the notice. File it with the clerk before the hearing.",
+    "if": {
+     "answerNot": {
+      "de120_proof_now": "Yes"
+     }
+    }
    },
    {
     "text": "Follow your court's rule for turning in the proposed order (DE-315). Some courts want it a few days before the hearing."
@@ -10881,7 +11106,20 @@
   ],
   "steps": [
    {
-    "text": "Read every page. Check names, the case number, and why the last conservator stopped serving. Sign the petition (GC-310). The forms you sign are dated today. If you sign on a later day, cross out the date and write the day you sign. Each person asking to be conservator also fills in and signs their own confidential screening form (GC-314) and the duties form (GC-348). Read the Handbook for Conservators the duties form talks about. If you were nominated in writing (petition item 3c(1)), put a copy of that paper right after the petition, unless you added it here."
+    "text": "Read every page. Check names, the case number, and why the last conservator stopped serving. Sign the petition (GC-310); if two of you are filing, both sign. The forms you sign are dated today. If you sign on a later day, cross out the date and write the day you sign."
+   },
+   {
+    "text": "Each person asking to be conservator fills in and signs their own confidential screening form (GC-314) and the duties form (GC-348). They also read the Handbook for Conservators that the duties form talks about."
+   },
+   {
+    "text": "A proposed conservator was nominated (chosen) in writing (petition item 3c(1)). A copy of that paper goes right after the petition and with that person's screening form (GC-314). If you didn't add it in this interview, put a copy in both places before you file.",
+    "if": {
+     "answerAny": {
+      "gc314s_c1_item3": "Yes",
+      "gc314s_c2_item3": "Yes",
+      "gc314s_c3_item3": "Yes"
+     }
+    }
    },
    {
     "text": "Have the conservatee's doctor or another qualified professional fill in and sign the capacity declaration (GC-335 and its attachment, GC-335A). File it before the hearing.",
@@ -10919,7 +11157,15 @@
     "text": "File the original and copies with the probate clerk, in the same case. Put any extra page (MC-025) right after the form it goes with. Ask the clerk about the filing fee and the court investigator's fee. The clerk gives you a hearing date."
    },
    {
-    "text": "Have an adult who is not you mail the notice of hearing (GC-020) and the petition to everyone the petition lists for notice. Do it at least 15 days before the hearing. Ask the clerk or self-help center if anyone else must get notice in your case."
+    "text": "At least 15 days before the hearing, have an adult who is not you mail the notice of hearing (GC-020) and a copy of the petition. They go to the conservatee, their spouse or registered domestic partner, each relative the petition lists, any other conservator still serving, and anyone who asked the court for special notice. Ask the clerk or self-help center if anyone else must get notice in your case."
+   },
+   {
+    "text": "This is a limited conservatorship. Ask the clerk or self-help center whether the regional center that serves the conservatee must also get the notice and the petition.",
+    "if": {
+     "answer": {
+      "gc310s_limited": "Yes"
+     }
+    }
    },
    {
     "text": "Your petition says the conservatee gets veterans benefits, or is a patient of a state hospital or developmental center. Then the notice of hearing (GC-020) and the petition must also be mailed at least 15 days before the hearing. For veterans benefits, mail them to the U.S. Department of Veterans Affairs office for the court's area. For a state hospital or developmental center, mail them to the Director of State Hospitals or the Director of Developmental Services. List each one on the proof of mailing.",
@@ -10947,10 +11193,55 @@
     }
    },
    {
-    "text": "Go to the hearing. If the judge appoints you, sign your Letters (GC-350) and get certified copies. Follow your duties: for example, tell the court about a move within 30 days, and for money, file an inventory within 90 days."
+    "text": "Go to the hearing. If the judge appoints you, sign your Letters (GC-350) and get certified copies. Your appointment takes effect only when the Letters are issued.",
+    "if": {
+     "answer": {
+      "gc310s_p1_role": "Yes*"
+     }
+    }
    },
    {
-    "text": "Within 30 days after the judge signs the order (GC-340), mail a copy of it with the Notice of Conservatee's Rights (GC-341) to the conservatee and everyone on its page 3. On page 3, fill in the conservatee's lawyer (if they have one), the date the order was filed, and when and where you mailed it. Then sign it and file it."
+    "text": "Go to the hearing. If the judge appoints the person you proposed, they sign their Letters (GC-350) and get certified copies. Their appointment takes effect only when the Letters are issued.",
+    "if": {
+     "answer": {
+      "gc310s_p1_role": "No"
+     }
+    }
+   },
+   {
+    "text": "If the judge orders a bond, the new conservator of the estate buys it from a surety (bonding) company and files it with the court. The clerk issues the Letters only after the bond is filed.",
+    "if": {
+     "answer": {
+      "gc310s_bond": "Ask the court to set a bond"
+     }
+    }
+   },
+   {
+    "text": "If the judge orders money put in a blocked account, the new conservator of the estate deposits it at the bank named in the order. They file the bank's signed receipt with the court. No money can come out without a court order.",
+    "if": {
+     "answer": {
+      "gc310s_ask_1c3": "Yes"
+     }
+    }
+   },
+   {
+    "text": "A new conservator of the estate files an inventory and appraisal of the estate within 90 days after the appointment. After one year, they file an account of the money (Probate Code sections 2610 and 2620).",
+    "if": {
+     "answer": {
+      "gc310s_ask_estate": "Yes"
+     }
+    }
+   },
+   {
+    "text": "A conservator of the person tells the court within 30 days whenever the conservatee moves (Probate Code section 2352).",
+    "if": {
+     "answer": {
+      "gc310s_ask_person": "Yes"
+     }
+    }
+   },
+   {
+    "text": "Within 30 days after the judge signs the order (GC-340), the new conservator mails a copy of it with the Notice of Conservatee's Rights (GC-341). It goes to the conservatee and everyone on its page 3. On page 3, they fill in the conservatee's lawyer (if any), the date the order was filed, and when and where they mailed it. Then they sign it and file it."
    }
   ],
   "finish": {
@@ -11862,6 +12153,16 @@
    "MC-025"
   ],
   "steps": [
+   {
+    "text": "You don't know whether the debtor filed for bankruptcy. Check before you file: search the debtor's name in the federal courts' online records (PACER, pacer.uscourts.gov), or ask the bankruptcy court's clerk. A bankruptcy stops collection (11 U.S.C. section 362).",
+    "if": {
+     "answer": {
+      "appear_bankruptcy": [
+       "I don't know"
+      ]
+     }
+    }
+   },
    {
     "text": "Read your application and each declaration, then sign them under penalty of perjury, which means you swear they are true. The forms you sign are dated today. If you sign on a later day, cross out the date and write the day you sign.",
     "if": {

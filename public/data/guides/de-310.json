@@ -84,8 +84,8 @@
     "papersNote": "The California courts' own forms, filled in from your answers.",
     "after": [
       {
-        "title": "Read and wait",
-        "text": "Check the names, the date of death and the home's description. Wait until at least 40 days have passed since the death."
+        "title": "Read every page",
+        "text": "Check the names, the date of death and the home's description."
       },
       {
         "title": "Get the appraisal",
@@ -266,25 +266,151 @@
         "text": "Read every page. Check the names, the date of death, and the description of the home."
       },
       {
-        "text": "Wait until at least 40 days have passed since the death."
+        "text": "Send the inventory and appraisal (DE-160 and DE-161) to a probate referee appointed for the county. The State Controller lists referees by county at sco.ca.gov. The referee fills in the home's value, signs, and sends it back."
       },
       {
-        "text": "Send the inventory and appraisal (DE-160 and DE-161) to a probate referee appointed for the county. The State Controller lists referees by county at sco.ca.gov. The referee fills in the home's value and signs. Also file a change in ownership statement for the death of the owner with the assessor of the county where the property is. Then check box 5b on page 1 of the inventory (DE-160)."
+        "text": "File a change in ownership statement for the owner's death with the assessor of the county where the home is. Then mark box 5b on page 1 of the inventory (DE-160).",
+        "if": {
+          "answer": {
+            "de160_tax_filed": "No"
+          }
+        }
       },
       {
-        "text": "When the appraisal comes back, check that the value is within the limit on the value limits sheet (DE-300). For deaths on or after April 1, 2025, it is $750,000."
+        "text": "When the appraisal comes back, check that the value is $750,000 or less, the limit for deaths from April 1, 2025 through March 31, 2028 (form DE-300). If it is more, this petition can't be used.",
+        "if": {
+          "answer": {
+            "de310_value_limit": "$750,000*"
+          }
+        }
       },
       {
-        "text": "Every person asking for the home signs the petition (DE-310). The forms you sign are dated today. If you sign on a later day, cross out the date and write the day you sign. Attach the signed appraisal, the DE-300 sheet, and a copy of the will if there is one. Many courts also want a certified death certificate; ask the clerk."
+        "text": "When the appraisal comes back, check that the value is $184,500 or less, the limit for deaths from April 1, 2022 through March 31, 2025 (form DE-300). If it is more, this petition can't be used.",
+        "if": {
+          "answer": {
+            "de310_value_limit": "$184,500*"
+          }
+        }
       },
       {
-        "text": "File the original and copies with the probate clerk in the county where the person lived. Pay the $435 fee, or ask for a fee waiver. The clerk gives you a hearing date. Write it on the notice of hearing (DE-120)."
+        "text": "When the appraisal comes back, check that the value is $166,250 or less, the limit for deaths before April 1, 2022. If it is more, this petition can't be used.",
+        "if": {
+          "answer": {
+            "de310_value_limit": "$166,250*"
+          }
+        }
       },
       {
-        "text": "Have an adult who is not you mail a copy of the petition and the notice of hearing to everyone listed in the petition. Do it at least 15 days before the hearing. Some courts also want a copy mailed to the home's address."
+        "text": "Sign the petition (DE-310) and the inventory (DE-160).",
+        "if": {
+          "answer": {
+            "de310_petitioner": "1"
+          }
+        }
       },
       {
-        "text": "The person who mailed the papers fills in and signs the proof of mailing on page 2 of the notice of hearing. File it with the clerk before the hearing."
+        "text": "Each of the {{de310_petitioner}} people asking for the home signs the petition (DE-310). The first one also signs the inventory (DE-160).",
+        "if": {
+          "answerNot": {
+            "de310_petitioner": "1"
+          }
+        }
+      },
+      {
+        "text": "The third and later people sign on the page of added signatures, right behind page 2 of the petition.",
+        "if": {
+          "answer": {
+            "de310_petitioner": [
+              "3",
+              "4",
+              "5",
+              "6"
+            ]
+          }
+        }
+      },
+      {
+        "text": "Your lawyer, {{de310_lawyer_name}}, also signs the petition.",
+        "if": {
+          "answer": {
+            "de310_has_lawyer": "Yes"
+          }
+        }
+      },
+      {
+        "text": "Attach the signed inventory and appraisal (DE-160 and DE-161) to the petition. Many courts also want a certified copy of the death certificate; ask the clerk."
+      },
+      {
+        "text": "Also attach the value limits sheet (DE-300). The law requires it for deaths on or after April 1, 2022.",
+        "if": {
+          "anyForms": [
+            "DE-300"
+          ]
+        }
+      },
+      {
+        "text": "Attach a copy of the will, as item 5 says.",
+        "if": {
+          "answer": {
+            "de310_will": "Yes*"
+          }
+        }
+      },
+      {
+        "text": "Attach the personal representative's written consent, as item 6b says.",
+        "if": {
+          "answer": {
+            "de310_admin": "A probate case was started, and the personal representative consented*"
+          }
+        }
+      },
+      {
+        "text": "File the original and copies with the probate clerk of the {{de310_court_county}} County Superior Court, where the person lived. Pay the $435 fee, or ask for a fee waiver.",
+        "if": {
+          "answer": {
+            "de310_residence": "They lived in this county"
+          }
+        }
+      },
+      {
+        "text": "File the original and copies with the probate clerk of the {{de310_court_county}} County Superior Court, where the home is, since the person lived outside California. Pay the $435 fee, or ask for a fee waiver.",
+        "if": {
+          "answer": {
+            "de310_residence": "They lived outside California*"
+          }
+        }
+      },
+      {
+        "text": "The clerk gives you a hearing date, time and department. Write them at the top of the petition, on the proposed order (DE-315) and on the notice of hearing (DE-120).",
+        "if": {
+          "answer": {
+            "de310_hearing_known": "No"
+          }
+        }
+      },
+      {
+        "text": "Have an adult who is not you mail a copy of the petition and the notice of hearing (DE-120) to everyone listed in the petition. Do it at least 15 days before the hearing.",
+        "if": {
+          "answerNot": {
+            "de120_proof_now": "Yes"
+          }
+        }
+      },
+      {
+        "text": "{{de120_server_name}} mailed the notice, and signs the proof of mailing already filled in on page 2. Check that it went out at least 15 days before the hearing. File the proof with the clerk before the hearing.",
+        "if": {
+          "answer": {
+            "de120_proof_now": "Yes"
+          }
+        }
+      },
+      {
+        "text": "The person who mails the papers fills in and signs the proof of mailing on page 2 of the notice. File it with the clerk before the hearing.",
+        "if": {
+          "answerNot": {
+            "de120_proof_now": "Yes"
+          }
+        }
       },
       {
         "text": "Follow your court's rule for turning in the proposed order (DE-315). Some courts want it a few days before the hearing."

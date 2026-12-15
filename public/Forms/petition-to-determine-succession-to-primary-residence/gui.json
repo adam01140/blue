@@ -2108,8 +2108,8 @@
           "nodeId": "de310_death_place_q"
         },
         {
-          "questionId": 14,
-          "text": "Where did the decedent live when they died?",
+          "questionId": 128,
+          "text": "Is the home you are asking the court for in California?",
           "type": "dropdown",
           "logic": {
             "enabled": true,
@@ -2117,6 +2117,115 @@
               {
                 "prevQuestion": "12",
                 "prevAnswer": "Any Text"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "Yes, it is in California",
+                "type": "checkbox",
+                "nodeId": "de310_home_in_ca_yes",
+                "textboxText": ""
+              },
+              {
+                "trigger": "No, it is in another state or country",
+                "type": "checkbox",
+                "nodeId": "de310_home_in_ca_no",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "128",
+                "prevAnswer": "No, it is in another state or country",
+                "message": "This petition is only for the person's main home in California (Probate Code section 13151; DE-310 item 1). A home in another state or country passes under that place's own laws. Ask a court self-help center or a lawyer there what to do."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "This petition is only for a home in California that was the person's main home."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "Yes, it is in California",
+            "No, it is in another state or country"
+          ],
+          "labels": [],
+          "nameId": "de310_home_in_ca",
+          "placeholder": ""
+        },
+        {
+          "questionId": 14,
+          "text": "Where did the decedent live when they died?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "128",
+                "prevAnswer": "Yes, it is in California"
               }
             ]
           },
@@ -2277,7 +2386,7 @@
               {
                 "prevQuestion": "15",
                 "prevAnswer": "A probate case was started, and the personal representative has not consented",
-                "message": "This petition can't be used while a probate case for the estate is open in California, unless the personal representative consents in writing (DE-310 item 6). Ask the personal representative for a written consent, or the home passes in the probate case."
+                "message": "This petition can't be used when a probate case for the estate is open in California, or has been, unless the personal representative consents in writing to it (Probate Code section 13150 and following; DE-310 item 6). The personal representative is the executor or administrator the court appointed. Ask them to sign a written consent, which goes with the petition. Then come back and choose the answer that they consented. If they don't, the home passes in the probate case."
               }
             ]
           },
@@ -2744,7 +2853,7 @@
               {
                 "prevQuestion": "19",
                 "prevAnswer": "No",
-                "message": "This petition can be used only if an estate case in another state or country was never started, or has been finished (DE-310 item 7). While that case is still open, ask the court there, or a lawyer, what to do about the California home."
+                "message": "This petition can be used only when an estate case in another state or country was never started, or has been finished (Probate Code section 13152; DE-310 item 7). While that case is still open, ask the court there, or a lawyer, what to do about the California home."
               }
             ]
           },
@@ -3301,7 +3410,7 @@
               {
                 "prevQuestion": "126",
                 "prevAnswer": "No",
-                "message": "This petition is only for the decedent's main home in California (DE-310 item 1). If all of their California real property was worth $69,625 or less (deaths on or after April 1, 2025), FormStar's \"Affidavit re Real Property of Small Value\" may fit. Otherwise the property passes through probate (\"Open a probate estate\")."
+                "message": "This petition is only for the home the person lived in as their main home in California (Probate Code section 13151; DE-310 items 1 and 11). A rental or a vacation home doesn't qualify. If all of their California real property was worth $69,625 or less (deaths on or after April 1, 2025), FormStar's \"Affidavit re Real Property of Small Value\" may fit (Probate Code section 13200). Otherwise the property usually passes through probate, a court case for the estate. FormStar's \"Open a probate estate\" starts one."
               }
             ]
           },
@@ -3522,7 +3631,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "Item 8. The form says the gross value, at the time of death, of the decedent's interest in the home, as shown by the appraisal attached to the petition, did not exceed the amount on the line for the date of death (gross value means the full value, before subtracting any mortgage or other debt). It says a probate referee appointed for the county performs the appraisal (Probate Code sections 8901 and 8902). The inventory and appraisal (forms DE-160 and DE-161) and, for a death on or after April 1, 2022, form DE-300, which lists the limits, are printed with your forms to go with the petition."
+            "text": "Item 8. Choose the line for the date of death you gave: the limit depends on it. The form says the gross value, at the time of death, of the decedent's interest in the home, as shown by the appraisal attached to the petition, did not exceed the amount on the line for the date of death (gross value means the full value, before subtracting any mortgage or other debt). It says a probate referee appointed for the county performs the appraisal (Probate Code sections 8901 and 8902). The inventory and appraisal (forms DE-160 and DE-161) and, for a death on or after April 1, 2022, form DE-300, which lists the limits, are printed with your forms to go with the petition."
           },
           "infoBox": {
             "enabled": false,
@@ -3636,7 +3745,7 @@
               {
                 "prevQuestion": "127",
                 "prevAnswer": "No, it was worth more",
-                "message": "This petition can be used only when the decedent's interest in the home, at its full value on the date of death, was within the limit (DE-310 item 8: $750,000 for deaths on or after April 1, 2025). Otherwise the home passes through probate (\"Open a probate estate\")."
+                "message": "This petition can be used only when the person's interest in the home was worth no more than the limit on the date of death (Probate Code section 13151; DE-310 item 8). Count its full value, before any loan is subtracted. The limit is $750,000 for deaths from April 1, 2025 through March 31, 2028, $184,500 for deaths from April 1, 2022 through March 31, 2025, and $166,250 before then (form DE-300). Otherwise the home usually passes through probate, a court case for the estate. FormStar's \"Open a probate estate\" starts one. A surviving spouse or registered domestic partner may use FormStar's \"Spousal or domestic partner property petition\" instead."
               }
             ]
           },
@@ -3709,10 +3818,6 @@
               {
                 "prevQuestion": "127",
                 "prevAnswer": "I'm not sure yet: it hasn't been appraised"
-              },
-              {
-                "prevQuestion": "127",
-                "prevAnswer": "No, it was worth more"
               }
             ]
           },
@@ -8384,7 +8489,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 13,
-  "questionCounter": 128,
+  "questionCounter": 129,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Petition to Determine Succession to Primary Residence",
@@ -10572,6 +10677,42 @@
       ]
     },
     {
+      "nameId": "de310_too_soon_check",
+      "_why": "Scenario rollout, December 15, 2026: DE-310 item 3 says at least 40 days have passed since the death, and the petition can be filed no sooner (Probate Code section 13151). Days from the date of death to today, each date as a count of days (current_date is MM-DD-YYYY, the date box YYYY-MM-DD; leap years counted): fewer than 40, or a date still to come, holds Next on the date of death's page with why and what to do.",
+      "formula": {
+        "expr": "(365 * (digits(current_date, 5, 4) - (digits(current_date, 1, 2) <= 2)) + floor((digits(current_date, 5, 4) - (digits(current_date, 1, 2) <= 2)) / 4) - floor((digits(current_date, 5, 4) - (digits(current_date, 1, 2) <= 2)) / 100) + floor((digits(current_date, 5, 4) - (digits(current_date, 1, 2) <= 2)) / 400) + floor((153 * (digits(current_date, 1, 2) + if(digits(current_date, 1, 2) <= 2, 9, -3)) + 2) / 5) + digits(current_date, 3, 2)) - (365 * (digits(de310_death_date, 1, 4) - (digits(de310_death_date, 5, 2) <= 2)) + floor((digits(de310_death_date, 1, 4) - (digits(de310_death_date, 5, 2) <= 2)) / 4) - floor((digits(de310_death_date, 1, 4) - (digits(de310_death_date, 5, 2) <= 2)) / 100) + floor((digits(de310_death_date, 1, 4) - (digits(de310_death_date, 5, 2) <= 2)) / 400) + floor((153 * (digits(de310_death_date, 5, 2) + if(digits(de310_death_date, 5, 2) <= 2, 9, -3)) + 2) / 5) + digits(de310_death_date, 7, 2)) < 40",
+        "when": "de310_death_date"
+      },
+      "holdWhere": [
+        "de310_death_date"
+      ],
+      "holdNext": "At least 40 days must pass after the death before this petition can be filed (Probate Code section 13151; DE-310 item 3). From the date of death you gave, 40 days have not passed yet. Come back once they have, and make your papers then. If the date is wrong, fix it to go on."
+    },
+    {
+      "nameId": "de310_death_ymd",
+      "_why": "Scenario rollout, December 15, 2026: DE-310 item 8's limit is set by the date of death, a: before April 1, 2022 ($166,250), b: on or after April 1, 2022 and before April 1, 2025 ($184,500), c: on or after April 1, 2025 and before April 1, 2028 ($750,000) (DE-310 item 8; DE-300; Probate Code sections 890 and 13151). The limit question's answer ticks item 8's box (and DE-315 item 6) and switches DE-300 on, so a line that doesn't match the date of death printed a sworn statement that contradicts item 2a. The date of death as one number, YYYYMMDD, for the check below: read from this box, the check holds only on the limit's page, never on the date's own page (where the limit can't be changed).",
+      "formula": {
+        "expr": "digits(de310_death_date)",
+        "when": "de310_death_date",
+        "plain": true
+      }
+    },
+    {
+      "nameId": "de310_limit_date_check",
+      "_why": "Scenario rollout, December 15, 2026: DE-310 item 8's limit is set by the date of death, a: before April 1, 2022 ($166,250), b: on or after April 1, 2022 and before April 1, 2025 ($184,500), c: on or after April 1, 2025 and before April 1, 2028 ($750,000) (DE-310 item 8; DE-300; Probate Code sections 890 and 13151). The limit question's answer ticks item 8's box (and DE-315 item 6) and switches DE-300 on, so a line that doesn't match the date of death printed a sworn statement that contradicts item 2a. Holds Next on the limit question's page while the line chosen doesn't match the date of death. fillDate dates a filled path 7 months back, which both recorded paths' line ($750,000) matches and which passes the 40-day check.",
+      "formula": {
+        "expr": "de310_death_ymd > 0 && ((de310_limit_before_2022 && de310_death_ymd >= 20220401) || (de310_limit_2022_2025 && (de310_death_ymd < 20220401 || de310_death_ymd >= 20250401)) || (de310_limit_2025_2028 && (de310_death_ymd < 20250401 || de310_death_ymd >= 20280401)))",
+        "when": "de310_death_date"
+      },
+      "holdWhere": [
+        "de310_value_limit"
+      ],
+      "fillDate": {
+        "months": -7
+      },
+      "holdNext": "The value limit you chose doesn't match the date of death you gave. The limit depends on when the person died (Probate Code section 13151; DE-310 item 8; form DE-300). It is $166,250 for a death before April 1, 2022, $184,500 for a death from April 1, 2022 through March 31, 2025, and $750,000 for a death from April 1, 2025 through March 31, 2028. Choose the line for the date of death. If the date is wrong, fix it to go on."
+    },
+    {
       "nameId": "de160_decedent",
       "tickWhen": {
         "all": []
@@ -10713,12 +10854,9 @@
     },
     {
       "nameId": "de161_pages",
-      "wordsWhenTicked": [
-        {
-          "when": "de310_decedent_name",
-          "words": "1"
-        }
-      ]
+      "_why": "Scenario rollout, December 15, 2026: DE-161's Page __ of __ total pages counts the attachment's own page and the MC-025 sheets that continue it with the legal descriptions (DE-161, Attachment 2), as the page draws them; it printed 1 of 1 beside a continuation page (found on DE-305 and DE-310).",
+      "pagesOfFormsAttachedTo": "DE-161",
+      "includeOwnPages": true
     },
     {
       "nameId": "de161_item_1_loc_at",
@@ -11961,9 +12099,10 @@
             "de310_hearing_dept": "~dept",
             "de310_hearing_room": "~oom[end]",
             "de310_decedent_name": "de310_decedent_name Maria Elena Rodriguez-Vasquez 1847 North W[end]",
-            "de310_death_date": "2024-06-15",
             "de310_death_city": "de310_death_city Mar[end]",
             "de310_death_region": "de310_death_region M[end]",
+            "de310_home_in_ca": "Yes, it is in California",
+            "de310_home_in_ca_dropdown": "Yes, it is in California",
             "de310_residence": "They lived outside California and owned property in this county",
             "de310_residence_dropdown": "They lived outside California and owned property in this county",
             "de310_admin": "A probate case was started, and the personal representative consented to this petition",
@@ -12347,7 +12486,7 @@
             "de315_caption_city_state_zip": "de310_caption_city Maria Elena Rodri[end] WY 90210",
             "de161_attachment_no": "2",
             "de161_page": "1",
-            "de161_pages": "1",
+            "de161_pages": "2",
             "de161_item_1_loc_at": "Real property commonly known as de310_property_street, de310_property_city CA 90210",
             "de161_item_1_loc_none": "Real property",
             "de161_item_1_loc": "Real property commonly known as de310_property_street, de310_property_city CA 90210",
@@ -12402,6 +12541,7 @@
             "de120_served_petition_yes": true,
             "de310_main_home_yes": true,
             "de310_value_ok_yes": true,
+            "de310_home_in_ca_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -12425,6 +12565,7 @@
             "question-container-11",
             "question-container-12",
             "question-container-13",
+            "question-container-128",
             "question-container-14",
             "question-container-15",
             "question-container-16",
@@ -12481,7 +12622,7 @@
             "question-container-105"
           ],
           "markers": true,
-          "logic": "22267:13dy8bl"
+          "logic": "22442:nj8npx"
         },
         "minimum": {
           "values": {
@@ -12502,9 +12643,10 @@
             "de310_hearing_known": "No",
             "de310_hearing_known_dropdown": "No",
             "de310_decedent_name": "de310_decedent_name",
-            "de310_death_date": "2024-06-15",
             "de310_death_city": "de310_death_city",
             "de310_death_region": "de310_death_region",
+            "de310_home_in_ca": "Yes, it is in California",
+            "de310_home_in_ca_dropdown": "Yes, it is in California",
             "de310_residence": "They lived outside California and owned property in this county",
             "de310_residence_dropdown": "They lived outside California and owned property in this county",
             "de310_admin": "No probate case has been started in California",
@@ -12612,7 +12754,7 @@
             "de315_caption_city_state_zip": "de310_caption_city IL 90210",
             "de161_attachment_no": "2",
             "de161_page": "1",
-            "de161_pages": "1",
+            "de161_pages": "2",
             "de161_item_1_loc_at": "Real property commonly known as de310_property_street, de310_property_city CA 90210",
             "de161_item_1_loc_none": "Real property",
             "de161_item_1_loc": "Real property commonly known as de310_property_street, de310_property_city CA 90210",
@@ -12655,6 +12797,7 @@
             "de120_proof_now_no": true,
             "de310_main_home_yes": true,
             "de310_value_ok_unsure": true,
+            "de310_home_in_ca_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -12673,6 +12816,7 @@
             "question-container-11",
             "question-container-12",
             "question-container-13",
+            "question-container-128",
             "question-container-14",
             "question-container-15",
             "question-container-17",
@@ -12705,9 +12849,9 @@
             "question-container-98"
           ],
           "markers": true,
-          "logic": "22267:13dy8bl"
+          "logic": "22442:nj8npx"
         },
-        "bakedAt": "2026-12-09T20:46:30.114Z"
+        "bakedAt": "2026-12-15T18:35:41.471Z"
       },
       "section": {
         "maximum": {
@@ -12734,9 +12878,10 @@
             "de310_hearing_dept": "~dept",
             "de310_hearing_room": "~oom[end]",
             "de310_decedent_name": "de310_decedent_name Maria Elena Rodriguez-Vasquez 1847 North W[end]",
-            "de310_death_date": "2024-06-15",
             "de310_death_city": "de310_death_city Mar[end]",
             "de310_death_region": "de310_death_region M[end]",
+            "de310_home_in_ca": "Yes, it is in California",
+            "de310_home_in_ca_dropdown": "Yes, it is in California",
             "de310_residence": "They lived outside California and owned property in this county",
             "de310_residence_dropdown": "They lived outside California and owned property in this county",
             "de310_admin": "A probate case was started, and the personal representative consented to this petition",
@@ -13120,7 +13265,7 @@
             "de315_caption_city_state_zip": "de310_caption_city Maria Elena Rodri[end] WY 90210",
             "de161_attachment_no": "2",
             "de161_page": "1",
-            "de161_pages": "1",
+            "de161_pages": "2",
             "de161_item_1_loc_at": "Real property commonly known as de310_property_street, de310_property_city CA 90210",
             "de161_item_1_loc_none": "Real property",
             "de161_item_1_loc": "Real property commonly known as de310_property_street, de310_property_city CA 90210",
@@ -13175,6 +13320,7 @@
             "de120_served_petition_yes": true,
             "de310_main_home_yes": true,
             "de310_value_ok_yes": true,
+            "de310_home_in_ca_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -13198,6 +13344,7 @@
             "question-container-11",
             "question-container-12",
             "question-container-13",
+            "question-container-128",
             "question-container-14",
             "question-container-15",
             "question-container-16",
@@ -13254,7 +13401,7 @@
             "question-container-105"
           ],
           "markers": true,
-          "logic": "22262:1ntqzgq"
+          "logic": "22437:nh73dq"
         },
         "minimum": {
           "values": {
@@ -13275,9 +13422,10 @@
             "de310_hearing_known": "No",
             "de310_hearing_known_dropdown": "No",
             "de310_decedent_name": "de310_decedent_name",
-            "de310_death_date": "2024-06-15",
             "de310_death_city": "de310_death_city",
             "de310_death_region": "de310_death_region",
+            "de310_home_in_ca": "Yes, it is in California",
+            "de310_home_in_ca_dropdown": "Yes, it is in California",
             "de310_residence": "They lived outside California and owned property in this county",
             "de310_residence_dropdown": "They lived outside California and owned property in this county",
             "de310_admin": "No probate case has been started in California",
@@ -13385,7 +13533,7 @@
             "de315_caption_city_state_zip": "de310_caption_city IL 90210",
             "de161_attachment_no": "2",
             "de161_page": "1",
-            "de161_pages": "1",
+            "de161_pages": "2",
             "de161_item_1_loc_at": "Real property commonly known as de310_property_street, de310_property_city CA 90210",
             "de161_item_1_loc_none": "Real property",
             "de161_item_1_loc": "Real property commonly known as de310_property_street, de310_property_city CA 90210",
@@ -13428,6 +13576,7 @@
             "de120_proof_now_no": true,
             "de310_main_home_yes": true,
             "de310_value_ok_unsure": true,
+            "de310_home_in_ca_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -13446,6 +13595,7 @@
             "question-container-11",
             "question-container-12",
             "question-container-13",
+            "question-container-128",
             "question-container-14",
             "question-container-15",
             "question-container-17",
@@ -13478,11 +13628,11 @@
             "question-container-98"
           ],
           "markers": true,
-          "logic": "22262:1ntqzgq"
+          "logic": "22437:nh73dq"
         },
-        "bakedAt": "2026-12-09T20:46:45.459Z"
+        "bakedAt": "2026-12-15T18:35:56.378Z"
       }
     },
-    "bakedAt": "2026-12-09T20:46:45.459Z"
+    "bakedAt": "2026-12-15T18:35:56.379Z"
   }
 }

@@ -1917,7 +1917,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "Item 4. The form says the gross value, on the date of death, of all the decedent's real property in California, as shown by the inventory and appraisal attached to the affidavit and not counting real property described in Probate Code section 13050, did not exceed the amount on the line for the date of death. Item 7 says the appraisal was made by a probate referee appointed by the State Controller for the county where the property is. Gross value means the full value, before subtracting any mortgage or other debt. The inventory and appraisal (forms DE-160 and DE-161) and, for a death on or after April 1, 2022, form DE-300, which lists these limits, are printed with your forms to go with the affidavit."
+            "text": "Item 4. Choose the line for the date of death you gave: the limit depends on it. The form says the gross value, on the date of death, of all the decedent's real property in California, as shown by the inventory and appraisal attached to the affidavit and not counting real property described in Probate Code section 13050, did not exceed the amount on the line for the date of death. Item 7 says the appraisal was made by a probate referee appointed by the State Controller for the county where the property is. Gross value means the full value, before subtracting any mortgage or other debt. The inventory and appraisal (forms DE-160 and DE-161) and, for a death on or after April 1, 2022, form DE-300, which lists these limits, are printed with your forms to go with the affidavit."
           },
           "infoBox": {
             "enabled": false,
@@ -4979,7 +4979,7 @@
     },
     {
       "nameId": "de305_too_soon_check",
-      "_why": "Scenario rollout, December 15, 2026: DE-305 item 2 swears at least six months have passed since the death, and the affidavit can be used no sooner (Probate Code section 13200). Whole months from the date of death to today, from the two dates (current_date is MM-DD-YYYY, the date box YYYY-MM-DD; a day of the month not reached yet leaves that month unfinished): fewer than 6, or a date still to come, holds Next on the date of death's page with why and what to do. fillDate dates a filled path 7 months back, so the fill buttons and recorded paths pass it on any day.",
+      "_why": "Scenario rollout, December 15, 2026: DE-305 item 2 swears at least six months have passed since the death, and the affidavit can be used no sooner (Probate Code section 13200). Whole months from the date of death to today, from the two dates (current_date is MM-DD-YYYY, the date box YYYY-MM-DD; a day of the month not reached yet leaves that month unfinished): fewer than 6, or a date still to come, holds Next on the date of death's page with why and what to do. No fillDate: a date of death 6 months or more back passes on every later day, so the fill buttons' fixed sample date passes too, and a fillDate would make the page treat the typed date of death as a date from today and leave it blank on DE-305, a paper signed before a notary (signed-later.js; scenario rollout, December 15, 2026).",
       "formula": {
         "expr": "(digits(current_date, 5, 4) - digits(de305_death_date, 1, 4)) * 12 + digits(current_date, 1, 2) - digits(de305_death_date, 5, 2) - (digits(current_date, 3, 2) < digits(de305_death_date, 7, 2)) < 6",
         "when": "de305_death_date"
@@ -4987,10 +4987,31 @@
       "holdWhere": [
         "de305_death_date"
       ],
+      "holdNext": "At least 6 months must pass after the death before this affidavit can be used (Probate Code section 13200; DE-305 item 2). From the date of death you gave, 6 months have not passed yet. Come back once they have, and make your papers then. If it was the person's main home in California, FormStar's \"Petition to Determine Succession to Primary Residence\" can be filed sooner, 40 days after the death (Probate Code section 13151). If the date is wrong, fix it to go on."
+    },
+    {
+      "nameId": "de305_death_ymd",
+      "_why": "Scenario rollout, December 15, 2026 (lead's review): DE-305 item 4's limit is set by the date of death, a: before April 1, 2022 ($55,425), b: on or after April 1, 2022 and before April 1, 2025 ($61,500), c: on or after April 1, 2025 ($69,625) (DE-305 item 4; DE-300; Probate Code section 890). The answer to the limit question ticks the item 4 box and switches DE-300 on, so a line that doesn't match the date of death printed a sworn statement that contradicts item 1. The date of death as one number, YYYYMMDD, for the check below: read from this box, the check holds only on the limit's page, never on the date's own page (where the limit can't be changed).",
+      "formula": {
+        "expr": "digits(de305_death_date)",
+        "when": "de305_death_date",
+        "plain": true
+      }
+    },
+    {
+      "nameId": "de305_limit_date_check",
+      "_why": "Scenario rollout, December 15, 2026 (lead's review): DE-305 item 4's limit is set by the date of death, a: before April 1, 2022 ($55,425), b: on or after April 1, 2022 and before April 1, 2025 ($61,500), c: on or after April 1, 2025 ($69,625) (DE-305 item 4; DE-300; Probate Code section 890). The answer to the limit question ticks the item 4 box and switches DE-300 on, so a line that doesn't match the date of death printed a sworn statement that contradicts item 1. Holds Next on the limit question's page while the line chosen doesn't match the date of death. fillDate dates a filled path 7 months back, which both recorded paths' line ($69,625) matches, and which passes the 6-month check (de305_too_soon_check).",
+      "formula": {
+        "expr": "de305_death_ymd > 0 && ((de305_limit_before_2022 && de305_death_ymd >= 20220401) || (de305_limit_2022_2025 && (de305_death_ymd < 20220401 || de305_death_ymd >= 20250401)) || (de305_limit_after_2025 && de305_death_ymd < 20250401))",
+        "when": "de305_death_date"
+      },
+      "holdWhere": [
+        "de305_value_limit"
+      ],
       "fillDate": {
         "months": -7
       },
-      "holdNext": "At least 6 months must pass after the death before this affidavit can be used (Probate Code section 13200; DE-305 item 2). From the date of death you gave, 6 months have not passed yet. Come back once they have, and make your papers then. If it was the person's main home in California, FormStar's \"Petition to Determine Succession to Primary Residence\" can be filed sooner, 40 days after the death (Probate Code section 13151). If the date is wrong, fix it to go on."
+      "holdNext": "The value limit you chose doesn't match the date of death you gave. The limit depends on when the person died (Probate Code section 13200; DE-305 item 4; form DE-300). It is $55,425 for a death before April 1, 2022, $61,500 for a death from April 1, 2022 through March 31, 2025, and $69,625 for a death on or after April 1, 2025. Choose the line for the date of death. If the date is wrong, fix it to go on."
     },
     {
       "nameId": "de160_decedent",
@@ -5147,12 +5168,9 @@
     },
     {
       "nameId": "de161_pages",
-      "wordsWhenTicked": [
-        {
-          "when": "de305_decedent_name",
-          "words": "1"
-        }
-      ]
+      "_why": "Scenario rollout, December 15, 2026 (lead's review): DE-161's Page __ of __ total pages counts the attachment's own page and the MC-025 sheets that continue it with the legal descriptions (DE-161, Attachment 2), as the page draws them; it printed 1 of 1 beside a continuation page.",
+      "pagesOfFormsAttachedTo": "DE-161",
+      "includeOwnPages": true
     },
     {
       "nameId": "de161_item_1_loc_at",
@@ -6853,7 +6871,7 @@
             "de160_sign_name": "de305_declarant_1_name, de305_declarant_1_entity",
             "de161_attachment_no": "2",
             "de161_page": "1",
-            "de161_pages": "1",
+            "de161_pages": "2",
             "de161_item_1_loc_at": "Real property commonly known as de161_location",
             "de161_item_1_loc_none": "Real property",
             "de161_item_1_loc": "Real property commonly known as de161_location",
@@ -7111,7 +7129,7 @@
             "de160_sign_name": "de305_declarant_1_name, de305_declarant_1_entity",
             "de161_attachment_no": "2",
             "de161_page": "1",
-            "de161_pages": "1",
+            "de161_pages": "2",
             "de161_item_1_loc_at": "Real property commonly known as de161_location",
             "de161_item_1_loc_none": "Real property",
             "de161_item_1_loc": "Real property commonly known as de161_location",
@@ -7189,7 +7207,7 @@
           "markers": true,
           "logic": "14736:hqzyg3"
         },
-        "bakedAt": "2026-12-15T14:42:37.859Z"
+        "bakedAt": "2026-12-15T18:21:13.106Z"
       },
       "section": {
         "maximum": {
@@ -7370,7 +7388,7 @@
             "de160_sign_name": "de305_declarant_1_name, de305_declarant_1_entity",
             "de161_attachment_no": "2",
             "de161_page": "1",
-            "de161_pages": "1",
+            "de161_pages": "2",
             "de161_item_1_loc_at": "Real property commonly known as de161_location",
             "de161_item_1_loc_none": "Real property",
             "de161_item_1_loc": "Real property commonly known as de161_location",
@@ -7628,7 +7646,7 @@
             "de160_sign_name": "de305_declarant_1_name, de305_declarant_1_entity",
             "de161_attachment_no": "2",
             "de161_page": "1",
-            "de161_pages": "1",
+            "de161_pages": "2",
             "de161_item_1_loc_at": "Real property commonly known as de161_location",
             "de161_item_1_loc_none": "Real property",
             "de161_item_1_loc": "Real property commonly known as de161_location",
@@ -7706,9 +7724,9 @@
           "markers": true,
           "logic": "14731:4v8sdo"
         },
-        "bakedAt": "2026-12-15T14:42:51.930Z"
+        "bakedAt": "2026-12-15T18:21:27.262Z"
       }
     },
-    "bakedAt": "2026-12-15T14:42:51.930Z"
+    "bakedAt": "2026-12-15T18:21:27.262Z"
   }
 }

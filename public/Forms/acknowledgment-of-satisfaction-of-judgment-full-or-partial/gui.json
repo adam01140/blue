@@ -5,12 +5,155 @@
       "sectionName": "The Court and Case",
       "questions": [
         {
-          "questionId": 1,
-          "text": "Which county is the court in?",
+          "questionId": 24,
+          "text": "Which of these describes the judgment?",
           "type": "dropdown",
           "logic": {
             "enabled": false,
             "conditions": []
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "A small claims judgment, paid in full or satisfied another way, and an Abstract of Judgment was recorded",
+                "type": "checkbox",
+                "nodeId": "satisfied_kind_sc_abstract",
+                "textboxText": ""
+              },
+              {
+                "trigger": "A small claims judgment that isn't paid in full yet",
+                "type": "checkbox",
+                "nodeId": "satisfied_kind_sc_not_full",
+                "textboxText": ""
+              },
+              {
+                "trigger": "A judgment in a civil case that wasn't small claims",
+                "type": "checkbox",
+                "nodeId": "satisfied_kind_civil",
+                "textboxText": ""
+              },
+              {
+                "trigger": "A small claims judgment, paid in full or satisfied another way, and no Abstract of Judgment was recorded",
+                "type": "checkbox",
+                "nodeId": "satisfied_kind_sc_full_no_abstract",
+                "textboxText": ""
+              },
+              {
+                "trigger": "It orders me to pay someone else",
+                "type": "checkbox",
+                "nodeId": "satisfied_kind_debtor",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "24",
+                "prevAnswer": "A small claims judgment, paid in full or satisfied another way, and no Abstract of Judgment was recorded",
+                "message": "A small claims judgment paid in full, with no Abstract of Judgment recorded, is reported on the shorter small claims form: the Acknowledgment of Satisfaction of Judgment (SC-290). You don't need a notary for it (Code of Civil Procedure section 116.850; the instructions on form SC-290). FormStar makes it in its Acknowledgment of Satisfaction of Judgment (Small Claims) interview, listed with the small claims forms. The court must have it within 14 days of your being paid."
+              },
+              {
+                "prevQuestion": "24",
+                "prevAnswer": "It orders me to pay someone else",
+                "message": "Only the one the judgment says is owed the money (the judgment creditor), someone the judgment was assigned to, or their lawyer can sign this acknowledgment (Code of Civil Procedure section 724.030). If you paid the judgment, the creditor must file it with the court. Ask them in writing to do it, and send your letter by certified mail with a return receipt (Code of Civil Procedure section 724.050). The letter must warn them that they have 15 days after getting it, and what happens if they don't. If they still don't do it, you can ask the court to order it or to enter the judgment as paid, and they may owe you $100 plus your losses. Your court's self-help center, or in small claims your county's small claims advisor, can help you for free."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Look at the judgment or the Notice of Entry of Judgment. An Abstract of Judgment is a paper the creditor records with a county recorder to put a lien on the debtor's real estate. A certified copy of the judgment recorded there counts as one too."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "A small claims judgment, paid in full or satisfied another way, and an Abstract of Judgment was recorded",
+            "A small claims judgment that isn't paid in full yet",
+            "A judgment in a civil case that wasn't small claims",
+            "A small claims judgment, paid in full or satisfied another way, and no Abstract of Judgment was recorded",
+            "It orders me to pay someone else"
+          ],
+          "labels": [],
+          "nameId": "satisfied_judgment_kind",
+          "placeholder": ""
+        },
+        {
+          "questionId": 1,
+          "text": "Which county is the court in?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "24",
+                "prevAnswer": "A small claims judgment, paid in full or satisfied another way, and an Abstract of Judgment was recorded"
+              },
+              {
+                "prevQuestion": "24",
+                "prevAnswer": "A small claims judgment that isn't paid in full yet"
+              },
+              {
+                "prevQuestion": "24",
+                "prevAnswer": "A judgment in a civil case that wasn't small claims"
+              }
+            ]
           },
           "jump": {
             "enabled": false,
@@ -1118,7 +1261,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "You are the judgment creditor (the person or business the court ordered to be paid) or the person the judgment was assigned to. The form says the creditor's name must be written as it is shown on any Abstract of Judgment that was recorded and is being released."
+            "text": "If you are the judgment creditor (the one the court ordered to be paid), or the judgment was assigned to you, write your name as it is shown on any Abstract of Judgment that was recorded. A business gives its own name. If you're the creditor's lawyer, give your own name and State Bar number, like this: Ana Ruiz, State Bar No. 245678."
           },
           "infoBox": {
             "enabled": false,
@@ -1366,7 +1509,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "The phone number is needed; fax and email can be left empty."
+            "text": "Fax and email can be left blank. Leave the phone blank too if you have no phone, for example while you're in jail or prison. The court can write to you at your mailing address."
           },
           "infoBox": {
             "enabled": false,
@@ -1417,7 +1560,8 @@
               "label": "Phone",
               "nodeId": "satisfied_filer_phone",
               "order": 1,
-              "prefill": ""
+              "prefill": "",
+              "required": "optional"
             },
             {
               "type": "phone",
@@ -1458,7 +1602,7 @@
         },
         {
           "questionId": 9,
-          "text": "Are you the judgment creditor, or an assignee of record?",
+          "text": "Are you the judgment creditor, an assignee of record, or the creditor's lawyer?",
           "type": "dropdown",
           "logic": {
             "enabled": true,
@@ -1484,13 +1628,19 @@
               {
                 "trigger": "The judgment creditor (the person or business the court ordered to be paid)",
                 "type": "checkbox",
-                "nodeId": "satisfied_role_creditor",
+                "nodeId": "satisfied_role_self",
                 "textboxText": ""
               },
               {
                 "trigger": "An assignee of record (the judgment was assigned to me, and the assignment was filed with the court)",
                 "type": "checkbox",
-                "nodeId": "satisfied_role_assignee",
+                "nodeId": "satisfied_role_assignee_self",
+                "textboxText": ""
+              },
+              {
+                "trigger": "A lawyer for the judgment creditor",
+                "type": "checkbox",
+                "nodeId": "satisfied_role_creditor_lawyer",
                 "textboxText": ""
               }
             ]
@@ -1553,7 +1703,8 @@
           },
           "options": [
             "The judgment creditor (the person or business the court ordered to be paid)",
-            "An assignee of record (the judgment was assigned to me, and the assignment was filed with the court)"
+            "An assignee of record (the judgment was assigned to me, and the assignment was filed with the court)",
+            "A lawyer for the judgment creditor"
           ],
           "labels": [],
           "nameId": "satisfied_role",
@@ -1569,6 +1720,10 @@
               {
                 "prevQuestion": "9",
                 "prevAnswer": "An assignee of record (the judgment was assigned to me, and the assignment was filed with the court)"
+              },
+              {
+                "prevQuestion": "9",
+                "prevAnswer": "A lawyer for the judgment creditor"
               }
             ]
           },
@@ -1609,7 +1764,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "Item 2: the person or business who won the case and assigned the judgment to you. The form says the name must be written as it is shown on any Abstract of Judgment that was recorded and is being released."
+            "text": "The person or business the judgment says is owed the money: your client, if you're the creditor's lawyer, or the one who assigned the judgment to you. Write the name as it is shown on any Abstract of Judgment that was recorded."
           },
           "infoBox": {
             "enabled": false,
@@ -1741,6 +1896,10 @@
               {
                 "prevQuestion": "9",
                 "prevAnswer": "An assignee of record (the judgment was assigned to me, and the assignment was filed with the court)"
+              },
+              {
+                "prevQuestion": "9",
+                "prevAnswer": "A lawyer for the judgment creditor"
               }
             ]
           },
@@ -1773,6 +1932,12 @@
                 "type": "checkbox",
                 "nodeId": "satisfied_installment",
                 "textboxText": ""
+              },
+              {
+                "trigger": "None of these: nothing has been paid yet",
+                "type": "checkbox",
+                "nodeId": "satisfied_nothing_paid",
+                "textboxText": ""
               }
             ]
           },
@@ -1782,9 +1947,15 @@
             "pdfs": []
           },
           "alertLogic": {
-            "enabled": false,
+            "enabled": true,
             "message": "",
-            "conditions": []
+            "conditions": [
+              {
+                "prevQuestion": "11",
+                "prevAnswer": "None of these: nothing has been paid yet",
+                "message": "This acknowledgment tells the court that money was received on the judgment (form EJ-100, item 1). It says all of it was paid, part of it, or every installment due so far (Code of Civil Procedure sections 724.060, 724.120 and 724.250). Until a payment comes in, there is nothing to report. The court's self-help pages on collecting a judgment explain your choices. One is a lien on the debtor's real estate. Another is a court date where the debtor must answer questions about their money (a debtor's exam). FormStar can help you ask for an Abstract of Judgment, which makes that lien, or ask the court to question the debtor."
+              }
+            ]
           },
           "checklistLogic": {
             "enabled": false,
@@ -1835,7 +2006,8 @@
           "options": [
             "Full satisfaction: the judgment has been paid or satisfied in full",
             "Partial satisfaction: part of the judgment has been paid",
-            "Matured installment: every installment that has come due under an installment judgment has been paid"
+            "Matured installment: every installment that has come due under an installment judgment has been paid",
+            "None of these: nothing has been paid yet"
           ],
           "labels": [],
           "nameId": "satisfied_kind",
@@ -3133,7 +3305,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 5,
-  "questionCounter": 24,
+  "questionCounter": 25,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Acknowledgment of Satisfaction of Judgment (Full or Partial)",
@@ -3349,9 +3521,9 @@
     },
     {
       "nameId": "satisfied_creditor_self",
-      "_why": "The filer's name and address while they are the judgment creditor. No PDF field of its own.",
+      "_why": "The filer's name and address while they are the judgment creditor themselves (not the assignee, not the creditor's lawyer). No PDF field of its own. Scenario rollout, December 15, 2026: keyed on satisfied_role_self, the creditor answer, since the caption's JUDGMENT CREDITOR box is now also ticked for the creditor's lawyer.",
       "joinWhenTicked": {
-        "when": "satisfied_role_creditor",
+        "when": "satisfied_role_self",
         "separator": "",
         "fields": [
           "satisfied_filer_one_line"
@@ -3360,9 +3532,9 @@
     },
     {
       "nameId": "satisfied_assignee",
-      "_why": "Item 3, the assignee of record: the filer, only when they are the assignee.",
+      "_why": "Item 3, the assignee of record: the filer, only when they are the assignee (December 15, 2026: keyed on satisfied_role_assignee_self, since the caption box is worked out).",
       "joinWhenTicked": {
-        "when": "satisfied_role_assignee",
+        "when": "satisfied_role_assignee_self",
         "separator": "",
         "fields": [
           "satisfied_filer_one_line"
@@ -3395,6 +3567,34 @@
           "satisfied_installment"
         ]
       }
+    },
+    {
+      "nameId": "satisfied_role_creditor",
+      "_why": "The caption's JUDGMENT CREDITOR box (EJ-100: ATTORNEY FOR / JUDGMENT CREDITOR / ASSIGNEE OF RECORD). Ticked when the filer is the judgment creditor, and beside ATTORNEY FOR when the creditor's lawyer files (scenario rollout, December 15, 2026).",
+      "tickWhen": {
+        "any": [
+          "satisfied_role_self",
+          "satisfied_role_creditor_lawyer"
+        ]
+      }
+    },
+    {
+      "nameId": "satisfied_role_assignee",
+      "_why": "The caption's ASSIGNEE OF RECORD box, worked out from the answer (December 15, 2026), so an assignee's lawyer can tick it too.",
+      "tickWhen": {
+        "any": [
+          "satisfied_role_assignee_self"
+        ]
+      }
+    },
+    {
+      "nameId": "satisfied_attorney_for",
+      "_why": "The caption's ATTORNEY FOR box, worked out from the answer (December 15, 2026), so an assignee's lawyer can tick it too.",
+      "tickWhen": {
+        "any": [
+          "satisfied_role_creditor_lawyer"
+        ]
+      }
     }
   ],
   "formActivations": [],
@@ -3419,6 +3619,8 @@
       "question": {
         "maximum": {
           "values": {
+            "satisfied_judgment_kind": "A small claims judgment, paid in full or satisfied another way, and an Abstract of Judgment was recorded",
+            "satisfied_judgment_kind_dropdown": "A small claims judgment, paid in full or satisfied another way, and an Abstract of Judgment was recorded",
             "court_name": "Yuba",
             "court_name_yuba": true,
             "court_name_dropdown": "Yuba",
@@ -3445,8 +3647,8 @@
             "satisfied_filer_phone": "(555) 555-5555",
             "satisfied_filer_fax": "(555) 555-5555",
             "satisfied_filer_email": "test@example.com",
-            "satisfied_role": "An assignee of record (the judgment was assigned to me, and the assignment was filed with the court)",
-            "satisfied_role_dropdown": "An assignee of record (the judgment was assigned to me, and the assignment was filed with the court)",
+            "satisfied_role": "A lawyer for the judgment creditor",
+            "satisfied_role_dropdown": "A lawyer for the judgment creditor",
             "satisfied_original_address": "satisfied_original_street, satisfied_original_city, WY, 90210",
             "satisfied_original_name": "satisfied_original_name",
             "satisfied_original_street": "satisfied_original_street",
@@ -3547,13 +3749,14 @@
             "satisfied_original_place": "satisfied_original_city, WY 90210",
             "satisfied_original_one_line": "satisfied_original_name, satisfied_original_street, satisfied_original_city, WY 90210",
             "satisfied_creditor": "satisfied_original_name, satisfied_original_street, satisfied_original_city, WY 90210",
-            "satisfied_assignee": "satisfied_filer_name Maria Elena Rodriguez-Vasque[end], satisfied_filer_street, satisfied_filer_city, WY 90210",
             "satisfied_title_full": true,
+            "satisfied_role_creditor": true,
+            "satisfied_attorney_for": true,
             "user_county": "Los Angeles County",
             "court_county": "Los Angeles County",
             "satisfied_filer_county": "Los Angeles County",
             "satisfied_original_county": "Los Angeles County",
-            "satisfied_role_assignee": true,
+            "satisfied_role_creditor_lawyer": true,
             "satisfied_full": true,
             "satisfied_full_other": true,
             "satisfied_renewed_yes": true,
@@ -3561,6 +3764,7 @@
             "satisfied_recorded_abstract": true,
             "satisfied_recorded_certified_copy": true,
             "satisfied_sos_lien_yes": true,
+            "satisfied_kind_sc_abstract": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -3571,6 +3775,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-24",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -3594,10 +3799,12 @@
             "question-container-23"
           ],
           "markers": true,
-          "logic": "10111:1guncgp"
+          "logic": "11096:1siy1fg"
         },
         "minimum": {
           "values": {
+            "satisfied_judgment_kind": "A small claims judgment, paid in full or satisfied another way, and an Abstract of Judgment was recorded",
+            "satisfied_judgment_kind_dropdown": "A small claims judgment, paid in full or satisfied another way, and an Abstract of Judgment was recorded",
             "court_name": "Del Norte",
             "court_name_del_norte": true,
             "court_name_dropdown": "Del Norte",
@@ -3648,14 +3855,16 @@
             "satisfied_creditor": "satisfied_filer_name, satisfied_filer_street, satisfied_filer_city, IL 90210",
             "satisfied_creditor_self": "satisfied_filer_name, satisfied_filer_street, satisfied_filer_city, IL 90210",
             "satisfied_title_installment": true,
+            "satisfied_role_creditor": true,
             "user_county": "Los Angeles County",
             "court_county": "Los Angeles County",
             "satisfied_filer_county": "Los Angeles County",
-            "satisfied_role_creditor": true,
+            "satisfied_role_self": true,
             "satisfied_installment": true,
             "satisfied_renewed_no": true,
             "satisfied_recorded_no": true,
             "satisfied_sos_lien_no": true,
+            "satisfied_kind_sc_abstract": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -3666,6 +3875,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-24",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -3684,13 +3894,15 @@
             "question-container-22"
           ],
           "markers": true,
-          "logic": "10111:1guncgp"
+          "logic": "11096:1siy1fg"
         },
-        "bakedAt": "2026-12-10T00:56:47.947Z"
+        "bakedAt": "2026-12-15T18:10:00.202Z"
       },
       "section": {
         "maximum": {
           "values": {
+            "satisfied_judgment_kind": "A small claims judgment, paid in full or satisfied another way, and an Abstract of Judgment was recorded",
+            "satisfied_judgment_kind_dropdown": "A small claims judgment, paid in full or satisfied another way, and an Abstract of Judgment was recorded",
             "court_name": "Yuba",
             "court_name_yuba": true,
             "court_name_dropdown": "Yuba",
@@ -3717,8 +3929,8 @@
             "satisfied_filer_phone": "(555) 555-5555",
             "satisfied_filer_fax": "(555) 555-5555",
             "satisfied_filer_email": "test@example.com",
-            "satisfied_role": "An assignee of record (the judgment was assigned to me, and the assignment was filed with the court)",
-            "satisfied_role_dropdown": "An assignee of record (the judgment was assigned to me, and the assignment was filed with the court)",
+            "satisfied_role": "A lawyer for the judgment creditor",
+            "satisfied_role_dropdown": "A lawyer for the judgment creditor",
             "satisfied_original_address": "satisfied_original_street, satisfied_original_city, WY, 90210",
             "satisfied_original_name": "satisfied_original_name",
             "satisfied_original_street": "satisfied_original_street",
@@ -3819,13 +4031,14 @@
             "satisfied_original_place": "satisfied_original_city, WY 90210",
             "satisfied_original_one_line": "satisfied_original_name, satisfied_original_street, satisfied_original_city, WY 90210",
             "satisfied_creditor": "satisfied_original_name, satisfied_original_street, satisfied_original_city, WY 90210",
-            "satisfied_assignee": "satisfied_filer_name Maria Elena Rodriguez-Vasque[end], satisfied_filer_street, satisfied_filer_city, WY 90210",
             "satisfied_title_full": true,
+            "satisfied_role_creditor": true,
+            "satisfied_attorney_for": true,
             "user_county": "Los Angeles County",
             "court_county": "Los Angeles County",
             "satisfied_filer_county": "Los Angeles County",
             "satisfied_original_county": "Los Angeles County",
-            "satisfied_role_assignee": true,
+            "satisfied_role_creditor_lawyer": true,
             "satisfied_full": true,
             "satisfied_full_other": true,
             "satisfied_renewed_yes": true,
@@ -3833,6 +4046,7 @@
             "satisfied_recorded_abstract": true,
             "satisfied_recorded_certified_copy": true,
             "satisfied_sos_lien_yes": true,
+            "satisfied_kind_sc_abstract": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -3843,6 +4057,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-24",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -3866,10 +4081,12 @@
             "question-container-23"
           ],
           "markers": true,
-          "logic": "10102:1ac0bbq"
+          "logic": "11096:1siy1fg"
         },
         "minimum": {
           "values": {
+            "satisfied_judgment_kind": "A small claims judgment, paid in full or satisfied another way, and an Abstract of Judgment was recorded",
+            "satisfied_judgment_kind_dropdown": "A small claims judgment, paid in full or satisfied another way, and an Abstract of Judgment was recorded",
             "court_name": "Del Norte",
             "court_name_del_norte": true,
             "court_name_dropdown": "Del Norte",
@@ -3920,14 +4137,16 @@
             "satisfied_creditor": "satisfied_filer_name, satisfied_filer_street, satisfied_filer_city, IL 90210",
             "satisfied_creditor_self": "satisfied_filer_name, satisfied_filer_street, satisfied_filer_city, IL 90210",
             "satisfied_title_installment": true,
+            "satisfied_role_creditor": true,
             "user_county": "Los Angeles County",
             "court_county": "Los Angeles County",
             "satisfied_filer_county": "Los Angeles County",
-            "satisfied_role_creditor": true,
+            "satisfied_role_self": true,
             "satisfied_installment": true,
             "satisfied_renewed_no": true,
             "satisfied_recorded_no": true,
             "satisfied_sos_lien_no": true,
+            "satisfied_kind_sc_abstract": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -3938,6 +4157,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-24",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -3956,11 +4176,11 @@
             "question-container-22"
           ],
           "markers": true,
-          "logic": "10102:1ac0bbq"
+          "logic": "11096:1siy1fg"
         },
-        "bakedAt": "2026-12-10T00:57:02.304Z"
+        "bakedAt": "2026-12-15T18:10:00.202Z"
       }
     },
-    "bakedAt": "2026-12-10T00:57:02.305Z"
+    "bakedAt": "2026-12-15T18:10:00.203Z"
   }
 }

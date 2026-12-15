@@ -27,12 +27,20 @@
       ],
       "no": [
         {
-          "text": "You haven't filed a claim of exemption yet: start there",
-          "card": "claims-of-exemption-ask"
+          "text": "You've been sued, but there's no judgment yet: answer the lawsuit",
+          "card": "debt-answers-ask"
         },
         {
-          "text": "The judgment is for rent, fraud or other wrongdoing, or wages owed to a worker: ask your court's self-help center",
+          "text": "The garnishment collects child or spousal support: ask the family court to change the support",
+          "card": "request-for-order"
+        },
+        {
+          "text": "The judgment is for rent, a business, fraud or other wrongdoing, or wages owed to a worker: ask your court's self-help center",
           "card": null
+        },
+        {
+          "text": "You want to keep money the law protects: make a claim of exemption",
+          "card": "claims-of-exemption-ask"
         }
       ]
     },
@@ -190,10 +198,36 @@
         "text": "Read the application (WG-017/EJ-137). Check the dates of your Notice of Levy or Earnings Withholding Order."
       },
       {
-        "text": "Make sure only one reason is checked in item 4: the missing address declaration, or the late claim of exemption hearing."
+        "text": "Check item 4a. It says what the creditor didn't do: give the levying officer the declaration that they checked your address, or file it with the court in time.",
+        "if": {
+          "answer": {
+            "wg017_ask": "Until the judgment creditor files a Declaration of Address Verification"
+          }
+        }
       },
       {
-        "text": "Sign and date the application. You sign under penalty of perjury."
+        "text": "Check item 4b. It gives the date the Notice of Hearing on Claim of Exemption was filed, and your hearing date.",
+        "if": {
+          "answer": {
+            "wg017_ask": "Until after the hearing on your claim of exemption"
+          }
+        }
+      },
+      {
+        "text": "Sign and date the application. You sign under penalty of perjury.",
+        "if": {
+          "answerNot": {
+            "wg017_signer": "Your lawyer"
+          }
+        }
+      },
+      {
+        "text": "Your lawyer signs and dates the application, under penalty of perjury. Their name is printed under the signature line.",
+        "if": {
+          "answer": {
+            "wg017_signer": "Your lawyer"
+          }
+        }
       },
       {
         "text": "Keep any extra pages (MC-025) right behind the application.",
@@ -213,16 +247,64 @@
         "text": "File the original application and the order with the clerk at the court that made the judgment. Ask if there is a fee, and whether you must also give the creditor a copy."
       },
       {
-        "text": "Keep going with your claim of exemption. A stay only pauses the garnishment or levy. It doesn't decide your claim."
-      },
-      {
         "text": "Get a copy of the order once the judge decides."
       },
       {
         "text": "If the stay is granted, ask the clerk whether you must give copies to the levying officer and the creditor. If so, do it right away."
       },
       {
-        "text": "If you have a claim of exemption hearing, go to it. Bring pay stubs, bank statements, and bills."
+        "text": "A stay only pauses the garnishment or levy, until the creditor files the declaration that they checked your address. It doesn't decide whether you keep the money.",
+        "if": {
+          "answer": {
+            "wg017_ask": "Until the judgment creditor files a Declaration of Address Verification"
+          }
+        }
+      },
+      {
+        "text": "If the law protects the money taken, you can also ask to keep it with a claim of exemption, made to the levying officer. FormStar's \"Claim of exemption\" can help.",
+        "if": {
+          "answer": {
+            "wg017_ask": "Until the judgment creditor files a Declaration of Address Verification"
+          }
+        }
+      },
+      {
+        "text": "Claim bank money or other property soon. Once 20 days pass after the Notice of Levy was mailed to you, the levying officer can hand it to the creditor.",
+        "if": {
+          "answer": {
+            "wg017_ask": "Until the judgment creditor files a Declaration of Address Verification"
+          },
+          "ticked": [
+            "wg017_received_a_notice_of_levy_form_ej_150"
+          ]
+        }
+      },
+      {
+        "text": "Claim your pay as soon as you can. The sooner you make the claim, the more of your pay it can protect.",
+        "if": {
+          "answer": {
+            "wg017_ask": "Until the judgment creditor files a Declaration of Address Verification"
+          },
+          "ticked": [
+            "wg017_received_an_earnings_withholding_order_form_wg_002"
+          ]
+        }
+      },
+      {
+        "text": "Keep going with your claim of exemption. A stay only pauses the garnishment or levy until your hearing ends. It doesn't decide your claim.",
+        "if": {
+          "answer": {
+            "wg017_ask": "Until after the hearing on your claim of exemption"
+          }
+        }
+      },
+      {
+        "text": "Go to your claim of exemption hearing. Bring pay stubs, bank statements and bills that show what you need to live on.",
+        "if": {
+          "answer": {
+            "wg017_ask": "Until after the hearing on your claim of exemption"
+          }
+        }
       }
     ]
   }

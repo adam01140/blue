@@ -1071,6 +1071,122 @@
       "sectionName": "About You",
       "questions": [
         {
+          "questionId": 102,
+          "text": "Has the judgment debtor filed for bankruptcy?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "5",
+                "prevAnswer": "Any Text"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "No",
+                "type": "checkbox",
+                "nodeId": "appear_bankruptcy_no",
+                "textboxText": ""
+              },
+              {
+                "trigger": "I don't know",
+                "type": "checkbox",
+                "nodeId": "appear_bankruptcy_unknown",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Yes",
+                "type": "checkbox",
+                "nodeId": "appear_bankruptcy_yes",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "102",
+                "prevAnswer": "Yes",
+                "message": "A person or business that files for bankruptcy is protected by the automatic stay (11 U.S.C. section 362). While it lasts, no one may take steps to collect from them, and asking the court to question them, or someone who has their property, is one of those steps. A discharge at the end of the case can wipe out the debt for good. Ask the bankruptcy court that has the case, or a lawyer, whether you may go on. If only one of several debtors filed, ask whether you can go on against the others."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Bankruptcy is a case in federal court that can stop collection and wipe out debts. Answer Yes if the judgment debtor's bankruptcy case (in an attachment, the defendant's) is still open, or ended with the debts wiped out (a discharge)."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "No",
+            "I don't know",
+            "Yes"
+          ],
+          "labels": [],
+          "nameId": "appear_bankruptcy",
+          "placeholder": ""
+        },
+        {
           "questionId": 6,
           "text": "What is your full name?",
           "type": "text",
@@ -1078,8 +1194,12 @@
             "enabled": true,
             "conditions": [
               {
-                "prevQuestion": "5",
-                "prevAnswer": "Any Text"
+                "prevQuestion": "102",
+                "prevAnswer": "No"
+              },
+              {
+                "prevQuestion": "102",
+                "prevAnswer": "I don't know"
               }
             ]
           },
@@ -1227,7 +1347,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "If a lawyer represents you, the top of the papers shows the lawyer's name, address and State Bar number instead of yours, and the lawyer signs the application."
+            "text": "If a lawyer represents you, the top of the papers shows the lawyer's name, address and State Bar number instead of yours, and the lawyer signs the application and its declarations."
           },
           "infoBox": {
             "enabled": false,
@@ -1744,6 +1864,18 @@
                 "type": "checkbox",
                 "nodeId": "appear_applicant_plaintiff",
                 "textboxText": ""
+              },
+              {
+                "trigger": "The judgment debtor: the person or business the judgment orders to pay",
+                "type": "checkbox",
+                "nodeId": "appear_applicant_debtor",
+                "textboxText": ""
+              },
+              {
+                "trigger": "A plaintiff with no judgment yet, and no right to attach order",
+                "type": "checkbox",
+                "nodeId": "appear_applicant_nojudgment",
+                "textboxText": ""
               }
             ]
           },
@@ -1753,9 +1885,20 @@
             "pdfs": []
           },
           "alertLogic": {
-            "enabled": false,
+            "enabled": true,
             "message": "",
-            "conditions": []
+            "conditions": [
+              {
+                "prevQuestion": "11",
+                "prevAnswer": "The judgment debtor: the person or business the judgment orders to pay",
+                "message": "Only the person or business the judgment says is owed money can ask for this order: the judgment creditor, or someone the judgment was transferred to. Before a judgment, a plaintiff with a right to attach order can too (Code of Civil Procedure sections 708.110 and 708.120; form AT-138/EJ-125, item 4). Someone who owes money under a judgment can't use it. If you were ordered to come to court for an examination, follow that order: it says what to do, and what can happen if you don't. Your court's self-help center can explain your choices. If money is taken from your pay or bank account, FormStar's claim of exemption interviews can help you ask to keep some of it."
+              },
+              {
+                "prevQuestion": "11",
+                "prevAnswer": "A plaintiff with no judgment yet, and no right to attach order",
+                "message": "You can ask the court to order an examination only after it enters a money judgment for you (Code of Civil Procedure section 708.110). Before a judgment, only a plaintiff with a right to attach order can ask, and only to question someone who holds the defendant's property or owes the defendant money (Code of Civil Procedure section 491.110). A right to attach order is a court order that lets a plaintiff hold the defendant's property until the case ends. Wait until the court enters your judgment, then come back. Your court's self-help center can help with your case until then."
+              }
+            ]
           },
           "checklistLogic": {
             "enabled": false,
@@ -1806,7 +1949,9 @@
           "options": [
             "The original judgment creditor",
             "An assignee of record of the judgment",
-            "A plaintiff who has a right to attach order"
+            "A plaintiff who has a right to attach order",
+            "The judgment debtor: the person or business the judgment orders to pay",
+            "A plaintiff with no judgment yet, and no right to attach order"
           ],
           "labels": [],
           "nameId": "appear_applicant",
@@ -2027,8 +2172,8 @@
             "text": ""
           },
           "subtitle": {
-            "enabled": false,
-            "text": ""
+            "enabled": true,
+            "text": "Leave the phone number blank if you have no phone."
           },
           "infoBox": {
             "enabled": false,
@@ -2079,7 +2224,8 @@
               "label": "Phone",
               "nodeId": "appear_filer_phone",
               "order": 1,
-              "prefill": ""
+              "prefill": "",
+              "required": "optional"
             },
             {
               "type": "email",
@@ -2192,7 +2338,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "The declarations this application attaches are signed by you, and the form marks the role you sign in. A judgment creditor may have been the plaintiff or, on a cross-complaint, the defendant. If the judgment was assigned to you, choose the last answer."
+            "text": "The declarations this application attaches are signed by you (or by your lawyer, if one files this for you), and the form marks the role you sign in. A judgment creditor may have been the plaintiff or, on a cross-complaint, the defendant. If the judgment was assigned to you, choose the last answer."
           },
           "infoBox": {
             "enabled": false,
@@ -3522,7 +3668,7 @@
               {
                 "prevQuestion": "26",
                 "prevAnswer": "Only a debt of $250 or less",
-                "message": "This application can ask the court to question a third person in two cases (form EJ-125, item 5b). They have property that belongs to the judgment debtor or defendant. Or they owe the debtor or defendant more than $250. Someone who only owes $250 or less, and has none of their property, can't be questioned this way. If they have the property or owe more, go back and change your answer."
+                "message": "This application can ask the court to question someone else only if they have property that belongs to the judgment debtor (or, in an attachment, the defendant), or owe them more than $250 (Code of Civil Procedure sections 708.120 and 491.110; form AT-138/EJ-125, item 5b). Someone who only owes $250 or less, and has none of their property, can't be questioned this way. After a judgment, you can still ask the court to question the judgment debtor: go back and choose them. If the person has the property or owes more, go back and change your answer."
               }
             ]
           },
@@ -3618,6 +3764,12 @@
                 "type": "checkbox",
                 "nodeId": "appear_smallclaims_no",
                 "textboxText": ""
+              },
+              {
+                "trigger": "It is a small claims case, and I want this application (EJ-141)",
+                "type": "checkbox",
+                "nodeId": "appear_smallclaims_ej141",
+                "textboxText": ""
               }
             ]
           },
@@ -3633,7 +3785,7 @@
               {
                 "prevQuestion": "27",
                 "prevAnswer": "It is a small claims case",
-                "message": "In a small claims case, this application isn't used for a consumer-debt judgment awarded on or after January 1, 2025. The application for that is form SC-136 (forms EJ-140-INFO and SC-136-INFO). FormStar makes it in its Application for Financial Statement or Examination - Consumer Debt (Small Claims) interview. If the case isn't a small claims case, go back and change your answer."
+                "message": "In a small claims case, there are two applications for a consumer-debt judgment (form EJ-140-INFO, item 4). This one, form EJ-141, orders the debtor to come to court and answer questions. Form SC-136 also orders them to bring a completed Judgment Debtor's Statement of Assets (form SC-133), if they haven't sent you one. FormStar makes SC-136 in its Application for Financial Statement or Examination - Consumer Debt (Small Claims) interview. To use this application instead, go back and choose the small claims answer that names EJ-141."
               }
             ]
           },
@@ -3649,7 +3801,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "EJ-140-INFO, the court's information sheet on consumer-debt examinations, says EJ-141 is for a case that is not a small claims case; in a small claims case the application is SC-136. The case number and the papers filed in the case say which kind it is."
+            "text": "In a small claims case you can use this consumer-debt application (form EJ-141) or form SC-136 (form EJ-140-INFO, item 4). SC-136 also orders the debtor to bring a completed Judgment Debtor's Statement of Assets (form SC-133), if they haven't sent you one. A second examination of the same debtor uses EJ-141. The case number and the papers filed in the case say which kind of case it is."
           },
           "infoBox": {
             "enabled": false,
@@ -3685,7 +3837,8 @@
           },
           "options": [
             "It is a small claims case",
-            "It is another kind of civil case"
+            "It is another kind of civil case",
+            "It is a small claims case, and I want this application (EJ-141)"
           ],
           "labels": [],
           "nameId": "appear_smallclaims",
@@ -3796,7 +3949,7 @@
         },
         {
           "questionId": 29,
-          "text": "Within the past year, has the court canceled an examination of this judgment debtor after they filed a Notice of Financial Statement?",
+          "text": "In the past year, did you ask for an examination of this debtor with a consumer-debt application (form EJ-141 or SC-136), and the court canceled it?",
           "type": "dropdown",
           "logic": {
             "enabled": true,
@@ -3804,6 +3957,10 @@
               {
                 "prevQuestion": "27",
                 "prevAnswer": "It is another kind of civil case"
+              },
+              {
+                "prevQuestion": "27",
+                "prevAnswer": "It is a small claims case, and I want this application (EJ-141)"
               }
             ]
           },
@@ -3845,7 +4002,7 @@
               {
                 "prevQuestion": "29",
                 "prevAnswer": "It canceled one within the past year",
-                "message": "When the court cancels an examination because the debtor filed a Notice of Financial Statement, you must wait to apply again. You can't apply for another examination until one year after your earlier application (Code of Civil Procedure section 708.111(d)(7)). Come back once that year has passed."
+                "message": "You can't apply for another examination of this debtor yet. When the court cancels an examination you asked for with a consumer-debt application, for any reason, you have to wait one year from the day you filed that application (form EJ-140-INFO, item 11; Code of Civil Procedure section 708.111(d)(7)). Come back once that year has passed."
               }
             ]
           },
@@ -3861,7 +4018,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "Item 8 of the consumer-debt application states that, within the past year, the court has not canceled an examination of this judgment debtor in this case after the debtor filed a Notice of Financial Statement (form EJ-143) in answer to an order to appear (Code of Civil Procedure section 708.111(d)(7))."
+            "text": "Item 8 of the consumer-debt application. When the court cancels an examination you asked for that way, for any reason (for example, because the debtor sent you a financial statement instead of coming), you can apply again only one year after you filed that earlier application (form EJ-140-INFO, item 11)."
           },
           "infoBox": {
             "enabled": false,
@@ -3939,6 +4096,12 @@
                 "type": "checkbox",
                 "nodeId": "appear_smallclaims2_no",
                 "textboxText": ""
+              },
+              {
+                "trigger": "It is a small claims case, and I want this application (EJ-141)",
+                "type": "checkbox",
+                "nodeId": "appear_smallclaims2_ej141",
+                "textboxText": ""
               }
             ]
           },
@@ -3954,7 +4117,7 @@
               {
                 "prevQuestion": "30",
                 "prevAnswer": "It is a small claims case",
-                "message": "In a small claims case, this application isn't used for a consumer-debt judgment awarded on or after January 1, 2025. The application for that is form SC-136 (forms EJ-140-INFO and SC-136-INFO). FormStar makes it in its Application for Financial Statement or Examination - Consumer Debt (Small Claims) interview. If the case isn't a small claims case, go back and change your answer."
+                "message": "In a small claims case, there are two applications for a consumer-debt judgment (form EJ-140-INFO, item 4). This one, form EJ-141, orders the debtor to come to court and answer questions. Form SC-136 also orders them to bring a completed Judgment Debtor's Statement of Assets (form SC-133), if they haven't sent you one. FormStar makes SC-136 in its Application for Financial Statement or Examination - Consumer Debt (Small Claims) interview. To use this application instead, go back and choose the small claims answer that names EJ-141."
               }
             ]
           },
@@ -3970,7 +4133,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "EJ-140-INFO, the court's information sheet on consumer-debt examinations, says EJ-141 is for a case that is not a small claims case; in a small claims case the application is SC-136. The case number and the papers filed in the case say which kind it is."
+            "text": "In a small claims case you can use this consumer-debt application (form EJ-141) or form SC-136 (form EJ-140-INFO, item 4). SC-136 also orders the debtor to bring a completed Judgment Debtor's Statement of Assets (form SC-133), if they haven't sent you one. A second examination of the same debtor uses EJ-141. The case number and the papers filed in the case say which kind of case it is."
           },
           "infoBox": {
             "enabled": false,
@@ -4006,7 +4169,8 @@
           },
           "options": [
             "It is a small claims case",
-            "It is another kind of civil case"
+            "It is another kind of civil case",
+            "It is a small claims case, and I want this application (EJ-141)"
           ],
           "labels": [],
           "nameId": "appear_smallclaims2",
@@ -4019,10 +4183,6 @@
           "logic": {
             "enabled": true,
             "conditions": [
-              {
-                "prevQuestion": "26",
-                "prevAnswer": "Only a debt of $250 or less"
-              },
               {
                 "prevQuestion": "26",
                 "prevAnswer": "Property that belongs to the judgment debtor or defendant"
@@ -4218,7 +4378,7 @@
         },
         {
           "questionId": 33,
-          "text": "In the past year, did the court cancel an examination of this judgment debtor because they filed a Notice of Financial Statement?",
+          "text": "In the past year, did you ask for an examination of this debtor with a consumer-debt application (form EJ-141 or SC-136), and the court canceled it?",
           "type": "dropdown",
           "logic": {
             "enabled": true,
@@ -4226,6 +4386,10 @@
               {
                 "prevQuestion": "30",
                 "prevAnswer": "It is another kind of civil case"
+              },
+              {
+                "prevQuestion": "30",
+                "prevAnswer": "It is a small claims case, and I want this application (EJ-141)"
               }
             ]
           },
@@ -4267,7 +4431,7 @@
               {
                 "prevQuestion": "33",
                 "prevAnswer": "It canceled one within the past year",
-                "message": "When the court cancels an examination because the debtor filed a Notice of Financial Statement, you must wait to apply again. You can't apply for another examination until one year after your earlier application (Code of Civil Procedure section 708.111(d)(7)). Come back once that year has passed."
+                "message": "You can't apply for another examination of this debtor yet. When the court cancels an examination you asked for with a consumer-debt application, for any reason, you have to wait one year from the day you filed that application (form EJ-140-INFO, item 11; Code of Civil Procedure section 708.111(d)(7)). Come back once that year has passed."
               }
             ]
           },
@@ -4283,7 +4447,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "Item 8 of the consumer-debt application states that, within the past year, the court has not canceled an examination of this judgment debtor in this case after the debtor filed a Notice of Financial Statement (form EJ-143) in answer to an order to appear (Code of Civil Procedure section 708.111(d)(7))."
+            "text": "Item 8 of the consumer-debt application. When the court cancels an examination you asked for that way, for any reason (for example, because the debtor sent you a financial statement instead of coming), you can apply again only one year after you filed that earlier application (form EJ-140-INFO, item 11)."
           },
           "infoBox": {
             "enabled": false,
@@ -4333,28 +4497,12 @@
             "enabled": true,
             "conditions": [
               {
-                "prevQuestion": "27",
-                "prevAnswer": "It is a small claims case"
-              },
-              {
-                "prevQuestion": "29",
-                "prevAnswer": "It canceled one within the past year"
-              },
-              {
                 "prevQuestion": "29",
                 "prevAnswer": "It has not"
               },
               {
                 "prevQuestion": "24",
                 "prevAnswer": "No"
-              },
-              {
-                "prevQuestion": "30",
-                "prevAnswer": "It is a small claims case"
-              },
-              {
-                "prevQuestion": "33",
-                "prevAnswer": "It canceled one within the past year"
               },
               {
                 "prevQuestion": "33",
@@ -4414,7 +4562,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "Item 9 of the application (item 11 of the consumer-debt one). If so, the court orders another examination only when an affidavit shows good cause for it."
+            "text": "Item 9 of the application (item 11 of the consumer-debt one). If so, the court orders another examination only for good cause, which you explain in a declaration (Code of Civil Procedure section 708.110)."
           },
           "infoBox": {
             "enabled": false,
@@ -4553,6 +4701,115 @@
           "placeholder": ""
         },
         {
+          "questionId": 103,
+          "text": "Is there a reason the court should order another examination this soon?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "35",
+                "prevAnswer": "Any Text"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "Yes",
+                "type": "checkbox",
+                "nodeId": "appear_has_reason_yes",
+                "textboxText": ""
+              },
+              {
+                "trigger": "No",
+                "type": "checkbox",
+                "nodeId": "appear_has_reason_no",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "103",
+                "prevAnswer": "No",
+                "message": "The court orders another examination this soon only if you show good cause: a reason, such as a new job or new property the debtor got since the last examination (Code of Civil Procedure section 708.110; form AT-138/EJ-125, item 9, or form EJ-141, item 11). Without one, wait until 120 days have passed since the last examination. Then come back and answer No to the question about an examination in the past 120 days: you won't need a reason then."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Within 120 days of the last examination, the court orders another one only for good cause, which you explain next in a declaration you sign. For example: the debtor has started a new job, or has received property they did not have then."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "labels": [],
+          "nameId": "appear_has_reason",
+          "placeholder": ""
+        },
+        {
           "questionId": 36,
           "text": "Why is there good cause for another examination?",
           "type": "bigParagraph",
@@ -4560,8 +4817,8 @@
             "enabled": true,
             "conditions": [
               {
-                "prevQuestion": "35",
-                "prevAnswer": "Any Text"
+                "prevQuestion": "103",
+                "prevAnswer": "Yes"
               }
             ]
           },
@@ -4707,7 +4964,7 @@
               {
                 "prevQuestion": "37",
                 "prevAnswer": "Farther away than that",
-                "message": "This court can make the person come to its examination only if they live or have a place of business nearby (form EJ-125, item 7). Nearby means in this court's county, or within 150 miles of the place of examination. A superior court in a county where they live or have a place of business is a proper court for it (item 8). Go back and name that court at the start."
+                "message": "This court can make the person come to its examination only if they live or have a place of business in its county, or less than 150 miles from it (Code of Civil Procedure sections 708.160 and 491.150; form AT-138/EJ-125, item 7). The superior court of a county where they live or have a place of business can hold it instead. Go back and choose that court at the start: FormStar then adds the papers that court needs."
               }
             ]
           },
@@ -4772,10 +5029,6 @@
           "logic": {
             "enabled": true,
             "conditions": [
-              {
-                "prevQuestion": "37",
-                "prevAnswer": "Farther away than that"
-              },
               {
                 "prevQuestion": "37",
                 "prevAnswer": "In this court's county, or within 150 miles of the court"
@@ -5359,10 +5612,6 @@
               {
                 "prevQuestion": "38",
                 "prevAnswer": "Yes"
-              },
-              {
-                "prevQuestion": "40",
-                "prevAnswer": "They live or have a place of business in that county"
               },
               {
                 "prevQuestion": "42",
@@ -7564,7 +7813,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 8,
-  "questionCounter": 102,
+  "questionCounter": 104,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Application and Order for Appearance and Examination",
@@ -8672,8 +8921,8 @@
       ]
     },
     {
-      "nameId": "appear_w_iam",
-      "_why": "Helper: who the declarant is.",
+      "nameId": "appear_w_iam_self",
+      "_why": "Helper: who the declarant is, when the filer signs.",
       "wordsWhenTicked": [
         {
           "when": "appear_applicant_creditor",
@@ -8690,16 +8939,47 @@
       ]
     },
     {
+      "nameId": "appear_w_iam_law",
+      "_why": "Helper: who the declarant is, when a lawyer files and signs. Scenario rollout, December 15, 2026: with a lawyer filing, the declarations (MC-030) printed the filer as the declarant, so a business (a credit union) \"signed\" a declaration and said \"I am the judgment creditor\"; MC-030's \"Attorney for\" box was never ticked. The lawyer already signs the application (appear_signer_name); now the lawyer signs the declarations too, as \"Attorney for\" the filer's party role. Without a lawyer, the filer signs, as before.",
+      "wordsWhenTicked": [
+        {
+          "when": "appear_applicant_creditor",
+          "words": "I am the lawyer for the judgment creditor in this case."
+        },
+        {
+          "when": "appear_applicant_assignee",
+          "words": "I am the lawyer for the assignee of record of the judgment in this case."
+        },
+        {
+          "when": "appear_applicant_plaintiff",
+          "words": "I am the lawyer for the plaintiff in this case, who has a right to attach order."
+        }
+      ]
+    },
+    {
+      "nameId": "appear_w_iam",
+      "_why": "Helper: who the declarant is: the lawyer when one files, otherwise the filer. Scenario rollout, December 15, 2026: with a lawyer filing, the declarations (MC-030) printed the filer as the declarant, so a business (a credit union) \"signed\" a declaration and said \"I am the judgment creditor\"; MC-030's \"Attorney for\" box was never ticked. The lawyer already signs the application (appear_signer_name); now the lawyer signs the declarations too, as \"Attorney for\" the filer's party role. Without a lawyer, the filer signs, as before.",
+      "joinWhenTicked": {
+        "when": "appear_lawyer_yes",
+        "fields": [
+          "appear_w_iam_law"
+        ],
+        "otherwise": [
+          "appear_w_iam_self"
+        ]
+      }
+    },
+    {
       "nameId": "appear_w_supports",
-      "_why": "Helper: what the declaration supports.",
+      "_why": "Helper: what the declaration supports (\"the\" application: the lawyer may be the one who signs, December 15, 2026).",
       "wordsWhenTicked": [
         {
           "when": "appear_is125",
-          "words": "This declaration supports my Application and Order for Appearance and Examination (form AT-138/EJ-125) about"
+          "words": "This declaration supports the Application and Order for Appearance and Examination (form AT-138/EJ-125) about"
         },
         {
           "when": "appear_is141",
-          "words": "This declaration supports my Application and Order to Appear for Examination - Consumer Debt (form EJ-141) about"
+          "words": "This declaration supports the Application and Order to Appear for Examination - Consumer Debt (form EJ-141) about"
         }
       ]
     },
@@ -9142,11 +9422,11 @@
     },
     {
       "nameId": "appear_w_org_is",
-      "_why": "Helper: the organization declaration's opening.",
+      "_why": "Helper: the organization declaration's opening (\"the\" application: the lawyer may be the one who signs, December 15, 2026).",
       "wordsWhenTicked": [
         {
           "when": "appear_org_identify_yes",
-          "words": "The organization to be examined under my Application and Order for Appearance and Examination (form AT-138/EJ-125) is"
+          "words": "The organization to be examined under the Application and Order for Appearance and Examination (form AT-138/EJ-125) is"
         }
       ]
     },
@@ -9254,6 +9534,91 @@
         ],
         "prefix": "The facts on which I base this identification: "
       }
+    },
+    {
+      "nameId": "appear_exam_ymd",
+      "_why": "Scenario rollout, December 15, 2026: item 9 of AT-138/EJ-125 (item 11 of EJ-141) says the judgment debtor was examined within the past 120 days, and within 120 days the court orders another examination only for good cause (Code Civ. Proc. 708.110). The date of the last examination is compared with today: one more than 120 days ago means the filer should have answered No (no good cause needed), and one still to come is no examination yet. fillDate dates a filled path 30 days back, so the fill buttons and recorded paths pass on any day. The date of the last examination as one number, YYYYMMDD.",
+      "formula": {
+        "expr": "digits(appear_last_exam)",
+        "when": "appear_last_exam"
+      }
+    },
+    {
+      "nameId": "appear_exam_yy",
+      "_why": "Scenario rollout, December 15, 2026: item 9 of AT-138/EJ-125 (item 11 of EJ-141) says the judgment debtor was examined within the past 120 days, and within 120 days the court orders another examination only for good cause (Code Civ. Proc. 708.110). The date of the last examination is compared with today: one more than 120 days ago means the filer should have answered No (no good cause needed), and one still to come is no examination yet. fillDate dates a filled path 30 days back, so the fill buttons and recorded paths pass on any day. Its year, counted from March so a leap day falls at the end (the days-from-civil count).",
+      "formula": {
+        "expr": "floor(appear_exam_ymd / 10000) - if((floor(appear_exam_ymd / 100) - 100 * floor(appear_exam_ymd / 10000)) <= 2, 1, 0)",
+        "when": "appear_last_exam",
+        "decimals": 0,
+        "plain": true
+      }
+    },
+    {
+      "nameId": "appear_exam_day",
+      "_why": "Scenario rollout, December 15, 2026: item 9 of AT-138/EJ-125 (item 11 of EJ-141) says the judgment debtor was examined within the past 120 days, and within 120 days the court orders another examination only for good cause (Code Civ. Proc. 708.110). The date of the last examination is compared with today: one more than 120 days ago means the filer should have answered No (no good cause needed), and one still to come is no examination yet. fillDate dates a filled path 30 days back, so the fill buttons and recorded paths pass on any day. The date of the last examination as a count of days, so two dates subtract to the days between them.",
+      "formula": {
+        "expr": "365 * appear_exam_yy + floor(appear_exam_yy / 4) - floor(appear_exam_yy / 100) + floor(appear_exam_yy / 400) + floor((153 * ((floor(appear_exam_ymd / 100) - 100 * floor(appear_exam_ymd / 10000)) + if((floor(appear_exam_ymd / 100) - 100 * floor(appear_exam_ymd / 10000)) <= 2, 9, -3)) + 2) / 5) + appear_exam_ymd - 100 * floor(appear_exam_ymd / 100)",
+        "when": "appear_last_exam",
+        "decimals": 0,
+        "plain": true
+      }
+    },
+    {
+      "nameId": "appear_today_ymd",
+      "_why": "Scenario rollout, December 15, 2026: item 9 of AT-138/EJ-125 (item 11 of EJ-141) says the judgment debtor was examined within the past 120 days, and within 120 days the court orders another examination only for good cause (Code Civ. Proc. 708.110). The date of the last examination is compared with today: one more than 120 days ago means the filer should have answered No (no good cause needed), and one still to come is no examination yet. fillDate dates a filled path 30 days back, so the fill buttons and recorded paths pass on any day. Today as one number, YYYYMMDD (current_date is MM-DD-YYYY).",
+      "formula": {
+        "expr": "digits(current_date, 5, 4) * 10000 + digits(current_date, 1, 2) * 100 + digits(current_date, 3, 2)",
+        "decimals": 0,
+        "plain": true
+      }
+    },
+    {
+      "nameId": "appear_today_yy",
+      "_why": "Scenario rollout, December 15, 2026: item 9 of AT-138/EJ-125 (item 11 of EJ-141) says the judgment debtor was examined within the past 120 days, and within 120 days the court orders another examination only for good cause (Code Civ. Proc. 708.110). The date of the last examination is compared with today: one more than 120 days ago means the filer should have answered No (no good cause needed), and one still to come is no examination yet. fillDate dates a filled path 30 days back, so the fill buttons and recorded paths pass on any day. Its year, counted from March.",
+      "formula": {
+        "expr": "floor(appear_today_ymd / 10000) - if((floor(appear_today_ymd / 100) - 100 * floor(appear_today_ymd / 10000)) <= 2, 1, 0)",
+        "decimals": 0,
+        "plain": true
+      }
+    },
+    {
+      "nameId": "appear_today_day",
+      "_why": "Scenario rollout, December 15, 2026: item 9 of AT-138/EJ-125 (item 11 of EJ-141) says the judgment debtor was examined within the past 120 days, and within 120 days the court orders another examination only for good cause (Code Civ. Proc. 708.110). The date of the last examination is compared with today: one more than 120 days ago means the filer should have answered No (no good cause needed), and one still to come is no examination yet. fillDate dates a filled path 30 days back, so the fill buttons and recorded paths pass on any day. Today as a count of days.",
+      "formula": {
+        "expr": "365 * appear_today_yy + floor(appear_today_yy / 4) - floor(appear_today_yy / 100) + floor(appear_today_yy / 400) + floor((153 * ((floor(appear_today_ymd / 100) - 100 * floor(appear_today_ymd / 10000)) + if((floor(appear_today_ymd / 100) - 100 * floor(appear_today_ymd / 10000)) <= 2, 9, -3)) + 2) / 5) + appear_today_ymd - 100 * floor(appear_today_ymd / 100)",
+        "decimals": 0,
+        "plain": true
+      }
+    },
+    {
+      "nameId": "appear_exam_old_check",
+      "_why": "Scenario rollout, December 15, 2026: item 9 of AT-138/EJ-125 (item 11 of EJ-141) says the judgment debtor was examined within the past 120 days, and within 120 days the court orders another examination only for good cause (Code Civ. Proc. 708.110). The date of the last examination is compared with today: one more than 120 days ago means the filer should have answered No (no good cause needed), and one still to come is no examination yet. fillDate dates a filled path 30 days back, so the fill buttons and recorded paths pass on any day. More than 120 days from the last examination to today holds Next on the date's page.",
+      "formula": {
+        "expr": "appear_today_day - appear_exam_day > 120",
+        "when": "appear_last_exam"
+      },
+      "holdWhere": [
+        "appear_last_exam"
+      ],
+      "fillDate": {
+        "days": -30
+      },
+      "holdNext": "That date is more than 120 days ago, so the debtor wasn't examined in the past 120 days. Go back and answer No to that question: you don't need a reason for a new examination then (Code of Civil Procedure section 708.110; form AT-138/EJ-125, item 9). If the date is wrong, fix it to go on."
+    },
+    {
+      "nameId": "appear_exam_future_check",
+      "_why": "Scenario rollout, December 15, 2026: item 9 of AT-138/EJ-125 (item 11 of EJ-141) says the judgment debtor was examined within the past 120 days, and within 120 days the court orders another examination only for good cause (Code Civ. Proc. 708.110). The date of the last examination is compared with today: one more than 120 days ago means the filer should have answered No (no good cause needed), and one still to come is no examination yet. fillDate dates a filled path 30 days back, so the fill buttons and recorded paths pass on any day. A date after today holds Next on the date's page.",
+      "formula": {
+        "expr": "appear_exam_day > appear_today_day",
+        "when": "appear_last_exam"
+      },
+      "holdWhere": [
+        "appear_last_exam"
+      ],
+      "fillDate": {
+        "days": -30
+      },
+      "holdNext": "That date hasn't come yet. Give the date of the last examination that already took place (form AT-138/EJ-125, item 9). If the debtor hasn't been examined in this case in the past 120 days, go back and answer No to that question. If the date is wrong, fix it to go on."
     },
     {
       "nameId": "appear_filer_cityline_cs",
@@ -9845,6 +10210,29 @@
       ]
     },
     {
+      "nameId": "appeardec_signer_name",
+      "_why": "Scenario rollout, December 15, 2026: with a lawyer filing, the declarations (MC-030) printed the filer as the declarant, so a business (a credit union) \"signed\" a declaration and said \"I am the judgment creditor\"; MC-030's \"Attorney for\" box was never ticked. The lawyer already signs the application (appear_signer_name); now the lawyer signs the declarations too, as \"Attorney for\" the filer's party role. Without a lawyer, the filer signs, as before. The declarant's printed name.",
+      "joinWhenTicked": {
+        "when": "appear_lawyer_yes",
+        "separator": ", ",
+        "fields": [
+          "appear_lawyer_name"
+        ],
+        "otherwise": [
+          "appear_filer_name"
+        ]
+      }
+    },
+    {
+      "nameId": "appeardec_sig_attorney",
+      "_why": "Scenario rollout, December 15, 2026: with a lawyer filing, the declarations (MC-030) printed the filer as the declarant, so a business (a credit union) \"signed\" a declaration and said \"I am the judgment creditor\"; MC-030's \"Attorney for\" box was never ticked. The lawyer already signs the application (appear_signer_name); now the lawyer signs the declarations too, as \"Attorney for\" the filer's party role. Without a lawyer, the filer signs, as before. \"Attorney for\", beside the party role.",
+      "tickWhen": {
+        "all": [
+          "appear_lawyer_yes"
+        ]
+      }
+    },
+    {
       "nameId": "appear_filer_cityline_cs",
       "_why": "Helper for appear_filer_cityline: the city and the state's two letters.",
       "joinFields": {
@@ -10125,6 +10513,29 @@
           "words": "Assignee of record"
         }
       ]
+    },
+    {
+      "nameId": "appearorg_signer_name",
+      "_why": "Scenario rollout, December 15, 2026: with a lawyer filing, the declarations (MC-030) printed the filer as the declarant, so a business (a credit union) \"signed\" a declaration and said \"I am the judgment creditor\"; MC-030's \"Attorney for\" box was never ticked. The lawyer already signs the application (appear_signer_name); now the lawyer signs the declarations too, as \"Attorney for\" the filer's party role. Without a lawyer, the filer signs, as before. The declarant's printed name.",
+      "joinWhenTicked": {
+        "when": "appear_lawyer_yes",
+        "separator": ", ",
+        "fields": [
+          "appear_lawyer_name"
+        ],
+        "otherwise": [
+          "appear_filer_name"
+        ]
+      }
+    },
+    {
+      "nameId": "appearorg_sig_attorney",
+      "_why": "Scenario rollout, December 15, 2026: with a lawyer filing, the declarations (MC-030) printed the filer as the declarant, so a business (a credit union) \"signed\" a declaration and said \"I am the judgment creditor\"; MC-030's \"Attorney for\" box was never ticked. The lawyer already signs the application (appear_signer_name); now the lawyer signs the declarations too, as \"Attorney for\" the filer's party role. Without a lawyer, the filer signs, as before. \"Attorney for\", beside the party role.",
+      "tickWhen": {
+        "all": [
+          "appear_lawyer_yes"
+        ]
+      }
     },
     {
       "nameId": "appear_filer_cityline_cs",
@@ -10680,6 +11091,28 @@
           "appearab_amended_yes"
         ]
       }
+    },
+    {
+      "nameId": "appearab_item13_creditor",
+      "_why": "Scenario rollout, December 15, 2026 (found by the EJ-001 helper's scan; the same fix as EJ-001 v7): page 2 of the Abstract of Judgment (EJ-001) printed no other judgment creditor. Items 13 and 14 were boxes named appearab_creditor_2_box and appearab_creditor_3_box, the names of entries 2 and 3 of the other-creditors list (appearab_creditor_{n}), and the page empties every box named for an entry past the count before the papers are made (fwSweepBlockEntries). So with one other creditor item 13 was emptied, and item 14 never printed, while item 4 says they are shown on page 2 and item 7 that every creditor is listed (Code Civ. Proc. sec. 674(a)). The boxes now have names of their own. Item 13: the first other judgment creditor's name and address.",
+      "joinFields": {
+        "separator": ", ",
+        "fields": [
+          "appearab_creditor_1_name",
+          "appearab_creditor_1_address"
+        ]
+      }
+    },
+    {
+      "nameId": "appearab_item14_creditor",
+      "_why": "Scenario rollout, December 15, 2026 (found by the EJ-001 helper's scan; the same fix as EJ-001 v7): page 2 of the Abstract of Judgment (EJ-001) printed no other judgment creditor. Items 13 and 14 were boxes named appearab_creditor_2_box and appearab_creditor_3_box, the names of entries 2 and 3 of the other-creditors list (appearab_creditor_{n}), and the page empties every box named for an entry past the count before the papers are made (fwSweepBlockEntries). So with one other creditor item 13 was emptied, and item 14 never printed, while item 4 says they are shown on page 2 and item 7 that every creditor is listed (Code Civ. Proc. sec. 674(a)). The boxes now have names of their own. Item 14: the second other judgment creditor's name and address.",
+      "joinFields": {
+        "separator": ", ",
+        "fields": [
+          "appearab_creditor_2_name",
+          "appearab_creditor_2_address"
+        ]
+      }
     }
   ],
   "formActivations": [
@@ -11079,6 +11512,8 @@
             "case_number": "case_number Maria Elena[end]",
             "appear_plaintiff": "appear_plaintiff Maria Elena Rodrigu[end]",
             "appear_defendant": "appear_defendant Maria Elena Rodrigu[end]",
+            "appear_bankruptcy": "I don't know",
+            "appear_bankruptcy_dropdown": "I don't know",
             "appear_filer_name": "appear_filer_name Maria Elena Rodrig[end]",
             "appear_lawyer": "Yes",
             "appear_lawyer_dropdown": "Yes",
@@ -11128,7 +11563,8 @@
             "appear_consumer_rule_dropdown": "It does not fit",
             "appear_examined": "Yes",
             "appear_examined_dropdown": "Yes",
-            "appear_last_exam": "2024-06-15",
+            "appear_has_reason": "Yes",
+            "appear_has_reason_dropdown": "Yes",
             "appear_good_cause": "appear_good_cause",
             "appear_nearby": "In this court's county, or within 150 miles of the court",
             "appear_nearby_dropdown": "In this court's county, or within 150 miles of the court",
@@ -11318,10 +11754,12 @@
             "appear_abstract_needed": true,
             "appear_server_box": "appear_server",
             "appear_w_dot": ".",
-            "appear_w_iam": "I am the judgment creditor in this case.",
-            "appear_w_supports": "This declaration supports my Application and Order for Appearance and Examination (form AT-138/EJ-125) about",
-            "appear_d_intro_core": "I am the judgment creditor in this case. This declaration supports my Application and Order for Appearance and Examination (form AT-138/EJ-125) about appear_person_name",
-            "appear_d_intro": "I am the judgment creditor in this case. This declaration supports my Application and Order for Appearance and Examination (form AT-138/EJ-125) about appear_person_name.",
+            "appear_w_iam_self": "I am the judgment creditor in this case.",
+            "appear_w_iam_law": "I am the lawyer for the judgment creditor in this case.",
+            "appear_w_iam": "I am the lawyer for the judgment creditor in this case.",
+            "appear_w_supports": "This declaration supports the Application and Order for Appearance and Examination (form AT-138/EJ-125) about",
+            "appear_d_intro_core": "I am the lawyer for the judgment creditor in this case. This declaration supports the Application and Order for Appearance and Examination (form AT-138/EJ-125) about appear_person_name",
+            "appear_d_intro": "I am the lawyer for the judgment creditor in this case. This declaration supports the Application and Order for Appearance and Examination (form AT-138/EJ-125) about appear_person_name.",
             "appear_w_5b_head": "Item 5b (Code of Civil Procedure section 708.120):",
             "appear_w_jd": "the judgment debtor,",
             "appear_w_person": "The person to be examined",
@@ -11343,26 +11781,29 @@
             "appear_d8_s2": "The person to be examined does not live or have a place of business in ~ar_origin_county[end] County, where the judgment was entered.",
             "appear_d8": "Item 8 (Code of Civil Procedure section 708.160):The person to be examined lives and has a place of business at appear_res_street, appear_res_city, WY 90210, in appear_res_county County.The person to be examined does not live or have a place of business in ~ar_origin_county[end] County, where the judgment was entered.",
             "appear_w_9_head": "Item 9 (Code of Civil Procedure section 708.110(c)):",
-            "appear_d9_s1core": "The judgment debtor was last examined in this case on 06-15-2024",
-            "appear_d9_s1": "The judgment debtor was last examined in this case on 06-15-2024.",
             "appear_d9_s2": "There is good cause for another examination because: appear_good_cause",
-            "appear_d9": "Item 9 (Code of Civil Procedure section 708.110(c)):The judgment debtor was last examined in this case on 06-15-2024.There is good cause for another examination because: appear_good_cause",
-            "appear_w_org_is": "The organization to be examined under my Application and Order for Appearance and Examination (form AT-138/EJ-125) is",
-            "appear_o1core": "The organization to be examined under my Application and Order for Appearance and Examination (form AT-138/EJ-125) is appear_person_name",
-            "appear_o1": "I am the judgment creditor in this case. The organization to be examined under my Application and Order for Appearance and Examination (form AT-138/EJ-125) is appear_person_name",
-            "appear_o1p": "I am the judgment creditor in this case. The organization to be examined under my Application and Order for Appearance and Examination (form AT-138/EJ-125) is appear_person_name.",
+            "appear_w_org_is": "The organization to be examined under the Application and Order for Appearance and Examination (form AT-138/EJ-125) is",
+            "appear_o1core": "The organization to be examined under the Application and Order for Appearance and Examination (form AT-138/EJ-125) is appear_person_name",
+            "appear_o1": "I am the lawyer for the judgment creditor in this case. The organization to be examined under the Application and Order for Appearance and Examination (form AT-138/EJ-125) is appear_person_name",
+            "appear_o1p": "I am the lawyer for the judgment creditor in this case. The organization to be examined under the Application and Order for Appearance and Examination (form AT-138/EJ-125) is appear_person_name.",
             "appear_o2": "The organization's filings with the California Secretary of State do not name a natural person as its chief financial officer, chief executive officer or secretary, as a manager or member, or as a general partner.",
             "appear_org_person_full": "appear_org_person_name, appear_org_person_role",
             "appear_w_identify": "I identify this person as familiar with the organization's property and debts:",
             "appear_o3core": "I identify this person as familiar with the organization's property and debts: appear_org_person_name, appear_org_person_role",
             "appear_o3": "I identify this person as familiar with the organization's property and debts: appear_org_person_name, appear_org_person_role.",
             "appear_o4": "The facts on which I base this identification: appear_org_basis",
-            "appeardec_text": "I am the judgment creditor in this case. This declaration supports my Application and Order for Appearance and Examination (form AT-138/EJ-125) about appear_person_name.\n\nItem 8 (Code of Civil Procedure section 708.160):\nThe person to be examined lives and has a place of business at appear_res_street, appear_res_city, WY 90210, in appear_res_county County.\nThe person to be examined does not live or have a place of business in ~ar_origin_county[end] County, where the judgment was entered.\n\nItem 9 (Code of Civil Procedure section 708.110(c)):\nThe judgment debtor was last examined in this case on 06-15-2024.\nThere is good cause for another examination because: appear_good_cause",
+            "appear_today_ymd": "20261215",
+            "appear_today_yy": "2026",
+            "appear_today_day": "740271",
             "appeardec_sig_other": true,
             "appeardec_sig_other_text": "Assignee of record",
-            "appearorg_text": "I am the judgment creditor in this case. The organization to be examined under my Application and Order for Appearance and Examination (form AT-138/EJ-125) is appear_person_name.\n\nThe organization's filings with the California Secretary of State do not name a natural person as its chief financial officer, chief executive officer or secretary, as a manager or member, or as a general partner.\n\nI identify this person as familiar with the organization's property and debts: appear_org_person_name, appear_org_person_role.\n\nThe facts on which I base this identification: appear_org_basis",
+            "appeardec_signer_name": "appear_lawyer_name",
+            "appeardec_sig_attorney": true,
+            "appearorg_text": "I am the lawyer for the judgment creditor in this case. The organization to be examined under the Application and Order for Appearance and Examination (form AT-138/EJ-125) is appear_person_name.\n\nThe organization's filings with the California Secretary of State do not name a natural person as its chief financial officer, chief executive officer or secretary, as a manager or member, or as a general partner.\n\nI identify this person as familiar with the organization's property and debts: appear_org_person_name, appear_org_person_role.\n\nThe facts on which I base this identification: appear_org_basis",
             "appearorg_sig_other": true,
             "appearorg_sig_other_text": "Assignee of record",
+            "appearorg_signer_name": "appear_lawyer_name",
+            "appearorg_sig_attorney": true,
             "appear_line_1": "appear_lawyer_name",
             "appear_line_2": "State Bar No. appear_lawyer_bar",
             "appear_line_3": "appear_lawyer_firm",
@@ -11391,6 +11832,8 @@
             "appearab_more_creditors_page2": true,
             "appearab_lien_holder_box": "appearab_lien_holder_name, appearab_lien_holder_address",
             "appearab_original_recorded": true,
+            "appearab_item13_creditor": "appearab_creditor_1_name, appearab_creditor_1_address",
+            "appearab_item14_creditor": "appearab_creditor_2_name, appearab_creditor_2_address",
             "user_county": "Los Angeles County",
             "court_county": "Los Angeles County",
             "appear_lawyer_county": "Los Angeles County",
@@ -11421,6 +11864,8 @@
             "appearab_lien_yes": true,
             "appearab_lien_kind_attachment": true,
             "appearab_amended_yes": true,
+            "appear_bankruptcy_unknown": true,
+            "appear_has_reason_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -11436,6 +11881,7 @@
             "question-container-3",
             "question-container-4",
             "question-container-5",
+            "question-container-102",
             "question-container-6",
             "question-container-7",
             "question-container-8",
@@ -11457,6 +11903,7 @@
             "question-container-28",
             "question-container-34",
             "question-container-35",
+            "question-container-103",
             "question-container-36",
             "question-container-37",
             "question-container-38",
@@ -11485,7 +11932,7 @@
             "question-container-91"
           ],
           "markers": true,
-          "logic": "18479:1h4ofy3"
+          "logic": "18855:k11xiz"
         },
         "minimum": {
           "values": {
@@ -11504,6 +11951,8 @@
             "case_number": "case_number",
             "appear_plaintiff": "appear_plaintiff",
             "appear_defendant": "appear_defendant",
+            "appear_bankruptcy": "No",
+            "appear_bankruptcy_dropdown": "No",
             "appear_filer_name": "appear_filer_name",
             "appear_lawyer": "No",
             "appear_lawyer_dropdown": "No",
@@ -11577,10 +12026,12 @@
             "appear_item8": true,
             "appear_dec_needed": true,
             "appear_w_dot": ".",
+            "appear_w_iam_self": "I am the plaintiff in this case, and I have a right to attach order.",
+            "appear_w_iam_law": "I am the lawyer for the plaintiff in this case, who has a right to attach order.",
             "appear_w_iam": "I am the plaintiff in this case, and I have a right to attach order.",
-            "appear_w_supports": "This declaration supports my Application and Order for Appearance and Examination (form AT-138/EJ-125) about",
-            "appear_d_intro_core": "I am the plaintiff in this case, and I have a right to attach order. This declaration supports my Application and Order for Appearance and Examination (form AT-138/EJ-125) about appear_person_name",
-            "appear_d_intro": "I am the plaintiff in this case, and I have a right to attach order. This declaration supports my Application and Order for Appearance and Examination (form AT-138/EJ-125) about appear_person_name.",
+            "appear_w_supports": "This declaration supports the Application and Order for Appearance and Examination (form AT-138/EJ-125) about",
+            "appear_d_intro_core": "I am the plaintiff in this case, and I have a right to attach order. This declaration supports the Application and Order for Appearance and Examination (form AT-138/EJ-125) about appear_person_name",
+            "appear_d_intro": "I am the plaintiff in this case, and I have a right to attach order. This declaration supports the Application and Order for Appearance and Examination (form AT-138/EJ-125) about appear_person_name.",
             "appear_w_5b_head": "Item 5b (Code of Civil Procedure section 491.110):",
             "appear_w_holds": "has possession or control of property belonging to, and owes more than $250 to,",
             "appear_w_jd": "the defendant,",
@@ -11607,11 +12058,15 @@
             "appear_d8_s2": "The person to be examined does not live or have a place of business in appear_origin_county County, where the writ of attachment was issued.",
             "appear_d8": "Item 8 (Code of Civil Procedure section 491.150):The person to be examined lives and has a place of business at appear_res_street, appear_res_city, IL 90210, in appear_res_county County.The person to be examined does not live or have a place of business in appear_origin_county County, where the writ of attachment was issued.",
             "appear_w_9_head": "Item 9 (Code of Civil Procedure section 708.110(c)):",
-            "appeardec_text": "I am the plaintiff in this case, and I have a right to attach order. This declaration supports my Application and Order for Appearance and Examination (form AT-138/EJ-125) about appear_person_name.\n\nItem 5b (Code of Civil Procedure section 491.110):\nThe person to be examined has possession or control of property belonging to, and owes more than $250 to, the defendant, appear_jd_name.\nThe property or debt is: appear_property\nI know this because: appear_facts\n\nItem 8 (Code of Civil Procedure section 491.150):\nThe person to be examined lives and has a place of business at appear_res_street, appear_res_city, IL 90210, in appear_res_county County.\nThe person to be examined does not live or have a place of business in appear_origin_county County, where the writ of attachment was issued.",
+            "appear_today_ymd": "20261215",
+            "appear_today_yy": "2026",
+            "appear_today_day": "740271",
             "appeardec_sig_other": true,
             "appeardec_sig_other_text": "Assignee of record",
+            "appeardec_signer_name": "appear_filer_name",
             "appearorg_sig_other": true,
             "appearorg_sig_other_text": "Assignee of record",
+            "appearorg_signer_name": "appear_filer_name",
             "appear_line_1": "appear_filer_name",
             "appear_line_2": "appear_filer_street",
             "appear_line_3": "appear_filer_city, IL 90210",
@@ -11633,6 +12088,7 @@
             "appear_origin_here_no": true,
             "appear_res_kind_both": true,
             "appear_appoint_no": true,
+            "appear_bankruptcy_no": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -11648,6 +12104,7 @@
             "question-container-3",
             "question-container-4",
             "question-container-5",
+            "question-container-102",
             "question-container-6",
             "question-container-7",
             "question-container-11",
@@ -11673,9 +12130,9 @@
             "question-container-64"
           ],
           "markers": true,
-          "logic": "18479:1h4ofy3"
+          "logic": "18855:k11xiz"
         },
-        "bakedAt": "2026-12-10T01:07:12.599Z"
+        "bakedAt": "2026-12-15T19:27:43.117Z"
       },
       "section": {
         "maximum": {
@@ -11695,6 +12152,8 @@
             "case_number": "case_number Maria Elena[end]",
             "appear_plaintiff": "appear_plaintiff Maria Elena Rodrigu[end]",
             "appear_defendant": "appear_defendant Maria Elena Rodrigu[end]",
+            "appear_bankruptcy": "I don't know",
+            "appear_bankruptcy_dropdown": "I don't know",
             "appear_filer_name": "appear_filer_name Maria Elena Rodrig[end]",
             "appear_lawyer": "Yes",
             "appear_lawyer_dropdown": "Yes",
@@ -11744,7 +12203,8 @@
             "appear_consumer_rule_dropdown": "It does not fit",
             "appear_examined": "Yes",
             "appear_examined_dropdown": "Yes",
-            "appear_last_exam": "2024-06-15",
+            "appear_has_reason": "Yes",
+            "appear_has_reason_dropdown": "Yes",
             "appear_good_cause": "appear_good_cause",
             "appear_nearby": "In this court's county, or within 150 miles of the court",
             "appear_nearby_dropdown": "In this court's county, or within 150 miles of the court",
@@ -11934,10 +12394,12 @@
             "appear_abstract_needed": true,
             "appear_server_box": "appear_server",
             "appear_w_dot": ".",
-            "appear_w_iam": "I am the judgment creditor in this case.",
-            "appear_w_supports": "This declaration supports my Application and Order for Appearance and Examination (form AT-138/EJ-125) about",
-            "appear_d_intro_core": "I am the judgment creditor in this case. This declaration supports my Application and Order for Appearance and Examination (form AT-138/EJ-125) about appear_person_name",
-            "appear_d_intro": "I am the judgment creditor in this case. This declaration supports my Application and Order for Appearance and Examination (form AT-138/EJ-125) about appear_person_name.",
+            "appear_w_iam_self": "I am the judgment creditor in this case.",
+            "appear_w_iam_law": "I am the lawyer for the judgment creditor in this case.",
+            "appear_w_iam": "I am the lawyer for the judgment creditor in this case.",
+            "appear_w_supports": "This declaration supports the Application and Order for Appearance and Examination (form AT-138/EJ-125) about",
+            "appear_d_intro_core": "I am the lawyer for the judgment creditor in this case. This declaration supports the Application and Order for Appearance and Examination (form AT-138/EJ-125) about appear_person_name",
+            "appear_d_intro": "I am the lawyer for the judgment creditor in this case. This declaration supports the Application and Order for Appearance and Examination (form AT-138/EJ-125) about appear_person_name.",
             "appear_w_5b_head": "Item 5b (Code of Civil Procedure section 708.120):",
             "appear_w_jd": "the judgment debtor,",
             "appear_w_person": "The person to be examined",
@@ -11959,26 +12421,29 @@
             "appear_d8_s2": "The person to be examined does not live or have a place of business in ~ar_origin_county[end] County, where the judgment was entered.",
             "appear_d8": "Item 8 (Code of Civil Procedure section 708.160):The person to be examined lives and has a place of business at appear_res_street, appear_res_city, WY 90210, in appear_res_county County.The person to be examined does not live or have a place of business in ~ar_origin_county[end] County, where the judgment was entered.",
             "appear_w_9_head": "Item 9 (Code of Civil Procedure section 708.110(c)):",
-            "appear_d9_s1core": "The judgment debtor was last examined in this case on 06-15-2024",
-            "appear_d9_s1": "The judgment debtor was last examined in this case on 06-15-2024.",
             "appear_d9_s2": "There is good cause for another examination because: appear_good_cause",
-            "appear_d9": "Item 9 (Code of Civil Procedure section 708.110(c)):The judgment debtor was last examined in this case on 06-15-2024.There is good cause for another examination because: appear_good_cause",
-            "appear_w_org_is": "The organization to be examined under my Application and Order for Appearance and Examination (form AT-138/EJ-125) is",
-            "appear_o1core": "The organization to be examined under my Application and Order for Appearance and Examination (form AT-138/EJ-125) is appear_person_name",
-            "appear_o1": "I am the judgment creditor in this case. The organization to be examined under my Application and Order for Appearance and Examination (form AT-138/EJ-125) is appear_person_name",
-            "appear_o1p": "I am the judgment creditor in this case. The organization to be examined under my Application and Order for Appearance and Examination (form AT-138/EJ-125) is appear_person_name.",
+            "appear_w_org_is": "The organization to be examined under the Application and Order for Appearance and Examination (form AT-138/EJ-125) is",
+            "appear_o1core": "The organization to be examined under the Application and Order for Appearance and Examination (form AT-138/EJ-125) is appear_person_name",
+            "appear_o1": "I am the lawyer for the judgment creditor in this case. The organization to be examined under the Application and Order for Appearance and Examination (form AT-138/EJ-125) is appear_person_name",
+            "appear_o1p": "I am the lawyer for the judgment creditor in this case. The organization to be examined under the Application and Order for Appearance and Examination (form AT-138/EJ-125) is appear_person_name.",
             "appear_o2": "The organization's filings with the California Secretary of State do not name a natural person as its chief financial officer, chief executive officer or secretary, as a manager or member, or as a general partner.",
             "appear_org_person_full": "appear_org_person_name, appear_org_person_role",
             "appear_w_identify": "I identify this person as familiar with the organization's property and debts:",
             "appear_o3core": "I identify this person as familiar with the organization's property and debts: appear_org_person_name, appear_org_person_role",
             "appear_o3": "I identify this person as familiar with the organization's property and debts: appear_org_person_name, appear_org_person_role.",
             "appear_o4": "The facts on which I base this identification: appear_org_basis",
-            "appeardec_text": "I am the judgment creditor in this case. This declaration supports my Application and Order for Appearance and Examination (form AT-138/EJ-125) about appear_person_name.\n\nItem 8 (Code of Civil Procedure section 708.160):\nThe person to be examined lives and has a place of business at appear_res_street, appear_res_city, WY 90210, in appear_res_county County.\nThe person to be examined does not live or have a place of business in ~ar_origin_county[end] County, where the judgment was entered.\n\nItem 9 (Code of Civil Procedure section 708.110(c)):\nThe judgment debtor was last examined in this case on 06-15-2024.\nThere is good cause for another examination because: appear_good_cause",
+            "appear_today_ymd": "20261215",
+            "appear_today_yy": "2026",
+            "appear_today_day": "740271",
             "appeardec_sig_other": true,
             "appeardec_sig_other_text": "Assignee of record",
-            "appearorg_text": "I am the judgment creditor in this case. The organization to be examined under my Application and Order for Appearance and Examination (form AT-138/EJ-125) is appear_person_name.\n\nThe organization's filings with the California Secretary of State do not name a natural person as its chief financial officer, chief executive officer or secretary, as a manager or member, or as a general partner.\n\nI identify this person as familiar with the organization's property and debts: appear_org_person_name, appear_org_person_role.\n\nThe facts on which I base this identification: appear_org_basis",
+            "appeardec_signer_name": "appear_lawyer_name",
+            "appeardec_sig_attorney": true,
+            "appearorg_text": "I am the lawyer for the judgment creditor in this case. The organization to be examined under the Application and Order for Appearance and Examination (form AT-138/EJ-125) is appear_person_name.\n\nThe organization's filings with the California Secretary of State do not name a natural person as its chief financial officer, chief executive officer or secretary, as a manager or member, or as a general partner.\n\nI identify this person as familiar with the organization's property and debts: appear_org_person_name, appear_org_person_role.\n\nThe facts on which I base this identification: appear_org_basis",
             "appearorg_sig_other": true,
             "appearorg_sig_other_text": "Assignee of record",
+            "appearorg_signer_name": "appear_lawyer_name",
+            "appearorg_sig_attorney": true,
             "appear_line_1": "appear_lawyer_name",
             "appear_line_2": "State Bar No. appear_lawyer_bar",
             "appear_line_3": "appear_lawyer_firm",
@@ -12007,6 +12472,8 @@
             "appearab_more_creditors_page2": true,
             "appearab_lien_holder_box": "appearab_lien_holder_name, appearab_lien_holder_address",
             "appearab_original_recorded": true,
+            "appearab_item13_creditor": "appearab_creditor_1_name, appearab_creditor_1_address",
+            "appearab_item14_creditor": "appearab_creditor_2_name, appearab_creditor_2_address",
             "user_county": "Los Angeles County",
             "court_county": "Los Angeles County",
             "appear_lawyer_county": "Los Angeles County",
@@ -12037,6 +12504,8 @@
             "appearab_lien_yes": true,
             "appearab_lien_kind_attachment": true,
             "appearab_amended_yes": true,
+            "appear_bankruptcy_unknown": true,
+            "appear_has_reason_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -12052,6 +12521,7 @@
             "question-container-3",
             "question-container-4",
             "question-container-5",
+            "question-container-102",
             "question-container-6",
             "question-container-7",
             "question-container-8",
@@ -12073,6 +12543,7 @@
             "question-container-28",
             "question-container-34",
             "question-container-35",
+            "question-container-103",
             "question-container-36",
             "question-container-37",
             "question-container-38",
@@ -12101,7 +12572,7 @@
             "question-container-91"
           ],
           "markers": true,
-          "logic": "18467:tyhav"
+          "logic": "18850:3a8td0"
         },
         "minimum": {
           "values": {
@@ -12120,6 +12591,8 @@
             "case_number": "case_number",
             "appear_plaintiff": "appear_plaintiff",
             "appear_defendant": "appear_defendant",
+            "appear_bankruptcy": "No",
+            "appear_bankruptcy_dropdown": "No",
             "appear_filer_name": "appear_filer_name",
             "appear_lawyer": "No",
             "appear_lawyer_dropdown": "No",
@@ -12193,10 +12666,12 @@
             "appear_item8": true,
             "appear_dec_needed": true,
             "appear_w_dot": ".",
+            "appear_w_iam_self": "I am the plaintiff in this case, and I have a right to attach order.",
+            "appear_w_iam_law": "I am the lawyer for the plaintiff in this case, who has a right to attach order.",
             "appear_w_iam": "I am the plaintiff in this case, and I have a right to attach order.",
-            "appear_w_supports": "This declaration supports my Application and Order for Appearance and Examination (form AT-138/EJ-125) about",
-            "appear_d_intro_core": "I am the plaintiff in this case, and I have a right to attach order. This declaration supports my Application and Order for Appearance and Examination (form AT-138/EJ-125) about appear_person_name",
-            "appear_d_intro": "I am the plaintiff in this case, and I have a right to attach order. This declaration supports my Application and Order for Appearance and Examination (form AT-138/EJ-125) about appear_person_name.",
+            "appear_w_supports": "This declaration supports the Application and Order for Appearance and Examination (form AT-138/EJ-125) about",
+            "appear_d_intro_core": "I am the plaintiff in this case, and I have a right to attach order. This declaration supports the Application and Order for Appearance and Examination (form AT-138/EJ-125) about appear_person_name",
+            "appear_d_intro": "I am the plaintiff in this case, and I have a right to attach order. This declaration supports the Application and Order for Appearance and Examination (form AT-138/EJ-125) about appear_person_name.",
             "appear_w_5b_head": "Item 5b (Code of Civil Procedure section 491.110):",
             "appear_w_holds": "has possession or control of property belonging to, and owes more than $250 to,",
             "appear_w_jd": "the defendant,",
@@ -12223,11 +12698,15 @@
             "appear_d8_s2": "The person to be examined does not live or have a place of business in appear_origin_county County, where the writ of attachment was issued.",
             "appear_d8": "Item 8 (Code of Civil Procedure section 491.150):The person to be examined lives and has a place of business at appear_res_street, appear_res_city, IL 90210, in appear_res_county County.The person to be examined does not live or have a place of business in appear_origin_county County, where the writ of attachment was issued.",
             "appear_w_9_head": "Item 9 (Code of Civil Procedure section 708.110(c)):",
-            "appeardec_text": "I am the plaintiff in this case, and I have a right to attach order. This declaration supports my Application and Order for Appearance and Examination (form AT-138/EJ-125) about appear_person_name.\n\nItem 5b (Code of Civil Procedure section 491.110):\nThe person to be examined has possession or control of property belonging to, and owes more than $250 to, the defendant, appear_jd_name.\nThe property or debt is: appear_property\nI know this because: appear_facts\n\nItem 8 (Code of Civil Procedure section 491.150):\nThe person to be examined lives and has a place of business at appear_res_street, appear_res_city, IL 90210, in appear_res_county County.\nThe person to be examined does not live or have a place of business in appear_origin_county County, where the writ of attachment was issued.",
+            "appear_today_ymd": "20261215",
+            "appear_today_yy": "2026",
+            "appear_today_day": "740271",
             "appeardec_sig_other": true,
             "appeardec_sig_other_text": "Assignee of record",
+            "appeardec_signer_name": "appear_filer_name",
             "appearorg_sig_other": true,
             "appearorg_sig_other_text": "Assignee of record",
+            "appearorg_signer_name": "appear_filer_name",
             "appear_line_1": "appear_filer_name",
             "appear_line_2": "appear_filer_street",
             "appear_line_3": "appear_filer_city, IL 90210",
@@ -12249,6 +12728,7 @@
             "appear_origin_here_no": true,
             "appear_res_kind_both": true,
             "appear_appoint_no": true,
+            "appear_bankruptcy_no": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -12264,6 +12744,7 @@
             "question-container-3",
             "question-container-4",
             "question-container-5",
+            "question-container-102",
             "question-container-6",
             "question-container-7",
             "question-container-11",
@@ -12289,11 +12770,11 @@
             "question-container-64"
           ],
           "markers": true,
-          "logic": "18467:tyhav"
+          "logic": "18850:3a8td0"
         },
-        "bakedAt": "2026-12-10T01:07:28.583Z"
+        "bakedAt": "2026-12-15T19:27:59.457Z"
       }
     },
-    "bakedAt": "2026-12-10T01:07:28.583Z"
+    "bakedAt": "2026-12-15T19:27:59.457Z"
   }
 }

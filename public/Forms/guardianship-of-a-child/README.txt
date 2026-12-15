@@ -6,8 +6,8 @@ Open it through the dev server (npm start, or the flowchart-dev launch config):
   One section at a time: http://localhost:8080/live-sites/guardianship-of-a-child/index.html?mode=section
 
 By project id (the links to hand out - they follow the project, not this folder):
-  One question at a time: http://localhost:8080/form/guardianship-of-a-child/question.html?saved=12-13-26_10-49pm
-  One section at a time: http://localhost:8080/form/guardianship-of-a-child/section.html?saved=12-13-26_10-49pm
+  One question at a time: http://localhost:8080/form/guardianship-of-a-child/question.html?saved=12-15-26_8-42am
+  One section at a time: http://localhost:8080/form/guardianship-of-a-child/section.html?saved=12-15-26_8-42am
 
 The PDFs are filled by the dev server's POST /edit_pdf, so opening index.html
 as a file shows the form but cannot produce PDFs. This folder keeps its own
