@@ -5,12 +5,133 @@
       "sectionName": "Before You Start",
       "questions": [
         {
+          "questionId": 98,
+          "text": "Which of these best describes the papers you served?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "Papers in a civil case, other than a summons",
+                "type": "checkbox",
+                "nodeId": "pos040s_papers_civil",
+                "textboxText": ""
+              },
+              {
+                "trigger": "A summons and complaint in a civil case",
+                "type": "checkbox",
+                "nodeId": "pos040s_papers_summons",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Papers in a family case, like a divorce, custody or support",
+                "type": "checkbox",
+                "nodeId": "pos040s_papers_family",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "98",
+                "prevAnswer": "A summons and complaint in a civil case",
+                "message": "This form can't show that a summons was served (form POS-040, page 1). A summons has its own proof, the Proof of Service of Summons (form POS-010) (Code of Civil Procedure section 417.10). Use that form instead. Most often a summons is handed to the person. Within California, a summons sent by mail counts only once the person signs and returns the Notice and Acknowledgment of Receipt (form POS-015) (Code of Civil Procedure section 415.30). Your court's self-help center can help you."
+              },
+              {
+                "prevQuestion": "98",
+                "prevAnswer": "Papers in a family case, like a divorce, custody or support",
+                "message": "Family cases have their own proof of service forms, made for them: the Proof of Personal Service (form FL-330) for papers handed over, and the Proof of Service by Mail (form FL-335) for papers mailed (California Courts Self-Help Guide). They have room for the hearing date and for a child's other parent. FormStar makes them in its \"Proof of service in a family case\" interview. Use that one instead."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "A summons is the paper that starts a lawsuit. It comes with the complaint, and it tells the person they were sued and how long they have to respond. A family case is about a divorce, a legal separation, custody, visitation, support, or who a child's parents are."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "Papers in a civil case, other than a summons",
+            "A summons and complaint in a civil case",
+            "Papers in a family case, like a divorce, custody or support"
+          ],
+          "labels": [],
+          "nameId": "pos040s_papers_kind",
+          "placeholder": ""
+        },
+        {
           "questionId": 1,
           "text": "What is your full name?",
           "type": "text",
           "logic": {
-            "enabled": false,
-            "conditions": []
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "98",
+                "prevAnswer": "Papers in a civil case, other than a summons"
+              }
+            ]
           },
           "jump": {
             "enabled": false,
@@ -291,7 +412,7 @@
               {
                 "prevQuestion": "4",
                 "prevAnswer": "Under 18",
-                "message": "The person who serves the papers must be over 18 (form POS-040). You said you were not. Ask someone over 18 who is not a party in the case to serve the papers again. That person then answers these questions and signs this proof."
+                "message": "The person who serves the papers must be 18 or older (form POS-040, item 1 and its instructions). You said you were younger, so the papers weren't served in a way the court accepts. Ask someone 18 or older who is not a party in the case to serve them again. That person then answers these questions and signs this proof."
               }
             ]
           },
@@ -404,7 +525,7 @@
               {
                 "prevQuestion": "5",
                 "prevAnswer": "I am a party in the case",
-                "message": "A party in the case can't serve the papers (form POS-040 instructions). Ask someone over 18 who is not a party to serve the papers again. That person then answers these questions and signs this proof."
+                "message": "A party is a person or business on either side of the case. A party can't serve the papers in the case, even by mail (form POS-040, item 1 and its instructions). So the papers weren't served in a way the court accepts. Ask someone 18 or older who is not a party, like a friend or a relative, to serve them again. That person then answers these questions and signs this proof."
               }
             ]
           },
@@ -4280,6 +4401,12 @@
                 "type": "checkbox",
                 "nodeId": "pos040s_m_fax",
                 "textboxText": ""
+              },
+              {
+                "trigger": "By email or another electronic way",
+                "type": "checkbox",
+                "nodeId": "pos040s_m_electronic",
+                "textboxText": ""
               }
             ]
           },
@@ -4289,9 +4416,15 @@
             "pdfs": []
           },
           "alertLogic": {
-            "enabled": false,
+            "enabled": true,
             "message": "",
-            "conditions": []
+            "conditions": [
+              {
+                "prevQuestion": "40",
+                "prevAnswer": "By email or another electronic way",
+                "message": "This form can't show service by email or another electronic way (form POS-040, page 1). Electronic service has its own proof, the Proof of Electronic Service (form POS-050) (Code of Civil Procedure section 1013b). Use that form instead. Papers may be served electronically only in some cases. For example, a person with no lawyer must agree to it first (California Rules of Court, rule 2.251). Your court's self-help center can help you."
+              }
+            ]
           },
           "checklistLogic": {
             "enabled": false,
@@ -4344,10 +4477,229 @@
             "By mail",
             "By overnight delivery",
             "By messenger service",
-            "By fax"
+            "By fax",
+            "By email or another electronic way"
           ],
           "labels": [],
           "nameId": "pos040s_method",
+          "placeholder": ""
+        },
+        {
+          "questionId": 99,
+          "text": "Do you live or work in the county where you mailed the papers?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "40",
+                "prevAnswer": "By mail"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "Yes, I live or work there",
+                "type": "checkbox",
+                "nodeId": "pos040s_mail_county_yes",
+                "textboxText": ""
+              },
+              {
+                "trigger": "No, neither",
+                "type": "checkbox",
+                "nodeId": "pos040s_mail_county_no",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "99",
+                "prevAnswer": "No, neither",
+                "message": "The person who mails the papers must live or work in the county where they put them in the mail (Code of Civil Procedure section 1013a; form POS-040, item 6b). You said you don't. You can mail the papers again from the county where you live or work, and then answer for that mailing. Or someone else who lives or works there, is 18 or older, and is not a party can mail them. Mailing again changes the date of service, so check that it is still early enough before the hearing."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "The proof says you live or work in the county where the envelope went into the mail."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "Yes, I live or work there",
+            "No, neither"
+          ],
+          "labels": [],
+          "nameId": "pos040s_mail_county",
+          "placeholder": ""
+        },
+        {
+          "questionId": 100,
+          "text": "Did the parties agree in writing to accept service by fax?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "40",
+                "prevAnswer": "By fax"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "Yes",
+                "type": "checkbox",
+                "nodeId": "pos040s_fax_agreed_yes",
+                "textboxText": ""
+              },
+              {
+                "trigger": "No",
+                "type": "checkbox",
+                "nodeId": "pos040s_fax_agreed_no",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "100",
+                "prevAnswer": "No",
+                "message": "Papers can be served by fax only when the parties agreed to it, and the agreement was confirmed in writing (California Rules of Court, rule 2.306). Without that, the fax doesn't count as service. Serve the papers again another way, like by mail or by hand. Then come back and answer for that way."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Papers may be served by fax only when the parties agreed to it and the agreement was confirmed in writing."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "labels": [],
+          "nameId": "pos040s_fax_agreed",
           "placeholder": ""
         },
         {
@@ -4358,8 +4710,8 @@
             "enabled": true,
             "conditions": [
               {
-                "prevQuestion": "40",
-                "prevAnswer": "By mail"
+                "prevQuestion": "99",
+                "prevAnswer": "Yes, I live or work there"
               }
             ]
           },
@@ -4557,8 +4909,8 @@
             "enabled": true,
             "conditions": [
               {
-                "prevQuestion": "40",
-                "prevAnswer": "By fax"
+                "prevQuestion": "100",
+                "prevAnswer": "Yes"
               }
             ]
           },
@@ -11550,7 +11902,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 6,
-  "questionCounter": 98,
+  "questionCounter": 101,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Proof of Service (Civil)",
@@ -14196,6 +14548,8 @@
       "question": {
         "maximum": {
           "values": {
+            "pos040s_papers_kind": "Papers in a civil case, other than a summons",
+            "pos040s_papers_kind_dropdown": "Papers in a civil case, other than a summons",
             "pos040s_server_name": "pos040s_server_name Maria Elena Rodriguez-Vasque[end]",
             "pos040s_my_street": "pos040s_my_street",
             "pos040s_my_city": "pos040s_my_city",
@@ -14276,6 +14630,8 @@
             "pos040s_doc_13": "pos040s_doc_13",
             "pos040s_method": "By mail",
             "pos040s_method_dropdown": "By mail",
+            "pos040s_mail_county": "Yes, I live or work there",
+            "pos040s_mail_county_dropdown": "Yes, I live or work there",
             "pos040s_mail_how": "I placed it for collection and mailing following our ordinary business practices",
             "pos040s_mail_how_dropdown": "I placed it for collection and mailing following our ordinary business practices",
             "pos040s_mail_place": "pos040s_mail_place Maria Elena Rodriguez-Vasquez 1847 Nort[end]",
@@ -14655,6 +15011,8 @@
             "pos040s_more_srv_10_yes": true,
             "pos040s_more_srv_11_yes": true,
             "pos040s_more_srv_12_yes": true,
+            "pos040s_papers_civil": true,
+            "pos040s_mail_county_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -14665,6 +15023,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-98",
             "question-container-1",
             "question-container-2",
             "question-container-4",
@@ -14705,6 +15064,7 @@
             "question-container-38",
             "question-container-39",
             "question-container-40",
+            "question-container-99",
             "question-container-41",
             "question-container-46",
             "question-container-71",
@@ -14734,10 +15094,12 @@
             "question-container-95"
           ],
           "markers": true,
-          "logic": "15408:1dya4pg"
+          "logic": "16142:tmhxfy"
         },
         "minimum": {
           "values": {
+            "pos040s_papers_kind": "Papers in a civil case, other than a summons",
+            "pos040s_papers_kind_dropdown": "Papers in a civil case, other than a summons",
             "pos040s_server_name": "pos040s_server_name",
             "pos040s_my_street": "pos040s_my_street",
             "pos040s_my_city": "pos040s_my_city",
@@ -14837,6 +15199,7 @@
             "pos040s_more_doc_1_no": true,
             "pos040s_m_messenger": true,
             "pos040s_more_srv_1_no": true,
+            "pos040s_papers_civil": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -14847,6 +15210,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-98",
             "question-container-1",
             "question-container-2",
             "question-container-4",
@@ -14869,13 +15233,15 @@
             "question-container-95"
           ],
           "markers": true,
-          "logic": "15408:1dya4pg"
+          "logic": "16142:tmhxfy"
         },
-        "bakedAt": "2026-12-14T23:06:00.737Z"
+        "bakedAt": "2026-12-15T01:55:50.290Z"
       },
       "section": {
         "maximum": {
           "values": {
+            "pos040s_papers_kind": "Papers in a civil case, other than a summons",
+            "pos040s_papers_kind_dropdown": "Papers in a civil case, other than a summons",
             "pos040s_server_name": "pos040s_server_name Maria Elena Rodriguez-Vasque[end]",
             "pos040s_my_street": "pos040s_my_street",
             "pos040s_my_city": "pos040s_my_city",
@@ -14956,6 +15322,8 @@
             "pos040s_doc_13": "pos040s_doc_13",
             "pos040s_method": "By mail",
             "pos040s_method_dropdown": "By mail",
+            "pos040s_mail_county": "Yes, I live or work there",
+            "pos040s_mail_county_dropdown": "Yes, I live or work there",
             "pos040s_mail_how": "I placed it for collection and mailing following our ordinary business practices",
             "pos040s_mail_how_dropdown": "I placed it for collection and mailing following our ordinary business practices",
             "pos040s_mail_place": "pos040s_mail_place Maria Elena Rodriguez-Vasquez 1847 Nort[end]",
@@ -15335,6 +15703,8 @@
             "pos040s_more_srv_10_yes": true,
             "pos040s_more_srv_11_yes": true,
             "pos040s_more_srv_12_yes": true,
+            "pos040s_papers_civil": true,
+            "pos040s_mail_county_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -15345,6 +15715,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-98",
             "question-container-1",
             "question-container-2",
             "question-container-4",
@@ -15385,6 +15756,7 @@
             "question-container-38",
             "question-container-39",
             "question-container-40",
+            "question-container-99",
             "question-container-41",
             "question-container-46",
             "question-container-71",
@@ -15414,10 +15786,12 @@
             "question-container-95"
           ],
           "markers": true,
-          "logic": "15395:17o4wf9"
+          "logic": "16131:8envdh"
         },
         "minimum": {
           "values": {
+            "pos040s_papers_kind": "Papers in a civil case, other than a summons",
+            "pos040s_papers_kind_dropdown": "Papers in a civil case, other than a summons",
             "pos040s_server_name": "pos040s_server_name",
             "pos040s_my_street": "pos040s_my_street",
             "pos040s_my_city": "pos040s_my_city",
@@ -15517,6 +15891,7 @@
             "pos040s_more_doc_1_no": true,
             "pos040s_m_messenger": true,
             "pos040s_more_srv_1_no": true,
+            "pos040s_papers_civil": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -15527,6 +15902,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-98",
             "question-container-1",
             "question-container-2",
             "question-container-4",
@@ -15549,11 +15925,11 @@
             "question-container-95"
           ],
           "markers": true,
-          "logic": "15395:17o4wf9"
+          "logic": "16131:8envdh"
         },
-        "bakedAt": "2026-12-14T23:06:15.068Z"
+        "bakedAt": "2026-12-15T01:56:04.743Z"
       }
     },
-    "bakedAt": "2026-12-14T23:06:15.068Z"
+    "bakedAt": "2026-12-15T01:56:04.743Z"
   }
 }

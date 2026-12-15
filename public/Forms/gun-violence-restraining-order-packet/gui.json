@@ -5,12 +5,121 @@
       "sectionName": "Who Is Filing",
       "questions": [
         {
+          "questionId": 227,
+          "text": "What do you want the court to do?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "Stop the person from having guns, because they may hurt themselves or someone else",
+                "type": "checkbox",
+                "nodeId": "gv100_what_you_want_guns",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Make the person leave me alone or stay away from me. I'm not worried about guns.",
+                "type": "checkbox",
+                "nodeId": "gv100_what_you_want_stay_away",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "227",
+                "prevAnswer": "Make the person leave me alone or stay away from me. I'm not worried about guns.",
+                "message": "A gun violence restraining order can't do that. It only stops a person from having guns, ammunition and body armor. It can't order them to stay away from you or stop contacting you (Penal Code section 18100; form GV-100-INFO). For that, ask for a different restraining order. If the person is your spouse or ex, someone you dated, your child's other parent, or a close relative, ask for a domestic violence restraining order (Family Code section 6211). For anyone else, like a neighbor, coworker or stranger, ask for a civil harassment restraining order (Code of Civil Procedure section 527.6). Both of those orders also stop the person from having guns (form DV-500-INFO). FormStar's \"Ask for a domestic violence restraining order\" and \"Ask for a civil harassment restraining order\" interviews help you ask for one. If you are 65 or older, or an adult who depends on others for care, FormStar's \"Ask for an elder or dependent adult abuse restraining order\" interview may fit better."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "A gun violence restraining order stops a person from having guns, gun parts, ammunition, magazines and body armor for a while. It is for someone who may hurt themselves or others. It can't order the person to stay away from you or stop contacting you."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "Stop the person from having guns, because they may hurt themselves or someone else",
+            "Make the person leave me alone or stay away from me. I'm not worried about guns."
+          ],
+          "labels": [],
+          "nameId": "gv100_what_you_want",
+          "placeholder": ""
+        },
+        {
           "questionId": 1,
           "text": "What is your full name?",
           "type": "text",
           "logic": {
-            "enabled": false,
-            "conditions": []
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "227",
+                "prevAnswer": "Stop the person from having guns, because they may hurt themselves or someone else"
+              }
+            ]
           },
           "jump": {
             "enabled": false,
@@ -46,8 +155,8 @@
             "text": ""
           },
           "subtitle": {
-            "enabled": true,
-            "text": "The court's guide (GV-100-INFO) says a gun violence restraining order temporarily stops a person from having firearms (guns), firearm parts, ammunition, and magazines, and from owning, possessing, or buying body armor. It is the only order the court can make on this petition: it does not order the person to stay away from anyone. The guide says personal protection from a family member comes under the Domestic Violence Prevention Act."
+            "enabled": false,
+            "text": ""
           },
           "infoBox": {
             "enabled": false,
@@ -167,6 +276,12 @@
                 "type": "checkbox",
                 "nodeId": "gv100_petitioner_child_in_common",
                 "textboxText": ""
+              },
+              {
+                "trigger": "None of these. For example, I'm their neighbor or friend.",
+                "type": "checkbox",
+                "nodeId": "gv100_petitioner_none",
+                "textboxText": ""
               }
             ]
           },
@@ -176,9 +291,15 @@
             "pdfs": []
           },
           "alertLogic": {
-            "enabled": false,
+            "enabled": true,
             "message": "",
-            "conditions": []
+            "conditions": [
+              {
+                "prevQuestion": "2",
+                "prevAnswer": "None of these. For example, I'm their neighbor or friend.",
+                "message": "You can't file this petition yourself. The law lets only these people ask for a gun violence restraining order: a family member, a roommate, someone who dates the person or has a child with them, their employer, a coworker or school staff member with approval, or law enforcement (Penal Code section 18150). A neighbor or friend is not on that list. Tell your local police or sheriff what is happening. An officer can look into it and ask a judge for the order (form GV-100-INFO). If anyone is in danger right now, call 911. If the person is harassing or threatening you, you can ask for a civil harassment restraining order (Code of Civil Procedure section 527.6). It also stops the person from having guns (form DV-500-INFO). FormStar's \"Ask for a civil harassment restraining order\" interview helps you ask for one."
+              }
+            ]
           },
           "checklistLogic": {
             "enabled": false,
@@ -234,7 +355,8 @@
             "An employee or teacher of a secondary or postsecondary school that the respondent has attended in the last 6 months: I have a school administrator's approval to file this petition",
             "A roommate of the respondent: I live with the respondent now, or did within the past six months, and have had substantial and regular interactions with the respondent for at least one year",
             "A person who has a dating relationship with the respondent",
-            "A person who has a child in common with the respondent: I have had substantial and regular interactions with the respondent for at least one year"
+            "A person who has a child in common with the respondent: I have had substantial and regular interactions with the respondent for at least one year",
+            "None of these. For example, I'm their neighbor or friend."
           ],
           "labels": [],
           "nameId": "gv100_petitioner_kind",
@@ -14580,7 +14702,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 28,
-  "questionCounter": 227,
+  "questionCounter": 228,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Gun Violence Restraining Order Packet",
@@ -15677,6 +15799,25 @@
       }
     },
     {
+      "nameId": "gvmc031_signer_other",
+      "_why": "MC-031 in this packet is the sworn statement of someone else who knows the facts (GV-100 item 6, the question \"Does someone else who knows these facts want to give a sworn statement\"), signed by that person, who is neither party, so the signer box is Other (Specify): Witness. Before this none of its six role boxes was ticked (GV scenarios, December 14, 2026).",
+      "tickWhen": {
+        "all": [
+          "gvmc031_declaration_text"
+        ]
+      }
+    },
+    {
+      "nameId": "gvmc031_signer_other_specify",
+      "_why": "The words beside Other (Specify): the person giving the attached statement is a witness.",
+      "wordsWhenTicked": [
+        {
+          "when": "gvmc031_declaration_text",
+          "words": "Witness"
+        }
+      ]
+    },
+    {
       "nameId": "gvser001_type_of_papers",
       "_why": "Item 5a asks what type of court papers the sheriff is serving. In this packet it is always a gun violence restraining order - that is what SER-001 is here for - so the words are written whenever there is a person to serve. Two conditions with the same words, so either one is enough and the words appear once.",
       "separator": ", ",
@@ -16223,6 +16364,19 @@
           "gvint300_witness_language_typed"
         ],
         "separator": " "
+      }
+    },
+    {
+      "nameId": "gvint300_item1_name",
+      "_why": "INT-300 item 1's Name: the lawyer's name when the filer has a lawyer (the form: \"If you have a lawyer, give your lawyer's information\"; the address, State Bar number and firm beside it are the lawyer's, GV-100 item 1b-1c), otherwise the filer's own name. A joined answer, not a formula: a formula reads every box as an amount, so a name came out blank (DV-120 helper, December 13, 2026).",
+      "joinWhenTicked": {
+        "when": "gv100_lawyer_name",
+        "fields": [
+          "gv100_lawyer_name"
+        ],
+        "otherwise": [
+          "gv100_filer_name"
+        ]
       }
     },
     {
@@ -16952,6 +17106,25 @@
         ],
         "separator": " "
       }
+    },
+    {
+      "nameId": "gvmc030_signer_role",
+      "_why": "MC-030 in this packet is only ever a witness's own statement (GV-100-INFO: bring witnesses' written statements under oath, form MC-030), signed by the witness, who is neither party, so the signer box is Other (Specify): Witness. gvmc030_signer_role is one checkbox field with five boxes whose on-values are 1 Plaintiff, 2 Petitioner, 3 Defendant, 4 Respondent, 5 Other; posting 5 ticks Other alone (tools/fill-checkbox-choice.js). Worked out whenever MC-030 is made, which is when the first witness's statement is answered; the second and third copies share the field name and are made only after it (GV scenarios, December 14, 2026; as the CH packet).",
+      "formula": {
+        "expr": "5",
+        "when": "gvmc030_declaration_text",
+        "plain": true
+      }
+    },
+    {
+      "nameId": "gvmc030_signer_role_other",
+      "_why": "The words beside Other (Specify): the signer is a witness (every MC-030 copy in this packet is a witness's statement).",
+      "wordsWhenTicked": [
+        {
+          "when": "gvmc030_declaration_text",
+          "words": "Witness"
+        }
+      ]
     },
     {
       "nameId": "gvmc030_court_county",
@@ -17810,6 +17983,8 @@
       "question": {
         "maximum": {
           "values": {
+            "gv100_what_you_want": "Stop the person from having guns, because they may hurt themselves or someone else",
+            "gv100_what_you_want_dropdown": "Stop the person from having guns, because they may hurt themselves or someone else",
             "gv100_filer_name": "gv100_filer_name Maria Elena Rodriguez-Vasquezx[end]",
             "gv100_petitioner_kind": "An officer of a law enforcement agency",
             "gv100_petitioner_kind_dropdown": "An officer of a law enforcement agency",
@@ -18106,6 +18281,8 @@
             "gv100_pages_attached": "12",
             "case_short_title": "Test User v. gv100_restrained_name Maria El[end]",
             "gvclets_firearms_yes": true,
+            "gvmc031_signer_other": true,
+            "gvmc031_signer_other_specify": "Witness",
             "gvser001_type_of_papers": "Gun violence restraining order",
             "gvser001_forms_to_serve": "GV-109, GV-100, GV-110, blank GV-120, GV-120-INFO, blank GV-125, MC-030, MC-031, MC-025",
             "gvser001_person_date_of_birth_or_age": "06-15-2024, age 100",
@@ -18117,6 +18294,7 @@
             "gvint300_party_role_petitioner": true,
             "gvint300_witness_language_other": true,
             "gvint300_witness_language_other_name": "Test Value",
+            "gvint300_item1_name": "gv100_lawyer_name Maria Elena Ro[end]",
             "gvint300w2_witness_language_other": true,
             "gvint300w2_witness_language_other_name": "Test Value",
             "gvint300w3_witness_language_other": true,
@@ -18127,6 +18305,8 @@
             "gvmc030_attorney_for": "Test User",
             "gvmc030_party_lawyer_line": "gv100_lawyer_name Maria Elena Ro[end], ~mber[end], gv100_lawyer_firm Maria Elena Rodriguez-[end]",
             "gvmc030_court_city_and_zip": "gv100_court_city 90210",
+            "gvmc030_signer_role": "5",
+            "gvmc030_signer_role_other": "Witness",
             "user_county": "Los Angeles County",
             "gv100_petitioner_county": "Los Angeles County",
             "gv100_restrained_county": "Los Angeles County",
@@ -18205,6 +18385,7 @@
             "gvmc410_helper_provided_yes": true,
             "gvmc030_witness_2_needed_yes": true,
             "gvmc030_witness_3_needed_yes": true,
+            "gv100_what_you_want_guns": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -18215,6 +18396,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-227",
             "question-container-1",
             "question-container-2",
             "question-container-4",
@@ -18332,10 +18514,12 @@
             "question-container-224"
           ],
           "markers": true,
-          "logic": "30041:1vaixix"
+          "logic": "30493:62lq9b"
         },
         "minimum": {
           "values": {
+            "gv100_what_you_want": "Stop the person from having guns, because they may hurt themselves or someone else",
+            "gv100_what_you_want_dropdown": "Stop the person from having guns, because they may hurt themselves or someone else",
             "gv100_filer_name": "gv100_filer_name",
             "gv100_petitioner_kind": "A roommate of the respondent: I live with the respondent now, or did within the past six months, and have had substantial and regular interactions with the respondent for at least one year",
             "gv100_petitioner_kind_dropdown": "A roommate of the respondent: I live with the respondent now, or did within the past six months, and have had substantial and regular interactions with the respondent for at least one year",
@@ -18431,6 +18615,7 @@
             "gvser001_court_case_name": "gv100_filer_name v. gv100_restrained_name",
             "gv200_served_other": true,
             "gv200_served_other_description": "GV-125 (blank form)",
+            "gvint300_item1_name": "gv100_filer_name",
             "gvmc410_court_name_and_address": "Superior Court of California, County of Del Norte, gv100_court_street, gv100_court_city, CA 90210",
             "gvmc030_court_county": "Del Norte",
             "gvmc030_court_city_and_zip": "gv100_court_city 90210",
@@ -18461,6 +18646,7 @@
             "gv100_needs_accommodation_no": true,
             "gvclets_restrained_english_no": true,
             "gv110_restrained_gender_nonbinary": true,
+            "gv100_what_you_want_guns": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -18471,6 +18657,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-227",
             "question-container-1",
             "question-container-2",
             "question-container-8",
@@ -18518,13 +18705,15 @@
             "question-container-223"
           ],
           "markers": true,
-          "logic": "30041:1vaixix"
+          "logic": "30493:62lq9b"
         },
-        "bakedAt": "2026-12-10T20:53:43.944Z"
+        "bakedAt": "2026-12-15T01:33:29.939Z"
       },
       "section": {
         "maximum": {
           "values": {
+            "gv100_what_you_want": "Stop the person from having guns, because they may hurt themselves or someone else",
+            "gv100_what_you_want_dropdown": "Stop the person from having guns, because they may hurt themselves or someone else",
             "gv100_filer_name": "gv100_filer_name Maria Elena Rodriguez-Vasquezx[end]",
             "gv100_petitioner_kind": "An officer of a law enforcement agency",
             "gv100_petitioner_kind_dropdown": "An officer of a law enforcement agency",
@@ -18821,6 +19010,8 @@
             "gv100_pages_attached": "12",
             "case_short_title": "Test User v. gv100_restrained_name Maria El[end]",
             "gvclets_firearms_yes": true,
+            "gvmc031_signer_other": true,
+            "gvmc031_signer_other_specify": "Witness",
             "gvser001_type_of_papers": "Gun violence restraining order",
             "gvser001_forms_to_serve": "GV-109, GV-100, GV-110, blank GV-120, GV-120-INFO, blank GV-125, MC-030, MC-031, MC-025",
             "gvser001_person_date_of_birth_or_age": "06-15-2024, age 100",
@@ -18832,6 +19023,7 @@
             "gvint300_party_role_petitioner": true,
             "gvint300_witness_language_other": true,
             "gvint300_witness_language_other_name": "Test Value",
+            "gvint300_item1_name": "gv100_lawyer_name Maria Elena Ro[end]",
             "gvint300w2_witness_language_other": true,
             "gvint300w2_witness_language_other_name": "Test Value",
             "gvint300w3_witness_language_other": true,
@@ -18842,6 +19034,8 @@
             "gvmc030_attorney_for": "Test User",
             "gvmc030_party_lawyer_line": "gv100_lawyer_name Maria Elena Ro[end], ~mber[end], gv100_lawyer_firm Maria Elena Rodriguez-[end]",
             "gvmc030_court_city_and_zip": "gv100_court_city 90210",
+            "gvmc030_signer_role": "5",
+            "gvmc030_signer_role_other": "Witness",
             "user_county": "Los Angeles County",
             "gv100_petitioner_county": "Los Angeles County",
             "gv100_restrained_county": "Los Angeles County",
@@ -18920,6 +19114,7 @@
             "gvmc410_helper_provided_yes": true,
             "gvmc030_witness_2_needed_yes": true,
             "gvmc030_witness_3_needed_yes": true,
+            "gv100_what_you_want_guns": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -18930,6 +19125,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-227",
             "question-container-1",
             "question-container-2",
             "question-container-4",
@@ -19047,10 +19243,12 @@
             "question-container-224"
           ],
           "markers": true,
-          "logic": "30039:j2pabn"
+          "logic": "30492:1qabmn8"
         },
         "minimum": {
           "values": {
+            "gv100_what_you_want": "Stop the person from having guns, because they may hurt themselves or someone else",
+            "gv100_what_you_want_dropdown": "Stop the person from having guns, because they may hurt themselves or someone else",
             "gv100_filer_name": "gv100_filer_name",
             "gv100_petitioner_kind": "A roommate of the respondent: I live with the respondent now, or did within the past six months, and have had substantial and regular interactions with the respondent for at least one year",
             "gv100_petitioner_kind_dropdown": "A roommate of the respondent: I live with the respondent now, or did within the past six months, and have had substantial and regular interactions with the respondent for at least one year",
@@ -19146,6 +19344,7 @@
             "gvser001_court_case_name": "gv100_filer_name v. gv100_restrained_name",
             "gv200_served_other": true,
             "gv200_served_other_description": "GV-125 (blank form)",
+            "gvint300_item1_name": "gv100_filer_name",
             "gvmc410_court_name_and_address": "Superior Court of California, County of Del Norte, gv100_court_street, gv100_court_city, CA 90210",
             "gvmc030_court_county": "Del Norte",
             "gvmc030_court_city_and_zip": "gv100_court_city 90210",
@@ -19176,6 +19375,7 @@
             "gv100_needs_accommodation_no": true,
             "gvclets_restrained_english_no": true,
             "gv110_restrained_gender_nonbinary": true,
+            "gv100_what_you_want_guns": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -19186,6 +19386,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-227",
             "question-container-1",
             "question-container-2",
             "question-container-8",
@@ -19234,11 +19435,11 @@
             "question-container-223"
           ],
           "markers": true,
-          "logic": "30039:j2pabn"
+          "logic": "30492:1qabmn8"
         },
-        "bakedAt": "2026-12-10T20:54:00.023Z"
+        "bakedAt": "2026-12-15T01:33:46.436Z"
       }
     },
-    "bakedAt": "2026-12-10T20:54:00.024Z"
+    "bakedAt": "2026-12-15T01:33:46.436Z"
   }
 }

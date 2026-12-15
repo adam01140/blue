@@ -890,7 +890,7 @@
     "text": "Serve copies of everything you filed except the confidential CLETS form (CLETS-001) and any interpreter or disability request. Add the blank response (EA-120), its info sheet (EA-120-INFO) and the blank proof of service by mail (EA-250), all in your packet. If a witness signed a statement (MC-030), serve a copy too. Serve by the deadline in item 5 of EA-109, or at least 5 days before the court date if nothing is written there."
    },
    {
-    "text": "After serving, the sheriff or marshal fills out a proof of service and gives it to you. If it has no court stamp, file it with the court before the hearing. Keep a copy.",
+    "text": "After serving, the sheriff or marshal fills out a proof of service, and the sheriff gives it to you. If it has no court stamp, file it with the court before the hearing. Keep a copy.",
     "if": {
      "anyForms": [
       "SER-001"
@@ -1092,10 +1092,38 @@
     "text": "Obey any temporary order (CH-110) until the hearing, even if you disagree."
    },
    {
-    "text": "Read your response (CH-120). Make sure it says what you want the judge to know. Sign and date it."
+    "text": "If you got a temporary order (CH-110), it bans guns. Within 24 hours of being served, sell or store your guns, gun parts and ammunition with a licensed gun dealer, or turn them in to law enforcement. Within 48 hours, file the receipt (CH-800) with the court. Give up any body armor too.",
+    "if": {
+     "answerNot": {
+      "ch120_guns_i_do_not_own_or_control_any_firearms_firearm_parts_or_ammunition": "Yes",
+      "ch120_guns_i_have_turned_them_in_to_law_enforcement_or_sold_them_to_or_stored_them_with_a_licensed_gun_dealer": "Yes"
+     }
+    }
    },
    {
-    "text": "Have each witness read their statement (MC-030), then sign and date it.",
+    "text": "Anything you write in your response can be used against you in a criminal case. If you were arrested, are on probation or have a criminal case open, talk to your criminal lawyer before you file it."
+   },
+   {
+    "text": "Read your response (CH-120) and anything attached to it. Make sure it says what you want the judge to know. Sign it."
+   },
+   {
+    "text": "Your response says your firearms receipt is attached. Put a copy of it behind your response (CH-120) before you file. Use the receipt the gun dealer or police gave you (CH-800).",
+    "if": {
+     "answer": {
+      "ch120_guns_receipt": "I am attaching a copy to this form"
+     }
+    }
+   },
+   {
+    "text": "If a police chief or sheriff gave you a letter that lets you have body armor, put a copy behind your response (CH-120). If you got a temporary order (CH-110), you can't have body armor until you have that letter.",
+    "if": {
+     "answer": {
+      "ch120_armor_i_was_granted_an_exception_or_will_ask_for_one_to_have_body_armor": "Yes"
+     }
+    }
+   },
+   {
+    "text": "Have each witness read their statement (MC-030), then sign and date it. Put each one behind your response (CH-120), so it is filed and mailed with it.",
     "if": {
      "anyForms": [
       "MC-030"
@@ -1106,7 +1134,20 @@
     "text": "Make 2 copies of everything you signed. You'll need the original and 2 copies to file."
    },
    {
-    "text": "Check the fee. There is no fee if the other person checked item 13a on their request (CH-100). Otherwise the fee is about $435, unless the court waives it."
+    "text": "There is no fee to file your response. The other person asked for free filing in item 13 of their request (CH-100), and your response asks for the same in item 13a.",
+    "if": {
+     "answer": {
+      "ch120_fee_kind": "Yes, because the person asking for protection claims free filing*"
+     }
+    }
+   },
+   {
+    "text": "Bring the filing fee when you file. It is about $435 to $450; the clerk can tell you the exact amount. If the other person checked item 13a on their request (CH-100), there is no fee: go back and pick that answer on the fee question.",
+    "if": {
+     "answer": {
+      "ch120_fee_kind": "No"
+     }
+    }
    },
    {
     "text": "Turn in your fee waiver request (FW-001) with your response. Add the Order on Court Fee Waiver (FW-003) from your packet. Your part (item 1) is filled in.",
@@ -1121,7 +1162,7 @@
     "text": "File (turn in) your forms at the courthouse listed on your papers, or e-file if your court allows it. Do it before your court date."
    },
    {
-    "text": "Have your response served by mail. An adult 18 or older, not you, mails a copy of your response, and any witness statements (MC-030), to the person who asked for the order or their lawyer."
+    "text": "Have your response served by mail. An adult 18 or older, not you, mails a copy of your response and everything attached to it to the person who asked for the order or their lawyer."
    },
    {
     "text": "The person who mailed it fills out and signs the Proof of Service by Mail (CH-250). File it with the clerk or bring it to your hearing.",
@@ -1132,7 +1173,7 @@
     }
    },
    {
-    "text": "Turn in your interpreter request (INT-300) or disability accommodation request (MC-410) early. Give MC-410 to the court's ADA coordinator, not with your case papers.",
+    "text": "Turn in your interpreter request (INT-300) or disability accommodation request (MC-410) early. Give MC-410 to the court's ADA coordinator at least 5 court days ahead, not with your case papers.",
     "if": {
      "anyForms": [
       "INT-300",
@@ -1365,10 +1406,18 @@
   ],
   "steps": [
    {
-    "text": "File before your current order (DV-130 or DV-730) ends. You can ask up to 3 months before the end date. After it ends, it can't be renewed."
+    "text": "File before your current restraining order ends. You can ask up to 3 months before the end date. After it ends, it can't be renewed."
    },
    {
     "text": "Read your request (DV-700) and sign it. The forms you sign are dated today. If you sign on a later day, cross out the date and write the day you sign. Attach a copy of your current order. On the police form (CLETS-001), we leave the box for the restrained person's Social Security number empty. Write it in by hand if you know it."
+   },
+   {
+    "text": "Your lawyer signs your request (DV-700) too, on the line for the lawyer's signature.",
+    "if": {
+     "answer": {
+      "dv700_has_lawyer": "Yes"
+     }
+    }
    },
    {
     "text": "Attach the extra-space page (MC-025) behind the page it continues.",
@@ -1404,10 +1453,17 @@
     "text": "Can't serve before the hearing? Ask to reschedule with forms DV-715 and DV-716. If the judge doesn't sign DV-716 before your court date, go to court on the original date."
    },
    {
-    "text": "Turn in your interpreter request (INT-300) or disability accommodation request (MC-410) early. Give MC-410 to the court's ADA coordinator at least 5 court days ahead, not with your case papers.",
+    "text": "File your interpreter request (INT-300) with the court clerk as early as you can. Ask the clerk how far ahead your court needs it. The court will tell you if it can give you an interpreter.",
     "if": {
      "anyForms": [
-      "INT-300",
+      "INT-300"
+     ]
+    }
+   },
+   {
+    "text": "Give your disability accommodation request (MC-410) to the court's ADA coordinator at least 5 court days before the hearing, not with your case papers.",
+    "if": {
+     "anyForms": [
       "MC-410"
      ]
     }
@@ -1711,11 +1767,33 @@
     "text": "Read your request (DV-300) and sign it. The forms you sign are dated today. If you sign on a later day, cross out the date and write the day you sign. Attach a copy of your current Restraining Order After Hearing."
    },
    {
-    "text": "Also check and sign the other forms in your packet, like DV-305 for custody or FL-150 for income. With FL-150, attach copies of your pay stubs from the last 2 months.",
+    "text": "Also check and sign your request to change custody and visitation (DV-305). It is attached to your request.",
     "if": {
      "anyForms": [
-      "DV-305",
-      "DV-105(A)",
+      "DV-305"
+     ]
+    }
+   },
+   {
+    "text": "Check the list of where the children lived (DV-105(A)). It is attached to DV-305.",
+    "if": {
+     "anyForms": [
+      "DV-105(A)"
+     ]
+    }
+   },
+   {
+    "text": "You asked to change custody or visitation, so the court may ask you to meet with a court mediator before the hearing. Because of the restraining order, you can ask to meet separately from the other party.",
+    "if": {
+     "anyForms": [
+      "DV-305"
+     ]
+    }
+   },
+   {
+    "text": "Check and sign your Income and Expense Declaration (FL-150). Attach copies of your pay stubs from the last 2 months. Before your court date, file it and have a copy served on the other party with your other papers.",
+    "if": {
+     "anyForms": [
       "FL-150"
      ]
     }
@@ -1727,10 +1805,37 @@
     "text": "Look at DV-310 for your court date. If you asked for temporary orders, it shows whether the judge granted them."
    },
    {
-    "text": "If you are the restrained person, the protected person must be served in person. An adult who is not you, and not protected by the order, hands them all papers listed on DV-310, item 5d. That includes a blank response (DV-320)."
+    "text": "You are the restrained person, so the protected person must be served in person (DV-310, item 5b). An adult who is not you, and not protected by the order, hands them all papers listed on DV-310, item 5d. That includes a blank response (DV-320). The judge can't change or end the order before they are served and the hearing happens.",
+    "if": {
+     "answer": {
+      "dv300_role": [
+       "The restrained person (the person the order is against)"
+      ]
+     }
+    }
    },
    {
-    "text": "If you are the protected person, the restrained person can be served by mail. An adult who is not you, and not protected by the order, mails them all papers listed on DV-310, item 5d."
+    "text": "You are the protected person, so the papers can be mailed to the restrained person or handed to them (DV-310, item 5b). An adult who is not you, and not protected by the order, mails or hands them all papers listed on DV-310, item 5d. That includes a blank response (DV-320). The sheriff or marshal will hand them over for free.",
+    "if": {
+     "answer": {
+      "dv300_role": [
+       "The protected person (the person the order protects)"
+      ]
+     }
+    }
+   },
+   {
+    "text": "You asked the judge to change the order right away. If the judge granted temporary orders (DV-310, item 4), the papers can't be mailed: they must be handed to the restrained person in person (DV-310, item 5b).",
+    "if": {
+     "answer": {
+      "dv300_role": [
+       "The protected person (the person the order protects)"
+      ],
+      "dv300_now": [
+       "Yes"
+      ]
+     }
+    }
    },
    {
     "text": "To have the sheriff serve in person, give them the request for sheriff service (SER-001) and the papers. The sheriff gives you a proof of service to file or bring to your hearing.",
@@ -2189,6 +2294,14 @@
     }
    },
    {
+    "text": "You said a protective or restraining order against the person is in effect now. If you have a copy, attach it to your petition (GV-100).",
+    "if": {
+     "answer": {
+      "gv100_orders_in_effect": "Yes"
+     }
+    }
+   },
+   {
     "text": "Have each witness read their statement (MC-030), fix anything that is wrong, and sign and date it before you make copies. Serve a copy with your other papers, and bring the signed statements to your hearing.",
     "if": {
      "anyForms": [
@@ -2321,7 +2434,8 @@
    "FL-150",
    "FL-141",
    "MC-025",
-   "FL-120"
+   "FL-120",
+   "FL-105"
   ],
   "steps": [
    {
@@ -2356,10 +2470,23 @@
     "text": "Have someone serve your spouse. Serve means give them the court papers in the legal way. The server must be 18 or older and not part of your case. A friend, relative, process server, or sheriff can do it. You can't do it yourself."
    },
    {
-    "text": "The server hands your spouse a copy of every form you filed, except fee waiver forms. Add the blank Response (FL-120) from your packet, and any other blank forms they need to respond."
+    "text": "The server hands your spouse a copy of every form you filed, except fee waiver forms. Add the blank Response (FL-120) from your packet, and any other blank forms they need to respond.",
+    "if": {
+     "answerNot": {
+      "fl100_has_minor_children": "Yes"
+     }
+    }
    },
    {
-    "text": "The server fills out and signs the Proof of Service of Summons (FL-115). FormStar's 'Proof of service in a family case' fills it in. Make a copy. File the original with the court. Your case can't move forward until it is filed."
+    "text": "The server hands your spouse a copy of every form you filed, except fee waiver forms. Add the blank Response (FL-120) and the blank FL-105 from your packet, and any other blank forms they need to respond.",
+    "if": {
+     "answer": {
+      "fl100_has_minor_children": "Yes"
+     }
+    }
+   },
+   {
+    "text": "The server fills out and signs the Proof of Service of Summons (FL-115). If the papers were mailed, the server attaches the signed FL-117. FormStar's 'Proof of service in a family case' fills it in. Make a copy. File the original with the court. Your case can't move forward until it is filed."
    },
    {
     "text": "Within 60 days after you file, share your financial information with your spouse. Use the Declaration of Disclosure (FL-140), Schedule of Assets and Debts (FL-142), and Income and Expense Declaration (FL-150). Attach your last 2 years of tax returns and last 2 months of pay stubs. Don't file these with the court.",
@@ -3330,7 +3457,8 @@
    "FL-341(D)",
    "FL-341(E)",
    "FL-150",
-   "FL-105"
+   "FL-105",
+   "FL-150"
   ],
   "steps": [
    {
@@ -3450,10 +3578,27 @@
     "text": "Have another adult serve the other parent. Serve means hand them the papers in the legal way. The server must be 18 or older and not part of the case. You can't do it yourself."
    },
    {
-    "text": "The server hands over a copy of everything you filed (except fee waiver forms), a blank Response (FL-220), and the blank FL-105 in your packet."
+    "text": "The server hands over a copy of everything you filed (except fee waiver forms), a blank Response (FL-220), and the blank FL-105 in your packet.",
+    "if": {
+     "answerNot": {
+      "fl200_include_fl150": [
+       "Yes"
+      ]
+     }
+    }
    },
    {
-    "text": "The server fills out and signs the Proof of Service of Summons (FL-115), one for each person served. FormStar's 'Proof of service in a family case' fills it in. Make a copy and file the original."
+    "text": "The server hands over a copy of everything you filed (except fee waiver forms), a blank Response (FL-220), and the blank FL-105 and blank FL-150 in your packet. The blank FL-150 lets the other parent give the court their income too.",
+    "if": {
+     "answer": {
+      "fl200_include_fl150": [
+       "Yes"
+      ]
+     }
+    }
+   },
+   {
+    "text": "The server fills out and signs the Proof of Service of Summons (FL-115), one for each person served. If the papers were mailed, the server attaches the signed FL-117. FormStar's 'Proof of service in a family case' fills it in. Make a copy and file the original."
    },
    {
     "text": "If the other parent will cooperate, the server can mail the papers with a Notice and Acknowledgment of Receipt (FL-117) instead. Service counts on the day they sign it."
@@ -3528,7 +3673,8 @@
    "FL-341(D)",
    "FL-341(E)",
    "FL-150",
-   "FL-105"
+   "FL-105",
+   "FL-150"
   ],
   "steps": [
    {
@@ -3573,10 +3719,27 @@
     "text": "Have another adult serve the other parent. Serve means hand them the papers in the legal way. The server must be 18 or older and not part of the case. You can't do it yourself."
    },
    {
-    "text": "The server hands over a copy of everything you filed (except fee waiver forms), a blank Response (FL-270), and the blank FL-105 in your packet."
+    "text": "The server hands over a copy of everything you filed (except fee waiver forms), a blank Response (FL-270), and the blank FL-105 in your packet.",
+    "if": {
+     "answerNot": {
+      "fl260_include_fl150": [
+       "Yes"
+      ]
+     }
+    }
    },
    {
-    "text": "The server fills out and signs the Proof of Service of Summons (FL-115), one for each person served. FormStar's 'Proof of service in a family case' fills it in. Make a copy and file the original."
+    "text": "The server hands over a copy of everything you filed (except fee waiver forms), a blank Response (FL-270), and the blank FL-105 and blank FL-150 in your packet. The blank FL-150 lets the other parent give the court their income too.",
+    "if": {
+     "answer": {
+      "fl260_include_fl150": [
+       "Yes"
+      ]
+     }
+    }
+   },
+   {
+    "text": "The server fills out and signs the Proof of Service of Summons (FL-115), one for each person served. If the papers were mailed, the server attaches the signed FL-117. FormStar's 'Proof of service in a family case' fills it in. Make a copy and file the original."
    },
    {
     "text": "If the other parent will cooperate, the server can mail the papers with a Notice and Acknowledgment of Receipt (FL-117) instead. Service counts on the day they sign it."

@@ -5,12 +5,145 @@
       "sectionName": "Your Court and Case",
       "questions": [
         {
-          "questionId": 1,
-          "text": "Which county is the court in?",
+          "questionId": 54,
+          "text": "What do you want the court to waive?",
           "type": "dropdown",
           "logic": {
             "enabled": false,
             "conditions": []
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "Other costs, like jury fees, or fees for a witness's interpreter, a peace officer or an expert",
+                "type": "checkbox",
+                "nodeId": "fw002_what_to_waive_other_costs",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Only the usual court fees, like the fees to file papers or make copies",
+                "type": "checkbox",
+                "nodeId": "fw002_what_to_waive_usual",
+                "textboxText": ""
+              },
+              {
+                "trigger": "A court reporter at my hearing or trial",
+                "type": "checkbox",
+                "nodeId": "fw002_what_to_waive_reporter",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Fees for an appeal, a writ or a petition for review",
+                "type": "checkbox",
+                "nodeId": "fw002_what_to_waive_appeal",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "54",
+                "prevAnswer": "Only the usual court fees, like the fees to file papers or make copies",
+                "message": "This request is only for costs a fee waiver doesn't already cover, like jury fees, or fees for a witness's interpreter, a peace officer or an expert. The usual court fees, like filing fees, copies or the sheriff's fee to give notice, are waived by a regular fee waiver, Request to Waive Court Fees (form FW-001). California Rules of Court, rules 3.51 and 3.55, say so. If the court already waived your fees in this case, you don't pay those fees. If it hasn't, FormStar's \"Request to Waive Court Fees\" interview helps you ask."
+              },
+              {
+                "prevQuestion": "54",
+                "prevAnswer": "A court reporter at my hearing or trial",
+                "message": "A regular fee waiver already covers a court reporter at your hearing or trial when the court doesn't record it (California Rules of Court, rule 3.55). This request is for other costs. To have a reporter there at no cost, ask the court with Request for Court Reporter by Party with Fee Waiver (form FW-020), at least 10 days before the court date. The court's self-help center can help with it. If you don't have a fee waiver yet, FormStar's \"Request to Waive Court Fees\" interview helps you ask for one, and you can turn in both requests together."
+              },
+              {
+                "prevQuestion": "54",
+                "prevAnswer": "Fees for an appeal, a writ or a petition for review",
+                "message": "This request is for costs in a case in the Superior Court (the trial court), not for an appeal. To ask the Court of Appeal, the Supreme Court or the appellate division to waive its fees, use Request to Waive Court Fees (form FW-001), with the appeal court picked in item 4 (California Rules of Court, rules 8.26 and 8.818; form APP-015/FW-015-INFO). FormStar's \"Request to Waive Court Fees\" interview helps you ask: pick the appeal court when it asks which court's fees you want waived."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "A fee waiver covers the court's usual fees, like the fees to file papers. This request is for other costs in a Superior Court case. If you don't have a fee waiver yet, this interview also makes the request for the usual fees."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "Other costs, like jury fees, or fees for a witness's interpreter, a peace officer or an expert",
+            "Only the usual court fees, like the fees to file papers or make copies",
+            "A court reporter at my hearing or trial",
+            "Fees for an appeal, a writ or a petition for review"
+          ],
+          "labels": [],
+          "nameId": "fw002_what_to_waive",
+          "placeholder": ""
+        },
+        {
+          "questionId": 1,
+          "text": "Which county is the court in?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "54",
+                "prevAnswer": "Other costs, like jury fees, or fees for a witness's interpreter, a peace officer or an expert"
+              }
+            ]
           },
           "jump": {
             "enabled": false,
@@ -524,8 +657,8 @@
           "nodeId": "fw002_court_location"
         },
         {
-          "questionId": 3,
-          "text": "Do you already have a case number?",
+          "questionId": 55,
+          "text": "Who is this fee waiver for?",
           "type": "dropdown",
           "logic": {
             "enabled": true,
@@ -533,6 +666,115 @@
               {
                 "prevQuestion": "2",
                 "prevAnswer": "Any Text"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "Me, for my own case",
+                "type": "checkbox",
+                "nodeId": "fw002_whose_fees_me",
+                "textboxText": ""
+              },
+              {
+                "trigger": "A child or adult in a guardianship or conservatorship",
+                "type": "checkbox",
+                "nodeId": "fw002_whose_fees_ward",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "55",
+                "prevAnswer": "A child or adult in a guardianship or conservatorship",
+                "message": "You can't use this form for a guardianship or conservatorship. If you are a guardian or conservator, or are asking the court to name one, ask on Request to Waive Additional Court Fees (Ward or Conservatee), form FW-002-GC. Use it in the guardianship or conservatorship case, and in any other case where you act for the child or adult. California Rules of Court, rule 3.51(b), says so. The court's self-help center can help with it. If you don't have a fee waiver for the child or adult yet, FormStar's \"Request to Waive Court Fees (Ward or Conservatee)\" interview helps you ask for one."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Pick the second answer if you are a guardian or conservator, or are asking the court to name one, and the fees are for that case or for another case where you act for the child or adult."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "Me, for my own case",
+            "A child or adult in a guardianship or conservatorship"
+          ],
+          "labels": [],
+          "nameId": "fw002_whose_fees",
+          "placeholder": ""
+        },
+        {
+          "questionId": 3,
+          "text": "Do you already have a case number?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "55",
+                "prevAnswer": "Me, for my own case"
               }
             ]
           },
@@ -1638,7 +1880,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "It is on the order, Order on Court Fee Waiver (form FW-003)."
+            "text": "It is the date the judge signed your Order on Court Fee Waiver (form FW-003), or the order after a hearing (form FW-008). If your request was approved because the court did not answer within 5 court days, use the date on the clerk's Notice: Waiver of Court Fees (form FW-005)."
           },
           "infoBox": {
             "enabled": false,
@@ -2012,7 +2254,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "Name each one, for example: the fee for a court reporter at your trial."
+            "text": "Name each fee and say what it is for."
           },
           "infoBox": {
             "enabled": false,
@@ -3003,7 +3245,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "Choose all that apply. Form FW-001-INFO explains each one."
+            "text": "Choose all that apply. SSI is Supplemental Security Income. It is not the same as Social Security. Form FW-001-INFO explains each one."
           },
           "infoBox": {
             "enabled": false,
@@ -3562,7 +3804,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "Monthly household income limits before taxes: 1 person $2,660.00; 2 people $3,606.67; 3 people $4,553.33; 4 people $5,500.00; 5 people $6,446.67; 6 people $7,393.33; add $946.67 for each person over 6."
+            "text": "Your household is you plus the people you listed above, if any. Its income is your income plus theirs, before taxes. The monthly limits are: 1 person $2,660.00; 2 people $3,606.67; 3 people $4,553.33; 4 people $5,500.00; 5 people $6,446.67; 6 people $7,393.33; add $946.67 for each person over 6."
           },
           "infoBox": {
             "enabled": false,
@@ -5220,7 +5462,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 10,
-  "questionCounter": 54,
+  "questionCounter": 56,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Request to Waive Additional Court Fees",
@@ -5673,6 +5915,52 @@
           "fw002_has_order_no"
         ]
       }
+    },
+    {
+      "nameId": "fw002_fw001_5b_limit_check",
+      "_why": "FW-001 item 5b (Rev. March 1, 2026): \"My gross monthly household income (before deductions for taxes) is less than the amount listed below\": family size 1 $2,660.00, 2 $3,606.67, 3 $4,553.33, 4 $5,500.00, 5 $6,446.67, 6 $7,393.33, \"If more than 6 people at home, add $946.67 for each extra person\" (the same table in FW-001-INFO and APP-015/FW-015-INFO, Rev. March 1, 2026). The household is the filer and item 9's people (1 + fw002_fw001_household_member); its income is 8b plus 9b (fw002_fw001_total_household_income, worked out above). Next is held while 5b is chosen and that income is not less than the limit, so no one swears to 5b over it (as FW-001's interview, fw001_5b_limit_check; scenario rollout, December 14, 2026).",
+      "formula": {
+        "expr": "fw002_fw001_reason_income_below_limit && fw002_fw001_total_household_income >= if(fw002_fw001_household_member + 1 <= 6, table(fw002_fw001_5b_limits, fw002_fw001_household_member + 1, 0), 7393.33 + (fw002_fw001_household_member - 5) * 946.67)",
+        "tables": {
+          "fw002_fw001_5b_limits": {
+            "rows": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "columns": [
+              0
+            ],
+            "values": [
+              [
+                2660
+              ],
+              [
+                3606.67
+              ],
+              [
+                4553.33
+              ],
+              [
+                5500
+              ],
+              [
+                6446.67
+              ],
+              [
+                7393.33
+              ]
+            ]
+          }
+        }
+      },
+      "holdWhere": [
+        "fw002_fw001_reason"
+      ],
+      "holdNext": "Your household's income is not under the limit for this answer. For a household of your size, the monthly income before taxes must be less than the limit listed above (form FW-001, item 5b). Check how many people you listed and the amounts you entered. If they are right, choose \"I don't have enough income to pay for my household's basic needs and the court fees\" instead."
     }
   ],
   "formActivations": [
@@ -5840,6 +6128,8 @@
       "question": {
         "maximum": {
           "values": {
+            "fw002_what_to_waive": "Other costs, like jury fees, or fees for a witness's interpreter, a peace officer or an expert",
+            "fw002_what_to_waive_dropdown": "Other costs, like jury fees, or fees for a witness's interpreter, a peace officer or an expert",
             "fw002_court_county": "Yuba",
             "fw002_court_county_yuba": true,
             "fw002_court_county_dropdown": "Yuba",
@@ -5850,6 +6140,8 @@
             "fw002_court_state_hidden": "California",
             "fw002_court_state_short": "CA",
             "fw002_court_zip_code": "90210",
+            "fw002_whose_fees": "Me, for my own case",
+            "fw002_whose_fees_dropdown": "Me, for my own case",
             "fw002_has_case_number": "Yes",
             "fw002_has_case_number_dropdown": "Yes",
             "case_number": "case_number Maria Elena Ro[end]",
@@ -6192,6 +6484,8 @@
             "fw002_fw001_reason_not_enough_income": true,
             "fw002_fw001_request_payments": true,
             "fw002_fw001_other_facts_yes": true,
+            "fw002_what_to_waive_other_costs": true,
+            "fw002_whose_fees_me": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -6202,8 +6496,10 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-54",
             "question-container-1",
             "question-container-2",
+            "question-container-55",
             "question-container-3",
             "question-container-4",
             "question-container-5",
@@ -6244,10 +6540,12 @@
             "question-container-51"
           ],
           "markers": true,
-          "logic": "11106:1nv5jgz"
+          "logic": "11840:11xnt1b"
         },
         "minimum": {
           "values": {
+            "fw002_what_to_waive": "Other costs, like jury fees, or fees for a witness's interpreter, a peace officer or an expert",
+            "fw002_what_to_waive_dropdown": "Other costs, like jury fees, or fees for a witness's interpreter, a peace officer or an expert",
             "fw002_court_county": "Del Norte",
             "fw002_court_county_del_norte": true,
             "fw002_court_county_dropdown": "Del Norte",
@@ -6258,6 +6556,8 @@
             "fw002_court_state_hidden": "California",
             "fw002_court_state_short": "CA",
             "fw002_court_zip_code": "90210",
+            "fw002_whose_fees": "Me, for my own case",
+            "fw002_whose_fees_dropdown": "Me, for my own case",
             "fw002_has_case_number": "No",
             "fw002_has_case_number_dropdown": "No",
             "fw002_case_name": "fw002_case_name",
@@ -6366,6 +6666,8 @@
             "fw002_fw001_reason_not_enough_income": true,
             "fw002_fw001_request_payments": true,
             "fw002_fw001_other_facts_no": true,
+            "fw002_what_to_waive_other_costs": true,
+            "fw002_whose_fees_me": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -6376,8 +6678,10 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-54",
             "question-container-1",
             "question-container-2",
+            "question-container-55",
             "question-container-3",
             "question-container-5",
             "question-container-6",
@@ -6408,13 +6712,15 @@
             "question-container-50"
           ],
           "markers": true,
-          "logic": "11106:1nv5jgz"
+          "logic": "11840:11xnt1b"
         },
-        "bakedAt": "2026-12-10T16:36:52.399Z"
+        "bakedAt": "2026-12-15T00:50:21.478Z"
       },
       "section": {
         "maximum": {
           "values": {
+            "fw002_what_to_waive": "Other costs, like jury fees, or fees for a witness's interpreter, a peace officer or an expert",
+            "fw002_what_to_waive_dropdown": "Other costs, like jury fees, or fees for a witness's interpreter, a peace officer or an expert",
             "fw002_court_county": "Yuba",
             "fw002_court_county_yuba": true,
             "fw002_court_county_dropdown": "Yuba",
@@ -6425,6 +6731,8 @@
             "fw002_court_state_hidden": "California",
             "fw002_court_state_short": "CA",
             "fw002_court_zip_code": "90210",
+            "fw002_whose_fees": "Me, for my own case",
+            "fw002_whose_fees_dropdown": "Me, for my own case",
             "fw002_has_case_number": "Yes",
             "fw002_has_case_number_dropdown": "Yes",
             "case_number": "case_number Maria Elena Ro[end]",
@@ -6767,6 +7075,8 @@
             "fw002_fw001_reason_not_enough_income": true,
             "fw002_fw001_request_payments": true,
             "fw002_fw001_other_facts_yes": true,
+            "fw002_what_to_waive_other_costs": true,
+            "fw002_whose_fees_me": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -6777,8 +7087,10 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-54",
             "question-container-1",
             "question-container-2",
+            "question-container-55",
             "question-container-3",
             "question-container-4",
             "question-container-5",
@@ -6819,10 +7131,12 @@
             "question-container-51"
           ],
           "markers": true,
-          "logic": "11104:kb98cd"
+          "logic": "11840:11xnt1b"
         },
         "minimum": {
           "values": {
+            "fw002_what_to_waive": "Other costs, like jury fees, or fees for a witness's interpreter, a peace officer or an expert",
+            "fw002_what_to_waive_dropdown": "Other costs, like jury fees, or fees for a witness's interpreter, a peace officer or an expert",
             "fw002_court_county": "Del Norte",
             "fw002_court_county_del_norte": true,
             "fw002_court_county_dropdown": "Del Norte",
@@ -6833,6 +7147,8 @@
             "fw002_court_state_hidden": "California",
             "fw002_court_state_short": "CA",
             "fw002_court_zip_code": "90210",
+            "fw002_whose_fees": "Me, for my own case",
+            "fw002_whose_fees_dropdown": "Me, for my own case",
             "fw002_has_case_number": "No",
             "fw002_has_case_number_dropdown": "No",
             "fw002_case_name": "fw002_case_name",
@@ -6941,6 +7257,8 @@
             "fw002_fw001_reason_not_enough_income": true,
             "fw002_fw001_request_payments": true,
             "fw002_fw001_other_facts_no": true,
+            "fw002_what_to_waive_other_costs": true,
+            "fw002_whose_fees_me": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -6951,8 +7269,10 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-54",
             "question-container-1",
             "question-container-2",
+            "question-container-55",
             "question-container-3",
             "question-container-5",
             "question-container-6",
@@ -6983,11 +7303,11 @@
             "question-container-50"
           ],
           "markers": true,
-          "logic": "11104:kb98cd"
+          "logic": "11840:11xnt1b"
         },
-        "bakedAt": "2026-12-10T16:37:06.755Z"
+        "bakedAt": "2026-12-15T00:50:21.478Z"
       }
     },
-    "bakedAt": "2026-12-10T16:37:06.755Z"
+    "bakedAt": "2026-12-15T00:50:21.486Z"
   }
 }

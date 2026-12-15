@@ -143,6 +143,12 @@
                 "type": "checkbox",
                 "nodeId": "ea100_role_other",
                 "textboxText": ""
+              },
+              {
+                "trigger": "I am their family member, friend or caregiver, and no court order or legal paper lets me act for them",
+                "type": "checkbox",
+                "nodeId": "ea100_role_no_authority",
+                "textboxText": ""
               }
             ]
           },
@@ -152,9 +158,15 @@
             "pdfs": []
           },
           "alertLogic": {
-            "enabled": false,
+            "enabled": true,
             "message": "",
-            "conditions": []
+            "conditions": [
+              {
+                "prevQuestion": "3",
+                "prevAnswer": "I am their family member, friend or caregiver, and no court order or legal paper lets me act for them",
+                "message": "Only certain people can ask for this order for someone else. The law (Welfare and Institutions Code section 15657.03) lets the elder or dependent adult ask for themselves. Someone else can ask for them only as their conservator or trustee, their agent under a power of attorney, a guardian ad litem the court named for them, or for the county's Adult Protective Services (California Courts Self-Help Guide). Being their family member, friend or caregiver is not enough by itself, and the judge can't grant a request you make for them. What you can do: help them ask for themselves. Sit with them while they answer this interview as the person who needs protection, and they sign the papers. You can also call your county's Adult Protective Services, which can look into the abuse and ask for an order. Or ask the court to name you their guardian ad litem; your court's self-help center can help. If they are in danger now, call 911."
+              }
+            ]
           },
           "checklistLogic": {
             "enabled": false,
@@ -167,8 +179,8 @@
             "text": ""
           },
           "subtitle": {
-            "enabled": false,
-            "text": ""
+            "enabled": true,
+            "text": "Choose the second answer if you are their trustee, their agent under a power of attorney, or a guardian ad litem the court named for them, or if you ask for the county's Adult Protective Services."
           },
           "infoBox": {
             "enabled": false,
@@ -204,7 +216,8 @@
           },
           "options": [
             "I am their conservator",
-            "Another way: I am legally authorized to ask for them, for example as their trustee, attorney-in-fact under a power of attorney, or guardian ad litem"
+            "Another way: I am legally authorized to ask for them, for example as their trustee, attorney-in-fact under a power of attorney, or guardian ad litem",
+            "I am their family member, friend or caregiver, and no court order or legal paper lets me act for them"
           ],
           "labels": [],
           "nameId": "ea100_requestor_role",
@@ -1027,110 +1040,6 @@
           "placeholder": ""
         },
         {
-          "questionId": 7,
-          "text": "How old are you?",
-          "type": "money",
-          "logic": {
-            "enabled": true,
-            "conditions": [
-              {
-                "prevQuestion": "4",
-                "prevAnswer": "Male"
-              },
-              {
-                "prevQuestion": "4",
-                "prevAnswer": "Female"
-              },
-              {
-                "prevQuestion": "4",
-                "prevAnswer": "Nonbinary"
-              }
-            ]
-          },
-          "jump": {
-            "enabled": false,
-            "conditions": []
-          },
-          "conditionalPDF": {
-            "enabled": false,
-            "pdfName": "",
-            "answer": "Yes"
-          },
-          "hiddenLogic": {
-            "enabled": false,
-            "configs": []
-          },
-          "pdfLogic": {
-            "enabled": false,
-            "conditions": [],
-            "pdfs": []
-          },
-          "alertLogic": {
-            "enabled": false,
-            "message": "",
-            "conditions": []
-          },
-          "checklistLogic": {
-            "enabled": false,
-            "conditions": []
-          },
-          "conditionalAlert": {
-            "enabled": false,
-            "prevQuestion": "",
-            "prevAnswer": "",
-            "text": ""
-          },
-          "subtitle": {
-            "enabled": false,
-            "text": ""
-          },
-          "infoBox": {
-            "enabled": false,
-            "text": ""
-          },
-          "pdfPreview": {
-            "enabled": false,
-            "trigger": "",
-            "title": "",
-            "file": "",
-            "priceId": "",
-            "attachment": "Preview Only",
-            "filename": ""
-          },
-          "latexPreview": {
-            "enabled": false,
-            "trigger": "",
-            "title": "",
-            "filename": "",
-            "content": "",
-            "priceId": "",
-            "attachment": "Preview Only"
-          },
-          "status": {
-            "enabled": false,
-            "trigger": "",
-            "title": ""
-          },
-          "hardAlert": {
-            "enabled": false,
-            "trigger": "",
-            "title": ""
-          },
-          "options": [],
-          "labels": [],
-          "linking": {
-            "enabled": false,
-            "targetId": ""
-          },
-          "image": {
-            "url": "",
-            "width": 0,
-            "height": 0
-          },
-          "nameId": "ea100_protected_age_self",
-          "placeholder": ""
-        },
-        {
           "questionId": 10,
           "text": "Which of these describes you?",
           "type": "dropdown",
@@ -1174,6 +1083,12 @@
                 "type": "checkbox",
                 "nodeId": "ea100_protected_description_self_dependent",
                 "textboxText": ""
+              },
+              {
+                "trigger": "Neither of these describes me",
+                "type": "checkbox",
+                "nodeId": "ea100_protected_description_self_neither",
+                "textboxText": ""
               }
             ]
           },
@@ -1183,9 +1098,15 @@
             "pdfs": []
           },
           "alertLogic": {
-            "enabled": false,
+            "enabled": true,
             "message": "",
-            "conditions": []
+            "conditions": [
+              {
+                "prevQuestion": "10",
+                "prevAnswer": "Neither of these describes me",
+                "message": "This order is only for an elder or a dependent adult (Welfare and Institutions Code sections 15610.23, 15610.27 and 15657.03). An elder is someone 65 or older who lives in California. A dependent adult is someone 18 to 64 who lives in California and has physical or mental limits that make it hard to do everyday things or protect their rights. Someone 18 to 64 who is staying in a hospital or nursing home counts too: then choose the second answer. If neither is true for you, the judge can't grant this order. You may still get another kind of restraining order. If the person is your spouse or ex, someone you dated, your child's other parent, or a close relative, FormStar's \"Ask for a domestic violence restraining order\" interview helps you ask (Family Code section 6211). For anyone else, use FormStar's \"Ask for a civil harassment restraining order\" (Code of Civil Procedure section 527.6). If you are in danger now, call 911."
+              }
+            ]
           },
           "checklistLogic": {
             "enabled": false,
@@ -1235,7 +1156,8 @@
           },
           "options": [
             "I am 65 or older and live in California",
-            "I am an adult under 65, I live in California, and I have physical or mental limitations that restrict my ability to carry out normal activities or protect my rights"
+            "I am an adult under 65, I live in California, and I have physical or mental limitations that restrict my ability to carry out normal activities or protect my rights",
+            "Neither of these describes me"
           ],
           "labels": [],
           "nameId": "ea100_protected_description_self",
@@ -1590,7 +1512,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "The form says: if the judge grants the order, this information will be entered into California's law enforcement database. With a date of birth it is also entered into the federal database; without one, the order may be more difficult to enforce outside of California. This goes only on the confidential form for law enforcement (CLETS-001), which is not put in the court file."
+            "text": "Your age on the request is worked out from it. Your date of birth goes only on the confidential form for law enforcement (CLETS-001), which is not put in the court file. If the judge grants the order, it is entered into California's law enforcement database, and with a date of birth also into the federal one, which makes the order easier to enforce outside California."
           },
           "infoBox": {
             "enabled": false,
@@ -1636,8 +1558,7 @@
             "height": 0
           },
           "nameId": "eaclets_protected_date_of_birth_self",
-          "placeholder": "",
-          "required": false
+          "placeholder": ""
         },
         {
           "questionId": 17,
@@ -1757,11 +1678,7 @@
             "enabled": true,
             "conditions": [
               {
-                "prevQuestion": "10",
-                "prevAnswer": "I am 65 or older and live in California"
-              },
-              {
-                "prevQuestion": "12",
+                "prevQuestion": "16",
                 "prevAnswer": "Any Text"
               }
             ]
@@ -1953,110 +1870,6 @@
           "placeholder": ""
         },
         {
-          "questionId": 20,
-          "text": "How old are they?",
-          "type": "money",
-          "logic": {
-            "enabled": true,
-            "conditions": [
-              {
-                "prevQuestion": "17",
-                "prevAnswer": "Male"
-              },
-              {
-                "prevQuestion": "17",
-                "prevAnswer": "Female"
-              },
-              {
-                "prevQuestion": "17",
-                "prevAnswer": "Nonbinary"
-              }
-            ]
-          },
-          "jump": {
-            "enabled": false,
-            "conditions": []
-          },
-          "conditionalPDF": {
-            "enabled": false,
-            "pdfName": "",
-            "answer": "Yes"
-          },
-          "hiddenLogic": {
-            "enabled": false,
-            "configs": []
-          },
-          "pdfLogic": {
-            "enabled": false,
-            "conditions": [],
-            "pdfs": []
-          },
-          "alertLogic": {
-            "enabled": false,
-            "message": "",
-            "conditions": []
-          },
-          "checklistLogic": {
-            "enabled": false,
-            "conditions": []
-          },
-          "conditionalAlert": {
-            "enabled": false,
-            "prevQuestion": "",
-            "prevAnswer": "",
-            "text": ""
-          },
-          "subtitle": {
-            "enabled": false,
-            "text": ""
-          },
-          "infoBox": {
-            "enabled": false,
-            "text": ""
-          },
-          "pdfPreview": {
-            "enabled": false,
-            "trigger": "",
-            "title": "",
-            "file": "",
-            "priceId": "",
-            "attachment": "Preview Only",
-            "filename": ""
-          },
-          "latexPreview": {
-            "enabled": false,
-            "trigger": "",
-            "title": "",
-            "filename": "",
-            "content": "",
-            "priceId": "",
-            "attachment": "Preview Only"
-          },
-          "status": {
-            "enabled": false,
-            "trigger": "",
-            "title": ""
-          },
-          "hardAlert": {
-            "enabled": false,
-            "trigger": "",
-            "title": ""
-          },
-          "options": [],
-          "labels": [],
-          "linking": {
-            "enabled": false,
-            "targetId": ""
-          },
-          "image": {
-            "url": "",
-            "width": 0,
-            "height": 0
-          },
-          "nameId": "ea100_protected_age_other",
-          "placeholder": ""
-        },
-        {
           "questionId": 21,
           "text": "Which of these describes them?",
           "type": "dropdown",
@@ -2100,6 +1913,12 @@
                 "type": "checkbox",
                 "nodeId": "ea100_protected_description_other_dependent",
                 "textboxText": ""
+              },
+              {
+                "trigger": "Neither of these describes them",
+                "type": "checkbox",
+                "nodeId": "ea100_protected_description_other_neither",
+                "textboxText": ""
               }
             ]
           },
@@ -2109,9 +1928,15 @@
             "pdfs": []
           },
           "alertLogic": {
-            "enabled": false,
+            "enabled": true,
             "message": "",
-            "conditions": []
+            "conditions": [
+              {
+                "prevQuestion": "21",
+                "prevAnswer": "Neither of these describes them",
+                "message": "This order is only for an elder or a dependent adult (Welfare and Institutions Code sections 15610.23, 15610.27 and 15657.03). An elder is someone 65 or older who lives in California. A dependent adult is someone 18 to 64 who lives in California and has physical or mental limits that make it hard to do everyday things or protect their rights. Someone 18 to 64 who is staying in a hospital or nursing home counts too: then choose the second answer. If neither is true for the person you are asking for, the judge can't grant this order. They may still get another kind of restraining order: a domestic violence restraining order against a spouse or ex, someone they dated, their child's other parent, or a close relative (Family Code section 6211), or a civil harassment restraining order against anyone else (Code of Civil Procedure section 527.6). Your court's self-help center can help with either. If they are in danger now, call 911."
+              }
+            ]
           },
           "checklistLogic": {
             "enabled": false,
@@ -2161,7 +1986,8 @@
           },
           "options": [
             "They are 65 or older and live in California",
-            "They are an adult under 65, live in California, and have physical or mental limitations that restrict their ability to carry out normal activities or protect their rights"
+            "They are an adult under 65, live in California, and have physical or mental limitations that restrict their ability to carry out normal activities or protect their rights",
+            "Neither of these describes them"
           ],
           "labels": [],
           "nameId": "ea100_protected_description_other",
@@ -2416,7 +2242,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "The form says: if the judge grants the order, this information will be entered into California's law enforcement database. With a date of birth it is also entered into the federal database; without one, the order may be more difficult to enforce outside of California. This goes only on the confidential form for law enforcement (CLETS-001), which is not put in the court file."
+            "text": "Their age on the request is worked out from it. Their date of birth goes only on the confidential form for law enforcement (CLETS-001), which is not put in the court file. If the judge grants the order, it is entered into California's law enforcement database, and with a date of birth also into the federal one, which makes the order easier to enforce outside California."
           },
           "infoBox": {
             "enabled": false,
@@ -2462,8 +2288,7 @@
             "height": 0
           },
           "nameId": "eaclets_protected_date_of_birth_other",
-          "placeholder": "",
-          "required": false
+          "placeholder": ""
         },
         {
           "questionId": 25,
@@ -2473,11 +2298,7 @@
             "enabled": true,
             "conditions": [
               {
-                "prevQuestion": "21",
-                "prevAnswer": "They are 65 or older and live in California"
-              },
-              {
-                "prevQuestion": "22",
+                "prevQuestion": "24",
                 "prevAnswer": "Any Text"
               }
             ]
@@ -2574,11 +2395,7 @@
             "enabled": true,
             "conditions": [
               {
-                "prevQuestion": "21",
-                "prevAnswer": "They are 65 or older and live in California"
-              },
-              {
-                "prevQuestion": "22",
+                "prevQuestion": "24",
                 "prevAnswer": "Any Text"
               }
             ]
@@ -22529,6 +22346,24 @@
       }
     },
     {
+      "nameId": "ea100_protected_age_self",
+      "_why": "EA-100 item 1's age (and CLETS-001 item 3's), worked out from the date of birth the filer gives for CLETS-001 and today's date, when the elder or dependent adult files for themselves; asked both, the two could disagree (tests/age-beside-birth-date.test.js, December 14, 2026).",
+      "timeBetween": {
+        "from": "eaclets_protected_date_of_birth_self",
+        "to": "current_date",
+        "part": "years"
+      }
+    },
+    {
+      "nameId": "ea100_protected_age_other",
+      "_why": "EA-100 item 1's age (and CLETS-001 item 3's), worked out from the date of birth of the person asked for and today's date. Only a conservator, trustee, agent under a power of attorney, guardian ad litem or other person legally authorized asks for them (Welfare and Institutions Code 15657.03(a)), who knows it; asked both, the two could disagree (December 14, 2026).",
+      "timeBetween": {
+        "from": "eaclets_protected_date_of_birth_other",
+        "to": "current_date",
+        "part": "years"
+      }
+    },
+    {
       "nameId": "ea100_protected_age",
       "_why": "Item 1's age (and CLETS-001 item 3's), asked in the filer's voice.",
       "joinWhenTicked": {
@@ -24241,6 +24076,19 @@
       }
     },
     {
+      "nameId": "eaint300_item1_name",
+      "_why": "INT-300 item 1's Name: the lawyer's name when the filer has a lawyer (the form: \"If you have a lawyer, give your lawyer's information\"; the address, State Bar number and firm beside it are the lawyer's: EA-100 item 4b's address question asks for the lawyer's), otherwise the filer's own name, the person asking (EA-100 item 3: the elder or dependent adult, or the conservator or other person asking for them). A joined answer, not a formula: a formula reads every box as an amount, so a name came out blank (DV-120 helper, December 13, 2026).",
+      "joinWhenTicked": {
+        "when": "ea100_lawyer_name",
+        "fields": [
+          "ea100_lawyer_name"
+        ],
+        "otherwise": [
+          "ea100_signature_name"
+        ]
+      }
+    },
+    {
       "nameId": "eaint300_party_role_petitioner",
       "_why": "Item 2: the filer asks for the interpreter and is the petitioner in this case, so the box is ticked whenever the answer that brings INT-300 in is given.",
       "tickWhen": {
@@ -25302,6 +25150,25 @@
       }
     },
     {
+      "nameId": "eamc030_signer_role",
+      "_why": "MC-030 in this packet is only ever a witness's own statement (EA-100-INFO: bring witnesses' written statements under oath; form MC-030), signed by the witness, who is neither party, so the signer box is Other (Specify): Witness. eamc030_signer_role is one checkbox field with five boxes whose on-values are 1 Plaintiff, 2 Petitioner, 3 Defendant, 4 Respondent, 5 Other (read from eamc030.pdf); posting 5 ticks Other alone (tools/fill-checkbox-choice.js). Worked out whenever MC-030 is made, which is when the first witness's statement is answered; the second and third copies share the field name and are made only after it (tests/multi-box-fields.test.js, December 14, 2026).",
+      "formula": {
+        "expr": "5",
+        "when": "eamc030_declaration_text",
+        "plain": true
+      }
+    },
+    {
+      "nameId": "eamc030_signer_role_other",
+      "_why": "The words beside Other (Specify): the signer is a witness (every MC-030 copy in this packet is a witness's statement).",
+      "wordsWhenTicked": [
+        {
+          "when": "eamc030_declaration_text",
+          "words": "Witness"
+        }
+      ]
+    },
+    {
       "nameId": "eamc030_court_county",
       "_why": "The caption prints \"SUPERIOR COURT OF CALIFORNIA, COUNTY OF\" and a box for the county alone, which EA-100 asks first (\"Which county's Superior Court are you filing in?\").",
       "joinFields": {
@@ -26327,7 +26194,6 @@
             "ea100_protected_name_other": "ea100_protected_name_other",
             "ea100_protected_gender_other": "Nonbinary",
             "ea100_protected_gender_other_dropdown": "Nonbinary",
-            "ea100_protected_age_other": "100",
             "ea100_protected_description_other": "They are an adult under 65, live in California, and have physical or mental limitations that restrict their ability to carry out normal activities or protect their rights",
             "ea100_protected_description_other_dropdown": "They are an adult under 65, live in California, and have physical or mental limitations that restrict their ability to carry out normal activities or protect their rights",
             "ea100_limitations_other": "ea100_limitations_other",
@@ -26872,7 +26738,6 @@
             "ea100_protected_name": "ea100_protected_name_other",
             "ea100_protected_gender_other_nonbinary_on": true,
             "ea100_protected_gender_nonbinary": true,
-            "ea100_protected_age": "100",
             "ea100_protected_description_other_dependent_on": true,
             "ea100_protected_dependent_adult": true,
             "ea100_requestor_conservator": true,
@@ -26908,6 +26773,7 @@
             "eaint300_party_role_petitioner": true,
             "eaint300_witness_language_other": true,
             "eaint300_witness_language_other_name": "Test Value",
+            "eaint300_item1_name": "ea100_lawyer_name Maria Elena Rod[end]",
             "eaint300w2_witness_language_other": true,
             "eaint300w2_witness_language_other_name": "Test Value",
             "eaint300w3_witness_language_other": true,
@@ -26919,6 +26785,8 @@
             "eamc030_attorney_for": "ea100_conservator_name_q",
             "eamc030_party_lawyer_line": "ea100_lawyer_name Maria Elena Rod[end], ~_number, ea100_lawyer_firm Maria Elena Rodriguez-[end]",
             "eamc030_court_city_and_zip": "ea100_court_city 90210",
+            "eamc030_signer_role": "5",
+            "eamc030_signer_role_other": "Witness",
             "user_county": "Los Angeles County",
             "ea100_restrained_county": "Los Angeles County",
             "ea100_requestor_county": "Los Angeles County",
@@ -27052,7 +26920,6 @@
             "question-container-13",
             "question-container-15",
             "question-container-17",
-            "question-container-20",
             "question-container-21",
             "question-container-22",
             "question-container-23",
@@ -27215,7 +27082,7 @@
             "question-container-284"
           ],
           "markers": true,
-          "logic": "44092:1g0opi4"
+          "logic": "43561:1jbhrnm"
         },
         "minimum": {
           "values": {
@@ -27224,7 +27091,6 @@
             "ea100_protected_name_self": "ea100_protected_name_self",
             "ea100_protected_gender_self": "Nonbinary",
             "ea100_protected_gender_self_dropdown": "Nonbinary",
-            "ea100_protected_age_self": "100",
             "ea100_protected_description_self": "I am an adult under 65, I live in California, and I have physical or mental limitations that restrict my ability to carry out normal activities or protect my rights",
             "ea100_protected_description_self_dropdown": "I am an adult under 65, I live in California, and I have physical or mental limitations that restrict my ability to carry out normal activities or protect my rights",
             "ea100_limitations_self": "ea100_limitations_self",
@@ -27342,7 +27208,6 @@
             "ea100_protected_name": "ea100_protected_name_self",
             "ea100_protected_gender_self_nonbinary_on": true,
             "ea100_protected_gender_nonbinary": true,
-            "ea100_protected_age": "100",
             "ea100_protected_description_self_dependent_on": true,
             "ea100_protected_dependent_adult": true,
             "ea100_requestor_self": true,
@@ -27362,6 +27227,7 @@
             "easer001_court_case_name": "ea100_protected_name_self v. ea100_restrained_name",
             "easer001_signature_printed_name": "ea100_protected_name_self",
             "ea200_served_g": true,
+            "eaint300_item1_name": "ea100_protected_name_self",
             "eamc410_court_name_and_address": "Superior Court of California, County of Del Norte, ea100_court_street, ea100_court_city, CA 90210",
             "eamc410_signature_printed_name": "ea100_protected_name_self",
             "eamc030_court_county": "Del Norte",
@@ -27420,7 +27286,6 @@
             "question-container-1",
             "question-container-2",
             "question-container-4",
-            "question-container-7",
             "question-container-10",
             "question-container-12",
             "question-container-14",
@@ -27485,9 +27350,9 @@
             "question-container-283"
           ],
           "markers": true,
-          "logic": "44092:1g0opi4"
+          "logic": "43561:1jbhrnm"
         },
-        "bakedAt": "2026-12-09T23:56:56.832Z"
+        "bakedAt": "2026-12-15T01:10:44.387Z"
       },
       "section": {
         "maximum": {
@@ -27504,7 +27369,6 @@
             "ea100_protected_name_other": "ea100_protected_name_other",
             "ea100_protected_gender_other": "Nonbinary",
             "ea100_protected_gender_other_dropdown": "Nonbinary",
-            "ea100_protected_age_other": "100",
             "ea100_protected_description_other": "They are an adult under 65, live in California, and have physical or mental limitations that restrict their ability to carry out normal activities or protect their rights",
             "ea100_protected_description_other_dropdown": "They are an adult under 65, live in California, and have physical or mental limitations that restrict their ability to carry out normal activities or protect their rights",
             "ea100_limitations_other": "ea100_limitations_other",
@@ -28049,7 +27913,6 @@
             "ea100_protected_name": "ea100_protected_name_other",
             "ea100_protected_gender_other_nonbinary_on": true,
             "ea100_protected_gender_nonbinary": true,
-            "ea100_protected_age": "100",
             "ea100_protected_description_other_dependent_on": true,
             "ea100_protected_dependent_adult": true,
             "ea100_requestor_conservator": true,
@@ -28085,6 +27948,7 @@
             "eaint300_party_role_petitioner": true,
             "eaint300_witness_language_other": true,
             "eaint300_witness_language_other_name": "Test Value",
+            "eaint300_item1_name": "ea100_lawyer_name Maria Elena Rod[end]",
             "eaint300w2_witness_language_other": true,
             "eaint300w2_witness_language_other_name": "Test Value",
             "eaint300w3_witness_language_other": true,
@@ -28096,6 +27960,8 @@
             "eamc030_attorney_for": "ea100_conservator_name_q",
             "eamc030_party_lawyer_line": "ea100_lawyer_name Maria Elena Rod[end], ~_number, ea100_lawyer_firm Maria Elena Rodriguez-[end]",
             "eamc030_court_city_and_zip": "ea100_court_city 90210",
+            "eamc030_signer_role": "5",
+            "eamc030_signer_role_other": "Witness",
             "user_county": "Los Angeles County",
             "ea100_restrained_county": "Los Angeles County",
             "ea100_requestor_county": "Los Angeles County",
@@ -28229,7 +28095,6 @@
             "question-container-13",
             "question-container-15",
             "question-container-17",
-            "question-container-20",
             "question-container-21",
             "question-container-22",
             "question-container-23",
@@ -28392,7 +28257,7 @@
             "question-container-284"
           ],
           "markers": true,
-          "logic": "44092:1g0opi4"
+          "logic": "43561:1jbhrnm"
         },
         "minimum": {
           "values": {
@@ -28401,7 +28266,6 @@
             "ea100_protected_name_self": "ea100_protected_name_self",
             "ea100_protected_gender_self": "Nonbinary",
             "ea100_protected_gender_self_dropdown": "Nonbinary",
-            "ea100_protected_age_self": "100",
             "ea100_protected_description_self": "I am an adult under 65, I live in California, and I have physical or mental limitations that restrict my ability to carry out normal activities or protect my rights",
             "ea100_protected_description_self_dropdown": "I am an adult under 65, I live in California, and I have physical or mental limitations that restrict my ability to carry out normal activities or protect my rights",
             "ea100_limitations_self": "ea100_limitations_self",
@@ -28519,7 +28383,6 @@
             "ea100_protected_name": "ea100_protected_name_self",
             "ea100_protected_gender_self_nonbinary_on": true,
             "ea100_protected_gender_nonbinary": true,
-            "ea100_protected_age": "100",
             "ea100_protected_description_self_dependent_on": true,
             "ea100_protected_dependent_adult": true,
             "ea100_requestor_self": true,
@@ -28539,6 +28402,7 @@
             "easer001_court_case_name": "ea100_protected_name_self v. ea100_restrained_name",
             "easer001_signature_printed_name": "ea100_protected_name_self",
             "ea200_served_g": true,
+            "eaint300_item1_name": "ea100_protected_name_self",
             "eamc410_court_name_and_address": "Superior Court of California, County of Del Norte, ea100_court_street, ea100_court_city, CA 90210",
             "eamc410_signature_printed_name": "ea100_protected_name_self",
             "eamc030_court_county": "Del Norte",
@@ -28597,7 +28461,6 @@
             "question-container-1",
             "question-container-2",
             "question-container-4",
-            "question-container-7",
             "question-container-10",
             "question-container-12",
             "question-container-14",
@@ -28662,11 +28525,11 @@
             "question-container-283"
           ],
           "markers": true,
-          "logic": "44092:1g0opi4"
+          "logic": "43561:1jbhrnm"
         },
-        "bakedAt": "2026-12-09T23:56:56.832Z"
+        "bakedAt": "2026-12-15T01:10:44.387Z"
       }
     },
-    "bakedAt": "2026-12-09T23:56:56.833Z"
+    "bakedAt": "2026-12-15T01:10:44.394Z"
   }
 }

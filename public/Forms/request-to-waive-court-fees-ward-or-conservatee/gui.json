@@ -5,12 +5,121 @@
       "sectionName": "Your Court and Case",
       "questions": [
         {
-          "questionId": 1,
-          "text": "Which county is the court in?",
+          "questionId": 112,
+          "text": "Whose court fees do you want the court to waive?",
           "type": "dropdown",
           "logic": {
             "enabled": false,
             "conditions": []
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "The child's or adult's fees (I am, or am asking to be, their guardian or conservator)",
+                "type": "checkbox",
+                "nodeId": "fw001gc_whose_fees_ward",
+                "textboxText": ""
+              },
+              {
+                "trigger": "My own fees, for papers I file for myself",
+                "type": "checkbox",
+                "nodeId": "fw001gc_whose_fees_mine",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "112",
+                "prevAnswer": "My own fees, for papers I file for myself",
+                "message": "This request can't be used for your own court fees. It is only for the fees of the child or adult in a guardianship or conservatorship, and the court decides it on their money, not yours (form FW-001-GC; California Rules of Court, rule 7.5). If you are a parent, a relative or anyone else filing your own papers, the court decides on your own income, so you ask with Request to Waive Court Fees, form FW-001. FormStar's \"Request to Waive Court Fees\" interview helps you ask for that fee waiver. A parent who files papers only to oppose the guardianship or conservatorship pays no filing fee for them (California Courts Self-Help Guide)."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "This request is only for the fees of a child or adult in a guardianship or conservatorship, and the court looks at their money. It is made by their guardian or conservator, or by the person asking the court to name one, in that case or in another court case where they act for the child or adult."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "The child's or adult's fees (I am, or am asking to be, their guardian or conservator)",
+            "My own fees, for papers I file for myself"
+          ],
+          "labels": [],
+          "nameId": "fw001gc_whose_fees",
+          "placeholder": ""
+        },
+        {
+          "questionId": 1,
+          "text": "Which county is the court in?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "112",
+                "prevAnswer": "The child's or adult's fees (I am, or am asking to be, their guardian or conservator)"
+              }
+            ]
           },
           "jump": {
             "enabled": false,
@@ -13325,7 +13434,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 10,
-  "questionCounter": 112,
+  "questionCounter": 113,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Request to Waive Court Fees (Ward or Conservatee)",
@@ -14515,6 +14624,8 @@
       "question": {
         "maximum": {
           "values": {
+            "fw001gc_whose_fees": "The child's or adult's fees (I am, or am asking to be, their guardian or conservator)",
+            "fw001gc_whose_fees_dropdown": "The child's or adult's fees (I am, or am asking to be, their guardian or conservator)",
             "fw001gc_court_county": "Yuba",
             "fw001gc_court_county_yuba": true,
             "fw001gc_court_county_dropdown": "Yuba",
@@ -15055,6 +15166,7 @@
             "fw001gc_reason_not_enough_income": true,
             "fw001gc_request_payments": true,
             "fw001gc_other_facts_yes": true,
+            "fw001gc_whose_fees_ward": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -15065,6 +15177,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-112",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -15151,10 +15264,12 @@
             "question-container-109"
           ],
           "markers": true,
-          "logic": "24597:19x9n8p"
+          "logic": "24955:wxfhge"
         },
         "minimum": {
           "values": {
+            "fw001gc_whose_fees": "The child's or adult's fees (I am, or am asking to be, their guardian or conservator)",
+            "fw001gc_whose_fees_dropdown": "The child's or adult's fees (I am, or am asking to be, their guardian or conservator)",
             "fw001gc_court_county": "Del Norte",
             "fw001gc_court_county_del_norte": true,
             "fw001gc_court_county_dropdown": "Del Norte",
@@ -15310,6 +15425,7 @@
             "fw001gc_reason_not_enough_income": true,
             "fw001gc_request_payments": true,
             "fw001gc_other_facts_no": true,
+            "fw001gc_whose_fees_ward": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -15320,6 +15436,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-112",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -15365,13 +15482,15 @@
             "question-container-108"
           ],
           "markers": true,
-          "logic": "24597:19x9n8p"
+          "logic": "24955:wxfhge"
         },
-        "bakedAt": "2026-12-10T16:28:45.657Z"
+        "bakedAt": "2026-12-15T01:00:39.043Z"
       },
       "section": {
         "maximum": {
           "values": {
+            "fw001gc_whose_fees": "The child's or adult's fees (I am, or am asking to be, their guardian or conservator)",
+            "fw001gc_whose_fees_dropdown": "The child's or adult's fees (I am, or am asking to be, their guardian or conservator)",
             "fw001gc_court_county": "Yuba",
             "fw001gc_court_county_yuba": true,
             "fw001gc_court_county_dropdown": "Yuba",
@@ -15912,6 +16031,7 @@
             "fw001gc_reason_not_enough_income": true,
             "fw001gc_request_payments": true,
             "fw001gc_other_facts_yes": true,
+            "fw001gc_whose_fees_ward": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -15922,6 +16042,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-112",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -16008,10 +16129,12 @@
             "question-container-109"
           ],
           "markers": true,
-          "logic": "24595:1ndmn3n"
+          "logic": "24955:wxfhge"
         },
         "minimum": {
           "values": {
+            "fw001gc_whose_fees": "The child's or adult's fees (I am, or am asking to be, their guardian or conservator)",
+            "fw001gc_whose_fees_dropdown": "The child's or adult's fees (I am, or am asking to be, their guardian or conservator)",
             "fw001gc_court_county": "Del Norte",
             "fw001gc_court_county_del_norte": true,
             "fw001gc_court_county_dropdown": "Del Norte",
@@ -16167,6 +16290,7 @@
             "fw001gc_reason_not_enough_income": true,
             "fw001gc_request_payments": true,
             "fw001gc_other_facts_no": true,
+            "fw001gc_whose_fees_ward": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -16177,6 +16301,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-112",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -16222,11 +16347,11 @@
             "question-container-108"
           ],
           "markers": true,
-          "logic": "24595:1ndmn3n"
+          "logic": "24955:wxfhge"
         },
-        "bakedAt": "2026-12-10T16:29:00.133Z"
+        "bakedAt": "2026-12-15T01:00:39.043Z"
       }
     },
-    "bakedAt": "2026-12-10T16:29:00.133Z"
+    "bakedAt": "2026-12-15T01:00:39.060Z"
   }
 }

@@ -228,11 +228,33 @@
         "text": "Read your request (DV-300) and sign it. The forms you sign are dated today. If you sign on a later day, cross out the date and write the day you sign. Attach a copy of your current Restraining Order After Hearing."
       },
       {
-        "text": "Also check and sign the other forms in your packet, like DV-305 for custody or FL-150 for income. With FL-150, attach copies of your pay stubs from the last 2 months.",
+        "text": "Also check and sign your request to change custody and visitation (DV-305). It is attached to your request.",
         "if": {
           "anyForms": [
-            "DV-305",
-            "DV-105(A)",
+            "DV-305"
+          ]
+        }
+      },
+      {
+        "text": "Check the list of where the children lived (DV-105(A)). It is attached to DV-305.",
+        "if": {
+          "anyForms": [
+            "DV-105(A)"
+          ]
+        }
+      },
+      {
+        "text": "You asked to change custody or visitation, so the court may ask you to meet with a court mediator before the hearing. Because of the restraining order, you can ask to meet separately from the other party.",
+        "if": {
+          "anyForms": [
+            "DV-305"
+          ]
+        }
+      },
+      {
+        "text": "Check and sign your Income and Expense Declaration (FL-150). Attach copies of your pay stubs from the last 2 months. Before your court date, file it and have a copy served on the other party with your other papers.",
+        "if": {
+          "anyForms": [
             "FL-150"
           ]
         }
@@ -244,10 +266,37 @@
         "text": "Look at DV-310 for your court date. If you asked for temporary orders, it shows whether the judge granted them."
       },
       {
-        "text": "If you are the restrained person, the protected person must be served in person. An adult who is not you, and not protected by the order, hands them all papers listed on DV-310, item 5d. That includes a blank response (DV-320)."
+        "text": "You are the restrained person, so the protected person must be served in person (DV-310, item 5b). An adult who is not you, and not protected by the order, hands them all papers listed on DV-310, item 5d. That includes a blank response (DV-320). The judge can't change or end the order before they are served and the hearing happens.",
+        "if": {
+          "answer": {
+            "dv300_role": [
+              "The restrained person (the person the order is against)"
+            ]
+          }
+        }
       },
       {
-        "text": "If you are the protected person, the restrained person can be served by mail. An adult who is not you, and not protected by the order, mails them all papers listed on DV-310, item 5d."
+        "text": "You are the protected person, so the papers can be mailed to the restrained person or handed to them (DV-310, item 5b). An adult who is not you, and not protected by the order, mails or hands them all papers listed on DV-310, item 5d. That includes a blank response (DV-320). The sheriff or marshal will hand them over for free.",
+        "if": {
+          "answer": {
+            "dv300_role": [
+              "The protected person (the person the order protects)"
+            ]
+          }
+        }
+      },
+      {
+        "text": "You asked the judge to change the order right away. If the judge granted temporary orders (DV-310, item 4), the papers can't be mailed: they must be handed to the restrained person in person (DV-310, item 5b).",
+        "if": {
+          "answer": {
+            "dv300_role": [
+              "The protected person (the person the order protects)"
+            ],
+            "dv300_now": [
+              "Yes"
+            ]
+          }
+        }
       },
       {
         "text": "To have the sheriff serve in person, give them the request for sheriff service (SER-001) and the papers. The sheriff gives you a proof of service to file or bring to your hearing.",
