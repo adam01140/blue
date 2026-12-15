@@ -23,11 +23,19 @@
       ],
       "no": [
         {
+          "text": "Your judgment is from a case that wasn't small claims. Use the EJ-100 form instead.",
+          "card": "ej-100"
+        },
+        {
           "text": "You were paid only part of it, or you recorded an Abstract of Judgment. Use the EJ-100 form instead.",
           "card": "ej-100"
         },
         {
-          "text": "You paid, and the other side won't file this. Send them a certified letter asking them to. If they still don't, ask the clerk.",
+          "text": "You haven't been paid yet. Wait until you are. An Abstract of Judgment can help you collect: it puts a lien on their real estate.",
+          "card": "ej-001"
+        },
+        {
+          "text": "You paid and they won't file this. Send them a certified letter. If they still won't, tell the court in writing that you paid.",
           "card": null
         }
       ]
@@ -110,7 +118,7 @@
         "blocks": [
           {
             "type": "p",
-            "text": "Send the other side a certified letter asking them to file it. If they still don't, ask the clerk or your court's free small claims advisor how to tell the court you paid."
+            "text": "Only the person who was owed the money, or someone the judgment was assigned to, can sign this form. Send them a letter by certified mail, return receipt requested, asking them to file it. If they don't within 14 days, they may have to pay you damages and a penalty. If they still don't, give the court a signed statement that you paid, with your proof of payment. Your county's free small claims advisor can help."
           }
         ]
       },
@@ -182,7 +190,7 @@
         "text": "Read the form. Check the names and the date it was paid."
       },
       {
-        "text": "Sign and date it. If the creditor is a business, the person who signs for it also prints their own name and job title next to the signature."
+        "text": "Sign and date it. If you sign for a business, also print your own name and job title next to your signature."
       },
       {
         "text": "Keep the extra-space page (MC-025) right behind the form.",
@@ -196,7 +204,10 @@
         "text": "Make 2 copies."
       },
       {
-        "text": "File the original and the copies with the small claims clerk right away, within 14 days of being paid."
+        "text": "File the original and the copies with the small claims clerk right away, within 14 days of being paid. If that time has passed, file them now."
+      },
+      {
+        "text": "Filing by mail? Send a stamped envelope with your address on it, so the clerk can mail your copies back."
       },
       {
         "text": "The clerk stamps them and gives the copies back. One is for you. One is for the other side."
@@ -205,7 +216,20 @@
         "text": "Mail the other side their stamped copy."
       },
       {
-        "text": "Keep your stamped copy. Your case is finished."
+        "text": "Keep your stamped copy. Your case is finished.",
+        "if": {
+          "answer": {
+            "paid_debtors_scope": "For all of the judgment debtors"
+          }
+        }
+      },
+      {
+        "text": "Keep your stamped copy. The judgment is now paid only for the debtors you listed. The others still owe it, and you can still collect from them.",
+        "if": {
+          "answer": {
+            "paid_debtors_scope": "Only for some of the judgment debtors"
+          }
+        }
       }
     ]
   }

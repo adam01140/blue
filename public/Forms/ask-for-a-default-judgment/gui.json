@@ -1958,7 +1958,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "The summons gives a defendant 30 calendar days after the papers are served to file a written response. Service by leaving the papers and mailing a copy is complete on the tenth day after the mailing. A defendant who was served and filed nothing in that time is in default, and this request is about them."
+            "text": "The summons gives a defendant 30 calendar days to file a written response after service is complete. A defendant who was served and filed nothing in that time is in default, and this request is about them. If their time hasn't run out yet, answer No for now and ask for their default later."
           },
           "infoBox": {
             "enabled": false,
@@ -2001,8 +2001,8 @@
           "placeholder": ""
         },
         {
-          "questionId": 16,
-          "text": "Do you know a mailing address for the defendant?",
+          "questionId": 130,
+          "text": "How was the defendant served?",
           "type": "dropdown",
           "logic": {
             "enabled": true,
@@ -2010,6 +2010,253 @@
               {
                 "prevQuestion": "15",
                 "prevAnswer": "Yes, they were served and did not respond in time"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "The papers were handed to them",
+                "type": "checkbox",
+                "nodeId": "cvd_df_1_served_how_personal",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Left with another adult, and a copy mailed to them",
+                "type": "checkbox",
+                "nodeId": "cvd_df_1_served_how_substituted",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Mailed, and they signed and sent back the acknowledgment",
+                "type": "checkbox",
+                "nodeId": "cvd_df_1_served_how_ack",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Mailed to them outside California",
+                "type": "checkbox",
+                "nodeId": "cvd_df_1_served_how_outside",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Published in a newspaper, as the court allowed",
+                "type": "checkbox",
+                "nodeId": "cvd_df_1_served_how_publication",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Another way",
+                "type": "checkbox",
+                "nodeId": "cvd_df_1_served_how_other",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "The proof of service your server signed says how. Its date tells when their 30 days to respond started."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "The papers were handed to them",
+            "Left with another adult, and a copy mailed to them",
+            "Mailed, and they signed and sent back the acknowledgment",
+            "Mailed to them outside California",
+            "Published in a newspaper, as the court allowed",
+            "Another way"
+          ],
+          "labels": [],
+          "nameId": "cvd_df_1_served_how",
+          "placeholder": ""
+        },
+        {
+          "questionId": 131,
+          "text": "On what date was the defendant served?",
+          "type": "date",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "130",
+                "prevAnswer": "The papers were handed to them"
+              },
+              {
+                "prevQuestion": "130",
+                "prevAnswer": "Left with another adult, and a copy mailed to them"
+              },
+              {
+                "prevQuestion": "130",
+                "prevAnswer": "Mailed, and they signed and sent back the acknowledgment"
+              },
+              {
+                "prevQuestion": "130",
+                "prevAnswer": "Mailed to them outside California"
+              },
+              {
+                "prevQuestion": "130",
+                "prevAnswer": "Published in a newspaper, as the court allowed"
+              },
+              {
+                "prevQuestion": "130",
+                "prevAnswer": "Another way"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Use the date on the proof of service. Handed to them: the day they got the papers. Left with someone and mailed, or mailed outside California: the day the copy was mailed. Acknowledgment: the day they signed it. Newspaper: the first day it ran. Another way: the day service was complete."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "cvd_df_1_served_date",
+          "placeholder": ""
+        },
+        {
+          "questionId": 16,
+          "text": "Do you know a mailing address for the defendant?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "131",
+                "prevAnswer": "Any Text"
               }
             ]
           },
@@ -3359,8 +3606,8 @@
             "text": ""
           },
           "subtitle": {
-            "enabled": false,
-            "text": ""
+            "enabled": true,
+            "text": "The summons gives a defendant 30 calendar days to file a written response after service is complete. A defendant who was served and filed nothing in that time is in default, and this request is about them. If their time hasn't run out yet, answer No for now and ask for their default later."
           },
           "infoBox": {
             "enabled": false,
@@ -3403,8 +3650,8 @@
           "placeholder": ""
         },
         {
-          "questionId": 28,
-          "text": "Do you know a mailing address for the second defendant?",
+          "questionId": 132,
+          "text": "How was the second defendant served?",
           "type": "dropdown",
           "logic": {
             "enabled": true,
@@ -3412,6 +3659,253 @@
               {
                 "prevQuestion": "27",
                 "prevAnswer": "Yes, they were served and did not respond in time"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "The papers were handed to them",
+                "type": "checkbox",
+                "nodeId": "cvd_df_2_served_how_personal",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Left with another adult, and a copy mailed to them",
+                "type": "checkbox",
+                "nodeId": "cvd_df_2_served_how_substituted",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Mailed, and they signed and sent back the acknowledgment",
+                "type": "checkbox",
+                "nodeId": "cvd_df_2_served_how_ack",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Mailed to them outside California",
+                "type": "checkbox",
+                "nodeId": "cvd_df_2_served_how_outside",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Published in a newspaper, as the court allowed",
+                "type": "checkbox",
+                "nodeId": "cvd_df_2_served_how_publication",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Another way",
+                "type": "checkbox",
+                "nodeId": "cvd_df_2_served_how_other",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "The proof of service your server signed says how. Its date tells when their 30 days to respond started."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "The papers were handed to them",
+            "Left with another adult, and a copy mailed to them",
+            "Mailed, and they signed and sent back the acknowledgment",
+            "Mailed to them outside California",
+            "Published in a newspaper, as the court allowed",
+            "Another way"
+          ],
+          "labels": [],
+          "nameId": "cvd_df_2_served_how",
+          "placeholder": ""
+        },
+        {
+          "questionId": 133,
+          "text": "On what date was the second defendant served?",
+          "type": "date",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "132",
+                "prevAnswer": "The papers were handed to them"
+              },
+              {
+                "prevQuestion": "132",
+                "prevAnswer": "Left with another adult, and a copy mailed to them"
+              },
+              {
+                "prevQuestion": "132",
+                "prevAnswer": "Mailed, and they signed and sent back the acknowledgment"
+              },
+              {
+                "prevQuestion": "132",
+                "prevAnswer": "Mailed to them outside California"
+              },
+              {
+                "prevQuestion": "132",
+                "prevAnswer": "Published in a newspaper, as the court allowed"
+              },
+              {
+                "prevQuestion": "132",
+                "prevAnswer": "Another way"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Use the date on the proof of service. Handed to them: the day they got the papers. Left with someone and mailed, or mailed outside California: the day the copy was mailed. Acknowledgment: the day they signed it. Newspaper: the first day it ran. Another way: the day service was complete."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "cvd_df_2_served_date",
+          "placeholder": ""
+        },
+        {
+          "questionId": 28,
+          "text": "Do you know a mailing address for the second defendant?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "133",
+                "prevAnswer": "Any Text"
               }
             ]
           },
@@ -4761,8 +5255,8 @@
             "text": ""
           },
           "subtitle": {
-            "enabled": false,
-            "text": ""
+            "enabled": true,
+            "text": "The summons gives a defendant 30 calendar days to file a written response after service is complete. A defendant who was served and filed nothing in that time is in default, and this request is about them. If their time hasn't run out yet, answer No for now and ask for their default later."
           },
           "infoBox": {
             "enabled": false,
@@ -4805,8 +5299,8 @@
           "placeholder": ""
         },
         {
-          "questionId": 40,
-          "text": "Do you know a mailing address for the third defendant?",
+          "questionId": 134,
+          "text": "How was the third defendant served?",
           "type": "dropdown",
           "logic": {
             "enabled": true,
@@ -4814,6 +5308,253 @@
               {
                 "prevQuestion": "39",
                 "prevAnswer": "Yes, they were served and did not respond in time"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "The papers were handed to them",
+                "type": "checkbox",
+                "nodeId": "cvd_df_3_served_how_personal",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Left with another adult, and a copy mailed to them",
+                "type": "checkbox",
+                "nodeId": "cvd_df_3_served_how_substituted",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Mailed, and they signed and sent back the acknowledgment",
+                "type": "checkbox",
+                "nodeId": "cvd_df_3_served_how_ack",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Mailed to them outside California",
+                "type": "checkbox",
+                "nodeId": "cvd_df_3_served_how_outside",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Published in a newspaper, as the court allowed",
+                "type": "checkbox",
+                "nodeId": "cvd_df_3_served_how_publication",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Another way",
+                "type": "checkbox",
+                "nodeId": "cvd_df_3_served_how_other",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "The proof of service your server signed says how. Its date tells when their 30 days to respond started."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "The papers were handed to them",
+            "Left with another adult, and a copy mailed to them",
+            "Mailed, and they signed and sent back the acknowledgment",
+            "Mailed to them outside California",
+            "Published in a newspaper, as the court allowed",
+            "Another way"
+          ],
+          "labels": [],
+          "nameId": "cvd_df_3_served_how",
+          "placeholder": ""
+        },
+        {
+          "questionId": 135,
+          "text": "On what date was the third defendant served?",
+          "type": "date",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "134",
+                "prevAnswer": "The papers were handed to them"
+              },
+              {
+                "prevQuestion": "134",
+                "prevAnswer": "Left with another adult, and a copy mailed to them"
+              },
+              {
+                "prevQuestion": "134",
+                "prevAnswer": "Mailed, and they signed and sent back the acknowledgment"
+              },
+              {
+                "prevQuestion": "134",
+                "prevAnswer": "Mailed to them outside California"
+              },
+              {
+                "prevQuestion": "134",
+                "prevAnswer": "Published in a newspaper, as the court allowed"
+              },
+              {
+                "prevQuestion": "134",
+                "prevAnswer": "Another way"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Use the date on the proof of service. Handed to them: the day they got the papers. Left with someone and mailed, or mailed outside California: the day the copy was mailed. Acknowledgment: the day they signed it. Newspaper: the first day it ran. Another way: the day service was complete."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "cvd_df_3_served_date",
+          "placeholder": ""
+        },
+        {
+          "questionId": 40,
+          "text": "Do you know a mailing address for the third defendant?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "135",
+                "prevAnswer": "Any Text"
               }
             ]
           },
@@ -6163,8 +6904,8 @@
             "text": ""
           },
           "subtitle": {
-            "enabled": false,
-            "text": ""
+            "enabled": true,
+            "text": "The summons gives a defendant 30 calendar days to file a written response after service is complete. A defendant who was served and filed nothing in that time is in default, and this request is about them. If their time hasn't run out yet, answer No for now and ask for their default later."
           },
           "infoBox": {
             "enabled": false,
@@ -6207,8 +6948,8 @@
           "placeholder": ""
         },
         {
-          "questionId": 52,
-          "text": "Do you know a mailing address for the fourth defendant?",
+          "questionId": 136,
+          "text": "How was the fourth defendant served?",
           "type": "dropdown",
           "logic": {
             "enabled": true,
@@ -6216,6 +6957,253 @@
               {
                 "prevQuestion": "51",
                 "prevAnswer": "Yes, they were served and did not respond in time"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "The papers were handed to them",
+                "type": "checkbox",
+                "nodeId": "cvd_df_4_served_how_personal",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Left with another adult, and a copy mailed to them",
+                "type": "checkbox",
+                "nodeId": "cvd_df_4_served_how_substituted",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Mailed, and they signed and sent back the acknowledgment",
+                "type": "checkbox",
+                "nodeId": "cvd_df_4_served_how_ack",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Mailed to them outside California",
+                "type": "checkbox",
+                "nodeId": "cvd_df_4_served_how_outside",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Published in a newspaper, as the court allowed",
+                "type": "checkbox",
+                "nodeId": "cvd_df_4_served_how_publication",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Another way",
+                "type": "checkbox",
+                "nodeId": "cvd_df_4_served_how_other",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "The proof of service your server signed says how. Its date tells when their 30 days to respond started."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "The papers were handed to them",
+            "Left with another adult, and a copy mailed to them",
+            "Mailed, and they signed and sent back the acknowledgment",
+            "Mailed to them outside California",
+            "Published in a newspaper, as the court allowed",
+            "Another way"
+          ],
+          "labels": [],
+          "nameId": "cvd_df_4_served_how",
+          "placeholder": ""
+        },
+        {
+          "questionId": 137,
+          "text": "On what date was the fourth defendant served?",
+          "type": "date",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "136",
+                "prevAnswer": "The papers were handed to them"
+              },
+              {
+                "prevQuestion": "136",
+                "prevAnswer": "Left with another adult, and a copy mailed to them"
+              },
+              {
+                "prevQuestion": "136",
+                "prevAnswer": "Mailed, and they signed and sent back the acknowledgment"
+              },
+              {
+                "prevQuestion": "136",
+                "prevAnswer": "Mailed to them outside California"
+              },
+              {
+                "prevQuestion": "136",
+                "prevAnswer": "Published in a newspaper, as the court allowed"
+              },
+              {
+                "prevQuestion": "136",
+                "prevAnswer": "Another way"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Use the date on the proof of service. Handed to them: the day they got the papers. Left with someone and mailed, or mailed outside California: the day the copy was mailed. Acknowledgment: the day they signed it. Newspaper: the first day it ran. Another way: the day service was complete."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "cvd_df_4_served_date",
+          "placeholder": ""
+        },
+        {
+          "questionId": 52,
+          "text": "Do you know a mailing address for the fourth defendant?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "137",
+                "prevAnswer": "Any Text"
               }
             ]
           },
@@ -12434,7 +13422,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 11,
-  "questionCounter": 130,
+  "questionCounter": 138,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Ask for a Default Judgment",
@@ -12458,7 +13446,7 @@
       "id": "alertRule0",
       "alertNodeId": "646",
       "mode": "all",
-      "message": "A default is only for a defendant who was served and didn't respond in time (Code of Civil Procedure section 585; form CIV-100, item 1c). You said the defendant responded, was never served, or was dismissed, so there is no one to name. If they filed an answer or another response, the case goes on toward a trial instead, and your court's self-help center can tell you what comes next. If they haven't been served yet, have them served first: their 30 days to respond start then. If the defendant's time did pass with no response, go back and change that answer.",
+      "message": "A default is only for a defendant who was served and didn't respond in time (Code of Civil Procedure section 585; form CIV-100, item 1c). You said the defendant responded, was never served, or was dismissed, so there is no one to name yet. If they filed an answer or another response, the case goes on toward a trial instead, and your court's self-help center can tell you what comes next. If they haven't been served, have them served first: their 30 days to respond start then. If their time just hasn't run out, come back after it has. If the defendant's time did pass with no response, go back and change that answer.",
       "conditions": [
         {
           "questionId": "15",
@@ -12476,7 +13464,7 @@
       "id": "alertRule1",
       "alertNodeId": "649",
       "mode": "all",
-      "message": "A default is only for a defendant who was served and didn't respond in time (Code of Civil Procedure section 585; form CIV-100, item 1c). You said both defendants responded, were never served, or were dismissed, so there is no one to name. If they filed an answer or another response, the case goes on toward a trial instead, and your court's self-help center can tell you what comes next. If they haven't been served yet, have them served first: their 30 days to respond start then. If either defendant's time did pass with no response, go back and change that answer.",
+      "message": "A default is only for a defendant who was served and didn't respond in time (Code of Civil Procedure section 585; form CIV-100, item 1c). You said both defendants responded, were never served, or were dismissed, so there is no one to name yet. If they filed an answer or another response, the case goes on toward a trial instead, and your court's self-help center can tell you what comes next. If they haven't been served, have them served first: their 30 days to respond start then. If their time just hasn't run out, come back after it has. If either defendant's time did pass with no response, go back and change that answer.",
       "conditions": [
         {
           "questionId": "15",
@@ -12499,7 +13487,7 @@
       "id": "alertRule2",
       "alertNodeId": "653",
       "mode": "all",
-      "message": "A default is only for a defendant who was served and didn't respond in time (Code of Civil Procedure section 585; form CIV-100, item 1c). You said all 3 defendants responded, were never served, or were dismissed, so there is no one to name. If they filed an answer or another response, the case goes on toward a trial instead, and your court's self-help center can tell you what comes next. If they haven't been served yet, have them served first: their 30 days to respond start then. If any defendant's time did pass with no response, go back and change that answer.",
+      "message": "A default is only for a defendant who was served and didn't respond in time (Code of Civil Procedure section 585; form CIV-100, item 1c). You said all 3 defendants responded, were never served, or were dismissed, so there is no one to name yet. If they filed an answer or another response, the case goes on toward a trial instead, and your court's self-help center can tell you what comes next. If they haven't been served, have them served first: their 30 days to respond start then. If their time just hasn't run out, come back after it has. If any defendant's time did pass with no response, go back and change that answer.",
       "conditions": [
         {
           "questionId": "15",
@@ -12527,7 +13515,7 @@
       "id": "alertRule3",
       "alertNodeId": "658",
       "mode": "all",
-      "message": "A default is only for a defendant who was served and didn't respond in time (Code of Civil Procedure section 585; form CIV-100, item 1c). You said all 4 defendants you listed responded, were never served, or were dismissed, so there is no one to name. If they filed an answer or another response, the case goes on toward a trial instead, and your court's self-help center can tell you what comes next. If they haven't been served yet, have them served first: their 30 days to respond start then. If any defendant's time did pass with no response, go back and change that answer.",
+      "message": "A default is only for a defendant who was served and didn't respond in time (Code of Civil Procedure section 585; form CIV-100, item 1c). You said all 4 defendants you listed responded, were never served, or were dismissed, so there is no one to name yet. If they filed an answer or another response, the case goes on toward a trial instead, and your court's self-help center can tell you what comes next. If they haven't been served, have them served first: their 30 days to respond start then. If their time just hasn't run out, come back after it has. If any defendant's time did pass with no response, go back and change that answer.",
       "conditions": [
         {
           "questionId": "15",
@@ -12758,6 +13746,98 @@
           "questionId": "55",
           "op": "is",
           "value": "I could not find out"
+        },
+        {
+          "questionId": "67",
+          "op": "isNot",
+          "value": "No, only the entry of default"
+        },
+        {
+          "questionId": "70",
+          "op": "isNot",
+          "value": "A court judgment"
+        }
+      ]
+    },
+    {
+      "id": "alertRule14",
+      "alertNodeId": "761",
+      "mode": "all",
+      "message": "A clerk can't give a judgment against a defendant who was served by a newspaper notice. A judge must decide it (Code of Civil Procedure section 585(c); form JUD-100). So go back and choose \"A court judgment\" instead, or ask only for the entry of default for now.",
+      "conditions": [
+        {
+          "questionId": "130",
+          "op": "is",
+          "value": "Published in a newspaper, as the court allowed"
+        },
+        {
+          "questionId": "67",
+          "op": "isNot",
+          "value": "No, only the entry of default"
+        },
+        {
+          "questionId": "70",
+          "op": "isNot",
+          "value": "A court judgment"
+        }
+      ]
+    },
+    {
+      "id": "alertRule15",
+      "alertNodeId": "788",
+      "mode": "all",
+      "message": "A clerk can't give a judgment against a defendant who was served by a newspaper notice. A judge must decide it (Code of Civil Procedure section 585(c); form JUD-100). So go back and choose \"A court judgment\" instead, or ask only for the entry of default for now.",
+      "conditions": [
+        {
+          "questionId": "132",
+          "op": "is",
+          "value": "Published in a newspaper, as the court allowed"
+        },
+        {
+          "questionId": "67",
+          "op": "isNot",
+          "value": "No, only the entry of default"
+        },
+        {
+          "questionId": "70",
+          "op": "isNot",
+          "value": "A court judgment"
+        }
+      ]
+    },
+    {
+      "id": "alertRule16",
+      "alertNodeId": "815",
+      "mode": "all",
+      "message": "A clerk can't give a judgment against a defendant who was served by a newspaper notice. A judge must decide it (Code of Civil Procedure section 585(c); form JUD-100). So go back and choose \"A court judgment\" instead, or ask only for the entry of default for now.",
+      "conditions": [
+        {
+          "questionId": "134",
+          "op": "is",
+          "value": "Published in a newspaper, as the court allowed"
+        },
+        {
+          "questionId": "67",
+          "op": "isNot",
+          "value": "No, only the entry of default"
+        },
+        {
+          "questionId": "70",
+          "op": "isNot",
+          "value": "A court judgment"
+        }
+      ]
+    },
+    {
+      "id": "alertRule17",
+      "alertNodeId": "842",
+      "mode": "all",
+      "message": "A clerk can't give a judgment against a defendant who was served by a newspaper notice. A judge must decide it (Code of Civil Procedure section 585(c); form JUD-100). So go back and choose \"A court judgment\" instead, or ask only for the entry of default for now.",
+      "conditions": [
+        {
+          "questionId": "136",
+          "op": "is",
+          "value": "Published in a newspaper, as the court allowed"
         },
         {
           "questionId": "67",
@@ -17962,6 +19042,166 @@
         "cvd_filed_date"
       ],
       "holdNext": "Your complaint was filed less than 30 days ago, so no defendant can be in default yet. A defendant has 30 days to respond after being served, and they can be served only after the complaint is filed (Code of Civil Procedure section 412.20; the Summons, form SUM-100). If the papers were left with someone else and mailed to them, they have 10 more days (Code of Civil Procedure section 415.20). Come back once the defendant's time to respond has passed with no response. If the date is wrong, fix it to go on."
+    },
+    {
+      "nameId": "cvd_df_1_served_ymd",
+      "_why": "Scenario rollout, December 15, 2026 (coordinator: fix the too-early check at its root). The defendant's 30 days run from the day service is complete (Code Civ. Proc. 412.20(a)(3)): personal delivery, that day (415.10); left with another adult and mailed, the 10th day after the mailing (415.20); mail with notice and acknowledgment, the day the acknowledgment is signed (415.30); mail outside California, the 10th day after the mailing (415.40); publication, the 28th day counting the first day it ran (415.50(c), Gov. Code 6064). The date of service as one number, YYYYMMDD.",
+      "formula": {
+        "expr": "digits(cvd_df_1_served_date)",
+        "when": "cvd_df_1_served_date"
+      }
+    },
+    {
+      "nameId": "cvd_df_1_served_yy",
+      "_why": "Scenario rollout, December 15, 2026 (coordinator: fix the too-early check at its root). The defendant's 30 days run from the day service is complete (Code Civ. Proc. 412.20(a)(3)): personal delivery, that day (415.10); left with another adult and mailed, the 10th day after the mailing (415.20); mail with notice and acknowledgment, the day the acknowledgment is signed (415.30); mail outside California, the 10th day after the mailing (415.40); publication, the 28th day counting the first day it ran (415.50(c), Gov. Code 6064). Its year, counted from March (the days-from-civil count).",
+      "formula": {
+        "expr": "floor(cvd_df_1_served_ymd / 10000) - if((floor(cvd_df_1_served_ymd / 100) - 100 * floor(cvd_df_1_served_ymd / 10000)) <= 2, 1, 0)",
+        "when": "cvd_df_1_served_date",
+        "decimals": 0,
+        "plain": true
+      }
+    },
+    {
+      "nameId": "cvd_df_1_served_day",
+      "_why": "Scenario rollout, December 15, 2026 (coordinator: fix the too-early check at its root). The defendant's 30 days run from the day service is complete (Code Civ. Proc. 412.20(a)(3)): personal delivery, that day (415.10); left with another adult and mailed, the 10th day after the mailing (415.20); mail with notice and acknowledgment, the day the acknowledgment is signed (415.30); mail outside California, the 10th day after the mailing (415.40); publication, the 28th day counting the first day it ran (415.50(c), Gov. Code 6064). The date of service as a count of days (cvd_today_day is today's).",
+      "formula": {
+        "expr": "365 * cvd_df_1_served_yy + floor(cvd_df_1_served_yy / 4) - floor(cvd_df_1_served_yy / 100) + floor(cvd_df_1_served_yy / 400) + floor((153 * ((floor(cvd_df_1_served_ymd / 100) - 100 * floor(cvd_df_1_served_ymd / 10000)) + if((floor(cvd_df_1_served_ymd / 100) - 100 * floor(cvd_df_1_served_ymd / 10000)) <= 2, 9, -3)) + 2) / 5) + cvd_df_1_served_ymd - 100 * floor(cvd_df_1_served_ymd / 100)",
+        "when": "cvd_df_1_served_date",
+        "decimals": 0,
+        "plain": true
+      }
+    },
+    {
+      "nameId": "cvd_df_1_too_soon_check",
+      "_why": "Scenario rollout, December 15, 2026 (coordinator: fix the too-early check at its root). The defendant's 30 days run from the day service is complete (Code Civ. Proc. 412.20(a)(3)): personal delivery, that day (415.10); left with another adult and mailed, the 10th day after the mailing (415.20); mail with notice and acknowledgment, the day the acknowledgment is signed (415.30); mail outside California, the 10th day after the mailing (415.40); publication, the 28th day counting the first day it ran (415.50(c), Gov. Code 6064). Held while 30 days or fewer have passed since service of the defendant was complete (or the date is still to come), on the date's page, with why and what to do. No fillDate: the fill's fixed sample date is long past, and a fillDate box is written by a recorded path even where its question isn't asked (v11 try 1, the minimum path's defendants 2-4).",
+      "formula": {
+        "expr": "cvd_today_day - cvd_df_1_served_day - if(cvd_df_1_served_how_substituted || cvd_df_1_served_how_outside, 10, if(cvd_df_1_served_how_publication, 27, 0)) <= 30",
+        "when": "cvd_df_1_served_date"
+      },
+      "holdWhere": [
+        "cvd_df_1_served_date"
+      ],
+      "holdNext": "This defendant's time to respond hasn't run out yet. They have 30 days after service is complete (Code of Civil Procedure section 412.20). Service is complete the day the papers were handed to them or they signed the acknowledgment (section 415.30). When the papers were left with someone and mailed, or mailed outside California, it is complete 10 days after the mailing (sections 415.20 and 415.40). After a newspaper notice, it is complete on the 28th day, counting the first day it ran (section 415.50). If their last day is a weekend or court holiday, they have until the next court day. Come back after their time has passed with no response. You can still ask now for another defendant whose time has passed: answer No for this one. If a date is wrong, fix it to go on."
+    },
+    {
+      "nameId": "cvd_df_2_served_ymd",
+      "_why": "Scenario rollout, December 15, 2026 (coordinator: fix the too-early check at its root). The defendant's 30 days run from the day service is complete (Code Civ. Proc. 412.20(a)(3)): personal delivery, that day (415.10); left with another adult and mailed, the 10th day after the mailing (415.20); mail with notice and acknowledgment, the day the acknowledgment is signed (415.30); mail outside California, the 10th day after the mailing (415.40); publication, the 28th day counting the first day it ran (415.50(c), Gov. Code 6064). The date of service as one number, YYYYMMDD.",
+      "formula": {
+        "expr": "digits(cvd_df_2_served_date)",
+        "when": "cvd_df_2_served_date"
+      }
+    },
+    {
+      "nameId": "cvd_df_2_served_yy",
+      "_why": "Scenario rollout, December 15, 2026 (coordinator: fix the too-early check at its root). The defendant's 30 days run from the day service is complete (Code Civ. Proc. 412.20(a)(3)): personal delivery, that day (415.10); left with another adult and mailed, the 10th day after the mailing (415.20); mail with notice and acknowledgment, the day the acknowledgment is signed (415.30); mail outside California, the 10th day after the mailing (415.40); publication, the 28th day counting the first day it ran (415.50(c), Gov. Code 6064). Its year, counted from March (the days-from-civil count).",
+      "formula": {
+        "expr": "floor(cvd_df_2_served_ymd / 10000) - if((floor(cvd_df_2_served_ymd / 100) - 100 * floor(cvd_df_2_served_ymd / 10000)) <= 2, 1, 0)",
+        "when": "cvd_df_2_served_date",
+        "decimals": 0,
+        "plain": true
+      }
+    },
+    {
+      "nameId": "cvd_df_2_served_day",
+      "_why": "Scenario rollout, December 15, 2026 (coordinator: fix the too-early check at its root). The defendant's 30 days run from the day service is complete (Code Civ. Proc. 412.20(a)(3)): personal delivery, that day (415.10); left with another adult and mailed, the 10th day after the mailing (415.20); mail with notice and acknowledgment, the day the acknowledgment is signed (415.30); mail outside California, the 10th day after the mailing (415.40); publication, the 28th day counting the first day it ran (415.50(c), Gov. Code 6064). The date of service as a count of days (cvd_today_day is today's).",
+      "formula": {
+        "expr": "365 * cvd_df_2_served_yy + floor(cvd_df_2_served_yy / 4) - floor(cvd_df_2_served_yy / 100) + floor(cvd_df_2_served_yy / 400) + floor((153 * ((floor(cvd_df_2_served_ymd / 100) - 100 * floor(cvd_df_2_served_ymd / 10000)) + if((floor(cvd_df_2_served_ymd / 100) - 100 * floor(cvd_df_2_served_ymd / 10000)) <= 2, 9, -3)) + 2) / 5) + cvd_df_2_served_ymd - 100 * floor(cvd_df_2_served_ymd / 100)",
+        "when": "cvd_df_2_served_date",
+        "decimals": 0,
+        "plain": true
+      }
+    },
+    {
+      "nameId": "cvd_df_2_too_soon_check",
+      "_why": "Scenario rollout, December 15, 2026 (coordinator: fix the too-early check at its root). The defendant's 30 days run from the day service is complete (Code Civ. Proc. 412.20(a)(3)): personal delivery, that day (415.10); left with another adult and mailed, the 10th day after the mailing (415.20); mail with notice and acknowledgment, the day the acknowledgment is signed (415.30); mail outside California, the 10th day after the mailing (415.40); publication, the 28th day counting the first day it ran (415.50(c), Gov. Code 6064). Held while 30 days or fewer have passed since service of the second defendant was complete (or the date is still to come), on the date's page, with why and what to do. No fillDate: the fill's fixed sample date is long past, and a fillDate box is written by a recorded path even where its question isn't asked (v11 try 1, the minimum path's defendants 2-4).",
+      "formula": {
+        "expr": "cvd_today_day - cvd_df_2_served_day - if(cvd_df_2_served_how_substituted || cvd_df_2_served_how_outside, 10, if(cvd_df_2_served_how_publication, 27, 0)) <= 30",
+        "when": "cvd_df_2_served_date"
+      },
+      "holdWhere": [
+        "cvd_df_2_served_date"
+      ],
+      "holdNext": "This defendant's time to respond hasn't run out yet. They have 30 days after service is complete (Code of Civil Procedure section 412.20). Service is complete the day the papers were handed to them or they signed the acknowledgment (section 415.30). When the papers were left with someone and mailed, or mailed outside California, it is complete 10 days after the mailing (sections 415.20 and 415.40). After a newspaper notice, it is complete on the 28th day, counting the first day it ran (section 415.50). If their last day is a weekend or court holiday, they have until the next court day. Come back after their time has passed with no response. You can still ask now for another defendant whose time has passed: answer No for this one. If a date is wrong, fix it to go on."
+    },
+    {
+      "nameId": "cvd_df_3_served_ymd",
+      "_why": "Scenario rollout, December 15, 2026 (coordinator: fix the too-early check at its root). The defendant's 30 days run from the day service is complete (Code Civ. Proc. 412.20(a)(3)): personal delivery, that day (415.10); left with another adult and mailed, the 10th day after the mailing (415.20); mail with notice and acknowledgment, the day the acknowledgment is signed (415.30); mail outside California, the 10th day after the mailing (415.40); publication, the 28th day counting the first day it ran (415.50(c), Gov. Code 6064). The date of service as one number, YYYYMMDD.",
+      "formula": {
+        "expr": "digits(cvd_df_3_served_date)",
+        "when": "cvd_df_3_served_date"
+      }
+    },
+    {
+      "nameId": "cvd_df_3_served_yy",
+      "_why": "Scenario rollout, December 15, 2026 (coordinator: fix the too-early check at its root). The defendant's 30 days run from the day service is complete (Code Civ. Proc. 412.20(a)(3)): personal delivery, that day (415.10); left with another adult and mailed, the 10th day after the mailing (415.20); mail with notice and acknowledgment, the day the acknowledgment is signed (415.30); mail outside California, the 10th day after the mailing (415.40); publication, the 28th day counting the first day it ran (415.50(c), Gov. Code 6064). Its year, counted from March (the days-from-civil count).",
+      "formula": {
+        "expr": "floor(cvd_df_3_served_ymd / 10000) - if((floor(cvd_df_3_served_ymd / 100) - 100 * floor(cvd_df_3_served_ymd / 10000)) <= 2, 1, 0)",
+        "when": "cvd_df_3_served_date",
+        "decimals": 0,
+        "plain": true
+      }
+    },
+    {
+      "nameId": "cvd_df_3_served_day",
+      "_why": "Scenario rollout, December 15, 2026 (coordinator: fix the too-early check at its root). The defendant's 30 days run from the day service is complete (Code Civ. Proc. 412.20(a)(3)): personal delivery, that day (415.10); left with another adult and mailed, the 10th day after the mailing (415.20); mail with notice and acknowledgment, the day the acknowledgment is signed (415.30); mail outside California, the 10th day after the mailing (415.40); publication, the 28th day counting the first day it ran (415.50(c), Gov. Code 6064). The date of service as a count of days (cvd_today_day is today's).",
+      "formula": {
+        "expr": "365 * cvd_df_3_served_yy + floor(cvd_df_3_served_yy / 4) - floor(cvd_df_3_served_yy / 100) + floor(cvd_df_3_served_yy / 400) + floor((153 * ((floor(cvd_df_3_served_ymd / 100) - 100 * floor(cvd_df_3_served_ymd / 10000)) + if((floor(cvd_df_3_served_ymd / 100) - 100 * floor(cvd_df_3_served_ymd / 10000)) <= 2, 9, -3)) + 2) / 5) + cvd_df_3_served_ymd - 100 * floor(cvd_df_3_served_ymd / 100)",
+        "when": "cvd_df_3_served_date",
+        "decimals": 0,
+        "plain": true
+      }
+    },
+    {
+      "nameId": "cvd_df_3_too_soon_check",
+      "_why": "Scenario rollout, December 15, 2026 (coordinator: fix the too-early check at its root). The defendant's 30 days run from the day service is complete (Code Civ. Proc. 412.20(a)(3)): personal delivery, that day (415.10); left with another adult and mailed, the 10th day after the mailing (415.20); mail with notice and acknowledgment, the day the acknowledgment is signed (415.30); mail outside California, the 10th day after the mailing (415.40); publication, the 28th day counting the first day it ran (415.50(c), Gov. Code 6064). Held while 30 days or fewer have passed since service of the third defendant was complete (or the date is still to come), on the date's page, with why and what to do. No fillDate: the fill's fixed sample date is long past, and a fillDate box is written by a recorded path even where its question isn't asked (v11 try 1, the minimum path's defendants 2-4).",
+      "formula": {
+        "expr": "cvd_today_day - cvd_df_3_served_day - if(cvd_df_3_served_how_substituted || cvd_df_3_served_how_outside, 10, if(cvd_df_3_served_how_publication, 27, 0)) <= 30",
+        "when": "cvd_df_3_served_date"
+      },
+      "holdWhere": [
+        "cvd_df_3_served_date"
+      ],
+      "holdNext": "This defendant's time to respond hasn't run out yet. They have 30 days after service is complete (Code of Civil Procedure section 412.20). Service is complete the day the papers were handed to them or they signed the acknowledgment (section 415.30). When the papers were left with someone and mailed, or mailed outside California, it is complete 10 days after the mailing (sections 415.20 and 415.40). After a newspaper notice, it is complete on the 28th day, counting the first day it ran (section 415.50). If their last day is a weekend or court holiday, they have until the next court day. Come back after their time has passed with no response. You can still ask now for another defendant whose time has passed: answer No for this one. If a date is wrong, fix it to go on."
+    },
+    {
+      "nameId": "cvd_df_4_served_ymd",
+      "_why": "Scenario rollout, December 15, 2026 (coordinator: fix the too-early check at its root). The defendant's 30 days run from the day service is complete (Code Civ. Proc. 412.20(a)(3)): personal delivery, that day (415.10); left with another adult and mailed, the 10th day after the mailing (415.20); mail with notice and acknowledgment, the day the acknowledgment is signed (415.30); mail outside California, the 10th day after the mailing (415.40); publication, the 28th day counting the first day it ran (415.50(c), Gov. Code 6064). The date of service as one number, YYYYMMDD.",
+      "formula": {
+        "expr": "digits(cvd_df_4_served_date)",
+        "when": "cvd_df_4_served_date"
+      }
+    },
+    {
+      "nameId": "cvd_df_4_served_yy",
+      "_why": "Scenario rollout, December 15, 2026 (coordinator: fix the too-early check at its root). The defendant's 30 days run from the day service is complete (Code Civ. Proc. 412.20(a)(3)): personal delivery, that day (415.10); left with another adult and mailed, the 10th day after the mailing (415.20); mail with notice and acknowledgment, the day the acknowledgment is signed (415.30); mail outside California, the 10th day after the mailing (415.40); publication, the 28th day counting the first day it ran (415.50(c), Gov. Code 6064). Its year, counted from March (the days-from-civil count).",
+      "formula": {
+        "expr": "floor(cvd_df_4_served_ymd / 10000) - if((floor(cvd_df_4_served_ymd / 100) - 100 * floor(cvd_df_4_served_ymd / 10000)) <= 2, 1, 0)",
+        "when": "cvd_df_4_served_date",
+        "decimals": 0,
+        "plain": true
+      }
+    },
+    {
+      "nameId": "cvd_df_4_served_day",
+      "_why": "Scenario rollout, December 15, 2026 (coordinator: fix the too-early check at its root). The defendant's 30 days run from the day service is complete (Code Civ. Proc. 412.20(a)(3)): personal delivery, that day (415.10); left with another adult and mailed, the 10th day after the mailing (415.20); mail with notice and acknowledgment, the day the acknowledgment is signed (415.30); mail outside California, the 10th day after the mailing (415.40); publication, the 28th day counting the first day it ran (415.50(c), Gov. Code 6064). The date of service as a count of days (cvd_today_day is today's).",
+      "formula": {
+        "expr": "365 * cvd_df_4_served_yy + floor(cvd_df_4_served_yy / 4) - floor(cvd_df_4_served_yy / 100) + floor(cvd_df_4_served_yy / 400) + floor((153 * ((floor(cvd_df_4_served_ymd / 100) - 100 * floor(cvd_df_4_served_ymd / 10000)) + if((floor(cvd_df_4_served_ymd / 100) - 100 * floor(cvd_df_4_served_ymd / 10000)) <= 2, 9, -3)) + 2) / 5) + cvd_df_4_served_ymd - 100 * floor(cvd_df_4_served_ymd / 100)",
+        "when": "cvd_df_4_served_date",
+        "decimals": 0,
+        "plain": true
+      }
+    },
+    {
+      "nameId": "cvd_df_4_too_soon_check",
+      "_why": "Scenario rollout, December 15, 2026 (coordinator: fix the too-early check at its root). The defendant's 30 days run from the day service is complete (Code Civ. Proc. 412.20(a)(3)): personal delivery, that day (415.10); left with another adult and mailed, the 10th day after the mailing (415.20); mail with notice and acknowledgment, the day the acknowledgment is signed (415.30); mail outside California, the 10th day after the mailing (415.40); publication, the 28th day counting the first day it ran (415.50(c), Gov. Code 6064). Held while 30 days or fewer have passed since service of the fourth defendant was complete (or the date is still to come), on the date's page, with why and what to do. No fillDate: the fill's fixed sample date is long past, and a fillDate box is written by a recorded path even where its question isn't asked (v11 try 1, the minimum path's defendants 2-4).",
+      "formula": {
+        "expr": "cvd_today_day - cvd_df_4_served_day - if(cvd_df_4_served_how_substituted || cvd_df_4_served_how_outside, 10, if(cvd_df_4_served_how_publication, 27, 0)) <= 30",
+        "when": "cvd_df_4_served_date"
+      },
+      "holdWhere": [
+        "cvd_df_4_served_date"
+      ],
+      "holdNext": "This defendant's time to respond hasn't run out yet. They have 30 days after service is complete (Code of Civil Procedure section 412.20). Service is complete the day the papers were handed to them or they signed the acknowledgment (section 415.30). When the papers were left with someone and mailed, or mailed outside California, it is complete 10 days after the mailing (sections 415.20 and 415.40). After a newspaper notice, it is complete on the 28th day, counting the first day it ran (section 415.50). If their last day is a weekend or court holiday, they have until the next court day. Come back after their time has passed with no response. You can still ask now for another defendant whose time has passed: answer No for this one. If a date is wrong, fix it to go on."
     },
     {
       "nameId": "cvd_pl_1_on",
@@ -36669,6 +37909,9 @@
             "cvd_df_1_name": "cvd_df_1_name",
             "cvd_df_1_status": "Yes, they were served and did not respond in time",
             "cvd_df_1_status_dropdown": "Yes, they were served and did not respond in time",
+            "cvd_df_1_served_how": "Left with another adult, and a copy mailed to them",
+            "cvd_df_1_served_how_dropdown": "Left with another adult, and a copy mailed to them",
+            "cvd_df_1_served_date": "2024-06-15",
             "cvd_df_1_addr_known": "Yes",
             "cvd_df_1_addr_known_dropdown": "Yes",
             "cvd_df_1_street": "cvd_df_1_street",
@@ -36689,6 +37932,9 @@
             "cvd_df_2_name": "cvd_df_2_name",
             "cvd_df_2_status": "Yes, they were served and did not respond in time",
             "cvd_df_2_status_dropdown": "Yes, they were served and did not respond in time",
+            "cvd_df_2_served_how": "Left with another adult, and a copy mailed to them",
+            "cvd_df_2_served_how_dropdown": "Left with another adult, and a copy mailed to them",
+            "cvd_df_2_served_date": "2024-06-15",
             "cvd_df_2_addr_known": "Yes",
             "cvd_df_2_addr_known_dropdown": "Yes",
             "cvd_df_2_street": "cvd_df_2_street",
@@ -36716,6 +37962,9 @@
             "cvd_df_3_name": "cvd_df_3_name",
             "cvd_df_3_status": "Yes, they were served and did not respond in time",
             "cvd_df_3_status_dropdown": "Yes, they were served and did not respond in time",
+            "cvd_df_3_served_how": "Left with another adult, and a copy mailed to them",
+            "cvd_df_3_served_how_dropdown": "Left with another adult, and a copy mailed to them",
+            "cvd_df_3_served_date": "2024-06-15",
             "cvd_df_3_addr_known": "Yes",
             "cvd_df_3_addr_known_dropdown": "Yes",
             "cvd_df_3_street": "cvd_df_3_street",
@@ -36743,6 +37992,9 @@
             "cvd_df_4_name": "cvd_df_4_name",
             "cvd_df_4_status": "Yes, they were served and did not respond in time",
             "cvd_df_4_status_dropdown": "Yes, they were served and did not respond in time",
+            "cvd_df_4_served_how": "Left with another adult, and a copy mailed to them",
+            "cvd_df_4_served_how_dropdown": "Left with another adult, and a copy mailed to them",
+            "cvd_df_4_served_date": "2024-06-15",
             "cvd_df_4_addr_known": "Yes",
             "cvd_df_4_addr_known_dropdown": "Yes",
             "cvd_df_4_street": "cvd_df_4_street",
@@ -37096,6 +38348,18 @@
             "cvd_today_ymd": "20261215",
             "cvd_today_yy": "2026",
             "cvd_today_day": "740271",
+            "cvd_df_1_served_ymd": "20240615",
+            "cvd_df_1_served_yy": "2024",
+            "cvd_df_1_served_day": "739358",
+            "cvd_df_2_served_ymd": "20240615",
+            "cvd_df_2_served_yy": "2024",
+            "cvd_df_2_served_day": "739358",
+            "cvd_df_3_served_ymd": "20240615",
+            "cvd_df_3_served_yy": "2024",
+            "cvd_df_3_served_day": "739358",
+            "cvd_df_4_served_ymd": "20240615",
+            "cvd_df_4_served_yy": "2024",
+            "cvd_df_4_served_day": "739358",
             "cvd_jud_5a_more": true,
             "user_county": "Los Angeles County",
             "cvd_debt_buyer_no": true,
@@ -37146,6 +38410,10 @@
             "cvd_separate_q_yes": true,
             "cvd_entity_lawyer": true,
             "cvd_case_kind_money": true,
+            "cvd_df_1_served_how_substituted": true,
+            "cvd_df_2_served_how_substituted": true,
+            "cvd_df_3_served_how_substituted": true,
+            "cvd_df_4_served_how_substituted": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -37173,6 +38441,8 @@
             "question-container-13",
             "question-container-14",
             "question-container-15",
+            "question-container-130",
+            "question-container-131",
             "question-container-16",
             "question-container-17",
             "question-container-18",
@@ -37181,6 +38451,8 @@
             "question-container-25",
             "question-container-26",
             "question-container-27",
+            "question-container-132",
+            "question-container-133",
             "question-container-28",
             "question-container-29",
             "question-container-30",
@@ -37191,6 +38463,8 @@
             "question-container-37",
             "question-container-38",
             "question-container-39",
+            "question-container-134",
+            "question-container-135",
             "question-container-40",
             "question-container-41",
             "question-container-42",
@@ -37201,6 +38475,8 @@
             "question-container-49",
             "question-container-50",
             "question-container-51",
+            "question-container-136",
+            "question-container-137",
             "question-container-52",
             "question-container-53",
             "question-container-54",
@@ -37257,7 +38533,7 @@
             "question-container-107"
           ],
           "markers": true,
-          "logic": "25442:1ckji72"
+          "logic": "29146:1u8ks3y"
         },
         "minimum": {
           "values": {
@@ -37294,6 +38570,9 @@
             "cvd_df_1_name": "cvd_df_1_name",
             "cvd_df_1_status": "Yes, they were served and did not respond in time",
             "cvd_df_1_status_dropdown": "Yes, they were served and did not respond in time",
+            "cvd_df_1_served_how": "Left with another adult, and a copy mailed to them",
+            "cvd_df_1_served_how_dropdown": "Left with another adult, and a copy mailed to them",
+            "cvd_df_1_served_date": "2024-06-15",
             "cvd_df_1_addr_known": "No",
             "cvd_df_1_addr_known_dropdown": "No",
             "cvd_df_1_kind": "Something else, for example a trust",
@@ -37369,6 +38648,9 @@
             "cvd_today_ymd": "20261215",
             "cvd_today_yy": "2026",
             "cvd_today_day": "740271",
+            "cvd_df_1_served_ymd": "20240615",
+            "cvd_df_1_served_yy": "2024",
+            "cvd_df_1_served_day": "739358",
             "user_county": "Los Angeles County",
             "cvd_debt_buyer_no": true,
             "cvd_has_lawyer_no": true,
@@ -37384,6 +38666,7 @@
             "cvd_judgment_no": true,
             "cvd_entity_no": true,
             "cvd_case_kind_money": true,
+            "cvd_df_1_served_how_substituted": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -37407,6 +38690,8 @@
             "question-container-10",
             "question-container-14",
             "question-container-15",
+            "question-container-130",
+            "question-container-131",
             "question-container-16",
             "question-container-18",
             "question-container-25",
@@ -37418,9 +38703,9 @@
             "question-container-67"
           ],
           "markers": true,
-          "logic": "25442:1ckji72"
+          "logic": "29146:1u8ks3y"
         },
-        "bakedAt": "2026-12-15T12:51:45.812Z"
+        "bakedAt": "2026-12-15T16:05:01.581Z"
       },
       "section": {
         "maximum": {
@@ -37465,6 +38750,9 @@
             "cvd_df_1_name": "cvd_df_1_name",
             "cvd_df_1_status": "Yes, they were served and did not respond in time",
             "cvd_df_1_status_dropdown": "Yes, they were served and did not respond in time",
+            "cvd_df_1_served_how": "Left with another adult, and a copy mailed to them",
+            "cvd_df_1_served_how_dropdown": "Left with another adult, and a copy mailed to them",
+            "cvd_df_1_served_date": "2024-06-15",
             "cvd_df_1_addr_known": "Yes",
             "cvd_df_1_addr_known_dropdown": "Yes",
             "cvd_df_1_street": "cvd_df_1_street",
@@ -37485,6 +38773,9 @@
             "cvd_df_2_name": "cvd_df_2_name",
             "cvd_df_2_status": "Yes, they were served and did not respond in time",
             "cvd_df_2_status_dropdown": "Yes, they were served and did not respond in time",
+            "cvd_df_2_served_how": "Left with another adult, and a copy mailed to them",
+            "cvd_df_2_served_how_dropdown": "Left with another adult, and a copy mailed to them",
+            "cvd_df_2_served_date": "2024-06-15",
             "cvd_df_2_addr_known": "Yes",
             "cvd_df_2_addr_known_dropdown": "Yes",
             "cvd_df_2_street": "cvd_df_2_street",
@@ -37512,6 +38803,9 @@
             "cvd_df_3_name": "cvd_df_3_name",
             "cvd_df_3_status": "Yes, they were served and did not respond in time",
             "cvd_df_3_status_dropdown": "Yes, they were served and did not respond in time",
+            "cvd_df_3_served_how": "Left with another adult, and a copy mailed to them",
+            "cvd_df_3_served_how_dropdown": "Left with another adult, and a copy mailed to them",
+            "cvd_df_3_served_date": "2024-06-15",
             "cvd_df_3_addr_known": "Yes",
             "cvd_df_3_addr_known_dropdown": "Yes",
             "cvd_df_3_street": "cvd_df_3_street",
@@ -37539,6 +38833,9 @@
             "cvd_df_4_name": "cvd_df_4_name",
             "cvd_df_4_status": "Yes, they were served and did not respond in time",
             "cvd_df_4_status_dropdown": "Yes, they were served and did not respond in time",
+            "cvd_df_4_served_how": "Left with another adult, and a copy mailed to them",
+            "cvd_df_4_served_how_dropdown": "Left with another adult, and a copy mailed to them",
+            "cvd_df_4_served_date": "2024-06-15",
             "cvd_df_4_addr_known": "Yes",
             "cvd_df_4_addr_known_dropdown": "Yes",
             "cvd_df_4_street": "cvd_df_4_street",
@@ -37892,6 +39189,18 @@
             "cvd_today_ymd": "20261215",
             "cvd_today_yy": "2026",
             "cvd_today_day": "740271",
+            "cvd_df_1_served_ymd": "20240615",
+            "cvd_df_1_served_yy": "2024",
+            "cvd_df_1_served_day": "739358",
+            "cvd_df_2_served_ymd": "20240615",
+            "cvd_df_2_served_yy": "2024",
+            "cvd_df_2_served_day": "739358",
+            "cvd_df_3_served_ymd": "20240615",
+            "cvd_df_3_served_yy": "2024",
+            "cvd_df_3_served_day": "739358",
+            "cvd_df_4_served_ymd": "20240615",
+            "cvd_df_4_served_yy": "2024",
+            "cvd_df_4_served_day": "739358",
             "cvd_jud_5a_more": true,
             "user_county": "Los Angeles County",
             "cvd_debt_buyer_no": true,
@@ -37942,6 +39251,10 @@
             "cvd_separate_q_yes": true,
             "cvd_entity_lawyer": true,
             "cvd_case_kind_money": true,
+            "cvd_df_1_served_how_substituted": true,
+            "cvd_df_2_served_how_substituted": true,
+            "cvd_df_3_served_how_substituted": true,
+            "cvd_df_4_served_how_substituted": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -37969,6 +39282,8 @@
             "question-container-13",
             "question-container-14",
             "question-container-15",
+            "question-container-130",
+            "question-container-131",
             "question-container-16",
             "question-container-17",
             "question-container-18",
@@ -37977,6 +39292,8 @@
             "question-container-25",
             "question-container-26",
             "question-container-27",
+            "question-container-132",
+            "question-container-133",
             "question-container-28",
             "question-container-29",
             "question-container-30",
@@ -37987,6 +39304,8 @@
             "question-container-37",
             "question-container-38",
             "question-container-39",
+            "question-container-134",
+            "question-container-135",
             "question-container-40",
             "question-container-41",
             "question-container-42",
@@ -37997,6 +39316,8 @@
             "question-container-49",
             "question-container-50",
             "question-container-51",
+            "question-container-136",
+            "question-container-137",
             "question-container-52",
             "question-container-53",
             "question-container-54",
@@ -38053,7 +39374,7 @@
             "question-container-107"
           ],
           "markers": true,
-          "logic": "25441:1wte73n"
+          "logic": "29145:1tbsn7n"
         },
         "minimum": {
           "values": {
@@ -38090,6 +39411,9 @@
             "cvd_df_1_name": "cvd_df_1_name",
             "cvd_df_1_status": "Yes, they were served and did not respond in time",
             "cvd_df_1_status_dropdown": "Yes, they were served and did not respond in time",
+            "cvd_df_1_served_how": "Left with another adult, and a copy mailed to them",
+            "cvd_df_1_served_how_dropdown": "Left with another adult, and a copy mailed to them",
+            "cvd_df_1_served_date": "2024-06-15",
             "cvd_df_1_addr_known": "No",
             "cvd_df_1_addr_known_dropdown": "No",
             "cvd_df_1_kind": "Something else, for example a trust",
@@ -38165,6 +39489,9 @@
             "cvd_today_ymd": "20261215",
             "cvd_today_yy": "2026",
             "cvd_today_day": "740271",
+            "cvd_df_1_served_ymd": "20240615",
+            "cvd_df_1_served_yy": "2024",
+            "cvd_df_1_served_day": "739358",
             "user_county": "Los Angeles County",
             "cvd_debt_buyer_no": true,
             "cvd_has_lawyer_no": true,
@@ -38180,6 +39507,7 @@
             "cvd_judgment_no": true,
             "cvd_entity_no": true,
             "cvd_case_kind_money": true,
+            "cvd_df_1_served_how_substituted": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -38203,6 +39531,8 @@
             "question-container-10",
             "question-container-14",
             "question-container-15",
+            "question-container-130",
+            "question-container-131",
             "question-container-16",
             "question-container-18",
             "question-container-25",
@@ -38214,11 +39544,11 @@
             "question-container-67"
           ],
           "markers": true,
-          "logic": "25441:1wte73n"
+          "logic": "29145:1tbsn7n"
         },
-        "bakedAt": "2026-12-15T12:52:00.257Z"
+        "bakedAt": "2026-12-15T16:05:15.915Z"
       }
     },
-    "bakedAt": "2026-12-15T12:52:00.257Z"
+    "bakedAt": "2026-12-15T16:05:15.916Z"
   }
 }

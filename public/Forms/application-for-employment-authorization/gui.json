@@ -5,12 +5,133 @@
       "sectionName": "Your Application and Name",
       "questions": [
         {
-          "questionId": 1,
-          "text": "What are you applying for?",
+          "questionId": 95,
+          "text": "Are you a U.S. citizen or a permanent resident (a Green Card holder)?",
           "type": "dropdown",
           "logic": {
             "enabled": false,
             "conditions": []
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "No, I am neither",
+                "type": "checkbox",
+                "nodeId": "i765_who_neither",
+                "textboxText": ""
+              },
+              {
+                "trigger": "I am a U.S. citizen",
+                "type": "checkbox",
+                "nodeId": "i765_who_citizen",
+                "textboxText": ""
+              },
+              {
+                "trigger": "I am a permanent resident (I have a Green Card)",
+                "type": "checkbox",
+                "nodeId": "i765_who_lpr",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "95",
+                "prevAnswer": "I am a U.S. citizen",
+                "message": "U.S. citizens don't need a work permit, and Form I-765 isn't for them. It is only for people who are not U.S. citizens (I-765 instructions, page 1; 8 C.F.R. 274a.12). As a citizen, you may work in the U.S. now. To show an employer, use your U.S. passport, or your birth certificate or naturalization certificate with a photo ID (the list of papers on Form I-9). Not sure whether you are a citizen? A nonprofit with DOJ-accredited representatives or an immigration lawyer can help, often for free."
+              },
+              {
+                "prevQuestion": "95",
+                "prevAnswer": "I am a permanent resident (I have a Green Card)",
+                "message": "Permanent residents don't use Form I-765 (I-765 instructions, page 1). Your Green Card already shows that you may work in the U.S. Its end date only means the card must be renewed, not that you may no longer work (8 C.F.R. 274a.12(a)(1)). If your Green Card was lost, stolen or damaged, or it ends soon, ask USCIS for a new one with Form I-90. FormStar's \"Replace or renew your Green Card\" interview fills it in. If you have a 2-year conditional Green Card, you ask USCIS to remove the conditions instead (uscis.gov/green-card)."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Form I-765 is for people who are neither. A permanent resident has a Green Card, including a 2-year conditional one."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "No, I am neither",
+            "I am a U.S. citizen",
+            "I am a permanent resident (I have a Green Card)"
+          ],
+          "labels": [],
+          "nameId": "i765_who",
+          "placeholder": ""
+        },
+        {
+          "questionId": 1,
+          "text": "What are you applying for?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "95",
+                "prevAnswer": "No, I am neither"
+              }
+            ]
           },
           "jump": {
             "enabled": false,
@@ -4018,6 +4139,12 @@
                 "type": "checkbox",
                 "nodeId": "i765_cat_c37",
                 "textboxText": ""
+              },
+              {
+                "trigger": "My category is not on this list, or I'm not sure which one is mine",
+                "type": "checkbox",
+                "nodeId": "i765_cat_unknown",
+                "textboxText": ""
               }
             ]
           },
@@ -4027,9 +4154,15 @@
             "pdfs": []
           },
           "alertLogic": {
-            "enabled": false,
+            "enabled": true,
             "message": "",
-            "conditions": []
+            "conditions": [
+              {
+                "prevQuestion": "34",
+                "prevAnswer": "My category is not on this list, or I'm not sure which one is mine",
+                "message": "USCIS gives a work permit only to people in one of the categories on this list, the list in the I-765 instructions (8 C.F.R. 274a.12). The application must name one of them, or USCIS can't approve it (I-765 instructions, Item 27). Your category is often printed on your last work permit card, or on your USCIS or immigration court papers. If you're not sure which one fits, or whether you can get a work permit at all, talk to a nonprofit with DOJ-accredited representatives or an immigration lawyer before you file. Many help for free (justice.gov/eoir/list-pro-bono-legal-service-providers)."
+              }
+            ]
           },
           "checklistLogic": {
             "enabled": false,
@@ -4130,7 +4263,8 @@
             "(a)(19) U-1 Nonimmigrant",
             "(a)(20) U-2, U-3, U-4, or U-5",
             "(c)(31) VAWA Self-Petitioners",
-            "(c)(37) Applicant for Commonwealth of the Northern Mariana Islands (CNMI) Long-Term Resident Status"
+            "(c)(37) Applicant for Commonwealth of the Northern Mariana Islands (CNMI) Long-Term Resident Status",
+            "My category is not on this list, or I'm not sure which one is mine"
           ],
           "labels": [],
           "nameId": "i765_category",
@@ -4187,9 +4321,15 @@
             "pdfs": []
           },
           "alertLogic": {
-            "enabled": false,
+            "enabled": true,
             "message": "",
-            "conditions": []
+            "conditions": [
+              {
+                "prevQuestion": "94",
+                "prevAnswer": "No, not yet",
+                "message": "It's too early to send this. An asylum applicant can ask for a work permit only once the asylum application has been pending 150 days (8 C.F.R. 208.7(a)(1); I-765 instructions, page 22). Days you caused or asked for don't count, like a missed appointment or a request to move your interview. USCIS may reject an I-765 that comes early. Come back once 150 days have passed. If the asylum office sends you a Recommended Approval notice, you can apply right away. A nonprofit with DOJ-accredited representatives or an immigration lawyer can help you count the days, often for free."
+              }
+            ]
           },
           "checklistLogic": {
             "enabled": false,
@@ -9043,7 +9183,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "Part 6 is for \"any additional information within this application\" that needs extra space. Other names and countries the form has no room for, and a stateless explanation, are already listed there for you. You can add up to two more answers here."
+            "text": "Part 6 is for \"any additional information within this application\" that needs extra space. Other names and countries the form has no room for, and a stateless explanation, are already listed there for you. You can add up to two more answers here. F-1 students asking for OPT, (c)(3)(A) or (c)(3)(B): the instructions ask you to list every SEVIS number you used before, and any CPT or OPT you had before with its degree level. For that answer, use page 3, Part 2, Item 26."
           },
           "infoBox": {
             "enabled": false,
@@ -10368,7 +10508,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 15,
-  "questionCounter": 95,
+  "questionCounter": 96,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Application for Employment Authorization",
@@ -10387,7 +10527,100 @@
       "join": " "
     }
   ],
-  "alertRules": [],
+  "alertRules": [
+    {
+      "id": "alertRule0",
+      "alertNodeId": "556",
+      "mode": "all",
+      "message": "An asylum applicant's work permit has an extra fee set by a 2025 law (Public Law 119-21, called H.R. 1), for a first card and for a renewal. You owe it even when there is no filing fee or you ask for a fee waiver, and USCIS can't waive it (USCIS fee schedule, Form G-1055). USCIS rejects an application sent without it. Choose to pay by card or from a U.S. bank account, and pay this fee that way. The amount changes each year, so check it at uscis.gov/g-1055.",
+      "conditions": [
+        {
+          "questionId": "1",
+          "op": "isNot",
+          "value": "Replacement of a lost, stolen, or damaged employment authorization document, or correction of my employment authorization document NOT DUE to USCIS error"
+        },
+        {
+          "questionId": "34",
+          "op": "is",
+          "value": "(c)(8) Pending Asylum and Withholding of Removal Applicants and Applicants for Pending Asylum under the ABC Settlement Agreement; Asylum and Withholding of Deportation Applicants (with a pending Form I-589) who filed BEFORE January 4, 1995; Asylum application under the ABC Settlement Agreement"
+        },
+        {
+          "questionId": "85",
+          "op": "is",
+          "value": "I have no fee to pay"
+        }
+      ]
+    },
+    {
+      "id": "alertRule1",
+      "alertNodeId": "560",
+      "mode": "all",
+      "message": "A work permit for someone paroled as a refugee has no filing fee, but it has an extra fee set by a 2025 law (Public Law 119-21, called H.R. 1), for a first card and for a renewal. You owe it even with a fee waiver, and USCIS can't waive it (USCIS fee schedule, Form G-1055). USCIS rejects an application sent without it. Choose to pay by card or from a U.S. bank account, and pay this fee that way. The amount changes each year, so check it at uscis.gov/g-1055.",
+      "conditions": [
+        {
+          "questionId": "1",
+          "op": "isNot",
+          "value": "Replacement of a lost, stolen, or damaged employment authorization document, or correction of my employment authorization document NOT DUE to USCIS error"
+        },
+        {
+          "questionId": "34",
+          "op": "is",
+          "value": "(a)(4) Paroled as a Refugee"
+        },
+        {
+          "questionId": "85",
+          "op": "is",
+          "value": "I have no fee to pay"
+        }
+      ]
+    },
+    {
+      "id": "alertRule2",
+      "alertNodeId": "564",
+      "mode": "all",
+      "message": "A TPS work permit has an extra fee set by a 2025 law (Public Law 119-21, called H.R. 1), for a first card and for a renewal. You owe it even if USCIS waives your filing fee, and USCIS can't waive it (USCIS fee schedule, Form G-1055). USCIS rejects an application sent without it. Choose to pay by card or from a U.S. bank account, and pay this fee that way. The amount changes each year, so check it at uscis.gov/g-1055.",
+      "conditions": [
+        {
+          "questionId": "1",
+          "op": "isNot",
+          "value": "Replacement of a lost, stolen, or damaged employment authorization document, or correction of my employment authorization document NOT DUE to USCIS error"
+        },
+        {
+          "questionId": "34",
+          "op": "is",
+          "value": "(a)(12) Temporary Protected Status (TPS): Category (a)(12) EAD"
+        },
+        {
+          "questionId": "85",
+          "op": "is",
+          "value": "I have no fee to pay"
+        }
+      ]
+    },
+    {
+      "id": "alertRule3",
+      "alertNodeId": "568",
+      "mode": "all",
+      "message": "A TPS work permit has an extra fee set by a 2025 law (Public Law 119-21, called H.R. 1), for a first card and for a renewal. You owe it even if USCIS waives your filing fee, and USCIS can't waive it (USCIS fee schedule, Form G-1055). USCIS rejects an application sent without it. Choose to pay by card or from a U.S. bank account, and pay this fee that way. The amount changes each year, so check it at uscis.gov/g-1055.",
+      "conditions": [
+        {
+          "questionId": "1",
+          "op": "isNot",
+          "value": "Replacement of a lost, stolen, or damaged employment authorization document, or correction of my employment authorization document NOT DUE to USCIS error"
+        },
+        {
+          "questionId": "34",
+          "op": "is",
+          "value": "(c)(19) Temporary Protected Status (TPS): Category (c)(19) EAD"
+        },
+        {
+          "questionId": "85",
+          "op": "is",
+          "value": "I have no fee to pay"
+        }
+      ]
+    }
+  ],
   "linkedCheckboxes": [],
   "inverseCheckboxes": [],
   "fieldCapacity": {
@@ -11709,6 +11942,8 @@
       "question": {
         "maximum": {
           "values": {
+            "i765_who": "No, I am neither",
+            "i765_who_dropdown": "No, I am neither",
             "i765_reason": "Renewal of my permission to accept employment",
             "i765_reason_dropdown": "Renewal of my permission to accept employment",
             "i765_family_name": "i765_family_name Maria Elenax[end]",
@@ -11969,6 +12204,7 @@
             "i765g1450_own_yes": true,
             "i765g1450_bill_same_yes": true,
             "i765g1450_type_discover": true,
+            "i765_who_neither": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -11979,6 +12215,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-95",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -12053,10 +12290,12 @@
             "question-container-90"
           ],
           "markers": true,
-          "logic": "26650:eginpy"
+          "logic": "26955:18u6xg7"
         },
         "minimum": {
           "values": {
+            "i765_who": "No, I am neither",
+            "i765_who_dropdown": "No, I am neither",
             "i765_reason": "Replacement of a lost, stolen, or damaged employment authorization document, or correction of my employment authorization document NOT DUE to USCIS error",
             "i765_reason_dropdown": "Replacement of a lost, stolen, or damaged employment authorization document, or correction of my employment authorization document NOT DUE to USCIS error",
             "i765_family_name": "i765_family_name",
@@ -12194,6 +12433,7 @@
             "i765_print_notice_read": true,
             "i765_sign_notice_read": true,
             "i765_pay_method_none": true,
+            "i765_who_neither": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -12204,6 +12444,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-95",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -12250,13 +12491,15 @@
             "question-container-90"
           ],
           "markers": true,
-          "logic": "26650:eginpy"
+          "logic": "26955:18u6xg7"
         },
-        "bakedAt": "2026-12-15T11:50:53.229Z"
+        "bakedAt": "2026-12-15T13:46:14.243Z"
       },
       "section": {
         "maximum": {
           "values": {
+            "i765_who": "No, I am neither",
+            "i765_who_dropdown": "No, I am neither",
             "i765_reason": "Renewal of my permission to accept employment",
             "i765_reason_dropdown": "Renewal of my permission to accept employment",
             "i765_family_name": "i765_family_name Maria Elenax[end]",
@@ -12517,6 +12760,7 @@
             "i765g1450_own_yes": true,
             "i765g1450_bill_same_yes": true,
             "i765g1450_type_discover": true,
+            "i765_who_neither": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -12527,6 +12771,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-95",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -12602,10 +12847,12 @@
             "question-container-91"
           ],
           "markers": true,
-          "logic": "26642:l681jy"
+          "logic": "26953:ijt35t"
         },
         "minimum": {
           "values": {
+            "i765_who": "No, I am neither",
+            "i765_who_dropdown": "No, I am neither",
             "i765_reason": "Replacement of a lost, stolen, or damaged employment authorization document, or correction of my employment authorization document NOT DUE to USCIS error",
             "i765_reason_dropdown": "Replacement of a lost, stolen, or damaged employment authorization document, or correction of my employment authorization document NOT DUE to USCIS error",
             "i765_family_name": "i765_family_name",
@@ -12743,6 +12990,7 @@
             "i765_print_notice_read": true,
             "i765_sign_notice_read": true,
             "i765_pay_method_none": true,
+            "i765_who_neither": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -12753,6 +13001,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-95",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -12801,11 +13050,11 @@
             "question-container-91"
           ],
           "markers": true,
-          "logic": "26642:l681jy"
+          "logic": "26953:ijt35t"
         },
-        "bakedAt": "2026-12-15T11:51:11.142Z"
+        "bakedAt": "2026-12-15T13:46:32.107Z"
       }
     },
-    "bakedAt": "2026-12-15T11:51:11.142Z"
+    "bakedAt": "2026-12-15T13:46:32.107Z"
   }
 }

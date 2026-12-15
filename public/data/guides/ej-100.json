@@ -21,15 +21,18 @@
     ],
     "fit": {
       "yes": [
-        "You are owed money under a judgment, or the judgment was assigned to you",
+        "You are owed money under a judgment, the judgment was assigned to you, or you're the creditor's lawyer",
         "You were paid in full, paid part of it, or got every installment due so far",
         "You recorded an Abstract of Judgment, so there's a lien to release",
-        "Or the case is not a small claims case"
+        "Or it isn't a small claims judgment paid in full with nothing recorded"
       ],
       "no": [
         {
           "text": "It's a small claims judgment, paid in full, and you never recorded an abstract. The simpler SC-290 form works.",
           "card": "sc-290"
+        },
+        {
+          "text": "You're the one who owed the money. The creditor files this, not you. Ask them in writing to file it."
         }
       ]
     },
@@ -184,12 +187,12 @@
         "url": "https://selfhelp.courts.ca.gov/what-do-when-you-get-paid"
       },
       {
-        "name": "Form EJ-100, Acknowledgment of Satisfaction of Judgment",
-        "url": "https://www.courts.ca.gov/documents/ej100.pdf"
+        "name": "Tell court when you're paid (civil cases)",
+        "url": "https://selfhelp.courts.ca.gov/civil-lawsuit/judgment/satisfaction"
       },
       {
-        "name": "If you can't pay your small claims judgment",
-        "url": "https://selfhelp.courts.ca.gov/if-you-cant-pay-your-small-claims-judgment"
+        "name": "Form EJ-100, Acknowledgment of Satisfaction of Judgment",
+        "url": "https://www.courts.ca.gov/documents/ej100.pdf"
       },
       {
         "name": "Statewide Civil Fee Schedule (effective January 1, 2026)",
@@ -200,10 +203,36 @@
   "checklists": {
     "acknowledgment-of-satisfaction-of-judgment-full-or-partial": [
       {
-        "text": "Read the form. The names must match exactly the names on any abstract you recorded."
+        "text": "Read the form. The names of the creditor and the debtor must match the names on the recorded abstract exactly.",
+        "if": {
+          "answer": {
+            "satisfied_recorded": "Yes"
+          }
+        }
       },
       {
-        "text": "Don't sign it yet. Take it to a notary and sign it there. The date by your signature is left blank. Write it in then. The notary attaches an acknowledgment page for each signature. If the creditor is a business, the person who signs for it prints their own name and job title next to the signature."
+        "text": "Read the form. Check every name, date and amount against the judgment.",
+        "if": {
+          "answerNot": {
+            "satisfied_recorded": "Yes"
+          }
+        }
+      },
+      {
+        "text": "Don't sign it yet. Take it to a notary and sign it there. The date by your signature is left blank. Write it in then. The notary attaches an acknowledgment page for each signature. If the creditor is a business, the person who signs for it prints their own name and job title next to the signature.",
+        "if": {
+          "answerNot": {
+            "satisfied_role": "A lawyer*"
+          }
+        }
+      },
+      {
+        "text": "Don't sign it yet. Sign it in front of a notary as the creditor's lawyer, and write the date by your signature then. The notary attaches an acknowledgment page for your signature.",
+        "if": {
+          "answer": {
+            "satisfied_role": "A lawyer*"
+          }
+        }
       },
       {
         "text": "Keep the extra-space page (MC-025) right behind the form.",
@@ -214,25 +243,104 @@
         }
       },
       {
-        "text": "Make 2 copies, plus 1 more for each county where you recorded an abstract."
+        "text": "Make 2 copies, plus 1 more for each county where it was recorded.",
+        "if": {
+          "answer": {
+            "satisfied_kind": "Full satisfaction*",
+            "satisfied_recorded": "Yes"
+          }
+        }
       },
       {
-        "text": "File the original and the copies with the court clerk. In a small claims case, do this within 14 days of being paid in full."
+        "text": "Make 2 copies.",
+        "if": {
+          "answerNot": {
+            "satisfied_recorded": "Yes"
+          }
+        }
       },
       {
-        "text": "Have someone 18 or older who is not in the case mail or hand a copy to the person who owed. You can't do it yourself."
+        "text": "Make 2 copies. A partial payment doesn't release the lien on the debtor's real estate. Once the judgment is paid in full, an acknowledgment of full satisfaction is recorded in each county to release it.",
+        "if": {
+          "answer": {
+            "satisfied_recorded": "Yes"
+          },
+          "answerNot": {
+            "satisfied_kind": "Full satisfaction*"
+          }
+        }
+      },
+      {
+        "text": "File the original and the copies with the small claims clerk within 14 days of being paid in full. The clerk stamps them and gives you back the copies.",
+        "if": {
+          "answer": {
+            "satisfied_judgment_kind": "A small claims*",
+            "satisfied_kind": "Full satisfaction*"
+          }
+        }
+      },
+      {
+        "text": "File the original and the copies with the court clerk as soon as you can. The law says to file it once you're paid in full. If the debtor asks you in writing, you have 15 days.",
+        "if": {
+          "answer": {
+            "satisfied_judgment_kind": "A judgment in a civil case*",
+            "satisfied_kind": "Full satisfaction*"
+          }
+        }
+      },
+      {
+        "text": "File the original and the copies with the court clerk. The clerk stamps them and gives you back the copies.",
+        "if": {
+          "answerNot": {
+            "satisfied_kind": "Full satisfaction*"
+          }
+        }
+      },
+      {
+        "text": "Have someone 18 or older who is not in the case mail or hand a copy to the person who owed. You can't do it yourself.",
+        "if": {
+          "answerNot": {
+            "satisfied_role": "A lawyer*"
+          }
+        }
+      },
+      {
+        "text": "Have someone 18 or older who isn't a party to the case, such as someone in your office, mail or hand a copy to each judgment debtor.",
+        "if": {
+          "answer": {
+            "satisfied_role": "A lawyer*"
+          }
+        }
       },
       {
         "text": "The server fills out a proof of service: POS-020 if it was handed over, or POS-030 if it was mailed. Blank copies of both are in your packet. File it with the court."
       },
       {
-        "text": "If you were paid in full, ask the clerk for a certified copy for each county where you recorded an abstract. Each certified copy costs $40."
+        "text": "Ask the clerk for a certified copy for each county where it was recorded. Each certified copy costs $40.",
+        "if": {
+          "answer": {
+            "satisfied_kind": "Full satisfaction*",
+            "satisfied_recorded": "Yes"
+          }
+        }
       },
       {
-        "text": "Record a certified copy at each of those county recorder's offices. This releases the lien. The recorder charges a fee."
+        "text": "Record a certified copy at each of those county recorder's offices. This releases the lien on the debtor's real estate there. The recorder charges a fee.",
+        "if": {
+          "answer": {
+            "satisfied_kind": "Full satisfaction*",
+            "satisfied_recorded": "Yes"
+          }
+        }
       },
       {
-        "text": "If you filed a judgment lien with the California Secretary of State, file it there too to end that lien."
+        "text": "File it with the California Secretary of State too, to end the judgment lien on the debtor's personal property (file number {{satisfied_sos_file_number}}).",
+        "if": {
+          "answer": {
+            "satisfied_kind": "Full satisfaction*",
+            "satisfied_sos_lien": "Yes"
+          }
+        }
       },
       {
         "text": "Keep copies of everything you filed and recorded."

@@ -1651,6 +1651,12 @@
                 "type": "checkbox",
                 "nodeId": "de305_domicile_outside",
                 "textboxText": ""
+              },
+              {
+                "trigger": "They lived in another California county",
+                "type": "checkbox",
+                "nodeId": "de305_domicile_other_county",
+                "textboxText": ""
               }
             ]
           },
@@ -1660,9 +1666,15 @@
             "pdfs": []
           },
           "alertLogic": {
-            "enabled": false,
+            "enabled": true,
             "message": "",
-            "conditions": []
+            "conditions": [
+              {
+                "prevQuestion": "9",
+                "prevAnswer": "They lived in another California county",
+                "message": "File this affidavit in the superior court of the county where the person lived when they died, even when the property is in another county (Probate Code section 13200; DE-305 item 3). Change your answer to the first question, the court's county, to the county where they lived. After the court files it, you record it with the county recorder where the property is."
+              }
+            ]
           },
           "checklistLogic": {
             "enabled": false,
@@ -1712,7 +1724,8 @@
           },
           "options": [
             "They lived in this county",
-            "They lived outside California and owned real property in this county"
+            "They lived outside California and owned real property in this county",
+            "They lived in another California county"
           ],
           "labels": [],
           "nameId": "de305_domicile",
@@ -1725,8 +1738,8 @@
       "sectionName": "The property",
       "questions": [
         {
-          "questionId": 10,
-          "text": "Which value limit in item 4 matches the date the decedent died?",
+          "questionId": 46,
+          "text": "Is the property you are claiming in California?",
           "type": "dropdown",
           "logic": {
             "enabled": true,
@@ -1738,6 +1751,115 @@
               {
                 "prevQuestion": "9",
                 "prevAnswer": "They lived outside California and owned real property in this county"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "Yes, it is in California",
+                "type": "checkbox",
+                "nodeId": "de305_property_in_ca_yes",
+                "textboxText": ""
+              },
+              {
+                "trigger": "No, it is in another state or country",
+                "type": "checkbox",
+                "nodeId": "de305_property_in_ca_no",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "46",
+                "prevAnswer": "No, it is in another state or country",
+                "message": "This affidavit can pass only real property in California, meaning land or buildings there (Probate Code section 13200; DE-305 items 4 and 7). Property in another state or country passes under that place's own laws. Ask a court self-help center or a lawyer there what to do. If the person also owned land or buildings in California, change your answer and use this affidavit for that property."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "This affidavit is only for real property, meaning land or buildings, that is in California."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "Yes, it is in California",
+            "No, it is in another state or country"
+          ],
+          "labels": [],
+          "nameId": "de305_property_in_ca",
+          "placeholder": ""
+        },
+        {
+          "questionId": 10,
+          "text": "Which value limit in item 4 matches the date the decedent died?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "46",
+                "prevAnswer": "Yes, it is in California"
               }
             ]
           },
@@ -1903,7 +2025,7 @@
               {
                 "prevQuestion": "45",
                 "prevAnswer": "No, it was worth more",
-                "message": "This affidavit can be used only when all of the decedent's real property in California, at its full value on the date of death, was within the limit (DE-305 item 4: $69,625 for deaths on or after April 1, 2025). If it was their main home and worth $750,000 or less (deaths on or after April 1, 2025), FormStar's \"Petition to Determine Succession to Primary Residence\" may fit. Otherwise the property passes through probate (\"Open a probate estate\")."
+                "message": "This affidavit can be used only when all of the person's real property in California was worth no more than the limit on the date of death (Probate Code section 13200; DE-305 item 4). Count each property at its full value, before any loan is subtracted. The limit is $69,625 for deaths on or after April 1, 2025, $61,500 for deaths from April 1, 2022 through March 31, 2025, and $55,425 before then (form DE-300). If it was their main home in California, worth $750,000 or less, and they died on or after April 1, 2025, FormStar's \"Petition to Determine Succession to Primary Residence\" may fit (Probate Code section 13151). Otherwise the property usually passes through probate, a court case for the estate. FormStar's \"Open a probate estate\" starts one."
               }
             ]
           },
@@ -1976,10 +2098,6 @@
               {
                 "prevQuestion": "45",
                 "prevAnswer": "I'm not sure yet: it hasn't been appraised"
-              },
-              {
-                "prevQuestion": "45",
-                "prevAnswer": "No, it was worth more"
               }
             ]
           },
@@ -2541,7 +2659,7 @@
               {
                 "prevQuestion": "16",
                 "prevAnswer": "A probate case was started, and the personal representative has not agreed in writing",
-                "message": "This affidavit can't be used while a probate case for the estate is open in California, unless the personal representative agrees in writing to it (DE-305 item 8). Ask the personal representative for a written consent and a copy of their letters, or the property passes in the probate case."
+                "message": "This affidavit can't be used when a probate case for the estate is open in California, or has been, unless the personal representative agrees in writing to its use (Probate Code section 13200; DE-305 item 8). The personal representative is the executor or administrator the court appointed. Ask them to sign a written consent, and keep a copy of their letters, the court paper that appointed them. Then come back and choose the answer that they agreed in writing. If they don't agree, the property passes in the probate case."
               }
             ]
           },
@@ -4278,7 +4396,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 9,
-  "questionCounter": 46,
+  "questionCounter": 47,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Affidavit re Real Property of Small Value",
@@ -4858,6 +4976,21 @@
           []
         ]
       }
+    },
+    {
+      "nameId": "de305_too_soon_check",
+      "_why": "Scenario rollout, December 15, 2026: DE-305 item 2 swears at least six months have passed since the death, and the affidavit can be used no sooner (Probate Code section 13200). Whole months from the date of death to today, from the two dates (current_date is MM-DD-YYYY, the date box YYYY-MM-DD; a day of the month not reached yet leaves that month unfinished): fewer than 6, or a date still to come, holds Next on the date of death's page with why and what to do. fillDate dates a filled path 7 months back, so the fill buttons and recorded paths pass it on any day.",
+      "formula": {
+        "expr": "(digits(current_date, 5, 4) - digits(de305_death_date, 1, 4)) * 12 + digits(current_date, 1, 2) - digits(de305_death_date, 5, 2) - (digits(current_date, 3, 2) < digits(de305_death_date, 7, 2)) < 6",
+        "when": "de305_death_date"
+      },
+      "holdWhere": [
+        "de305_death_date"
+      ],
+      "fillDate": {
+        "months": -7
+      },
+      "holdNext": "At least 6 months must pass after the death before this affidavit can be used (Probate Code section 13200; DE-305 item 2). From the date of death you gave, 6 months have not passed yet. Come back once they have, and make your papers then. If it was the person's main home in California, FormStar's \"Petition to Determine Succession to Primary Residence\" can be filed sooner, 40 days after the death (Probate Code section 13151). If the date is wrong, fix it to go on."
     },
     {
       "nameId": "de160_decedent",
@@ -6560,7 +6693,6 @@
             "de305_has_case_number_dropdown": "Yes",
             "case_number": "case_number Maria Elena Rodriguez[end]",
             "de305_decedent_name": "de305_decedent_name Maria Elena Rodriguez-Vasque[end]",
-            "de305_death_date": "2024-06-15",
             "de305_death_city": "de305_death_city Maria E[end]",
             "de305_death_state": "Wyoming",
             "de305_death_state_wyoming": true,
@@ -6568,6 +6700,8 @@
             "de305_death_state_short": "WY",
             "de305_domicile": "They lived outside California and owned real property in this county",
             "de305_domicile_dropdown": "They lived outside California and owned real property in this county",
+            "de305_property_in_ca": "Yes, it is in California",
+            "de305_property_in_ca_dropdown": "Yes, it is in California",
             "de305_value_limit": "$69,625 (decedent died on or after April 1, 2025)",
             "de305_value_limit_dropdown": "$69,625 (decedent died on or after April 1, 2025)",
             "de305_value_ok": "Yes, it was within the limit",
@@ -6845,6 +6979,7 @@
             "de160_statement_portion": true,
             "de160_tax_filed_yes": true,
             "de305_value_ok_yes": true,
+            "de305_property_in_ca_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -6864,6 +6999,7 @@
             "question-container-7",
             "question-container-8",
             "question-container-9",
+            "question-container-46",
             "question-container-10",
             "question-container-45",
             "question-container-11",
@@ -6889,7 +7025,7 @@
             "question-container-41"
           ],
           "markers": true,
-          "logic": "14516:1k6s874"
+          "logic": "14736:hqzyg3"
         },
         "minimum": {
           "values": {
@@ -6908,7 +7044,6 @@
             "de305_has_case_number": "No",
             "de305_has_case_number_dropdown": "No",
             "de305_decedent_name": "de305_decedent_name",
-            "de305_death_date": "2024-06-15",
             "de305_death_city": "de305_death_city",
             "de305_death_state": "Illinois",
             "de305_death_state_illinois": true,
@@ -6916,6 +7051,8 @@
             "de305_death_state_short": "IL",
             "de305_domicile": "They lived outside California and owned real property in this county",
             "de305_domicile_dropdown": "They lived outside California and owned real property in this county",
+            "de305_property_in_ca": "Yes, it is in California",
+            "de305_property_in_ca_dropdown": "Yes, it is in California",
             "de305_value_limit": "$69,625 (decedent died on or after April 1, 2025)",
             "de305_value_limit_dropdown": "$69,625 (decedent died on or after April 1, 2025)",
             "de305_value_ok": "I'm not sure yet: it hasn't been appraised",
@@ -7010,6 +7147,7 @@
             "de160_statement_all": true,
             "de160_tax_filed_no": true,
             "de305_value_ok_unsure": true,
+            "de305_property_in_ca_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -7028,6 +7166,7 @@
             "question-container-7",
             "question-container-8",
             "question-container-9",
+            "question-container-46",
             "question-container-10",
             "question-container-45",
             "question-container-11",
@@ -7048,9 +7187,9 @@
             "question-container-41"
           ],
           "markers": true,
-          "logic": "14516:1k6s874"
+          "logic": "14736:hqzyg3"
         },
-        "bakedAt": "2026-12-09T20:38:06.860Z"
+        "bakedAt": "2026-12-15T14:42:37.859Z"
       },
       "section": {
         "maximum": {
@@ -7071,7 +7210,6 @@
             "de305_has_case_number_dropdown": "Yes",
             "case_number": "case_number Maria Elena Rodriguez[end]",
             "de305_decedent_name": "de305_decedent_name Maria Elena Rodriguez-Vasque[end]",
-            "de305_death_date": "2024-06-15",
             "de305_death_city": "de305_death_city Maria E[end]",
             "de305_death_state": "Wyoming",
             "de305_death_state_wyoming": true,
@@ -7079,6 +7217,8 @@
             "de305_death_state_short": "WY",
             "de305_domicile": "They lived outside California and owned real property in this county",
             "de305_domicile_dropdown": "They lived outside California and owned real property in this county",
+            "de305_property_in_ca": "Yes, it is in California",
+            "de305_property_in_ca_dropdown": "Yes, it is in California",
             "de305_value_limit": "$69,625 (decedent died on or after April 1, 2025)",
             "de305_value_limit_dropdown": "$69,625 (decedent died on or after April 1, 2025)",
             "de305_value_ok": "Yes, it was within the limit",
@@ -7356,6 +7496,7 @@
             "de160_statement_portion": true,
             "de160_tax_filed_yes": true,
             "de305_value_ok_yes": true,
+            "de305_property_in_ca_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -7375,6 +7516,7 @@
             "question-container-7",
             "question-container-8",
             "question-container-9",
+            "question-container-46",
             "question-container-10",
             "question-container-45",
             "question-container-11",
@@ -7400,7 +7542,7 @@
             "question-container-41"
           ],
           "markers": true,
-          "logic": "14511:505a15"
+          "logic": "14731:4v8sdo"
         },
         "minimum": {
           "values": {
@@ -7419,7 +7561,6 @@
             "de305_has_case_number": "No",
             "de305_has_case_number_dropdown": "No",
             "de305_decedent_name": "de305_decedent_name",
-            "de305_death_date": "2024-06-15",
             "de305_death_city": "de305_death_city",
             "de305_death_state": "Illinois",
             "de305_death_state_illinois": true,
@@ -7427,6 +7568,8 @@
             "de305_death_state_short": "IL",
             "de305_domicile": "They lived outside California and owned real property in this county",
             "de305_domicile_dropdown": "They lived outside California and owned real property in this county",
+            "de305_property_in_ca": "Yes, it is in California",
+            "de305_property_in_ca_dropdown": "Yes, it is in California",
             "de305_value_limit": "$69,625 (decedent died on or after April 1, 2025)",
             "de305_value_limit_dropdown": "$69,625 (decedent died on or after April 1, 2025)",
             "de305_value_ok": "I'm not sure yet: it hasn't been appraised",
@@ -7521,6 +7664,7 @@
             "de160_statement_all": true,
             "de160_tax_filed_no": true,
             "de305_value_ok_unsure": true,
+            "de305_property_in_ca_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -7539,6 +7683,7 @@
             "question-container-7",
             "question-container-8",
             "question-container-9",
+            "question-container-46",
             "question-container-10",
             "question-container-45",
             "question-container-11",
@@ -7559,11 +7704,11 @@
             "question-container-41"
           ],
           "markers": true,
-          "logic": "14511:505a15"
+          "logic": "14731:4v8sdo"
         },
-        "bakedAt": "2026-12-09T20:38:23.690Z"
+        "bakedAt": "2026-12-15T14:42:51.930Z"
       }
     },
-    "bakedAt": "2026-12-09T20:38:23.690Z"
+    "bakedAt": "2026-12-15T14:42:51.930Z"
   }
 }

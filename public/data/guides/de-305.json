@@ -128,8 +128,8 @@
     "papersNote": "The California courts' own forms, filled in from your answers.",
     "after": [
       {
-        "title": "Read and wait",
-        "text": "Check the names, the date of death and the property description. Wait until at least 6 months have passed since the death."
+        "title": "Read every page",
+        "text": "Check the names, the date of death and the property description."
       },
       {
         "title": "Get the appraisal",
@@ -310,28 +310,130 @@
         "text": "Read every page. Check the names, the date of death, and the property description."
       },
       {
-        "text": "Wait until at least 6 months have passed since the death."
+        "text": "Send the inventory and appraisal (DE-160 and DE-161) to a probate referee for the county where the property is. The State Controller lists referees by county at sco.ca.gov. The referee fills in the value, signs, and sends it back."
       },
       {
-        "text": "Send the inventory and appraisal (DE-160 and DE-161) to a probate referee for the county where the property is. The State Controller lists referees by county at sco.ca.gov. The referee fills in the value and signs. Also file a change in ownership statement for the death of the owner with the assessor of the county where the property is. Then check box 5b on page 1 of the inventory (DE-160)."
+        "text": "File a change in ownership statement for the owner's death with the assessor of the county where the property is. Then mark box 5b on page 1 of the inventory (DE-160).",
+        "if": {
+          "answer": {
+            "de160_tax_filed": "No"
+          }
+        }
       },
       {
-        "text": "When the appraisal comes back, check that the total value is not over the limit on the value limits sheet (DE-300). For deaths on or after April 1, 2025, it is $69,625."
+        "text": "When the appraisal comes back, check that the total is $69,625 or less, the limit for deaths on or after April 1, 2025 (form DE-300). If it is more, this affidavit can't be used.",
+        "if": {
+          "answer": {
+            "de305_value_limit": "$69,625*"
+          }
+        }
+      },
+      {
+        "text": "When the appraisal comes back, check that the total is $61,500 or less, the limit for deaths from April 1, 2022 through March 31, 2025 (form DE-300). If it is more, this affidavit can't be used.",
+        "if": {
+          "answer": {
+            "de305_value_limit": "$61,500*"
+          }
+        }
+      },
+      {
+        "text": "When the appraisal comes back, check that the total is $55,425 or less, the limit for deaths before April 1, 2022. If it is more, this affidavit can't be used.",
+        "if": {
+          "answer": {
+            "de305_value_limit": "$55,425*"
+          }
+        }
       },
       {
         "text": "Before you sign, make sure the funeral and last illness costs are paid. All known debts not tied to property, like credit cards, must be paid too. The affidavit says they are."
       },
       {
-        "text": "Each person claiming the property signs the affidavit in front of a notary. The dates by your signatures are left blank. Write them in then. Bring a photo ID."
+        "text": "Sign the affidavit in front of a notary. The date by your signature is left blank: write it in then. Bring a photo ID.",
+        "if": {
+          "answer": {
+            "de305_declarant": "1"
+          }
+        }
       },
       {
-        "text": "Attach a certified copy of the death certificate and the signed appraisal. Also attach the value limits sheet (DE-300), the property description page (Attachment 5a), and a copy of the will, if there is one."
+        "text": "All {{de305_declarant}} people claiming the property sign the affidavit in front of a notary. The dates by the signatures are left blank: each person writes theirs in then. Each one brings a photo ID.",
+        "if": {
+          "answerNot": {
+            "de305_declarant": "1"
+          }
+        }
       },
       {
-        "text": "If the person had a guardian or conservator, give them a copy of the affidavit and its attachments. Keep proof that you did."
+        "text": "The third and later people sign on the page of added signatures, right behind page 2 of the affidavit.",
+        "if": {
+          "answer": {
+            "de305_declarant": [
+              "3",
+              "4",
+              "5",
+              "6"
+            ]
+          }
+        }
       },
       {
-        "text": "File the original and a copy with the probate clerk of the superior court in the county where the person lived. If they lived outside California, use the county where the property is. Pay the $45 fee, or ask for a fee waiver. There is no hearing."
+        "text": "{{de305_declarant_1_name}} signs for the trust or other entity, as {{de305_declarant_1_entity}}. That is how the name is printed under the signature line.",
+        "if": {
+          "answerNot": {
+            "de305_declarant_1_entity": ""
+          }
+        }
+      },
+      {
+        "text": "Attach a certified copy of the death certificate, the signed inventory and appraisal, and the property description page (Attachment 5a) to the affidavit."
+      },
+      {
+        "text": "Also attach the value limits sheet (DE-300). The law requires it for deaths on or after April 1, 2022.",
+        "if": {
+          "anyForms": [
+            "DE-300"
+          ]
+        }
+      },
+      {
+        "text": "Attach a copy of the will, as item 10a says.",
+        "if": {
+          "answer": {
+            "de305_will": "Yes*"
+          }
+        }
+      },
+      {
+        "text": "Attach a copy of the personal representative's written consent and a copy of their letters, the court paper that appointed them, as item 8b says.",
+        "if": {
+          "answer": {
+            "de305_admin": "A probate case was started, and the personal representative agreed*"
+          }
+        }
+      },
+      {
+        "text": "Give each guardian or conservator named in item 6 a copy of the affidavit and everything attached to it. Mail it or hand it over, and keep proof that you did.",
+        "if": {
+          "answer": {
+            "de305_gc_status": "Yes"
+          }
+        }
+      },
+      {
+        "text": "File the original and a copy with the probate clerk of the {{de305_court_county}} County Superior Court, where the person lived. Pay the $45 fee, or ask for a fee waiver. There is no hearing.",
+        "if": {
+          "answer": {
+            "de305_domicile": "They lived in this county"
+          }
+        }
+      },
+      {
+        "text": "File the original and a copy with the probate clerk of the {{de305_court_county}} County Superior Court, where the property is, since the person lived outside California. Pay the $45 fee, or ask for a fee waiver. There is no hearing.",
+        "if": {
+          "answer": {
+            "de305_domicile": "They lived outside California*"
+          }
+        }
       },
       {
         "text": "Get a certified copy of the filed affidavit from the clerk. The court's fee to certify a copy is $40."

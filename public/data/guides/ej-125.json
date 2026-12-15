@@ -31,7 +31,7 @@
           "card": "sc-134"
         },
         {
-          "text": "Your judgment is from small claims and is about a consumer debt",
+          "text": "Your judgment is from small claims, is about a consumer debt, and you want the debtor to bring a Statement of Assets (SC-133)",
           "card": "sc-136"
         }
       ]
@@ -87,7 +87,7 @@
       },
       {
         "title": "Exam in another county?",
-        "text": "Get the Abstract of Judgment (EJ-001) from the court that made your judgment. File it with your application. There's no extra filing fee."
+        "text": "Get the Abstract of Judgment (EJ-001) from the court that made your judgment. It costs $40 unless your fees are waived. File it with your application, at no extra fee."
       },
       {
         "title": "Get a date and file",
@@ -234,10 +234,27 @@
   "checklists": {
     "application-and-order-for-appearance-and-examination": [
       {
-        "text": "Read your application and sign it under penalty of perjury, which means you swear it's true. The forms you sign are dated today. If you sign on a later day, cross out the date and write the day you sign."
+        "text": "Read your application and each declaration, then sign them under penalty of perjury, which means you swear they are true. The forms you sign are dated today. If you sign on a later day, cross out the date and write the day you sign.",
+        "if": {
+          "answerNot": {
+            "appear_lawyer": [
+              "Yes"
+            ]
+          }
+        }
       },
       {
-        "text": "Sign the declaration (MC-030) and attach it. You need it to question someone other than the debtor, or to use a different court. You also need it to question the debtor again within 120 days.",
+        "text": "Your lawyer reads the application and each declaration, then signs them under penalty of perjury. The forms are dated today. If your lawyer signs on a later day, they cross out the date and write the day they sign.",
+        "if": {
+          "answer": {
+            "appear_lawyer": [
+              "Yes"
+            ]
+          }
+        }
+      },
+      {
+        "text": "Attach the signed declaration (MC-030) to the application. You need it to question someone other than the debtor, to use a different court, or to question the debtor again within 120 days.",
         "if": {
           "anyForms": [
             "MC-030"
@@ -245,7 +262,15 @@
         }
       },
       {
-        "text": "Holding the exam in a different county? Get the Abstract of Judgment (EJ-001) from the court that made your judgment. File it with your application. There's no extra filing fee when you file them together.",
+        "text": "Have the declaration that names the person familiar with the organization's property and debts (MC-030) served on the organization together with the order. Page 4 of the order requires it.",
+        "if": {
+          "ticked": [
+            "appear_org_identify_yes"
+          ]
+        }
+      },
+      {
+        "text": "Holding the exam in a different county? Ask the clerk of the court that made your judgment to issue the Abstract of Judgment (EJ-001). That court charges $40 to issue it, unless your fees are waived. File it with your application; there is no extra fee to file it.",
         "if": {
           "anyForms": [
             "EJ-001"
@@ -253,7 +278,37 @@
         }
       },
       {
-        "text": "Get an exam date, time and place from the clerk. Leave enough time to serve: at least 30 days for the debtor."
+        "text": "Holding the exam in a different county? Ask the clerk of the court where your case is for a certified copy of the complaint. File it with your application.",
+        "if": {
+          "answer": {
+            "appear_same_court": [
+              "No"
+            ],
+            "appear_applicant": [
+              "A plaintiff who has a right to attach order"
+            ]
+          }
+        }
+      },
+      {
+        "text": "Get an exam date, time and place from the clerk. Leave enough time to serve the debtor: at least 30 days before the exam.",
+        "if": {
+          "answer": {
+            "appear_who": [
+              "The judgment debtor"
+            ]
+          }
+        }
+      },
+      {
+        "text": "Get an exam date, time and place from the clerk. Leave enough time to serve the person you are questioning: at least 10 days before the exam.",
+        "if": {
+          "answer": {
+            "appear_who": [
+              "A third person*"
+            ]
+          }
+        }
       },
       {
         "text": "File (turn in) the original with the clerk and pay the $60 fee, or turn in a fee waiver request. Keep a copy to bring to the exam."
@@ -262,7 +317,42 @@
         "text": "Have the order served in person by a sheriff, marshal or registered process server, or the person the court names. You can't serve it yourself."
       },
       {
-        "text": "Serve the debtor at least 30 days before the exam. If you're questioning someone else, serve them at least 10 days before. Also send the debtor a copy at least 10 days before."
+        "text": "Have the debtor served at least 30 days before the exam.",
+        "if": {
+          "answer": {
+            "appear_who": [
+              "The judgment debtor"
+            ]
+          }
+        }
+      },
+      {
+        "text": "Have the person you are questioning served at least 10 days before the exam. Also have a copy of the order given to the debtor, in person or by mail, at least 10 days before the exam.",
+        "if": {
+          "answer": {
+            "appear_who": [
+              "A third person*"
+            ]
+          },
+          "answerNot": {
+            "appear_applicant": [
+              "A plaintiff who has a right to attach order"
+            ]
+          }
+        }
+      },
+      {
+        "text": "Have the person you are questioning served at least 10 days before the exam. Also have a copy of the order given to the defendant, in person or by mail, at least 10 days before the exam.",
+        "if": {
+          "answer": {
+            "appear_who": [
+              "A third person*"
+            ],
+            "appear_applicant": [
+              "A plaintiff who has a right to attach order"
+            ]
+          }
+        }
       },
       {
         "text": "With a consumer-debt order (EJ-141), the server must also give the debtor blank copies of EJ-143, EJ-144, EJ-155, EJ-156 and EJ-140-INFO.",
@@ -286,10 +376,60 @@
         "text": "Make sure the proof of service is filed with the court before the exam. Ask your court if it has a deadline."
       },
       {
-        "text": "Go to the exam. Bring your list of questions and paper to write down the answers. Ask where they work and bank, and what they own."
+        "text": "Go to the exam. Bring your list of questions and paper to write down the answers. Ask where they work and bank, and what they own.",
+        "if": {
+          "answer": {
+            "appear_who": [
+              "The judgment debtor"
+            ]
+          }
+        }
       },
       {
-        "text": "If the debtor doesn't come, the court can order them to pay your reasonable lawyer fees. On form AT-138/EJ-125, they can also be arrested for contempt of court. If you learn where they work or bank, you can ask for a Writ of Execution to collect."
+        "text": "Go to the exam. Bring your list of questions and paper to write down the answers. Ask what property they hold or what money they owe, how much, and where it is.",
+        "if": {
+          "answer": {
+            "appear_who": [
+              "A third person*"
+            ]
+          }
+        }
+      },
+      {
+        "text": "If the debtor doesn't come, the court can have them arrested for contempt of court and order them to pay your reasonable lawyer fees. If you learn where they work or bank, you can ask for a Writ of Execution to collect.",
+        "if": {
+          "answer": {
+            "appear_who": [
+              "The judgment debtor"
+            ]
+          },
+          "answerNot": {
+            "appear_consumer": [
+              "Yes*"
+            ],
+            "appear_consumer_rule": [
+              "It fits*"
+            ]
+          }
+        }
+      },
+      {
+        "text": "If the debtor neither comes nor files a financial statement, the court can order them to pay your reasonable lawyer fees and costs. If you learn where they work or bank, you can ask for a Writ of Execution to collect.",
+        "if": {
+          "anyForms": [
+            "EJ-141"
+          ]
+        }
+      },
+      {
+        "text": "If the person you are questioning doesn't come, the court can have them arrested for contempt of court and order them to pay your reasonable lawyer fees.",
+        "if": {
+          "answer": {
+            "appear_who": [
+              "A third person*"
+            ]
+          }
+        }
       }
     ]
   }

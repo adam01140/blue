@@ -1071,6 +1071,146 @@
       "sectionName": "The People",
       "questions": [
         {
+          "questionId": 30,
+          "text": "Which of these describes the judgment?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "5",
+                "prevAnswer": "Any Text"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "A small claims judgment that orders someone to pay me money",
+                "type": "checkbox",
+                "nodeId": "abstract_kind_small_claims",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Another kind of judgment that orders someone to pay me money (not support)",
+                "type": "checkbox",
+                "nodeId": "abstract_kind_civil",
+                "textboxText": ""
+              },
+              {
+                "trigger": "It orders me to pay money to someone else",
+                "type": "checkbox",
+                "nodeId": "abstract_kind_debtor",
+                "textboxText": ""
+              },
+              {
+                "trigger": "It orders child, spousal or family support",
+                "type": "checkbox",
+                "nodeId": "abstract_kind_support",
+                "textboxText": ""
+              },
+              {
+                "trigger": "It orders something other than money, like returning property",
+                "type": "checkbox",
+                "nodeId": "abstract_kind_not_money",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "30",
+                "prevAnswer": "It orders me to pay money to someone else",
+                "message": "Only the person or business the judgment says is owed the money, or someone the judgment was transferred to, can ask for an abstract of judgment (form EJ-001, item 1). It puts a lien on the debtor's real estate to help the one who is owed collect (Code of Civil Procedure section 697.310). If you owe the money, you can pay the creditor or the court, or ask the court to let you pay over time. If you disagree with a small claims judgment, FormStar can help you appeal it or ask the court to cancel it, but the deadline is short: usually 30 days after the notice of the judgment. Your court's self-help center can help too."
+              },
+              {
+                "prevQuestion": "30",
+                "prevAnswer": "It orders child, spousal or family support",
+                "message": "A judgment for child, spousal or family support has its own abstract, the Abstract of Support Judgment (FL-480). It makes the lien on real estate under Code of Civil Procedure section 697.320. This Abstract of Judgment (EJ-001) is for small claims and other civil money judgments. FormStar doesn't make the support abstract yet. Your court's family law facilitator can help you with it for free. If your local child support agency handles your case, ask it too."
+              },
+              {
+                "prevQuestion": "30",
+                "prevAnswer": "It orders something other than money, like returning property",
+                "message": "An abstract of judgment makes a lien only for a judgment that orders money paid (Code of Civil Procedure sections 674 and 697.310). A judgment that orders something else, like returning property, is carried out another way, and your court's self-help center can tell you how. If the judgment also orders someone to pay you money, go back and choose that answer instead."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Read the judgment or the Notice of Entry of Judgment. Most money judgments that aren't small claims come from a limited or unlimited civil case. If the judgment was transferred (assigned) to you, answer as the one now owed the money."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "A small claims judgment that orders someone to pay me money",
+            "Another kind of judgment that orders someone to pay me money (not support)",
+            "It orders me to pay money to someone else",
+            "It orders child, spousal or family support",
+            "It orders something other than money, like returning property"
+          ],
+          "labels": [],
+          "nameId": "abstract_judgment_kind",
+          "placeholder": ""
+        },
+        {
           "questionId": 6,
           "text": "What is your full name?",
           "type": "text",
@@ -1078,8 +1218,12 @@
             "enabled": true,
             "conditions": [
               {
-                "prevQuestion": "5",
-                "prevAnswer": "Any Text"
+                "prevQuestion": "30",
+                "prevAnswer": "A small claims judgment that orders someone to pay me money"
+              },
+              {
+                "prevQuestion": "30",
+                "prevAnswer": "Another kind of judgment that orders someone to pay me money (not support)"
               }
             ]
           },
@@ -2142,7 +2286,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "A judgment debtor is a person or business the judgment orders to pay; the form lists every one. Give each address as street, city, state and ZIP code. Give the last four digits of a driver's license or Social Security number when you know them, and the form marks them Unknown when you don't. The address where the claim was served is on the proof of service filed in the case."
+            "text": "A judgment debtor is a person or business the judgment orders to pay; the form lists every one. Give each address as street, city, state and ZIP code. Give the last four digits of a person's driver's license or Social Security number when you know them, and the form marks them Unknown when you don't. For a business, leave both blank. The address where the claim (in small claims) or the summons was served is on the proof of service filed in the case."
           },
           "infoBox": {
             "enabled": false,
@@ -2520,7 +2664,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "The amount the judgment was entered for, or, if it was renewed, the amount of the latest renewal. It is on the judgment or the Notice of Entry of Judgment."
+            "text": "The total the judgment orders paid, with any costs it awards. A small claims notice lists the principal and the costs: add them. If the judgment was renewed, use the total of the latest renewal. It is on the judgment or the Notice of Entry of Judgment."
           },
           "infoBox": {
             "enabled": false,
@@ -2971,8 +3115,8 @@
           "placeholder": ""
         },
         {
-          "questionId": 22,
-          "text": "Has the court ordered a stay of enforcement?",
+          "questionId": 31,
+          "text": "Is an appeal, or a request to cancel (vacate) the judgment, still waiting to be decided?",
           "type": "dropdown",
           "logic": {
             "enabled": true,
@@ -2984,6 +3128,113 @@
               {
                 "prevQuestion": "21",
                 "prevAnswer": "No"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "No",
+                "type": "checkbox",
+                "nodeId": "abstract_appeal_waiting_no",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Yes",
+                "type": "checkbox",
+                "nodeId": "abstract_appeal_waiting_yes",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Answer Yes when the other side has filed an appeal or a motion to vacate the judgment and the court hasn't decided it yet. The court lets you know when one is filed."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "No",
+            "Yes"
+          ],
+          "labels": [],
+          "nameId": "abstract_appeal_waiting",
+          "placeholder": ""
+        },
+        {
+          "questionId": 22,
+          "text": "Has the court ordered a stay of enforcement?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "31",
+                "prevAnswer": "No"
+              },
+              {
+                "prevQuestion": "31",
+                "prevAnswer": "Yes"
               }
             ]
           },
@@ -3875,7 +4126,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 4,
-  "questionCounter": 30,
+  "questionCounter": 32,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Abstract of Judgment (Civil and Small Claims)",
@@ -3903,7 +4154,26 @@
       "join": " "
     }
   ],
-  "alertRules": [],
+  "alertRules": [
+    {
+      "id": "alertRule0",
+      "alertNodeId": "333",
+      "mode": "all",
+      "message": "A small claims judgment can't be collected while an appeal or a request to cancel (vacate) it is waiting for the court to decide (Code of Civil Procedure section 116.810; form SC-130, item 12). The clerk won't issue an abstract until then. Come back once the court decides. If the judgment still orders the money paid, you can ask for the abstract then. Your county's small claims advisor can help for free.",
+      "conditions": [
+        {
+          "questionId": "30",
+          "op": "is",
+          "value": "A small claims judgment that orders someone to pay me money"
+        },
+        {
+          "questionId": "31",
+          "op": "is",
+          "value": "Yes"
+        }
+      ]
+    }
+  ],
   "linkedCheckboxes": [],
   "inverseCheckboxes": [],
   "fieldCapacity": {
@@ -4584,6 +4854,8 @@
             "case_number": "case_number Maria Elena Rodriguez-Va[end]",
             "abstract_plaintiff": "abstract_plaintiff Maria Elena Rodriguez-Vasquez 1847 No[end]",
             "abstract_defendant": "abstract_defendant Maria Elena Rodriguez-Vasquez 1847 No[end]",
+            "abstract_judgment_kind": "Another kind of judgment that orders someone to pay me money (not support)",
+            "abstract_judgment_kind_dropdown": "Another kind of judgment that orders someone to pay me money (not support)",
             "abstract_filer_name": "abstract_filer_name",
             "abstract_lawyer": "Yes",
             "abstract_lawyer_dropdown": "Yes",
@@ -4716,6 +4988,8 @@
             "abstract_renewal_date": "2024-06-15",
             "abstract_installment": "Yes",
             "abstract_installment_dropdown": "Yes",
+            "abstract_appeal_waiting": "Yes",
+            "abstract_appeal_waiting_dropdown": "Yes",
             "abstract_stay": "Yes",
             "abstract_stay_dropdown": "Yes",
             "abstract_stay_until": "2024-06-15",
@@ -4787,6 +5061,8 @@
             "abstract_lien_yes": true,
             "abstract_lien_kind_attachment": true,
             "abstract_amended_yes": true,
+            "abstract_kind_civil": true,
+            "abstract_appeal_waiting_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -4802,6 +5078,7 @@
             "question-container-3",
             "question-container-4",
             "question-container-5",
+            "question-container-30",
             "question-container-6",
             "question-container-7",
             "question-container-8",
@@ -4818,6 +5095,7 @@
             "question-container-19",
             "question-container-20",
             "question-container-21",
+            "question-container-31",
             "question-container-22",
             "question-container-23",
             "question-container-24",
@@ -4828,7 +5106,7 @@
             "question-container-29"
           ],
           "markers": true,
-          "logic": "10104:1itzwr5"
+          "logic": "10898:h6tvzb"
         },
         "minimum": {
           "values": {
@@ -4847,6 +5125,8 @@
             "case_number": "case_number",
             "abstract_plaintiff": "abstract_plaintiff",
             "abstract_defendant": "abstract_defendant",
+            "abstract_judgment_kind": "Another kind of judgment that orders someone to pay me money (not support)",
+            "abstract_judgment_kind_dropdown": "Another kind of judgment that orders someone to pay me money (not support)",
             "abstract_filer_name": "abstract_filer_name",
             "abstract_lawyer": "No",
             "abstract_lawyer_dropdown": "No",
@@ -4877,6 +5157,8 @@
             "abstract_renewed_dropdown": "No",
             "abstract_installment": "No",
             "abstract_installment_dropdown": "No",
+            "abstract_appeal_waiting": "No",
+            "abstract_appeal_waiting_dropdown": "No",
             "abstract_stay": "No",
             "abstract_stay_dropdown": "No",
             "abstract_lien": "No",
@@ -4909,6 +5191,8 @@
             "abstract_stay_not_ordered": true,
             "abstract_lien_no": true,
             "abstract_amended_no": true,
+            "abstract_kind_civil": true,
+            "abstract_appeal_waiting_no": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -4924,6 +5208,7 @@
             "question-container-3",
             "question-container-4",
             "question-container-5",
+            "question-container-30",
             "question-container-6",
             "question-container-7",
             "question-container-11",
@@ -4935,14 +5220,15 @@
             "question-container-18",
             "question-container-19",
             "question-container-21",
+            "question-container-31",
             "question-container-22",
             "question-container-24",
             "question-container-28"
           ],
           "markers": true,
-          "logic": "10104:1itzwr5"
+          "logic": "10898:h6tvzb"
         },
-        "bakedAt": "2026-12-10T00:38:36.679Z"
+        "bakedAt": "2026-12-15T14:48:58.561Z"
       },
       "section": {
         "maximum": {
@@ -4962,6 +5248,8 @@
             "case_number": "case_number Maria Elena Rodriguez-Va[end]",
             "abstract_plaintiff": "abstract_plaintiff Maria Elena Rodriguez-Vasquez 1847 No[end]",
             "abstract_defendant": "abstract_defendant Maria Elena Rodriguez-Vasquez 1847 No[end]",
+            "abstract_judgment_kind": "Another kind of judgment that orders someone to pay me money (not support)",
+            "abstract_judgment_kind_dropdown": "Another kind of judgment that orders someone to pay me money (not support)",
             "abstract_filer_name": "abstract_filer_name",
             "abstract_lawyer": "Yes",
             "abstract_lawyer_dropdown": "Yes",
@@ -5094,6 +5382,8 @@
             "abstract_renewal_date": "2024-06-15",
             "abstract_installment": "Yes",
             "abstract_installment_dropdown": "Yes",
+            "abstract_appeal_waiting": "Yes",
+            "abstract_appeal_waiting_dropdown": "Yes",
             "abstract_stay": "Yes",
             "abstract_stay_dropdown": "Yes",
             "abstract_stay_until": "2024-06-15",
@@ -5165,6 +5455,8 @@
             "abstract_lien_yes": true,
             "abstract_lien_kind_attachment": true,
             "abstract_amended_yes": true,
+            "abstract_kind_civil": true,
+            "abstract_appeal_waiting_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -5180,6 +5472,7 @@
             "question-container-3",
             "question-container-4",
             "question-container-5",
+            "question-container-30",
             "question-container-6",
             "question-container-7",
             "question-container-8",
@@ -5196,6 +5489,7 @@
             "question-container-19",
             "question-container-20",
             "question-container-21",
+            "question-container-31",
             "question-container-22",
             "question-container-23",
             "question-container-24",
@@ -5206,7 +5500,7 @@
             "question-container-29"
           ],
           "markers": true,
-          "logic": "10090:1mhxsdz"
+          "logic": "10893:iz85yo"
         },
         "minimum": {
           "values": {
@@ -5225,6 +5519,8 @@
             "case_number": "case_number",
             "abstract_plaintiff": "abstract_plaintiff",
             "abstract_defendant": "abstract_defendant",
+            "abstract_judgment_kind": "Another kind of judgment that orders someone to pay me money (not support)",
+            "abstract_judgment_kind_dropdown": "Another kind of judgment that orders someone to pay me money (not support)",
             "abstract_filer_name": "abstract_filer_name",
             "abstract_lawyer": "No",
             "abstract_lawyer_dropdown": "No",
@@ -5255,6 +5551,8 @@
             "abstract_renewed_dropdown": "No",
             "abstract_installment": "No",
             "abstract_installment_dropdown": "No",
+            "abstract_appeal_waiting": "No",
+            "abstract_appeal_waiting_dropdown": "No",
             "abstract_stay": "No",
             "abstract_stay_dropdown": "No",
             "abstract_lien": "No",
@@ -5287,6 +5585,8 @@
             "abstract_stay_not_ordered": true,
             "abstract_lien_no": true,
             "abstract_amended_no": true,
+            "abstract_kind_civil": true,
+            "abstract_appeal_waiting_no": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -5302,6 +5602,7 @@
             "question-container-3",
             "question-container-4",
             "question-container-5",
+            "question-container-30",
             "question-container-6",
             "question-container-7",
             "question-container-11",
@@ -5313,16 +5614,17 @@
             "question-container-18",
             "question-container-19",
             "question-container-21",
+            "question-container-31",
             "question-container-22",
             "question-container-24",
             "question-container-28"
           ],
           "markers": true,
-          "logic": "10090:1mhxsdz"
+          "logic": "10893:iz85yo"
         },
-        "bakedAt": "2026-12-10T00:38:50.813Z"
+        "bakedAt": "2026-12-15T14:49:12.730Z"
       }
     },
-    "bakedAt": "2026-12-10T00:38:50.813Z"
+    "bakedAt": "2026-12-15T14:49:12.730Z"
   }
 }

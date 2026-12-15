@@ -7255,7 +7255,20 @@
     "text": "Read the abstract. Check the names, amount, and dates against your judgment."
    },
    {
-    "text": "Sign and date it where the applicant signs. If the creditor is a business, the person who signs for it also prints their own name and job title next to the signature."
+    "text": "Sign and date it where the applicant signs. If the creditor is a business, the person who signs for it also prints their own name and job title next to the signature.",
+    "if": {
+     "answer": {
+      "abstract_lawyer": "No"
+     }
+    }
+   },
+   {
+    "text": "Your lawyer, {{abstract_lawyer_name}}, signs and dates it where the applicant or attorney signs.",
+    "if": {
+     "answer": {
+      "abstract_lawyer": "Yes"
+     }
+    }
    },
    {
     "text": "Keep the extra-space page (MC-025) with the abstract.",
@@ -7266,25 +7279,83 @@
     }
    },
    {
-    "text": "In a small claims case, wait 30 days after the judgment notice was handed or mailed. Also wait while any appeal or request to cancel is pending. In other cases, ask the clerk when it can be issued."
+    "text": "In small claims, the clerk issues the abstract only after the other side's 30 days to appeal or ask to cancel the judgment are over. The 30 days count from the day the court mailed or handed out the notice of the judgment.",
+    "if": {
+     "answer": {
+      "abstract_judgment_kind": "A small claims judgment*"
+     }
+    }
    },
    {
-    "text": "Take the abstract to the clerk at the court that made the judgment. Ask the clerk to issue and certify it."
+    "text": "A judgment that isn't from small claims can be collected once it is entered, so the clerk can issue the abstract now.",
+    "if": {
+     "answer": {
+      "abstract_judgment_kind": "Another kind of judgment*"
+     }
+    }
    },
    {
-    "text": "Pay the $40 fee, or ask for a fee waiver."
+    "text": "Take the abstract to the clerk of the Superior Court in {{court_name}} County, the court that made the judgment. Ask the clerk to issue and certify it."
    },
    {
-    "text": "Make a copy. If the debtor owns property in more than one county, you need one for each county."
+    "text": "Pay the $40 fee. If you can't afford it, ask the court to waive it with a Request to Waive Court Fees (FW-001). FormStar's \"Ask the court to waive its fees\" interview fills one in."
+   },
+   {
+    "text": "Make a copy. If the debtor owns real estate in more than one county, you need one for each county.",
+    "if": {
+     "answer": {
+      "abstract_debtor": "1"
+     }
+    }
+   },
+   {
+    "text": "Make a copy. The lien reaches the real estate of every debtor listed. If they own real estate in more than one county, you need one copy for each county.",
+    "if": {
+     "answerNot": {
+      "abstract_debtor": "1"
+     }
+    }
    },
    {
     "text": "Take the certified abstract and the copy to the county recorder's office in each county where the debtor owns real estate. Pay the recording fee."
    },
    {
+    "text": "After recording, the recorder sends the abstract back to the name and address at the top of the form."
+   },
+   {
+    "text": "This abstract corrects the one recorded in {{abstract_original_county}}. Record it in that same county, and keep its new recording date and instrument number with the first one's.",
+    "if": {
+     "answer": {
+      "abstract_amended": "Yes"
+     }
+    }
+   },
+   {
     "text": "Keep the recording date and instrument number for each county. You will need them later to release the lien."
    },
    {
-    "text": "A judgment lasts 10 years. If it is still unpaid, renew it before the 10 years are up."
+    "text": "A judgment lasts 10 years. If it is still unpaid, renew it before the 10 years are up.",
+    "if": {
+     "answer": {
+      "abstract_renewed": "No"
+     }
+    }
+   },
+   {
+    "text": "Your renewal lasts 10 years from the day you filed it, or 5 years for some personal or medical debts. The Notice of Renewal of Judgment (EJ-195) says which. Renew it again before then if it is still unpaid.",
+    "if": {
+     "answer": {
+      "abstract_renewed": "Yes"
+     }
+    }
+   },
+   {
+    "text": "Where you recorded an abstract of this judgment before it was renewed, also record a certified copy of the renewal application in that county before the old lien ends. That keeps the lien going.",
+    "if": {
+     "answer": {
+      "abstract_renewed": "Yes"
+     }
+    }
    },
    {
     "text": "When you are paid in full, file an Acknowledgment of Satisfaction of Judgment (EJ-100). Record it in each county where you recorded the abstract."
@@ -7767,7 +7838,7 @@
     "text": "Read the form. Check the names and the date it was paid."
    },
    {
-    "text": "Sign and date it. If the creditor is a business, the person who signs for it also prints their own name and job title next to the signature."
+    "text": "Sign and date it. If you sign for a business, also print your own name and job title next to your signature."
    },
    {
     "text": "Keep the extra-space page (MC-025) right behind the form.",
@@ -7781,7 +7852,10 @@
     "text": "Make 2 copies."
    },
    {
-    "text": "File the original and the copies with the small claims clerk right away, within 14 days of being paid."
+    "text": "File the original and the copies with the small claims clerk right away, within 14 days of being paid. If that time has passed, file them now."
+   },
+   {
+    "text": "Filing by mail? Send a stamped envelope with your address on it, so the clerk can mail your copies back."
    },
    {
     "text": "The clerk stamps them and gives the copies back. One is for you. One is for the other side."
@@ -7790,7 +7864,20 @@
     "text": "Mail the other side their stamped copy."
    },
    {
-    "text": "Keep your stamped copy. Your case is finished."
+    "text": "Keep your stamped copy. Your case is finished.",
+    "if": {
+     "answer": {
+      "paid_debtors_scope": "For all of the judgment debtors"
+     }
+    }
+   },
+   {
+    "text": "Keep your stamped copy. The judgment is now paid only for the debtors you listed. The others still owe it, and you can still collect from them.",
+    "if": {
+     "answer": {
+      "paid_debtors_scope": "Only for some of the judgment debtors"
+     }
+    }
    }
   ],
   "finish": {
@@ -7815,10 +7902,36 @@
   ],
   "steps": [
    {
-    "text": "Read the form. The names must match exactly the names on any abstract you recorded."
+    "text": "Read the form. The names of the creditor and the debtor must match the names on the recorded abstract exactly.",
+    "if": {
+     "answer": {
+      "satisfied_recorded": "Yes"
+     }
+    }
    },
    {
-    "text": "Don't sign it yet. Take it to a notary and sign it there. The date by your signature is left blank. Write it in then. The notary attaches an acknowledgment page for each signature. If the creditor is a business, the person who signs for it prints their own name and job title next to the signature."
+    "text": "Read the form. Check every name, date and amount against the judgment.",
+    "if": {
+     "answerNot": {
+      "satisfied_recorded": "Yes"
+     }
+    }
+   },
+   {
+    "text": "Don't sign it yet. Take it to a notary and sign it there. The date by your signature is left blank. Write it in then. The notary attaches an acknowledgment page for each signature. If the creditor is a business, the person who signs for it prints their own name and job title next to the signature.",
+    "if": {
+     "answerNot": {
+      "satisfied_role": "A lawyer*"
+     }
+    }
+   },
+   {
+    "text": "Don't sign it yet. Sign it in front of a notary as the creditor's lawyer, and write the date by your signature then. The notary attaches an acknowledgment page for your signature.",
+    "if": {
+     "answer": {
+      "satisfied_role": "A lawyer*"
+     }
+    }
    },
    {
     "text": "Keep the extra-space page (MC-025) right behind the form.",
@@ -7829,25 +7942,104 @@
     }
    },
    {
-    "text": "Make 2 copies, plus 1 more for each county where you recorded an abstract."
+    "text": "Make 2 copies, plus 1 more for each county where it was recorded.",
+    "if": {
+     "answer": {
+      "satisfied_kind": "Full satisfaction*",
+      "satisfied_recorded": "Yes"
+     }
+    }
    },
    {
-    "text": "File the original and the copies with the court clerk. In a small claims case, do this within 14 days of being paid in full."
+    "text": "Make 2 copies.",
+    "if": {
+     "answerNot": {
+      "satisfied_recorded": "Yes"
+     }
+    }
    },
    {
-    "text": "Have someone 18 or older who is not in the case mail or hand a copy to the person who owed. You can't do it yourself."
+    "text": "Make 2 copies. A partial payment doesn't release the lien on the debtor's real estate. Once the judgment is paid in full, an acknowledgment of full satisfaction is recorded in each county to release it.",
+    "if": {
+     "answer": {
+      "satisfied_recorded": "Yes"
+     },
+     "answerNot": {
+      "satisfied_kind": "Full satisfaction*"
+     }
+    }
+   },
+   {
+    "text": "File the original and the copies with the small claims clerk within 14 days of being paid in full. The clerk stamps them and gives you back the copies.",
+    "if": {
+     "answer": {
+      "satisfied_judgment_kind": "A small claims*",
+      "satisfied_kind": "Full satisfaction*"
+     }
+    }
+   },
+   {
+    "text": "File the original and the copies with the court clerk as soon as you can. The law says to file it once you're paid in full. If the debtor asks you in writing, you have 15 days.",
+    "if": {
+     "answer": {
+      "satisfied_judgment_kind": "A judgment in a civil case*",
+      "satisfied_kind": "Full satisfaction*"
+     }
+    }
+   },
+   {
+    "text": "File the original and the copies with the court clerk. The clerk stamps them and gives you back the copies.",
+    "if": {
+     "answerNot": {
+      "satisfied_kind": "Full satisfaction*"
+     }
+    }
+   },
+   {
+    "text": "Have someone 18 or older who is not in the case mail or hand a copy to the person who owed. You can't do it yourself.",
+    "if": {
+     "answerNot": {
+      "satisfied_role": "A lawyer*"
+     }
+    }
+   },
+   {
+    "text": "Have someone 18 or older who isn't a party to the case, such as someone in your office, mail or hand a copy to each judgment debtor.",
+    "if": {
+     "answer": {
+      "satisfied_role": "A lawyer*"
+     }
+    }
    },
    {
     "text": "The server fills out a proof of service: POS-020 if it was handed over, or POS-030 if it was mailed. Blank copies of both are in your packet. File it with the court."
    },
    {
-    "text": "If you were paid in full, ask the clerk for a certified copy for each county where you recorded an abstract. Each certified copy costs $40."
+    "text": "Ask the clerk for a certified copy for each county where it was recorded. Each certified copy costs $40.",
+    "if": {
+     "answer": {
+      "satisfied_kind": "Full satisfaction*",
+      "satisfied_recorded": "Yes"
+     }
+    }
    },
    {
-    "text": "Record a certified copy at each of those county recorder's offices. This releases the lien. The recorder charges a fee."
+    "text": "Record a certified copy at each of those county recorder's offices. This releases the lien on the debtor's real estate there. The recorder charges a fee.",
+    "if": {
+     "answer": {
+      "satisfied_kind": "Full satisfaction*",
+      "satisfied_recorded": "Yes"
+     }
+    }
    },
    {
-    "text": "If you filed a judgment lien with the California Secretary of State, file it there too to end that lien."
+    "text": "File it with the California Secretary of State too, to end the judgment lien on the debtor's personal property (file number {{satisfied_sos_file_number}}).",
+    "if": {
+     "answer": {
+      "satisfied_kind": "Full satisfaction*",
+      "satisfied_sos_lien": "Yes"
+     }
+    }
    },
    {
     "text": "Keep copies of everything you filed and recorded."
@@ -7875,10 +8067,23 @@
   ],
   "steps": [
    {
-    "text": "Check that your judgment notice says 'concerning consumer debt' and that the judgment was entered on or after January 1, 2025."
+    "text": "Before you file, make sure every statement in item 5 of SC-136 is still true. The judgment isn't paid, and the debtor hasn't sent you a Statement of Assets (SC-133)."
    },
    {
-    "text": "Contact the clerk to get a hearing date, time, and place. Leave at least 30 days to serve the papers. Write the date on the form."
+    "text": "Your SC-136 has the hearing date the clerk gave you on page 1. The papers must be handed to {{cdexam_debtor_name}} at least 30 days before that date, so set up service right after you file.",
+    "if": {
+     "ticked": [
+      "cdexam_hearing_date"
+     ]
+    }
+   },
+   {
+    "text": "When you file, the clerk sets the hearing date, time, and place for page 1 of SC-136. Make sure the date leaves at least 30 days to have the papers served.",
+    "if": {
+     "answerNot": {
+      "cdexam_hearing_date": "*"
+     }
+    }
    },
    {
     "text": "Read the application on page 2 of SC-136. Sign and date it. If the creditor is a business, the person who signs for it also prints their own name and job title next to the signature."
@@ -7887,10 +8092,18 @@
     "text": "Make 2 copies of the SC-136."
    },
    {
-    "text": "File the original with the small claims clerk. Pay the $60 fee, or ask for a fee waiver. Keep the receipt."
+    "text": "File the original with the small claims clerk of the {{court_name}} County court. Pay the $60 fee, or ask for a fee waiver. Keep the receipt."
    },
    {
-    "text": "Give the sheriff, marshal, or a registered process server a copy of the filed SC-136. Also give them the blank forms in your packet: SC-133, EJ-143, EJ-144, EJ-155, EJ-156, and EJ-140-INFO."
+    "text": "This SC-136 is for {{cdexam_debtor_name}} only. To ask the same of another judgment debtor in your case, go through this interview again for them. Each one needs their own SC-136, and each is served separately.",
+    "if": {
+     "answer": {
+      "cdexam_more_defendants": "Yes"
+     }
+    }
+   },
+   {
+    "text": "Give the sheriff, marshal, or a registered process server a copy of the filed SC-136 to hand to {{cdexam_debtor_name}}. Also give them the blank forms in your packet: SC-133, EJ-143, EJ-144, EJ-155, EJ-156, and EJ-140-INFO. If the court waived your fees, the sheriff serves them at no cost."
    },
    {
     "text": "Also give the server written instructions: the debtor's name and address, the best time to find them, and a description."
@@ -7903,6 +8116,14 @@
    },
    {
     "text": "If the debtor sends you a Financial Statement (EJ-144) and files a notice (EJ-143), read it. If you still want the exam, you can file a motion (EJ-146) within 15 days after they filed the notice."
+   },
+   {
+    "text": "Your examination is at the other court you named on page 1 of SC-136, not where you file. Go to that court on the hearing date.",
+    "if": {
+     "answer": {
+      "cdexam_hearing_elsewhere": "Yes"
+     }
+    }
    },
    {
     "text": "Go to the hearing unless the judgment has been paid. Bring a copy of your SC-136."
@@ -10184,28 +10405,130 @@
     "text": "Read every page. Check the names, the date of death, and the property description."
    },
    {
-    "text": "Wait until at least 6 months have passed since the death."
+    "text": "Send the inventory and appraisal (DE-160 and DE-161) to a probate referee for the county where the property is. The State Controller lists referees by county at sco.ca.gov. The referee fills in the value, signs, and sends it back."
    },
    {
-    "text": "Send the inventory and appraisal (DE-160 and DE-161) to a probate referee for the county where the property is. The State Controller lists referees by county at sco.ca.gov. The referee fills in the value and signs. Also file a change in ownership statement for the death of the owner with the assessor of the county where the property is. Then check box 5b on page 1 of the inventory (DE-160)."
+    "text": "File a change in ownership statement for the owner's death with the assessor of the county where the property is. Then mark box 5b on page 1 of the inventory (DE-160).",
+    "if": {
+     "answer": {
+      "de160_tax_filed": "No"
+     }
+    }
    },
    {
-    "text": "When the appraisal comes back, check that the total value is not over the limit on the value limits sheet (DE-300). For deaths on or after April 1, 2025, it is $69,625."
+    "text": "When the appraisal comes back, check that the total is $69,625 or less, the limit for deaths on or after April 1, 2025 (form DE-300). If it is more, this affidavit can't be used.",
+    "if": {
+     "answer": {
+      "de305_value_limit": "$69,625*"
+     }
+    }
+   },
+   {
+    "text": "When the appraisal comes back, check that the total is $61,500 or less, the limit for deaths from April 1, 2022 through March 31, 2025 (form DE-300). If it is more, this affidavit can't be used.",
+    "if": {
+     "answer": {
+      "de305_value_limit": "$61,500*"
+     }
+    }
+   },
+   {
+    "text": "When the appraisal comes back, check that the total is $55,425 or less, the limit for deaths before April 1, 2022. If it is more, this affidavit can't be used.",
+    "if": {
+     "answer": {
+      "de305_value_limit": "$55,425*"
+     }
+    }
    },
    {
     "text": "Before you sign, make sure the funeral and last illness costs are paid. All known debts not tied to property, like credit cards, must be paid too. The affidavit says they are."
    },
    {
-    "text": "Each person claiming the property signs the affidavit in front of a notary. The dates by your signatures are left blank. Write them in then. Bring a photo ID."
+    "text": "Sign the affidavit in front of a notary. The date by your signature is left blank: write it in then. Bring a photo ID.",
+    "if": {
+     "answer": {
+      "de305_declarant": "1"
+     }
+    }
    },
    {
-    "text": "Attach a certified copy of the death certificate and the signed appraisal. Also attach the value limits sheet (DE-300), the property description page (Attachment 5a), and a copy of the will, if there is one."
+    "text": "All {{de305_declarant}} people claiming the property sign the affidavit in front of a notary. The dates by the signatures are left blank: each person writes theirs in then. Each one brings a photo ID.",
+    "if": {
+     "answerNot": {
+      "de305_declarant": "1"
+     }
+    }
    },
    {
-    "text": "If the person had a guardian or conservator, give them a copy of the affidavit and its attachments. Keep proof that you did."
+    "text": "The third and later people sign on the page of added signatures, right behind page 2 of the affidavit.",
+    "if": {
+     "answer": {
+      "de305_declarant": [
+       "3",
+       "4",
+       "5",
+       "6"
+      ]
+     }
+    }
    },
    {
-    "text": "File the original and a copy with the probate clerk of the superior court in the county where the person lived. If they lived outside California, use the county where the property is. Pay the $45 fee, or ask for a fee waiver. There is no hearing."
+    "text": "{{de305_declarant_1_name}} signs for the trust or other entity, as {{de305_declarant_1_entity}}. That is how the name is printed under the signature line.",
+    "if": {
+     "answerNot": {
+      "de305_declarant_1_entity": ""
+     }
+    }
+   },
+   {
+    "text": "Attach a certified copy of the death certificate, the signed inventory and appraisal, and the property description page (Attachment 5a) to the affidavit."
+   },
+   {
+    "text": "Also attach the value limits sheet (DE-300). The law requires it for deaths on or after April 1, 2022.",
+    "if": {
+     "anyForms": [
+      "DE-300"
+     ]
+    }
+   },
+   {
+    "text": "Attach a copy of the will, as item 10a says.",
+    "if": {
+     "answer": {
+      "de305_will": "Yes*"
+     }
+    }
+   },
+   {
+    "text": "Attach a copy of the personal representative's written consent and a copy of their letters, the court paper that appointed them, as item 8b says.",
+    "if": {
+     "answer": {
+      "de305_admin": "A probate case was started, and the personal representative agreed*"
+     }
+    }
+   },
+   {
+    "text": "Give each guardian or conservator named in item 6 a copy of the affidavit and everything attached to it. Mail it or hand it over, and keep proof that you did.",
+    "if": {
+     "answer": {
+      "de305_gc_status": "Yes"
+     }
+    }
+   },
+   {
+    "text": "File the original and a copy with the probate clerk of the {{de305_court_county}} County Superior Court, where the person lived. Pay the $45 fee, or ask for a fee waiver. There is no hearing.",
+    "if": {
+     "answer": {
+      "de305_domicile": "They lived in this county"
+     }
+    }
+   },
+   {
+    "text": "File the original and a copy with the probate clerk of the {{de305_court_county}} County Superior Court, where the property is, since the person lived outside California. Pay the $45 fee, or ask for a fee waiver. There is no hearing.",
+    "if": {
+     "answer": {
+      "de305_domicile": "They lived outside California*"
+     }
+    }
    },
    {
     "text": "Get a certified copy of the filed affidavit from the clerk. The court's fee to certify a copy is $40."
@@ -11540,10 +11863,27 @@
   ],
   "steps": [
    {
-    "text": "Read your application and sign it under penalty of perjury, which means you swear it's true. The forms you sign are dated today. If you sign on a later day, cross out the date and write the day you sign."
+    "text": "Read your application and each declaration, then sign them under penalty of perjury, which means you swear they are true. The forms you sign are dated today. If you sign on a later day, cross out the date and write the day you sign.",
+    "if": {
+     "answerNot": {
+      "appear_lawyer": [
+       "Yes"
+      ]
+     }
+    }
    },
    {
-    "text": "Sign the declaration (MC-030) and attach it. You need it to question someone other than the debtor, or to use a different court. You also need it to question the debtor again within 120 days.",
+    "text": "Your lawyer reads the application and each declaration, then signs them under penalty of perjury. The forms are dated today. If your lawyer signs on a later day, they cross out the date and write the day they sign.",
+    "if": {
+     "answer": {
+      "appear_lawyer": [
+       "Yes"
+      ]
+     }
+    }
+   },
+   {
+    "text": "Attach the signed declaration (MC-030) to the application. You need it to question someone other than the debtor, to use a different court, or to question the debtor again within 120 days.",
     "if": {
      "anyForms": [
       "MC-030"
@@ -11551,7 +11891,15 @@
     }
    },
    {
-    "text": "Holding the exam in a different county? Get the Abstract of Judgment (EJ-001) from the court that made your judgment. File it with your application. There's no extra filing fee when you file them together.",
+    "text": "Have the declaration that names the person familiar with the organization's property and debts (MC-030) served on the organization together with the order. Page 4 of the order requires it.",
+    "if": {
+     "ticked": [
+      "appear_org_identify_yes"
+     ]
+    }
+   },
+   {
+    "text": "Holding the exam in a different county? Ask the clerk of the court that made your judgment to issue the Abstract of Judgment (EJ-001). That court charges $40 to issue it, unless your fees are waived. File it with your application; there is no extra fee to file it.",
     "if": {
      "anyForms": [
       "EJ-001"
@@ -11559,7 +11907,37 @@
     }
    },
    {
-    "text": "Get an exam date, time and place from the clerk. Leave enough time to serve: at least 30 days for the debtor."
+    "text": "Holding the exam in a different county? Ask the clerk of the court where your case is for a certified copy of the complaint. File it with your application.",
+    "if": {
+     "answer": {
+      "appear_same_court": [
+       "No"
+      ],
+      "appear_applicant": [
+       "A plaintiff who has a right to attach order"
+      ]
+     }
+    }
+   },
+   {
+    "text": "Get an exam date, time and place from the clerk. Leave enough time to serve the debtor: at least 30 days before the exam.",
+    "if": {
+     "answer": {
+      "appear_who": [
+       "The judgment debtor"
+      ]
+     }
+    }
+   },
+   {
+    "text": "Get an exam date, time and place from the clerk. Leave enough time to serve the person you are questioning: at least 10 days before the exam.",
+    "if": {
+     "answer": {
+      "appear_who": [
+       "A third person*"
+      ]
+     }
+    }
    },
    {
     "text": "File (turn in) the original with the clerk and pay the $60 fee, or turn in a fee waiver request. Keep a copy to bring to the exam."
@@ -11568,7 +11946,42 @@
     "text": "Have the order served in person by a sheriff, marshal or registered process server, or the person the court names. You can't serve it yourself."
    },
    {
-    "text": "Serve the debtor at least 30 days before the exam. If you're questioning someone else, serve them at least 10 days before. Also send the debtor a copy at least 10 days before."
+    "text": "Have the debtor served at least 30 days before the exam.",
+    "if": {
+     "answer": {
+      "appear_who": [
+       "The judgment debtor"
+      ]
+     }
+    }
+   },
+   {
+    "text": "Have the person you are questioning served at least 10 days before the exam. Also have a copy of the order given to the debtor, in person or by mail, at least 10 days before the exam.",
+    "if": {
+     "answer": {
+      "appear_who": [
+       "A third person*"
+      ]
+     },
+     "answerNot": {
+      "appear_applicant": [
+       "A plaintiff who has a right to attach order"
+      ]
+     }
+    }
+   },
+   {
+    "text": "Have the person you are questioning served at least 10 days before the exam. Also have a copy of the order given to the defendant, in person or by mail, at least 10 days before the exam.",
+    "if": {
+     "answer": {
+      "appear_who": [
+       "A third person*"
+      ],
+      "appear_applicant": [
+       "A plaintiff who has a right to attach order"
+      ]
+     }
+    }
    },
    {
     "text": "With a consumer-debt order (EJ-141), the server must also give the debtor blank copies of EJ-143, EJ-144, EJ-155, EJ-156 and EJ-140-INFO.",
@@ -11592,10 +12005,60 @@
     "text": "Make sure the proof of service is filed with the court before the exam. Ask your court if it has a deadline."
    },
    {
-    "text": "Go to the exam. Bring your list of questions and paper to write down the answers. Ask where they work and bank, and what they own."
+    "text": "Go to the exam. Bring your list of questions and paper to write down the answers. Ask where they work and bank, and what they own.",
+    "if": {
+     "answer": {
+      "appear_who": [
+       "The judgment debtor"
+      ]
+     }
+    }
    },
    {
-    "text": "If the debtor doesn't come, the court can order them to pay your reasonable lawyer fees. On form AT-138/EJ-125, they can also be arrested for contempt of court. If you learn where they work or bank, you can ask for a Writ of Execution to collect."
+    "text": "Go to the exam. Bring your list of questions and paper to write down the answers. Ask what property they hold or what money they owe, how much, and where it is.",
+    "if": {
+     "answer": {
+      "appear_who": [
+       "A third person*"
+      ]
+     }
+    }
+   },
+   {
+    "text": "If the debtor doesn't come, the court can have them arrested for contempt of court and order them to pay your reasonable lawyer fees. If you learn where they work or bank, you can ask for a Writ of Execution to collect.",
+    "if": {
+     "answer": {
+      "appear_who": [
+       "The judgment debtor"
+      ]
+     },
+     "answerNot": {
+      "appear_consumer": [
+       "Yes*"
+      ],
+      "appear_consumer_rule": [
+       "It fits*"
+      ]
+     }
+    }
+   },
+   {
+    "text": "If the debtor neither comes nor files a financial statement, the court can order them to pay your reasonable lawyer fees and costs. If you learn where they work or bank, you can ask for a Writ of Execution to collect.",
+    "if": {
+     "anyForms": [
+      "EJ-141"
+     ]
+    }
+   },
+   {
+    "text": "If the person you are questioning doesn't come, the court can have them arrested for contempt of court and order them to pay your reasonable lawyer fees.",
+    "if": {
+     "answer": {
+      "appear_who": [
+       "A third person*"
+      ]
+     }
+    }
    }
   ],
   "finish": {

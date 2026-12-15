@@ -206,7 +206,20 @@
         "text": "Read the abstract. Check the names, amount, and dates against your judgment."
       },
       {
-        "text": "Sign and date it where the applicant signs. If the creditor is a business, the person who signs for it also prints their own name and job title next to the signature."
+        "text": "Sign and date it where the applicant signs. If the creditor is a business, the person who signs for it also prints their own name and job title next to the signature.",
+        "if": {
+          "answer": {
+            "abstract_lawyer": "No"
+          }
+        }
+      },
+      {
+        "text": "Your lawyer, {{abstract_lawyer_name}}, signs and dates it where the applicant or attorney signs.",
+        "if": {
+          "answer": {
+            "abstract_lawyer": "Yes"
+          }
+        }
       },
       {
         "text": "Keep the extra-space page (MC-025) with the abstract.",
@@ -217,25 +230,83 @@
         }
       },
       {
-        "text": "In a small claims case, wait 30 days after the judgment notice was handed or mailed. Also wait while any appeal or request to cancel is pending. In other cases, ask the clerk when it can be issued."
+        "text": "In small claims, the clerk issues the abstract only after the other side's 30 days to appeal or ask to cancel the judgment are over. The 30 days count from the day the court mailed or handed out the notice of the judgment.",
+        "if": {
+          "answer": {
+            "abstract_judgment_kind": "A small claims judgment*"
+          }
+        }
       },
       {
-        "text": "Take the abstract to the clerk at the court that made the judgment. Ask the clerk to issue and certify it."
+        "text": "A judgment that isn't from small claims can be collected once it is entered, so the clerk can issue the abstract now.",
+        "if": {
+          "answer": {
+            "abstract_judgment_kind": "Another kind of judgment*"
+          }
+        }
       },
       {
-        "text": "Pay the $40 fee, or ask for a fee waiver."
+        "text": "Take the abstract to the clerk of the Superior Court in {{court_name}} County, the court that made the judgment. Ask the clerk to issue and certify it."
       },
       {
-        "text": "Make a copy. If the debtor owns property in more than one county, you need one for each county."
+        "text": "Pay the $40 fee. If you can't afford it, ask the court to waive it with a Request to Waive Court Fees (FW-001). FormStar's \"Ask the court to waive its fees\" interview fills one in."
+      },
+      {
+        "text": "Make a copy. If the debtor owns real estate in more than one county, you need one for each county.",
+        "if": {
+          "answer": {
+            "abstract_debtor": "1"
+          }
+        }
+      },
+      {
+        "text": "Make a copy. The lien reaches the real estate of every debtor listed. If they own real estate in more than one county, you need one copy for each county.",
+        "if": {
+          "answerNot": {
+            "abstract_debtor": "1"
+          }
+        }
       },
       {
         "text": "Take the certified abstract and the copy to the county recorder's office in each county where the debtor owns real estate. Pay the recording fee."
       },
       {
+        "text": "After recording, the recorder sends the abstract back to the name and address at the top of the form."
+      },
+      {
+        "text": "This abstract corrects the one recorded in {{abstract_original_county}}. Record it in that same county, and keep its new recording date and instrument number with the first one's.",
+        "if": {
+          "answer": {
+            "abstract_amended": "Yes"
+          }
+        }
+      },
+      {
         "text": "Keep the recording date and instrument number for each county. You will need them later to release the lien."
       },
       {
-        "text": "A judgment lasts 10 years. If it is still unpaid, renew it before the 10 years are up."
+        "text": "A judgment lasts 10 years. If it is still unpaid, renew it before the 10 years are up.",
+        "if": {
+          "answer": {
+            "abstract_renewed": "No"
+          }
+        }
+      },
+      {
+        "text": "Your renewal lasts 10 years from the day you filed it, or 5 years for some personal or medical debts. The Notice of Renewal of Judgment (EJ-195) says which. Renew it again before then if it is still unpaid.",
+        "if": {
+          "answer": {
+            "abstract_renewed": "Yes"
+          }
+        }
+      },
+      {
+        "text": "Where you recorded an abstract of this judgment before it was renewed, also record a certified copy of the renewal application in that county before the old lien ends. That keeps the lien going.",
+        "if": {
+          "answer": {
+            "abstract_renewed": "Yes"
+          }
+        }
       },
       {
         "text": "When you are paid in full, file an Acknowledgment of Satisfaction of Judgment (EJ-100). Record it in each county where you recorded the abstract."

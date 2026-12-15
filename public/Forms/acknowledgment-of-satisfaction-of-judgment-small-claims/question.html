@@ -711,6 +711,34 @@
                 min-width: 44px;
             }
         }
+        /* Paper, last of all so nothing later overrides it. Nothing a filer
+           presses or uses to find their way belongs on paper, the sheet is
+           white, and every answer box is an outline wide enough to write in. */
+        @media print {
+          header, footer, nav, .mobile-nav, .mobile-nav-overlay, .mobile-menu-toggle,
+          .desktop-nav, .cart-circle, .sign-in-btn, .pro-footer, .signin-modal,
+          .signin-modal-overlay, .question-progress, .stepper-step, .stepper-line,
+          .stepper-progress-bar, .question-nav, .question-nav-btn { display: none !important; }
+          html, body, #box, #questions, .section-form-card, .question-container,
+          .entry-container, .address-field, .text-input-container, .date-input-container {
+            background: #fff !important; background-image: none !important;
+            box-shadow: none !important; }
+          body, .section-title, .question-text, .fw-question-title { color: #000 !important; }
+          #box, .section-form-card, .question-container { border: 0 !important;
+            margin: 0 !important; padding-top: 0 !important; }
+          .entry-container { border: 1px solid #bbb !important; }
+          input, select, textarea, .address-input, .address-select,
+          .address-select-main, .address-select-trigger {
+            background: #fff !important; color: #000 !important;
+            border: 1px solid #666 !important; box-shadow: none !important;
+            print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+          .question-container, .entry-container { break-inside: avoid; page-break-inside: avoid; }
+          /* The page is one screen tall on screen, which on paper is one sheet:
+             left as it was, a form two sheets long printed a third, blank. */
+          html, body { height: auto !important; min-height: 0 !important; }
+          #questions, #box { height: auto !important; min-height: 0 !important;
+            padding-bottom: 0 !important; }
+        }
     </style>
     <script>
       // Is the form moving because a person moved it?
@@ -1357,17 +1385,27 @@ document.addEventListener("DOMContentLoaded", function() {
         <input type="hidden" data-builtin="1" id="form_defendant" name="form_defendant" value="">
         <input type="hidden" data-builtin="1" id="form_ID" name="form_ID" value="">
         <input type="hidden" data-builtin="1" id="current_date" name="current_date" value="">
-        <input type="hidden" data-builtin="1" id="court_address" name="court_address" value=""><div class="stepper-progress-bar" id="stepperProgressBar"><div class="stepper-step" data-group="1" data-step="1"><div class="stepper-circle">1</div><div class="stepper-label">SC-290</div></div></div><script>window.groupToSectionMap = {"1":["The Case","About You","The Payment"]};window.sectionToGroupMap = {"The Case":"1","About You":"1","The Payment":"1"};window.sectionNumberToGroupMap = {"1":"1","2":"1","3":"1"};window.groupNames = {"1":"SC-290"};</script><div id="section1" class="section active"><center><h1 class="section-title">The Case</h1><div id="question-container-1" data-question-id="1" class="question-container question-item" data-section="1" data-question-index="1"><label class="fw-question-title"><h3 class="question-text">Which of these describes the judgment?</h3></label><p class="subtitle-text question-subtitle" style="margin-top: -10px; font-size: 0.9em; color: #666;">Your answers go on SC-290, the paper that tells the small claims court a judgment has been paid in full or satisfied, for all of the judgment debtors or for some of them. It is signed by the judgment creditor (the person or business who won) or by the person the judgment was assigned to. Its instructions say that when only part has been paid, or an Abstract of Judgment has been recorded, the acknowledgment goes on form EJ-100 instead, which FormStar fills out in its own interview, Acknowledgment of Satisfaction of Judgment (Full or Partial).</p><select id="paid_situation" name="paid_situation" data-question-id="1" data-fw-choice-list="1"
+        <input type="hidden" data-builtin="1" id="court_address" name="court_address" value=""><div class="stepper-progress-bar" id="stepperProgressBar"><div class="stepper-step" data-group="1" data-step="1"><div class="stepper-circle">1</div><div class="stepper-label">SC-290</div></div></div><script>window.groupToSectionMap = {"1":["The Case","About You","The Payment"]};window.sectionToGroupMap = {"The Case":"1","About You":"1","The Payment":"1"};window.sectionNumberToGroupMap = {"1":"1","2":"1","3":"1"};window.groupNames = {"1":"SC-290"};</script><div id="section1" class="section active"><center><h1 class="section-title">The Case</h1><div id="question-container-14" data-question-id="14" class="question-container question-item" data-section="1" data-question-index="1"><label class="fw-question-title"><h3 class="question-text">What kind of case was the judgment made in?</h3></label><p class="subtitle-text question-subtitle" style="margin-top: -10px; font-size: 0.9em; color: #666;">This form tells the small claims court that a judgment has been paid in full or settled another way. Look at your court papers, such as the Notice of Entry of Judgment: small claims papers have form numbers that start with SC.</p><select id="paid_case_kind" name="paid_case_kind" data-question-id="14" data-fw-choice-list="1"
+                      onchange="dropdownMirror(this, 'paid_case_kind'); updateHiddenLogic('paid_case_kind', this.value); updateLinkedFields(); clearInactiveLinkedFields();">
+                       <option value="" disabled selected>Select an option</option><option value="A small claims case">A small claims case</option><option value="Another kind of case, not small claims">Another kind of case, not small claims</option></select><br>
+              <div id="dropdowntext_paid_case_kind"></div>
+              <input type="text" id="paid_case_kind_dropdown" name="paid_case_kind_dropdown"
+                   readonly style="display:none;"></div><div id="question-container-15" data-question-id="15" class="question-container question-item hidden question-step-hidden" data-section="1" data-question-index="2" data-conditional="1"><label class="fw-question-title"><h3 class="question-text">Which of these describes you?</h3></label><p class="subtitle-text question-subtitle" style="margin-top: -10px; font-size: 0.9em; color: #666;">When a business is owed the money, answer for the business.</p><select id="paid_filer_side" name="paid_filer_side" data-question-id="15" data-fw-choice-list="1"
+                      onchange="dropdownMirror(this, 'paid_filer_side'); updateHiddenLogic('paid_filer_side', this.value); updateLinkedFields(); clearInactiveLinkedFields();">
+                       <option value="" disabled selected>Select an option</option><option value="The judgment says I'm owed the money, or it was assigned to me">The judgment says I'm owed the money, or it was assigned to me</option><option value="I'm the one who was ordered to pay (the judgment debtor)">I'm the one who was ordered to pay (the judgment debtor)</option><option value="Neither: I'm not owed the money, and it wasn't assigned to me">Neither: I'm not owed the money, and it wasn't assigned to me</option></select><br>
+              <div id="dropdowntext_paid_filer_side"></div>
+              <input type="text" id="paid_filer_side_dropdown" name="paid_filer_side_dropdown"
+                   readonly style="display:none;"></div><div id="question-container-1" data-question-id="1" class="question-container question-item hidden question-step-hidden" data-section="1" data-question-index="3" data-conditional="1"><label class="fw-question-title"><h3 class="question-text">Which of these describes the judgment?</h3></label><p class="subtitle-text question-subtitle" style="margin-top: -10px; font-size: 0.9em; color: #666;">Satisfied another way means the creditor agreed to take something other than the full amount, and got it. When some of the debtors have paid in full, or paid what the creditor agreed to take from them, choose the first answer: the form can name just them. An Abstract of Judgment is a paper from the court that the creditor records with a county recorder. It puts a lien on the debtor's real estate.</p><select id="paid_situation" name="paid_situation" data-question-id="1" data-fw-choice-list="1"
                       onchange="dropdownMirror(this, 'paid_situation'); updateHiddenLogic('paid_situation', this.value); updateLinkedFields(); clearInactiveLinkedFields();">
-                       <option value="" disabled selected>Select an option</option><option value="It has been paid in full, or satisfied another way, and no Abstract of Judgment has been recorded">It has been paid in full, or satisfied another way, and no Abstract of Judgment has been recorded</option><option value="Only part of it has been paid">Only part of it has been paid</option><option value="An Abstract of Judgment (form EJ-001) has been recorded for it">An Abstract of Judgment (form EJ-001) has been recorded for it</option></select><br>
+                       <option value="" disabled selected>Select an option</option><option value="It has been paid in full, or satisfied another way, and no Abstract of Judgment has been recorded">It has been paid in full, or satisfied another way, and no Abstract of Judgment has been recorded</option><option value="Only part of it has been paid">Only part of it has been paid</option><option value="An Abstract of Judgment (form EJ-001) has been recorded for it">An Abstract of Judgment (form EJ-001) has been recorded for it</option><option value="Nothing has been paid yet">Nothing has been paid yet</option></select><br>
               <div id="dropdowntext_paid_situation"></div>
               <input type="text" id="paid_situation_dropdown" name="paid_situation_dropdown"
-                   readonly style="display:none;"></div><div id="question-container-2" data-question-id="2" class="question-container question-item hidden question-step-hidden" data-section="1" data-question-index="2" data-conditional="1"><label class="fw-question-title"><h3 class="question-text">Which county is the court in?</h3></label><p class="subtitle-text question-subtitle" style="margin-top: -10px; font-size: 0.9em; color: #666;">Copy the court from the judgment or the Notice of Entry of Judgment.</p><select id="court_name" name="court_name" data-question-id="2" data-fw-choice-list="1"
+                   readonly style="display:none;"></div><div id="question-container-2" data-question-id="2" class="question-container question-item hidden question-step-hidden" data-section="1" data-question-index="4" data-conditional="1"><label class="fw-question-title"><h3 class="question-text">Which county is the court in?</h3></label><p class="subtitle-text question-subtitle" style="margin-top: -10px; font-size: 0.9em; color: #666;">Copy the court from the judgment or the Notice of Entry of Judgment.</p><select id="court_name" name="court_name" data-question-id="2" data-fw-choice-list="1"
                       onchange="dropdownMirror(this, 'court_name'); updateHiddenLogic('court_name', this.value); updateLinkedFields(); clearInactiveLinkedFields();">
                        <option value="" disabled selected>Select an option</option><option value="Alameda">Alameda</option><option value="Alpine">Alpine</option><option value="Amador">Amador</option><option value="Butte">Butte</option><option value="Calaveras">Calaveras</option><option value="Colusa">Colusa</option><option value="Contra Costa">Contra Costa</option><option value="Del Norte">Del Norte</option><option value="El Dorado">El Dorado</option><option value="Fresno">Fresno</option><option value="Glenn">Glenn</option><option value="Humboldt">Humboldt</option><option value="Imperial">Imperial</option><option value="Inyo">Inyo</option><option value="Kern">Kern</option><option value="Kings">Kings</option><option value="Lake">Lake</option><option value="Lassen">Lassen</option><option value="Los Angeles">Los Angeles</option><option value="Madera">Madera</option><option value="Marin">Marin</option><option value="Mariposa">Mariposa</option><option value="Mendocino">Mendocino</option><option value="Merced">Merced</option><option value="Modoc">Modoc</option><option value="Mono">Mono</option><option value="Monterey">Monterey</option><option value="Napa">Napa</option><option value="Nevada">Nevada</option><option value="Orange">Orange</option><option value="Placer">Placer</option><option value="Plumas">Plumas</option><option value="Riverside">Riverside</option><option value="Sacramento">Sacramento</option><option value="San Benito">San Benito</option><option value="San Bernardino">San Bernardino</option><option value="San Diego">San Diego</option><option value="San Francisco">San Francisco</option><option value="San Joaquin">San Joaquin</option><option value="San Luis Obispo">San Luis Obispo</option><option value="San Mateo">San Mateo</option><option value="Santa Barbara">Santa Barbara</option><option value="Santa Clara">Santa Clara</option><option value="Santa Cruz">Santa Cruz</option><option value="Shasta">Shasta</option><option value="Sierra">Sierra</option><option value="Siskiyou">Siskiyou</option><option value="Solano">Solano</option><option value="Sonoma">Sonoma</option><option value="Stanislaus">Stanislaus</option><option value="Sutter">Sutter</option><option value="Tehama">Tehama</option><option value="Trinity">Trinity</option><option value="Tulare">Tulare</option><option value="Tuolumne">Tuolumne</option><option value="Ventura">Ventura</option><option value="Yolo">Yolo</option><option value="Yuba">Yuba</option></select><br>
               <div id="dropdowntext_court_name"></div>
               <input type="text" id="court_name_dropdown" name="court_name_dropdown"
-                   readonly style="display:none;"></div><div id="question-container-3" data-question-id="3" class="question-container question-item hidden question-step-hidden" data-section="1" data-question-index="3" data-conditional="1"><label class="fw-question-title"><h3 class="question-text">What is the court's street address?</h3></label><p class="subtitle-text question-subtitle" style="margin-top: -10px; font-size: 0.9em; color: #666;">Filled in from the court’s website for the county you chose. Check it against your court papers and change anything that is different.</p><div id="labelContainer3"></div><input type="text" id="court_location_address" name="court_location_address" data-address-composite="1" style="display: none;"><div class="entry-container" style="border-radius: 12px; padding: 20px; margin: 10px auto; background-color: rgb(248, 249, 255); box-shadow: rgba(41, 128, 185, 0.15) 0px 4px 8px; transition: 0.3s; display: inline-block; width: auto; min-width: min(585px, 100%); max-width: 100%; box-sizing: border-box; border: 2px solid rgb(41, 128, 185) !important;"><div class="address-field"><input type="text" id="court_street" name="court_street" placeholder="Street address" class="address-input"></div><div class="address-field"><input type="text" id="court_city" name="court_city" placeholder="City" class="address-input"></div><div class="address-field"><select id="court_state" name="court_state" class="address-select" onchange="if (window.updateStateHiddenFields) updateStateHiddenFields(this, 'court_state_hidden', 'court_state_short');"><option value="">Select State</option><option value="Alabama">Alabama</option><option value="Alaska">Alaska</option><option value="Arizona">Arizona</option><option value="Arkansas">Arkansas</option><option value="California">California</option><option value="Colorado">Colorado</option><option value="Connecticut">Connecticut</option><option value="Delaware">Delaware</option><option value="Florida">Florida</option><option value="Georgia">Georgia</option><option value="Hawaii">Hawaii</option><option value="Idaho">Idaho</option><option value="Illinois">Illinois</option><option value="Indiana">Indiana</option><option value="Iowa">Iowa</option><option value="Kansas">Kansas</option><option value="Kentucky">Kentucky</option><option value="Louisiana">Louisiana</option><option value="Maine">Maine</option><option value="Maryland">Maryland</option><option value="Massachusetts">Massachusetts</option><option value="Michigan">Michigan</option><option value="Minnesota">Minnesota</option><option value="Mississippi">Mississippi</option><option value="Missouri">Missouri</option><option value="Montana">Montana</option><option value="Nebraska">Nebraska</option><option value="Nevada">Nevada</option><option value="New Hampshire">New Hampshire</option><option value="New Jersey">New Jersey</option><option value="New Mexico">New Mexico</option><option value="New York">New York</option><option value="North Carolina">North Carolina</option><option value="North Dakota">North Dakota</option><option value="Ohio">Ohio</option><option value="Oklahoma">Oklahoma</option><option value="Oregon">Oregon</option><option value="Pennsylvania">Pennsylvania</option><option value="Rhode Island">Rhode Island</option><option value="South Carolina">South Carolina</option><option value="South Dakota">South Dakota</option><option value="Tennessee">Tennessee</option><option value="Texas">Texas</option><option value="Utah">Utah</option><option value="Vermont">Vermont</option><option value="Virginia">Virginia</option><option value="Washington">Washington</option><option value="West Virginia">West Virginia</option><option value="Wisconsin">Wisconsin</option><option value="Wyoming">Wyoming</option></select><input type="text" id="court_state_hidden" name="court_state_hidden" style="display:none"><input type="text" id="court_state_short" name="court_state_short" style="display:none"></div><div class="address-field"><input type="text" id="court_zip_code" name="court_zip_code" placeholder="ZIP code" class="address-input"></div></div><br></div><div id="question-container-4" data-question-id="4" class="question-container question-item hidden question-step-hidden" data-section="1" data-question-index="4" data-conditional="1"><label class="fw-question-title"><h3 class="question-text">What is the case number?</h3></label><p class="subtitle-text question-subtitle" style="margin-top: -10px; font-size: 0.9em; color: #666;">It is on the judgment and on the Notice of Entry of Judgment the court mailed.</p><div class="text-input-container"><input type="text" id="case_number" name="case_number" placeholder=""></div></div><div id="question-container-5" data-question-id="5" class="question-container question-item hidden question-step-hidden" data-section="1" data-question-index="5" data-conditional="1"><label class="fw-question-title"><h3 class="question-text">What is the case name?</h3></label><p class="subtitle-text question-subtitle" style="margin-top: -10px; font-size: 0.9em; color: #666;">It is at the top of the court papers, for example: Rosa Delgado v. Sunrise Property Management Inc.</p>
+                   readonly style="display:none;"></div><div id="question-container-3" data-question-id="3" class="question-container question-item hidden question-step-hidden" data-section="1" data-question-index="5" data-conditional="1"><label class="fw-question-title"><h3 class="question-text">What is the court's street address?</h3></label><p class="subtitle-text question-subtitle" style="margin-top: -10px; font-size: 0.9em; color: #666;">Filled in from the court’s website for the county you chose. Check it against your court papers and change anything that is different.</p><div id="labelContainer3"></div><input type="text" id="court_location_address" name="court_location_address" data-address-composite="1" style="display: none;"><div class="entry-container" style="border-radius: 12px; padding: 20px; margin: 10px auto; background-color: rgb(248, 249, 255); box-shadow: rgba(41, 128, 185, 0.15) 0px 4px 8px; transition: 0.3s; display: inline-block; width: auto; min-width: min(585px, 100%); max-width: 100%; box-sizing: border-box; border: 2px solid rgb(41, 128, 185) !important;"><div class="address-field"><input type="text" id="court_street" name="court_street" placeholder="Street address" class="address-input"></div><div class="address-field"><input type="text" id="court_city" name="court_city" placeholder="City" class="address-input"></div><div class="address-field"><select id="court_state" name="court_state" class="address-select" onchange="if (window.updateStateHiddenFields) updateStateHiddenFields(this, 'court_state_hidden', 'court_state_short');"><option value="">Select State</option><option value="Alabama">Alabama</option><option value="Alaska">Alaska</option><option value="Arizona">Arizona</option><option value="Arkansas">Arkansas</option><option value="California">California</option><option value="Colorado">Colorado</option><option value="Connecticut">Connecticut</option><option value="Delaware">Delaware</option><option value="Florida">Florida</option><option value="Georgia">Georgia</option><option value="Hawaii">Hawaii</option><option value="Idaho">Idaho</option><option value="Illinois">Illinois</option><option value="Indiana">Indiana</option><option value="Iowa">Iowa</option><option value="Kansas">Kansas</option><option value="Kentucky">Kentucky</option><option value="Louisiana">Louisiana</option><option value="Maine">Maine</option><option value="Maryland">Maryland</option><option value="Massachusetts">Massachusetts</option><option value="Michigan">Michigan</option><option value="Minnesota">Minnesota</option><option value="Mississippi">Mississippi</option><option value="Missouri">Missouri</option><option value="Montana">Montana</option><option value="Nebraska">Nebraska</option><option value="Nevada">Nevada</option><option value="New Hampshire">New Hampshire</option><option value="New Jersey">New Jersey</option><option value="New Mexico">New Mexico</option><option value="New York">New York</option><option value="North Carolina">North Carolina</option><option value="North Dakota">North Dakota</option><option value="Ohio">Ohio</option><option value="Oklahoma">Oklahoma</option><option value="Oregon">Oregon</option><option value="Pennsylvania">Pennsylvania</option><option value="Rhode Island">Rhode Island</option><option value="South Carolina">South Carolina</option><option value="South Dakota">South Dakota</option><option value="Tennessee">Tennessee</option><option value="Texas">Texas</option><option value="Utah">Utah</option><option value="Vermont">Vermont</option><option value="Virginia">Virginia</option><option value="Washington">Washington</option><option value="West Virginia">West Virginia</option><option value="Wisconsin">Wisconsin</option><option value="Wyoming">Wyoming</option></select><input type="text" id="court_state_hidden" name="court_state_hidden" style="display:none"><input type="text" id="court_state_short" name="court_state_short" style="display:none"></div><div class="address-field"><input type="text" id="court_zip_code" name="court_zip_code" placeholder="ZIP code" class="address-input"></div></div><br></div><div id="question-container-4" data-question-id="4" class="question-container question-item hidden question-step-hidden" data-section="1" data-question-index="6" data-conditional="1"><label class="fw-question-title"><h3 class="question-text">What is the case number?</h3></label><p class="subtitle-text question-subtitle" style="margin-top: -10px; font-size: 0.9em; color: #666;">It is on the judgment and on the Notice of Entry of Judgment the court mailed.</p><div class="text-input-container"><input type="text" id="case_number" name="case_number" placeholder=""></div></div><div id="question-container-5" data-question-id="5" class="question-container question-item hidden question-step-hidden" data-section="1" data-question-index="7" data-conditional="1"><label class="fw-question-title"><h3 class="question-text">What is the case name?</h3></label><p class="subtitle-text question-subtitle" style="margin-top: -10px; font-size: 0.9em; color: #666;">It is at the top of the court papers, for example: Rosa Delgado v. Sunrise Property Management Inc.</p>
             <div class="text-input-container">
               <textarea id="paid_case_name" name="paid_case_name" rows="5" cols="50" placeholder="" oninput="checkParagraphLimit('paid_case_name', null);"></textarea>
             </div>
@@ -1413,7 +1451,7 @@ document.addEventListener("DOMContentLoaded", function() {
         <button type="button" class="question-nav-btn question-prev" aria-label="Previous question" data-section="1">&larr;</button>
         <button type="button" class="question-nav-btn question-next" aria-label="Next question" data-section="1">&rarr;</button>
       </div>
-    <br><br><div class="navigation-buttons" style="display:none;"></div></div><div id="section2" class="section"><center><h1 class="section-title">About You</h1><div id="question-container-6" data-question-id="6" class="question-container question-item hidden" data-section="2" data-question-index="1" data-conditional="1"><label class="fw-question-title"><h3 class="question-text">What is your full name?</h3></label><p class="subtitle-text question-subtitle" style="margin-top: -10px; font-size: 0.9em; color: #666;">You are the judgment creditor (the person or business the court ordered to be paid) or the person the judgment was assigned to. Your name is also printed under your signature.</p><div class="text-input-container"><input type="text" id="paid_filer_name" name="paid_filer_name" placeholder=""></div></div><div id="question-container-7" data-question-id="7" class="question-container question-item hidden question-step-hidden" data-section="2" data-question-index="2" data-conditional="1"><label class="fw-question-title"><h3 class="question-text">What is your mailing address?</h3></label><p class="subtitle-text question-subtitle" style="margin-top: -10px; font-size: 0.9em; color: #666;">The court uses it to send you notices about the case.</p><div id="labelContainer7"></div><input type="text" id="paid_filer_mailing_address" name="paid_filer_mailing_address" data-address-composite="1" style="display: none;"><div class="entry-container" style="border-radius: 12px; padding: 20px; margin: 10px auto; background-color: rgb(248, 249, 255); box-shadow: rgba(41, 128, 185, 0.15) 0px 4px 8px; transition: 0.3s; display: inline-block; width: auto; min-width: min(585px, 100%); max-width: 100%; box-sizing: border-box; border: 2px solid rgb(41, 128, 185) !important;"><div class="address-field"><input type="text" id="paid_filer_street" name="paid_filer_street" placeholder="Street address or P.O. box" class="address-input"></div><div class="address-field"><input type="text" id="paid_filer_city" name="paid_filer_city" placeholder="City" class="address-input"></div><div class="address-field"><select id="paid_filer_state" name="paid_filer_state" class="address-select" onchange="if (window.updateStateHiddenFields) updateStateHiddenFields(this, 'paid_filer_state_hidden', 'paid_filer_state_short');"><option value="">Select State</option><option value="Alabama">Alabama</option><option value="Alaska">Alaska</option><option value="Arizona">Arizona</option><option value="Arkansas">Arkansas</option><option value="California">California</option><option value="Colorado">Colorado</option><option value="Connecticut">Connecticut</option><option value="Delaware">Delaware</option><option value="Florida">Florida</option><option value="Georgia">Georgia</option><option value="Hawaii">Hawaii</option><option value="Idaho">Idaho</option><option value="Illinois">Illinois</option><option value="Indiana">Indiana</option><option value="Iowa">Iowa</option><option value="Kansas">Kansas</option><option value="Kentucky">Kentucky</option><option value="Louisiana">Louisiana</option><option value="Maine">Maine</option><option value="Maryland">Maryland</option><option value="Massachusetts">Massachusetts</option><option value="Michigan">Michigan</option><option value="Minnesota">Minnesota</option><option value="Mississippi">Mississippi</option><option value="Missouri">Missouri</option><option value="Montana">Montana</option><option value="Nebraska">Nebraska</option><option value="Nevada">Nevada</option><option value="New Hampshire">New Hampshire</option><option value="New Jersey">New Jersey</option><option value="New Mexico">New Mexico</option><option value="New York">New York</option><option value="North Carolina">North Carolina</option><option value="North Dakota">North Dakota</option><option value="Ohio">Ohio</option><option value="Oklahoma">Oklahoma</option><option value="Oregon">Oregon</option><option value="Pennsylvania">Pennsylvania</option><option value="Rhode Island">Rhode Island</option><option value="South Carolina">South Carolina</option><option value="South Dakota">South Dakota</option><option value="Tennessee">Tennessee</option><option value="Texas">Texas</option><option value="Utah">Utah</option><option value="Vermont">Vermont</option><option value="Virginia">Virginia</option><option value="Washington">Washington</option><option value="West Virginia">West Virginia</option><option value="Wisconsin">Wisconsin</option><option value="Wyoming">Wyoming</option></select><input type="text" id="paid_filer_state_hidden" name="paid_filer_state_hidden" style="display:none"><input type="text" id="paid_filer_state_short" name="paid_filer_state_short" style="display:none"></div><div class="address-field"><input type="text" id="paid_filer_zip" name="paid_filer_zip" placeholder="ZIP code" class="address-input"></div></div><br></div><div id="question-container-8" data-question-id="8" class="question-container question-item hidden question-step-hidden" data-section="2" data-question-index="3" data-conditional="1"><label class="fw-question-title"><h3 class="question-text">What is your phone number?</h3></label><div class="text-input-container"><input type="tel" id="paid_filer_phone" name="paid_filer_phone" placeholder="Phone Number" maxlength="14" oninput="formatPhoneInput(this)"><input type="hidden" id="paid_filer_phone_code" name="paid_filer_phone_code"><input type="hidden" id="paid_filer_phone_no_code" name="paid_filer_phone_no_code"></div></div><div id="question-container-9" data-question-id="9" class="question-container question-item hidden question-step-hidden" data-section="2" data-question-index="4" data-conditional="1"><label class="fw-question-title"><h3 class="question-text">Are you the judgment creditor, or an assignee of record?</h3></label><select id="paid_role" name="paid_role" data-question-id="9" data-fw-choice-list="1"
+    <br><br><div class="navigation-buttons" style="display:none;"></div></div><div id="section2" class="section"><center><h1 class="section-title">About You</h1><div id="question-container-6" data-question-id="6" class="question-container question-item hidden" data-section="2" data-question-index="1" data-conditional="1"><label class="fw-question-title"><h3 class="question-text">What is your full name, or your business's name?</h3></label><p class="subtitle-text question-subtitle" style="margin-top: -10px; font-size: 0.9em; color: #666;">Give the name of the judgment creditor (the person or business the court ordered to be paid), or of the one the judgment was assigned to, as the court papers show it. It is also printed under the signature.</p><div class="text-input-container"><input type="text" id="paid_filer_name" name="paid_filer_name" placeholder=""></div></div><div id="question-container-7" data-question-id="7" class="question-container question-item hidden question-step-hidden" data-section="2" data-question-index="2" data-conditional="1"><label class="fw-question-title"><h3 class="question-text">What is your mailing address?</h3></label><p class="subtitle-text question-subtitle" style="margin-top: -10px; font-size: 0.9em; color: #666;">The court uses it to send you notices about the case.</p><div id="labelContainer7"></div><input type="text" id="paid_filer_mailing_address" name="paid_filer_mailing_address" data-address-composite="1" style="display: none;"><div class="entry-container" style="border-radius: 12px; padding: 20px; margin: 10px auto; background-color: rgb(248, 249, 255); box-shadow: rgba(41, 128, 185, 0.15) 0px 4px 8px; transition: 0.3s; display: inline-block; width: auto; min-width: min(585px, 100%); max-width: 100%; box-sizing: border-box; border: 2px solid rgb(41, 128, 185) !important;"><div class="address-field"><input type="text" id="paid_filer_street" name="paid_filer_street" placeholder="Street address or P.O. box" class="address-input"></div><div class="address-field"><input type="text" id="paid_filer_city" name="paid_filer_city" placeholder="City" class="address-input"></div><div class="address-field"><select id="paid_filer_state" name="paid_filer_state" class="address-select" onchange="if (window.updateStateHiddenFields) updateStateHiddenFields(this, 'paid_filer_state_hidden', 'paid_filer_state_short');"><option value="">Select State</option><option value="Alabama">Alabama</option><option value="Alaska">Alaska</option><option value="Arizona">Arizona</option><option value="Arkansas">Arkansas</option><option value="California">California</option><option value="Colorado">Colorado</option><option value="Connecticut">Connecticut</option><option value="Delaware">Delaware</option><option value="Florida">Florida</option><option value="Georgia">Georgia</option><option value="Hawaii">Hawaii</option><option value="Idaho">Idaho</option><option value="Illinois">Illinois</option><option value="Indiana">Indiana</option><option value="Iowa">Iowa</option><option value="Kansas">Kansas</option><option value="Kentucky">Kentucky</option><option value="Louisiana">Louisiana</option><option value="Maine">Maine</option><option value="Maryland">Maryland</option><option value="Massachusetts">Massachusetts</option><option value="Michigan">Michigan</option><option value="Minnesota">Minnesota</option><option value="Mississippi">Mississippi</option><option value="Missouri">Missouri</option><option value="Montana">Montana</option><option value="Nebraska">Nebraska</option><option value="Nevada">Nevada</option><option value="New Hampshire">New Hampshire</option><option value="New Jersey">New Jersey</option><option value="New Mexico">New Mexico</option><option value="New York">New York</option><option value="North Carolina">North Carolina</option><option value="North Dakota">North Dakota</option><option value="Ohio">Ohio</option><option value="Oklahoma">Oklahoma</option><option value="Oregon">Oregon</option><option value="Pennsylvania">Pennsylvania</option><option value="Rhode Island">Rhode Island</option><option value="South Carolina">South Carolina</option><option value="South Dakota">South Dakota</option><option value="Tennessee">Tennessee</option><option value="Texas">Texas</option><option value="Utah">Utah</option><option value="Vermont">Vermont</option><option value="Virginia">Virginia</option><option value="Washington">Washington</option><option value="West Virginia">West Virginia</option><option value="Wisconsin">Wisconsin</option><option value="Wyoming">Wyoming</option></select><input type="text" id="paid_filer_state_hidden" name="paid_filer_state_hidden" style="display:none"><input type="text" id="paid_filer_state_short" name="paid_filer_state_short" style="display:none"></div><div class="address-field"><input type="text" id="paid_filer_zip" name="paid_filer_zip" placeholder="ZIP code" class="address-input"></div></div><br></div><div id="question-container-8" data-question-id="8" class="question-container question-item hidden question-step-hidden" data-section="2" data-question-index="3" data-conditional="1" data-optional="1"><label class="fw-question-title"><h3 class="question-text">What is your phone number?</h3></label><p class="subtitle-text question-subtitle" style="margin-top: -10px; font-size: 0.9em; color: #666;">Optional. Leave it blank if you have no phone.</p><div class="text-input-container"><input type="tel" id="paid_filer_phone" name="paid_filer_phone" placeholder="Phone Number" maxlength="14" oninput="formatPhoneInput(this)"><input type="hidden" id="paid_filer_phone_code" name="paid_filer_phone_code"><input type="hidden" id="paid_filer_phone_no_code" name="paid_filer_phone_no_code"></div></div><div id="question-container-9" data-question-id="9" class="question-container question-item hidden question-step-hidden" data-section="2" data-question-index="4" data-conditional="1"><label class="fw-question-title"><h3 class="question-text">Are you the judgment creditor, or an assignee of record?</h3></label><select id="paid_role" name="paid_role" data-question-id="9" data-fw-choice-list="1"
                       onchange="dropdownMirror(this, 'paid_role'); updateHiddenLogic('paid_role', this.value); updateLinkedFields(); clearInactiveLinkedFields();">
                        <option value="" disabled selected>Select an option</option><option value="The judgment creditor (the person or business the court ordered to be paid)">The judgment creditor (the person or business the court ordered to be paid)</option><option value="An assignee of record (the judgment was assigned to me, and the assignment was filed with the court)">An assignee of record (the judgment was assigned to me, and the assignment was filed with the court)</option></select><br>
               <div id="dropdowntext_paid_role"></div>
@@ -1423,7 +1461,7 @@ document.addEventListener("DOMContentLoaded", function() {
         <button type="button" class="question-nav-btn question-prev" aria-label="Previous question" data-section="2">&larr;</button>
         <button type="button" class="question-nav-btn question-next" aria-label="Next question" data-section="2">&rarr;</button>
       </div>
-    <br><br><div class="navigation-buttons" style="display:none;"><button type="button" onclick="goBack()">Back</button></div></div><div id="section3" class="section"><center><h1 class="section-title">The Payment</h1><div id="question-container-10" data-question-id="10" class="question-container question-item hidden" data-section="3" data-question-index="1" data-conditional="1"><label class="fw-question-title"><h3 class="question-text">Who is the judgment owed to?</h3></label><p class="subtitle-text question-subtitle" style="margin-top: -10px; font-size: 0.9em; color: #666;">Item 3 names the person or business the judgment is owed to, as the judgment names them.</p><div class="text-input-container"><input type="text" id="paid_owed_to" name="paid_owed_to" placeholder=""></div></div><div id="question-container-11" data-question-id="11" class="question-container question-item hidden question-step-hidden" data-section="3" data-question-index="2" data-conditional="1"><label class="fw-question-title"><h3 class="question-text">On what date was the judgment paid or satisfied?</h3></label><p class="subtitle-text question-subtitle" style="margin-top: -10px; font-size: 0.9em; color: #666;">The day the last payment was received, or the day it was satisfied another way.</p><div class="date-input-container" style="position: relative; cursor: pointer;" onclick="document.getElementById('paid_satisfied_date').showPicker()"><input type="date" id="paid_satisfied_date" name="paid_satisfied_date" style="width: 100%; padding: 12px 16px; border: 1px solid #e1e5e9; border-radius: 8px; font-size: 16px; cursor: pointer; background-color: #ffffff; transition: all 0.2s ease; box-sizing: border-box;"></div></div><div id="question-container-12" data-question-id="12" class="question-container question-item hidden question-step-hidden" data-section="3" data-question-index="3" data-conditional="1"><label class="fw-question-title"><h3 class="question-text">Has the judgment been fully paid or satisfied for all of the judgment debtors?</h3></label><p class="subtitle-text question-subtitle" style="margin-top: -10px; font-size: 0.9em; color: #666;">A judgment debtor is a person or business the court ordered to pay.</p><select id="paid_debtors_scope" name="paid_debtors_scope" data-question-id="12" data-fw-choice-list="1"
+    <br><br><div class="navigation-buttons" style="display:none;"><button type="button" onclick="goBack()">Back</button></div></div><div id="section3" class="section"><center><h1 class="section-title">The Payment</h1><div id="question-container-10" data-question-id="10" class="question-container question-item hidden" data-section="3" data-question-index="1" data-conditional="1"><label class="fw-question-title"><h3 class="question-text">Who is the judgment owed to?</h3></label><p class="subtitle-text question-subtitle" style="margin-top: -10px; font-size: 0.9em; color: #666;">Give the name of the person or business the judgment says is owed, as the judgment shows it. When the judgment was assigned to you, give that name and then yours, like this: Pedro Alvarez, assigned to Valley Recovery LLC.</p><div class="text-input-container"><input type="text" id="paid_owed_to" name="paid_owed_to" placeholder=""></div></div><div id="question-container-11" data-question-id="11" class="question-container question-item hidden question-step-hidden" data-section="3" data-question-index="2" data-conditional="1"><label class="fw-question-title"><h3 class="question-text">On what date was the judgment paid or satisfied?</h3></label><p class="subtitle-text question-subtitle" style="margin-top: -10px; font-size: 0.9em; color: #666;">The day the last payment was received, or the day it was satisfied another way.</p><div class="date-input-container" style="position: relative; cursor: pointer;" onclick="document.getElementById('paid_satisfied_date').showPicker()"><input type="date" id="paid_satisfied_date" name="paid_satisfied_date" style="width: 100%; padding: 12px 16px; border: 1px solid #e1e5e9; border-radius: 8px; font-size: 16px; cursor: pointer; background-color: #ffffff; transition: all 0.2s ease; box-sizing: border-box;"></div></div><div id="question-container-12" data-question-id="12" class="question-container question-item hidden question-step-hidden" data-section="3" data-question-index="3" data-conditional="1"><label class="fw-question-title"><h3 class="question-text">Has the judgment been fully paid or satisfied for all of the judgment debtors?</h3></label><p class="subtitle-text question-subtitle" style="margin-top: -10px; font-size: 0.9em; color: #666;">A judgment debtor is a person or business the court ordered to pay.</p><select id="paid_debtors_scope" name="paid_debtors_scope" data-question-id="12" data-fw-choice-list="1"
                       onchange="dropdownMirror(this, 'paid_debtors_scope'); updateHiddenLogic('paid_debtors_scope', this.value); updateLinkedFields(); clearInactiveLinkedFields();">
                        <option value="" disabled selected>Select an option</option><option value="For all of the judgment debtors">For all of the judgment debtors</option><option value="Only for some of the judgment debtors">Only for some of the judgment debtors</option></select><br>
               <div id="dropdowntext_paid_debtors_scope"></div>
@@ -3050,10 +3088,12 @@ document.addEventListener("DOMContentLoaded", function() {
   
 <script>
 window.formId = 'SC-290 Acknowledgment of Satisfaction of Judgment';
-var questionSlugMap = {"1":"which_of_these_describes_the_judgment","2":"which_county_is_the_court_in","3":"what_is_the_court_s_street_address","4":"what_is_the_case_number","5":"what_is_the_case_name","6":"what_is_your_full_name","7":"what_is_your_mailing_address","8":"what_is_your_phone_number","9":"are_you_the_judgment_creditor_or_an_assignee_of_record","10":"who_is_the_judgment_owed_to","11":"on_what_date_was_the_judgment_paid_or_satisfied","12":"has_the_judgment_been_fully_paid_or_satisfied_for_all_of_the_judgment_debtors","13":"how_many_judgment_debtors_have_fully_paid_or_satisfied_the_judgment"};
-var questionNameIds = {"1":"paid_situation","2":"court_name","3":"court_location","4":"case_number","5":"paid_case_name","6":"paid_filer_name","7":"paid_filer_mailing","8":"paid_filer_phone","9":"paid_role","10":"paid_owed_to","11":"paid_satisfied_date","12":"paid_debtors_scope","13":"paid_debtor"};
-window.__FORM_LOGIC__ = {"1":{"type":"dropdown","nameId":"paid_situation","logic":[],"alwaysVisibleStacked":false,"options":["It has been paid in full, or satisfied another way, and no Abstract of Judgment has been recorded","Only part of it has been paid","An Abstract of Judgment (form EJ-001) has been recorded for it"]},"2":{"type":"dropdown","nameId":"court_name","logic":[{"q":"1","a":"It has been paid in full, or satisfied another way, and no Abstract of Judgment has been recorded","t":"dropdown"},{"q":"1","a":"Only part of it has been paid","t":"dropdown"},{"q":"1","a":"An Abstract of Judgment (form EJ-001) has been recorded for it","t":"dropdown"}],"alwaysVisibleStacked":false,"options":["Alameda","Alpine","Amador","Butte","Calaveras","Colusa","Contra Costa","Del Norte","El Dorado","Fresno","Glenn","Humboldt","Imperial","Inyo","Kern","Kings","Lake","Lassen","Los Angeles","Madera","Marin","Mariposa","Mendocino","Merced","Modoc","Mono","Monterey","Napa","Nevada","Orange","Placer","Plumas","Riverside","Sacramento","San Benito","San Bernardino","San Diego","San Francisco","San Joaquin","San Luis Obispo","San Mateo","Santa Barbara","Santa Clara","Santa Cruz","Shasta","Sierra","Siskiyou","Solano","Sonoma","Stanislaus","Sutter","Tehama","Trinity","Tulare","Tuolumne","Ventura","Yolo","Yuba"]},"3":{"type":"multipleTextboxes","nameId":"court_location","logic":[{"q":"2","a":"Alameda","t":"dropdown"},{"q":"2","a":"Alpine","t":"dropdown"},{"q":"2","a":"Amador","t":"dropdown"},{"q":"2","a":"Butte","t":"dropdown"},{"q":"2","a":"Calaveras","t":"dropdown"},{"q":"2","a":"Colusa","t":"dropdown"},{"q":"2","a":"Contra Costa","t":"dropdown"},{"q":"2","a":"Del Norte","t":"dropdown"},{"q":"2","a":"El Dorado","t":"dropdown"},{"q":"2","a":"Fresno","t":"dropdown"},{"q":"2","a":"Glenn","t":"dropdown"},{"q":"2","a":"Humboldt","t":"dropdown"},{"q":"2","a":"Imperial","t":"dropdown"},{"q":"2","a":"Inyo","t":"dropdown"},{"q":"2","a":"Kern","t":"dropdown"},{"q":"2","a":"Kings","t":"dropdown"},{"q":"2","a":"Lake","t":"dropdown"},{"q":"2","a":"Lassen","t":"dropdown"},{"q":"2","a":"Los Angeles","t":"dropdown"},{"q":"2","a":"Madera","t":"dropdown"},{"q":"2","a":"Marin","t":"dropdown"},{"q":"2","a":"Mariposa","t":"dropdown"},{"q":"2","a":"Mendocino","t":"dropdown"},{"q":"2","a":"Merced","t":"dropdown"},{"q":"2","a":"Modoc","t":"dropdown"},{"q":"2","a":"Mono","t":"dropdown"},{"q":"2","a":"Monterey","t":"dropdown"},{"q":"2","a":"Napa","t":"dropdown"},{"q":"2","a":"Nevada","t":"dropdown"},{"q":"2","a":"Orange","t":"dropdown"},{"q":"2","a":"Placer","t":"dropdown"},{"q":"2","a":"Plumas","t":"dropdown"},{"q":"2","a":"Riverside","t":"dropdown"},{"q":"2","a":"Sacramento","t":"dropdown"},{"q":"2","a":"San Benito","t":"dropdown"},{"q":"2","a":"San Bernardino","t":"dropdown"},{"q":"2","a":"San Diego","t":"dropdown"},{"q":"2","a":"San Francisco","t":"dropdown"},{"q":"2","a":"San Joaquin","t":"dropdown"},{"q":"2","a":"San Luis Obispo","t":"dropdown"},{"q":"2","a":"San Mateo","t":"dropdown"},{"q":"2","a":"Santa Barbara","t":"dropdown"},{"q":"2","a":"Santa Clara","t":"dropdown"},{"q":"2","a":"Santa Cruz","t":"dropdown"},{"q":"2","a":"Shasta","t":"dropdown"},{"q":"2","a":"Sierra","t":"dropdown"},{"q":"2","a":"Siskiyou","t":"dropdown"},{"q":"2","a":"Solano","t":"dropdown"},{"q":"2","a":"Sonoma","t":"dropdown"},{"q":"2","a":"Stanislaus","t":"dropdown"},{"q":"2","a":"Sutter","t":"dropdown"},{"q":"2","a":"Tehama","t":"dropdown"},{"q":"2","a":"Trinity","t":"dropdown"},{"q":"2","a":"Tulare","t":"dropdown"},{"q":"2","a":"Tuolumne","t":"dropdown"},{"q":"2","a":"Ventura","t":"dropdown"},{"q":"2","a":"Yolo","t":"dropdown"},{"q":"2","a":"Yuba","t":"dropdown"}],"alwaysVisibleStacked":false,"options":[]},"4":{"type":"text","nameId":"case_number","logic":[{"q":"3","a":"Any Text","t":"multipleTextboxes"}],"alwaysVisibleStacked":false,"options":[]},"5":{"type":"bigParagraph","nameId":"paid_case_name","logic":[{"q":"4","a":"Any Text","t":"text"}],"alwaysVisibleStacked":false,"options":[]},"6":{"type":"text","nameId":"paid_filer_name","logic":[{"q":"5","a":"Any Text","t":"bigParagraph"}],"alwaysVisibleStacked":false,"options":[]},"7":{"type":"multipleTextboxes","nameId":"paid_filer_mailing","logic":[{"q":"6","a":"Any Text","t":"text"}],"alwaysVisibleStacked":false,"options":[]},"8":{"type":"phone","nameId":"paid_filer_phone","logic":[{"q":"6","a":"Any Text","t":"text"}],"alwaysVisibleStacked":false,"options":[]},"9":{"type":"dropdown","nameId":"paid_role","logic":[{"q":"8","a":"Any Text","t":"phone"}],"alwaysVisibleStacked":false,"options":["The judgment creditor (the person or business the court ordered to be paid)","An assignee of record (the judgment was assigned to me, and the assignment was filed with the court)"]},"10":{"type":"text","nameId":"paid_owed_to","logic":[{"q":"9","a":"The judgment creditor (the person or business the court ordered to be paid)","t":"dropdown"},{"q":"9","a":"An assignee of record (the judgment was assigned to me, and the assignment was filed with the court)","t":"dropdown"}],"alwaysVisibleStacked":false,"options":[]},"11":{"type":"date","nameId":"paid_satisfied_date","logic":[{"q":"10","a":"Any Text","t":"text"}],"alwaysVisibleStacked":false,"options":[]},"12":{"type":"dropdown","nameId":"paid_debtors_scope","logic":[{"q":"11","a":"Any Text","t":"date"}],"alwaysVisibleStacked":false,"options":["For all of the judgment debtors","Only for some of the judgment debtors"]},"13":{"type":"numberedDropdown","nameId":"paid_debtor","logic":[{"q":"12","a":"Only for some of the judgment debtors","t":"dropdown"}],"alwaysVisibleStacked":false,"options":["1","2","3","4","5","6","7","8","9","10","11","12","13","14","15","16","17","18","19","20"]}};
-window.__BAKED_FILLS__ = {"maximum":{"values":{"paid_situation":"It has been paid in full, or satisfied another way, and no Abstract of Judgment has been recorded","paid_situation_dropdown":"It has been paid in full, or satisfied another way, and no Abstract of Judgment has been recorded","court_name":"Yuba","court_name_yuba":true,"court_name_dropdown":"Yuba","court_street":"court_street","court_city":"court_city","court_state":"California","court_state_california":true,"court_state_hidden":"California","court_state_short":"CA","court_zip_code":"90210","case_number":"case_number Maria Elena Ro[end]","paid_case_name":"paid_case_name Maria Elena Rodriguez-Vasquez 1847 North Willowbroo[end]","paid_filer_name":"paid_filer_name Maria Elena Rodriguez-Vasquez[end]","paid_filer_street":"paid_filer_street","paid_filer_city":"paid_filer_city","paid_filer_state":"Wyoming","paid_filer_state_wyoming":true,"paid_filer_state_hidden":"Wyoming","paid_filer_state_short":"WY","paid_filer_zip":"90210","paid_filer_phone":"(555) 555-5555","paid_role":"An assignee of record (the judgment was assigned to me, and the assignment was filed with the court)","paid_role_dropdown":"An assignee of record (the judgment was assigned to me, and the assignment was filed with the court)","paid_owed_to":"Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los An[end]","paid_satisfied_date":"2024-06-15","paid_debtors_scope":"Only for some of the judgment debtors","paid_debtors_scope_dropdown":"Only for some of the judgment debtors","paid_debtor":"20","paid_debtor_20":true,"paid_debtor_1_name":"paid_debtor_1_name Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenu[end]","paid_debtor_1_street":"paid_debtor_1_street Maria Elena Rodriguez-Vasq[end]","paid_debtor_1_city":"~btor_1_city[end]","paid_debtor_1_state":"Wyoming","paid_debtor_1_state_wyoming":true,"paid_debtor_1_state_hidden":"Wyoming","paid_debtor_1_state_short":"WY","paid_debtor_1_zip_code":"90210","paid_debtor_2_name":"paid_debtor_2_name Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenu[end]","paid_debtor_2_street":"paid_debtor_2_street Maria Elena Rodriguez-Vasq[end]","paid_debtor_2_city":"~btor_2_city[end]","paid_debtor_2_state":"Wyoming","paid_debtor_2_state_wyoming":true,"paid_debtor_2_state_hidden":"Wyoming","paid_debtor_2_state_short":"WY","paid_debtor_2_zip_code":"90210","paid_debtor_3_name":"paid_debtor_3_name Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenu[end]","paid_debtor_3_street":"paid_debtor_3_street Maria Elena Rodriguez-Vasq[end]","paid_debtor_3_city":"~btor_3_city[end]","paid_debtor_3_state":"Wyoming","paid_debtor_3_state_wyoming":true,"paid_debtor_3_state_hidden":"Wyoming","paid_debtor_3_state_short":"WY","paid_debtor_3_zip_code":"90210","paid_debtor_4_name":"paid_debtor_4_name Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenu[end]","paid_debtor_4_street":"paid_debtor_4_street Maria Elena Rodriguez-Vasq[end]","paid_debtor_4_city":"~btor_4_city[end]","paid_debtor_4_state":"Wyoming","paid_debtor_4_state_wyoming":true,"paid_debtor_4_state_hidden":"Wyoming","paid_debtor_4_state_short":"WY","paid_debtor_4_zip_code":"90210","paid_debtor_5_name":"paid_debtor_5_name","paid_debtor_5_street":"paid_debtor_5_street","paid_debtor_5_city":"paid_debtor_5_city","paid_debtor_5_state":"Wyoming","paid_debtor_5_state_wyoming":true,"paid_debtor_5_state_hidden":"Wyoming","paid_debtor_5_state_short":"WY","paid_debtor_5_zip_code":"90210","paid_debtor_6_name":"paid_debtor_6_name","paid_debtor_6_street":"paid_debtor_6_street","paid_debtor_6_city":"paid_debtor_6_city","paid_debtor_6_state":"Wyoming","paid_debtor_6_state_wyoming":true,"paid_debtor_6_state_hidden":"Wyoming","paid_debtor_6_state_short":"WY","paid_debtor_6_zip_code":"90210","paid_debtor_7_name":"paid_debtor_7_name","paid_debtor_7_street":"paid_debtor_7_street","paid_debtor_7_city":"paid_debtor_7_city","paid_debtor_7_state":"Wyoming","paid_debtor_7_state_wyoming":true,"paid_debtor_7_state_hidden":"Wyoming","paid_debtor_7_state_short":"WY","paid_debtor_7_zip_code":"90210","paid_debtor_8_name":"paid_debtor_8_name","paid_debtor_8_street":"paid_debtor_8_street","paid_debtor_8_city":"paid_debtor_8_city","paid_debtor_8_state":"Wyoming","paid_debtor_8_state_wyoming":true,"paid_debtor_8_state_hidden":"Wyoming","paid_debtor_8_state_short":"WY","paid_debtor_8_zip_code":"90210","paid_debtor_9_name":"paid_debtor_9_name","paid_debtor_9_street":"paid_debtor_9_street","paid_debtor_9_city":"paid_debtor_9_city","paid_debtor_9_state":"Wyoming","paid_debtor_9_state_wyoming":true,"paid_debtor_9_state_hidden":"Wyoming","paid_debtor_9_state_short":"WY","paid_debtor_9_zip_code":"90210","paid_debtor_10_name":"paid_debtor_10_name","paid_debtor_10_street":"paid_debtor_10_street","paid_debtor_10_city":"paid_debtor_10_city","paid_debtor_10_state":"Wyoming","paid_debtor_10_state_wyoming":true,"paid_debtor_10_state_hidden":"Wyoming","paid_debtor_10_state_short":"WY","paid_debtor_10_zip_code":"90210","paid_debtor_11_name":"paid_debtor_11_name","paid_debtor_11_street":"paid_debtor_11_street","paid_debtor_11_city":"paid_debtor_11_city","paid_debtor_11_state":"Wyoming","paid_debtor_11_state_wyoming":true,"paid_debtor_11_state_hidden":"Wyoming","paid_debtor_11_state_short":"WY","paid_debtor_11_zip_code":"90210","paid_debtor_12_name":"paid_debtor_12_name","paid_debtor_12_street":"paid_debtor_12_street","paid_debtor_12_city":"paid_debtor_12_city","paid_debtor_12_state":"Wyoming","paid_debtor_12_state_wyoming":true,"paid_debtor_12_state_hidden":"Wyoming","paid_debtor_12_state_short":"WY","paid_debtor_12_zip_code":"90210","paid_debtor_13_name":"paid_debtor_13_name","paid_debtor_13_street":"paid_debtor_13_street","paid_debtor_13_city":"paid_debtor_13_city","paid_debtor_13_state":"Wyoming","paid_debtor_13_state_wyoming":true,"paid_debtor_13_state_hidden":"Wyoming","paid_debtor_13_state_short":"WY","paid_debtor_13_zip_code":"90210","paid_debtor_14_name":"paid_debtor_14_name","paid_debtor_14_street":"paid_debtor_14_street","paid_debtor_14_city":"paid_debtor_14_city","paid_debtor_14_state":"Wyoming","paid_debtor_14_state_wyoming":true,"paid_debtor_14_state_hidden":"Wyoming","paid_debtor_14_state_short":"WY","paid_debtor_14_zip_code":"90210","paid_debtor_15_name":"paid_debtor_15_name","paid_debtor_15_street":"paid_debtor_15_street","paid_debtor_15_city":"paid_debtor_15_city","paid_debtor_15_state":"Wyoming","paid_debtor_15_state_wyoming":true,"paid_debtor_15_state_hidden":"Wyoming","paid_debtor_15_state_short":"WY","paid_debtor_15_zip_code":"90210","paid_debtor_16_name":"paid_debtor_16_name","paid_debtor_16_street":"paid_debtor_16_street","paid_debtor_16_city":"paid_debtor_16_city","paid_debtor_16_state":"Wyoming","paid_debtor_16_state_wyoming":true,"paid_debtor_16_state_hidden":"Wyoming","paid_debtor_16_state_short":"WY","paid_debtor_16_zip_code":"90210","paid_debtor_17_name":"paid_debtor_17_name","paid_debtor_17_street":"paid_debtor_17_street","paid_debtor_17_city":"paid_debtor_17_city","paid_debtor_17_state":"Wyoming","paid_debtor_17_state_wyoming":true,"paid_debtor_17_state_hidden":"Wyoming","paid_debtor_17_state_short":"WY","paid_debtor_17_zip_code":"90210","paid_debtor_18_name":"paid_debtor_18_name","paid_debtor_18_street":"paid_debtor_18_street","paid_debtor_18_city":"paid_debtor_18_city","paid_debtor_18_state":"Wyoming","paid_debtor_18_state_wyoming":true,"paid_debtor_18_state_hidden":"Wyoming","paid_debtor_18_state_short":"WY","paid_debtor_18_zip_code":"90210","paid_debtor_19_name":"paid_debtor_19_name","paid_debtor_19_street":"paid_debtor_19_street","paid_debtor_19_city":"paid_debtor_19_city","paid_debtor_19_state":"Wyoming","paid_debtor_19_state_wyoming":true,"paid_debtor_19_state_hidden":"Wyoming","paid_debtor_19_state_short":"WY","paid_debtor_19_zip_code":"90210","paid_debtor_20_name":"paid_debtor_20_name","paid_debtor_20_street":"paid_debtor_20_street","paid_debtor_20_city":"paid_debtor_20_city","paid_debtor_20_state":"Wyoming","paid_debtor_20_state_wyoming":true,"paid_debtor_20_state_hidden":"Wyoming","paid_debtor_20_state_short":"WY","paid_debtor_20_zip_code":"90210","acknowledgment_of_satisfaction_of_judgment_small_claims__default_checkbox":true,"paid_debtors_attachment":true,"__projectId":"p_sc290_satisfaction_of_judgment","court_state_zip":"CA 90210","court_street_address":"court_street, court_city, CA 90210","case_short_title":"paid_case_name Maria Elena Rodriguez-Vasquez 1847 North Willowbroo[end]","paid_filer_mailing_line_1":"paid_filer_street","paid_filer_city_state":"paid_filer_city, WY","paid_filer_mailing_line_2":"paid_filer_city, WY 90210","paid_debtors_continued":"More judgment debtors are listed on the attached form MC-025 (SC-290, Item 3b).","user_county":"Los Angeles County","paid_filer_county":"Los Angeles County","court_name_and_street_address":"Yuba, court_street, court_city, CA 90210","paid_signature_name":"paid_filer_name Maria Elena Rodriguez-Vasquez[end]","paid_situation_full":true,"paid_role_assignee":true,"paid_some_debtors":true,"user_firstname":"user_firstname","user_lastname":"user_lastname","user_email":"test@example.com","user_phone":"(555) 555-5555","user_street":"user_street","user_city":"user_city","user_state":"Test Value","user_zip":"90210"},"shown":["question-container-1","question-container-2","question-container-3","question-container-4","question-container-5","question-container-6","question-container-7","question-container-8","question-container-9","question-container-10","question-container-11","question-container-12","question-container-13"],"markers":true,"logic":"5681:ro5x9o"},"minimum":{"values":{"paid_situation":"It has been paid in full, or satisfied another way, and no Abstract of Judgment has been recorded","paid_situation_dropdown":"It has been paid in full, or satisfied another way, and no Abstract of Judgment has been recorded","court_name":"Del Norte","court_name_del_norte":true,"court_name_dropdown":"Del Norte","court_street":"court_street","court_city":"court_city","court_state":"California","court_state_california":true,"court_state_hidden":"California","court_state_short":"CA","court_zip_code":"90210","case_number":"case_number","paid_case_name":"paid_case_name","paid_filer_name":"paid_filer_name","paid_filer_street":"paid_filer_street","paid_filer_city":"paid_filer_city","paid_filer_state":"Illinois","paid_filer_state_illinois":true,"paid_filer_state_hidden":"Illinois","paid_filer_state_short":"IL","paid_filer_zip":"90210","paid_filer_phone":"(555) 555-5555","paid_role":"An assignee of record (the judgment was assigned to me, and the assignment was filed with the court)","paid_role_dropdown":"An assignee of record (the judgment was assigned to me, and the assignment was filed with the court)","paid_owed_to":"paid_owed_to","paid_satisfied_date":"2024-06-15","paid_debtors_scope":"For all of the judgment debtors","paid_debtors_scope_dropdown":"For all of the judgment debtors","__projectId":"p_sc290_satisfaction_of_judgment","court_state_zip":"CA 90210","court_street_address":"court_street, court_city, CA 90210","case_short_title":"paid_case_name","paid_filer_mailing_line_1":"paid_filer_street","paid_filer_city_state":"paid_filer_city, IL","paid_filer_mailing_line_2":"paid_filer_city, IL 90210","user_county":"Los Angeles County","paid_filer_county":"Los Angeles County","court_name_and_street_address":"Del Norte, court_street, court_city, CA 90210","paid_signature_name":"paid_filer_name","paid_situation_full":true,"paid_role_assignee":true,"paid_all_debtors":true,"user_firstname":"user_firstname","user_lastname":"user_lastname","user_email":"test@example.com","user_phone":"(555) 555-5555","user_street":"user_street","user_city":"user_city","user_state":"Test Value","user_zip":"90210"},"shown":["question-container-1","question-container-2","question-container-3","question-container-4","question-container-5","question-container-6","question-container-7","question-container-8","question-container-9","question-container-10","question-container-11","question-container-12"],"markers":true,"logic":"5681:ro5x9o"},"bakedAt":"2026-12-11T03:20:34.171Z"};
+var questionSlugMap = {"1":"which_of_these_describes_the_judgment","2":"which_county_is_the_court_in","3":"what_is_the_court_s_street_address","4":"what_is_the_case_number","5":"what_is_the_case_name","6":"what_is_your_full_name_or_your_business_s_name","7":"what_is_your_mailing_address","8":"what_is_your_phone_number","9":"are_you_the_judgment_creditor_or_an_assignee_of_record","10":"who_is_the_judgment_owed_to","11":"on_what_date_was_the_judgment_paid_or_satisfied","12":"has_the_judgment_been_fully_paid_or_satisfied_for_all_of_the_judgment_debtors","13":"how_many_judgment_debtors_have_fully_paid_or_satisfied_the_judgment","14":"what_kind_of_case_was_the_judgment_made_in","15":"which_of_these_describes_you"};
+var questionNameIds = {"1":"paid_situation","2":"court_name","3":"court_location","4":"case_number","5":"paid_case_name","6":"paid_filer_name","7":"paid_filer_mailing","8":"paid_filer_phone","9":"paid_role","10":"paid_owed_to","11":"paid_satisfied_date","12":"paid_debtors_scope","13":"paid_debtor","14":"paid_case_kind","15":"paid_filer_side"};
+window.__FORM_LOGIC__ = {"1":{"type":"dropdown","nameId":"paid_situation","logic":[{"q":"15","a":"The judgment says I'm owed the money, or it was assigned to me","t":"dropdown"}],"alwaysVisibleStacked":false,"options":["It has been paid in full, or satisfied another way, and no Abstract of Judgment has been recorded","Only part of it has been paid","An Abstract of Judgment (form EJ-001) has been recorded for it","Nothing has been paid yet"]},"2":{"type":"dropdown","nameId":"court_name","logic":[{"q":"1","a":"It has been paid in full, or satisfied another way, and no Abstract of Judgment has been recorded","t":"dropdown"}],"alwaysVisibleStacked":false,"options":["Alameda","Alpine","Amador","Butte","Calaveras","Colusa","Contra Costa","Del Norte","El Dorado","Fresno","Glenn","Humboldt","Imperial","Inyo","Kern","Kings","Lake","Lassen","Los Angeles","Madera","Marin","Mariposa","Mendocino","Merced","Modoc","Mono","Monterey","Napa","Nevada","Orange","Placer","Plumas","Riverside","Sacramento","San Benito","San Bernardino","San Diego","San Francisco","San Joaquin","San Luis Obispo","San Mateo","Santa Barbara","Santa Clara","Santa Cruz","Shasta","Sierra","Siskiyou","Solano","Sonoma","Stanislaus","Sutter","Tehama","Trinity","Tulare","Tuolumne","Ventura","Yolo","Yuba"]},"3":{"type":"multipleTextboxes","nameId":"court_location","logic":[{"q":"2","a":"Alameda","t":"dropdown"},{"q":"2","a":"Alpine","t":"dropdown"},{"q":"2","a":"Amador","t":"dropdown"},{"q":"2","a":"Butte","t":"dropdown"},{"q":"2","a":"Calaveras","t":"dropdown"},{"q":"2","a":"Colusa","t":"dropdown"},{"q":"2","a":"Contra Costa","t":"dropdown"},{"q":"2","a":"Del Norte","t":"dropdown"},{"q":"2","a":"El Dorado","t":"dropdown"},{"q":"2","a":"Fresno","t":"dropdown"},{"q":"2","a":"Glenn","t":"dropdown"},{"q":"2","a":"Humboldt","t":"dropdown"},{"q":"2","a":"Imperial","t":"dropdown"},{"q":"2","a":"Inyo","t":"dropdown"},{"q":"2","a":"Kern","t":"dropdown"},{"q":"2","a":"Kings","t":"dropdown"},{"q":"2","a":"Lake","t":"dropdown"},{"q":"2","a":"Lassen","t":"dropdown"},{"q":"2","a":"Los Angeles","t":"dropdown"},{"q":"2","a":"Madera","t":"dropdown"},{"q":"2","a":"Marin","t":"dropdown"},{"q":"2","a":"Mariposa","t":"dropdown"},{"q":"2","a":"Mendocino","t":"dropdown"},{"q":"2","a":"Merced","t":"dropdown"},{"q":"2","a":"Modoc","t":"dropdown"},{"q":"2","a":"Mono","t":"dropdown"},{"q":"2","a":"Monterey","t":"dropdown"},{"q":"2","a":"Napa","t":"dropdown"},{"q":"2","a":"Nevada","t":"dropdown"},{"q":"2","a":"Orange","t":"dropdown"},{"q":"2","a":"Placer","t":"dropdown"},{"q":"2","a":"Plumas","t":"dropdown"},{"q":"2","a":"Riverside","t":"dropdown"},{"q":"2","a":"Sacramento","t":"dropdown"},{"q":"2","a":"San Benito","t":"dropdown"},{"q":"2","a":"San Bernardino","t":"dropdown"},{"q":"2","a":"San Diego","t":"dropdown"},{"q":"2","a":"San Francisco","t":"dropdown"},{"q":"2","a":"San Joaquin","t":"dropdown"},{"q":"2","a":"San Luis Obispo","t":"dropdown"},{"q":"2","a":"San Mateo","t":"dropdown"},{"q":"2","a":"Santa Barbara","t":"dropdown"},{"q":"2","a":"Santa Clara","t":"dropdown"},{"q":"2","a":"Santa Cruz","t":"dropdown"},{"q":"2","a":"Shasta","t":"dropdown"},{"q":"2","a":"Sierra","t":"dropdown"},{"q":"2","a":"Siskiyou","t":"dropdown"},{"q":"2","a":"Solano","t":"dropdown"},{"q":"2","a":"Sonoma","t":"dropdown"},{"q":"2","a":"Stanislaus","t":"dropdown"},{"q":"2","a":"Sutter","t":"dropdown"},{"q":"2","a":"Tehama","t":"dropdown"},{"q":"2","a":"Trinity","t":"dropdown"},{"q":"2","a":"Tulare","t":"dropdown"},{"q":"2","a":"Tuolumne","t":"dropdown"},{"q":"2","a":"Ventura","t":"dropdown"},{"q":"2","a":"Yolo","t":"dropdown"},{"q":"2","a":"Yuba","t":"dropdown"}],"alwaysVisibleStacked":false,"options":[]},"4":{"type":"text","nameId":"case_number","logic":[{"q":"3","a":"Any Text","t":"multipleTextboxes"}],"alwaysVisibleStacked":false,"options":[]},"5":{"type":"bigParagraph","nameId":"paid_case_name","logic":[{"q":"4","a":"Any Text","t":"text"}],"alwaysVisibleStacked":false,"options":[]},"6":{"type":"text","nameId":"paid_filer_name","logic":[{"q":"5","a":"Any Text","t":"bigParagraph"}],"alwaysVisibleStacked":false,"options":[]},"7":{"type":"multipleTextboxes","nameId":"paid_filer_mailing","logic":[{"q":"6","a":"Any Text","t":"text"}],"alwaysVisibleStacked":false,"options":[]},"8":{"type":"phone","nameId":"paid_filer_phone","logic":[{"q":"6","a":"Any Text","t":"text"}],"alwaysVisibleStacked":false,"options":[]},"9":{"type":"dropdown","nameId":"paid_role","logic":[{"q":"6","a":"Any Text","t":"text"}],"alwaysVisibleStacked":false,"options":["The judgment creditor (the person or business the court ordered to be paid)","An assignee of record (the judgment was assigned to me, and the assignment was filed with the court)"]},"10":{"type":"text","nameId":"paid_owed_to","logic":[{"q":"9","a":"The judgment creditor (the person or business the court ordered to be paid)","t":"dropdown"},{"q":"9","a":"An assignee of record (the judgment was assigned to me, and the assignment was filed with the court)","t":"dropdown"}],"alwaysVisibleStacked":false,"options":[]},"11":{"type":"date","nameId":"paid_satisfied_date","logic":[{"q":"10","a":"Any Text","t":"text"}],"alwaysVisibleStacked":false,"options":[]},"12":{"type":"dropdown","nameId":"paid_debtors_scope","logic":[{"q":"11","a":"Any Text","t":"date"}],"alwaysVisibleStacked":false,"options":["For all of the judgment debtors","Only for some of the judgment debtors"]},"13":{"type":"numberedDropdown","nameId":"paid_debtor","logic":[{"q":"12","a":"Only for some of the judgment debtors","t":"dropdown"}],"alwaysVisibleStacked":false,"options":["1","2","3","4","5","6","7","8","9","10","11","12","13","14","15","16","17","18","19","20"]},"14":{"type":"dropdown","nameId":"paid_case_kind","logic":[],"alwaysVisibleStacked":false,"options":["A small claims case","Another kind of case, not small claims"]},"15":{"type":"dropdown","nameId":"paid_filer_side","logic":[{"q":"14","a":"A small claims case","t":"dropdown"}],"alwaysVisibleStacked":false,"options":["The judgment says I'm owed the money, or it was assigned to me","I'm the one who was ordered to pay (the judgment debtor)","Neither: I'm not owed the money, and it wasn't assigned to me"]}};
+window.__FW_ASKED_ONLY_WHEN__ = {};
+window.fwAskedOnlyWhenOpen = function (qid) { var held = window.__FW_ASKED_ONLY_WHEN_HELD__; if (held && Object.prototype.hasOwnProperty.call(held, String(qid))) return !!held[String(qid)]; var box = (window.__FW_ASKED_ONLY_WHEN__ || {})[String(qid)]; if (!box) return true; var el = document.getElementById(box); if (!el) return false; if (el.type === 'checkbox' || el.type === 'radio') return !!el.checked; return String(el.value || '').trim() !== ''; };
+window.__BAKED_FILLS__ = {"maximum":{"values":{"paid_case_kind":"A small claims case","paid_case_kind_dropdown":"A small claims case","paid_filer_side":"The judgment says I'm owed the money, or it was assigned to me","paid_filer_side_dropdown":"The judgment says I'm owed the money, or it was assigned to me","paid_situation":"It has been paid in full, or satisfied another way, and no Abstract of Judgment has been recorded","paid_situation_dropdown":"It has been paid in full, or satisfied another way, and no Abstract of Judgment has been recorded","court_name":"Yuba","court_name_yuba":true,"court_name_dropdown":"Yuba","court_street":"court_street","court_city":"court_city","court_state":"California","court_state_california":true,"court_state_hidden":"California","court_state_short":"CA","court_zip_code":"90210","case_number":"case_number Maria Elena Ro[end]","paid_case_name":"paid_case_name Maria Elena Rodriguez-Vasquez 1847 North Willowbroo[end]","paid_filer_name":"paid_filer_name Maria Elena Rodriguez-Vasquez[end]","paid_filer_street":"paid_filer_street","paid_filer_city":"paid_filer_city","paid_filer_state":"Wyoming","paid_filer_state_wyoming":true,"paid_filer_state_hidden":"Wyoming","paid_filer_state_short":"WY","paid_filer_zip":"90210","paid_filer_phone":"(555) 555-5555","paid_role":"An assignee of record (the judgment was assigned to me, and the assignment was filed with the court)","paid_role_dropdown":"An assignee of record (the judgment was assigned to me, and the assignment was filed with the court)","paid_owed_to":"Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los An[end]","paid_satisfied_date":"2024-06-15","paid_debtors_scope":"Only for some of the judgment debtors","paid_debtors_scope_dropdown":"Only for some of the judgment debtors","paid_debtor":"20","paid_debtor_20":true,"paid_debtor_1_name":"paid_debtor_1_name Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenu[end]","paid_debtor_1_street":"paid_debtor_1_street Maria Elena Rodriguez-Vasq[end]","paid_debtor_1_city":"~btor_1_city[end]","paid_debtor_1_state":"Zimbabwe","paid_debtor_1_state_zimbabwe":true,"paid_debtor_1_state_hidden":"Zimbabwe","paid_debtor_1_state_short":"Zimbabwe","paid_debtor_1_zip_code":"90210","paid_debtor_2_name":"paid_debtor_2_name Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenu[end]","paid_debtor_2_street":"paid_debtor_2_street Maria Elena Rodriguez-Vasq[end]","paid_debtor_2_city":"~btor_2_city[end]","paid_debtor_2_state":"Zimbabwe","paid_debtor_2_state_zimbabwe":true,"paid_debtor_2_state_hidden":"Zimbabwe","paid_debtor_2_state_short":"Zimbabwe","paid_debtor_2_zip_code":"90210","paid_debtor_3_name":"paid_debtor_3_name Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenu[end]","paid_debtor_3_street":"paid_debtor_3_street Maria Elena Rodriguez-Vasq[end]","paid_debtor_3_city":"~btor_3_city[end]","paid_debtor_3_state":"Zimbabwe","paid_debtor_3_state_zimbabwe":true,"paid_debtor_3_state_hidden":"Zimbabwe","paid_debtor_3_state_short":"Zimbabwe","paid_debtor_3_zip_code":"90210","paid_debtor_4_name":"paid_debtor_4_name Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenu[end]","paid_debtor_4_street":"paid_debtor_4_street Maria Elena Rodriguez-Vasq[end]","paid_debtor_4_city":"~btor_4_city[end]","paid_debtor_4_state":"Zimbabwe","paid_debtor_4_state_zimbabwe":true,"paid_debtor_4_state_hidden":"Zimbabwe","paid_debtor_4_state_short":"Zimbabwe","paid_debtor_4_zip_code":"90210","paid_debtor_5_name":"paid_debtor_5_name","paid_debtor_5_street":"paid_debtor_5_street","paid_debtor_5_city":"paid_debtor_5_city","paid_debtor_5_state":"Zimbabwe","paid_debtor_5_state_zimbabwe":true,"paid_debtor_5_state_hidden":"Zimbabwe","paid_debtor_5_state_short":"Zimbabwe","paid_debtor_5_zip_code":"90210","paid_debtor_6_name":"paid_debtor_6_name","paid_debtor_6_street":"paid_debtor_6_street","paid_debtor_6_city":"paid_debtor_6_city","paid_debtor_6_state":"Zimbabwe","paid_debtor_6_state_zimbabwe":true,"paid_debtor_6_state_hidden":"Zimbabwe","paid_debtor_6_state_short":"Zimbabwe","paid_debtor_6_zip_code":"90210","paid_debtor_7_name":"paid_debtor_7_name","paid_debtor_7_street":"paid_debtor_7_street","paid_debtor_7_city":"paid_debtor_7_city","paid_debtor_7_state":"Zimbabwe","paid_debtor_7_state_zimbabwe":true,"paid_debtor_7_state_hidden":"Zimbabwe","paid_debtor_7_state_short":"Zimbabwe","paid_debtor_7_zip_code":"90210","paid_debtor_8_name":"paid_debtor_8_name","paid_debtor_8_street":"paid_debtor_8_street","paid_debtor_8_city":"paid_debtor_8_city","paid_debtor_8_state":"Zimbabwe","paid_debtor_8_state_zimbabwe":true,"paid_debtor_8_state_hidden":"Zimbabwe","paid_debtor_8_state_short":"Zimbabwe","paid_debtor_8_zip_code":"90210","paid_debtor_9_name":"paid_debtor_9_name","paid_debtor_9_street":"paid_debtor_9_street","paid_debtor_9_city":"paid_debtor_9_city","paid_debtor_9_state":"Zimbabwe","paid_debtor_9_state_zimbabwe":true,"paid_debtor_9_state_hidden":"Zimbabwe","paid_debtor_9_state_short":"Zimbabwe","paid_debtor_9_zip_code":"90210","paid_debtor_10_name":"paid_debtor_10_name","paid_debtor_10_street":"paid_debtor_10_street","paid_debtor_10_city":"paid_debtor_10_city","paid_debtor_10_state":"Zimbabwe","paid_debtor_10_state_zimbabwe":true,"paid_debtor_10_state_hidden":"Zimbabwe","paid_debtor_10_state_short":"Zimbabwe","paid_debtor_10_zip_code":"90210","paid_debtor_11_name":"paid_debtor_11_name","paid_debtor_11_street":"paid_debtor_11_street","paid_debtor_11_city":"paid_debtor_11_city","paid_debtor_11_state":"Zimbabwe","paid_debtor_11_state_zimbabwe":true,"paid_debtor_11_state_hidden":"Zimbabwe","paid_debtor_11_state_short":"Zimbabwe","paid_debtor_11_zip_code":"90210","paid_debtor_12_name":"paid_debtor_12_name","paid_debtor_12_street":"paid_debtor_12_street","paid_debtor_12_city":"paid_debtor_12_city","paid_debtor_12_state":"Zimbabwe","paid_debtor_12_state_zimbabwe":true,"paid_debtor_12_state_hidden":"Zimbabwe","paid_debtor_12_state_short":"Zimbabwe","paid_debtor_12_zip_code":"90210","paid_debtor_13_name":"paid_debtor_13_name","paid_debtor_13_street":"paid_debtor_13_street","paid_debtor_13_city":"paid_debtor_13_city","paid_debtor_13_state":"Zimbabwe","paid_debtor_13_state_zimbabwe":true,"paid_debtor_13_state_hidden":"Zimbabwe","paid_debtor_13_state_short":"Zimbabwe","paid_debtor_13_zip_code":"90210","paid_debtor_14_name":"paid_debtor_14_name","paid_debtor_14_street":"paid_debtor_14_street","paid_debtor_14_city":"paid_debtor_14_city","paid_debtor_14_state":"Zimbabwe","paid_debtor_14_state_zimbabwe":true,"paid_debtor_14_state_hidden":"Zimbabwe","paid_debtor_14_state_short":"Zimbabwe","paid_debtor_14_zip_code":"90210","paid_debtor_15_name":"paid_debtor_15_name","paid_debtor_15_street":"paid_debtor_15_street","paid_debtor_15_city":"paid_debtor_15_city","paid_debtor_15_state":"Zimbabwe","paid_debtor_15_state_zimbabwe":true,"paid_debtor_15_state_hidden":"Zimbabwe","paid_debtor_15_state_short":"Zimbabwe","paid_debtor_15_zip_code":"90210","paid_debtor_16_name":"paid_debtor_16_name","paid_debtor_16_street":"paid_debtor_16_street","paid_debtor_16_city":"paid_debtor_16_city","paid_debtor_16_state":"Zimbabwe","paid_debtor_16_state_zimbabwe":true,"paid_debtor_16_state_hidden":"Zimbabwe","paid_debtor_16_state_short":"Zimbabwe","paid_debtor_16_zip_code":"90210","paid_debtor_17_name":"paid_debtor_17_name","paid_debtor_17_street":"paid_debtor_17_street","paid_debtor_17_city":"paid_debtor_17_city","paid_debtor_17_state":"Zimbabwe","paid_debtor_17_state_zimbabwe":true,"paid_debtor_17_state_hidden":"Zimbabwe","paid_debtor_17_state_short":"Zimbabwe","paid_debtor_17_zip_code":"90210","paid_debtor_18_name":"paid_debtor_18_name","paid_debtor_18_street":"paid_debtor_18_street","paid_debtor_18_city":"paid_debtor_18_city","paid_debtor_18_state":"Zimbabwe","paid_debtor_18_state_zimbabwe":true,"paid_debtor_18_state_hidden":"Zimbabwe","paid_debtor_18_state_short":"Zimbabwe","paid_debtor_18_zip_code":"90210","paid_debtor_19_name":"paid_debtor_19_name","paid_debtor_19_street":"paid_debtor_19_street","paid_debtor_19_city":"paid_debtor_19_city","paid_debtor_19_state":"Zimbabwe","paid_debtor_19_state_zimbabwe":true,"paid_debtor_19_state_hidden":"Zimbabwe","paid_debtor_19_state_short":"Zimbabwe","paid_debtor_19_zip_code":"90210","paid_debtor_20_name":"paid_debtor_20_name","paid_debtor_20_street":"paid_debtor_20_street","paid_debtor_20_city":"paid_debtor_20_city","paid_debtor_20_state":"Zimbabwe","paid_debtor_20_state_zimbabwe":true,"paid_debtor_20_state_hidden":"Zimbabwe","paid_debtor_20_state_short":"Zimbabwe","paid_debtor_20_zip_code":"90210","acknowledgment_of_satisfaction_of_judgment_small_claims__default_checkbox":true,"paid_debtors_attachment":true,"__projectId":"p_sc290_satisfaction_of_judgment","court_state_zip":"CA 90210","court_street_address":"court_street, court_city, CA 90210","case_short_title":"paid_case_name Maria Elena Rodriguez-Vasquez 1847 North Willowbroo[end]","paid_filer_mailing_line_1":"paid_filer_street","paid_filer_city_state":"paid_filer_city, WY","paid_filer_mailing_line_2":"paid_filer_city, WY 90210","paid_debtors_continued":"More judgment debtors are listed on the attached form MC-025 (SC-290, Item 3b).","user_county":"Los Angeles County","paid_filer_county":"Los Angeles County","court_name_and_street_address":"Yuba, court_street, court_city, CA 90210","paid_signature_name":"paid_filer_name Maria Elena Rodriguez-Vasquez[end]","paid_situation_full":true,"paid_role_assignee":true,"paid_some_debtors":true,"paid_case_kind_small_claims":true,"paid_side_owed":true,"user_firstname":"user_firstname","user_lastname":"user_lastname","user_email":"test@example.com","user_phone":"(555) 555-5555","user_street":"user_street","user_city":"user_city","user_state":"Test Value","user_zip":"90210"},"shown":["question-container-14","question-container-15","question-container-1","question-container-2","question-container-3","question-container-4","question-container-5","question-container-6","question-container-7","question-container-8","question-container-9","question-container-10","question-container-11","question-container-12","question-container-13"],"markers":true,"logic":"6156:19knpbc"},"minimum":{"values":{"paid_case_kind":"A small claims case","paid_case_kind_dropdown":"A small claims case","paid_filer_side":"The judgment says I'm owed the money, or it was assigned to me","paid_filer_side_dropdown":"The judgment says I'm owed the money, or it was assigned to me","paid_situation":"It has been paid in full, or satisfied another way, and no Abstract of Judgment has been recorded","paid_situation_dropdown":"It has been paid in full, or satisfied another way, and no Abstract of Judgment has been recorded","court_name":"Del Norte","court_name_del_norte":true,"court_name_dropdown":"Del Norte","court_street":"court_street","court_city":"court_city","court_state":"California","court_state_california":true,"court_state_hidden":"California","court_state_short":"CA","court_zip_code":"90210","case_number":"case_number","paid_case_name":"paid_case_name","paid_filer_name":"paid_filer_name","paid_filer_street":"paid_filer_street","paid_filer_city":"paid_filer_city","paid_filer_state":"Illinois","paid_filer_state_illinois":true,"paid_filer_state_hidden":"Illinois","paid_filer_state_short":"IL","paid_filer_zip":"90210","paid_filer_phone":"(555) 555-5555","paid_role":"An assignee of record (the judgment was assigned to me, and the assignment was filed with the court)","paid_role_dropdown":"An assignee of record (the judgment was assigned to me, and the assignment was filed with the court)","paid_owed_to":"paid_owed_to","paid_satisfied_date":"2024-06-15","paid_debtors_scope":"For all of the judgment debtors","paid_debtors_scope_dropdown":"For all of the judgment debtors","__projectId":"p_sc290_satisfaction_of_judgment","court_state_zip":"CA 90210","court_street_address":"court_street, court_city, CA 90210","case_short_title":"paid_case_name","paid_filer_mailing_line_1":"paid_filer_street","paid_filer_city_state":"paid_filer_city, IL","paid_filer_mailing_line_2":"paid_filer_city, IL 90210","user_county":"Los Angeles County","paid_filer_county":"Los Angeles County","court_name_and_street_address":"Del Norte, court_street, court_city, CA 90210","paid_signature_name":"paid_filer_name","paid_situation_full":true,"paid_role_assignee":true,"paid_all_debtors":true,"paid_case_kind_small_claims":true,"paid_side_owed":true,"user_firstname":"user_firstname","user_lastname":"user_lastname","user_email":"test@example.com","user_phone":"(555) 555-5555","user_street":"user_street","user_city":"user_city","user_state":"Test Value","user_zip":"90210"},"shown":["question-container-14","question-container-15","question-container-1","question-container-2","question-container-3","question-container-4","question-container-5","question-container-6","question-container-7","question-container-8","question-container-9","question-container-10","question-container-11","question-container-12"],"markers":true,"logic":"6156:19knpbc"},"bakedAt":"2026-12-15T15:53:00.207Z"};
 var linkedCheckboxes = [];
 var inverseCheckboxes = [];
 var checkboxRequiredMap = {};
@@ -5130,7 +5170,7 @@ window.pdfPreviewQuestions = [];
             ];
             const defaultOption = document.createElement('option');
             defaultOption.value = '';
-            defaultOption.textContent = 'Select State';
+            defaultOption.textContent = 'Select a state (or country)';
             input.appendChild(defaultOption);
             states.forEach(state => {
               const option = document.createElement('option');
@@ -5138,6 +5178,18 @@ window.pdfPreviewQuestions = [];
               option.textContent = state;
               input.appendChild(option);
             });
+            // A home outside the U.S. (December 13, 2026): FL-105/GC-120 lists every place a child lived for five
+            // years, and a child who lived in another country (most special immigrant juvenile cases) could not be
+            // entered. The countries follow the states; the papers print the country's name.
+            const abroad = document.createElement('optgroup');
+            abroad.label = 'Countries outside the U.S.';
+            ['Afghanistan','Albania','Algeria','Andorra','Angola','Antigua and Barbuda','Argentina','Armenia','Australia','Austria','Azerbaijan','Bahamas','Bahrain','Bangladesh','Barbados','Belarus','Belgium','Belize','Benin','Bhutan','Bolivia','Bosnia and Herzegovina','Botswana','Brazil','Brunei','Bulgaria','Burkina Faso','Burundi','Cabo Verde','Cambodia','Cameroon','Canada','Central African Republic','Chad','Chile','China','Colombia','Comoros','Congo','Costa Rica','Croatia','Cuba','Cyprus','Czechia','Democratic Republic of the Congo','Denmark','Djibouti','Dominica','Dominican Republic','Ecuador','Egypt','El Salvador','Equatorial Guinea','Eritrea','Estonia','Eswatini','Ethiopia','Fiji','Finland','France','Gabon','Gambia','Georgia (country)','Germany','Ghana','Greece','Grenada','Guatemala','Guinea','Guinea-Bissau','Guyana','Haiti','Honduras','Hong Kong','Hungary','Iceland','India','Indonesia','Iran','Iraq','Ireland','Israel','Italy','Ivory Coast','Jamaica','Japan','Jordan','Kazakhstan','Kenya','Kiribati','Kosovo','Kuwait','Kyrgyzstan','Laos','Latvia','Lebanon','Lesotho','Liberia','Libya','Liechtenstein','Lithuania','Luxembourg','Madagascar','Malawi','Malaysia','Maldives','Mali','Malta','Marshall Islands','Mauritania','Mauritius','Mexico','Micronesia','Moldova','Monaco','Mongolia','Montenegro','Morocco','Mozambique','Myanmar','Namibia','Nauru','Nepal','Netherlands','New Zealand','Nicaragua','Niger','Nigeria','North Korea','North Macedonia','Norway','Oman','Pakistan','Palau','Palestine','Panama','Papua New Guinea','Paraguay','Peru','Philippines','Poland','Portugal','Qatar','Romania','Russia','Rwanda','Saint Kitts and Nevis','Saint Lucia','Saint Vincent and the Grenadines','Samoa','San Marino','Sao Tome and Principe','Saudi Arabia','Senegal','Serbia','Seychelles','Sierra Leone','Singapore','Slovakia','Slovenia','Solomon Islands','Somalia','South Africa','South Korea','South Sudan','Spain','Sri Lanka','Sudan','Suriname','Sweden','Switzerland','Syria','Taiwan','Tajikistan','Tanzania','Thailand','Timor-Leste','Togo','Tonga','Trinidad and Tobago','Tunisia','Turkey','Turkmenistan','Tuvalu','Uganda','Ukraine','United Arab Emirates','United Kingdom','Uruguay','Uzbekistan','Vanuatu','Vatican City','Venezuela','Vietnam','Yemen','Zambia','Zimbabwe'].forEach(country => {
+              const option = document.createElement('option');
+              option.value = country;
+              option.textContent = country;
+              abroad.appendChild(option);
+            });
+            input.appendChild(abroad);
 
             // CRITICAL FIX: Use inline onchange attribute instead of addEventListener
             // addEventListener does NOT persist when DOM is serialized to HTML via outerHTML
@@ -5404,10 +5456,16 @@ function isFieldPartOfTriggerSequence(fieldName, fieldId) {
       'South Carolina','South Dakota','Tennessee','Texas','Utah','Vermont','Virginia',
       'Washington','West Virginia','Wisconsin','Wyoming'
     ];
-    let options = '<option value="">Select State</option>';
+    let options = '<option value="">Select a state (or country)</option>';
     states.forEach(state => {
       options += '<option value="' + state + '">' + state + '</option>';
     });
+    // A home outside the U.S. (December 13, 2026): the countries follow the states; the papers print the name.
+    options += '<optgroup label="Countries outside the U.S.">';
+    ['Afghanistan','Albania','Algeria','Andorra','Angola','Antigua and Barbuda','Argentina','Armenia','Australia','Austria','Azerbaijan','Bahamas','Bahrain','Bangladesh','Barbados','Belarus','Belgium','Belize','Benin','Bhutan','Bolivia','Bosnia and Herzegovina','Botswana','Brazil','Brunei','Bulgaria','Burkina Faso','Burundi','Cabo Verde','Cambodia','Cameroon','Canada','Central African Republic','Chad','Chile','China','Colombia','Comoros','Congo','Costa Rica','Croatia','Cuba','Cyprus','Czechia','Democratic Republic of the Congo','Denmark','Djibouti','Dominica','Dominican Republic','Ecuador','Egypt','El Salvador','Equatorial Guinea','Eritrea','Estonia','Eswatini','Ethiopia','Fiji','Finland','France','Gabon','Gambia','Georgia (country)','Germany','Ghana','Greece','Grenada','Guatemala','Guinea','Guinea-Bissau','Guyana','Haiti','Honduras','Hong Kong','Hungary','Iceland','India','Indonesia','Iran','Iraq','Ireland','Israel','Italy','Ivory Coast','Jamaica','Japan','Jordan','Kazakhstan','Kenya','Kiribati','Kosovo','Kuwait','Kyrgyzstan','Laos','Latvia','Lebanon','Lesotho','Liberia','Libya','Liechtenstein','Lithuania','Luxembourg','Madagascar','Malawi','Malaysia','Maldives','Mali','Malta','Marshall Islands','Mauritania','Mauritius','Mexico','Micronesia','Moldova','Monaco','Mongolia','Montenegro','Morocco','Mozambique','Myanmar','Namibia','Nauru','Nepal','Netherlands','New Zealand','Nicaragua','Niger','Nigeria','North Korea','North Macedonia','Norway','Oman','Pakistan','Palau','Palestine','Panama','Papua New Guinea','Paraguay','Peru','Philippines','Poland','Portugal','Qatar','Romania','Russia','Rwanda','Saint Kitts and Nevis','Saint Lucia','Saint Vincent and the Grenadines','Samoa','San Marino','Sao Tome and Principe','Saudi Arabia','Senegal','Serbia','Seychelles','Sierra Leone','Singapore','Slovakia','Slovenia','Solomon Islands','Somalia','South Africa','South Korea','South Sudan','Spain','Sri Lanka','Sudan','Suriname','Sweden','Switzerland','Syria','Taiwan','Tajikistan','Tanzania','Thailand','Timor-Leste','Togo','Tonga','Trinidad and Tobago','Tunisia','Turkey','Turkmenistan','Tuvalu','Uganda','Ukraine','United Arab Emirates','United Kingdom','Uruguay','Uzbekistan','Vanuatu','Vatican City','Venezuela','Vietnam','Yemen','Zambia','Zimbabwe'].forEach(country => {
+      options += '<option value="' + country + '">' + country + '</option>';
+    });
+    options += '</optgroup>';
     // Hidden full-state input id (always different from the <select> id)
     const hiddenFullId = id + '_hidden';
     // Hidden short-state input id:
@@ -5473,7 +5531,7 @@ function isFieldPartOfTriggerSequence(fieldName, fieldId) {
       'Tennessee': 'TN','Texas': 'TX','Utah': 'UT','Vermont': 'VT','Virginia': 'VA','Washington': 'WA',
       'West Virginia': 'WV','Wisconsin': 'WI','Wyoming': 'WY'
     };
-    const short = map[full] || '';
+    const short = map[full] || full;   // a country is written out (December 13, 2026)
 
     fullField.value  = full;
     shortField.value = short;
@@ -5509,7 +5567,7 @@ function buildCheckboxName (questionId, rawNameId, labelText){
 var conditionalPDFs = [];
 var pdfLogicPDFs = [];
 var checkboxPdfEntries = [];
-var alertLogics = [{"questionId":"1","conditions":[{"prevQuestion":"1","prevAnswer":"Only part of it has been paid","message":"This acknowledgment is only for a judgment that has been paid in full or satisfied another way (form SC-290 instructions). When only part has been paid, the acknowledgment goes on form EJ-100 instead. FormStar makes it in its Acknowledgment of Satisfaction of Judgment (Full or Partial) interview, listed with the small claims forms."},{"prevQuestion":"1","prevAnswer":"An Abstract of Judgment (form EJ-001) has been recorded for it","message":"When an Abstract of Judgment (form EJ-001) has been recorded, the acknowledgment goes on form EJ-100 instead (form SC-290 instructions). EJ-100 is recorded in each county where the abstract was recorded. FormStar makes it in its Acknowledgment of Satisfaction of Judgment (Full or Partial) interview, listed with the small claims forms."}]}];
+var alertLogics = [{"questionId":"14","conditions":[{"prevQuestion":"14","prevAnswer":"Another kind of case, not small claims","message":"This form is only for a judgment from a small claims case (form SC-290; Code of Civil Procedure section 116.850). For a judgment from any other kind of case, the creditor tells the court it was paid on form EJ-100 instead (Code of Civil Procedure section 724.060). FormStar makes it in its Acknowledgment of Satisfaction of Judgment (Full or Partial) interview, listed with the small claims forms."}]},{"questionId":"15","conditions":[{"prevQuestion":"15","prevAnswer":"I'm the one who was ordered to pay (the judgment debtor)","message":"Only the person or business the judgment says is owed the money (the judgment creditor), or someone it was assigned to, can sign this form (form SC-290, item 2; Code of Civil Procedure section 116.850). Once you have paid in full, the creditor must file it. Send them a letter by certified mail, return receipt requested, asking them to file it. If they don't within 14 days, they may have to pay you damages and a penalty (Code of Civil Procedure section 724.050). If they still don't, you can tell the court in writing that you paid, with your proof of payment, and ask it to enter the judgment as paid. Your county's free small claims advisor can help."},{"prevQuestion":"15","prevAnswer":"Neither: I'm not owed the money, and it wasn't assigned to me","message":"Only the person or business the judgment says is owed the money (the judgment creditor), or someone it was assigned to by an assignment filed with the court (an assignee of record), can sign this form (form SC-290, item 2; Code of Civil Procedure section 116.850). If you are helping someone who is owed the money, they must answer the questions and sign it themselves. A person who signs for a business that is owed the money answers for the business. Your county's free small claims advisor can help."}]},{"questionId":"1","conditions":[{"prevQuestion":"1","prevAnswer":"Only part of it has been paid","message":"This form is only for a judgment that has been paid in full or settled another way (the instructions on form SC-290). When only part has been paid, the creditor tells the court on form EJ-100 instead (Code of Civil Procedure section 724.120). FormStar makes it in its Acknowledgment of Satisfaction of Judgment (Full or Partial) interview, listed with the small claims forms. Once the rest is paid, come back here."},{"prevQuestion":"1","prevAnswer":"An Abstract of Judgment (form EJ-001) has been recorded for it","message":"When an Abstract of Judgment has been recorded, the creditor tells the court on form EJ-100 instead (the instructions on form SC-290). EJ-100 must be signed in front of a notary. Then a certified copy is recorded with the county recorder in each county where the abstract was recorded, to take the lien off the debtor's real estate. FormStar makes it in its Acknowledgment of Satisfaction of Judgment (Full or Partial) interview, listed with the small claims forms."},{"prevQuestion":"1","prevAnswer":"Nothing has been paid yet","message":"This form tells the court that the judgment has been paid in full or settled another way (form SC-290, item 3; Code of Civil Procedure section 116.850). Don't file it before you are paid: the court would treat the debt as paid. To collect, FormStar's Writ of Execution (Small Claims) and Abstract of Judgment (Civil and Small Claims) interviews are listed with the small claims forms."}]}];
 var checklistLogics = [];
 var checklistItems = [];
 var conditionalAlerts = [];
@@ -5517,7 +5575,7 @@ var labelMap = {"13":["Name","Street address","City","State","ZIP code"],"length
 var amountMap = {"13":[],"length":0};
 var labelNodeIdsMap = {"13":["paid_debtor_{n}_name","paid_debtor_{n}_street","paid_debtor_{n}_city","paid_debtor_{n}_state","paid_debtor_{n}_zip_code"]};
 var linkedDropdowns = [];
-var hiddenLogicConfigs = [{"questionId":"1","questionNameId":"paid_situation","trigger":"It has been paid in full, or satisfied another way, and no Abstract of Judgment has been recorded","type":"checkbox","nodeId":"paid_situation_full","textboxText":""},{"questionId":"1","questionNameId":"paid_situation","trigger":"Only part of it has been paid","type":"checkbox","nodeId":"paid_situation_part","textboxText":""},{"questionId":"1","questionNameId":"paid_situation","trigger":"An Abstract of Judgment (form EJ-001) has been recorded for it","type":"checkbox","nodeId":"paid_situation_abstract","textboxText":""},{"questionId":"9","questionNameId":"paid_role","trigger":"The judgment creditor (the person or business the court ordered to be paid)","type":"checkbox","nodeId":"paid_role_creditor","textboxText":""},{"questionId":"9","questionNameId":"paid_role","trigger":"An assignee of record (the judgment was assigned to me, and the assignment was filed with the court)","type":"checkbox","nodeId":"paid_role_assignee","textboxText":""},{"questionId":"12","questionNameId":"paid_debtors_scope","trigger":"For all of the judgment debtors","type":"checkbox","nodeId":"paid_all_debtors","textboxText":""},{"questionId":"12","questionNameId":"paid_debtors_scope","trigger":"Only for some of the judgment debtors","type":"checkbox","nodeId":"paid_some_debtors","textboxText":""}];
+var hiddenLogicConfigs = [{"questionId":"14","questionNameId":"paid_case_kind","trigger":"A small claims case","type":"checkbox","nodeId":"paid_case_kind_small_claims","textboxText":""},{"questionId":"14","questionNameId":"paid_case_kind","trigger":"Another kind of case, not small claims","type":"checkbox","nodeId":"paid_case_kind_other","textboxText":""},{"questionId":"15","questionNameId":"paid_filer_side","trigger":"The judgment says I'm owed the money, or it was assigned to me","type":"checkbox","nodeId":"paid_side_owed","textboxText":""},{"questionId":"15","questionNameId":"paid_filer_side","trigger":"I'm the one who was ordered to pay (the judgment debtor)","type":"checkbox","nodeId":"paid_side_debtor","textboxText":""},{"questionId":"15","questionNameId":"paid_filer_side","trigger":"Neither: I'm not owed the money, and it wasn't assigned to me","type":"checkbox","nodeId":"paid_side_neither","textboxText":""},{"questionId":"1","questionNameId":"paid_situation","trigger":"It has been paid in full, or satisfied another way, and no Abstract of Judgment has been recorded","type":"checkbox","nodeId":"paid_situation_full","textboxText":""},{"questionId":"1","questionNameId":"paid_situation","trigger":"Only part of it has been paid","type":"checkbox","nodeId":"paid_situation_part","textboxText":""},{"questionId":"1","questionNameId":"paid_situation","trigger":"An Abstract of Judgment (form EJ-001) has been recorded for it","type":"checkbox","nodeId":"paid_situation_abstract","textboxText":""},{"questionId":"1","questionNameId":"paid_situation","trigger":"Nothing has been paid yet","type":"checkbox","nodeId":"paid_situation_none","textboxText":""},{"questionId":"9","questionNameId":"paid_role","trigger":"The judgment creditor (the person or business the court ordered to be paid)","type":"checkbox","nodeId":"paid_role_creditor","textboxText":""},{"questionId":"9","questionNameId":"paid_role","trigger":"An assignee of record (the judgment was assigned to me, and the assignment was filed with the court)","type":"checkbox","nodeId":"paid_role_assignee","textboxText":""},{"questionId":"12","questionNameId":"paid_debtors_scope","trigger":"For all of the judgment debtors","type":"checkbox","nodeId":"paid_all_debtors","textboxText":""},{"questionId":"12","questionNameId":"paid_debtors_scope","trigger":"Only for some of the judgment debtors","type":"checkbox","nodeId":"paid_some_debtors","textboxText":""}];
 var linkedFields = [{"linkedFieldId":"court_name_and_street_address","fields":["court_name","court_street_address"],"join":", "},{"linkedFieldId":"paid_signature_date","fields":["current_date"],"join":" "},{"linkedFieldId":"paid_signature_name","fields":["paid_filer_name"],"join":" "}];
 var alertRules = [];
 var computedFields = [{"nameId":"court_state_zip","_why":"The court’s state and ZIP code, for the lines below.","joinFields":{"fields":["court_state_short","court_zip_code"],"separator":" "}},{"nameId":"court_street_address","_why":"The court’s whole address on one line, as the question used to take it.","joinFields":{"fields":["court_street","court_city","court_state_zip"],"separator":", "}},{"nameId":"case_short_title","_why":"The short title at the top of an MC-025 page continuing this form: the case name.","joinFields":{"fields":["paid_case_name"],"separator":""}},{"nameId":"paid_filer_mailing_line_1","_why":"Item 1, first mailing-address line: the street.","joinFields":{"fields":["paid_filer_street"],"separator":""}},{"nameId":"paid_filer_city_state","_why":"City and state for item 1's second line. No PDF field of its own.","joinFields":{"fields":["paid_filer_city","paid_filer_state_short"],"separator":", "}},{"nameId":"paid_filer_mailing_line_2","_why":"Item 1, second mailing-address line: city, state and ZIP.","joinFields":{"fields":["paid_filer_city_state","paid_filer_zip"],"separator":" "}},{"nameId":"paid_debtors_continued","_why":"Item 3b prints four debtors and no box for more; when a fifth is listed, the added line says where the rest are.","wordsWhenTicked":[{"when":"paid_debtor_5_name","words":"More judgment debtors are listed on the attached form MC-025 (SC-290, Item 3b)."}]}];
@@ -6559,6 +6617,192 @@ var hiddenTextCalculations = [];
 
 
 (function(){
+ var thisQ=document.getElementById("question-container-15");
+ function updateVisibility(){
+  var anyMatch=false;
+  (function(){
+    var cPrevType="dropdown";
+    var cPrevAns="a small claims case";
+    var cPrevQNum="14";
+    var el2=document.getElementById(questionNameIds[cPrevQNum]) || document.getElementById("answer"+cPrevQNum);
+    if(el2){ var prevQContainer = document.getElementById('question-container-' + cPrevQNum); var prevQIsVisible = prevQContainer && !prevQContainer.classList.contains('hidden'); var val2= el2.value.trim(); var isDropdownPlaceholder = false; if(el2.tagName === 'SELECT'){ var placeholderOpt = el2.querySelector('option[value=""][disabled]'); isDropdownPlaceholder = (val2 === "" && el2.selectedIndex === 0) || (placeholderOpt && placeholderOpt.selected); } var prevQIsAnswered = prevQIsVisible && val2 !== "" && val2 !== "select an option" && val2.toLowerCase() !== "select an option" && !isDropdownPlaceholder; if(prevQIsAnswered){ var val2Lower = val2.toLowerCase();
+      if(val2Lower===cPrevAns){ anyMatch=true; } else { } } else { }
+    } else { var boxQ=document.getElementById('question-container-' + cPrevQNum); if(boxQ && !boxQ.classList.contains('hidden')){ var boxes=boxQ.querySelectorAll('input, select, textarea'); for(var bi=0; bi<boxes.length; bi++){ var bx=boxes[bi]; if(bx.type==='hidden' || bx.disabled) continue; var bv=(bx.type==='checkbox' || bx.type==='radio') ? (bx.checked ? String(bx.value || '') : '') : String(bx.value || '').trim(); if(bv==='' || bv.toLowerCase()==='select an option') continue; if(bv.toLowerCase()===cPrevAns){ anyMatch=true; break; } } } }
+  })();
+ if(anyMatch && typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen("15")){ anyMatch=false; }
+ if(anyMatch){ thisQ.classList.remove("hidden"); } else { 
+   if(!(window.__fwSettling && thisQ.classList.contains('hidden'))){
+   if(typeof fwQuestionRuledOut !== 'function' || fwQuestionRuledOut("15")){
+   var fwSelectsBefore = thisQ.querySelectorAll('select');
+   for(var fsb=0; fsb<fwSelectsBefore.length; fsb++){ fwSelectsBefore[fsb].__fwValueBeforeReset = fwSelectsBefore[fsb].value; }
+   var hasNumberedDropdown = thisQ.querySelector('select[id^="answer"]') || thisQ.querySelector('select[data-question-id]');
+   var questionType = thisQ.getAttribute('data-question-type') || '';
+   if(questionType === 'numberedDropdown' || hasNumberedDropdown){
+     
+     if(typeof resetNumberedDropdownFields === 'function'){
+       resetNumberedDropdownFields("15");
+     } else {
+       
+     }
+   }
+   var allDropdowns = thisQ.querySelectorAll('select');
+   for(var d=0; d<allDropdowns.length; d++){
+     var dropdown = allDropdowns[d];
+     // Skip if this dropdown is part of a trigger sequence (nested dropdowns)
+     if(dropdown.closest('[id^="triggerFields"]')) continue;
+     var valueBeforeReset = (dropdown.__fwValueBeforeReset !== undefined) ? dropdown.__fwValueBeforeReset : dropdown.value;
+     dropdown.__fwValueBeforeReset = undefined;
+     var mirrorHadBoxes = false;
+     // Reset to default "Select an option"
+     var placeholderOption = dropdown.querySelector('option[value=""][disabled]');
+     if(placeholderOption){
+       placeholderOption.selected = true;
+       dropdown.selectedIndex = 0;
+     } else if(dropdown.options.length > 0){
+       dropdown.selectedIndex = 0;
+     }
+     // Also reset any hidden dropdown inputs
+     var hiddenDropdownInput = document.getElementById(dropdown.id + '_dropdown');
+     if(hiddenDropdownInput){
+       hiddenDropdownInput.value = '';
+     }
+     // Clear hidden checkboxes created by dropdownMirror
+     var dropdownWrapper = document.getElementById('dropdowntext_' + dropdown.id);
+     if(dropdownWrapper){
+       mirrorHadBoxes = dropdownWrapper.innerHTML !== '';
+       dropdownWrapper.innerHTML = '';
+     }
+     // Trigger change event to update any dependent logic - only when the
+     // reset changed something, or the questions listening would reset back
+     if(dropdown.value !== valueBeforeReset || mirrorHadBoxes) dropdown.dispatchEvent(new Event('change'));
+     if(dropdown.id && typeof updateHiddenLogic === 'function') updateHiddenLogic(dropdown.id, '');
+   }
+   if(window.__fwUserEditing || window.__fwPersonSettle){
+     var closedFields = thisQ.querySelectorAll('input, textarea');
+     for(var cf=0; cf<closedFields.length; cf++){
+       var closed = closedFields[cf];
+       if(closed.closest('[id^="triggerFields"]')) continue;
+       if(closed.type === 'checkbox' || closed.type === 'radio'){
+         if(!closed.checked) continue;
+         closed.checked = false;
+       } else {
+         if(closed.value === '') continue;
+         closed.value = '';
+       }
+     }
+   }
+   }
+   }
+   thisQ.classList.add("hidden");
+ }
+  var parentSection = thisQ ? thisQ.closest('[id^="section"]') : null;
+  if(parentSection){
+    document.dispatchEvent(new CustomEvent("questionVisibilityChanged",{detail:{sectionId: parentSection.id}}));
+  }
+}
+ (function(){
+   var selectQuestion = "14";
+   var el3= document.getElementById(questionNameIds[selectQuestion]) || document.getElementById("answer"+selectQuestion);
+   if(el3){ el3.addEventListener("change", function(){ updateVisibility();});}
+ })();
+ (window.__fwVisibilityUpdaters = window.__fwVisibilityUpdaters || []).push(updateVisibility);
+ updateVisibility();
+})();
+
+(function(){
+ var thisQ=document.getElementById("question-container-1");
+ function updateVisibility(){
+  var anyMatch=false;
+  (function(){
+    var cPrevType="dropdown";
+    var cPrevAns="the judgment says i'm owed the money, or it was assigned to me";
+    var cPrevQNum="15";
+    var el2=document.getElementById(questionNameIds[cPrevQNum]) || document.getElementById("answer"+cPrevQNum);
+    if(el2){ var prevQContainer = document.getElementById('question-container-' + cPrevQNum); var prevQIsVisible = prevQContainer && !prevQContainer.classList.contains('hidden'); var val2= el2.value.trim(); var isDropdownPlaceholder = false; if(el2.tagName === 'SELECT'){ var placeholderOpt = el2.querySelector('option[value=""][disabled]'); isDropdownPlaceholder = (val2 === "" && el2.selectedIndex === 0) || (placeholderOpt && placeholderOpt.selected); } var prevQIsAnswered = prevQIsVisible && val2 !== "" && val2 !== "select an option" && val2.toLowerCase() !== "select an option" && !isDropdownPlaceholder; if(prevQIsAnswered){ var val2Lower = val2.toLowerCase();
+      if(val2Lower===cPrevAns){ anyMatch=true; } else { } } else { }
+    } else { var boxQ=document.getElementById('question-container-' + cPrevQNum); if(boxQ && !boxQ.classList.contains('hidden')){ var boxes=boxQ.querySelectorAll('input, select, textarea'); for(var bi=0; bi<boxes.length; bi++){ var bx=boxes[bi]; if(bx.type==='hidden' || bx.disabled) continue; var bv=(bx.type==='checkbox' || bx.type==='radio') ? (bx.checked ? String(bx.value || '') : '') : String(bx.value || '').trim(); if(bv==='' || bv.toLowerCase()==='select an option') continue; if(bv.toLowerCase()===cPrevAns){ anyMatch=true; break; } } } }
+  })();
+ if(anyMatch && typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen("1")){ anyMatch=false; }
+ if(anyMatch){ thisQ.classList.remove("hidden"); } else { 
+   if(!(window.__fwSettling && thisQ.classList.contains('hidden'))){
+   if(typeof fwQuestionRuledOut !== 'function' || fwQuestionRuledOut("1")){
+   var fwSelectsBefore = thisQ.querySelectorAll('select');
+   for(var fsb=0; fsb<fwSelectsBefore.length; fsb++){ fwSelectsBefore[fsb].__fwValueBeforeReset = fwSelectsBefore[fsb].value; }
+   var hasNumberedDropdown = thisQ.querySelector('select[id^="answer"]') || thisQ.querySelector('select[data-question-id]');
+   var questionType = thisQ.getAttribute('data-question-type') || '';
+   if(questionType === 'numberedDropdown' || hasNumberedDropdown){
+     
+     if(typeof resetNumberedDropdownFields === 'function'){
+       resetNumberedDropdownFields("1");
+     } else {
+       
+     }
+   }
+   var allDropdowns = thisQ.querySelectorAll('select');
+   for(var d=0; d<allDropdowns.length; d++){
+     var dropdown = allDropdowns[d];
+     // Skip if this dropdown is part of a trigger sequence (nested dropdowns)
+     if(dropdown.closest('[id^="triggerFields"]')) continue;
+     var valueBeforeReset = (dropdown.__fwValueBeforeReset !== undefined) ? dropdown.__fwValueBeforeReset : dropdown.value;
+     dropdown.__fwValueBeforeReset = undefined;
+     var mirrorHadBoxes = false;
+     // Reset to default "Select an option"
+     var placeholderOption = dropdown.querySelector('option[value=""][disabled]');
+     if(placeholderOption){
+       placeholderOption.selected = true;
+       dropdown.selectedIndex = 0;
+     } else if(dropdown.options.length > 0){
+       dropdown.selectedIndex = 0;
+     }
+     // Also reset any hidden dropdown inputs
+     var hiddenDropdownInput = document.getElementById(dropdown.id + '_dropdown');
+     if(hiddenDropdownInput){
+       hiddenDropdownInput.value = '';
+     }
+     // Clear hidden checkboxes created by dropdownMirror
+     var dropdownWrapper = document.getElementById('dropdowntext_' + dropdown.id);
+     if(dropdownWrapper){
+       mirrorHadBoxes = dropdownWrapper.innerHTML !== '';
+       dropdownWrapper.innerHTML = '';
+     }
+     // Trigger change event to update any dependent logic - only when the
+     // reset changed something, or the questions listening would reset back
+     if(dropdown.value !== valueBeforeReset || mirrorHadBoxes) dropdown.dispatchEvent(new Event('change'));
+     if(dropdown.id && typeof updateHiddenLogic === 'function') updateHiddenLogic(dropdown.id, '');
+   }
+   if(window.__fwUserEditing || window.__fwPersonSettle){
+     var closedFields = thisQ.querySelectorAll('input, textarea');
+     for(var cf=0; cf<closedFields.length; cf++){
+       var closed = closedFields[cf];
+       if(closed.closest('[id^="triggerFields"]')) continue;
+       if(closed.type === 'checkbox' || closed.type === 'radio'){
+         if(!closed.checked) continue;
+         closed.checked = false;
+       } else {
+         if(closed.value === '') continue;
+         closed.value = '';
+       }
+     }
+   }
+   }
+   }
+   thisQ.classList.add("hidden");
+ }
+  var parentSection = thisQ ? thisQ.closest('[id^="section"]') : null;
+  if(parentSection){
+    document.dispatchEvent(new CustomEvent("questionVisibilityChanged",{detail:{sectionId: parentSection.id}}));
+  }
+}
+ (function(){
+   var selectQuestion = "15";
+   var el3= document.getElementById(questionNameIds[selectQuestion]) || document.getElementById("answer"+selectQuestion);
+   if(el3){ el3.addEventListener("change", function(){ updateVisibility();});}
+ })();
+ (window.__fwVisibilityUpdaters = window.__fwVisibilityUpdaters || []).push(updateVisibility);
+ updateVisibility();
+})();
+
+(function(){
  var thisQ=document.getElementById("question-container-2");
  function updateVisibility(){
   var anyMatch=false;
@@ -6571,24 +6815,7 @@ var hiddenTextCalculations = [];
       if(val2Lower===cPrevAns){ anyMatch=true; } else { } } else { }
     } else { var boxQ=document.getElementById('question-container-' + cPrevQNum); if(boxQ && !boxQ.classList.contains('hidden')){ var boxes=boxQ.querySelectorAll('input, select, textarea'); for(var bi=0; bi<boxes.length; bi++){ var bx=boxes[bi]; if(bx.type==='hidden' || bx.disabled) continue; var bv=(bx.type==='checkbox' || bx.type==='radio') ? (bx.checked ? String(bx.value || '') : '') : String(bx.value || '').trim(); if(bv==='' || bv.toLowerCase()==='select an option') continue; if(bv.toLowerCase()===cPrevAns){ anyMatch=true; break; } } } }
   })();
-  (function(){
-    var cPrevType="dropdown";
-    var cPrevAns="only part of it has been paid";
-    var cPrevQNum="1";
-    var el2=document.getElementById(questionNameIds[cPrevQNum]) || document.getElementById("answer"+cPrevQNum);
-    if(el2){ var prevQContainer = document.getElementById('question-container-' + cPrevQNum); var prevQIsVisible = prevQContainer && !prevQContainer.classList.contains('hidden'); var val2= el2.value.trim(); var isDropdownPlaceholder = false; if(el2.tagName === 'SELECT'){ var placeholderOpt = el2.querySelector('option[value=""][disabled]'); isDropdownPlaceholder = (val2 === "" && el2.selectedIndex === 0) || (placeholderOpt && placeholderOpt.selected); } var prevQIsAnswered = prevQIsVisible && val2 !== "" && val2 !== "select an option" && val2.toLowerCase() !== "select an option" && !isDropdownPlaceholder; if(prevQIsAnswered){ var val2Lower = val2.toLowerCase();
-      if(val2Lower===cPrevAns){ anyMatch=true; } else { } } else { }
-    } else { var boxQ=document.getElementById('question-container-' + cPrevQNum); if(boxQ && !boxQ.classList.contains('hidden')){ var boxes=boxQ.querySelectorAll('input, select, textarea'); for(var bi=0; bi<boxes.length; bi++){ var bx=boxes[bi]; if(bx.type==='hidden' || bx.disabled) continue; var bv=(bx.type==='checkbox' || bx.type==='radio') ? (bx.checked ? String(bx.value || '') : '') : String(bx.value || '').trim(); if(bv==='' || bv.toLowerCase()==='select an option') continue; if(bv.toLowerCase()===cPrevAns){ anyMatch=true; break; } } } }
-  })();
-  (function(){
-    var cPrevType="dropdown";
-    var cPrevAns="an abstract of judgment (form ej-001) has been recorded for it";
-    var cPrevQNum="1";
-    var el2=document.getElementById(questionNameIds[cPrevQNum]) || document.getElementById("answer"+cPrevQNum);
-    if(el2){ var prevQContainer = document.getElementById('question-container-' + cPrevQNum); var prevQIsVisible = prevQContainer && !prevQContainer.classList.contains('hidden'); var val2= el2.value.trim(); var isDropdownPlaceholder = false; if(el2.tagName === 'SELECT'){ var placeholderOpt = el2.querySelector('option[value=""][disabled]'); isDropdownPlaceholder = (val2 === "" && el2.selectedIndex === 0) || (placeholderOpt && placeholderOpt.selected); } var prevQIsAnswered = prevQIsVisible && val2 !== "" && val2 !== "select an option" && val2.toLowerCase() !== "select an option" && !isDropdownPlaceholder; if(prevQIsAnswered){ var val2Lower = val2.toLowerCase();
-      if(val2Lower===cPrevAns){ anyMatch=true; } else { } } else { }
-    } else { var boxQ=document.getElementById('question-container-' + cPrevQNum); if(boxQ && !boxQ.classList.contains('hidden')){ var boxes=boxQ.querySelectorAll('input, select, textarea'); for(var bi=0; bi<boxes.length; bi++){ var bx=boxes[bi]; if(bx.type==='hidden' || bx.disabled) continue; var bv=(bx.type==='checkbox' || bx.type==='radio') ? (bx.checked ? String(bx.value || '') : '') : String(bx.value || '').trim(); if(bv==='' || bv.toLowerCase()==='select an option') continue; if(bv.toLowerCase()===cPrevAns){ anyMatch=true; break; } } } }
-  })();
+ if(anyMatch && typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen("2")){ anyMatch=false; }
  if(anyMatch){ thisQ.classList.remove("hidden"); } else { 
    if(!(window.__fwSettling && thisQ.classList.contains('hidden'))){
    if(typeof fwQuestionRuledOut !== 'function' || fwQuestionRuledOut("2")){
@@ -6659,16 +6886,6 @@ var hiddenTextCalculations = [];
     document.dispatchEvent(new CustomEvent("questionVisibilityChanged",{detail:{sectionId: parentSection.id}}));
   }
 }
- (function(){
-   var selectQuestion = "1";
-   var el3= document.getElementById(questionNameIds[selectQuestion]) || document.getElementById("answer"+selectQuestion);
-   if(el3){ el3.addEventListener("change", function(){ updateVisibility();});}
- })();
- (function(){
-   var selectQuestion = "1";
-   var el3= document.getElementById(questionNameIds[selectQuestion]) || document.getElementById("answer"+selectQuestion);
-   if(el3){ el3.addEventListener("change", function(){ updateVisibility();});}
- })();
  (function(){
    var selectQuestion = "1";
    var el3= document.getElementById(questionNameIds[selectQuestion]) || document.getElementById("answer"+selectQuestion);
@@ -7204,6 +7421,7 @@ var hiddenTextCalculations = [];
       if(val2Lower===cPrevAns){ anyMatch=true; } else { } } else { }
     } else { var boxQ=document.getElementById('question-container-' + cPrevQNum); if(boxQ && !boxQ.classList.contains('hidden')){ var boxes=boxQ.querySelectorAll('input, select, textarea'); for(var bi=0; bi<boxes.length; bi++){ var bx=boxes[bi]; if(bx.type==='hidden' || bx.disabled) continue; var bv=(bx.type==='checkbox' || bx.type==='radio') ? (bx.checked ? String(bx.value || '') : '') : String(bx.value || '').trim(); if(bv==='' || bv.toLowerCase()==='select an option') continue; if(bv.toLowerCase()===cPrevAns){ anyMatch=true; break; } } } }
   })();
+ if(anyMatch && typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen("3")){ anyMatch=false; }
  if(anyMatch){ thisQ.classList.remove("hidden"); } else { 
    if(!(window.__fwSettling && thisQ.classList.contains('hidden'))){
    if(typeof fwQuestionRuledOut !== 'function' || fwQuestionRuledOut("3")){
@@ -7581,6 +7799,7 @@ var hiddenTextCalculations = [];
       if(val2Lower !== ""){ anyMatch=true; } else { } }
     } else { var boxQ=document.getElementById('question-container-' + cPrevQNum); if(boxQ && !boxQ.classList.contains('hidden')){ var boxes=boxQ.querySelectorAll('input, select, textarea'); for(var bi=0; bi<boxes.length; bi++){ var bx=boxes[bi]; if(bx.type==='hidden' || bx.disabled) continue; var bv=(bx.type==='checkbox' || bx.type==='radio') ? (bx.checked ? String(bx.value || '') : '') : String(bx.value || '').trim(); if(bv==='' || bv.toLowerCase()==='select an option') continue; anyMatch=true; break; } } }
   })();
+ if(anyMatch && typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen("4")){ anyMatch=false; }
  if(anyMatch){ thisQ.classList.remove("hidden"); } else { 
    if(!(window.__fwSettling && thisQ.classList.contains('hidden'))){
    if(typeof fwQuestionRuledOut !== 'function' || fwQuestionRuledOut("4")){
@@ -7673,6 +7892,7 @@ var hiddenTextCalculations = [];
       if(val2Lower !== ""){ anyMatch=true; } else { } }
     } else { var boxQ=document.getElementById('question-container-' + cPrevQNum); if(boxQ && !boxQ.classList.contains('hidden')){ var boxes=boxQ.querySelectorAll('input, select, textarea'); for(var bi=0; bi<boxes.length; bi++){ var bx=boxes[bi]; if(bx.type==='hidden' || bx.disabled) continue; var bv=(bx.type==='checkbox' || bx.type==='radio') ? (bx.checked ? String(bx.value || '') : '') : String(bx.value || '').trim(); if(bv==='' || bv.toLowerCase()==='select an option') continue; anyMatch=true; break; } } }
   })();
+ if(anyMatch && typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen("5")){ anyMatch=false; }
  if(anyMatch){ thisQ.classList.remove("hidden"); } else { 
    if(!(window.__fwSettling && thisQ.classList.contains('hidden'))){
    if(typeof fwQuestionRuledOut !== 'function' || fwQuestionRuledOut("5")){
@@ -7765,6 +7985,7 @@ var hiddenTextCalculations = [];
       if(val2Lower !== ""){ anyMatch=true; } else { } }
     } else { var boxQ=document.getElementById('question-container-' + cPrevQNum); if(boxQ && !boxQ.classList.contains('hidden')){ var boxes=boxQ.querySelectorAll('input, select, textarea'); for(var bi=0; bi<boxes.length; bi++){ var bx=boxes[bi]; if(bx.type==='hidden' || bx.disabled) continue; var bv=(bx.type==='checkbox' || bx.type==='radio') ? (bx.checked ? String(bx.value || '') : '') : String(bx.value || '').trim(); if(bv==='' || bv.toLowerCase()==='select an option') continue; anyMatch=true; break; } } }
   })();
+ if(anyMatch && typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen("6")){ anyMatch=false; }
  if(anyMatch){ thisQ.classList.remove("hidden"); } else { 
    if(!(window.__fwSettling && thisQ.classList.contains('hidden'))){
    if(typeof fwQuestionRuledOut !== 'function' || fwQuestionRuledOut("6")){
@@ -7857,6 +8078,7 @@ var hiddenTextCalculations = [];
       if(val2Lower !== ""){ anyMatch=true; } else { } }
     } else { var boxQ=document.getElementById('question-container-' + cPrevQNum); if(boxQ && !boxQ.classList.contains('hidden')){ var boxes=boxQ.querySelectorAll('input, select, textarea'); for(var bi=0; bi<boxes.length; bi++){ var bx=boxes[bi]; if(bx.type==='hidden' || bx.disabled) continue; var bv=(bx.type==='checkbox' || bx.type==='radio') ? (bx.checked ? String(bx.value || '') : '') : String(bx.value || '').trim(); if(bv==='' || bv.toLowerCase()==='select an option') continue; anyMatch=true; break; } } }
   })();
+ if(anyMatch && typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen("7")){ anyMatch=false; }
  if(anyMatch){ thisQ.classList.remove("hidden"); } else { 
    if(!(window.__fwSettling && thisQ.classList.contains('hidden'))){
    if(typeof fwQuestionRuledOut !== 'function' || fwQuestionRuledOut("7")){
@@ -7949,6 +8171,7 @@ var hiddenTextCalculations = [];
       if(val2Lower !== ""){ anyMatch=true; } else { } }
     } else { var boxQ=document.getElementById('question-container-' + cPrevQNum); if(boxQ && !boxQ.classList.contains('hidden')){ var boxes=boxQ.querySelectorAll('input, select, textarea'); for(var bi=0; bi<boxes.length; bi++){ var bx=boxes[bi]; if(bx.type==='hidden' || bx.disabled) continue; var bv=(bx.type==='checkbox' || bx.type==='radio') ? (bx.checked ? String(bx.value || '') : '') : String(bx.value || '').trim(); if(bv==='' || bv.toLowerCase()==='select an option') continue; anyMatch=true; break; } } }
   })();
+ if(anyMatch && typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen("8")){ anyMatch=false; }
  if(anyMatch){ thisQ.classList.remove("hidden"); } else { 
    if(!(window.__fwSettling && thisQ.classList.contains('hidden'))){
    if(typeof fwQuestionRuledOut !== 'function' || fwQuestionRuledOut("8")){
@@ -8033,14 +8256,15 @@ var hiddenTextCalculations = [];
  function updateVisibility(){
   var anyMatch=false;
   (function(){
-    var cPrevType="phone";
+    var cPrevType="text";
     var cPrevAns="any text";
-    var cPrevQNum="8";
+    var cPrevQNum="6";
     var el2=document.getElementById(questionNameIds[cPrevQNum]) || document.getElementById("answer"+cPrevQNum);
     if(el2){ var prevQContainer = document.getElementById('question-container-' + cPrevQNum); var prevQIsVisible = prevQContainer && !prevQContainer.classList.contains('hidden'); var val2= el2.value.trim(); var isDropdownPlaceholder = false; if(el2.tagName === 'SELECT'){ var placeholderOpt = el2.querySelector('option[value=""][disabled]'); isDropdownPlaceholder = (val2 === "" && el2.selectedIndex === 0) || (placeholderOpt && placeholderOpt.selected); } var prevQIsAnswered = prevQIsVisible && val2 !== "" && val2 !== "select an option" && val2.toLowerCase() !== "select an option" && !isDropdownPlaceholder; if(prevQIsAnswered){ var val2Lower = val2.toLowerCase();
       if(val2Lower !== ""){ anyMatch=true; } else { } }
     } else { var boxQ=document.getElementById('question-container-' + cPrevQNum); if(boxQ && !boxQ.classList.contains('hidden')){ var boxes=boxQ.querySelectorAll('input, select, textarea'); for(var bi=0; bi<boxes.length; bi++){ var bx=boxes[bi]; if(bx.type==='hidden' || bx.disabled) continue; var bv=(bx.type==='checkbox' || bx.type==='radio') ? (bx.checked ? String(bx.value || '') : '') : String(bx.value || '').trim(); if(bv==='' || bv.toLowerCase()==='select an option') continue; anyMatch=true; break; } } }
   })();
+ if(anyMatch && typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen("9")){ anyMatch=false; }
  if(anyMatch){ thisQ.classList.remove("hidden"); } else { 
    if(!(window.__fwSettling && thisQ.classList.contains('hidden'))){
    if(typeof fwQuestionRuledOut !== 'function' || fwQuestionRuledOut("9")){
@@ -8112,7 +8336,7 @@ var hiddenTextCalculations = [];
   }
 }
  (function(){
-   var textQuestion = "8";
+   var textQuestion = "6";
    var el3= document.getElementById(questionNameIds[textQuestion]) || document.getElementById("answer"+textQuestion);
    if(el3){ el3.addEventListener("input", function(){ updateVisibility();}); el3.addEventListener("change", function(){ updateVisibility();}); } else { var boxQ3=document.getElementById('question-container-' + textQuestion); if(boxQ3){ boxQ3.addEventListener('input', function(){ updateVisibility(); }); boxQ3.addEventListener('change', function(){ updateVisibility(); }); } }
  })();
@@ -8142,6 +8366,7 @@ var hiddenTextCalculations = [];
       if(val2Lower===cPrevAns){ anyMatch=true; } else { } } else { }
     } else { var boxQ=document.getElementById('question-container-' + cPrevQNum); if(boxQ && !boxQ.classList.contains('hidden')){ var boxes=boxQ.querySelectorAll('input, select, textarea'); for(var bi=0; bi<boxes.length; bi++){ var bx=boxes[bi]; if(bx.type==='hidden' || bx.disabled) continue; var bv=(bx.type==='checkbox' || bx.type==='radio') ? (bx.checked ? String(bx.value || '') : '') : String(bx.value || '').trim(); if(bv==='' || bv.toLowerCase()==='select an option') continue; if(bv.toLowerCase()===cPrevAns){ anyMatch=true; break; } } } }
   })();
+ if(anyMatch && typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen("10")){ anyMatch=false; }
  if(anyMatch){ thisQ.classList.remove("hidden"); } else { 
    if(!(window.__fwSettling && thisQ.classList.contains('hidden'))){
    if(typeof fwQuestionRuledOut !== 'function' || fwQuestionRuledOut("10")){
@@ -8239,6 +8464,7 @@ var hiddenTextCalculations = [];
       if(val2Lower !== ""){ anyMatch=true; } else { } }
     } else { var boxQ=document.getElementById('question-container-' + cPrevQNum); if(boxQ && !boxQ.classList.contains('hidden')){ var boxes=boxQ.querySelectorAll('input, select, textarea'); for(var bi=0; bi<boxes.length; bi++){ var bx=boxes[bi]; if(bx.type==='hidden' || bx.disabled) continue; var bv=(bx.type==='checkbox' || bx.type==='radio') ? (bx.checked ? String(bx.value || '') : '') : String(bx.value || '').trim(); if(bv==='' || bv.toLowerCase()==='select an option') continue; anyMatch=true; break; } } }
   })();
+ if(anyMatch && typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen("11")){ anyMatch=false; }
  if(anyMatch){ thisQ.classList.remove("hidden"); } else { 
    if(!(window.__fwSettling && thisQ.classList.contains('hidden'))){
    if(typeof fwQuestionRuledOut !== 'function' || fwQuestionRuledOut("11")){
@@ -8331,6 +8557,7 @@ var hiddenTextCalculations = [];
       if(val2Lower !== ""){ anyMatch=true; } else { } }
     } else { var boxQ=document.getElementById('question-container-' + cPrevQNum); if(boxQ && !boxQ.classList.contains('hidden')){ var boxes=boxQ.querySelectorAll('input, select, textarea'); for(var bi=0; bi<boxes.length; bi++){ var bx=boxes[bi]; if(bx.type==='hidden' || bx.disabled) continue; var bv=(bx.type==='checkbox' || bx.type==='radio') ? (bx.checked ? String(bx.value || '') : '') : String(bx.value || '').trim(); if(bv==='' || bv.toLowerCase()==='select an option') continue; anyMatch=true; break; } } }
   })();
+ if(anyMatch && typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen("12")){ anyMatch=false; }
  if(anyMatch){ thisQ.classList.remove("hidden"); } else { 
    if(!(window.__fwSettling && thisQ.classList.contains('hidden'))){
    if(typeof fwQuestionRuledOut !== 'function' || fwQuestionRuledOut("12")){
@@ -8423,6 +8650,7 @@ var hiddenTextCalculations = [];
       if(val2Lower===cPrevAns){ anyMatch=true; } else { } } else { }
     } else { var boxQ=document.getElementById('question-container-' + cPrevQNum); if(boxQ && !boxQ.classList.contains('hidden')){ var boxes=boxQ.querySelectorAll('input, select, textarea'); for(var bi=0; bi<boxes.length; bi++){ var bx=boxes[bi]; if(bx.type==='hidden' || bx.disabled) continue; var bv=(bx.type==='checkbox' || bx.type==='radio') ? (bx.checked ? String(bx.value || '') : '') : String(bx.value || '').trim(); if(bv==='' || bv.toLowerCase()==='select an option') continue; if(bv.toLowerCase()===cPrevAns){ anyMatch=true; break; } } } }
   })();
+ if(anyMatch && typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen("13")){ anyMatch=false; }
  if(anyMatch){ thisQ.classList.remove("hidden"); } else { 
    if(!(window.__fwSettling && thisQ.classList.contains('hidden'))){
    if(typeof fwQuestionRuledOut !== 'function' || fwQuestionRuledOut("13")){
@@ -11088,7 +11316,7 @@ function showTextboxLabels(questionId, count){
                         const optionalBox = entryContainer.lastElementChild;
                         optionalBox.setAttribute('data-optional', '1');
                         const optionalInput = optionalBox.querySelector('input, textarea');
-                        if (optionalInput && optionalInput.placeholder) optionalInput.placeholder += ' (optional)';
+                        if (optionalInput && optionalInput.placeholder && optionalInput.placeholder.indexOf('(optional)') === -1) optionalInput.placeholder += ' (optional)';
                     }
                     // Verify the input was created with correct value (after a slight delay)
                     setTimeout(() => {
@@ -11838,9 +12066,11 @@ function showTextboxLabels(questionId, count){
             if (box.getAttribute('data-optional') === '1') return;
             box.setAttribute('data-optional', '1');
             var caption = box.querySelector('.fw-date-caption');
-            if (el.tagName === 'SELECT' && el.options.length) el.options[0].textContent += ' (optional)';
-            else if (caption) caption.textContent += ' (optional)';
-            else if (el.placeholder) el.placeholder += ' (optional)';
+            // Said once: a name that already ends "(optional)" is left as it is.
+            var unsaid = function (t) { return String(t || '').indexOf('(optional)') === -1; };
+            if (el.tagName === 'SELECT' && el.options.length) { if (unsaid(el.options[0].textContent)) el.options[0].textContent += ' (optional)'; }
+            else if (caption) { if (unsaid(caption.textContent)) caption.textContent += ' (optional)'; }
+            else if (el.placeholder && unsaid(el.placeholder)) el.placeholder += ' (optional)';
         });
         // Append the entry container to the main container
         container.appendChild(entryContainer);
@@ -14814,6 +15044,22 @@ function fwFormulaHolds(leaving){
     return false;
 }
 
+/**
+ * Answers joined with a separator that names the unit (", Apt. ") keep only its comma before an answer that names its
+ * own unit ("Apt 12", "Unit B", "#4", "Suite 200"): GC-255, GC-260, GC-020 and GC-021 printed "Apt. Apt 12", and the
+ * conservatorship and guardianship petitions join the same way (December 15, 2026; tests/join-unit.test.js). No
+ * backslash in these patterns: this script is a template literal in generate.js.
+ */
+function fwJoinWithUnit(parts, sep){
+    var unitSep = /(apt|apartment|unit|suite|ste)[.]?[ ]*$/i;
+    var namesUnit = /^[ ]*(#|(apt|apartment|unit|suite|ste|room|rm|space|spc|lot|bldg|building|floor|fl)([^a-z]|$))/i;
+    var out = "";
+    parts.forEach(function(p, i){
+        if (i === 0) { out = p; return; }
+        out += (unitSep.test(sep) && namesUnit.test(p) ? sep.replace(unitSep, "") : sep) + p;
+    });
+    return out;
+}
 function applyComputedFields(){
     // Which project produced this run. It has no PDF field and is meant not to
     // - it rides along in the answers so the publish step knows whose output
@@ -14928,7 +15174,7 @@ function applyComputedFields(){
                 var v = el ? computedSourceValue(el) : "";
                 if (v) joined.push(v);
             });
-            writeComputedField(rule.nameId, joined.join(jw.separator == null ? ", " : jw.separator));
+            writeComputedField(rule.nameId, fwJoinWithUnit(joined, jw.separator == null ? ", " : jw.separator));
             return;
         }
         if (Array.isArray(rule.wordsWhenTicked)){
@@ -21227,6 +21473,9 @@ function fwQuestionRuledOut(qid, memo) {
   memo = memo || {};
   qid = String(qid);
   if (memo[qid] !== undefined) return memo[qid];
+  // Shut because the box it waits for is empty (askedOnlyWhen): the third child's page once the third child is gone is
+  // ruled out, and emptied, so nothing of it reaches the papers.
+  if (typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen(qid)) { memo[qid] = true; return true; }
   var model = (window.__FORM_LOGIC__ || {})[qid];
   if (!model || !model.logic || !model.logic.length) { memo[qid] = false; return false; }
   // A question cannot rule itself out through a loop of conditions: it waits.
@@ -22792,6 +23041,8 @@ function solverVisible(qid, model, answers, cache, stack) {
     if (typeof val !== 'string' || val.trim() === '') continue;
     match = SOLVER_ANY.indexOf(want) !== -1 || val.trim().toLowerCase() === want;
   }
+  // The same "asked only while a box holds something" gate as the emitted updateVisibility (askedOnlyWhen).
+  if (match && typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen(String(qid))) match = false;
   stack[qid] = false;
   cache[qid] = match;
   return match;
@@ -22953,10 +23204,17 @@ function solverActivationBonus(answers, visible, formWorth) {
  * this the fill could choose its way into a disqualifier - the divorce
  * judgment's minimum path, the respondent filing with no agreement - and the
  * nav audit's walk stopped there.
+ *
+ * This is a test of the answers as they stand when one question is chosen. A
+ * question the solver's own work in progress has out of view still keeps its
+ * answer in the model, and may come back on screen with it. So the settled
+ * path is tested once more as a whole (solverStopsSetOff, in solveFillPath's
+ * settle): CIV-100 chose "Yes, they are in the military" while "A clerk's
+ * judgment" was briefly out of view (December 15, 2026).
  */
 function solverRulesFire(qid, model, ids, answers, off) {
-  const rules = (typeof alertRules !== 'undefined' && alertRules) ? alertRules : (window.alertRules || []);
-  if (!rules || !rules.length) return false;
+  const rules = solverStopRules();
+  if (!rules.length) return false;
   let vis = null;
   for (let i = 0; i < rules.length; i++) {
     const rule = rules[i];
@@ -22964,27 +23222,59 @@ function solverRulesFire(qid, model, ids, answers, off) {
     if (!conds.length || !rule.message) continue;
     if (!conds.some(function (c) { return String(c.questionId) === String(qid); })) continue;
     if (!vis) vis = solverVisibility(model, ids, answers, off);
-    let undecided = false;
-    const results = conds.map(function (c) {
-      const q = String(c.questionId);
-      let raw = vis[q] === false ? undefined : answers[q];
-      if (raw === undefined && vis[q] !== false && model[q]) {
-        // Not chosen yet: a written answer will be there; a choice is open.
-        if ((model[q].options || []).length) { undecided = true; return false; }
-        raw = 'x';
-      }
-      const list = raw === undefined || raw === null ? [] : (raw instanceof Set ? Array.from(raw) : [String(raw)]);
-      const held = list.filter(function (a) { return String(a).trim() !== ''; });
-      const op = c.op || 'is';
-      if (op === 'answered') return held.length > 0;
-      if (op === 'notAnswered') return held.length === 0;
-      const want = String(c.value == null ? '' : c.value).trim().toLowerCase();
-      const hit = !!want && held.some(function (a) { return String(a).trim().toLowerCase() === want; });
-      return op === 'isNot' ? !hit : hit;
-    });
-    if (rule.mode === 'any' ? results.some(Boolean) : (!undecided && results.every(Boolean))) return true;
+    if (solverRuleFires(rule, model, vis, answers)) return true;
   }
   return false;
+}
+
+/** The page's rules about several answers (alertRules): the stops a fill must not set off. */
+function solverStopRules() {
+  const rules = (typeof alertRules !== 'undefined' && alertRules) ? alertRules : (window.alertRules || []);
+  return (rules && rules.length) ? rules : [];
+}
+
+/**
+ * Does this one rule fire on these answers, with vis the questions on screen?
+ * The test solverRulesFire describes: a question holds its answer while it is
+ * on screen and nothing once it is not; one still to be chosen leaves an "all"
+ * rule undecided (not fired), and a written one counts as answered.
+ */
+function solverRuleFires(rule, model, vis, answers) {
+  const conds = (rule && rule.conditions) || [];
+  if (!conds.length || !rule.message) return false;
+  let undecided = false;
+  const results = conds.map(function (c) {
+    const q = String(c.questionId);
+    let raw = vis[q] === false ? undefined : answers[q];
+    if (raw === undefined && vis[q] !== false && model[q]) {
+      // Not chosen yet: a written answer will be there; a choice is open.
+      if ((model[q].options || []).length) { undecided = true; return false; }
+      raw = 'x';
+    }
+    const list = raw === undefined || raw === null ? [] : (raw instanceof Set ? Array.from(raw) : [String(raw)]);
+    const held = list.filter(function (a) { return String(a).trim() !== ''; });
+    const op = c.op || 'is';
+    if (op === 'answered') return held.length > 0;
+    if (op === 'notAnswered') return held.length === 0;
+    const want = String(c.value == null ? '' : c.value).trim().toLowerCase();
+    const hit = !!want && held.some(function (a) { return String(a).trim().toLowerCase() === want; });
+    return op === 'isNot' ? !hit : hit;
+  });
+  return rule.mode === 'any' ? results.some(Boolean) : (!undecided && results.every(Boolean));
+}
+
+/**
+ * Every stop these answers set off as they stand, whichever questions it is
+ * about. Empty on a settled path: the settle takes back an answer for each
+ * (solveFillPath), and the finished plan lists any left (plan.stops). The
+ * settle passes the visibility it already has (seen): read again on every
+ * settle, it cost the widen pass a tenth of its time on the big packets.
+ */
+function solverStopsSetOff(model, ids, answers, off, seen) {
+  const rules = solverStopRules();
+  if (!rules.length) return [];
+  const vis = seen || solverVisibility(model, ids, answers, off);
+  return rules.filter(function (rule) { return solverRuleFires(rule, model, vis, answers); });
 }
 
 /**
@@ -23166,8 +23456,54 @@ function solveFillPath(options) {
   // every answer lets one round walk a chain end to end; a snapshot taken once
   // per round advances it by a single link, and a fixed cap of forty then
   // stopped halfway through the packet with fifty-eight questions never asked.
+  //
+  // A settled path sets off no stop (alertRules) between its answers (December
+  // 15, 2026). choose() keeps an answer that sets one off out of the path, as
+  // the answers stand when it chooses; but a question that already holds an
+  // answer is not chosen again, and the widen pass below changes answers under
+  // ones already given. CIV-100 (ask-for-a-default-judgment, publish v9): the
+  // first defendant a trust, so no military question, and "A clerk's judgment".
+  // The widen pass tried "A person"; while that defendant's own questions were
+  // still to be answered, the judgment questions behind them were out of view,
+  // so "Yes, they are in the military" was chosen against no judgment at all -
+  // and the judgment question came back on screen still holding "A clerk's
+  // judgment". The recorded maximum path stopped on section 6, and the widen
+  // pass could not undo it (each question had one answer left, the other one's
+  // answer). So once a round changes nothing, the whole path is tested against
+  // every stop, and for one it sets off, the last of the stop's questions whose
+  // answer is not one it may have is asked again - as the filer the stop speaks
+  // to goes back and changes it ("choose A court judgment instead"). Twice per
+  // question per settle at most, so a page that keeps changing its mind ends.
+  const order = {};
+  ids.forEach(function (qid, i) { order[qid] = i; });
+  const undoStop = function (retried) {
+    // Called with visible just read for these answers.
+    const fired = solverStopsSetOff(model, ids, answers, off, visible);
+    const key = function (v) { return String(v == null ? '' : v).trim().toLowerCase(); };
+    for (let f = 0; f < fired.length; f++) {
+      const seen = {};
+      const qs = (fired[f].conditions || []).map(function (c) { return String(c.questionId); }).filter(function (q) {
+        if (seen[q] || !model[q] || !visible[q] || answers[q] === undefined || !(model[q].options || []).length) return false;
+        seen[q] = true;
+        return true;
+      }).sort(function (a, b) { return order[b] - order[a]; });
+      for (let k = 0; k < qs.length; k++) {
+        const q = qs[k];
+        if ((retried[q] || 0) >= 2) continue;
+        const may = allowed(q).map(key);
+        const held = answers[q];
+        const given = (held && held.has) ? Array.from(held) : [held];
+        if (given.every(function (v) { return may.indexOf(key(v)) !== -1; })) continue;
+        retried[q] = (retried[q] || 0) + 1;
+        delete answers[q];
+        return true;
+      }
+    }
+    return false;
+  };
   const settle = function () {
     visible = solverVisibility(model, ids, answers, off);
+    const retried = {};
     let r = 0;
     for (; r < ids.length + 8; r++) {
       let changed = false;
@@ -23189,6 +23525,11 @@ function solveFillPath(options) {
         }
       }
       visible = solverVisibility(model, ids, answers, off);
+      // Settled: then no stop between its answers (above).
+      if (!changed && undoStop(retried)) {
+        changed = true;
+        visible = solverVisibility(model, ids, answers, off);
+      }
       if (!changed) break;
     }
     return r;
@@ -23394,12 +23735,17 @@ function solveFillPath(options) {
           if (q.type === 'checkbox' || q.type === 'numberedDropdown') continue;
           if (!inScope(qid) || answers[qid] === undefined || !visible[qid]) continue;
           const opts = allowed(qid);
-          if (opts.length < 2) continue;
+          // An answer that sets off a stop where it stands is no path at all, however wide: the answers
+          // that don't are tried, and the widest of them is kept even where it is narrower. Skipped as a
+          // question with one answer left, CIV-100's judgment question kept the one it may not have
+          // (December 15, 2026). The settle takes such answers back first (undoStop); this is the net.
+          const stuck = opts.length > 0 && opts.indexOf(answers[qid]) === -1;
+          if (opts.length < 2 && !stuck) continue;
           const kept = answers, keptVisible = visible;
           let winner = null, winnerVisible = null;
           for (let o = 0; o < opts.length; o++) {
             if (opts[o] === kept[qid]) continue;
-            if (depth && deeper <= 0) break;
+            if (depth && deeper <= 0 && !stuck) break;
             if (depth) deeper--;
             answers = copy(kept);
             answers[qid] = opts[o];
@@ -23407,7 +23753,7 @@ function solveFillPath(options) {
             // Then what this change opened, chosen the widest way as well.
             if (depth < 3 && deeper > 0) widen(function (x) { return !keptVisible[x]; }, depth + 1);
             const w = widthOf(answers);
-            if (w > best) { best = w; winner = answers; winnerVisible = visible; }
+            if (w > best || (stuck && !winner)) { best = w; winner = answers; winnerVisible = visible; }
           }
           answers = winner || kept;
           visible = winnerVisible || keptVisible;
@@ -23430,8 +23776,19 @@ function solveFillPath(options) {
     extra[also] = choose(also);
     delete answers[also];
   }
+  // The stops the finished path still sets off: none, unless every answer one
+  // of its questions has sets it off. The page would hold Next there, so the
+  // plan names them (plan.stops) and the console says so: the nav audit's
+  // "Next is disabled" then has its reason (tests/solver-multipage-stop.test.js).
+  const stops = solverStopsSetOff(model, ids, answers, off).map(function (rule) {
+    return String(rule.id || rule.alertNodeId || 'a stop');
+  });
+  if (stops.length && typeof console !== 'undefined') {
+    console.warn('[fill] the ' + (minimum ? 'minimum' : 'maximum') + ' path sets off ' + stops.join(', ')
+      + ': the fill could not answer around it');
+  }
   return { model: model, ids: ids, answers: answers, visible: visible, rounds: rounds, extra: extra,
-    off: off || {} };
+    off: off || {}, stops: stops };
 }
 
 /**
@@ -23910,6 +24267,11 @@ async function settleSolvedPath(plan) {
  */
 async function fillSolvedPath(options) {
   const minimum = !!(options && options.minimum);
+  // The questions asked only while a box holds something are open or shut by what is on the page, and the solve
+  // plans before it writes: on the guardianship's maximum path the third child's name was not written yet, so the
+  // third child's page was left out of the plan and then opened by the names the plan wrote. So the path is solved
+  // again whenever writing it opened or shut one of them (below), as it is for the forms it switched off.
+  let askedOnlyWhen = solverAskedOnlyWhenState();
   let plan = solveFillPath({ minimum: minimum });
   if (!plan) return null;
   await writeSolvedPath(plan);
@@ -23931,7 +24293,9 @@ async function fillSolvedPath(options) {
     // it is brought up to date before the forms are read.
     if (typeof applyOverflowLinks === 'function') { try { applyOverflowLinks(); } catch (e) { /* ignore */ } }
     const offSections = solverSwitchedOffSections();
-    if (solverSameSections(offSections, plan.offSections || {})) break;
+    const askedNow = solverAskedOnlyWhenState();
+    if (solverSameSections(offSections, plan.offSections || {}) && askedNow === askedOnlyWhen) break;
+    askedOnlyWhen = askedNow;
     const next = solveFillPath({ minimum: minimum, off: solverQuestionsIn(plan.ids, offSections) });
     if (!next) break;
     next.offSections = offSections;
@@ -23945,9 +24309,46 @@ async function fillSolvedPath(options) {
 }
 
 /**
+ * Which of the questions asked only while a box holds something (askedOnlyWhen) are open on the page now, as one
+ * string to compare. Empty on a form with none, so such a form solves exactly as before.
+ */
+function solverAskedOnlyWhenState() {
+  const rules = window.__FW_ASKED_ONLY_WHEN__ || {};
+  if (typeof fwAskedOnlyWhenOpen !== 'function') return '';
+  return Object.keys(rules).sort().map(function (qid) { return qid + (fwAskedOnlyWhenOpen(qid) ? '+' : '-'); }).join(',');
+}
+
+/**
  * Write one solved path to the page and hold it there until the page is quiet.
  */
 async function writeSolvedPath(plan, label) {
+  // The questions asked only while a box holds something are held open or shut as the plan has them (answered or not)
+  // while it is written; the page reads the boxes again once it is quiet.
+  return fwHoldAskedOnlyWhen(function (qid) {
+    var a = plan && plan.answers ? plan.answers[qid] : undefined;
+    return a !== undefined && a !== null && a !== '' && !(a && a.size === 0);
+  }, function () { return writeSolvedPathHeld(plan, label); });
+}
+
+/**
+ * Run a fill's write with each askedOnlyWhen question held open or shut by open(qid); afterwards the page reads its boxes
+ * again. The hold is always taken off, whatever the write does. No settle here: run inside the fill, a whole-page settle
+ * emptied the children's entries the write had just filled (tests/asked-only-when-fill.test.js); the next change settles.
+ */
+async function fwHoldAskedOnlyWhen(open, write) {
+  var rules = window.__FW_ASKED_ONLY_WHEN__ || {};
+  var qids = Object.keys(rules);
+  if (!qids.length) return write();
+  var held = {};
+  qids.forEach(function (qid) { held[qid] = !!open(qid); });
+  window.__FW_ASKED_ONLY_WHEN_HELD__ = held;
+  try { return await write(); }
+  finally {
+    window.__FW_ASKED_ONLY_WHEN_HELD__ = null;
+  }
+}
+
+async function writeSolvedPathHeld(plan, label) {
   // The long one. Writing the answers takes most of the run, so the bar has
   // to be told that before the main thread is taken rather than after - and
   // it has to be drawn before, too.
@@ -24160,7 +24561,8 @@ function hasValidatedShape(el) {
 // filled path's date falls: "fillDate": { "days": N } or { "months": N } from today. The renewals of restraining orders
 // hold an end date already past or more than 3 months away (C2 persona review, December 2, 2026); the fixed sample
 // 2024-06-15 stopped every filled path there, and any fixed date would on some day. Recordings leave the box out
-// (fwDateDerivedIds), so a recorded path writes it again from the day it runs (applyBakedFill).
+// (fwDateDerivedIds(true)), so a recorded path writes it again from the day it runs, where the path asks it
+// (applyBakedFill, fwBakedDateOnPath). It is the filer's own date, so a paper signed later prints it (fwDateDerivedIds).
 function fwFillDateFor(el) {
   if (!el || !el.id) return null;
   var rules = (typeof computedFields !== 'undefined' && computedFields) ? computedFields : (window.computedFields || []);
@@ -25203,7 +25605,17 @@ function bakedControls() {
 // because it says the same thing tomorrow - and the parts matter: dropping an
 // address composite's city left the composite to rebuild itself from a state
 // alone, so seven children's home addresses came out as "WY".
-function fwDateDerivedIds() {
+//
+// Two sets (December 15, 2026). fwDateDerivedIds() is what the page itself fills
+// from today: current_date and what joins it - the dates a paper signed later
+// leaves blank (fwSignedLaterBlanks). fwDateDerivedIds(true) is what a recording
+// leaves out: those, and also a date a check holds Next on that a filled path
+// dates from today (fwFillDateFor), with what is worked out from it. That date
+// is typed by the filer, so it is no date from today on the paper: in one set,
+// DE-305's date of death (fillDate 7 months back) went blank on the affidavit,
+// a paper signed before a notary, for every filer. Called with true on a page
+// built before this, it gets the one set that page had.
+function fwDateDerivedIds(alsoFillDates) {
   var list = (typeof linkedFields !== 'undefined' && linkedFields) ? linkedFields : (window.linkedFields || []);
   // The computed fields can be dated too (November 21, 2026): DV-300's signature dates are a
   // joinWhenTicked of current_date, which this walk of linkedFields alone never reached, so a fill
@@ -25211,7 +25623,8 @@ function fwDateDerivedIds() {
   // own nameId and its _why.
   var rules = (typeof computedFields !== 'undefined' && computedFields) ? computedFields : (window.computedFields || []);
   var size = list.length + ':' + rules.length;
-  var memo = window.__fwDateDerivedIds;
+  var memoKey = alsoFillDates ? '__fwUnrecordedIds' : '__fwDateDerivedIds';
+  var memo = window[memoKey];
   if (memo && memo.n === size) return memo.ids;
   var sourcesOf = function (rule) {
     var out = [];
@@ -25228,7 +25641,7 @@ function fwDateDerivedIds() {
   rules.forEach(function (r) { if (r && r.nameId) edges.push({ id: r.nameId, from: sourcesOf(r) }); });
   var ids = { current_date: true };
   // A date box whose filled value is worked out from today (fwFillDateFor) is not recorded either.
-  rules.forEach(function (r) { if (r && r.holdNext && r.fillDate && r.formula && r.formula.when) ids[r.formula.when] = true; });
+  if (alsoFillDates) rules.forEach(function (r) { if (r && r.holdNext && r.fillDate && r.formula && r.formula.when) ids[r.formula.when] = true; });
   for (var pass = 0; pass < 8; pass++) {
     var grew = false;
     edges.forEach(function (e) {
@@ -25239,7 +25652,7 @@ function fwDateDerivedIds() {
     });
     if (!grew) break;
   }
-  window.__fwDateDerivedIds = { n: size, ids: ids };
+  window[memoKey] = { n: size, ids: ids };
   return ids;
 }
 
@@ -25248,7 +25661,7 @@ function fwDateDerivedIds() {
 // above, which are hidden only by a style, so the type test walks past them.
 function bakedSkip(el) {
   if (!el.id || el.type === 'file' || el.type === 'button' || el.type === 'submit' || el.type === 'hidden') return true;
-  return fwDateDerivedIds()[el.id] === true;
+  return fwDateDerivedIds(true)[el.id] === true;
 }
 
 /** The fields that do not hold what was recorded, once a fill is finished. */
@@ -25268,6 +25681,32 @@ function bakedFillDifferences(snap) {
            missing: missing.length, missingIds: missing.slice(0, 20) };
 }
 
+/**
+ * Is this date box one the recorded path asks? A date a check holds Next on (fwFillDateFor) is left out of the
+ * recording, so the recording cannot say whether the fill wrote it; it says which questions were on screen (shown).
+ * The worked-out fill writes a box only on a question it shows, outside any part the page hid and in a form that is
+ * on (fillSolvedRemainder: solverFieldEligible, solverInOffForm), and empties every question it does not show
+ * (applySolvedPath). applyBakedFill wrote the day's date into every such box: N-400's first v9 (December 15, 2026)
+ * put a marriage date, a spouse's citizenship date and a Green Card date into the minimum path's hidden questions
+ * (a single filer's), so the button's page was not the worked-out one, the nav gate failed, and the papers - which
+ * take every named box, shown or not - printed all three. tests/fill-date-paths.test.js.
+ */
+function fwBakedDateOnPath(el, snap) {
+  if (!el || el.disabled) return false;
+  var container = el.closest('.question-container');
+  if (container && container.id && Array.isArray(snap && snap.shown) && snap.shown.indexOf(container.id) === -1) return false;
+  for (var up = el.parentElement; up && up !== container; up = up.parentElement) {
+    if (up.classList && up.classList.contains('hidden')) return false;
+  }
+  var section = el.closest('.section[id^="section"]');
+  var n = section ? parseInt(String(section.id).replace('section', ''), 10) : NaN;
+  if (!isNaN(n) && typeof formOwningSection === 'function' && typeof isFormActivated === 'function') {
+    var form = formOwningSection(n);
+    if (form && !isFormActivated(form)) return false;
+  }
+  return true;
+}
+
 async function applyBakedFill(snap) {
   var values = snap.values;
   var shown = new Set(snap.shown || []);
@@ -25279,9 +25718,12 @@ async function applyBakedFill(snap) {
   // Put one control in its recorded state, without firing anything. Returns
   // whether it moved.
   var write = function (el) {
-    // A date a check holds Next on is not in the recording: it is written for the day the path is put back.
+    // A date a check holds Next on is not in the recording: it is written for the day the path is put back -
+    // where the path asks it, and emptied elsewhere, as every other box the recording does not hold
+    // (fwBakedDateOnPath).
     var fresh = typeof fwFillDateFor === 'function' ? fwFillDateFor(el) : null;
     if (fresh !== null) {
+      if (typeof fwBakedDateOnPath === 'function' && !fwBakedDateOnPath(el, snap)) fresh = '';
       if (String(el.value || '') === fresh) return false;
       el.value = fresh;
       return true;
@@ -25432,7 +25874,10 @@ async function fillMaximumPath(options) {
     if (baked) {
       fillProgress({ text: 'Filling from the recorded path', percent: 50 });
       await fillPaint();
-      window.__lastBakedRepairs = await applyBakedFill(baked);   // the settle's repairs: 0 on a page in step (tests/baked-fill-settle.test.js)
+      // The questions asked only while a box holds something: open or shut as the recording had them on screen.
+      var bakedShown = new Set(baked.shown || []);
+      window.__lastBakedRepairs = await fwHoldAskedOnlyWhen(function (qid) { return bakedShown.has('question-container-' + qid); },
+        function () { return applyBakedFill(baked); });   // the settle's repairs: 0 on a page in step (tests/baked-fill-settle.test.js)
     } else if (solvable) {
       fillProgress({ text: 'Working out the path', percent: 4 });
       await fillPaint();
@@ -25840,7 +26285,8 @@ function updateStateHiddenFields(dropdown, hiddenFullId, hiddenShortId) {
         'Tennessee': 'TN', 'Texas': 'TX', 'Utah': 'UT', 'Vermont': 'VT', 'Virginia': 'VA', 'Washington': 'WA',
         'West Virginia': 'WV', 'Wisconsin': 'WI', 'Wyoming': 'WY'
     };
-    const abbreviation = selectedState ? (stateAbbreviations[selectedState] || '') : '';
+    // A country (a home outside the U.S.) has no two-letter code: it is written out (December 13, 2026).
+    const abbreviation = selectedState ? (stateAbbreviations[selectedState] || selectedState) : '';
 
     if (shortField) {
         shortField.value = abbreviation;

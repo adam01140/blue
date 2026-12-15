@@ -30,6 +30,10 @@
         {
           "text": "You already got the debtor's Statement of Assets, or you want a second exam. The court's form for that is EJ-141.",
           "card": null
+        },
+        {
+          "text": "You're the one who owes the money. Your Statement of Assets (SC-133) is a different form.",
+          "card": "sc-133"
         }
       ]
     },
@@ -196,10 +200,23 @@
   "checklists": {
     "application-for-financial-statement-or-examination-consumer-debt-small-claims": [
       {
-        "text": "Check that your judgment notice says 'concerning consumer debt' and that the judgment was entered on or after January 1, 2025."
+        "text": "Before you file, make sure every statement in item 5 of SC-136 is still true. The judgment isn't paid, and the debtor hasn't sent you a Statement of Assets (SC-133)."
       },
       {
-        "text": "Contact the clerk to get a hearing date, time, and place. Leave at least 30 days to serve the papers. Write the date on the form."
+        "text": "Your SC-136 has the hearing date the clerk gave you on page 1. The papers must be handed to {{cdexam_debtor_name}} at least 30 days before that date, so set up service right after you file.",
+        "if": {
+          "ticked": [
+            "cdexam_hearing_date"
+          ]
+        }
+      },
+      {
+        "text": "When you file, the clerk sets the hearing date, time, and place for page 1 of SC-136. Make sure the date leaves at least 30 days to have the papers served.",
+        "if": {
+          "answerNot": {
+            "cdexam_hearing_date": "*"
+          }
+        }
       },
       {
         "text": "Read the application on page 2 of SC-136. Sign and date it. If the creditor is a business, the person who signs for it also prints their own name and job title next to the signature."
@@ -208,10 +225,18 @@
         "text": "Make 2 copies of the SC-136."
       },
       {
-        "text": "File the original with the small claims clerk. Pay the $60 fee, or ask for a fee waiver. Keep the receipt."
+        "text": "File the original with the small claims clerk of the {{court_name}} County court. Pay the $60 fee, or ask for a fee waiver. Keep the receipt."
       },
       {
-        "text": "Give the sheriff, marshal, or a registered process server a copy of the filed SC-136. Also give them the blank forms in your packet: SC-133, EJ-143, EJ-144, EJ-155, EJ-156, and EJ-140-INFO."
+        "text": "This SC-136 is for {{cdexam_debtor_name}} only. To ask the same of another judgment debtor in your case, go through this interview again for them. Each one needs their own SC-136, and each is served separately.",
+        "if": {
+          "answer": {
+            "cdexam_more_defendants": "Yes"
+          }
+        }
+      },
+      {
+        "text": "Give the sheriff, marshal, or a registered process server a copy of the filed SC-136 to hand to {{cdexam_debtor_name}}. Also give them the blank forms in your packet: SC-133, EJ-143, EJ-144, EJ-155, EJ-156, and EJ-140-INFO. If the court waived your fees, the sheriff serves them at no cost."
       },
       {
         "text": "Also give the server written instructions: the debtor's name and address, the best time to find them, and a description."
@@ -224,6 +249,14 @@
       },
       {
         "text": "If the debtor sends you a Financial Statement (EJ-144) and files a notice (EJ-143), read it. If you still want the exam, you can file a motion (EJ-146) within 15 days after they filed the notice."
+      },
+      {
+        "text": "Your examination is at the other court you named on page 1 of SC-136, not where you file. Go to that court on the hearing date.",
+        "if": {
+          "answer": {
+            "cdexam_hearing_elsewhere": "Yes"
+          }
+        }
       },
       {
         "text": "Go to the hearing unless the judgment has been paid. Bring a copy of your SC-136."
