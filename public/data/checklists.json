@@ -1760,7 +1760,8 @@
    "DV-200",
    "DV-250",
    "INT-300",
-   "MC-410"
+   "MC-410",
+   "FL-330"
   ],
   "steps": [
    {
@@ -2433,6 +2434,7 @@
    "FL-142",
    "FL-150",
    "FL-141",
+   "FL-117",
    "MC-025",
    "FL-120",
    "FL-105"
@@ -3130,13 +3132,132 @@
   ],
   "steps": [
    {
-    "text": "Read every form. Sign the petition (GC-210). If more than one person is asking, each one signs. Each proposed guardian fills out their own Confidential Guardian Screening Form (GC-212)."
+    "text": "Read every form. Sign the petition (GC-210) on its last page. Fill out and sign your own Confidential Guardian Screening Form (GC-212). The court keeps it out of the public file.",
+    "if": {
+     "answer": {
+      "gc210_self_count": "One (just me)"
+     }
+    }
+   },
+   {
+    "text": "Read every form. You and {{gc210_self_2_name}} both sign the petition (GC-210) on its last page. Each of you fills out and signs your own Confidential Guardian Screening Form (GC-212). The court keeps them out of the public file.",
+    "if": {
+     "answer": {
+      "gc210_self_count": "Two (me and one other person)"
+     }
+    }
+   },
+   {
+    "text": "Read every form. Sign the petition (GC-210) on its last page. Anyone filing it with you signs too. Each proposed guardian fills out and signs their own Confidential Guardian Screening Form (GC-212). The court keeps it out of the public file.",
+    "if": {
+     "answerAny": {
+      "gc210_guardian_who": [
+       "Someone else",
+       "I am the child*"
+      ]
+     }
+    }
+   },
+   {
+    "text": "{{gc210e_eg_name}}, the proposed guardian of the estate, fills out and signs the Confidential Guardian Screening Form (GC-212) made for them. They also sign page 5 of the Duties of Guardian (GC-248).",
+    "if": {
+     "answer": {
+      "gc210e_same_guardian": "No, another person for the estate"
+     }
+    }
+   },
+   {
+    "text": "{{gc210_ward_print_name}} reads the petition and signs it on its last page, under the words that say they agree. A guardian of the person can be named for someone 18 to 20 only if they agree.",
+    "if": {
+     "answer": {
+      "gc210_adult_ward": "Yes"
+     }
+    }
    },
    {
     "text": "Every proposed guardian reads the Duties of Guardian (GC-248) in your packet. Then each one dates and signs page 5."
    },
    {
+    "text": "Each proposed guardian named in item 1 of the Consent of Proposed Guardian (GC-211) in your packet signs it there.",
+    "if": {
+     "answer": {
+      "gc210_item11_consent": "Yes"
+     }
+    }
+   },
+   {
+    "text": "{{gc211_nominator_name}} signs item 2 of GC-211. That is where a parent nominates (chooses) the guardian.",
+    "if": {
+     "answer": {
+      "gc210_item11_nomination": "Yes"
+     }
+    }
+   },
+   {
+    "text": "Each relative listed in item 4 of GC-211 dates and signs beside their name. By signing, they agree to the guardianship and give up notice of the hearing, so they don't need to be served.",
+    "if": {
+     "answer": {
+      "gc210_item11_waiver": "Yes"
+     }
+    }
+   },
+   {
+    "text": "A parent chose (nominated) the proposed guardian in writing, such as a will (GC-210, item 4c). Put a copy of that writing behind the petition, and write \"Attachment 4a\" at the top.",
+    "if": {
+     "ticked": [
+      "gc210_item5_chosen_nominated_by_one_of_the_child_s_parents"
+     ],
+     "answer": {
+      "gc210_item11_nomination": "No"
+     }
+    }
+   },
+   {
+    "text": "A parent chose the guardian in writing (GC-210(CA), item 3c). Put a copy of that writing, such as the signed GC-211 or a will, behind that child's GC-210(CA). Write \"Attachment 3c\" at the top.",
+    "if": {
+     "answerAny": {
+      "gc210ca_c1_parent_nominated": "Yes",
+      "gc210ca_c2_parent_nominated": "Yes",
+      "gc210ca_c3_parent_nominated": "Yes",
+      "gc210ca_c4_parent_nominated": "Yes",
+      "gc210ca_c5_parent_nominated": "Yes"
+     }
+    }
+   },
+   {
+    "text": "Someone named a different guardian in a will or other writing. Put a copy of it behind the petition and write \"Attachment 6\" at the top. Give that person notice of the hearing too.",
+    "if": {
+     "answerAny": {
+      "gc210e_nominee_other": "Yes",
+      "gc210ca_c1_nominated": "Yes",
+      "gc210ca_c2_nominated": "Yes",
+      "gc210ca_c3_nominated": "Yes",
+      "gc210ca_c4_nominated": "Yes",
+      "gc210ca_c5_nominated": "Yes"
+     }
+    }
+   },
+   {
+    "text": "The judge decides at the hearing whether a bond is needed. If the judge orders one, buy it from a surety (bonding) company for the amount in the order. File it before the clerk issues your Letters of Guardianship."
+   },
+   {
+    "text": "After the hearing, take the signed order (GC-240) to the bank or credit union you named. Put the money in a blocked account in the guardianship's name. File the bank's signed receipt with the court. No money comes out without a court order.",
+    "if": {
+     "answer": {
+      "gc210e_want_blocked": "Yes"
+     }
+    }
+   },
+   {
     "text": "Ask if your court has local forms, and make at least 3 copies of everything. File in the county where the child lives, usually with the probate clerk. Pay about $435 to $450, or ask for a fee waiver based on the child's income. The clerk gives you a hearing date."
+   },
+   {
+    "text": "Your papers leave the hearing date blank. When the clerk sets it, write the date, time and department on the Notice of Hearing (GC-020) before anyone serves it.",
+    "if": {
+     "answer": {
+      "gc210_hearing_known": "No"
+     }
+    }
    },
    {
     "text": "Temporary guardianship (GC-110): you get an earlier court date. At least 5 court days before it, have the papers handed to the parents and to the child if 12 or older. Also serve anyone with custody or a visitation order. The server uses GC-020(P).",
@@ -3150,7 +3271,18 @@
     "text": "Notify the family at least 15 days before the hearing. Another adult (18 or older, not you) gives or mails each person copies. Send the petition, the Notice of Hearing (GC-020), and the court's info sheet GC-207-INFO, which is in your packet (it compares guardians with other caregivers)."
    },
    {
-    "text": "The server must hand the papers to the parents, the child if 12 or older, anyone with legal custody, and any nominated guardian. Grandparents, siblings 12 or older (or the adults caring for younger siblings), and other caregivers can get them by mail. Mail sooner if they live in another county, state, or country. If you're not related to the child, also mail them to the California Department of Social Services, Director of Social Services, 744 P Street, Sacramento, CA 95814."
+    "text": "The server must hand the papers to the parents, the child if 12 or older, anyone with legal custody, and any nominated guardian. Grandparents, siblings 12 or older (or the adults caring for younger siblings), and other caregivers can get them by mail. Mail sooner if they live in another county, state, or country."
+   },
+   {
+    "text": "You're not related to the child and are asking for a guardian of the person, so the server also mails the papers to the state. Send them to: Director of the Department of Social Services, Children's Services Operations and Evaluation Branch, 744 P Street MS 3-34, Sacramento, CA 95814. Then meet with the county social worker, who looks into the home and reports to the judge.",
+    "if": {
+     "ticked": [
+      "gc210_item5_not_related_to_the_child"
+     ],
+     "answer": {
+      "gc210e_kind": "A guardian of the child's person and estate"
+     }
+    }
    },
    {
     "text": "The server fills out the proofs: GC-020(P) for papers handed over, and page 2 of the Notice of Hearing for papers mailed. File them at least 5 court days before the hearing."
@@ -3172,7 +3304,23 @@
     }
    },
    {
-    "text": "Meet with the court investigator. They visit the home, talk with you and the child, and check the background of every adult in your home. If the parents will help, ask each one to fill out ICWA-020."
+    "text": "Meet with the court investigator. They visit the home, talk with you and the child, and check the background of every adult in your home. If the parents will help, ask each one to fill out ICWA-020.",
+    "if": {
+     "answer": {
+      "gc210e_kind": "A guardian of the child's person and estate"
+     },
+     "answerNot": {
+      "gc210_item5_not_related_to_the_child": "Yes"
+     }
+    }
+   },
+   {
+    "text": "The court usually orders an investigation. A court investigator talks with you, the child and others who know the family, then reports to the judge. The court may charge a fee for it, and can waive it.",
+    "if": {
+     "answer": {
+      "gc210e_kind": "A guardian of the child's estate only"
+     }
+    }
    },
    {
     "text": "You asked for special immigrant juvenile findings (GC-220). There are extra steps. Get help from your court's self-help center or a lawyer.",
@@ -3184,7 +3332,18 @@
     }
    },
    {
-    "text": "Guardians of the estate have strict money rules. You must keep the child's money and property separate from yours and report to the court on it (an accounting). The court's self-help guide suggests getting a lawyer's help. Go to the hearing with notes, any witnesses, and copies of your papers. Bring the Order (GC-240) and Letters (GC-250) if the clerk gave them back. Follow every court order after you are appointed."
+    "text": "Go to the hearing with notes, any witnesses, and copies of your papers. Bring the Order (GC-240) and Letters (GC-250) if the clerk gave them back. If the judge appoints you, sign the Letters and file them with the clerk."
+   },
+   {
+    "text": "As guardian of the person, you also file a status report (GC-251) with the court every year.",
+    "if": {
+     "answer": {
+      "gc210e_kind": "A guardian of the child's person and estate"
+     }
+    }
+   },
+   {
+    "text": "As guardian of the estate, keep the child's money and property apart from yours, in accounts in the guardianship's name. Within 90 days, file an inventory and appraisal of everything the child owns. File an accounting one year after you are appointed, then at least every two years. The court strongly suggests a lawyer's help."
    }
   ],
   "finish": {
@@ -3215,6 +3374,16 @@
     "text": "Read the petition (GC-255) and sign it. The forms you sign are dated today. If you sign on a later day, cross out the date and write the day you sign. Don't sign the consent on page 2 if you are the one asking. That part is for people who agree."
    },
    {
+    "text": "{{gc210_cofiler_name}} reads and signs the petition too. Everyone who asks the court must sign it.",
+    "if": {
+     "answer": {
+      "gc210_cofiler": [
+       "Yes"
+      ]
+     }
+    }
+   },
+   {
     "text": "Ask if your court has local forms. Then make at least 3 copies of everything."
    },
    {
@@ -3230,16 +3399,58 @@
     }
    },
    {
-    "text": "Anyone who agrees can sign the consent on page 2 of the petition instead of being served. Make a copy and file the signed consent with the court."
+    "text": "You asked the court to excuse notice to someone. File the Order Dispensing With Notice (GC-021) from your packet with your petition, for the judge to sign. Bring notes of everything you did to find anyone you can't find, with dates.",
+    "if": {
+     "anyForms": [
+      "GC-021"
+     ]
+    }
    },
    {
-    "text": "Everyone else must be served at least 15 days before the court date. Serve means deliver papers in the legal way. Another adult (18 or older, not you) mails each person a copy of the petition and the Notice of Hearing. Some courts require parents to get them by hand. Ask your self-help center."
+    "text": "{{gc255_c1_cons_1_name}} and anyone else you listed sign and date the consent on page 2 of the petition (on each child's petition, if there are more). A person who signs it agrees, and doesn't need to be served. File the signed consent with the court.",
+    "if": {
+     "answer": {
+      "gc255_consent": [
+       "Yes"
+      ]
+     }
+    }
    },
    {
-    "text": "The server fills out and signs the proof of mailing on page 2 of the Notice (add GC-020(MA) if more than 4 people). File it at least 5 days before the court date."
+    "text": "Anyone who agrees can sign the consent on page 2 of the petition instead of being served. Make a copy and file the signed consent with the court.",
+    "if": {
+     "answerNot": {
+      "gc255_consent": [
+       "Yes"
+      ]
+     }
+    }
    },
    {
-    "text": "If anyone was handed the papers in person, the server also fills out the Proof of Personal Service (GC-020(P)). File it with the Notice.",
+    "text": "Everyone else must be served at least 15 days before the court date: the guardian if that isn't you, and the family listed in item 9 of the petition. Serve means deliver papers in the legal way. Another adult (18 or older, not you) mails each person a copy of the petition and the Notice of Hearing. Some courts require parents to get them by hand. Ask your self-help center."
+   },
+   {
+    "text": "The server fills out and signs the proof of mailing on page 2 of the Notice (add GC-020(MA) if more than 4 people). File it at least 5 days before the court date.",
+    "if": {
+     "answerNot": {
+      "gc020x_proof_now": [
+       "Yes"
+      ]
+     }
+    }
+   },
+   {
+    "text": "{{gc020x_server_name}}, who mailed the notice, reads and signs the proof of mailing on page 2 of the Notice of Hearing (GC-020). File it at least 5 days before the court date.",
+    "if": {
+     "answer": {
+      "gc020x_proof_now": [
+       "Yes"
+      ]
+     }
+    }
+   },
+   {
+    "text": "{{gc020px_s1_server_name}}, who handed the papers to someone, reads and signs the Proof of Personal Service (GC-020(P)). File it with the Notice.",
     "if": {
      "anyForms": [
       "GC-020(P)"
@@ -3247,11 +3458,61 @@
     }
    },
    {
-    "text": "You asked the court to excuse notice to someone. File the Order Dispensing With Notice (GC-021) from your packet with your petition, for the judge to sign. Bring notes of everything you did to find anyone you can't find, with dates.",
+    "text": "{{gc020px_s2_server_name}} reads and signs the second Proof of Personal Service (GC-020(P)).",
     "if": {
-     "anyForms": [
-      "GC-021"
+     "answer": {
+      "gc020px_count": [
+       "Two"
+      ]
+     }
+    }
+   },
+   {
+    "text": "Your petition also ends the guardianship of the estate (the child's money and property). The guardian of the estate still must give the court a final account or report, unless the court excused accounts for a small estate (Probate Code sections 1600 and 2628). Ask the probate clerk or your self-help center what your court needs.",
+    "if": {
+     "ticked": [
+      "gc255_kind_the_guardianship_of_the_estate"
      ]
+    }
+   },
+   {
+    "text": "Get ready to show the judge you can care for your child again. Bring proof of a stable home and an income. Bring proof that the problem that led to the guardianship is solved, like a finished program.",
+    "if": {
+     "answer": {
+      "gc255_role": [
+       "I am a parent of the child"
+      ]
+     }
+    }
+   },
+   {
+    "text": "At the court date, the judge considers what you want. Be ready to say in your own words why the guardianship should end.",
+    "if": {
+     "answer": {
+      "gc255_role": [
+       "I am the child"
+      ]
+     }
+    }
+   },
+   {
+    "text": "You are still the guardian until the judge signs the order ending the guardianship. Keep caring for the child until then.",
+    "if": {
+     "answer": {
+      "gc255_role": [
+       "I am the guardian"
+      ]
+     }
+    }
+   },
+   {
+    "text": "At the court date, the judge decides whether to order the visits you asked for.",
+    "if": {
+     "answer": {
+      "gc255_visit": [
+       "Yes"
+      ]
+     }
     }
    },
    {
@@ -6014,17 +6275,88 @@
     "text": "Check that each defendant's name on the request (CIV-100) matches the complaint exactly. If it doesn't match, the clerk can't enter the default."
    },
    {
-    "text": "Check the nonmilitary declaration (item 8). It's filled in from your answers. You can check a defendant's military status at scra.dmdc.osd.mil. If someone is on active duty or you can't tell, extra steps apply."
-   },
-   {
-    "text": "Sign and date the request in each place it asks."
-   },
-   {
-    "text": "Sign your declaration (MC-030). It tells the judge the facts, your proof, and how you figured any interest.",
+    "text": "Check the nonmilitary declaration (item 8). It's filled in from your answers. You can check a defendant's military status at scra.dmdc.osd.mil.",
     "if": {
-     "anyForms": [
-      "MC-030"
-     ]
+     "answerNot": {
+      "cvd_df_1_mil": [
+       "Yes, they are in the military",
+       "I could not find out"
+      ],
+      "cvd_df_2_mil": [
+       "Yes, they are in the military",
+       "I could not find out"
+      ],
+      "cvd_df_3_mil": [
+       "Yes, they are in the military",
+       "I could not find out"
+      ],
+      "cvd_df_4_mil": [
+       "Yes, they are in the military",
+       "I could not find out"
+      ]
+     }
+    }
+   },
+   {
+    "text": "A defendant is on active duty in the military. Before any judgment, a judge must appoint a lawyer to protect their rights (the Servicemembers Civil Relief Act). Ask the clerk how your court does that. Your declaration about military status (MC-030) tells the judge what you know.",
+    "if": {
+     "answerAny": {
+      "cvd_df_1_mil": "Yes, they are in the military",
+      "cvd_df_2_mil": "Yes, they are in the military",
+      "cvd_df_3_mil": "Yes, they are in the military",
+      "cvd_df_4_mil": "Yes, they are in the military"
+     }
+    }
+   },
+   {
+    "text": "You couldn't find out if a defendant is in the military. Your declaration about it (MC-030) tells the judge what you did to find out. The judge decides what to do next. The judge may first ask you to post a bond: money held in case they were on active duty.",
+    "if": {
+     "answerAny": {
+      "cvd_df_1_mil": "I could not find out",
+      "cvd_df_2_mil": "I could not find out",
+      "cvd_df_3_mil": "I could not find out",
+      "cvd_df_4_mil": "I could not find out"
+     }
+    }
+   },
+   {
+    "text": "Sign and date the request in each place it asks.",
+    "if": {
+     "answer": {
+      "cvd_has_lawyer": "No"
+     }
+    }
+   },
+   {
+    "text": "Your lawyer signs and dates the request in each place it asks.",
+    "if": {
+     "answer": {
+      "cvd_has_lawyer": "Yes"
+     }
+    }
+   },
+   {
+    "text": "Sign your declaration of the facts (MC-030). It tells the judge what happened, your proof, and how you figured any interest. Put any exhibits behind it, each marked with its letter.",
+    "if": {
+     "answer": {
+      "cvd_declarant": "The plaintiff, who is a person"
+     }
+    }
+   },
+   {
+    "text": "Your lawyer signs the declaration of the facts (MC-030). It tells the judge what happened, your proof, and how any interest was figured. Put any exhibits behind it, each marked with its letter.",
+    "if": {
+     "answer": {
+      "cvd_declarant": "The plaintiff's lawyer"
+     }
+    }
+   },
+   {
+    "text": "{{cvd_declarant_name}} signs the declaration of the facts (MC-030), since it tells what they know firsthand. Put any exhibits behind it, each marked with its letter.",
+    "if": {
+     "answer": {
+      "cvd_declarant": "Someone else who knows the facts firsthand"
+     }
     }
    },
    {
@@ -6033,6 +6365,15 @@
      "anyForms": [
       "JUD-100"
      ]
+    }
+   },
+   {
+    "text": "Your judgment says the defendant must pay the court the fees it waived for you (item 8). Check that the right plaintiff is named there.",
+    "if": {
+     "answer": {
+      "cvd_fee_waiver": "Yes",
+      "cvd_fee_paid": "No"
+     }
     }
    },
    {
@@ -6050,16 +6391,68 @@
     "text": "Mail a copy of the request to each defendant (or their lawyer) by first-class mail, on the date you gave, before you file it. The California Courts guide suggests having an adult who isn't in the case do the mailing. After the copies are in the mail, sign the declaration on page 2 (items 4 to 6) of the original and the copies."
    },
    {
-    "text": "An adult who isn't in the case mails copies of your other papers and fills out a Proof of Service by First-Class Mail (POS-030). A blank POS-030 is in your packet."
+    "text": "An adult who isn't in the case mails copies of your other papers and fills out a Proof of Service by First-Class Mail (POS-030). A blank POS-030 is in your packet.",
+    "if": {
+     "answer": {
+      "cvd_judgment": "Yes"
+     }
+    }
    },
    {
-    "text": "File the originals and copies with the court clerk within 10 days after the defendant's deadline passed. If you ask for the default first, ask for the judgment within 45 days after it is entered. There is no court fee."
+    "text": "File the originals and copies with the court clerk within 10 days after the defendant's deadline to respond passed (California Rules of Court, rule 3.110(g)). There is no court fee.",
+    "if": {
+     "answerNot": {
+      "cvd_entered": "Yes"
+     }
+    }
    },
    {
-    "text": "If you asked for a court judgment, the clerk may set a court date if the judge has questions. Go to that date with your proof."
+    "text": "File the originals and copies with the court clerk. Ask for the judgment within 45 days after the clerk entered the default (California Rules of Court, rule 3.110(h)). There is no court fee.",
+    "if": {
+     "answer": {
+      "cvd_entered": "Yes"
+     }
+    }
    },
    {
-    "text": "When you get your judgment, keep a copy. You can generally start taking steps to collect it."
+    "text": "Once the clerk enters the default, ask for the judgment within 45 days (California Rules of Court, rule 3.110(h)). You can use this interview again for that: answer that the clerk already entered the default.",
+    "if": {
+     "answer": {
+      "cvd_judgment": "No, only the entry of default"
+     }
+    }
+   },
+   {
+    "text": "The clerk can enter the judgment only when the contract makes clear what you're owed. If the clerk says a judge must decide, you can ask for a court judgment instead.",
+    "if": {
+     "answer": {
+      "cvd_kind": "A clerk's judgment"
+     }
+    }
+   },
+   {
+    "text": "A judge reads your declaration. The clerk may set a court date if the judge has questions. Go to that date with your proof.",
+    "if": {
+     "answer": {
+      "cvd_how": "On my written declaration, without a hearing"
+     }
+    }
+   },
+   {
+    "text": "Ask the clerk for a court date (a hearing) where you tell the judge what happened (form CIV-100, item 1d). Bring your proof and any witnesses.",
+    "if": {
+     "answer": {
+      "cvd_how": "At a hearing, where I testify"
+     }
+    }
+   },
+   {
+    "text": "When you get your judgment, keep a copy. You can generally start taking steps to collect it.",
+    "if": {
+     "answer": {
+      "cvd_judgment": "Yes"
+     }
+    }
    }
   ],
   "finish": {

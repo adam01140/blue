@@ -109,7 +109,7 @@
   "after": [
    {
     "title": "Read and sign",
-    "text": "Sign the petition. Each proposed guardian fills out their own GC-212, and signs the Duties of Guardian (GC-248) from the court website."
+    "text": "Sign the petition. Each proposed guardian fills out their own GC-212, and signs the Duties of Guardian (GC-248) in your packet."
    },
    {
     "title": "File with the clerk",
@@ -470,13 +470,132 @@
   ],
   "guardianship-of-a-child-s-estate": [
    {
-    "text": "Read every form. Sign the petition (GC-210). If more than one person is asking, each one signs. Each proposed guardian fills out their own Confidential Guardian Screening Form (GC-212)."
+    "text": "Read every form. Sign the petition (GC-210) on its last page. Fill out and sign your own Confidential Guardian Screening Form (GC-212). The court keeps it out of the public file.",
+    "if": {
+     "answer": {
+      "gc210_self_count": "One (just me)"
+     }
+    }
+   },
+   {
+    "text": "Read every form. You and {{gc210_self_2_name}} both sign the petition (GC-210) on its last page. Each of you fills out and signs your own Confidential Guardian Screening Form (GC-212). The court keeps them out of the public file.",
+    "if": {
+     "answer": {
+      "gc210_self_count": "Two (me and one other person)"
+     }
+    }
+   },
+   {
+    "text": "Read every form. Sign the petition (GC-210) on its last page. Anyone filing it with you signs too. Each proposed guardian fills out and signs their own Confidential Guardian Screening Form (GC-212). The court keeps it out of the public file.",
+    "if": {
+     "answerAny": {
+      "gc210_guardian_who": [
+       "Someone else",
+       "I am the child*"
+      ]
+     }
+    }
+   },
+   {
+    "text": "{{gc210e_eg_name}}, the proposed guardian of the estate, fills out and signs the Confidential Guardian Screening Form (GC-212) made for them. They also sign page 5 of the Duties of Guardian (GC-248).",
+    "if": {
+     "answer": {
+      "gc210e_same_guardian": "No, another person for the estate"
+     }
+    }
+   },
+   {
+    "text": "{{gc210_ward_print_name}} reads the petition and signs it on its last page, under the words that say they agree. A guardian of the person can be named for someone 18 to 20 only if they agree.",
+    "if": {
+     "answer": {
+      "gc210_adult_ward": "Yes"
+     }
+    }
    },
    {
     "text": "Every proposed guardian reads the Duties of Guardian (GC-248) in your packet. Then each one dates and signs page 5."
    },
    {
+    "text": "Each proposed guardian named in item 1 of the Consent of Proposed Guardian (GC-211) in your packet signs it there.",
+    "if": {
+     "answer": {
+      "gc210_item11_consent": "Yes"
+     }
+    }
+   },
+   {
+    "text": "{{gc211_nominator_name}} signs item 2 of GC-211. That is where a parent nominates (chooses) the guardian.",
+    "if": {
+     "answer": {
+      "gc210_item11_nomination": "Yes"
+     }
+    }
+   },
+   {
+    "text": "Each relative listed in item 4 of GC-211 dates and signs beside their name. By signing, they agree to the guardianship and give up notice of the hearing, so they don't need to be served.",
+    "if": {
+     "answer": {
+      "gc210_item11_waiver": "Yes"
+     }
+    }
+   },
+   {
+    "text": "A parent chose (nominated) the proposed guardian in writing, such as a will (GC-210, item 4c). Put a copy of that writing behind the petition, and write \"Attachment 4a\" at the top.",
+    "if": {
+     "ticked": [
+      "gc210_item5_chosen_nominated_by_one_of_the_child_s_parents"
+     ],
+     "answer": {
+      "gc210_item11_nomination": "No"
+     }
+    }
+   },
+   {
+    "text": "A parent chose the guardian in writing (GC-210(CA), item 3c). Put a copy of that writing, such as the signed GC-211 or a will, behind that child's GC-210(CA). Write \"Attachment 3c\" at the top.",
+    "if": {
+     "answerAny": {
+      "gc210ca_c1_parent_nominated": "Yes",
+      "gc210ca_c2_parent_nominated": "Yes",
+      "gc210ca_c3_parent_nominated": "Yes",
+      "gc210ca_c4_parent_nominated": "Yes",
+      "gc210ca_c5_parent_nominated": "Yes"
+     }
+    }
+   },
+   {
+    "text": "Someone named a different guardian in a will or other writing. Put a copy of it behind the petition and write \"Attachment 6\" at the top. Give that person notice of the hearing too.",
+    "if": {
+     "answerAny": {
+      "gc210e_nominee_other": "Yes",
+      "gc210ca_c1_nominated": "Yes",
+      "gc210ca_c2_nominated": "Yes",
+      "gc210ca_c3_nominated": "Yes",
+      "gc210ca_c4_nominated": "Yes",
+      "gc210ca_c5_nominated": "Yes"
+     }
+    }
+   },
+   {
+    "text": "The judge decides at the hearing whether a bond is needed. If the judge orders one, buy it from a surety (bonding) company for the amount in the order. File it before the clerk issues your Letters of Guardianship."
+   },
+   {
+    "text": "After the hearing, take the signed order (GC-240) to the bank or credit union you named. Put the money in a blocked account in the guardianship's name. File the bank's signed receipt with the court. No money comes out without a court order.",
+    "if": {
+     "answer": {
+      "gc210e_want_blocked": "Yes"
+     }
+    }
+   },
+   {
     "text": "Ask if your court has local forms, and make at least 3 copies of everything. File in the county where the child lives, usually with the probate clerk. Pay about $435 to $450, or ask for a fee waiver based on the child's income. The clerk gives you a hearing date."
+   },
+   {
+    "text": "Your papers leave the hearing date blank. When the clerk sets it, write the date, time and department on the Notice of Hearing (GC-020) before anyone serves it.",
+    "if": {
+     "answer": {
+      "gc210_hearing_known": "No"
+     }
+    }
    },
    {
     "text": "Temporary guardianship (GC-110): you get an earlier court date. At least 5 court days before it, have the papers handed to the parents and to the child if 12 or older. Also serve anyone with custody or a visitation order. The server uses GC-020(P).",
@@ -490,7 +609,18 @@
     "text": "Notify the family at least 15 days before the hearing. Another adult (18 or older, not you) gives or mails each person copies. Send the petition, the Notice of Hearing (GC-020), and the court's info sheet GC-207-INFO, which is in your packet (it compares guardians with other caregivers)."
    },
    {
-    "text": "The server must hand the papers to the parents, the child if 12 or older, anyone with legal custody, and any nominated guardian. Grandparents, siblings 12 or older (or the adults caring for younger siblings), and other caregivers can get them by mail. Mail sooner if they live in another county, state, or country. If you're not related to the child, also mail them to the California Department of Social Services, Director of Social Services, 744 P Street, Sacramento, CA 95814."
+    "text": "The server must hand the papers to the parents, the child if 12 or older, anyone with legal custody, and any nominated guardian. Grandparents, siblings 12 or older (or the adults caring for younger siblings), and other caregivers can get them by mail. Mail sooner if they live in another county, state, or country."
+   },
+   {
+    "text": "You're not related to the child and are asking for a guardian of the person, so the server also mails the papers to the state. Send them to: Director of the Department of Social Services, Children's Services Operations and Evaluation Branch, 744 P Street MS 3-34, Sacramento, CA 95814. Then meet with the county social worker, who looks into the home and reports to the judge.",
+    "if": {
+     "ticked": [
+      "gc210_item5_not_related_to_the_child"
+     ],
+     "answer": {
+      "gc210e_kind": "A guardian of the child's person and estate"
+     }
+    }
    },
    {
     "text": "The server fills out the proofs: GC-020(P) for papers handed over, and page 2 of the Notice of Hearing for papers mailed. File them at least 5 court days before the hearing."
@@ -512,7 +642,23 @@
     }
    },
    {
-    "text": "Meet with the court investigator. They visit the home, talk with you and the child, and check the background of every adult in your home. If the parents will help, ask each one to fill out ICWA-020."
+    "text": "Meet with the court investigator. They visit the home, talk with you and the child, and check the background of every adult in your home. If the parents will help, ask each one to fill out ICWA-020.",
+    "if": {
+     "answer": {
+      "gc210e_kind": "A guardian of the child's person and estate"
+     },
+     "answerNot": {
+      "gc210_item5_not_related_to_the_child": "Yes"
+     }
+    }
+   },
+   {
+    "text": "The court usually orders an investigation. A court investigator talks with you, the child and others who know the family, then reports to the judge. The court may charge a fee for it, and can waive it.",
+    "if": {
+     "answer": {
+      "gc210e_kind": "A guardian of the child's estate only"
+     }
+    }
    },
    {
     "text": "You asked for special immigrant juvenile findings (GC-220). There are extra steps. Get help from your court's self-help center or a lawyer.",
@@ -524,7 +670,18 @@
     }
    },
    {
-    "text": "Guardians of the estate have strict money rules. You must keep the child's money and property separate from yours and report to the court on it (an accounting). The court's self-help guide suggests getting a lawyer's help. Go to the hearing with notes, any witnesses, and copies of your papers. Bring the Order (GC-240) and Letters (GC-250) if the clerk gave them back. Follow every court order after you are appointed."
+    "text": "Go to the hearing with notes, any witnesses, and copies of your papers. Bring the Order (GC-240) and Letters (GC-250) if the clerk gave them back. If the judge appoints you, sign the Letters and file them with the clerk."
+   },
+   {
+    "text": "As guardian of the person, you also file a status report (GC-251) with the court every year.",
+    "if": {
+     "answer": {
+      "gc210e_kind": "A guardian of the child's person and estate"
+     }
+    }
+   },
+   {
+    "text": "As guardian of the estate, keep the child's money and property apart from yours, in accounts in the guardianship's name. Within 90 days, file an inventory and appraisal of everything the child owns. File an accounting one year after you are appointed, then at least every two years. The court strongly suggests a lawyer's help."
    }
   ]
  }

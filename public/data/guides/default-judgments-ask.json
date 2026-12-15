@@ -216,17 +216,88 @@
         "text": "Check that each defendant's name on the request (CIV-100) matches the complaint exactly. If it doesn't match, the clerk can't enter the default."
       },
       {
-        "text": "Check the nonmilitary declaration (item 8). It's filled in from your answers. You can check a defendant's military status at scra.dmdc.osd.mil. If someone is on active duty or you can't tell, extra steps apply."
-      },
-      {
-        "text": "Sign and date the request in each place it asks."
-      },
-      {
-        "text": "Sign your declaration (MC-030). It tells the judge the facts, your proof, and how you figured any interest.",
+        "text": "Check the nonmilitary declaration (item 8). It's filled in from your answers. You can check a defendant's military status at scra.dmdc.osd.mil.",
         "if": {
-          "anyForms": [
-            "MC-030"
-          ]
+          "answerNot": {
+            "cvd_df_1_mil": [
+              "Yes, they are in the military",
+              "I could not find out"
+            ],
+            "cvd_df_2_mil": [
+              "Yes, they are in the military",
+              "I could not find out"
+            ],
+            "cvd_df_3_mil": [
+              "Yes, they are in the military",
+              "I could not find out"
+            ],
+            "cvd_df_4_mil": [
+              "Yes, they are in the military",
+              "I could not find out"
+            ]
+          }
+        }
+      },
+      {
+        "text": "A defendant is on active duty in the military. Before any judgment, a judge must appoint a lawyer to protect their rights (the Servicemembers Civil Relief Act). Ask the clerk how your court does that. Your declaration about military status (MC-030) tells the judge what you know.",
+        "if": {
+          "answerAny": {
+            "cvd_df_1_mil": "Yes, they are in the military",
+            "cvd_df_2_mil": "Yes, they are in the military",
+            "cvd_df_3_mil": "Yes, they are in the military",
+            "cvd_df_4_mil": "Yes, they are in the military"
+          }
+        }
+      },
+      {
+        "text": "You couldn't find out if a defendant is in the military. Your declaration about it (MC-030) tells the judge what you did to find out. The judge decides what to do next. The judge may first ask you to post a bond: money held in case they were on active duty.",
+        "if": {
+          "answerAny": {
+            "cvd_df_1_mil": "I could not find out",
+            "cvd_df_2_mil": "I could not find out",
+            "cvd_df_3_mil": "I could not find out",
+            "cvd_df_4_mil": "I could not find out"
+          }
+        }
+      },
+      {
+        "text": "Sign and date the request in each place it asks.",
+        "if": {
+          "answer": {
+            "cvd_has_lawyer": "No"
+          }
+        }
+      },
+      {
+        "text": "Your lawyer signs and dates the request in each place it asks.",
+        "if": {
+          "answer": {
+            "cvd_has_lawyer": "Yes"
+          }
+        }
+      },
+      {
+        "text": "Sign your declaration of the facts (MC-030). It tells the judge what happened, your proof, and how you figured any interest. Put any exhibits behind it, each marked with its letter.",
+        "if": {
+          "answer": {
+            "cvd_declarant": "The plaintiff, who is a person"
+          }
+        }
+      },
+      {
+        "text": "Your lawyer signs the declaration of the facts (MC-030). It tells the judge what happened, your proof, and how any interest was figured. Put any exhibits behind it, each marked with its letter.",
+        "if": {
+          "answer": {
+            "cvd_declarant": "The plaintiff's lawyer"
+          }
+        }
+      },
+      {
+        "text": "{{cvd_declarant_name}} signs the declaration of the facts (MC-030), since it tells what they know firsthand. Put any exhibits behind it, each marked with its letter.",
+        "if": {
+          "answer": {
+            "cvd_declarant": "Someone else who knows the facts firsthand"
+          }
         }
       },
       {
@@ -235,6 +306,15 @@
           "anyForms": [
             "JUD-100"
           ]
+        }
+      },
+      {
+        "text": "Your judgment says the defendant must pay the court the fees it waived for you (item 8). Check that the right plaintiff is named there.",
+        "if": {
+          "answer": {
+            "cvd_fee_waiver": "Yes",
+            "cvd_fee_paid": "No"
+          }
         }
       },
       {
@@ -252,16 +332,68 @@
         "text": "Mail a copy of the request to each defendant (or their lawyer) by first-class mail, on the date you gave, before you file it. The California Courts guide suggests having an adult who isn't in the case do the mailing. After the copies are in the mail, sign the declaration on page 2 (items 4 to 6) of the original and the copies."
       },
       {
-        "text": "An adult who isn't in the case mails copies of your other papers and fills out a Proof of Service by First-Class Mail (POS-030). A blank POS-030 is in your packet."
+        "text": "An adult who isn't in the case mails copies of your other papers and fills out a Proof of Service by First-Class Mail (POS-030). A blank POS-030 is in your packet.",
+        "if": {
+          "answer": {
+            "cvd_judgment": "Yes"
+          }
+        }
       },
       {
-        "text": "File the originals and copies with the court clerk within 10 days after the defendant's deadline passed. If you ask for the default first, ask for the judgment within 45 days after it is entered. There is no court fee."
+        "text": "File the originals and copies with the court clerk within 10 days after the defendant's deadline to respond passed (California Rules of Court, rule 3.110(g)). There is no court fee.",
+        "if": {
+          "answerNot": {
+            "cvd_entered": "Yes"
+          }
+        }
       },
       {
-        "text": "If you asked for a court judgment, the clerk may set a court date if the judge has questions. Go to that date with your proof."
+        "text": "File the originals and copies with the court clerk. Ask for the judgment within 45 days after the clerk entered the default (California Rules of Court, rule 3.110(h)). There is no court fee.",
+        "if": {
+          "answer": {
+            "cvd_entered": "Yes"
+          }
+        }
       },
       {
-        "text": "When you get your judgment, keep a copy. You can generally start taking steps to collect it."
+        "text": "Once the clerk enters the default, ask for the judgment within 45 days (California Rules of Court, rule 3.110(h)). You can use this interview again for that: answer that the clerk already entered the default.",
+        "if": {
+          "answer": {
+            "cvd_judgment": "No, only the entry of default"
+          }
+        }
+      },
+      {
+        "text": "The clerk can enter the judgment only when the contract makes clear what you're owed. If the clerk says a judge must decide, you can ask for a court judgment instead.",
+        "if": {
+          "answer": {
+            "cvd_kind": "A clerk's judgment"
+          }
+        }
+      },
+      {
+        "text": "A judge reads your declaration. The clerk may set a court date if the judge has questions. Go to that date with your proof.",
+        "if": {
+          "answer": {
+            "cvd_how": "On my written declaration, without a hearing"
+          }
+        }
+      },
+      {
+        "text": "Ask the clerk for a court date (a hearing) where you tell the judge what happened (form CIV-100, item 1d). Bring your proof and any witnesses.",
+        "if": {
+          "answer": {
+            "cvd_how": "At a hearing, where I testify"
+          }
+        }
+      },
+      {
+        "text": "When you get your judgment, keep a copy. You can generally start taking steps to collect it.",
+        "if": {
+          "answer": {
+            "cvd_judgment": "Yes"
+          }
+        }
       }
     ],
     "ask-for-a-default-judgment-debt-buyer": [

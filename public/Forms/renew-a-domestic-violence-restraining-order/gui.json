@@ -5,12 +5,145 @@
       "sectionName": "Your Case",
       "questions": [
         {
-          "questionId": 1,
-          "text": "Which county is the court in?",
+          "questionId": 192,
+          "text": "Which of these is true for you?",
           "type": "dropdown",
           "logic": {
             "enabled": false,
             "conditions": []
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "The order protects me, and it ends within the next 3 months",
+                "type": "checkbox",
+                "nodeId": "dv700_situation_renew",
+                "textboxText": ""
+              },
+              {
+                "trigger": "The order protects me, and it ends more than 3 months from now",
+                "type": "checkbox",
+                "nodeId": "dv700_situation_too_early",
+                "textboxText": ""
+              },
+              {
+                "trigger": "The order protected me, but it has already ended",
+                "type": "checkbox",
+                "nodeId": "dv700_situation_expired",
+                "textboxText": ""
+              },
+              {
+                "trigger": "The order is against me (I am the restrained person)",
+                "type": "checkbox",
+                "nodeId": "dv700_situation_restrained",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "192",
+                "prevAnswer": "The order protects me, and it ends more than 3 months from now",
+                "message": "It's too early to ask. A request to renew can be made only in the 3 months before the order ends (Family Code section 6345(a); form DV-700-INFO, page 1). Your order stays in effect until its end date. Come back when the end date is 3 months away or less, and turn in your request before the order ends. Your court's self-help center can help, for free."
+              },
+              {
+                "prevQuestion": "192",
+                "prevAnswer": "The order protected me, but it has already ended",
+                "message": "A restraining order can't be renewed once it has ended. The request to renew has to be turned in before the end date (Family Code section 6345(a); form DV-700-INFO, page 1). You can still ask for protection with a new request for a domestic violence restraining order. FormStar's \"Domestic violence restraining order\" interview makes that request. Your court's self-help center can help, for free."
+              },
+              {
+                "prevQuestion": "192",
+                "prevAnswer": "The order is against me (I am the restrained person)",
+                "message": "This request is for the person the order protects, to keep the order in place longer (form DV-300-INFO, page 1). The person the order is against doesn't use it. To ask the judge to change the order or end it, either side can make a Request to Change or End Restraining Order (Family Code section 6345(a); form DV-300). FormStar's \"Change or end a domestic violence restraining order\" interview makes that request. You must obey the order until a judge changes or ends it. Your court's self-help center can help, for free."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "The end date of your restraining order is on its first page. This request is for the person the order protects."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "The order protects me, and it ends within the next 3 months",
+            "The order protects me, and it ends more than 3 months from now",
+            "The order protected me, but it has already ended",
+            "The order is against me (I am the restrained person)"
+          ],
+          "labels": [],
+          "nameId": "dv700_situation",
+          "placeholder": ""
+        },
+        {
+          "questionId": 1,
+          "text": "Which county is the court in?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "192",
+                "prevAnswer": "The order protects me, and it ends within the next 3 months"
+              }
+            ]
           },
           "jump": {
             "enabled": false,
@@ -1922,6 +2055,12 @@
                 "type": "checkbox",
                 "nodeId": "dv700_current_form_jv265",
                 "textboxText": ""
+              },
+              {
+                "trigger": "JV-255 or JV-265, and the juvenile case is still open",
+                "type": "checkbox",
+                "nodeId": "dv700_current_form_juvenile_open",
+                "textboxText": ""
               }
             ]
           },
@@ -1931,9 +2070,15 @@
             "pdfs": []
           },
           "alertLogic": {
-            "enabled": false,
+            "enabled": true,
             "message": "",
-            "conditions": []
+            "conditions": [
+              {
+                "prevQuestion": "15",
+                "prevAnswer": "JV-255 or JV-265, and the juvenile case is still open",
+                "message": "A juvenile restraining order (JV-255 or JV-265) can be renewed in family court only after the juvenile case has closed, and only when the order was based on domestic violence (form DV-700-INFO, page 1). While the juvenile case is still open, ask your lawyer in that case how to renew the order. If you have no lawyer, your court's self-help center can help, for free."
+              }
+            ]
           },
           "checklistLogic": {
             "enabled": false,
@@ -1947,7 +2092,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "The form number is at the bottom of each page of the order. DV-700 asks for a copy of your current restraining order, with the judge's signature or stamp, to go with this request; it is also served on the restrained person with your papers."
+            "text": "The form number is at the bottom of each page of the order. A juvenile order (JV-255 or JV-265) can be renewed here only once the juvenile case has closed; while it is still open, pick the last answer. DV-700 asks for a copy of your current restraining order, with the judge's signature or stamp, to go with this request; it is also served on the restrained person with your papers."
           },
           "infoBox": {
             "enabled": false,
@@ -1985,7 +2130,8 @@
             "DV-130, Restraining Order After Hearing",
             "DV-730, Order to Renew Domestic Violence Restraining Order",
             "JV-255, Restraining Order - Juvenile",
-            "JV-265, Restraining Order - Juvenile"
+            "JV-265, Restraining Order - Juvenile",
+            "JV-255 or JV-265, and the juvenile case is still open"
           ],
           "labels": [],
           "nameId": "dv700_current_form",
@@ -12038,7 +12184,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "This is optional. If the judge renews the order, it goes into California's police database. With a date of birth, it also goes into the national police database, which helps police in other states enforce the order."
+            "text": "The police form needs your age, and we work it out from your date of birth. If the judge renews the order, it goes into California's police database. With your date of birth, it also goes into the national police database, which helps police in other states enforce the order."
           },
           "infoBox": {
             "enabled": false,
@@ -12662,7 +12808,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 21,
-  "questionCounter": 192,
+  "questionCounter": 193,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Renew a Domestic Violence Restraining Order",
@@ -13299,7 +13445,7 @@
     },
     {
       "nameId": "dv700_expires_passed_check",
-      "_why": "C2 persona review (December 2, 2026): an order can be renewed only before it ends (the form and the self-help renewal page). An end date already past holds Next with what to do instead.",
+      "_why": "C2 persona review (December 2, 2026): an order can be renewed only before it ends (DV-700-INFO page 1; Family Code section 6345(a)). An end date already past holds Next with what to do instead. Words name the law since December 14, 2026 (scenario rollout).",
       "formula": {
         "expr": "digits(dv700_expires) < digits(current_date, 5, 4) * 10000 + digits(current_date, 1, 2) * 100 + digits(current_date, 3, 2)",
         "when": "dv700_expires"
@@ -13307,11 +13453,11 @@
       "fillDate": {
         "months": 1
       },
-      "holdNext": "That date has already passed. A restraining order can be renewed only before it ends, so this one can't be renewed now. To be protected again, ask for a new domestic violence restraining order. FormStar has an interview for that. If the date is wrong, fix it to go on."
+      "holdNext": "That date has already passed. A restraining order can't be renewed once it has ended: the request has to be turned in before the end date (Family Code section 6345(a); form DV-700-INFO, page 1). You can still ask for protection with a new request for a domestic violence restraining order. FormStar's \"Domestic violence restraining order\" interview makes that request. If the date is wrong, fix it to go on."
     },
     {
       "nameId": "dv700_expires_early_check",
-      "_why": "C2 persona review (December 2, 2026): a renewal can be asked for only within the 3 months before the order ends (the self-help renewal page: \"You can apply for a renewal up to 3 months before the expiration date\").",
+      "_why": "C2 persona review (December 2, 2026): a renewal can be asked for only within the 3 months before the order ends (DV-700-INFO page 1: \"You can make the request up to three months before your order expires\"; Family Code section 6345(a)). Words name the law since December 14, 2026 (scenario rollout).",
       "formula": {
         "expr": "digits(current_date, 5, 4) * 10000 + digits(current_date, 1, 2) * 100 + digits(current_date, 3, 2) < if(floor(digits(dv700_expires) / 100) - floor(digits(dv700_expires) / 10000) * 100 > 3, digits(dv700_expires) - 300, digits(dv700_expires) - 9100)",
         "when": "dv700_expires"
@@ -13319,7 +13465,7 @@
       "fillDate": {
         "months": 1
       },
-      "holdNext": "You can ask to renew only in the last 3 months before the order ends. This order ends more than 3 months from today, so come back closer to the end date. If the date is wrong, fix it to go on."
+      "holdNext": "You can ask to renew only in the last 3 months before the order ends (Family Code section 6345(a); form DV-700-INFO, page 1). This order ends more than 3 months from today, so come back closer to the end date. It stays in effect until then. If the date is wrong, fix it to go on."
     },
     {
       "nameId": "dv700clets_protected_age",
@@ -13882,6 +14028,19 @@
         ],
         "none": [
           "dv700_interpreter_yes"
+        ]
+      }
+    },
+    {
+      "nameId": "dv700int300_item1_name",
+      "_why": "INT-300 item 1's Name: the lawyer's name when the filer has a lawyer (the form: \"If you have a lawyer, give your lawyer's information\"; the address, State Bar number and firm beside it are the lawyer's), otherwise the filer's own name. A joined answer, not a formula: a formula reads every box as an amount, so a name came out blank (DV-120 helper, December 13, 2026).",
+      "joinWhenTicked": {
+        "when": "dv700_lawyer_name",
+        "fields": [
+          "dv700_lawyer_name"
+        ],
+        "otherwise": [
+          "dv700_protected_name"
         ]
       }
     },
@@ -15390,6 +15549,8 @@
       "question": {
         "maximum": {
           "values": {
+            "dv700_situation": "The order protects me, and it ends within the next 3 months",
+            "dv700_situation_dropdown": "The order protects me, and it ends within the next 3 months",
             "dv700_court_county": "Yuba",
             "dv700_court_county_yuba": true,
             "dv700_court_county_dropdown": "Yuba",
@@ -15672,6 +15833,7 @@
             "dv700int300_witness_language_name": "Test Value",
             "dv700int300_state_code": "WY",
             "dv700int300_role_petitioner": true,
+            "dv700int300_item1_name": "dv700_lawyer_name Maria Elena Rodriguez-[end]",
             "dv700int300_w2_needed": true,
             "dv700int300_w2_language_other": true,
             "dv700int300_w2_language_name": "Test Value",
@@ -15745,6 +15907,7 @@
             "dv700clets_protected_gender_nonbinary": true,
             "dv700clets_protected_english_no": true,
             "dv700clets_other_protected_ask_yes": true,
+            "dv700_situation_renew": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -15755,6 +15918,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-192",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -15860,10 +16024,12 @@
             "question-container-191"
           ],
           "markers": true,
-          "logic": "26758:15ng26q"
+          "logic": "27244:1dasvjc"
         },
         "minimum": {
           "values": {
+            "dv700_situation": "The order protects me, and it ends within the next 3 months",
+            "dv700_situation_dropdown": "The order protects me, and it ends within the next 3 months",
             "dv700_court_county": "Del Norte",
             "dv700_court_county_del_norte": true,
             "dv700_court_county_dropdown": "Del Norte",
@@ -15944,6 +16110,7 @@
             "dv700dv200_other": true,
             "dv700dv200_other_text": "DV-700, DV-710, blank DV-720, JV-265 (current order)",
             "dv700int300_state_code": "IL",
+            "dv700int300_item1_name": "dv700_protected_name",
             "dv700mc410_city_state_zip": "dv700_city IL 90210",
             "dv700mc410_court_name_and_address": "Superior Court of California, County of Del Norte, dv700_court_street, dv700_court_city, CA 90210",
             "dv700clets_protected_phone": "(555) 555-5555",
@@ -15968,6 +16135,7 @@
             "dv700clets_protected_gender_nonbinary": true,
             "dv700clets_protected_english_no": true,
             "dv700clets_other_protected_ask_no": true,
+            "dv700_situation_renew": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -15978,6 +16146,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-192",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -16014,13 +16183,15 @@
             "question-container-190"
           ],
           "markers": true,
-          "logic": "26758:15ng26q"
+          "logic": "27244:1dasvjc"
         },
-        "bakedAt": "2026-12-13T10:45:59.131Z"
+        "bakedAt": "2026-12-15T04:23:49.504Z"
       },
       "section": {
         "maximum": {
           "values": {
+            "dv700_situation": "The order protects me, and it ends within the next 3 months",
+            "dv700_situation_dropdown": "The order protects me, and it ends within the next 3 months",
             "dv700_court_county": "Yuba",
             "dv700_court_county_yuba": true,
             "dv700_court_county_dropdown": "Yuba",
@@ -16303,6 +16474,7 @@
             "dv700int300_witness_language_name": "Test Value",
             "dv700int300_state_code": "WY",
             "dv700int300_role_petitioner": true,
+            "dv700int300_item1_name": "dv700_lawyer_name Maria Elena Rodriguez-[end]",
             "dv700int300_w2_needed": true,
             "dv700int300_w2_language_other": true,
             "dv700int300_w2_language_name": "Test Value",
@@ -16376,6 +16548,7 @@
             "dv700clets_protected_gender_nonbinary": true,
             "dv700clets_protected_english_no": true,
             "dv700clets_other_protected_ask_yes": true,
+            "dv700_situation_renew": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -16386,6 +16559,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-192",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -16491,10 +16665,12 @@
             "question-container-191"
           ],
           "markers": true,
-          "logic": "26734:1mhr60a"
+          "logic": "27244:1dasvjc"
         },
         "minimum": {
           "values": {
+            "dv700_situation": "The order protects me, and it ends within the next 3 months",
+            "dv700_situation_dropdown": "The order protects me, and it ends within the next 3 months",
             "dv700_court_county": "Del Norte",
             "dv700_court_county_del_norte": true,
             "dv700_court_county_dropdown": "Del Norte",
@@ -16575,6 +16751,7 @@
             "dv700dv200_other": true,
             "dv700dv200_other_text": "DV-700, DV-710, blank DV-720, JV-265 (current order)",
             "dv700int300_state_code": "IL",
+            "dv700int300_item1_name": "dv700_protected_name",
             "dv700mc410_city_state_zip": "dv700_city IL 90210",
             "dv700mc410_court_name_and_address": "Superior Court of California, County of Del Norte, dv700_court_street, dv700_court_city, CA 90210",
             "dv700clets_protected_phone": "(555) 555-5555",
@@ -16599,6 +16776,7 @@
             "dv700clets_protected_gender_nonbinary": true,
             "dv700clets_protected_english_no": true,
             "dv700clets_other_protected_ask_no": true,
+            "dv700_situation_renew": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -16609,6 +16787,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-192",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -16630,15 +16809,8 @@
             "question-container-39",
             "question-container-40",
             "question-container-67",
-            "question-container-68",
-            "question-container-69",
-            "question-container-70",
             "question-container-113",
             "question-container-172",
-            "question-container-173",
-            "question-container-174",
-            "question-container-175",
-            "question-container-176",
             "question-container-178",
             "question-container-179",
             "question-container-180",
@@ -16652,11 +16824,11 @@
             "question-container-190"
           ],
           "markers": true,
-          "logic": "26734:1mhr60a"
+          "logic": "27244:1dasvjc"
         },
-        "bakedAt": "2026-12-13T10:46:15.119Z"
+        "bakedAt": "2026-12-15T04:23:49.504Z"
       }
     },
-    "bakedAt": "2026-12-13T10:46:15.119Z"
+    "bakedAt": "2026-12-15T04:23:49.506Z"
   }
 }

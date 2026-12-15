@@ -14583,6 +14583,52 @@
           "fw001gc_trust_4_line_distributions"
         ]
       }
+    },
+    {
+      "nameId": "fw001gc_8b_limit_check",
+      "_why": "FW-001-GC item 8b (Rev. March 1, 2026): \"The gross monthly income of the ward's or conservatee's household (before deductions for taxes) is less than the amount listed below\": family size 1 $2,660.00, 2 $3,606.67, 3 $4,553.33, 4 $5,500.00, 5 $6,446.67, 6 $7,393.33, \"If more than 6 people at home, add $946.67 for each extra person\". The household is the ward or conservatee and item 16's people (1 + fw001gc_household_member; a guardian or conservator is not counted unless a parent of the ward or the conservatee's spouse or partner, as the form's asterisk says and the question's words tell them); its income is 15b plus 16b (fw001gc_total_household_income, worked out above). Next is held while 8b is chosen and that income is not less than the limit, so no one swears to 8b over it, as FW-001's item 5b check does (scenario rollout, December 14, 2026).",
+      "formula": {
+        "expr": "fw001gc_reason_income_below_limit && fw001gc_total_household_income >= if(fw001gc_household_member + 1 <= 6, table(fw001gc_8b_limits, fw001gc_household_member + 1, 0), 7393.33 + (fw001gc_household_member - 5) * 946.67)",
+        "tables": {
+          "fw001gc_8b_limits": {
+            "rows": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "columns": [
+              0
+            ],
+            "values": [
+              [
+                2660
+              ],
+              [
+                3606.67
+              ],
+              [
+                4553.33
+              ],
+              [
+                5500
+              ],
+              [
+                6446.67
+              ],
+              [
+                7393.33
+              ]
+            ]
+          }
+        }
+      },
+      "holdWhere": [
+        "fw001gc_reason"
+      ],
+      "holdNext": "The household's income is not under the limit for this answer. For a household of its size, the monthly income before taxes must be less than the limit listed above (form FW-001-GC, item 8b). Check how many people you listed and the amounts you entered. If they are right, choose \"It doesn't have enough income to pay for its basic needs and the court fees\" instead."
     }
   ],
   "formActivations": [
@@ -15484,7 +15530,7 @@
           "markers": true,
           "logic": "24955:wxfhge"
         },
-        "bakedAt": "2026-12-15T01:00:39.043Z"
+        "bakedAt": "2026-12-15T04:05:26.665Z"
       },
       "section": {
         "maximum": {
@@ -16349,9 +16395,9 @@
           "markers": true,
           "logic": "24955:wxfhge"
         },
-        "bakedAt": "2026-12-15T01:00:39.043Z"
+        "bakedAt": "2026-12-15T04:05:26.665Z"
       }
     },
-    "bakedAt": "2026-12-15T01:00:39.060Z"
+    "bakedAt": "2026-12-15T04:05:26.667Z"
   }
 }
