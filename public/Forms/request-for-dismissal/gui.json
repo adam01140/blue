@@ -577,6 +577,139 @@
       "sectionName": "About You",
       "questions": [
         {
+          "questionId": 83,
+          "text": "Is your case one of these?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "5",
+                "prevAnswer": "Any Text"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "No, it's none of these",
+                "type": "checkbox",
+                "nodeId": "civ110_case_kind_none",
+                "textboxText": ""
+              },
+              {
+                "trigger": "A class action, or a derivative action (an owner suing for a company)",
+                "type": "checkbox",
+                "nodeId": "civ110_case_kind_class",
+                "textboxText": ""
+              },
+              {
+                "trigger": "A settlement for a child under 18, or an adult with a conservator, that a judge hasn't approved",
+                "type": "checkbox",
+                "nodeId": "civ110_case_kind_minor",
+                "textboxText": ""
+              },
+              {
+                "trigger": "A summary dissolution (a joint petition to end a marriage or domestic partnership)",
+                "type": "checkbox",
+                "nodeId": "civ110_case_kind_summary",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "83",
+                "prevAnswer": "A class action, or a derivative action (an owner suing for a company)",
+                "message": "A Request for Dismissal can't be used to end a class action or a derivative action, or to drop any person or claim in one (form CIV-110; California Rules of Court, rules 3.760 and 3.770). In a class action, the judge must approve any dismissal. The request comes with a sworn statement of the facts, including anything given in exchange for dropping the case. Talk to a lawyer. Your county bar's lawyer referral service or your court's self-help center can help you find one."
+              },
+              {
+                "prevQuestion": "83",
+                "prevAnswer": "A settlement for a child under 18, or an adult with a conservator, that a judge hasn't approved",
+                "message": "A judge must approve a settlement for a child under 18, or for an adult with a conservator, before the case ends (Code of Civil Procedure section 372; California Rules of Court, rule 7.950). The person who acts for them in the case asks the judge for that approval with a petition (form MC-350). The judge also decides how the money is kept for them. The case is dismissed only after the judge approves the settlement. Talk to a lawyer or your court's self-help center about the petition."
+              },
+              {
+                "prevQuestion": "83",
+                "prevAnswer": "A summary dissolution (a joint petition to end a marriage or domestic partnership)",
+                "message": "A summary dissolution isn't ended with a Request for Dismissal. Before it becomes final, either spouse or partner can stop it by revoking the joint petition (Family Code section 2402). FormStar's \"Stop a summary dissolution\" interview makes that notice of revocation (form FL-830). Your court's self-help center can help too."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "These cases end in other ways. Most cases are none of these."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "No, it's none of these",
+            "A class action, or a derivative action (an owner suing for a company)",
+            "A settlement for a child under 18, or an adult with a conservator, that a judge hasn't approved",
+            "A summary dissolution (a joint petition to end a marriage or domestic partnership)"
+          ],
+          "labels": [],
+          "nameId": "civ110_case_kind",
+          "placeholder": ""
+        },
+        {
           "questionId": 6,
           "text": "What is your full name?",
           "type": "text",
@@ -584,8 +717,8 @@
             "enabled": true,
             "conditions": [
               {
-                "prevQuestion": "5",
-                "prevAnswer": "Any Text"
+                "prevQuestion": "83",
+                "prevAnswer": "No, it's none of these"
               }
             ]
           },
@@ -783,8 +916,8 @@
           "placeholder": ""
         },
         {
-          "questionId": 8,
-          "text": "Does a lawyer represent you in this case?",
+          "questionId": 84,
+          "text": "Whose claim do you want dismissed?",
           "type": "dropdown",
           "logic": {
             "enabled": true,
@@ -800,6 +933,126 @@
               {
                 "prevQuestion": "7",
                 "prevAnswer": "Cross-complainant"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "One I filed",
+                "type": "checkbox",
+                "nodeId": "civ110_whose_claim_mine",
+                "textboxText": ""
+              },
+              {
+                "trigger": "One filed against me, and every other party will sign their consent",
+                "type": "checkbox",
+                "nodeId": "civ110_whose_claim_consent",
+                "textboxText": ""
+              },
+              {
+                "trigger": "One filed against me, and the other side hasn't agreed to sign",
+                "type": "checkbox",
+                "nodeId": "civ110_whose_claim_against_me",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "84",
+                "prevAnswer": "One filed against me, and the other side hasn't agreed to sign",
+                "message": "Only the person who filed a claim can ask the clerk to dismiss it on their own. If you are being sued, a Request for Dismissal can't end the case against you unless every other party signs their consent to it (Code of Civil Procedure section 581(b)). You can ask the person who sued you to dismiss the case. Or take part in the case so the court doesn't decide it without you: respond by your deadline, or in small claims, go to the hearing. FormStar has interviews to answer a debt or contract lawsuit, an eviction, or a divorce. Your court's self-help center can help too."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "A claim is what a person asks the court for: a complaint, a petition, a cross-complaint, or a small claims case. Only the person who filed a claim can ask the clerk to dismiss it alone."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "One I filed",
+            "One filed against me, and every other party will sign their consent",
+            "One filed against me, and the other side hasn't agreed to sign"
+          ],
+          "labels": [],
+          "nameId": "civ110_whose_claim",
+          "placeholder": ""
+        },
+        {
+          "questionId": 8,
+          "text": "Does a lawyer represent you in this case?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "84",
+                "prevAnswer": "One I filed"
+              },
+              {
+                "prevQuestion": "84",
+                "prevAnswer": "One filed against me, and every other party will sign their consent"
               }
             ]
           },
@@ -1313,8 +1566,8 @@
       "sectionName": "The Dismissal",
       "questions": [
         {
-          "questionId": 11,
-          "text": "How do you want the case dismissed?",
+          "questionId": 85,
+          "text": "Has the trial in this case started?",
           "type": "dropdown",
           "logic": {
             "enabled": true,
@@ -1326,6 +1579,115 @@
               {
                 "prevQuestion": "8",
                 "prevAnswer": "No"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "No, it hasn't started",
+                "type": "checkbox",
+                "nodeId": "civ110_trial_started_no",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Yes, it started, or the judge already decided the case",
+                "type": "checkbox",
+                "nodeId": "civ110_trial_started_yes",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "85",
+                "prevAnswer": "Yes, it started, or the judge already decided the case",
+                "message": "Once the trial has started, the clerk can't dismiss the case from a Request for Dismissal. Only the judge can dismiss it then (Code of Civil Procedure section 581, subdivisions (c) to (e)). Tell the judge in court that you want to drop your case. If the judge already decided the case and you were paid, you don't dismiss it. Instead you tell the court the judgment is paid: FormStar's \"Acknowledgment of Satisfaction of Judgment\" interviews make that paper (form SC-290 in small claims, form EJ-100 in other cases). Your court's self-help center can help too."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "In small claims, the trial is the hearing in front of the judge."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "No, it hasn't started",
+            "Yes, it started, or the judge already decided the case"
+          ],
+          "labels": [],
+          "nameId": "civ110_trial_started",
+          "placeholder": ""
+        },
+        {
+          "questionId": 11,
+          "text": "How do you want the case dismissed?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "85",
+                "prevAnswer": "No, it hasn't started"
               }
             ]
           },
@@ -2505,8 +2867,8 @@
       "sectionName": "Consent of Other Parties",
       "questions": [
         {
-          "questionId": 21,
-          "text": "Is another party signing the consent to this dismissal?",
+          "questionId": 86,
+          "text": "Has anyone you sued filed a claim back against you that is still in the case?",
           "type": "dropdown",
           "logic": {
             "enabled": true,
@@ -2534,6 +2896,113 @@
               {
                 "prevQuestion": "17",
                 "prevAnswer": "No"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "No",
+                "type": "checkbox",
+                "nodeId": "civ110_their_claim_no",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Yes",
+                "type": "checkbox",
+                "nodeId": "civ110_their_claim_yes",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "In a civil case, this is a cross-complaint. In a divorce or legal separation, it is a Response that asks the court for something. Such a party must sign their consent to this dismissal."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "No",
+            "Yes"
+          ],
+          "labels": [],
+          "nameId": "civ110_their_claim",
+          "placeholder": ""
+        },
+        {
+          "questionId": 21,
+          "text": "Is another party signing the consent to this dismissal?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "86",
+                "prevAnswer": "No"
+              },
+              {
+                "prevQuestion": "86",
+                "prevAnswer": "Yes"
               }
             ]
           },
@@ -10180,7 +10649,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 9,
-  "questionCounter": 83,
+  "questionCounter": 87,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Request for Dismissal",
@@ -10227,6 +10696,42 @@
           "questionId": "11",
           "op": "is",
           "value": "Without prejudice, with the court keeping jurisdiction (Code of Civil Procedure section 664.6)"
+        },
+        {
+          "questionId": "21",
+          "op": "is",
+          "value": "No"
+        }
+      ]
+    },
+    {
+      "id": "alertRule1",
+      "alertNodeId": "446",
+      "mode": "all",
+      "message": "When someone you sued still has a claim of their own against you in the case, the clerk can dismiss only with their signed consent, or their lawyer's (form CIV-110, item 3; Code of Civil Procedure section 581, subdivisions (i) and (j)). Ask them to sign the consent. Then go back, answer Yes to the question about consent, and give their name. If they won't sign, only the judge can dismiss the case. Your court's self-help center can tell you how to ask.",
+      "conditions": [
+        {
+          "questionId": "86",
+          "op": "is",
+          "value": "Yes"
+        },
+        {
+          "questionId": "21",
+          "op": "is",
+          "value": "No"
+        }
+      ]
+    },
+    {
+      "id": "alertRule2",
+      "alertNodeId": "449",
+      "mode": "all",
+      "message": "You said every other party will sign their consent, but no one is named to sign it. If you didn't file the claim, the clerk can dismiss it only with the signed consent of every other party (Code of Civil Procedure section 581(b)). Go back, answer Yes to the question about consent, and name each person who signs. If they won't sign, ask the person who filed the claim to request the dismissal. Your court's self-help center can help.",
+      "conditions": [
+        {
+          "questionId": "84",
+          "op": "is",
+          "value": "One filed against me, and every other party will sign their consent"
         },
         {
           "questionId": "21",
@@ -12295,9 +12800,13 @@
             "civ110_court_zip_code": "90210",
             "civ110_plaintiff_name": "civ110_plaintiff_name",
             "civ110_defendant_name": "civ110_defendant_name",
+            "civ110_case_kind": "No, it's none of these",
+            "civ110_case_kind_dropdown": "No, it's none of these",
             "civ110_name": "civ110_name",
             "civ110_side": "Cross-complainant",
             "civ110_side_dropdown": "Cross-complainant",
+            "civ110_whose_claim": "One filed against me, and every other party will sign their consent",
+            "civ110_whose_claim_dropdown": "One filed against me, and every other party will sign their consent",
             "civ110_has_lawyer": "Yes",
             "civ110_has_lawyer_dropdown": "Yes",
             "civ110_law_name": "civ110_law_name",
@@ -12313,6 +12822,8 @@
             "civ110_law_phone": "(555) 555-5555",
             "civ110_law_fax": "(555) 555-5555",
             "civ110_law_email": "test@example.com",
+            "civ110_trial_started": "No, it hasn't started",
+            "civ110_trial_started_dropdown": "No, it hasn't started",
             "civ110_1a": "Without prejudice",
             "civ110_1a_dropdown": "Without prejudice",
             "civ110_1b_the_complaint": true,
@@ -12335,6 +12846,8 @@
             "civ110_recovering_dropdown": "$10,000 or more in value",
             "civ110_paid": "Yes",
             "civ110_paid_dropdown": "Yes",
+            "civ110_their_claim": "Yes",
+            "civ110_their_claim_dropdown": "Yes",
             "civ110_consent": "Yes",
             "civ110_consent_dropdown": "Yes",
             "civ110_c1_who": "civ110_c1_who",
@@ -12494,6 +13007,10 @@
             "civ110_c7_as_law_cc": true,
             "civ110_more_consent_7_yes": true,
             "civ110_c8_as_law_cc": true,
+            "civ110_case_kind_none": true,
+            "civ110_whose_claim_consent": true,
+            "civ110_trial_started_no": true,
+            "civ110_their_claim_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -12509,10 +13026,13 @@
             "question-container-3",
             "question-container-4",
             "question-container-5",
+            "question-container-83",
             "question-container-6",
             "question-container-7",
+            "question-container-84",
             "question-container-8",
             "question-container-10",
+            "question-container-85",
             "question-container-11",
             "question-container-12",
             "question-container-13",
@@ -12523,6 +13043,7 @@
             "question-container-18",
             "question-container-19",
             "question-container-20",
+            "question-container-86",
             "question-container-21",
             "question-container-22",
             "question-container-23",
@@ -12550,7 +13071,7 @@
             "question-container-45"
           ],
           "markers": true,
-          "logic": "19775:es5rhh"
+          "logic": "21044:1iupcb7"
         },
         "minimum": {
           "values": {
@@ -12659,7 +13180,7 @@
             "question-container-3",
             "question-container-4",
             "question-container-5",
-            "question-container-6",
+            "question-container-83",
             "question-container-45",
             "question-container-46",
             "question-container-47",
@@ -12674,9 +13195,9 @@
             "question-container-63"
           ],
           "markers": true,
-          "logic": "19775:es5rhh"
+          "logic": "21044:1iupcb7"
         },
-        "bakedAt": "2026-12-09T19:28:57.314Z"
+        "bakedAt": "2026-12-14T22:56:04.351Z"
       },
       "section": {
         "maximum": {
@@ -12693,9 +13214,13 @@
             "civ110_court_zip_code": "90210",
             "civ110_plaintiff_name": "civ110_plaintiff_name",
             "civ110_defendant_name": "civ110_defendant_name",
+            "civ110_case_kind": "No, it's none of these",
+            "civ110_case_kind_dropdown": "No, it's none of these",
             "civ110_name": "civ110_name",
             "civ110_side": "Cross-complainant",
             "civ110_side_dropdown": "Cross-complainant",
+            "civ110_whose_claim": "One filed against me, and every other party will sign their consent",
+            "civ110_whose_claim_dropdown": "One filed against me, and every other party will sign their consent",
             "civ110_has_lawyer": "Yes",
             "civ110_has_lawyer_dropdown": "Yes",
             "civ110_law_name": "civ110_law_name",
@@ -12711,6 +13236,8 @@
             "civ110_law_phone": "(555) 555-5555",
             "civ110_law_fax": "(555) 555-5555",
             "civ110_law_email": "test@example.com",
+            "civ110_trial_started": "No, it hasn't started",
+            "civ110_trial_started_dropdown": "No, it hasn't started",
             "civ110_1a": "Without prejudice",
             "civ110_1a_dropdown": "Without prejudice",
             "civ110_1b_the_complaint": true,
@@ -12733,6 +13260,8 @@
             "civ110_recovering_dropdown": "$10,000 or more in value",
             "civ110_paid": "Yes",
             "civ110_paid_dropdown": "Yes",
+            "civ110_their_claim": "Yes",
+            "civ110_their_claim_dropdown": "Yes",
             "civ110_consent": "Yes",
             "civ110_consent_dropdown": "Yes",
             "civ110_c1_who": "civ110_c1_who",
@@ -12892,6 +13421,10 @@
             "civ110_c7_as_law_cc": true,
             "civ110_more_consent_7_yes": true,
             "civ110_c8_as_law_cc": true,
+            "civ110_case_kind_none": true,
+            "civ110_whose_claim_consent": true,
+            "civ110_trial_started_no": true,
+            "civ110_their_claim_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -12907,10 +13440,13 @@
             "question-container-3",
             "question-container-4",
             "question-container-5",
+            "question-container-83",
             "question-container-6",
             "question-container-7",
+            "question-container-84",
             "question-container-8",
             "question-container-10",
+            "question-container-85",
             "question-container-11",
             "question-container-12",
             "question-container-13",
@@ -12921,6 +13457,7 @@
             "question-container-18",
             "question-container-19",
             "question-container-20",
+            "question-container-86",
             "question-container-21",
             "question-container-22",
             "question-container-23",
@@ -12948,7 +13485,7 @@
             "question-container-45"
           ],
           "markers": true,
-          "logic": "19766:1obytj6"
+          "logic": "21039:lx5464"
         },
         "minimum": {
           "values": {
@@ -13057,11 +13594,7 @@
             "question-container-3",
             "question-container-4",
             "question-container-5",
-            "question-container-6",
-            "question-container-7",
-            "question-container-8",
-            "question-container-11",
-            "question-container-12",
+            "question-container-83",
             "question-container-45",
             "question-container-46",
             "question-container-47",
@@ -13076,11 +13609,11 @@
             "question-container-63"
           ],
           "markers": true,
-          "logic": "19766:1obytj6"
+          "logic": "21039:lx5464"
         },
-        "bakedAt": "2026-12-09T19:29:15.198Z"
+        "bakedAt": "2026-12-14T22:56:22.569Z"
       }
     },
-    "bakedAt": "2026-12-09T19:29:15.199Z"
+    "bakedAt": "2026-12-14T22:56:22.570Z"
   }
 }

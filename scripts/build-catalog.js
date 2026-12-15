@@ -79,7 +79,7 @@ function edit(rel, fn) {
   const file = path.join(PUBLIC, rel);
   const before = fs.readFileSync(file, 'utf8');
   const after = fn(before);
-  if (after !== before) { fs.writeFileSync(file + '.tmp', after); fs.renameSync(file + '.tmp', file); console.log(`updated: ${rel}`); }
+  if (after !== before) { fs.writeFileSync(file + '.' + process.pid + '.tmp', after); fs.renameSync(file + '.' + process.pid + '.tmp', file); console.log(`updated: ${rel}`); }
 }
 
 /* ---- The Forms menu -------------------------------------------------------------------------- */
@@ -460,7 +460,7 @@ for (const cat of cats) {
   const html = categoryPage(cat);
   const synced = () => { delete require.cache[require.resolve('./sync-layout.js')]; return require('./sync-layout.js').applyLayout(html, path.join('Pages', cat.page)); };
   const before = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
-  if (before !== synced()) { fs.writeFileSync(file + '.tmp', html); fs.renameSync(file + '.tmp', file); console.log(`built: Pages/${cat.page}`); }
+  if (before !== synced()) { fs.writeFileSync(file + '.' + process.pid + '.tmp', html); fs.renameSync(file + '.' + process.pid + '.tmp', file); console.log(`built: Pages/${cat.page}`); }
 }
 
 /* ---- Cards that ask first: one page of plain questions per chooser --------------------------- */
@@ -587,7 +587,7 @@ Object.entries(choosers).filter(([k]) => !k.startsWith('_')).forEach(([id, ch]) 
   const file = path.join(PUBLIC, rel);
   const synced = () => { delete require.cache[require.resolve('./sync-layout.js')]; return require('./sync-layout.js').applyLayout(html, rel); };
   const before = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
-  if (before !== synced()) { fs.writeFileSync(file + '.tmp', html); fs.renameSync(file + '.tmp', file); console.log(`built: ${rel}`); }
+  if (before !== synced()) { fs.writeFileSync(file + '.' + process.pid + '.tmp', html); fs.renameSync(file + '.' + process.pid + '.tmp', file); console.log(`built: ${rel}`); }
 });
 
 /* ---- Intro pages: what a packet does and how the process goes, before its questions --------- */
@@ -926,7 +926,7 @@ cats.forEach((cat) => shown(cat).filter((f) => f.status === 'live' && f.url && g
   const file = path.join(PUBLIC, rel);
   const synced = () => { delete require.cache[require.resolve('./sync-layout.js')]; return require('./sync-layout.js').applyLayout(html, rel); };
   const before = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
-  if (before !== synced()) { fs.writeFileSync(file + '.tmp', html); fs.renameSync(file + '.tmp', file); console.log(`built: ${rel}`); }
+  if (before !== synced()) { fs.writeFileSync(file + '.' + process.pid + '.tmp', html); fs.renameSync(file + '.' + process.pid + '.tmp', file); console.log(`built: ${rel}`); }
   Object.entries(g.checklists || {}).forEach(([folder, steps]) => {
     const f = (card.chooser ? membersOf(card) : [card]).find((m) => folderOf(m) === folder) || card;
     // The packet's form numbers, to tell which a person's finished packet has (a step's "if": anyForms).

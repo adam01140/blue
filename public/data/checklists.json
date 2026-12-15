@@ -141,14 +141,96 @@
     "text": "Read every page of your request to waive additional fees (FW-002). Make sure it lists each cost you want waived."
    },
    {
-    "text": "Sign and date it. You sign under penalty of perjury, which means you swear it is true."
+    "text": "Sign and date it. You sign under penalty of perjury, which means you swear it is true.",
+    "if": {
+     "answerNot": {
+      "fw002_has_lawyer": [
+       "Yes"
+      ]
+     }
+    }
+   },
+   {
+    "text": "Sign and date it. You sign under penalty of perjury, which means you swear it is true. If your lawyer isn't a legal aid lawyer helping you because of your low income, the court may ask you to explain at a hearing.",
+    "if": {
+     "answer": {
+      "fw002_has_lawyer": [
+       "Yes"
+      ]
+     },
+     "answerNot": {
+      "fw002_lawyer_advancing_fees": [
+       "Yes"
+      ]
+     }
+    }
+   },
+   {
+    "text": "Sign and date it. You sign under penalty of perjury, which means you swear it is true. Your lawyer agreed to pay some of your fees for now, so your lawyer must also sign item 2b. If your lawyer isn't a legal aid lawyer helping you because of your low income, the court may ask you to explain at a hearing.",
+    "if": {
+     "answer": {
+      "fw002_has_lawyer": [
+       "Yes"
+      ],
+      "fw002_lawyer_advancing_fees": [
+       "Yes"
+      ]
+     }
+    }
    },
    {
     "text": "Your packet also has a fee waiver request (FW-001), because you don't have a fee waiver yet. Sign it too. File both forms together.",
     "if": {
+     "answer": {
+      "fw002_has_order": [
+       "No"
+      ]
+     }
+    }
+   },
+   {
+    "text": "Your money situation got better since your last fee waiver request, so your packet also has a new fee waiver request (FW-001), as item 4 of your FW-002 says. Sign it too and put it right behind your FW-002.",
+    "if": {
+     "answer": {
+      "fw002_has_order": [
+       "Yes"
+      ],
+      "fw002_finances_improved": [
+       "Yes"
+      ]
+     }
+    }
+   },
+   {
+    "text": "Your lawyer must also sign item 3b of the fee waiver request (FW-001).",
+    "if": {
      "anyForms": [
       "FW-001"
-     ]
+     ],
+     "answer": {
+      "fw002_has_lawyer": [
+       "Yes"
+      ],
+      "fw002_lawyer_advancing_fees": [
+       "Yes"
+      ]
+     }
+    }
+   },
+   {
+    "text": "Put the copy of your earlier fee waiver request right behind the new fee waiver request (FW-001). Its item 6 says it is attached.",
+    "if": {
+     "anyForms": [
+      "FW-001"
+     ],
+     "answer": {
+      "fw002_fw001_previous_request": [
+       "Yes"
+      ],
+      "fw002_fw001_previous_request_attached": [
+       "Yes"
+      ]
+     }
     }
    },
    {
@@ -166,7 +248,10 @@
     "text": "Make 1 copy of each form you signed. The original goes to the court and the copy is yours."
    },
    {
-    "text": "Give the originals and copies to the court clerk. You can turn them in with your other court papers or by themselves."
+    "text": "Give the originals and copies to the clerk of the court that has your case, with your other court papers or by themselves. Do it as soon as you know you need these costs waived, before they are due."
+   },
+   {
+    "text": "Filing by mail? Send a stamped envelope with your address on it, so the court can mail your copy back. Some courts take e-filing. Check your court's website."
    },
    {
     "text": "The court has 5 court days (weekdays it is open) to decide on your fee waiver request (FW-001). If it doesn't decide by then, that request is approved. Ask the clerk when to check back.",
@@ -177,10 +262,16 @@
     }
    },
    {
+    "text": "The clerk will tell you how long the court takes to decide on the other costs in your FW-002. If the court says yes, it checks them on the order (FW-003, item 4a(2)), and you don't pay them."
+   },
+   {
     "text": "If the court says no, act within 10 days. As the order says, pay the fees, file a new complete request, or ask for a hearing (FW-006). At a hearing, bring the proof the order lists. The judge then decides on form FW-008."
    },
    {
     "text": "If your money situation gets better during the case, tell the court within 5 days. Use form FW-010."
+   },
+   {
+    "text": "If you win, the court may order the other side to pay the waived fees. If you settle a civil case for $10,000 or more, the waived fees are paid to the court out of the settlement."
    },
    {
     "text": "Keep a copy of every form and order with your case papers. Your fee waiver ends 60 days after your case is over."
@@ -210,14 +301,104 @@
     "text": "Read every page of the fee waiver request for a ward or conservatee (FW-001-GC). If you are asking to be guardian or conservator, the court looks at the child's or adult's money, not yours."
    },
    {
-    "text": "Sign and date it. You sign under penalty of perjury, which means you swear it is true and complete."
+    "text": "Sign and date it. You sign under penalty of perjury, which means you swear it is true and complete.",
+    "if": {
+     "answerNot": {
+      "fw001gc_lawyer_advancing_fees": [
+       "Yes"
+      ]
+     }
+    }
+   },
+   {
+    "text": "Sign and date it. You sign under penalty of perjury, which means you swear it is true and complete. Your lawyer agreed to pay some or all of the fees for now, so your lawyer must also sign item 2b.",
+    "if": {
+     "answer": {
+      "fw001gc_lawyer_advancing_fees": [
+       "Yes"
+      ]
+     }
+    }
+   },
+   {
+    "text": "Attach the trust page (MC-025, the attachment to item 13) right behind the request.",
+    "if": {
+     "anyForms": [
+      "MC-025"
+     ],
+     "answer": {
+      "fw001gc_has_trust": [
+       "Yes"
+      ]
+     },
+     "answerNot": {
+      "fw001gc_other_facts": [
+       "Yes"
+      ]
+     }
+    }
+   },
+   {
+    "text": "Attach the page about the money (MC-025, Financial Information) right behind the request.",
+    "if": {
+     "anyForms": [
+      "MC-025"
+     ],
+     "answer": {
+      "fw001gc_other_facts": [
+       "Yes"
+      ]
+     },
+     "answerNot": {
+      "fw001gc_has_trust": [
+       "Yes"
+      ]
+     }
+    }
+   },
+   {
+    "text": "Attach both extra pages (MC-025) right behind the request: the trust page for item 13, then the page about the money.",
+    "if": {
+     "anyForms": [
+      "MC-025"
+     ],
+     "answer": {
+      "fw001gc_has_trust": [
+       "Yes"
+      ],
+      "fw001gc_other_facts": [
+       "Yes"
+      ]
+     }
+    }
    },
    {
     "text": "Attach the extra-space page (MC-025) right behind the request.",
     "if": {
      "anyForms": [
       "MC-025"
-     ]
+     ],
+     "answerNot": {
+      "fw001gc_has_trust": [
+       "Yes"
+      ],
+      "fw001gc_other_facts": [
+       "Yes"
+      ]
+     }
+    }
+   },
+   {
+    "text": "Put the copy of the earlier fee waiver request right behind this request. Item 7 says it is attached.",
+    "if": {
+     "answer": {
+      "fw001gc_previous_request": [
+       "Yes"
+      ],
+      "fw001gc_previous_request_attached": [
+       "Yes"
+      ]
+     }
     }
    },
    {
@@ -229,7 +410,24 @@
     }
    },
    {
-    "text": "Make 1 copy of your request. You don't need to copy the order form. Give the original and the copy to the court clerk, with your guardianship or conservatorship papers or by themselves."
+    "text": "Make 1 copy of your request. You don't need to copy the order form. Turn in the original and the copy with the petition that starts the guardianship or conservatorship case, since its filing fee is the first fee you would pay.",
+    "if": {
+     "answer": {
+      "fw001gc_has_case_number": [
+       "No"
+      ]
+     }
+    }
+   },
+   {
+    "text": "Make 1 copy of your request. You don't need to copy the order form. Give the original and the copy to the court clerk with the next papers you file that have a fee, or by themselves.",
+    "if": {
+     "answerNot": {
+      "fw001gc_has_case_number": [
+       "No"
+      ]
+     }
+    }
    },
    {
     "text": "Filing by mail? Send a stamped envelope with your address on it, so the court can mail your copy back. Some courts take e-filing."
@@ -243,10 +441,10 @@
     }
    },
    {
-    "text": "The court has 5 court days (weekdays it is open) to decide. If it doesn't decide by then, your request is approved. Ask the clerk when to check back."
+    "text": "The court has 5 court days (weekdays it is open) to decide. If it doesn't decide by then, your request is approved. If the court says yes, you don't pay the fees checked on the order, like the filing fee and the court investigator's fee. Ask the clerk when to check back."
    },
    {
-    "text": "If the court says no, act within 10 days. As the order says, pay the fees, file a new complete request, or ask for a hearing (FW-006-GC). At a hearing, bring the proof the order lists.",
+    "text": "If the court says no, act within 10 days. As the order says, pay the fees, file a new complete request, or ask for a hearing (FW-006-GC). To ask for one, also fill in the top of FW-007-GC. At a hearing, bring the proof the order lists. The judge then decides on form FW-008-GC. Unpaid fees can keep the case from going forward. You may pay them yourself and later ask to be paid back from the child's or adult's estate, if there is one.",
     "if": {
      "anyForms": [
       "FW-003-GC"
@@ -262,10 +460,7 @@
     }
    },
    {
-    "text": "If the child's or adult's money situation gets better, tell the court within 5 days. Use form FW-010-GC."
-   },
-   {
-    "text": "The fee waiver ends 60 days after the case is over. The court may later order the waived fees paid from the child's or adult's money or property. Keep a copy of every form and order."
+    "text": "If the child's or adult's money situation gets better, tell the court within 5 days on form FW-010-GC. The fee waiver ends 60 days after the case is over. The court may later order the waived fees paid from the child's or adult's money or property. Keep a copy of every form and order."
    }
   ],
   "finish": {
@@ -432,6 +627,8 @@
    "MC-030",
    "FW-003",
    "CM-010",
+   "CIV-010",
+   "CIV-011",
    "CH-120",
    "CH-120-INFO",
    "CH-250"
@@ -451,6 +648,22 @@
    },
    {
     "text": "Turn in the Civil Case Cover Sheet (CM-010) with your request. It's in your packet, filled in. Ask the clerk if your court also needs local forms."
+   },
+   {
+    "if": {
+     "anyForms": [
+      "CIV-010"
+     ]
+    },
+    "text": "A child under 12 asks only through an adult the judge names, called a guardian ad litem (Code of Civil Procedure 372 and 374). Turn in your request to be named (CIV-010) with the child's request (CH-100), and the order for it (CIV-011) from your packet, with its top filled in. The judge must sign CIV-011 before the case goes on. You sign the other forms for the child, as their guardian ad litem."
+   },
+   {
+    "if": {
+     "answer": {
+      "chciv010_has_property_guardian": "Yes"
+     }
+    },
+    "text": "After you file, give the guardian of the child's estate notice of your request to be named guardian ad litem, with a copy of CIV-010. CIV-010 item 6d asks for this."
    },
    {
     "text": "If you have a copy of the emergency protective order, or of another restraining order now in effect, attach it to your request (CH-100). The request asks for it in items 6b and 7a(6).",
@@ -601,10 +814,66 @@
     "text": "Read every form and fix anything that is wrong. Sign and date each form that asks for a signature. Then make 2 copies of everything."
    },
    {
+    "text": "Your lawyer signs the request (EA-100) too, on the lawyer's signature line at the end.",
+    "if": {
+     "answer": {
+      "ea100_has_lawyer": "Yes"
+     }
+    }
+   },
+   {
+    "text": "You're asking as their conservator, so you sign the request (EA-100), not them. Item 3b names the court that appointed you and the case number. Bring a copy of your letters of conservatorship when you file and to the hearing, in case the clerk or judge asks to see them.",
+    "if": {
+     "answer": {
+      "ea100_voice": "I am asking for an elder or dependent adult",
+      "ea100_requestor_role": "I am their conservator"
+     }
+    }
+   },
+   {
+    "text": "You're asking for them as someone legally allowed to, so you sign the request (EA-100), not them. Your packet explains your authority on Attachment 3c. Bring a copy of the paper that gives you that authority when you file and to the hearing. That could be the power of attorney, the trust, or the order naming you guardian ad litem.",
+    "if": {
+     "answer": {
+      "ea100_voice": "I am asking for an elder or dependent adult",
+      "ea100_requestor_role": "Another way: I am legally authorized to ask for them, for example as their trustee, attorney-in-fact under a power of attorney, or guardian ad litem"
+     }
+    }
+   },
+   {
+    "text": "If you have a copy of the emergency protective order, or of another restraining order now in effect, attach it to your request (EA-100). The request asks for it in items 8b(7) and 10b.",
+    "if": {
+     "answerAny": {
+      "ea100_epo": "Yes",
+      "ea100_orders_in_effect": "Yes"
+     }
+    }
+   },
+   {
+    "text": "Have each witness read their statement (MC-030) in your packet, then sign and date it. They sign under penalty of perjury, so everything in it must be true.",
+    "if": {
+     "anyForms": [
+      "MC-030"
+     ]
+    }
+   },
+   {
     "text": "File (turn in) the forms with the court clerk. Use the county where the abuse happened or where the other person lives. There is no fee."
    },
    {
-    "text": "Get your papers back. Form EA-110 shows if the judge gave a temporary restraining order. Form EA-109 shows the court date."
+    "text": "Get your papers back. Form EA-110 shows if the judge gave a temporary restraining order. Form EA-109 shows the court date.",
+    "if": {
+     "answer": {
+      "ea100_tro_requested": "Yes"
+     }
+    }
+   },
+   {
+    "text": "Get your papers back. Form EA-109 shows the court date. You didn't ask for a temporary order, so no order protects the elder or dependent adult until the judge decides at the hearing.",
+    "if": {
+     "answer": {
+      "ea100_tro_requested": "No"
+     }
+    }
    },
    {
     "text": "Have the other person served in person. Serve means an adult (18 or older) who is not you, and not protected by the order, hands them the papers. Don't mail them."
@@ -618,10 +887,37 @@
     }
    },
    {
-    "text": "Serve copies of everything you filed except the confidential CLETS form (CLETS-001). Add the blank response (EA-120), its info sheet (EA-120-INFO) and the blank proof of service by mail (EA-250), all in your packet. Serve by the deadline in item 5 of EA-109, or at least 5 days before the court date if nothing is written there."
+    "text": "Serve copies of everything you filed except the confidential CLETS form (CLETS-001) and any interpreter or disability request. Add the blank response (EA-120), its info sheet (EA-120-INFO) and the blank proof of service by mail (EA-250), all in your packet. If a witness signed a statement (MC-030), serve a copy too. Serve by the deadline in item 5 of EA-109, or at least 5 days before the court date if nothing is written there."
    },
    {
-    "text": "After serving, the server fills out and signs a proof of service. If the sheriff served, the sheriff gives it to you. Otherwise, use the Proof of Personal Service (EA-200) in your packet. If it has no court stamp, file it with the court before the hearing. Keep a copy."
+    "text": "After serving, the sheriff or marshal fills out a proof of service and gives it to you. If it has no court stamp, file it with the court before the hearing. Keep a copy.",
+    "if": {
+     "anyForms": [
+      "SER-001"
+     ]
+    }
+   },
+   {
+    "text": "After serving, the server fills out and signs the Proof of Personal Service (EA-200) in your packet. Box 4b (the temporary order, EA-110) is already checked. If the judge did not sign EA-110, the server crosses that box out before signing. File it with the court before the hearing. Keep a copy.",
+    "if": {
+     "anyForms": [
+      "EA-200"
+     ],
+     "answer": {
+      "ea100_tro_requested": "Yes"
+     }
+    }
+   },
+   {
+    "text": "After serving, the server fills out and signs the Proof of Personal Service (EA-200) in your packet. The boxes for the papers in your packet are already checked. Box 4b stays empty, because you didn't ask for a temporary order. File it with the court before the hearing. Keep a copy.",
+    "if": {
+     "anyForms": [
+      "EA-200"
+     ],
+     "answer": {
+      "ea100_tro_requested": "No"
+     }
+    }
    },
    {
     "text": "Can't serve the papers in time? Before the hearing, ask for a new court date with forms EA-115 and EA-116. FormStar's \"Move a restraining order hearing\" fills them in."
@@ -636,7 +932,28 @@
     }
    },
    {
-    "text": "Go to the hearing. Bring witnesses, their signed statements (MC-030), photos and records. If the person asking for protection doesn't go, the temporary order ends."
+    "text": "You asked the judge to find that the debts you listed were caused by the financial abuse (EA-100 item 18). Bring the bills, statements or letters for each debt to the hearing.",
+    "if": {
+     "answer": {
+      "ea100_debts_requested": "Yes"
+     }
+    }
+   },
+   {
+    "text": "Go to the hearing. Bring witnesses, their signed statements (MC-030), photos and records. If the person asking for protection doesn't go, the temporary order ends.",
+    "if": {
+     "answer": {
+      "ea100_tro_requested": "Yes"
+     }
+    }
+   },
+   {
+    "text": "Go to the hearing. Bring witnesses, their signed statements (MC-030), photos and records. The judge makes the orders you asked for only if you go to the hearing.",
+    "if": {
+     "answer": {
+      "ea100_tro_requested": "No"
+     }
+    }
    },
    {
     "text": "If the judge grants the order, keep a copy of the signed order (EA-130). If the person doesn't obey it, call the police."
@@ -1872,6 +2189,14 @@
     }
    },
    {
+    "text": "Have each witness read their statement (MC-030), fix anything that is wrong, and sign and date it before you make copies. Serve a copy with your other papers, and bring the signed statements to your hearing.",
+    "if": {
+     "anyForms": [
+      "MC-030"
+     ]
+    }
+   },
+   {
     "text": "Read every form and fix anything that is wrong. Sign and date each form that asks for your signature. Then make copies: one set for you and one set to serve."
    },
    {
@@ -1886,7 +2211,20 @@
     }
    },
    {
-    "text": "Get your papers back. Your court date is on the Notice of Court Hearing (GV-109)."
+    "text": "Get your papers back. Your court date is on the Notice of Court Hearing (GV-109).",
+    "if": {
+     "answer": {
+      "gv100_tro_requested": "Yes"
+     }
+    }
+   },
+   {
+    "text": "Get your papers back. Your court date is on the Notice of Court Hearing (GV-109). You didn't ask for a temporary order, so nothing stops the person from having guns until the judge decides at the hearing. If you think they may hurt someone before then, call 911.",
+    "if": {
+     "answer": {
+      "gv100_tro_requested": "No"
+     }
+    }
    },
    {
     "text": "Have the person served in person. Serve means someone 18 or older who is not part of the case hands them the papers. The court suggests asking law enforcement to do it. A sheriff or marshal serves for free."
@@ -1900,22 +2238,58 @@
     }
    },
    {
-    "text": "Serve copies of everything you filed except the confidential CLETS form (CLETS-001). Add the blank response (GV-120), its info sheet (GV-120-INFO) and the blank consent form (GV-125), all in your packet. Serve by the deadline on GV-109, or at least 5 days before court if none is written."
+    "text": "Serve the papers item 5 of GV-109 lists: your petition (GV-100), GV-109 itself, and the temporary order (GV-110) if the judge signed it. Add the blank response (GV-120), its info sheet (GV-120-INFO) and the blank consent form (GV-125), all in your packet. Don't serve the confidential CLETS form (CLETS-001). Serve by the deadline on GV-109, or at least 5 days before court if none is written.",
+    "if": {
+     "answer": {
+      "gv100_tro_requested": "Yes"
+     }
+    }
    },
    {
-    "text": "After serving, the server fills out and signs a proof of service. If the sheriff served, the sheriff gives it to you. Otherwise, use the Proof of Personal Service (GV-200) in your packet. If it has no court stamp, file it with the court before the hearing. Bring a copy to court."
+    "text": "Serve the papers item 5 of GV-109 lists: your petition (GV-100) and GV-109 itself. Add the blank response (GV-120), its info sheet (GV-120-INFO) and the blank consent form (GV-125), all in your packet. Don't serve the confidential CLETS form (CLETS-001). Serve by the deadline on GV-109, or at least 5 days before court if none is written.",
+    "if": {
+     "answer": {
+      "gv100_tro_requested": "No"
+     }
+    }
    },
    {
-    "text": "Turn in your interpreter request (INT-300) or disability accommodation request (MC-410) early. Give MC-410 to the court's ADA coordinator at least 5 court days ahead, not with your case papers.",
+    "text": "After serving, the sheriff fills out a proof of service, and the sheriff gives it to you. If it has no court stamp, file it with the court before the hearing. Bring a copy to court.",
+    "if": {
+     "answer": {
+      "gv100_served_by_sheriff": "Yes"
+     }
+    }
+   },
+   {
+    "text": "After serving, the server fills out and signs the Proof of Personal Service (GV-200) in your packet. If it has no court stamp, file it with the court before the hearing. Bring a copy to court.",
+    "if": {
+     "answer": {
+      "gv100_served_by_sheriff": "No"
+     }
+    }
+   },
+   {
+    "text": "Can't serve the papers in time? Before your hearing, ask the court for a new date with a Request to Continue Court Hearing (GV-115). Page 3 of GV-109 says so."
+   },
+   {
+    "text": "Turn in your request for an interpreter (INT-300) as early as you can. Ask the clerk how far ahead your court needs it.",
     "if": {
      "anyForms": [
-      "INT-300",
+      "INT-300"
+     ]
+    }
+   },
+   {
+    "text": "Give your disability accommodation request (MC-410) to the court's ADA coordinator at least 5 court days before your hearing. Don't file it with your case papers.",
+    "if": {
+     "anyForms": [
       "MC-410"
      ]
     }
    },
    {
-    "text": "Go to your hearing, in person or by phone or video if your court allows it. Bring witnesses or their signed statements (MC-030), photos and reports. If the judge grants an order and the person didn't come, that order must also be served in person, with the blank request to end it (GV-600) in your packet."
+    "text": "Go to your hearing, in person or by phone or video if your court allows it. Bring witnesses or their signed statements (MC-030), photos and reports. If the judge grants the order, get a signed Gun Violence Restraining Order After Hearing (GV-130); the court may use the one in your packet. If the person didn't come, that order must also be served in person, with the blank request to end it (GV-600) in your packet."
    }
   ],
   "finish": {
@@ -4790,14 +5164,28 @@
     "if": {
      "anyForms": [
       "MC-025"
-     ]
+     ],
+     "answerNot": {
+      "pldc010_case_questionnaire": "Yes"
+     }
+    }
+   },
+   {
+    "text": "Keep each extra page (MC-025) right behind the form its heading names. Pages for the answer are copied, served, and filed with it. Pages for the Case Questionnaire are served with it, never filed.",
+    "if": {
+     "anyForms": [
+      "MC-025"
+     ],
+     "answer": {
+      "pldc010_case_questionnaire": "Yes"
+     }
     }
    },
    {
     "text": "Make copies of everything: one for each person named on your proof of service, and one more for the clerk to stamp and give back to you. Keep that one."
    },
    {
-    "text": "Have an adult who is 18 or older and not in the case mail a copy to each person named on your proof of service. You can't do it yourself. Use first-class mail, not certified mail. Mail a copy of the answer, never the original.",
+    "text": "Have an adult who is 18 or older and not in the case mail a copy to each person named on your proof of service. You can't do it yourself. They must live or work in the county they mail it from. Use first-class mail, not certified mail. Mail a copy of the answer, never the original.",
     "if": {
      "answer": {
       "pldc010_serve_how": "By mail"
@@ -4872,7 +5260,7 @@
     }
    },
    {
-    "text": "Pay the filing fee: $225, $370, or $435, depending on how much the plaintiff is asking for. Some of these fees are a little higher in Riverside, San Bernardino and San Francisco counties. If you can't afford it, ask the court to waive it: file a Request to Waive Court Fees (FW-001) with your answer. FormStar's \"Ask the court to waive its fees\" interview fills one in.",
+    "text": "Pay the filing fee: $225, $370, or $435, depending on how much the plaintiff is asking for. Some of these fees are a little higher in Riverside, San Bernardino and San Francisco counties. If a company that bought the debt sued for a small amount, the fee may be $181. The clerk can tell you the exact fee. If you can't afford it, ask the court to waive it: file a Request to Waive Court Fees (FW-001) with your answer. FormStar's \"Ask the court to waive its fees\" interview fills one in.",
     "if": {
      "answer": {
       "pldc010_answering_to": "A complaint"
@@ -4883,7 +5271,7 @@
     }
    },
    {
-    "text": "Each of you answering pays a filing fee, even on one answer: $225, $370, or $435 each, depending on how much the plaintiff is asking for. Some of these fees are a little higher in Riverside, San Bernardino and San Francisco counties. Anyone who can't afford it can ask the court to waive it with their own Request to Waive Court Fees (FW-001). FormStar's \"Ask the court to waive its fees\" interview fills one in.",
+    "text": "Each of you answering pays a filing fee, even on one answer: $225, $370, or $435 each, depending on how much the plaintiff is asking for. Some of these fees are a little higher in Riverside, San Bernardino and San Francisco counties. If a company that bought the debt sued for a small amount, the fee may be $181. The clerk can tell you the exact fee. Anyone who can't afford it can ask the court to waive it with their own Request to Waive Court Fees (FW-001). FormStar's \"Ask the court to waive its fees\" interview fills one in.",
     "if": {
      "answer": {
       "pldc010_answering_to": "A complaint",
@@ -7898,13 +8286,23 @@
     "text": "Don't fill in or sign the order (CR-403). The judge fills in the decision and signs it."
    },
    {
+    "text": "Your lawyer usually files the papers and has a copy served on the prosecutor. Ask your lawyer which of the steps below they will do.",
+    "if": {
+     "answer": {
+      "cr400_has_lawyer": [
+       "Yes"
+      ]
+     }
+    }
+   },
+   {
     "text": "Make at least 2 copies of everything: one for the prosecutor and one for you."
    },
    {
     "text": "File the original with the clerk of the Superior Court of {{cr400_court_county}} County, the court where you were convicted. Ask whether there is a fee. The clerk keeps the original and stamps your copies."
    },
    {
-    "text": "Have an adult (18 or older) who isn't you mail a copy to {{cr401_person_served}}. They put it in a sealed envelope addressed to that office, pay the postage and mail it. They write down the date and the city where they mailed it.",
+    "text": "Have an adult (18 or older) who isn't you mail a copy to the prosecutor's office ({{cr401_person_served}}). They put it in a sealed envelope addressed to that office, pay the postage and mail it. They write down the date and the city where they mailed it.",
     "if": {
      "answer": {
       "cr401_method": [
@@ -7914,7 +8312,7 @@
     }
    },
    {
-    "text": "Have an adult (18 or older) who isn't you take a copy to {{cr401_person_served}}. They hand it to the person in charge there, or leave it with the receptionist in an envelope labeled with the office's name. They write down the date and time.",
+    "text": "Have an adult (18 or older) who isn't you take a copy to the prosecutor's office ({{cr401_person_served}}). They hand it to the person in charge there, or leave it with the receptionist in an envelope labeled with the office's name. They write down the date and time.",
     "if": {
      "answer": {
       "cr401_method": [
@@ -9868,42 +10266,220 @@
   ],
   "steps": [
    {
-    "text": "Check what your Request for Dismissal (CIV-110) dismisses: the whole case, or only some people or claims. Make sure it's what you want."
-   },
-   {
-    "text": "Check with or without prejudice. With prejudice generally means you can't sue again on the same issues. Without prejudice means you might, but time limits keep running."
-   },
-   {
-    "text": "Check item 2 about fee waivers. If the court waived fees in this case, fill out the declaration on page 2."
-   },
-   {
-    "text": "If fees were waived and you're getting $10,000 or more, the waived fees must be paid to the court first. The court may not dismiss the case until they are paid."
-   },
-   {
-    "text": "Sign and date it. If the other side filed a cross-complaint, they may also need to sign the consent in item 3."
-   },
-   {
-    "text": "Use the extra page (MC-025) for more consent signatures. Include each person's date, printed name and role in the case.",
+    "text": "Read your Request for Dismissal (CIV-110) before you sign it. Check what it dismisses: the whole case, or only some people or claims.",
     "if": {
      "anyForms": [
-      "MC-025"
+      "CIV-110"
      ]
     }
    },
    {
-    "text": "Make 2 copies. Take the original and copies to the clerk at the courthouse where the case was filed. Keep the copy the clerk gives back."
+    "text": "It dismisses with prejudice. That means you can't sue again on the same claims. Make sure that's what you agreed to.",
+    "if": {
+     "answer": {
+      "civ110_1a": "With prejudice"
+     }
+    }
    },
    {
-    "text": "Filing by mail? Include a stamped envelope with your address on it. The clerk won't send back a stamped copy without a way to return it."
+    "text": "It dismisses without prejudice. You might sue again on the same claims later. But the legal time limits keep running as if you had never filed.",
+    "if": {
+     "answer": {
+      "civ110_1a": "Without prejudice"
+     }
+    }
    },
    {
-    "text": "After the clerk enters the dismissal, fill in the Notice of Entry of Dismissal (CIV-120). Skip this if the defendant was never served with your Complaint."
+    "text": "It dismisses without prejudice, and the court keeps its power to enforce your settlement (Code of Civil Procedure section 664.6). Every other party must sign the consent in item 3.",
+    "if": {
+     "answer": {
+      "civ110_1a": "Without prejudice, with the court keeping*"
+     }
+    }
    },
    {
-    "text": "Have the notice served. An adult 18 or older who isn't you mails the other side a stamped copy of your request and a copy of CIV-120. The server fills out the proof of service on page 2 of CIV-120."
+    "text": "The court waived fees in this case, so page 2 has a declaration about them. Read it, then sign and date it. You sign it under penalty of perjury.",
+    "if": {
+     "answer": {
+      "civ110_fees": "Yes, the court waived them",
+      "civ110_has_lawyer": "No"
+     }
+    }
    },
    {
-    "text": "File the original CIV-120 and a copy with the clerk. Keep a copy. Your case is then closed."
+    "text": "The court waived fees in this case, so page 2 has a declaration about them. Read it with your lawyer, who signs and dates it under penalty of perjury.",
+    "if": {
+     "answer": {
+      "civ110_fees": "Yes, the court waived them",
+      "civ110_has_lawyer": "Yes"
+     }
+    }
+   },
+   {
+    "text": "The party whose fees were waived gets $10,000 or more, so the court has a lien for those fees. It may refuse to dismiss the case until they are paid (Government Code section 68637). Ask the clerk how much is owed, and pay it before you file.",
+    "if": {
+     "answer": {
+      "civ110_recovering": "$10,000 or more in value",
+      "civ110_paid": "No"
+     }
+    }
+   },
+   {
+    "text": "Item 2, about waived court fees, stays blank. The form leaves it out in family law cases.",
+    "if": {
+     "answer": {
+      "civ110_family": "Yes"
+     }
+    }
+   },
+   {
+    "text": "Sign and date your request where your name is printed, below item 2.",
+    "if": {
+     "answer": {
+      "civ110_has_lawyer": "No"
+     }
+    }
+   },
+   {
+    "text": "Your lawyer, {{civ110_law_name}}, signs and dates the request where their name is printed, below item 2.",
+    "if": {
+     "answer": {
+      "civ110_has_lawyer": "Yes"
+     }
+    }
+   },
+   {
+    "text": "{{civ110_c1_who}} signs and dates the consent in item 3 before you file.",
+    "if": {
+     "answer": {
+      "civ110_consent": "Yes"
+     }
+    }
+   },
+   {
+    "text": "The extra page (MC-025) lists everyone else who consents. Each of them signs and dates it before you file.",
+    "if": {
+     "answer": {
+      "civ110_more_consent_1": "Yes"
+     }
+    }
+   },
+   {
+    "text": "Make 2 copies. Take the original and the copies to the clerk of the Superior Court in {{civ110_court_county_name}} County, where the case was filed. Keep the copy the clerk stamps and gives back.",
+    "if": {
+     "anyForms": [
+      "CIV-110"
+     ]
+    }
+   },
+   {
+    "text": "Filing by mail? Send a stamped envelope with your address on it. The clerk won't send back a stamped copy without one.",
+    "if": {
+     "anyForms": [
+      "CIV-110"
+     ]
+    }
+   },
+   {
+    "text": "After the clerk enters the dismissal, the court's rules say you serve notice of it on every party and file it (rule 3.1390). Come back to this interview then, and choose to give notice. It makes the Notice of Entry of Dismissal (CIV-120).",
+    "if": {
+     "anyForms": [
+      "CIV-110"
+     ]
+    }
+   },
+   {
+    "text": "You can skip the notice if the other side was never served with your claim and filed no claim of their own.",
+    "if": {
+     "anyForms": [
+      "CIV-110"
+     ]
+    }
+   },
+   {
+    "text": "Put a copy of your Request for Dismissal, as the clerk completed and stamped it, behind the Notice of Entry of Dismissal (CIV-120).",
+    "if": {
+     "anyForms": [
+      "CIV-120"
+     ]
+    }
+   },
+   {
+    "text": "Sign and date the notice where your name is printed.",
+    "if": {
+     "answer": {
+      "civ120_has_lawyer": "No"
+     }
+    }
+   },
+   {
+    "text": "Your lawyer, {{civ120_law_name}}, signs and dates the notice where their name is printed.",
+    "if": {
+     "answer": {
+      "civ120_has_lawyer": "Yes"
+     }
+    }
+   },
+   {
+    "text": "{{civ120_srvr_name}} mails a copy of the notice and of the stamped request to each person listed. Then they write the date and city of mailing in item 2, and date and sign the proof of service.",
+    "if": {
+     "answer": {
+      "civ120_how": "By mail",
+      "civ120_done_mail": "No"
+     }
+    }
+   },
+   {
+    "text": "{{civ120_srvr_name}} hands a copy of the notice and of the stamped request to each person listed. Then they write the date and time in item 3, and date and sign the proof of service.",
+    "if": {
+     "answer": {
+      "civ120_how": "By personal delivery",
+      "civ120_done_hand": "No"
+     }
+    }
+   },
+   {
+    "text": "{{civ120_srvr_name}} sends a copy of the notice and of the stamped request to each electronic address listed. Then they write the date and time in item 4, and date and sign the proof of service.",
+    "if": {
+     "answer": {
+      "civ120_how": "By electronic service",
+      "civ120_done_e": "No"
+     }
+    }
+   },
+   {
+    "text": "{{civ120_srvr_name}} has already served the papers. They read the proof of service at the bottom of the notice, then sign it.",
+    "if": {
+     "answerAny": {
+      "civ120_done_mail": "Yes",
+      "civ120_done_hand": "Yes",
+      "civ120_done_e": "Yes"
+     }
+    }
+   },
+   {
+    "text": "The extra page (MC-025) lists everyone else who was served the same way. Keep it with the notice.",
+    "if": {
+     "answer": {
+      "civ120_more_s_1": "Yes"
+     }
+    }
+   },
+   {
+    "text": "Your packet has the proof of electronic service you added. Keep it with the notice.",
+    "if": {
+     "answer": {
+      "civ120_e_proof": "Yes"
+     }
+    }
+   },
+   {
+    "text": "Make a copy. File the original notice, with its proof of service, with the clerk of the Superior Court in {{civ110_court_county_name}} County. Keep the copy. Your case is then closed.",
+    "if": {
+     "anyForms": [
+      "CIV-120"
+     ]
+    }
    }
   ],
   "finish": {

@@ -244,10 +244,66 @@
         "text": "Read every form and fix anything that is wrong. Sign and date each form that asks for a signature. Then make 2 copies of everything."
       },
       {
+        "text": "Your lawyer signs the request (EA-100) too, on the lawyer's signature line at the end.",
+        "if": {
+          "answer": {
+            "ea100_has_lawyer": "Yes"
+          }
+        }
+      },
+      {
+        "text": "You're asking as their conservator, so you sign the request (EA-100), not them. Item 3b names the court that appointed you and the case number. Bring a copy of your letters of conservatorship when you file and to the hearing, in case the clerk or judge asks to see them.",
+        "if": {
+          "answer": {
+            "ea100_voice": "I am asking for an elder or dependent adult",
+            "ea100_requestor_role": "I am their conservator"
+          }
+        }
+      },
+      {
+        "text": "You're asking for them as someone legally allowed to, so you sign the request (EA-100), not them. Your packet explains your authority on Attachment 3c. Bring a copy of the paper that gives you that authority when you file and to the hearing. That could be the power of attorney, the trust, or the order naming you guardian ad litem.",
+        "if": {
+          "answer": {
+            "ea100_voice": "I am asking for an elder or dependent adult",
+            "ea100_requestor_role": "Another way: I am legally authorized to ask for them, for example as their trustee, attorney-in-fact under a power of attorney, or guardian ad litem"
+          }
+        }
+      },
+      {
+        "text": "If you have a copy of the emergency protective order, or of another restraining order now in effect, attach it to your request (EA-100). The request asks for it in items 8b(7) and 10b.",
+        "if": {
+          "answerAny": {
+            "ea100_epo": "Yes",
+            "ea100_orders_in_effect": "Yes"
+          }
+        }
+      },
+      {
+        "text": "Have each witness read their statement (MC-030) in your packet, then sign and date it. They sign under penalty of perjury, so everything in it must be true.",
+        "if": {
+          "anyForms": [
+            "MC-030"
+          ]
+        }
+      },
+      {
         "text": "File (turn in) the forms with the court clerk. Use the county where the abuse happened or where the other person lives. There is no fee."
       },
       {
-        "text": "Get your papers back. Form EA-110 shows if the judge gave a temporary restraining order. Form EA-109 shows the court date."
+        "text": "Get your papers back. Form EA-110 shows if the judge gave a temporary restraining order. Form EA-109 shows the court date.",
+        "if": {
+          "answer": {
+            "ea100_tro_requested": "Yes"
+          }
+        }
+      },
+      {
+        "text": "Get your papers back. Form EA-109 shows the court date. You didn't ask for a temporary order, so no order protects the elder or dependent adult until the judge decides at the hearing.",
+        "if": {
+          "answer": {
+            "ea100_tro_requested": "No"
+          }
+        }
       },
       {
         "text": "Have the other person served in person. Serve means an adult (18 or older) who is not you, and not protected by the order, hands them the papers. Don't mail them."
@@ -261,10 +317,37 @@
         }
       },
       {
-        "text": "Serve copies of everything you filed except the confidential CLETS form (CLETS-001). Add the blank response (EA-120), its info sheet (EA-120-INFO) and the blank proof of service by mail (EA-250), all in your packet. Serve by the deadline in item 5 of EA-109, or at least 5 days before the court date if nothing is written there."
+        "text": "Serve copies of everything you filed except the confidential CLETS form (CLETS-001) and any interpreter or disability request. Add the blank response (EA-120), its info sheet (EA-120-INFO) and the blank proof of service by mail (EA-250), all in your packet. If a witness signed a statement (MC-030), serve a copy too. Serve by the deadline in item 5 of EA-109, or at least 5 days before the court date if nothing is written there."
       },
       {
-        "text": "After serving, the server fills out and signs a proof of service. If the sheriff served, the sheriff gives it to you. Otherwise, use the Proof of Personal Service (EA-200) in your packet. If it has no court stamp, file it with the court before the hearing. Keep a copy."
+        "text": "After serving, the sheriff or marshal fills out a proof of service and gives it to you. If it has no court stamp, file it with the court before the hearing. Keep a copy.",
+        "if": {
+          "anyForms": [
+            "SER-001"
+          ]
+        }
+      },
+      {
+        "text": "After serving, the server fills out and signs the Proof of Personal Service (EA-200) in your packet. Box 4b (the temporary order, EA-110) is already checked. If the judge did not sign EA-110, the server crosses that box out before signing. File it with the court before the hearing. Keep a copy.",
+        "if": {
+          "anyForms": [
+            "EA-200"
+          ],
+          "answer": {
+            "ea100_tro_requested": "Yes"
+          }
+        }
+      },
+      {
+        "text": "After serving, the server fills out and signs the Proof of Personal Service (EA-200) in your packet. The boxes for the papers in your packet are already checked. Box 4b stays empty, because you didn't ask for a temporary order. File it with the court before the hearing. Keep a copy.",
+        "if": {
+          "anyForms": [
+            "EA-200"
+          ],
+          "answer": {
+            "ea100_tro_requested": "No"
+          }
+        }
       },
       {
         "text": "Can't serve the papers in time? Before the hearing, ask for a new court date with forms EA-115 and EA-116. FormStar's \"Move a restraining order hearing\" fills them in."
@@ -279,7 +362,28 @@
         }
       },
       {
-        "text": "Go to the hearing. Bring witnesses, their signed statements (MC-030), photos and records. If the person asking for protection doesn't go, the temporary order ends."
+        "text": "You asked the judge to find that the debts you listed were caused by the financial abuse (EA-100 item 18). Bring the bills, statements or letters for each debt to the hearing.",
+        "if": {
+          "answer": {
+            "ea100_debts_requested": "Yes"
+          }
+        }
+      },
+      {
+        "text": "Go to the hearing. Bring witnesses, their signed statements (MC-030), photos and records. If the person asking for protection doesn't go, the temporary order ends.",
+        "if": {
+          "answer": {
+            "ea100_tro_requested": "Yes"
+          }
+        }
+      },
+      {
+        "text": "Go to the hearing. Bring witnesses, their signed statements (MC-030), photos and records. The judge makes the orders you asked for only if you go to the hearing.",
+        "if": {
+          "answer": {
+            "ea100_tro_requested": "No"
+          }
+        }
       },
       {
         "text": "If the judge grants the order, keep a copy of the signed order (EA-130). If the person doesn't obey it, call the police."

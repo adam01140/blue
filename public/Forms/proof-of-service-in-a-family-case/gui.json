@@ -515,7 +515,7 @@
               {
                 "prevQuestion": "5",
                 "prevAnswer": "Under 18",
-                "message": "The person who serves the papers must be at least 18 years old (every proof of service in this packet). You said the server was younger. Have someone 18 or older serve the papers again. Then come back and answer for that server."
+                "message": "The person who serves the papers must be at least 18 years old (Code of Civil Procedure section 414.10; forms FL-115, FL-330 and FL-335, item 1). You said the server was younger. Have someone 18 or older who isn't in the case serve the papers again, such as a friend, a relative, a registered process server or the sheriff. Then come back and answer for that server."
               }
             ]
           },
@@ -628,7 +628,7 @@
               {
                 "prevQuestion": "6",
                 "prevAnswer": "The server is a party in the case",
-                "message": "A party in the case can't serve the papers (court instructions for these proofs of service). A friend, relative or registered process server can. Have one of them serve the papers again. Then come back and answer for that server."
+                "message": "You can't serve the papers in your own case, and no one else in the case can either (Code of Civil Procedure section 414.10; forms FL-115, FL-330 and FL-335, item 1). Someone 18 or older who isn't in the case can, such as a friend, a relative, a registered process server or the sheriff. Have one of them serve the papers again. Then come back and answer for that server."
               }
             ]
           },
@@ -1959,6 +1959,12 @@
                 "type": "checkbox",
                 "nodeId": "fp_kind_mail",
                 "textboxText": ""
+              },
+              {
+                "trigger": "Restraining order papers (their form numbers start with DV, CH, EA, GV, WV or SV)",
+                "type": "checkbox",
+                "nodeId": "fp_kind_restraining_order",
+                "textboxText": ""
               }
             ]
           },
@@ -1968,9 +1974,15 @@
             "pdfs": []
           },
           "alertLogic": {
-            "enabled": false,
+            "enabled": true,
             "message": "",
-            "conditions": []
+            "conditions": [
+              {
+                "prevQuestion": "14",
+                "prevAnswer": "Restraining order papers (their form numbers start with DV, CH, EA, GV, WV or SV)",
+                "message": "Restraining order papers have their own proof of service, not this one. The proof of personal service is entered in a statewide restraining order database the police use (forms DV-200-INFO and CH-200-INFO). The server signs DV-200 for domestic violence (DV-250 if the papers were mailed), CH-200 for civil harassment, EA-200 for elder or dependent adult abuse, or GV-200 for gun violence. FormStar's restraining order interviews, to ask for, answer, renew, change or end an order, make it with your other papers. For workplace or school violence, ask your court's self-help center."
+              }
+            ]
           },
           "checklistLogic": {
             "enabled": false,
@@ -2021,7 +2033,8 @@
           "options": [
             "The summons and petition that started the case, served on the respondent (a divorce, legal separation, nullity, parentage, or custody and support of minor children)",
             "Other papers in the case, handed to the person",
-            "Other papers in the case, sent by mail"
+            "Other papers in the case, sent by mail",
+            "Restraining order papers (their form numbers start with DV, CH, EA, GV, WV or SV)"
           ],
           "labels": [],
           "nameId": "fp_kind",
@@ -5609,6 +5622,12 @@
                 "type": "checkbox",
                 "nodeId": "fl115_3d",
                 "textboxText": ""
+              },
+              {
+                "trigger": "Mailed by regular mail only, without a Notice and Acknowledgment of Receipt (form FL-117)",
+                "type": "checkbox",
+                "nodeId": "fl115_way_plain_mail",
+                "textboxText": ""
               }
             ]
           },
@@ -5618,9 +5637,15 @@
             "pdfs": []
           },
           "alertLogic": {
-            "enabled": false,
+            "enabled": true,
             "message": "",
-            "conditions": []
+            "conditions": [
+              {
+                "prevQuestion": "72",
+                "prevAnswer": "Mailed by regular mail only, without a Notice and Acknowledgment of Receipt (form FL-117)",
+                "message": "Mailing the summons and petition by regular mail alone doesn't count as service. By mail, the respondent is served only when they sign and send back the Notice and Acknowledgment of Receipt (form FL-117; Code of Civil Procedure section 415.30; form FL-115, item 3c). An address outside California can also be served by certified or registered mail with a signed return receipt (section 415.40). Have the papers served again: handed to the respondent by someone 18 or older who isn't in the case, or mailed with two copies of that notice and a stamped envelope addressed to the server. Then come back and answer for that service."
+              }
+            ]
           },
           "checklistLogic": {
             "enabled": false,
@@ -5673,7 +5698,8 @@
             "Left with an adult at the respondent's home or workplace, then mailed (substituted service)",
             "Mailed with two copies of a Notice and Acknowledgment of Receipt (form FL-117)",
             "Mailed to an address outside California by registered or certified mail, return receipt requested",
-            "A different way, under a code section or a court order (for example, publication)"
+            "A different way, under a code section or a court order (for example, publication)",
+            "Mailed by regular mail only, without a Notice and Acknowledgment of Receipt (form FL-117)"
           ],
           "labels": [],
           "nameId": "fl115_way",
@@ -6688,7 +6714,7 @@
               {
                 "prevQuestion": "80",
                 "prevAnswer": "Still waiting for it",
-                "message": "Service this way is finished only on the date the respondent signs the Notice and Acknowledgment of Receipt (form FL-117). The signed notice goes with this proof (form FL-115, item 3c(1)). Come back once the respondent has signed it and sent it back."
+                "message": "Service by mail is finished only on the day the respondent signs the Notice and Acknowledgment of Receipt (form FL-117; Code of Civil Procedure section 415.30). The signed notice goes with this proof (form FL-115, item 3c(1)). Come back once the respondent has signed it and sent it back. If they won't sign it, have someone 18 or older who isn't in the case hand the papers to them instead."
               }
             ]
           },
@@ -7916,9 +7942,15 @@
             "pdfs": []
           },
           "alertLogic": {
-            "enabled": false,
+            "enabled": true,
             "message": "",
-            "conditions": []
+            "conditions": [
+              {
+                "prevQuestion": "91",
+                "prevAnswer": "No",
+                "message": "Papers can be left with someone else only after the server tried hard to hand them to the respondent (Code of Civil Procedure section 415.20(b)). One try isn't enough. The California Courts Self-Help Guide says to try at least 3 times, on different days and at different times of day. Have the server try again. If the respondent still can't be found, the server can leave the papers with an adult there and mail a copy again. Then come back and answer for that service."
+              }
+            ]
           },
           "checklistLogic": {
             "enabled": false,
@@ -15322,7 +15354,7 @@
             "question-container-130"
           ],
           "markers": true,
-          "logic": "23862:8d1sw3"
+          "logic": "24038:w5czmz"
         },
         "minimum": {
           "values": {
@@ -15459,9 +15491,9 @@
             "question-container-130"
           ],
           "markers": true,
-          "logic": "23862:8d1sw3"
+          "logic": "24038:w5czmz"
         },
-        "bakedAt": "2026-12-10T01:59:05.840Z"
+        "bakedAt": "2026-12-14T23:18:38.252Z"
       },
       "section": {
         "maximum": {
@@ -15810,7 +15842,7 @@
             "question-container-130"
           ],
           "markers": true,
-          "logic": "23854:j0vgrv"
+          "logic": "24030:12kn15f"
         },
         "minimum": {
           "values": {
@@ -15947,11 +15979,11 @@
             "question-container-130"
           ],
           "markers": true,
-          "logic": "23854:j0vgrv"
+          "logic": "24030:12kn15f"
         },
-        "bakedAt": "2026-12-10T01:59:24.312Z"
+        "bakedAt": "2026-12-14T23:18:56.664Z"
       }
     },
-    "bakedAt": "2026-12-10T01:59:24.312Z"
+    "bakedAt": "2026-12-14T23:18:56.664Z"
   }
 }

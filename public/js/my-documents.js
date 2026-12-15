@@ -288,7 +288,9 @@
   // blank (generate.js fwSignedLaterEntry). Sixteen guides said so in their signing step and 68 did not, so a person who
   // signed days later had nothing telling them to fix the date. Whenever a paper made holds today's date in a box and
   // no step says so, the step goes in right after the first step about signing. tests/checklist-dated-today.test.js.
-  var DATED_TODAY = 'The forms you sign are dated today. If you sign on a later day, cross out the date and write the day you sign.';
+  // Worded for whoever signs: on a proof of service the server signs, not the person filling in the interview (family
+  // proof of service, December 14, 2026). Guides that already say it their own way keep theirs.
+  var DATED_TODAY = 'The papers are dated today. Whoever signs one on a later day crosses out the date and writes the day they sign.';
   // Read from the papers made, not the page: the page works out a date for every form it might make (the contract
   // answer's Case Questionnaire and verification) and prints only the ones in the packet. Set by makeForms.
   var papersDatedToday = false;
@@ -296,17 +298,21 @@
     var t = document.getElementById('current_date');
     return t ? String(t.value || '').trim() : '';
   }
-  function pageHasTodayDate(today) {
-    var all = document.querySelectorAll('input, textarea');
-    for (var i = 0; i < all.length; i++) {
-      var el = all[i];
-      if (el.id && el.id !== 'current_date' && /date/i.test(el.id) && String(el.value || '').trim() === today) return true;
-    }
-    return false;
+  // Today's date as papers print it: the page's own current_date, and the usual shapes a paper's date box is filled in
+  // (PLD-050's date is filled on the PDF, never in a page box, so the papers alone are read; general denial,
+  // December 14, 2026).
+  function todaysShapes() {
+    var d = new Date();
+    var mm = ('0' + (d.getMonth() + 1)).slice(-2), dd = ('0' + d.getDate()).slice(-2), yyyy = String(d.getFullYear());
+    var months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    var out = [mm + '-' + dd + '-' + yyyy, mm + '/' + dd + '/' + yyyy, yyyy + '-' + mm + '-' + dd, months[d.getMonth()] + ' ' + d.getDate() + ', ' + yyyy,
+      (d.getMonth() + 1) + '/' + d.getDate() + '/' + yyyy];
+    var page = todayOnPage();
+    if (page) out.push(page);
+    return out;
   }
   async function anyPaperDatedToday(files) {
-    var today = todayOnPage();
-    if (!today || !pageHasTodayDate(today)) return false;
+    var shapes = todaysShapes();
     if (!window.PDFLib) await load(ROOT + 'vendor/pdf-lib/pdf-lib.min.js');
     for (var i = 0; i < files.length; i++) {
       if (!/\.pdf$/i.test(files[i].name || '')) continue;
@@ -316,7 +322,7 @@
       for (var j = 0; j < fields.length; j++) {
         var v = '';
         try { v = typeof fields[j].getText === 'function' ? String(fields[j].getText() || '').trim() : ''; } catch (e) { v = ''; }
-        if (v && v === today) return true;
+        if (v && shapes.indexOf(v) !== -1) return true;
       }
     }
     return false;

@@ -26646,8 +26646,8 @@
             "text": ""
           },
           "subtitle": {
-            "enabled": false,
-            "text": ""
+            "enabled": true,
+            "text": "Include anyone who is the child's parent but not by birth, such as a parent by adoption. The notice's mother and father columns are only for the parents by birth."
           },
           "infoBox": {
             "enabled": false,
@@ -27518,7 +27518,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "You chose Parent for them. The notice to the tribe has a column for the child's biological mother and one for the biological father, so the tribe can trace the child's family (Welfare and Institutions Code section 224.3). Biological means the parent by birth or by genes. Your answer only decides where your spouse or partner goes on this notice and on Adoption of Indian Child (ADOPT-220)."
+            "text": "You chose Parent for them. The notice to the tribe has a column for the child's biological mother and one for the biological father, so the tribe can trace the child's family (Welfare and Institutions Code section 224.3). Biological means the parent by birth or by genes. A parent another way, such as by adoption, goes with the child's other relatives instead: go back to the question about other relatives and add them there. Your answer only changes this notice and Adoption of Indian Child (ADOPT-220)."
           },
           "infoBox": {
             "enabled": false,
@@ -27560,7 +27560,11 @@
           "labels": [],
           "nameId": "adopt_ic30_spouse_column",
           "placeholder": "",
-          "_why": "ICWA-030 item 5d lists the child's biological mother and biological father (Fam. Code 180, Prob. Code 1460.2, Welf. & Inst. Code 224.3; 25 U.S.C. 1912(a)). A spouse or partner who answered Parent (Q50) was in neither column, so the notice left a parent out (owner decision, December 14, 2026). Asked only when ICWA-030 is made and the spouse or partner is Parent (askedOnlyWhen adopt_spouse_role_parent, next version)."
+          "_why": "ICWA-030 item 5d lists the child's biological mother and biological father (Fam. Code 180, Prob. Code 1460.2, Welf. & Inst. Code 224.3; 25 U.S.C. 1912(a)). A spouse or partner who answered Parent (Q50) was in neither column, so the notice left a parent out (owner decision, December 14, 2026). Asked only when ICWA-030 is made and the spouse or partner is Parent (askedOnlyWhen adopt_spouse_role_parent, next version).",
+          "askedOnlyWhen": {
+            "filled": "adopt_spouse_role_parent",
+            "why": "Asked only when the spouse or partner answered Parent (Q50): Mother and Father already say which column is theirs, and a relative adoption has no spouse. ICWA-030 must be in the packet for this page to show at all."
+          }
         }
       ]
     },
@@ -36330,21 +36334,27 @@
     },
     {
       "nameId": "adopt_pb_guess_mother",
-      "_why": "The other parent is not known by name: taken to be the parent the spouse or partner isn't (mother or father), as before the other parent's role was asked.",
+      "_why": "The other parent is not known by name: taken to be the parent the spouse or partner isn't (mother or father), as before the other parent's role was asked. A spouse or partner who answered Parent and then said which biological parent they are (Q307) counts the same (December 14, 2026).",
       "tickWhen": {
         "all": [
-          "adopt_spouse_role_father",
           "adopt_other_known_no"
+        ],
+        "any": [
+          "adopt_spouse_role_father",
+          "adopt_ic30_sp_col_father"
         ]
       }
     },
     {
       "nameId": "adopt_pb_guess_father",
-      "_why": "The other parent is not known by name: taken to be the parent the spouse or partner isn't (mother or father), as before the other parent's role was asked.",
+      "_why": "The other parent is not known by name: taken to be the parent the spouse or partner isn't (mother or father), as before the other parent's role was asked. A spouse or partner who answered Parent and then said which biological parent they are (Q307) counts the same (December 14, 2026).",
       "tickWhen": {
         "all": [
-          "adopt_spouse_role_mother",
           "adopt_other_known_no"
+        ],
+        "any": [
+          "adopt_spouse_role_mother",
+          "adopt_ic30_sp_col_mother"
         ]
       }
     },
@@ -38486,10 +38496,21 @@
       }
     },
     {
+      "nameId": "adopt_mom_is_pa",
+      "_why": "The spouse or partner (parent A) is the child's biological mother: answered Mother (Q50), or Parent and then Biological mother (Q307). ICWA-030 item 5d and ADOPT-220 items 4 and 5 list the child's biological mother and biological father. A spouse or partner who answered Parent (Q50) was in neither column; Q307 asks which one is theirs, asked only for a Parent spouse (owner decision, December 14, 2026).",
+      "tickWhen": {
+        "all": [],
+        "any": [
+          "adopt_pa_mother",
+          "adopt_ic30_sp_col_mother"
+        ]
+      }
+    },
+    {
       "nameId": "adopt_mom_name",
-      "_why": "The child's mother on ICWA-030 and ADOPT-220: whichever parent is the mother, or no one (two-mom, two-dad and Parent families; ADOPT-203 review item 11).",
+      "_why": "The child's mother on ICWA-030 and ADOPT-220: whichever parent is the mother, or no one (two-mom, two-dad and Parent families; ADOPT-203 review item 11). Since December 14, 2026 the spouse or partner is also in this column when they answered Parent and then Biological mother (Q307).",
       "joinWhenTicked": {
-        "when": "adopt_pa_mother",
+        "when": "adopt_mom_is_pa",
         "fields": [
           "adopt_pa_name"
         ],
@@ -38501,9 +38522,9 @@
     },
     {
       "nameId": "adopt_mom_addr",
-      "_why": "The child's mother on ICWA-030 and ADOPT-220: whichever parent is the mother, or no one (two-mom, two-dad and Parent families; ADOPT-203 review item 11).",
+      "_why": "The child's mother on ICWA-030 and ADOPT-220: whichever parent is the mother, or no one (two-mom, two-dad and Parent families; ADOPT-203 review item 11). Since December 14, 2026 the spouse or partner is also in this column when they answered Parent and then Biological mother (Q307).",
       "joinWhenTicked": {
-        "when": "adopt_pa_mother",
+        "when": "adopt_mom_is_pa",
         "fields": [
           "adopt_pa_addr"
         ],
@@ -38514,10 +38535,21 @@
       }
     },
     {
+      "nameId": "adopt_dad_is_pa",
+      "_why": "The spouse or partner (parent A) is the child's biological father: answered Father (Q50), or Parent and then Biological father (Q307). ICWA-030 item 5d and ADOPT-220 items 4 and 5 list the child's biological mother and biological father. A spouse or partner who answered Parent (Q50) was in neither column; Q307 asks which one is theirs, asked only for a Parent spouse (owner decision, December 14, 2026).",
+      "tickWhen": {
+        "all": [],
+        "any": [
+          "adopt_pa_father",
+          "adopt_ic30_sp_col_father"
+        ]
+      }
+    },
+    {
       "nameId": "adopt_dad_name",
-      "_why": "The child's father on ICWA-030 and ADOPT-220: whichever parent is the father, or no one (two-mom, two-dad and Parent families; ADOPT-203 review item 11).",
+      "_why": "The child's father on ICWA-030 and ADOPT-220: whichever parent is the father, or no one (two-mom, two-dad and Parent families; ADOPT-203 review item 11). Since December 14, 2026 the spouse or partner is also in this column when they answered Parent and then Biological father (Q307).",
       "joinWhenTicked": {
-        "when": "adopt_pa_father",
+        "when": "adopt_dad_is_pa",
         "fields": [
           "adopt_pa_name"
         ],
@@ -38529,9 +38561,9 @@
     },
     {
       "nameId": "adopt_dad_addr",
-      "_why": "The child's father on ICWA-030 and ADOPT-220: whichever parent is the father, or no one (two-mom, two-dad and Parent families; ADOPT-203 review item 11).",
+      "_why": "The child's father on ICWA-030 and ADOPT-220: whichever parent is the father, or no one (two-mom, two-dad and Parent families; ADOPT-203 review item 11). Since December 14, 2026 the spouse or partner is also in this column when they answered Parent and then Biological father (Q307).",
       "joinWhenTicked": {
-        "when": "adopt_pa_father",
+        "when": "adopt_dad_is_pa",
         "fields": [
           "adopt_pa_addr"
         ],
@@ -42162,9 +42194,9 @@
     },
     {
       "nameId": "adopt_mom_name",
-      "_why": "The child's mother on ICWA-030 and ADOPT-220: whichever parent is the mother, or no one (two-mom, two-dad and Parent families; ADOPT-203 review item 11).",
+      "_why": "The child's mother on ICWA-030 and ADOPT-220: whichever parent is the mother, or no one (two-mom, two-dad and Parent families; ADOPT-203 review item 11). Since December 14, 2026 the spouse or partner is also in this column when they answered Parent and then Biological mother (Q307).",
       "joinWhenTicked": {
-        "when": "adopt_pa_mother",
+        "when": "adopt_mom_is_pa",
         "fields": [
           "adopt_pa_name"
         ],
@@ -42176,9 +42208,9 @@
     },
     {
       "nameId": "adopt_mom_street",
-      "_why": "The child's mother on ICWA-030 and ADOPT-220: whichever parent is the mother, or no one (two-mom, two-dad and Parent families; ADOPT-203 review item 11).",
+      "_why": "The child's mother on ICWA-030 and ADOPT-220: whichever parent is the mother, or no one (two-mom, two-dad and Parent families; ADOPT-203 review item 11). Since December 14, 2026 the spouse or partner is also in this column when they answered Parent and then Biological mother (Q307).",
       "joinWhenTicked": {
-        "when": "adopt_pa_mother",
+        "when": "adopt_mom_is_pa",
         "fields": [
           "adopt_pa_street"
         ],
@@ -42190,9 +42222,9 @@
     },
     {
       "nameId": "adopt_mom_city",
-      "_why": "The child's mother on ICWA-030 and ADOPT-220: whichever parent is the mother, or no one (two-mom, two-dad and Parent families; ADOPT-203 review item 11).",
+      "_why": "The child's mother on ICWA-030 and ADOPT-220: whichever parent is the mother, or no one (two-mom, two-dad and Parent families; ADOPT-203 review item 11). Since December 14, 2026 the spouse or partner is also in this column when they answered Parent and then Biological mother (Q307).",
       "joinWhenTicked": {
-        "when": "adopt_pa_mother",
+        "when": "adopt_mom_is_pa",
         "fields": [
           "adopt_pa_city"
         ],
@@ -42204,9 +42236,9 @@
     },
     {
       "nameId": "adopt_mom_st2",
-      "_why": "The child's mother on ICWA-030 and ADOPT-220: whichever parent is the mother, or no one (two-mom, two-dad and Parent families; ADOPT-203 review item 11).",
+      "_why": "The child's mother on ICWA-030 and ADOPT-220: whichever parent is the mother, or no one (two-mom, two-dad and Parent families; ADOPT-203 review item 11). Since December 14, 2026 the spouse or partner is also in this column when they answered Parent and then Biological mother (Q307).",
       "joinWhenTicked": {
-        "when": "adopt_pa_mother",
+        "when": "adopt_mom_is_pa",
         "fields": [
           "adopt_pa_st2"
         ],
@@ -42218,9 +42250,9 @@
     },
     {
       "nameId": "adopt_mom_zip",
-      "_why": "The child's mother on ICWA-030 and ADOPT-220: whichever parent is the mother, or no one (two-mom, two-dad and Parent families; ADOPT-203 review item 11).",
+      "_why": "The child's mother on ICWA-030 and ADOPT-220: whichever parent is the mother, or no one (two-mom, two-dad and Parent families; ADOPT-203 review item 11). Since December 14, 2026 the spouse or partner is also in this column when they answered Parent and then Biological mother (Q307).",
       "joinWhenTicked": {
-        "when": "adopt_pa_mother",
+        "when": "adopt_mom_is_pa",
         "fields": [
           "adopt_pa_zip"
         ],
@@ -42232,9 +42264,9 @@
     },
     {
       "nameId": "adopt_dad_name",
-      "_why": "The child's father on ICWA-030 and ADOPT-220: whichever parent is the father, or no one (two-mom, two-dad and Parent families; ADOPT-203 review item 11).",
+      "_why": "The child's father on ICWA-030 and ADOPT-220: whichever parent is the father, or no one (two-mom, two-dad and Parent families; ADOPT-203 review item 11). Since December 14, 2026 the spouse or partner is also in this column when they answered Parent and then Biological father (Q307).",
       "joinWhenTicked": {
-        "when": "adopt_pa_father",
+        "when": "adopt_dad_is_pa",
         "fields": [
           "adopt_pa_name"
         ],
@@ -42246,9 +42278,9 @@
     },
     {
       "nameId": "adopt_dad_street",
-      "_why": "The child's father on ICWA-030 and ADOPT-220: whichever parent is the father, or no one (two-mom, two-dad and Parent families; ADOPT-203 review item 11).",
+      "_why": "The child's father on ICWA-030 and ADOPT-220: whichever parent is the father, or no one (two-mom, two-dad and Parent families; ADOPT-203 review item 11). Since December 14, 2026 the spouse or partner is also in this column when they answered Parent and then Biological father (Q307).",
       "joinWhenTicked": {
-        "when": "adopt_pa_father",
+        "when": "adopt_dad_is_pa",
         "fields": [
           "adopt_pa_street"
         ],
@@ -42260,9 +42292,9 @@
     },
     {
       "nameId": "adopt_dad_city",
-      "_why": "The child's father on ICWA-030 and ADOPT-220: whichever parent is the father, or no one (two-mom, two-dad and Parent families; ADOPT-203 review item 11).",
+      "_why": "The child's father on ICWA-030 and ADOPT-220: whichever parent is the father, or no one (two-mom, two-dad and Parent families; ADOPT-203 review item 11). Since December 14, 2026 the spouse or partner is also in this column when they answered Parent and then Biological father (Q307).",
       "joinWhenTicked": {
-        "when": "adopt_pa_father",
+        "when": "adopt_dad_is_pa",
         "fields": [
           "adopt_pa_city"
         ],
@@ -42274,9 +42306,9 @@
     },
     {
       "nameId": "adopt_dad_st2",
-      "_why": "The child's father on ICWA-030 and ADOPT-220: whichever parent is the father, or no one (two-mom, two-dad and Parent families; ADOPT-203 review item 11).",
+      "_why": "The child's father on ICWA-030 and ADOPT-220: whichever parent is the father, or no one (two-mom, two-dad and Parent families; ADOPT-203 review item 11). Since December 14, 2026 the spouse or partner is also in this column when they answered Parent and then Biological father (Q307).",
       "joinWhenTicked": {
-        "when": "adopt_pa_father",
+        "when": "adopt_dad_is_pa",
         "fields": [
           "adopt_pa_st2"
         ],
@@ -42288,9 +42320,9 @@
     },
     {
       "nameId": "adopt_dad_zip",
-      "_why": "The child's father on ICWA-030 and ADOPT-220: whichever parent is the father, or no one (two-mom, two-dad and Parent families; ADOPT-203 review item 11).",
+      "_why": "The child's father on ICWA-030 and ADOPT-220: whichever parent is the father, or no one (two-mom, two-dad and Parent families; ADOPT-203 review item 11). Since December 14, 2026 the spouse or partner is also in this column when they answered Parent and then Biological father (Q307).",
       "joinWhenTicked": {
-        "when": "adopt_pa_father",
+        "when": "adopt_dad_is_pa",
         "fields": [
           "adopt_pa_zip"
         ],
@@ -42331,21 +42363,25 @@
     },
     {
       "nameId": "a220_mom_dk",
-      "_why": "Item 4: the biological mother is not known.",
+      "_why": "ADOPT-220 item 4: \"Check here if you do not know\" the Indian child's biological mother. Ticked whenever no parent the filer named is that biological parent, as ICWA-030 item 5d then prints Unknown for them (a two-mom family's donor, a two-dad family's surrogate, an unknown parent). Before December 14, 2026 it was ticked only for an unknown other parent, so a two-mom family's ADOPT-220 left item 5 blank.",
       "tickWhen": {
         "all": [
-          "adopt_pb_mother",
-          "adopt_pb_unknown"
+          "adopt_p1_name"
+        ],
+        "none": [
+          "adopt_mom_name"
         ]
       }
     },
     {
       "nameId": "a220_dad_dk",
-      "_why": "Item 5: the biological father is not known.",
+      "_why": "ADOPT-220 item 5: \"Check here if you do not know\" the Indian child's biological father. Ticked whenever no parent the filer named is that biological parent, as ICWA-030 item 5d then prints Unknown for them (a two-mom family's donor, a two-dad family's surrogate, an unknown parent). Before December 14, 2026 it was ticked only for an unknown other parent, so a two-mom family's ADOPT-220 left item 5 blank.",
       "tickWhen": {
         "all": [
-          "adopt_pb_father",
-          "adopt_pb_unknown"
+          "adopt_p1_name"
+        ],
+        "none": [
+          "adopt_dad_name"
         ]
       }
     },
@@ -45220,8 +45256,6 @@
             "ic30_8b_rel": "ic30_8b_rel Maria Elena Rodriguez-Vasquez 1847 Nort[end]",
             "ic30_8c_name": "ic30_8c_name Maria Elena Rodriguez-Vasquez 1847 North[end]",
             "ic30_8c_rel": "ic30_8c_rel Maria Elena Rodriguez-Vasquez 1847 Nort[end]",
-            "adopt_ic30_spouse_column": "Biological mother",
-            "adopt_ic30_spouse_column_dropdown": "Biological mother",
             "a220_tribe": "a220_tribe Maria Elena Rodriguez-Vasq[end]",
             "a220_enroll_known": "Yes",
             "a220_enroll_known_dropdown": "Yes",
@@ -45750,6 +45784,7 @@
             "adopt_pb_stzip": "WY 90210",
             "adopt_pb_cityline": "adopt_fat_city, WY 90210",
             "adopt_pb_addr": "adopt_fat_street, adopt_fat_city, WY 90210",
+            "adopt_mom_is_pa": true,
             "adopt_mom_name": "adopt_mother_name",
             "adopt_mom_addr": "adopt_mot_street, adopt_mot_city, WY 90210",
             "adopt_dad_name": "adopt_father_name",
@@ -46190,7 +46225,6 @@
             "adfw001_reason_not_enough_income": true,
             "adfw001_request_payments": true,
             "adfw001_other_facts_yes": true,
-            "adopt_ic30_sp_col_mother": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -46370,7 +46404,6 @@
             "question-container-219",
             "question-container-220",
             "question-container-221",
-            "question-container-307",
             "question-container-222",
             "question-container-223",
             "question-container-224",
@@ -46590,6 +46623,7 @@
             "ic20a_parent": true,
             "ic20b_parent": true,
             "case_short_title": "Adoption of adopt_child_first adopt_child_last",
+            "adopt_mom_is_pa": true,
             "adopt_mom_name": "adopt_mother_name",
             "adopt_ic20a_on": true,
             "ic30_unknown": "Unknown",
@@ -46848,7 +46882,7 @@
           "markers": true,
           "logic": "74010:1uxxsyy"
         },
-        "bakedAt": "2026-12-14T19:52:51.378Z"
+        "bakedAt": "2026-12-14T23:32:56.809Z"
       },
       "section": {
         "maximum": {
@@ -47680,8 +47714,6 @@
             "ic30_8b_rel": "ic30_8b_rel Maria Elena Rodriguez-Vasquez 1847 Nort[end]",
             "ic30_8c_name": "ic30_8c_name Maria Elena Rodriguez-Vasquez 1847 North[end]",
             "ic30_8c_rel": "ic30_8c_rel Maria Elena Rodriguez-Vasquez 1847 Nort[end]",
-            "adopt_ic30_spouse_column": "Biological mother",
-            "adopt_ic30_spouse_column_dropdown": "Biological mother",
             "a220_tribe": "a220_tribe Maria Elena Rodriguez-Vasq[end]",
             "a220_enroll_known": "Yes",
             "a220_enroll_known_dropdown": "Yes",
@@ -48210,6 +48242,7 @@
             "adopt_pb_stzip": "WY 90210",
             "adopt_pb_cityline": "adopt_fat_city, WY 90210",
             "adopt_pb_addr": "adopt_fat_street, adopt_fat_city, WY 90210",
+            "adopt_mom_is_pa": true,
             "adopt_mom_name": "adopt_mother_name",
             "adopt_mom_addr": "adopt_mot_street, adopt_mot_city, WY 90210",
             "adopt_dad_name": "adopt_father_name",
@@ -48650,7 +48683,6 @@
             "adfw001_reason_not_enough_income": true,
             "adfw001_request_payments": true,
             "adfw001_other_facts_yes": true,
-            "adopt_ic30_sp_col_mother": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -48832,7 +48864,6 @@
             "question-container-219",
             "question-container-220",
             "question-container-221",
-            "question-container-307",
             "question-container-222",
             "question-container-223",
             "question-container-224",
@@ -49052,6 +49083,7 @@
             "ic20a_parent": true,
             "ic20b_parent": true,
             "case_short_title": "Adoption of adopt_child_first adopt_child_last",
+            "adopt_mom_is_pa": true,
             "adopt_mom_name": "adopt_mother_name",
             "adopt_ic20a_on": true,
             "ic30_unknown": "Unknown",
@@ -49317,9 +49349,9 @@
           "markers": true,
           "logic": "73998:am44p2"
         },
-        "bakedAt": "2026-12-14T19:53:12.493Z"
+        "bakedAt": "2026-12-14T23:33:22.736Z"
       }
     },
-    "bakedAt": "2026-12-14T19:53:12.493Z"
+    "bakedAt": "2026-12-14T23:33:22.736Z"
   }
 }

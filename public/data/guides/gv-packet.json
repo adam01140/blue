@@ -112,7 +112,7 @@
       },
       {
         "title": "Serve the right papers",
-        "text": "Serve everything you filed except CLETS-001, plus the blank GV-120, GV-120-INFO and GV-125 in your packet. Serve by the deadline on GV-109, or at least 5 days before court."
+        "text": "Serve what GV-109 lists: your petition, GV-109, and GV-110 if signed. Add the blank GV-120, GV-120-INFO and GV-125 in your packet. Serve by the GV-109 deadline, or 5 days ahead."
       },
       {
         "title": "File the proof",
@@ -261,6 +261,14 @@
         }
       },
       {
+        "text": "Have each witness read their statement (MC-030), fix anything that is wrong, and sign and date it before you make copies. Serve a copy with your other papers, and bring the signed statements to your hearing.",
+        "if": {
+          "anyForms": [
+            "MC-030"
+          ]
+        }
+      },
+      {
         "text": "Read every form and fix anything that is wrong. Sign and date each form that asks for your signature. Then make copies: one set for you and one set to serve."
       },
       {
@@ -275,7 +283,20 @@
         }
       },
       {
-        "text": "Get your papers back. Your court date is on the Notice of Court Hearing (GV-109)."
+        "text": "Get your papers back. Your court date is on the Notice of Court Hearing (GV-109).",
+        "if": {
+          "answer": {
+            "gv100_tro_requested": "Yes"
+          }
+        }
+      },
+      {
+        "text": "Get your papers back. Your court date is on the Notice of Court Hearing (GV-109). You didn't ask for a temporary order, so nothing stops the person from having guns until the judge decides at the hearing. If you think they may hurt someone before then, call 911.",
+        "if": {
+          "answer": {
+            "gv100_tro_requested": "No"
+          }
+        }
       },
       {
         "text": "Have the person served in person. Serve means someone 18 or older who is not part of the case hands them the papers. The court suggests asking law enforcement to do it. A sheriff or marshal serves for free."
@@ -289,22 +310,58 @@
         }
       },
       {
-        "text": "Serve copies of everything you filed except the confidential CLETS form (CLETS-001). Add the blank response (GV-120), its info sheet (GV-120-INFO) and the blank consent form (GV-125), all in your packet. Serve by the deadline on GV-109, or at least 5 days before court if none is written."
+        "text": "Serve the papers item 5 of GV-109 lists: your petition (GV-100), GV-109 itself, and the temporary order (GV-110) if the judge signed it. Add the blank response (GV-120), its info sheet (GV-120-INFO) and the blank consent form (GV-125), all in your packet. Don't serve the confidential CLETS form (CLETS-001). Serve by the deadline on GV-109, or at least 5 days before court if none is written.",
+        "if": {
+          "answer": {
+            "gv100_tro_requested": "Yes"
+          }
+        }
       },
       {
-        "text": "After serving, the server fills out and signs a proof of service. If the sheriff served, the sheriff gives it to you. Otherwise, use the Proof of Personal Service (GV-200) in your packet. If it has no court stamp, file it with the court before the hearing. Bring a copy to court."
+        "text": "Serve the papers item 5 of GV-109 lists: your petition (GV-100) and GV-109 itself. Add the blank response (GV-120), its info sheet (GV-120-INFO) and the blank consent form (GV-125), all in your packet. Don't serve the confidential CLETS form (CLETS-001). Serve by the deadline on GV-109, or at least 5 days before court if none is written.",
+        "if": {
+          "answer": {
+            "gv100_tro_requested": "No"
+          }
+        }
       },
       {
-        "text": "Turn in your interpreter request (INT-300) or disability accommodation request (MC-410) early. Give MC-410 to the court's ADA coordinator at least 5 court days ahead, not with your case papers.",
+        "text": "After serving, the sheriff fills out a proof of service, and the sheriff gives it to you. If it has no court stamp, file it with the court before the hearing. Bring a copy to court.",
+        "if": {
+          "answer": {
+            "gv100_served_by_sheriff": "Yes"
+          }
+        }
+      },
+      {
+        "text": "After serving, the server fills out and signs the Proof of Personal Service (GV-200) in your packet. If it has no court stamp, file it with the court before the hearing. Bring a copy to court.",
+        "if": {
+          "answer": {
+            "gv100_served_by_sheriff": "No"
+          }
+        }
+      },
+      {
+        "text": "Can't serve the papers in time? Before your hearing, ask the court for a new date with a Request to Continue Court Hearing (GV-115). Page 3 of GV-109 says so."
+      },
+      {
+        "text": "Turn in your request for an interpreter (INT-300) as early as you can. Ask the clerk how far ahead your court needs it.",
         "if": {
           "anyForms": [
-            "INT-300",
+            "INT-300"
+          ]
+        }
+      },
+      {
+        "text": "Give your disability accommodation request (MC-410) to the court's ADA coordinator at least 5 court days before your hearing. Don't file it with your case papers.",
+        "if": {
+          "anyForms": [
             "MC-410"
           ]
         }
       },
       {
-        "text": "Go to your hearing, in person or by phone or video if your court allows it. Bring witnesses or their signed statements (MC-030), photos and reports. If the judge grants an order and the person didn't come, that order must also be served in person, with the blank request to end it (GV-600) in your packet."
+        "text": "Go to your hearing, in person or by phone or video if your court allows it. Bring witnesses or their signed statements (MC-030), photos and reports. If the judge grants the order, get a signed Gun Violence Restraining Order After Hearing (GV-130); the court may use the one in your packet. If the person didn't come, that order must also be served in person, with the blank request to end it (GV-600) in your packet."
       }
     ]
   }
