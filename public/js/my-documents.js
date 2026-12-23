@@ -199,10 +199,12 @@
   // (makeForms, below: Download, Preview and My Forms all get it).
   var ROOT = location.pathname.replace(/\/Forms\/.*$/, '/');
   var guideSteps = null;   // a promise: this interview's guide entry, or null
+  var guideReady = false;  // the fetch has answered (drawChecklist holds the finish line back until it has)
   function guide() {
     if (!guideSteps) {
       guideSteps = fetch(ROOT + 'data/checklists.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; })
-        .then(function (all) { return all[FOLDER] || null; }, function () { return null; });
+        .then(function (all) { return all[FOLDER] || null; }, function () { return null; })
+        .then(function (g) { guideReady = true; return g; });
     }
     return guideSteps;
   }
@@ -275,13 +277,43 @@
       return Array.prototype.map.call(document.querySelectorAll('#checklistItems label'), function (l) { return l.textContent; }).filter(Boolean);
     }
     var has = await packetHas();
-    var steps = g.steps.filter(function (st) {
-      if (st.if && st.if.ticked && !st.if.ticked.some(function (n) { return !!answerOf(n); })) return false;
-      if (st.if && !answersHold(st.if)) return false;
-      if (!st.if || !st.if.anyForms) return true;
-      return st.if.anyForms.some(function (c) { return has[c] || String(c).split('/').some(function (x) { return has[x]; }); });
-    }).map(function (st) { return stepText(st.text); }).filter(Boolean);
+    var steps = g.steps.filter(function (st) { return stepHolds(st.if, has); }).map(function (st) { return stepText(st.text); }).filter(Boolean);
     return withDatedStep(steps);
+  }
+  // Whether a checklist step's "if" (or a finish line's, below) holds for this person: "ticked", "answer",
+  // "answerNot", "answerAny" and "anyForms" (has: packetHas()).
+  function stepHolds(cond, has) {
+    if (!cond) return true;
+    if (cond.ticked && !cond.ticked.some(function (n) { return !!answerOf(n); })) return false;
+    if (!answersHold(cond)) return false;
+    if (!cond.anyForms) return true;
+    return cond.anyForms.some(function (c) { return has[c] || String(c).split('/').some(function (x) { return has[x]; }); });
+  }
+
+  /* ---- The line under "Your forms are ready", by the answers --------------------------------------------- */
+  // scripts/sync-layout.js writes the interview's own line into the page (data/checklists.json "finish"). A guide may
+  // give another for some answers ("destinationWhen", December 15, 2026: MC-031's witness was told "print, sign and
+  // file them with the court" while her checklist said "You don't file it yourself"). The first whose "if" holds is
+  // shown, read as a checklist step's "if" is; with none, the page's own line. Drawn each time the finish screen opens,
+  // so Back, a changed answer and Finish again redraw it. tools/tests/content-lint.test.js holds each saved scenario's
+  // line to that person's own checklist.
+  var finishSpan = null;
+  for (var fc = 0; fc < thanks.children.length && !finishSpan; fc++) { if (thanks.children[fc].tagName === 'SPAN') finishSpan = thanks.children[fc]; }
+  var finishOwn = finishSpan ? { line: finishSpan.textContent, kind: finishSpan.getAttribute('data-fs-finish') || '' } : null;
+  async function drawFinishLine() {
+    if (!finishSpan || !finishOwn) return;
+    var g = await guide();
+    var when = (g && g.finish && Array.isArray(g.finish.when)) ? g.finish.when : [];
+    var pick = null;
+    if (when.length) {
+      var needsForms = when.some(function (v) { return v && v.if && v.if.anyForms; });
+      var has = needsForms ? await packetHas() : {};
+      for (var i = 0; i < when.length && !pick; i++) { if (when[i] && when[i].line && when[i].if && stepHolds(when[i].if, has)) pick = when[i]; }
+    }
+    var line = pick ? pick.line : finishOwn.line;
+    var kind = pick ? (pick.kind || '') : finishOwn.kind;
+    if (finishSpan.textContent !== line) finishSpan.textContent = line;
+    if (finishSpan.getAttribute('data-fs-finish') !== kind) finishSpan.setAttribute('data-fs-finish', kind);
   }
   // Papers dated today (owner's decision, December 14, 2026): a signature date the page fills is today's date, since
   // most people sign when they finish; a paper signed later (before a notary or a judge, or by someone else) prints it
@@ -340,7 +372,17 @@
     var box = document.getElementById('checklistDisplay');
     var items = document.getElementById('checklistItems');
     if (!box || !items) return;
-    var g = await guide();
+    // The line under "Your forms are ready" may follow the answers (drawFinishLine): held back, unseen, until the guide
+    // has come, so nobody reads the interview's own line and sees it change (MC-031's witness saw "file them with the
+    // court" for about a second at a tablet width, December 15, 2026). Shown anyway after 4 s.
+    var hold = !!finishSpan && !guideReady;
+    var shown = function () { if (hold && finishSpan) finishSpan.style.visibility = ''; hold = false; };
+    if (hold) { finishSpan.style.visibility = 'hidden'; setTimeout(shown, 4000); }
+    var g;
+    try {
+      g = await guide();
+      if (g) { try { await drawFinishLine(); } catch (e) { /* the page's own line stays */ } }
+    } finally { shown(); }
     if (!g) return;   // the interview's own stays
     var steps = await checklistSteps();
     items.innerHTML = '';
@@ -864,6 +906,8 @@
   }
   new MutationObserver(check).observe(thanks, { attributes: true, attributeFilter: ['style', 'class'] });
   check();
+  // The guide fetched while the person answers, so the finish screen's line is ready when it opens (drawChecklist).
+  setTimeout(function () { guide(); }, 2000);
   // checklist: "Your Filing Checklist.pdf" as the download makes it, for tools/tests/content-audit.js.
   window.FormStarDocuments = { save: run, makeForms: makeForms, download: downloadForms, checklist: checklistPdf, answerOf: answerOf, namedFor: namedFor /* tests */ };
 })();

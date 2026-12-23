@@ -169,7 +169,7 @@
               {
                 "prevQuestion": "2",
                 "prevAnswer": "That date has passed",
-                "message": "Once the end date written on your Judgment (form FL-825) has passed, you can no longer stop the divorce with this notice (Summary Dissolution Information booklet, form FL-810). You may have other legal options, so talk to a lawyer about them. If the date has not passed yet, go back and change your answer."
+                "message": "Once the date in item 1a of your Judgment (form FL-825) has passed, your marriage or domestic partnership has ended, and this notice can no longer stop it (Family Code section 2402; Summary Dissolution Information booklet, form FL-810). You may have other legal options, so talk to a lawyer or your court's self-help center about them. If that date hasn't come yet, change your answer."
               }
             ]
           },
@@ -2499,6 +2499,18 @@
           "fl830_case_number"
         ]
       }
+    },
+    {
+      "nameId": "fl830_too_late_by_filing_date",
+      "_why": "Scenario rollout (December 16, 2026): a summary dissolution becomes final six months after the joint petition is filed, the date in item 1a of the Judgment (FL-825; Family Code section 2403; FL-810 page 17: 'it will be six months from the date you file your joint petition'), and a notice of revocation filed after that date stops nothing (Family Code section 2402; FL-810 section X; FL-830's clerk's certificate is only for a notice filed before that date). A person who says the date hasn't come yet but gives a filing date six months or more back is held on the filing date's page with why and what to do. A person who hasn't received the judgment yet is not held: the checklist tells them to ask the clerk first.",
+      "formula": {
+        "expr": "fl830_effective_date_passed_no && (digits(current_date, 5, 4) - digits(fl830_petition_filed_on, 1, 4)) * 12 + digits(current_date, 1, 2) - digits(fl830_petition_filed_on, 5, 2) - (digits(current_date, 3, 2) < digits(fl830_petition_filed_on, 7, 2)) >= 6",
+        "when": "fl830_petition_filed_on"
+      },
+      "fillDate": {
+        "months": -2
+      },
+      "holdNext": "Your joint petition was filed six months ago or more. A summary dissolution becomes final six months after the joint petition is filed, on the date in item 1a of the Judgment (form FL-825; Family Code section 2403). So that date has passed, and this notice can no longer stop it (Family Code section 2402; Summary Dissolution Information booklet, form FL-810). Check the filing date you typed. If it is right, talk to a lawyer or your court's self-help center about other options."
     }
   ],
   "formActivations": [],
@@ -2539,7 +2551,6 @@
             "fl830_court_mailing": "fl830_court_mailing Maria Elena Rodriguez-Vasquez 1[end]",
             "fl830_court_branch": "fl830_court_branch Maria Elena Rodriguez-Vasquez 18[end]",
             "fl830_case_number": "fl830_case_number Maria Elena Rod[end]",
-            "fl830_petition_filed_on": "2024-06-15",
             "fl830_filer": "Petitioner 2",
             "fl830_filer_dropdown": "Petitioner 2",
             "fl830_p1_name": "fl830_p1_name Maria Elena Rodriguez-Vasquez 184[end]",
@@ -2631,7 +2642,6 @@
             "fl830_court_has_mailing_dropdown": "No",
             "fl830_court_branch": "fl830_court_branch",
             "fl830_case_number": "fl830_case_number",
-            "fl830_petition_filed_on": "2024-06-15",
             "fl830_filer": "Petitioner 2",
             "fl830_filer_dropdown": "Petitioner 2",
             "fl830_p1_name": "fl830_p1_name",
@@ -2701,7 +2711,7 @@
           "markers": true,
           "logic": "7756:1hh1jg9"
         },
-        "bakedAt": "2026-12-10T16:14:19.177Z"
+        "bakedAt": "2026-12-21T21:59:03.555Z"
       },
       "section": {
         "maximum": {
@@ -2725,7 +2735,6 @@
             "fl830_court_mailing": "fl830_court_mailing Maria Elena Rodriguez-Vasquez 1[end]",
             "fl830_court_branch": "fl830_court_branch Maria Elena Rodriguez-Vasquez 18[end]",
             "fl830_case_number": "fl830_case_number Maria Elena Rod[end]",
-            "fl830_petition_filed_on": "2024-06-15",
             "fl830_filer": "Petitioner 2",
             "fl830_filer_dropdown": "Petitioner 2",
             "fl830_p1_name": "fl830_p1_name Maria Elena Rodriguez-Vasquez 184[end]",
@@ -2817,7 +2826,6 @@
             "fl830_court_has_mailing_dropdown": "No",
             "fl830_court_branch": "fl830_court_branch",
             "fl830_case_number": "fl830_case_number",
-            "fl830_petition_filed_on": "2024-06-15",
             "fl830_filer": "Petitioner 2",
             "fl830_filer_dropdown": "Petitioner 2",
             "fl830_p1_name": "fl830_p1_name",
@@ -2887,9 +2895,9 @@
           "markers": true,
           "logic": "7752:2cb2ml"
         },
-        "bakedAt": "2026-12-10T16:14:33.298Z"
+        "bakedAt": "2026-12-21T21:59:17.721Z"
       }
     },
-    "bakedAt": "2026-12-10T16:14:33.298Z"
+    "bakedAt": "2026-12-21T21:59:17.722Z"
   }
 }

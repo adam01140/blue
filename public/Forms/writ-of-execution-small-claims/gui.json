@@ -874,6 +874,122 @@
           "placeholder": ""
         },
         {
+          "questionId": 142,
+          "text": "Has the judgment debtor filed for bankruptcy?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "3",
+                "prevAnswer": "Any Text"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "No",
+                "type": "checkbox",
+                "nodeId": "writ_bankruptcy_no",
+                "textboxText": ""
+              },
+              {
+                "trigger": "I don't know",
+                "type": "checkbox",
+                "nodeId": "writ_bankruptcy_unknown",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Yes",
+                "type": "checkbox",
+                "nodeId": "writ_bankruptcy_yes",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "142",
+                "prevAnswer": "Yes",
+                "message": "A person or business that files for bankruptcy is protected by the automatic stay (11 U.S.C. section 362). While it lasts, no one may take steps to collect from them, and a writ to take their wages, bank account or property is one of those steps. A discharge at the end of the case can wipe out the debt for good. Ask the bankruptcy court that has the case, or a lawyer, whether you may go on. If only one of several debtors filed, ask whether you can go on against the others."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Bankruptcy is a case in federal court that can stop collection and wipe out debts. Answer Yes if any judgment debtor's bankruptcy case is still open, or ended with the debts wiped out (a discharge)."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "No",
+            "I don't know",
+            "Yes"
+          ],
+          "labels": [],
+          "nameId": "writ_bankruptcy",
+          "placeholder": ""
+        },
+        {
           "questionId": 4,
           "text": "Who is the plaintiff?",
           "type": "text",
@@ -881,8 +997,12 @@
             "enabled": true,
             "conditions": [
               {
-                "prevQuestion": "3",
-                "prevAnswer": "Any Text"
+                "prevQuestion": "142",
+                "prevAnswer": "No"
+              },
+              {
+                "prevQuestion": "142",
+                "prevAnswer": "I don't know"
               }
             ]
           },
@@ -2013,8 +2133,8 @@
             "text": ""
           },
           "subtitle": {
-            "enabled": false,
-            "text": ""
+            "enabled": true,
+            "text": "Leave the phone number blank if you have no phone, for example while you're in jail or prison."
           },
           "infoBox": {
             "enabled": false,
@@ -2065,7 +2185,8 @@
               "label": "Phone",
               "nodeId": "writ_filer_phone",
               "order": 1,
-              "prefill": ""
+              "prefill": "",
+              "required": "optional"
             },
             {
               "type": "email",
@@ -2754,9 +2875,9 @@
           "placeholder": ""
         },
         {
-          "questionId": 19,
-          "text": "On what date was the judgment entered?",
-          "type": "date",
+          "questionId": 143,
+          "text": "Did the court approve a plan for the debtor to pay the judgment in installments?",
+          "type": "dropdown",
           "logic": {
             "enabled": true,
             "conditions": [
@@ -2771,6 +2892,339 @@
               {
                 "prevQuestion": "141",
                 "prevAnswer": "The other side appealed or asked to cancel the judgment"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "No",
+                "type": "checkbox",
+                "nodeId": "writ_installments_no",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Yes, and a payment was missed or late",
+                "type": "checkbox",
+                "nodeId": "writ_installments_missed",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Yes, and every payment so far was made in full and on time",
+                "type": "checkbox",
+                "nodeId": "writ_installments_ontime",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "143",
+                "prevAnswer": "Yes, and every payment so far was made in full and on time",
+                "message": "The court approved a plan for the debtor to pay in installments. As long as each payment is made in full and on time, you can't take other steps to collect, like a writ (Code of Civil Procedure section 116.620; form SC-220). If a payment is missed or late, you can ask the court to cancel the plan, and then the whole unpaid balance can be collected (form SC-222, item 3e). Come back if that happens."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "The debtor can ask to pay over time (form SC-220). If the court approved it, its order (form SC-222) shows the payments and their due dates."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "No",
+            "Yes, and a payment was missed or late",
+            "Yes, and every payment so far was made in full and on time"
+          ],
+          "labels": [],
+          "nameId": "writ_installments",
+          "placeholder": ""
+        },
+        {
+          "questionId": 144,
+          "text": "Has the judgment been paid in full?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "143",
+                "prevAnswer": "No"
+              },
+              {
+                "prevQuestion": "143",
+                "prevAnswer": "Yes, and a payment was missed or late"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "No, some or all of it is still owed",
+                "type": "checkbox",
+                "nodeId": "writ_paid_no",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Yes, it has been paid in full",
+                "type": "checkbox",
+                "nodeId": "writ_paid_full",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "144",
+                "prevAnswer": "Yes, it has been paid in full",
+                "message": "A writ collects only what is still owed on the judgment (form EJ-130, item 18). When a small claims judgment has been paid in full, the law says to file an acknowledgment that it's paid right away (Code of Civil Procedure section 116.850). FormStar's \"Acknowledgment of Satisfaction of Judgment (Small Claims)\" interview makes it."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Count every payment the debtor made, and anything the sheriff already collected for you."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "No, some or all of it is still owed",
+            "Yes, it has been paid in full"
+          ],
+          "labels": [],
+          "nameId": "writ_paid",
+          "placeholder": ""
+        },
+        {
+          "questionId": 145,
+          "text": "On what date was the Notice of Entry of Judgment mailed or handed out?",
+          "type": "date",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "144",
+                "prevAnswer": "No, some or all of it is still owed"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "The notice is form SC-130. Use the date the clerk mailed it (on the clerk's certificate of mailing), or the day it was handed to you at the court."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "writ_notice_date",
+          "placeholder": "",
+          "askedOnlyWhen": {
+            "filled": "writ_ready_yes",
+            "why": "Asked only of a filer who says 30 days have passed with no appeal or request to cancel: the page checks that date (CCP 116.750(b), 116.810(a); SC-130 item 12). The other answers of writ_ready stop already."
+          }
+        },
+        {
+          "questionId": 19,
+          "text": "On what date was the judgment entered?",
+          "type": "date",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "145",
+                "prevAnswer": "Any Text"
+              },
+              {
+                "prevQuestion": "144",
+                "prevAnswer": "No, some or all of it is still owed"
               }
             ]
           },
@@ -3734,7 +4188,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "Item 16: interest that has built up on the judgment, after applying any payments. Interest cannot be charged on fees included in the judgment under Government Code section 6103.5. Enter 0 if none. Information Sheet for Calculating Interest and Amount Owed on a Judgment (form MC-013-INFO) explains how."
+            "text": "Item 16: interest that has built up on the judgment since it was entered, after applying any payments. Enter 0 if none. The yearly rate is usually 10%. It is 5% for a judgment against a person (not a business), entered or renewed after January 1, 2023, on a personal debt under $50,000 or a medical debt under $200,000, unless it is for harm done to you, fraud or unpaid wages; and 7% when the debtor is a state or local government (Code of Civil Procedure section 685.010). Interest cannot be charged on fees included in the judgment under Government Code section 6103.5. Form MC-013-INFO shows how to work it out."
           },
           "infoBox": {
             "enabled": false,
@@ -3926,7 +4380,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "Item 19a: the daily interest the levying officer adds from the date of the writ. Enter 0 if none. Information Sheet for Calculating Interest and Amount Owed on a Judgment (form MC-013-INFO) explains how."
+            "text": "Item 19a: the interest the levying officer adds for each day after the writ is issued. Work it out as the principal remaining due (item 15) times the yearly rate, divided by 365. The yearly rate is usually 10%. It is 5% for a judgment against a person (not a business), entered or renewed after January 1, 2023, on a personal debt under $50,000 or a medical debt under $200,000, unless it is for harm done to you, fraud or unpaid wages; and 7% when the debtor is a state or local government (Code of Civil Procedure section 685.010). Enter 0 if none."
           },
           "infoBox": {
             "enabled": false,
@@ -13185,7 +13639,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 12,
-  "questionCounter": 142,
+  "questionCounter": 146,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Writ of Execution (Small Claims)",
@@ -13991,6 +14445,73 @@
           "writ_applicant_assignee"
         ]
       }
+    },
+    {
+      "nameId": "writ_notice_ymd",
+      "_why": "Scenario rollout #101, December 15, 2026: a small claims judgment can't be enforced until the time to appeal or to ask to vacate ends, 30 days after the clerk mailed or handed out the Notice of Entry of Judgment (CCP 116.750(b), 116.730, 116.810(a); SC-130 item 12, 'Enforcement of the judgment is automatically postponed for 30 days'). The notice date as one number, YYYYMMDD.",
+      "formula": {
+        "expr": "digits(writ_notice_date)",
+        "when": "writ_notice_date"
+      }
+    },
+    {
+      "nameId": "writ_notice_yy",
+      "_why": "Scenario rollout #101, December 15, 2026: a small claims judgment can't be enforced until the time to appeal or to ask to vacate ends, 30 days after the clerk mailed or handed out the Notice of Entry of Judgment (CCP 116.750(b), 116.730, 116.810(a); SC-130 item 12, 'Enforcement of the judgment is automatically postponed for 30 days'). Its year, counted from March (the days-from-civil count).",
+      "formula": {
+        "expr": "floor(writ_notice_ymd / 10000) - if((floor(writ_notice_ymd / 100) - 100 * floor(writ_notice_ymd / 10000)) <= 2, 1, 0)",
+        "when": "writ_notice_date",
+        "decimals": 0,
+        "plain": true
+      }
+    },
+    {
+      "nameId": "writ_notice_day",
+      "_why": "Scenario rollout #101, December 15, 2026: a small claims judgment can't be enforced until the time to appeal or to ask to vacate ends, 30 days after the clerk mailed or handed out the Notice of Entry of Judgment (CCP 116.750(b), 116.730, 116.810(a); SC-130 item 12, 'Enforcement of the judgment is automatically postponed for 30 days'). The notice date as a count of days.",
+      "formula": {
+        "expr": "365 * writ_notice_yy + floor(writ_notice_yy / 4) - floor(writ_notice_yy / 100) + floor(writ_notice_yy / 400) + floor((153 * ((floor(writ_notice_ymd / 100) - 100 * floor(writ_notice_ymd / 10000)) + if((floor(writ_notice_ymd / 100) - 100 * floor(writ_notice_ymd / 10000)) <= 2, 9, -3)) + 2) / 5) + writ_notice_ymd - 100 * floor(writ_notice_ymd / 100)",
+        "when": "writ_notice_date",
+        "decimals": 0,
+        "plain": true
+      }
+    },
+    {
+      "nameId": "writ_today_ymd",
+      "_why": "Scenario rollout #101, December 15, 2026: a small claims judgment can't be enforced until the time to appeal or to ask to vacate ends, 30 days after the clerk mailed or handed out the Notice of Entry of Judgment (CCP 116.750(b), 116.730, 116.810(a); SC-130 item 12, 'Enforcement of the judgment is automatically postponed for 30 days'). Today as one number, YYYYMMDD (current_date is MM-DD-YYYY).",
+      "formula": {
+        "expr": "digits(current_date, 5, 4) * 10000 + digits(current_date, 1, 2) * 100 + digits(current_date, 3, 2)",
+        "decimals": 0,
+        "plain": true
+      }
+    },
+    {
+      "nameId": "writ_today_yy",
+      "_why": "Scenario rollout #101, December 15, 2026: a small claims judgment can't be enforced until the time to appeal or to ask to vacate ends, 30 days after the clerk mailed or handed out the Notice of Entry of Judgment (CCP 116.750(b), 116.730, 116.810(a); SC-130 item 12, 'Enforcement of the judgment is automatically postponed for 30 days'). Its year, counted from March.",
+      "formula": {
+        "expr": "floor(writ_today_ymd / 10000) - if((floor(writ_today_ymd / 100) - 100 * floor(writ_today_ymd / 10000)) <= 2, 1, 0)",
+        "decimals": 0,
+        "plain": true
+      }
+    },
+    {
+      "nameId": "writ_today_day",
+      "_why": "Scenario rollout #101, December 15, 2026: a small claims judgment can't be enforced until the time to appeal or to ask to vacate ends, 30 days after the clerk mailed or handed out the Notice of Entry of Judgment (CCP 116.750(b), 116.730, 116.810(a); SC-130 item 12, 'Enforcement of the judgment is automatically postponed for 30 days'). Today as a count of days.",
+      "formula": {
+        "expr": "365 * writ_today_yy + floor(writ_today_yy / 4) - floor(writ_today_yy / 100) + floor(writ_today_yy / 400) + floor((153 * ((floor(writ_today_ymd / 100) - 100 * floor(writ_today_ymd / 10000)) + if((floor(writ_today_ymd / 100) - 100 * floor(writ_today_ymd / 10000)) <= 2, 9, -3)) + 2) / 5) + writ_today_ymd - 100 * floor(writ_today_ymd / 100)",
+        "decimals": 0,
+        "plain": true
+      }
+    },
+    {
+      "nameId": "writ_notice_too_soon",
+      "_why": "Scenario rollout #101, December 15, 2026: a small claims judgment can't be enforced until the time to appeal or to ask to vacate ends, 30 days after the clerk mailed or handed out the Notice of Entry of Judgment (CCP 116.750(b), 116.730, 116.810(a); SC-130 item 12, 'Enforcement of the judgment is automatically postponed for 30 days'). Held while 30 days or fewer have passed since the notice (or it is dated in the future), on the date's page, with why and what to do.",
+      "formula": {
+        "expr": "writ_today_day - writ_notice_day <= 30",
+        "when": "writ_notice_date"
+      },
+      "holdWhere": [
+        "writ_notice_date"
+      ],
+      "holdNext": "The other side's time to appeal or to ask the court to cancel the judgment hasn't run out yet. They have 30 days after the Notice of Entry of Judgment was mailed or handed out, and until then the judgment can't be collected (Code of Civil Procedure sections 116.750 and 116.810; form SC-130, item 12). If their last day is a weekend or court holiday, they have until the next court day. Come back after that. If the date is wrong, fix it to go on."
     },
     {
       "nameId": "writ_filer_cityline_cs",
@@ -14937,6 +15458,18 @@
         ],
         "separator": " "
       }
+    },
+    {
+      "nameId": "mc012_writ_costs_check",
+      "_why": "Scenario rollout #101, December 15, 2026: EJ-130 item 12 (costs after judgment) is typed, and MC-012 lists the same costs. A writ applied for with this memorandum may include the costs the court already allowed (item 1b) plus no more than $100 in all of the costs not yet allowed (item 1a(9)) (CCP 685.070(e); MC-012's notice to the judgment debtor). Held on the memorandum's page when item 12 is more than that.",
+      "formula": {
+        "expr": "writ_amount_costs > mc012_prior_costs + if(mc012_new_costs > 100, 100, mc012_new_costs) + 0.004",
+        "when": "mc012_prior_costs"
+      },
+      "holdWhere": [
+        "mc012_prior_costs"
+      ],
+      "holdNext": "Your writ's costs after judgment (item 12) are more than this memorandum lets you put on the writ. A writ filed with this memorandum can include the costs the court already allowed, plus no more than $100 of the costs you list here, which the court hasn't allowed yet (Code of Civil Procedure section 685.070(e)). Change the writ's costs after judgment, or the costs here, so they agree. Costs over that $100 can go on a later writ, once the debtor's time to object to this memorandum has passed."
     },
     {
       "nameId": "ser_always",
@@ -16245,6 +16778,8 @@
             "court_mailing_address": "court_mailing_address Maria Elena Rodriguez-Vasque[end]",
             "court_branch": "court_branch Maria Elena Rodriguez-Vasquez 1847 No[end]",
             "case_number": "case_number Maria Elena Ro[end]",
+            "writ_bankruptcy": "I don't know",
+            "writ_bankruptcy_dropdown": "I don't know",
             "writ_plaintiff": "writ_plaintiff Maria Elena Rodriguez-Vasquez 184[end]",
             "writ_defendant": "writ_defendant Maria Elena Rodriguez-Vasquez 184[end]",
             "writ_filer_name": "writ_filer_name Maria Elena Rodriguez-Vasquez 1847[end]",
@@ -16304,6 +16839,11 @@
             "writ_joint_date": "2024-06-15",
             "writ_ready": "Yes, and there's no appeal or request to cancel",
             "writ_ready_dropdown": "Yes, and there's no appeal or request to cancel",
+            "writ_installments": "Yes, and a payment was missed or late",
+            "writ_installments_dropdown": "Yes, and a payment was missed or late",
+            "writ_paid": "No, some or all of it is still owed",
+            "writ_paid_dropdown": "No, some or all of it is still owed",
+            "writ_notice_date": "2024-06-15",
             "writ_judgment_date": "2024-06-15",
             "writ_renewed": "Yes",
             "writ_renewed_dropdown": "Yes",
@@ -16530,6 +17070,9 @@
             "writ_sale_requester_2_line": "writ_sale_requester_2_name, writ_sale_requester_2_address",
             "writ_sale_requester_2_box": "writ_sale_requester_2_name, writ_sale_requester_2_address",
             "writ_hdr_applicant_assignee": true,
+            "writ_notice_ymd": "20240615",
+            "writ_notice_yy": "2024",
+            "writ_notice_day": "739358",
             "garnish_employer_box": "garnish_employer_name, garnish_employer_address",
             "garnish_employee_box": "garnish_employee_name Mariax[end], garnish_employee_address",
             "garnish_prior_yes": true,
@@ -16673,6 +17216,9 @@
             "ser_oi_yes": true,
             "ser_ws_server": true,
             "writ_ready_yes": true,
+            "writ_bankruptcy_unknown": true,
+            "writ_installments_missed": true,
+            "writ_paid_no": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -16686,6 +17232,7 @@
             "question-container-1",
             "question-container-2",
             "question-container-3",
+            "question-container-142",
             "question-container-4",
             "question-container-5",
             "question-container-6",
@@ -16702,6 +17249,9 @@
             "question-container-17",
             "question-container-18",
             "question-container-141",
+            "question-container-143",
+            "question-container-144",
+            "question-container-145",
             "question-container-19",
             "question-container-20",
             "question-container-21",
@@ -16789,7 +17339,7 @@
             "question-container-140"
           ],
           "markers": true,
-          "logic": "27799:1g9myph"
+          "logic": "28776:15vy9ph"
         },
         "minimum": {
           "values": {
@@ -16806,6 +17356,8 @@
             "court_mailing_address": "court_mailing_address",
             "court_branch": "court_branch",
             "case_number": "case_number",
+            "writ_bankruptcy": "No",
+            "writ_bankruptcy_dropdown": "No",
             "writ_plaintiff": "writ_plaintiff",
             "writ_defendant": "writ_defendant",
             "writ_filer_name": "writ_filer_name",
@@ -16832,6 +17384,11 @@
             "writ_joint_dropdown": "No",
             "writ_ready": "Yes, and there's no appeal or request to cancel",
             "writ_ready_dropdown": "Yes, and there's no appeal or request to cancel",
+            "writ_installments": "No",
+            "writ_installments_dropdown": "No",
+            "writ_paid": "No, some or all of it is still owed",
+            "writ_paid_dropdown": "No, some or all of it is still owed",
+            "writ_notice_date": "2024-06-15",
             "writ_judgment_date": "2024-06-15",
             "writ_renewed": "No",
             "writ_renewed_dropdown": "No",
@@ -16882,6 +17439,9 @@
             "writ_amount_principal_due": "100",
             "writ_amount_total_due": "300",
             "writ_hdr_applicant_assignee": true,
+            "writ_notice_ymd": "20240615",
+            "writ_notice_yy": "2024",
+            "writ_notice_day": "739358",
             "mc012_needed": "1",
             "mcpos_always": true,
             "mcpos_documents": "Memorandum of Costs After Judgment, Acknowledgment of Credit, and Declaration of Accrued Interest (form MC-012)",
@@ -16923,6 +17483,9 @@
             "mc012_rate_none": true,
             "mc012_serve_how_hand": true,
             "writ_ready_yes": true,
+            "writ_bankruptcy_no": true,
+            "writ_installments_no": true,
+            "writ_paid_no": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -16936,6 +17499,7 @@
             "question-container-1",
             "question-container-2",
             "question-container-3",
+            "question-container-142",
             "question-container-4",
             "question-container-5",
             "question-container-6",
@@ -16947,6 +17511,9 @@
             "question-container-15",
             "question-container-16",
             "question-container-141",
+            "question-container-143",
+            "question-container-144",
+            "question-container-145",
             "question-container-19",
             "question-container-20",
             "question-container-23",
@@ -16974,9 +17541,9 @@
             "question-container-111"
           ],
           "markers": true,
-          "logic": "27799:1g9myph"
+          "logic": "28776:15vy9ph"
         },
-        "bakedAt": "2026-12-10T01:15:32.479Z"
+        "bakedAt": "2026-12-22T23:52:37.267Z"
       },
       "section": {
         "maximum": {
@@ -16994,6 +17561,8 @@
             "court_mailing_address": "court_mailing_address Maria Elena Rodriguez-Vasque[end]",
             "court_branch": "court_branch Maria Elena Rodriguez-Vasquez 1847 No[end]",
             "case_number": "case_number Maria Elena Ro[end]",
+            "writ_bankruptcy": "I don't know",
+            "writ_bankruptcy_dropdown": "I don't know",
             "writ_plaintiff": "writ_plaintiff Maria Elena Rodriguez-Vasquez 184[end]",
             "writ_defendant": "writ_defendant Maria Elena Rodriguez-Vasquez 184[end]",
             "writ_filer_name": "writ_filer_name Maria Elena Rodriguez-Vasquez 1847[end]",
@@ -17053,6 +17622,11 @@
             "writ_joint_date": "2024-06-15",
             "writ_ready": "Yes, and there's no appeal or request to cancel",
             "writ_ready_dropdown": "Yes, and there's no appeal or request to cancel",
+            "writ_installments": "Yes, and a payment was missed or late",
+            "writ_installments_dropdown": "Yes, and a payment was missed or late",
+            "writ_paid": "No, some or all of it is still owed",
+            "writ_paid_dropdown": "No, some or all of it is still owed",
+            "writ_notice_date": "2024-06-15",
             "writ_judgment_date": "2024-06-15",
             "writ_renewed": "Yes",
             "writ_renewed_dropdown": "Yes",
@@ -17279,6 +17853,9 @@
             "writ_sale_requester_2_line": "writ_sale_requester_2_name, writ_sale_requester_2_address",
             "writ_sale_requester_2_box": "writ_sale_requester_2_name, writ_sale_requester_2_address",
             "writ_hdr_applicant_assignee": true,
+            "writ_notice_ymd": "20240615",
+            "writ_notice_yy": "2024",
+            "writ_notice_day": "739358",
             "garnish_employer_box": "garnish_employer_name, garnish_employer_address",
             "garnish_employee_box": "garnish_employee_name Mariax[end], garnish_employee_address",
             "garnish_prior_yes": true,
@@ -17422,6 +17999,9 @@
             "ser_oi_yes": true,
             "ser_ws_server": true,
             "writ_ready_yes": true,
+            "writ_bankruptcy_unknown": true,
+            "writ_installments_missed": true,
+            "writ_paid_no": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -17435,6 +18015,7 @@
             "question-container-1",
             "question-container-2",
             "question-container-3",
+            "question-container-142",
             "question-container-4",
             "question-container-5",
             "question-container-6",
@@ -17451,6 +18032,9 @@
             "question-container-17",
             "question-container-18",
             "question-container-141",
+            "question-container-143",
+            "question-container-144",
+            "question-container-145",
             "question-container-19",
             "question-container-20",
             "question-container-21",
@@ -17538,7 +18122,7 @@
             "question-container-140"
           ],
           "markers": true,
-          "logic": "27781:1u5ha8f"
+          "logic": "28767:1ayjm9u"
         },
         "minimum": {
           "values": {
@@ -17555,6 +18139,8 @@
             "court_mailing_address": "court_mailing_address",
             "court_branch": "court_branch",
             "case_number": "case_number",
+            "writ_bankruptcy": "No",
+            "writ_bankruptcy_dropdown": "No",
             "writ_plaintiff": "writ_plaintiff",
             "writ_defendant": "writ_defendant",
             "writ_filer_name": "writ_filer_name",
@@ -17581,6 +18167,11 @@
             "writ_joint_dropdown": "No",
             "writ_ready": "Yes, and there's no appeal or request to cancel",
             "writ_ready_dropdown": "Yes, and there's no appeal or request to cancel",
+            "writ_installments": "No",
+            "writ_installments_dropdown": "No",
+            "writ_paid": "No, some or all of it is still owed",
+            "writ_paid_dropdown": "No, some or all of it is still owed",
+            "writ_notice_date": "2024-06-15",
             "writ_judgment_date": "2024-06-15",
             "writ_renewed": "No",
             "writ_renewed_dropdown": "No",
@@ -17631,6 +18222,9 @@
             "writ_amount_principal_due": "100",
             "writ_amount_total_due": "300",
             "writ_hdr_applicant_assignee": true,
+            "writ_notice_ymd": "20240615",
+            "writ_notice_yy": "2024",
+            "writ_notice_day": "739358",
             "mc012_needed": "1",
             "mcpos_always": true,
             "mcpos_documents": "Memorandum of Costs After Judgment, Acknowledgment of Credit, and Declaration of Accrued Interest (form MC-012)",
@@ -17672,6 +18266,9 @@
             "mc012_rate_none": true,
             "mc012_serve_how_hand": true,
             "writ_ready_yes": true,
+            "writ_bankruptcy_no": true,
+            "writ_installments_no": true,
+            "writ_paid_no": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -17685,6 +18282,7 @@
             "question-container-1",
             "question-container-2",
             "question-container-3",
+            "question-container-142",
             "question-container-4",
             "question-container-5",
             "question-container-6",
@@ -17696,6 +18294,9 @@
             "question-container-15",
             "question-container-16",
             "question-container-141",
+            "question-container-143",
+            "question-container-144",
+            "question-container-145",
             "question-container-19",
             "question-container-20",
             "question-container-23",
@@ -17727,11 +18328,11 @@
             "question-container-111"
           ],
           "markers": true,
-          "logic": "27781:1u5ha8f"
+          "logic": "28767:1ayjm9u"
         },
-        "bakedAt": "2026-12-10T01:15:48.567Z"
+        "bakedAt": "2026-12-22T23:52:54.833Z"
       }
     },
-    "bakedAt": "2026-12-10T01:15:48.567Z"
+    "bakedAt": "2026-12-22T23:52:54.833Z"
   }
 }

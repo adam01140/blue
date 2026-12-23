@@ -5,12 +5,276 @@
       "sectionName": "The Case",
       "questions": [
         {
+          "questionId": 32,
+          "text": "Who is filling out this form?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "The judgment debtor, or someone signing for a business or agency that is",
+                "type": "checkbox",
+                "nodeId": "assets_who_debtor",
+                "textboxText": ""
+              },
+              {
+                "trigger": "The judgment creditor: I won the case",
+                "type": "checkbox",
+                "nodeId": "assets_who_creditor",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "32",
+                "prevAnswer": "The judgment creditor: I won the case",
+                "message": "This form is filled out by the person or business that owes the judgment, and sent to the one who won (Code of Civil Procedure section 116.830). If the debtor hasn't sent it to you within 30 days after the Notice of Entry of Judgment was mailed, you can ask the court to order them to come to court with it and answer questions about their money and property. FormStar's interview for an order to produce a statement of assets makes that request (form SC-134). If the judgment is for a consumer debt, FormStar's consumer debt interview is the one to use (form SC-136)."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "This form is for the person or business that lost the case and owes the money (the judgment debtor). It goes to the one who won (the judgment creditor)."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "The judgment debtor, or someone signing for a business or agency that is",
+            "The judgment creditor: I won the case"
+          ],
+          "labels": [],
+          "nameId": "assets_who",
+          "placeholder": ""
+        },
+        {
+          "questionId": 33,
+          "text": "Where does the judgment stand now?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "32",
+                "prevAnswer": "The judgment debtor, or someone signing for a business or agency that is"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "It isn't paid in full, and no appeal or request to cancel it was filed",
+                "type": "checkbox",
+                "nodeId": "assets_status_open",
+                "textboxText": ""
+              },
+              {
+                "trigger": "An appeal or request to cancel it was filed and lost",
+                "type": "checkbox",
+                "nodeId": "assets_status_lost",
+                "textboxText": ""
+              },
+              {
+                "trigger": "The court ordered the debtor to come to court and bring this form",
+                "type": "checkbox",
+                "nodeId": "assets_status_ordered",
+                "textboxText": ""
+              },
+              {
+                "trigger": "It has been paid in full",
+                "type": "checkbox",
+                "nodeId": "assets_status_paid",
+                "textboxText": ""
+              },
+              {
+                "trigger": "An appeal or request to cancel it was filed and hasn't been decided",
+                "type": "checkbox",
+                "nodeId": "assets_status_pending",
+                "textboxText": ""
+              },
+              {
+                "trigger": "The debtor wants to appeal or ask the court to cancel it",
+                "type": "checkbox",
+                "nodeId": "assets_status_challenge",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "33",
+                "prevAnswer": "It has been paid in full",
+                "message": "You don't fill out this form when the judgment has been paid in full, including any costs and interest added after it (Code of Civil Procedure section 116.830(b)). Once it's paid, the law makes the judgment creditor tell the court so (section 116.850(a)). Keep your proof of payment. If they don't, you can ask the clerk to record that it's paid, with your proof and a written statement (section 116.850(c) and (d)). Your court's self-help center can tell you how."
+              },
+              {
+                "prevQuestion": "33",
+                "prevAnswer": "An appeal or request to cancel it was filed and hasn't been decided",
+                "message": "While an appeal or a motion to cancel (vacate) the judgment is waiting, the judgment can't be collected, and your statement of assets isn't due yet (instructions 1b and 4 of this statement; form SC-130, item 12). If it's lost, the 30 days to pay, or to send your statement of assets, start when the clerk mails or hands out the denial, the dismissal or the judgment on appeal (Code of Civil Procedure section 116.830(b)). Come back then."
+              },
+              {
+                "prevQuestion": "33",
+                "prevAnswer": "The debtor wants to appeal or ask the court to cancel it",
+                "message": "To challenge the judgment, you don't fill out this form now. If you went to the trial, you can appeal with a Notice of Appeal (form SC-140) within 30 days after the clerk mailed or handed you the Notice of Entry of Judgment (Code of Civil Procedure section 116.750). If you didn't go to the trial, you first ask the court to cancel the judgment with a Notice of Motion to Vacate Judgment (form SC-135), within 30 days after the notice was mailed (section 116.730). FormStar's \"Notice of Appeal (Small Claims)\" and \"Motion to Vacate Judgment (Small Claims)\" interviews make them. If you decide not to, pay the judgment or come back and fill out this form."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "The judgment is the court's decision that the debtor owes money. A request to cancel it is a motion to vacate (form SC-135). An appeal is a Notice of Appeal (form SC-140)."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "It isn't paid in full, and no appeal or request to cancel it was filed",
+            "An appeal or request to cancel it was filed and lost",
+            "The court ordered the debtor to come to court and bring this form",
+            "It has been paid in full",
+            "An appeal or request to cancel it was filed and hasn't been decided",
+            "The debtor wants to appeal or ask the court to cancel it"
+          ],
+          "labels": [],
+          "nameId": "assets_status",
+          "placeholder": ""
+        },
+        {
           "questionId": 1,
           "text": "What is the name of the judgment creditor?",
           "type": "text",
           "logic": {
-            "enabled": false,
-            "conditions": []
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "33",
+                "prevAnswer": "It isn't paid in full, and no appeal or request to cancel it was filed"
+              },
+              {
+                "prevQuestion": "33",
+                "prevAnswer": "An appeal or request to cancel it was filed and lost"
+              },
+              {
+                "prevQuestion": "33",
+                "prevAnswer": "The court ordered the debtor to come to court and bring this form"
+              }
+            ]
           },
           "jump": {
             "enabled": false,
@@ -545,7 +809,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "Item 1 of the form: your occupation and sources of income, with your job title and the division or office where you work, for example: Warehouse lead, shipping department; wages. If you have no income, say so."
+            "text": "Item 1 of the form: your occupation and sources of income, with your job title and the division or office where you work, for example: Warehouse lead, shipping department; wages. If you work for yourself, say what you do, for example: self-employed house painter. If you have no income, say so."
           },
           "infoBox": {
             "enabled": false,
@@ -595,7 +859,7 @@
         },
         {
           "questionId": 8,
-          "text": "Do you work for an employer?",
+          "text": "Do you work for an employer, or for yourself?",
           "type": "dropdown",
           "logic": {
             "enabled": true,
@@ -619,15 +883,21 @@
             "enabled": true,
             "configs": [
               {
-                "trigger": "Yes",
+                "trigger": "I work for an employer",
                 "type": "checkbox",
                 "nodeId": "assets_works_for_employer_yes",
                 "textboxText": ""
               },
               {
-                "trigger": "No",
+                "trigger": "I don't work",
                 "type": "checkbox",
                 "nodeId": "assets_works_for_employer_no",
+                "textboxText": ""
+              },
+              {
+                "trigger": "I work for myself (self-employed or my own business)",
+                "type": "checkbox",
+                "nodeId": "assets_works_for_employer_self",
                 "textboxText": ""
               }
             ]
@@ -689,8 +959,9 @@
             "title": ""
           },
           "options": [
-            "Yes",
-            "No"
+            "I work for an employer",
+            "I don't work",
+            "I work for myself (self-employed or my own business)"
           ],
           "labels": [],
           "nameId": "assets_works_for_employer",
@@ -698,14 +969,18 @@
         },
         {
           "questionId": 11,
-          "text": "What is the name and address of your employer?",
+          "text": "What is the name and address of your employer or your business?",
           "type": "bigParagraph",
           "logic": {
             "enabled": true,
             "conditions": [
               {
                 "prevQuestion": "8",
-                "prevAnswer": "Yes"
+                "prevAnswer": "I work for an employer"
+              },
+              {
+                "prevQuestion": "8",
+                "prevAnswer": "I work for myself (self-employed or my own business)"
               }
             ]
           },
@@ -744,7 +1019,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "Item 2a of the form. If your employer's payroll or human resources department is at a different address, give that address too."
+            "text": "Item 2a of the form. If you work for yourself, give your business's name (or your own name) and its address. If your employer's payroll or human resources department is at a different address, give that address too."
           },
           "infoBox": {
             "enabled": false,
@@ -801,7 +1076,7 @@
             "conditions": [
               {
                 "prevQuestion": "8",
-                "prevAnswer": "No"
+                "prevAnswer": "I don't work"
               }
             ]
           },
@@ -3400,7 +3675,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 6,
-  "questionCounter": 32,
+  "questionCounter": 34,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Judgment Debtor's Statement of Assets (Small Claims)",
@@ -3717,6 +3992,10 @@
       "question": {
         "maximum": {
           "values": {
+            "assets_who": "The judgment debtor, or someone signing for a business or agency that is",
+            "assets_who_dropdown": "The judgment debtor, or someone signing for a business or agency that is",
+            "assets_status": "The court ordered the debtor to come to court and bring this form",
+            "assets_status_dropdown": "The court ordered the debtor to come to court and bring this form",
             "assets_creditor_name": "assets_creditor_name Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came[end]",
             "assets_debtor_name": "assets_debtor_name Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came t[end]",
             "case_name": "case_name",
@@ -3724,8 +4003,8 @@
             "assets_debtor_kind": "Yes, a person (an individual)",
             "assets_debtor_kind_dropdown": "Yes, a person (an individual)",
             "assets_income_sources": "assets_income_sources Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024x[cont] Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring forx[end]",
-            "assets_works_for_employer": "Yes",
-            "assets_works_for_employer_dropdown": "Yes",
+            "assets_works_for_employer": "I work for myself (self-employed or my own business)",
+            "assets_works_for_employer_dropdown": "I work for myself (self-employed or my own business)",
             "assets_employer": "assets_employer Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He c[end]",
             "assets_pay_frequency": "Another schedule",
             "assets_pay_frequency_dropdown": "Another schedule",
@@ -3901,12 +4180,14 @@
             "assets_bank_3_kind": "Individual",
             "user_county": "Los Angeles County",
             "assets_kind_individual": true,
-            "assets_works_for_employer_yes": true,
+            "assets_works_for_employer_self": true,
             "assets_paid_other": true,
             "assets_spouse_earns_yes": true,
             "assets_held_yes": true,
             "assets_transferred_yes": true,
             "assets_can_pay_monthly_yes": true,
+            "assets_who_debtor": true,
+            "assets_status_ordered": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -3917,6 +4198,8 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-32",
+            "question-container-33",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -3943,10 +4226,14 @@
             "question-container-30"
           ],
           "markers": true,
-          "logic": "5649:129cizx"
+          "logic": "6903:o0w649"
         },
         "minimum": {
           "values": {
+            "assets_who": "The judgment debtor, or someone signing for a business or agency that is",
+            "assets_who_dropdown": "The judgment debtor, or someone signing for a business or agency that is",
+            "assets_status": "It isn't paid in full, and no appeal or request to cancel it was filed",
+            "assets_status_dropdown": "It isn't paid in full, and no appeal or request to cancel it was filed",
             "assets_creditor_name": "assets_creditor_name",
             "assets_debtor_name": "assets_debtor_name",
             "case_name": "case_name",
@@ -3967,6 +4254,8 @@
             "user_county": "Los Angeles County",
             "assets_kind_organization": true,
             "assets_kind_agency": true,
+            "assets_who_debtor": true,
+            "assets_status_open": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -3977,6 +4266,8 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-32",
+            "question-container-33",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -3988,13 +4279,17 @@
             "question-container-31"
           ],
           "markers": true,
-          "logic": "5649:129cizx"
+          "logic": "6903:o0w649"
         },
-        "bakedAt": "2026-12-11T02:21:51.501Z"
+        "bakedAt": "2026-12-21T23:41:36.052Z"
       },
       "section": {
         "maximum": {
           "values": {
+            "assets_who": "The judgment debtor, or someone signing for a business or agency that is",
+            "assets_who_dropdown": "The judgment debtor, or someone signing for a business or agency that is",
+            "assets_status": "The court ordered the debtor to come to court and bring this form",
+            "assets_status_dropdown": "The court ordered the debtor to come to court and bring this form",
             "assets_creditor_name": "assets_creditor_name Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came[end]",
             "assets_debtor_name": "assets_debtor_name Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came t[end]",
             "case_name": "case_name",
@@ -4002,8 +4297,8 @@
             "assets_debtor_kind": "Yes, a person (an individual)",
             "assets_debtor_kind_dropdown": "Yes, a person (an individual)",
             "assets_income_sources": "assets_income_sources Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024x[cont] Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring forx[end]",
-            "assets_works_for_employer": "Yes",
-            "assets_works_for_employer_dropdown": "Yes",
+            "assets_works_for_employer": "I work for myself (self-employed or my own business)",
+            "assets_works_for_employer_dropdown": "I work for myself (self-employed or my own business)",
             "assets_employer": "assets_employer Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He c[end]",
             "assets_pay_frequency": "Another schedule",
             "assets_pay_frequency_dropdown": "Another schedule",
@@ -4179,12 +4474,14 @@
             "assets_bank_3_kind": "Individual",
             "user_county": "Los Angeles County",
             "assets_kind_individual": true,
-            "assets_works_for_employer_yes": true,
+            "assets_works_for_employer_self": true,
             "assets_paid_other": true,
             "assets_spouse_earns_yes": true,
             "assets_held_yes": true,
             "assets_transferred_yes": true,
             "assets_can_pay_monthly_yes": true,
+            "assets_who_debtor": true,
+            "assets_status_ordered": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -4195,6 +4492,8 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-32",
+            "question-container-33",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -4221,10 +4520,14 @@
             "question-container-30"
           ],
           "markers": true,
-          "logic": "5645:omze0x"
+          "logic": "6903:o0w649"
         },
         "minimum": {
           "values": {
+            "assets_who": "The judgment debtor, or someone signing for a business or agency that is",
+            "assets_who_dropdown": "The judgment debtor, or someone signing for a business or agency that is",
+            "assets_status": "It isn't paid in full, and no appeal or request to cancel it was filed",
+            "assets_status_dropdown": "It isn't paid in full, and no appeal or request to cancel it was filed",
             "assets_creditor_name": "assets_creditor_name",
             "assets_debtor_name": "assets_debtor_name",
             "case_name": "case_name",
@@ -4245,6 +4548,8 @@
             "user_county": "Los Angeles County",
             "assets_kind_organization": true,
             "assets_kind_agency": true,
+            "assets_who_debtor": true,
+            "assets_status_open": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -4255,6 +4560,8 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-32",
+            "question-container-33",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -4266,11 +4573,11 @@
             "question-container-31"
           ],
           "markers": true,
-          "logic": "5645:omze0x"
+          "logic": "6903:o0w649"
         },
-        "bakedAt": "2026-12-11T02:22:05.773Z"
+        "bakedAt": "2026-12-21T23:41:36.052Z"
       }
     },
-    "bakedAt": "2026-12-11T02:22:05.773Z"
+    "bakedAt": "2026-12-21T23:41:36.053Z"
   }
 }

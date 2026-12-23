@@ -48,7 +48,7 @@
           "card": "traffic-ticket-ask"
         },
         {
-          "text": "It's a parking ticket or a misdemeanor: this form isn't for those",
+          "text": "It's a parking ticket (ask the city or agency that gave it) or a misdemeanor (ask the court's clerk): this form isn't for those",
           "card": null
         },
         {
@@ -140,6 +140,19 @@
         ]
       },
       {
+        "q": "My fine went to collections and a late fee was added. Can I still ask?",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Yes. You can use this form even if your fine was sent to collections. Unpaid fines can get a late fee of up to $100, called a civil assessment."
+          },
+          {
+            "type": "p",
+            "text": "If you had a good reason for missing your court date or payment, like being in the hospital, you can also ask the court in writing to cancel the civil assessment. Do it by the date on the court's notice about it, and ask the court's clerk how. You can explain it in item 6 of this form too."
+          }
+        ]
+      },
+      {
         "q": "What if my situation changes later?",
         "blocks": [
           {
@@ -171,6 +184,10 @@
                 "means": "When an unpaid fine is sent to be collected."
               },
               {
+                "term": "Civil assessment",
+                "means": "A late fee of up to $100 the court can add when you miss a court date or a payment."
+              },
+              {
                 "term": "Under penalty of perjury",
                 "means": "You swear that what you wrote is true."
               }
@@ -200,6 +217,14 @@
       {
         "name": "Form TR-320/CR-320, Can't Afford to Pay Fine: Traffic and Other Infractions",
         "url": "https://courts.ca.gov/documents/tr320.pdf"
+      },
+      {
+        "name": "California Rules of Court, rule 4.335: Ability-to-pay determinations for infraction offenses",
+        "url": "https://courts.ca.gov/cms/rules/index.cfm?title=four&linkid=rule4_335"
+      },
+      {
+        "name": "California Rules of Court, rule 4.106: Failure to appear or failure to pay (civil assessment)",
+        "url": "https://courts.ca.gov/cms/rules/index.cfm?title=four&linkid=rule4_106"
       }
     ]
   },
@@ -209,13 +234,39 @@
         "text": "Read all 4 pages. Check the court name, the case number, and the ticket number."
       },
       {
-        "text": "If you chose a plea (guilty or no contest), read the rights you give up. You will have a conviction for this ticket reported to the DMV."
+        "text": "Your no contest plea is in item 7 on page 4. Read the rights you give up there. The court treats it the same as a guilty plea: you will have a conviction for this ticket, reported to the DMV.",
+        "if": {
+          "answer": {
+            "tr320_plea": "No contest"
+          }
+        }
       },
       {
-        "text": "Sign and date page 4. You sign under penalty of perjury."
+        "text": "Your guilty plea is in item 7 on page 4. Read the rights you give up there. You will have a conviction for this ticket, reported to the DMV.",
+        "if": {
+          "answer": {
+            "tr320_plea": "Guilty"
+          }
+        }
       },
       {
-        "text": "Attach copies, not originals, of proof of your benefits, income, or bills. Cross out Social Security numbers and other private information. The court may destroy the copies later."
+        "text": "Sign and date page 4. You sign under penalty of perjury, which means you swear that what you wrote is true."
+      },
+      {
+        "text": "Attach copies, not originals, of your proof of benefits, income, or bills (item 3a). Cross out Social Security numbers and other private information. The court may destroy the copies later.",
+        "if": {
+          "answer": {
+            "tr320_proof": "Yes, I'm attaching copies to this form"
+          }
+        }
+      },
+      {
+        "text": "Item 3b says you have no papers to show, and why. If you find some before you send the form, like an EBT card, pay stubs, or bills, change that answer and attach copies.",
+        "if": {
+          "answer": {
+            "tr320_proof": "No, I don't have any papers to show"
+          }
+        }
       },
       {
         "text": "Make a copy of everything for yourself."
@@ -230,7 +281,36 @@
         "text": "Watch your mail. A judge reviews your request and mails you a decision."
       },
       {
-        "text": "Do what the decision says: pay the new amount, follow the payment plan, or finish community service by the deadline."
+        "text": "If the judge lowers your fine, pay the new amount by the date in the decision.",
+        "if": {
+          "answer": {
+            "tr320_ask_lower_the_amount_i_owe_on_the_fine": "Yes"
+          }
+        }
+      },
+      {
+        "text": "If the judge approves a payment plan, make each payment on time, in the amount and on the day the decision says. If you later can't keep up, you can ask the court to look at what you can pay again.",
+        "if": {
+          "answer": {
+            "tr320_ask_a_payment_plan": "Yes"
+          }
+        }
+      },
+      {
+        "text": "If the judge gives you more time, pay by the new deadline in the decision.",
+        "if": {
+          "answer": {
+            "tr320_ask_more_time_to_pay": "Yes"
+          }
+        }
+      },
+      {
+        "text": "If the judge allows community service, do the hours by the deadline in the decision. It may not be available on weekends or evenings.",
+        "if": {
+          "answer": {
+            "tr320_ask_community_service_instead_of_paying_the_fine": "Yes"
+          }
+        }
       },
       {
         "text": "If your money situation changes later, you can ask again with a new form or through MyCitations."

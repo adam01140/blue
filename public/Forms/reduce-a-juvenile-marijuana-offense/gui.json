@@ -50,7 +50,7 @@
               {
                 "prevQuestion": "1",
                 "prevAnswer": "18 or older",
-                "message": "This request is only for a marijuana offense from when you were under 18 (form JV-744). For an offense from when you were 18 or older, a different request is used. FormStar makes it in its \"Reduce or dismiss a marijuana conviction (Prop 64)\" interview. If you were under 18, go back and change your answer."
+                "message": "This request (form JV-744) is only for a marijuana offense from when you were under 18 (Health and Safety Code section 11361.8(m)). For an offense from when you were 18 or older, a different request is used (form CR-400), and FormStar's \"Reduce or dismiss a marijuana conviction (Prop 64)\" interview makes it. If you were under 18, go back and change your answer."
               }
             ]
           },
@@ -109,6 +109,115 @@
           "placeholder": ""
         },
         {
+          "questionId": 32,
+          "text": "What did the juvenile court find you did?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Under 18"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "Having, growing, selling or carrying marijuana (Health and Safety Code section 11357, 11358, 11359 or 11360)",
+                "type": "checkbox",
+                "nodeId": "jv744_offense_marijuana",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Something else, like driving under the influence of marijuana",
+                "type": "checkbox",
+                "nodeId": "jv744_offense_other",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "32",
+                "prevAnswer": "Something else, like driving under the influence of marijuana",
+                "message": "This request (form JV-744) is only for the marijuana offenses Proposition 64 changed: Health and Safety Code sections 11357, 11358, 11359 and 11360, for someone who was under 18 (section 11361.8(m)). Other offenses, like driving under the influence of marijuana (Vehicle Code section 23152), can't be reduced this way. You may be able to ask the court to seal your juvenile record instead, and FormStar's \"Seal juvenile records\" interview can help. Your court's self-help center or the public defender can help too."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "This request is only for the marijuana offenses Proposition 64 changed. They're on your court papers."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "Having, growing, selling or carrying marijuana (Health and Safety Code section 11357, 11358, 11359 or 11360)",
+            "Something else, like driving under the influence of marijuana"
+          ],
+          "labels": [],
+          "nameId": "jv744_offense_kind",
+          "placeholder": ""
+        },
+        {
           "questionId": 2,
           "text": "What is your full name?",
           "type": "text",
@@ -116,12 +225,8 @@
             "enabled": true,
             "conditions": [
               {
-                "prevQuestion": "1",
-                "prevAnswer": "18 or older"
-              },
-              {
-                "prevQuestion": "1",
-                "prevAnswer": "Under 18"
+                "prevQuestion": "32",
+                "prevAnswer": "Having, growing, selling or carrying marijuana (Health and Safety Code section 11357, 11358, 11359 or 11360)"
               }
             ]
           },
@@ -3766,7 +3871,7 @@
               {
                 "prevQuestion": "28",
                 "prevAnswer": "At least one happened when I was 18 or older",
-                "message": "Every offense on this list must be one from when you were under 18 (form JV-744A). Go back and take off any offense from when you were 18 or older. For those offenses, FormStar's \"Reduce or dismiss a marijuana conviction (Prop 64)\" interview makes a different request."
+                "message": "Every offense on this list must be one from when you were under 18 (Health and Safety Code section 11361.8(m); form JV-744A). Go back and take off any offense from when you were 18 or older. For those offenses, FormStar's \"Reduce or dismiss a marijuana conviction (Prop 64)\" interview makes a different request (form CR-400)."
               }
             ]
           },
@@ -4283,7 +4388,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 8,
-  "questionCounter": 32,
+  "questionCounter": 33,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Reduce a Juvenile Marijuana Offense",
@@ -4926,6 +5031,8 @@
           "values": {
             "jv744_age": "Under 18",
             "jv744_age_dropdown": "Under 18",
+            "jv744_offense_kind": "Having, growing, selling or carrying marijuana (Health and Safety Code section 11357, 11358, 11359 or 11360)",
+            "jv744_offense_kind_dropdown": "Having, growing, selling or carrying marijuana (Health and Safety Code section 11357, 11358, 11359 or 11360)",
             "jv744_name": "jv744_name Maria Elena Rodriguez-Vasquez 1847[end]",
             "jv744_name_differs": "Yes",
             "jv744_name_differs_dropdown": "Yes",
@@ -5149,6 +5256,7 @@
             "jv744_item7_waive_judge_yes": true,
             "jv744a_under_18_all": true,
             "jv744cr106_method_personal": true,
+            "jv744_offense_marijuana": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -5160,6 +5268,7 @@
           },
           "shown": [
             "question-container-1",
+            "question-container-32",
             "question-container-2",
             "question-container-3",
             "question-container-4",
@@ -5192,12 +5301,14 @@
             "question-container-31"
           ],
           "markers": true,
-          "logic": "13477:5jx2h0"
+          "logic": "13856:108i732"
         },
         "minimum": {
           "values": {
             "jv744_age": "Under 18",
             "jv744_age_dropdown": "Under 18",
+            "jv744_offense_kind": "Having, growing, selling or carrying marijuana (Health and Safety Code section 11357, 11358, 11359 or 11360)",
+            "jv744_offense_kind_dropdown": "Having, growing, selling or carrying marijuana (Health and Safety Code section 11357, 11358, 11359 or 11360)",
             "jv744_name": "jv744_name",
             "jv744_name_differs": "No",
             "jv744_name_differs_dropdown": "No",
@@ -5263,6 +5374,7 @@
             "jv744_item5c_waive_appearance_no": true,
             "jv744_interpreter_no": true,
             "jv744_item7_waive_judge_no": true,
+            "jv744_offense_marijuana": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -5274,6 +5386,7 @@
           },
           "shown": [
             "question-container-1",
+            "question-container-32",
             "question-container-2",
             "question-container-3",
             "question-container-5",
@@ -5300,15 +5413,17 @@
             "question-container-31"
           ],
           "markers": true,
-          "logic": "13477:5jx2h0"
+          "logic": "13856:108i732"
         },
-        "bakedAt": "2026-12-15T02:18:27.548Z"
+        "bakedAt": "2026-12-22T05:19:02.643Z"
       },
       "section": {
         "maximum": {
           "values": {
             "jv744_age": "Under 18",
             "jv744_age_dropdown": "Under 18",
+            "jv744_offense_kind": "Having, growing, selling or carrying marijuana (Health and Safety Code section 11357, 11358, 11359 or 11360)",
+            "jv744_offense_kind_dropdown": "Having, growing, selling or carrying marijuana (Health and Safety Code section 11357, 11358, 11359 or 11360)",
             "jv744_name": "jv744_name Maria Elena Rodriguez-Vasquez 1847[end]",
             "jv744_name_differs": "Yes",
             "jv744_name_differs_dropdown": "Yes",
@@ -5532,6 +5647,7 @@
             "jv744_item7_waive_judge_yes": true,
             "jv744a_under_18_all": true,
             "jv744cr106_method_personal": true,
+            "jv744_offense_marijuana": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -5543,6 +5659,7 @@
           },
           "shown": [
             "question-container-1",
+            "question-container-32",
             "question-container-2",
             "question-container-3",
             "question-container-4",
@@ -5575,12 +5692,14 @@
             "question-container-31"
           ],
           "markers": true,
-          "logic": "13475:1q94ij2"
+          "logic": "13856:108i732"
         },
         "minimum": {
           "values": {
             "jv744_age": "Under 18",
             "jv744_age_dropdown": "Under 18",
+            "jv744_offense_kind": "Having, growing, selling or carrying marijuana (Health and Safety Code section 11357, 11358, 11359 or 11360)",
+            "jv744_offense_kind_dropdown": "Having, growing, selling or carrying marijuana (Health and Safety Code section 11357, 11358, 11359 or 11360)",
             "jv744_name": "jv744_name",
             "jv744_name_differs": "No",
             "jv744_name_differs_dropdown": "No",
@@ -5646,6 +5765,7 @@
             "jv744_item5c_waive_appearance_no": true,
             "jv744_interpreter_no": true,
             "jv744_item7_waive_judge_no": true,
+            "jv744_offense_marijuana": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -5657,6 +5777,7 @@
           },
           "shown": [
             "question-container-1",
+            "question-container-32",
             "question-container-2",
             "question-container-3",
             "question-container-5",
@@ -5683,11 +5804,11 @@
             "question-container-31"
           ],
           "markers": true,
-          "logic": "13475:1q94ij2"
+          "logic": "13856:108i732"
         },
-        "bakedAt": "2026-12-15T02:18:43.551Z"
+        "bakedAt": "2026-12-22T05:19:02.643Z"
       }
     },
-    "bakedAt": "2026-12-15T02:18:43.551Z"
+    "bakedAt": "2026-12-22T05:19:02.644Z"
   }
 }

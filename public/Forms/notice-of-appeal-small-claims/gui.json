@@ -302,15 +302,130 @@
           "placeholder": ""
         },
         {
-          "questionId": 4,
-          "text": "Who is signing the notice for the insurance company?",
-          "type": "text",
+          "questionId": 50,
+          "text": "Are you appealing for a business or other organization, not for yourself?",
+          "type": "dropdown",
           "logic": {
             "enabled": true,
             "conditions": [
               {
                 "prevQuestion": "3",
                 "prevAnswer": "Any Text"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "I am a plaintiff in this case"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "I am a defendant in this case"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "No, for myself",
+                "type": "checkbox",
+                "nodeId": "appeal_business_no",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Yes, for a business or organization",
+                "type": "checkbox",
+                "nodeId": "appeal_business_yes",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "For example a company, a partnership or a nonprofit that is a plaintiff or defendant in the case. An insurance company that is appealing answers Yes."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "No, for myself",
+            "Yes, for a business or organization"
+          ],
+          "labels": [],
+          "nameId": "appeal_business",
+          "placeholder": ""
+        },
+        {
+          "questionId": 51,
+          "text": "Who will sign the notice for the business? Give their name and job title.",
+          "type": "text",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "50",
+                "prevAnswer": "No, for myself"
+              },
+              {
+                "prevQuestion": "50",
+                "prevAnswer": "Yes, for a business or organization"
               }
             ]
           },
@@ -349,7 +464,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "Their name is typed under the signature line."
+            "text": "Only an owner, partner, officer, director or regular employee may act for a business in small claims (Code of Civil Procedure section 116.540). For example: Karen J. Liu, Office Manager. The form prints this where it asks for the signer's name."
           },
           "infoBox": {
             "enabled": false,
@@ -394,8 +509,12 @@
             "width": 0,
             "height": 0
           },
-          "nameId": "appeal_insurer_signer",
-          "placeholder": ""
+          "nameId": "appeal_business_signer",
+          "placeholder": "",
+          "askedOnlyWhen": {
+            "filled": "appeal_business_yes",
+            "why": "Asked only for a business: its notice of appeal is signed by a person who may act for it (CCP 116.540(b)-(c)), whose name and title print under the signature."
+          }
         },
         {
           "questionId": 47,
@@ -405,16 +524,16 @@
             "enabled": true,
             "conditions": [
               {
-                "prevQuestion": "1",
-                "prevAnswer": "I am a plaintiff in this case"
-              },
-              {
-                "prevQuestion": "1",
-                "prevAnswer": "I am a defendant in this case"
-              },
-              {
-                "prevQuestion": "4",
+                "prevQuestion": "51",
                 "prevAnswer": "Any Text"
+              },
+              {
+                "prevQuestion": "50",
+                "prevAnswer": "No, for myself"
+              },
+              {
+                "prevQuestion": "50",
+                "prevAnswer": "Yes, for a business or organization"
               }
             ]
           },
@@ -459,6 +578,12 @@
                 "type": "checkbox",
                 "nodeId": "appeal_basis_missed",
                 "textboxText": ""
+              },
+              {
+                "trigger": "I'm the defendant's insurance company, and the judgment against the defendant is $2,500 or less",
+                "type": "checkbox",
+                "nodeId": "appeal_basis_insurer_small",
+                "textboxText": ""
               }
             ]
           },
@@ -474,12 +599,17 @@
               {
                 "prevQuestion": "47",
                 "prevAnswer": "I lost only on a claim I filed myself",
-                "message": "No one can appeal a loss on a claim they filed themselves (forms SC-100 and SC-200-INFO). If the judgment has a clerical mistake, or the court used the wrong law, you can ask the small claims court to correct or cancel it (form SC-108). Do it within 30 days after the clerk mailed the judgment notice."
+                "message": "You can't appeal a loss on a claim you filed yourself (Code of Civil Procedure section 116.710; form SC-200-INFO). If the judgment has a typing mistake, or the judge used the wrong law, you can ask the small claims court to fix it within 30 days after the judgment notice was mailed or handed to you (section 116.725). FormStar's Request to Correct or Cancel Judgment (Small Claims) interview makes that request (SC-108). Your county's free small claims advisor can help."
               },
               {
                 "prevQuestion": "47",
                 "prevAnswer": "I missed the trial, and I haven't asked the court to cancel the judgment",
-                "message": "If you weren't at the trial, you can't appeal yet. First ask the small claims court to cancel the judgment (form SC-135, Motion to Vacate Judgment). File it within 30 days after the judgment notice was handed or mailed to you. If the court says no, you then have 10 days to appeal (form SC-200-INFO)."
+                "message": "If you weren't at the trial, you can't appeal yet (Code of Civil Procedure section 116.710). First ask the small claims court to cancel the judgment, within 30 days after the judgment notice was mailed or handed to you, or within 180 days after you found out about it if the claim was never properly served on you (sections 116.720 to 116.740). FormStar's Motion to Vacate Judgment (Small Claims) interview makes that request (SC-135). If the judge says no, you then have 10 days to appeal (form SC-200-INFO)."
+              },
+              {
+                "prevQuestion": "47",
+                "prevAnswer": "I'm the defendant's insurance company, and the judgment against the defendant is $2,500 or less",
+                "message": "An insurance company can appeal for the defendant it insures only when the judgment against the defendant is more than $2,500 and its policy covers what the judgment is about (Code of Civil Procedure section 116.710; form SC-140). For a judgment of $2,500 or less, only the defendant can appeal, within 30 days after the judgment notice was mailed or handed to them. Your county's free small claims advisor can help."
               }
             ]
           },
@@ -534,16 +664,23 @@
             "I missed the trial, I asked the court to cancel the judgment (form SC-135), and the court said no",
             "I'm the defendant's insurance company, and the judgment against the defendant is more than $2,500",
             "I lost only on a claim I filed myself",
-            "I missed the trial, and I haven't asked the court to cancel the judgment"
+            "I missed the trial, and I haven't asked the court to cancel the judgment",
+            "I'm the defendant's insurance company, and the judgment against the defendant is $2,500 or less"
           ],
           "labels": [],
           "nameId": "appeal_basis",
           "placeholder": ""
-        },
+        }
+      ]
+    },
+    {
+      "sectionId": 2,
+      "sectionName": "The Court and Case",
+      "questions": [
         {
-          "questionId": 5,
-          "text": "What are you appealing?",
-          "type": "dropdown",
+          "questionId": 49,
+          "text": "On what date was the court's notice mailed or handed to you?",
+          "type": "date",
           "logic": {
             "enabled": true,
             "conditions": [
@@ -579,21 +716,8 @@
             "answer": "Yes"
           },
           "hiddenLogic": {
-            "enabled": true,
-            "configs": [
-              {
-                "trigger": "The small claims judgment",
-                "type": "checkbox",
-                "nodeId": "appeal_from_judgment",
-                "textboxText": ""
-              },
-              {
-                "trigger": "The court's denial of a motion to vacate (cancel) the small claims judgment",
-                "type": "checkbox",
-                "nodeId": "appeal_from_denial",
-                "textboxText": ""
-              }
-            ]
+            "enabled": false,
+            "configs": []
           },
           "pdfLogic": {
             "enabled": false,
@@ -617,7 +741,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "The form gives these two choices. A motion to vacate (form SC-135) is how a party who missed the trial asks the small claims court to cancel its judgment."
+            "text": "Appealing the judgment? It's the judgment notice (form SC-130 or SC-200): the date on the clerk's certificate of mailing, or the day the clerk handed it to you. If the court changed the judgment after a request to correct it, use the notice of the changed judgment. Appealing the judge's no to your request to cancel the judgment? It's the date the notice of that decision was mailed or handed to you."
           },
           "infoBox": {
             "enabled": false,
@@ -651,131 +775,18 @@
             "trigger": "",
             "title": ""
           },
-          "options": [
-            "The small claims judgment",
-            "The court's denial of a motion to vacate (cancel) the small claims judgment"
-          ],
+          "options": [],
           "labels": [],
-          "nameId": "appeal_from",
-          "placeholder": ""
-        }
-      ]
-    },
-    {
-      "sectionId": 2,
-      "sectionName": "The Court and Case",
-      "questions": [
-        {
-          "questionId": 48,
-          "text": "Are you still within the deadline to appeal?",
-          "type": "dropdown",
-          "logic": {
-            "enabled": true,
-            "conditions": [
-              {
-                "prevQuestion": "5",
-                "prevAnswer": "The small claims judgment"
-              },
-              {
-                "prevQuestion": "5",
-                "prevAnswer": "The court's denial of a motion to vacate (cancel) the small claims judgment"
-              }
-            ]
-          },
-          "jump": {
+          "linking": {
             "enabled": false,
-            "conditions": []
+            "targetId": ""
           },
-          "conditionalPDF": {
-            "enabled": false,
-            "pdfName": "",
-            "answer": "Yes"
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
           },
-          "hiddenLogic": {
-            "enabled": true,
-            "configs": [
-              {
-                "trigger": "Yes",
-                "type": "checkbox",
-                "nodeId": "appeal_in_time_yes",
-                "textboxText": ""
-              },
-              {
-                "trigger": "No, the deadline has passed",
-                "type": "checkbox",
-                "nodeId": "appeal_in_time_no",
-                "textboxText": ""
-              }
-            ]
-          },
-          "pdfLogic": {
-            "enabled": false,
-            "conditions": [],
-            "pdfs": []
-          },
-          "alertLogic": {
-            "enabled": true,
-            "message": "",
-            "conditions": [
-              {
-                "prevQuestion": "48",
-                "prevAnswer": "No, the deadline has passed",
-                "message": "A Notice of Appeal must be filed within 30 days after the judgment notice was handed or mailed to you, or within 10 days after the notice denying your request to cancel was mailed (form SC-200-INFO). That time has passed. Ask your county's free small claims advisor what you can still do."
-              }
-            ]
-          },
-          "checklistLogic": {
-            "enabled": false,
-            "conditions": []
-          },
-          "conditionalAlert": {
-            "enabled": false,
-            "prevQuestion": "",
-            "prevAnswer": "",
-            "text": ""
-          },
-          "subtitle": {
-            "enabled": true,
-            "text": "The deadline is 30 days after the judgment notice (form SC-130 or SC-200) was handed or mailed to you. If the court said no to canceling the judgment, it's 10 days after that notice was mailed. The mailing date is on the clerk's certificate of mailing."
-          },
-          "infoBox": {
-            "enabled": false,
-            "text": ""
-          },
-          "pdfPreview": {
-            "enabled": false,
-            "trigger": "",
-            "title": "",
-            "file": "",
-            "priceId": "",
-            "attachment": "Preview Only",
-            "filename": ""
-          },
-          "latexPreview": {
-            "enabled": false,
-            "trigger": "",
-            "title": "",
-            "filename": "",
-            "content": "",
-            "priceId": "",
-            "attachment": "Preview Only"
-          },
-          "status": {
-            "enabled": false,
-            "trigger": "",
-            "title": ""
-          },
-          "hardAlert": {
-            "enabled": false,
-            "trigger": "",
-            "title": ""
-          },
-          "options": [
-            "Yes",
-            "No, the deadline has passed"
-          ],
-          "labels": [],
-          "nameId": "appeal_in_time",
+          "nameId": "appeal_notice_date",
           "placeholder": ""
         },
         {
@@ -786,12 +797,8 @@
             "enabled": true,
             "conditions": [
               {
-                "prevQuestion": "48",
-                "prevAnswer": "Yes"
-              },
-              {
-                "prevQuestion": "48",
-                "prevAnswer": "No, the deadline has passed"
+                "prevQuestion": "49",
+                "prevAnswer": "Any Text"
               }
             ]
           },
@@ -6381,7 +6388,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 5,
-  "questionCounter": 49,
+  "questionCounter": 52,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Notice of Appeal (Small Claims)",
@@ -6432,7 +6439,26 @@
       "join": "\n"
     }
   ],
-  "alertRules": [],
+  "alertRules": [
+    {
+      "id": "alertRule0",
+      "alertNodeId": "440",
+      "mode": "all",
+      "message": "An insurance company appeals through a person who signs the notice for it (form SC-140; Code of Civil Procedure section 116.540). Choose \"Yes, for a business or organization\", then give who signs and their job title.",
+      "conditions": [
+        {
+          "questionId": "1",
+          "op": "is",
+          "value": "An insurance company that insures a defendant"
+        },
+        {
+          "questionId": "50",
+          "op": "is",
+          "value": "No, for myself"
+        }
+      ]
+    }
+  ],
   "linkedCheckboxes": [],
   "inverseCheckboxes": [],
   "fieldCapacity": {
@@ -6938,19 +6964,20 @@
     },
     {
       "nameId": "appeal_signer_party",
+      "_why": "Helper for the printed name: the first defendant, or for an insurance company the person who signs for it (the business signer).",
       "joinWhenTicked": {
         "when": "appeal_who_defendant",
         "fields": [
           "appeal_defendant_1_name"
         ],
         "otherwise": [
-          "appeal_insurer_signer"
+          "appeal_business_signer"
         ]
       }
     },
     {
-      "nameId": "appeal_signer_name",
-      "_why": "The name typed under the appellant's signature: the filer, listed first on their side, or the person signing for the insurer.",
+      "nameId": "appeal_party_name",
+      "_why": "Helper for the printed name: the filer, listed first on their side, or the person signing for the insurer.",
       "joinWhenTicked": {
         "when": "appeal_who_plaintiff",
         "fields": [
@@ -6960,6 +6987,84 @@
           "appeal_signer_party"
         ]
       }
+    },
+    {
+      "nameId": "appeal_signer_name",
+      "_why": "The name typed under the appellant's signature: for a business, its owner, officer or employee who signs, with their title (CCP 116.540(b)-(c), 116.770(c)); otherwise the filer, listed first on their side, or the person signing for the insurer.",
+      "joinWhenTicked": {
+        "when": "appeal_business_yes",
+        "fields": [
+          "appeal_business_signer"
+        ],
+        "otherwise": [
+          "appeal_party_name"
+        ],
+        "separator": ""
+      }
+    },
+    {
+      "nameId": "appeal_from_judgment",
+      "_why": "Scenario rollout, December 21, 2026 (SC-140). SC-140's 'I appeal ... from the small claims judgment' box, worked out from the answer to 'Which of these is true?' (appeal_basis): a party who was at the trial and was ordered to pay, or the defendant's insurer, appeals the judgment (Code Civ. Proc. sec. 116.710(b), (c)). The page asked it again ('What are you appealing?'), and a person could answer the two against each other.",
+      "tickWhen": {
+        "any": [
+          "appeal_basis_owe",
+          "appeal_basis_insurer"
+        ]
+      }
+    },
+    {
+      "nameId": "appeal_from_denial",
+      "_why": "Scenario rollout, December 21, 2026 (SC-140). SC-140's 'from the denial of the motion to vacate the small claims judgment' box, worked out from appeal_basis: a party who missed the trial appeals only the denial of the motion to vacate (Code Civ. Proc. secs. 116.710(d), 116.730(e); SC-200-INFO).",
+      "tickWhen": {
+        "any": [
+          "appeal_basis_vacate_denied"
+        ]
+      }
+    },
+    {
+      "nameId": "appeal_notice_future_check",
+      "_why": "Scenario rollout, December 21, 2026 (SC-140). A notice date still to come holds Next. fillDate dates a filled path 8 days back, inside both deadlines. Code Civ. Proc. secs. 116.750(b) (a notice of appeal is filed within 30 days after the clerk delivered or mailed notice of entry of judgment; a late one is ineffective for any purpose), 116.750(c) (a modified judgment starts a new period), 116.730(e) (the denial of a motion to vacate is appealed within 10 days after the clerk mailed or delivered notice of it), read on FindLaw; SC-130 page 2 items b and c; SC-200-INFO page 2. Inline from the date box and current_date (SC-136 v6: the page checks Next before it works out its other computed boxes). Days counted with the days-from-civil formula. The path is read from the answers of appeal_basis, not appeal_from, which the next version works out from them.",
+      "formula": {
+        "expr": "(365 * (digits(appeal_notice_date, 1, 4) - if(digits(appeal_notice_date, 5, 2) <= 2, 1, 0)) + floor((digits(appeal_notice_date, 1, 4) - if(digits(appeal_notice_date, 5, 2) <= 2, 1, 0)) / 4) - floor((digits(appeal_notice_date, 1, 4) - if(digits(appeal_notice_date, 5, 2) <= 2, 1, 0)) / 100) + floor((digits(appeal_notice_date, 1, 4) - if(digits(appeal_notice_date, 5, 2) <= 2, 1, 0)) / 400) + floor((153 * (digits(appeal_notice_date, 5, 2) + if(digits(appeal_notice_date, 5, 2) <= 2, 9, -3)) + 2) / 5) + digits(appeal_notice_date, 7, 2)) > (365 * (digits(current_date, 5, 4) - if(digits(current_date, 1, 2) <= 2, 1, 0)) + floor((digits(current_date, 5, 4) - if(digits(current_date, 1, 2) <= 2, 1, 0)) / 4) - floor((digits(current_date, 5, 4) - if(digits(current_date, 1, 2) <= 2, 1, 0)) / 100) + floor((digits(current_date, 5, 4) - if(digits(current_date, 1, 2) <= 2, 1, 0)) / 400) + floor((153 * (digits(current_date, 1, 2) + if(digits(current_date, 1, 2) <= 2, 9, -3)) + 2) / 5) + digits(current_date, 3, 2))",
+        "when": "appeal_notice_date"
+      },
+      "holdWhere": [
+        "appeal_notice_date"
+      ],
+      "fillDate": {
+        "days": -8
+      },
+      "holdNext": "That date hasn't come yet. Give the date the court's notice was mailed or handed to you. Fix it to go on."
+    },
+    {
+      "nameId": "appeal_late_check",
+      "_why": "Scenario rollout, December 21, 2026 (SC-140). Holds an appeal of the judgment (a party who was at the trial, or the defendant's insurer) more than 30 days after the judgment notice. It waits 4 days past the deadline before it holds, so a deadline that fell on a weekend or court holiday and moved to the next court day (Code Civ. Proc. sec. 12a) is not held by mistake; the checklist states the exact rule. Code Civ. Proc. secs. 116.750(b) (a notice of appeal is filed within 30 days after the clerk delivered or mailed notice of entry of judgment; a late one is ineffective for any purpose), 116.750(c) (a modified judgment starts a new period), 116.730(e) (the denial of a motion to vacate is appealed within 10 days after the clerk mailed or delivered notice of it), read on FindLaw; SC-130 page 2 items b and c; SC-200-INFO page 2. Inline from the date box and current_date (SC-136 v6: the page checks Next before it works out its other computed boxes). Days counted with the days-from-civil formula. The path is read from the answers of appeal_basis, not appeal_from, which the next version works out from them.",
+      "formula": {
+        "expr": "appeal_basis_vacate_denied != 1 && (365 * (digits(current_date, 5, 4) - if(digits(current_date, 1, 2) <= 2, 1, 0)) + floor((digits(current_date, 5, 4) - if(digits(current_date, 1, 2) <= 2, 1, 0)) / 4) - floor((digits(current_date, 5, 4) - if(digits(current_date, 1, 2) <= 2, 1, 0)) / 100) + floor((digits(current_date, 5, 4) - if(digits(current_date, 1, 2) <= 2, 1, 0)) / 400) + floor((153 * (digits(current_date, 1, 2) + if(digits(current_date, 1, 2) <= 2, 9, -3)) + 2) / 5) + digits(current_date, 3, 2)) - (365 * (digits(appeal_notice_date, 1, 4) - if(digits(appeal_notice_date, 5, 2) <= 2, 1, 0)) + floor((digits(appeal_notice_date, 1, 4) - if(digits(appeal_notice_date, 5, 2) <= 2, 1, 0)) / 4) - floor((digits(appeal_notice_date, 1, 4) - if(digits(appeal_notice_date, 5, 2) <= 2, 1, 0)) / 100) + floor((digits(appeal_notice_date, 1, 4) - if(digits(appeal_notice_date, 5, 2) <= 2, 1, 0)) / 400) + floor((153 * (digits(appeal_notice_date, 5, 2) + if(digits(appeal_notice_date, 5, 2) <= 2, 9, -3)) + 2) / 5) + digits(appeal_notice_date, 7, 2)) > 34",
+        "when": "appeal_notice_date"
+      },
+      "holdWhere": [
+        "appeal_notice_date"
+      ],
+      "fillDate": {
+        "days": -8
+      },
+      "holdNext": "You had 30 days after the judgment notice was mailed or handed to you to appeal (Code of Civil Procedure section 116.750; form SC-130). From the date you gave, more than 30 days have passed, and a late appeal has no effect. If the court changed the judgment after a request to correct it, the 30 days start again from the notice of the changed judgment: give that date. Otherwise, ask your county's free small claims advisor or a lawyer what you can still do. If the date is wrong, fix it to go on."
+    },
+    {
+      "nameId": "appeal_late_denial_check",
+      "_why": "Scenario rollout, December 21, 2026 (SC-140). Holds an appeal of the denial of a motion to vacate more than 10 days after the notice of the denial. It waits 4 days past the deadline before it holds, so a deadline that fell on a weekend or court holiday and moved to the next court day (Code Civ. Proc. sec. 12a) is not held by mistake; the checklist states the exact rule. Code Civ. Proc. secs. 116.750(b) (a notice of appeal is filed within 30 days after the clerk delivered or mailed notice of entry of judgment; a late one is ineffective for any purpose), 116.750(c) (a modified judgment starts a new period), 116.730(e) (the denial of a motion to vacate is appealed within 10 days after the clerk mailed or delivered notice of it), read on FindLaw; SC-130 page 2 items b and c; SC-200-INFO page 2. Inline from the date box and current_date (SC-136 v6: the page checks Next before it works out its other computed boxes). Days counted with the days-from-civil formula. The path is read from the answers of appeal_basis, not appeal_from, which the next version works out from them.",
+      "formula": {
+        "expr": "appeal_basis_vacate_denied == 1 && (365 * (digits(current_date, 5, 4) - if(digits(current_date, 1, 2) <= 2, 1, 0)) + floor((digits(current_date, 5, 4) - if(digits(current_date, 1, 2) <= 2, 1, 0)) / 4) - floor((digits(current_date, 5, 4) - if(digits(current_date, 1, 2) <= 2, 1, 0)) / 100) + floor((digits(current_date, 5, 4) - if(digits(current_date, 1, 2) <= 2, 1, 0)) / 400) + floor((153 * (digits(current_date, 1, 2) + if(digits(current_date, 1, 2) <= 2, 9, -3)) + 2) / 5) + digits(current_date, 3, 2)) - (365 * (digits(appeal_notice_date, 1, 4) - if(digits(appeal_notice_date, 5, 2) <= 2, 1, 0)) + floor((digits(appeal_notice_date, 1, 4) - if(digits(appeal_notice_date, 5, 2) <= 2, 1, 0)) / 4) - floor((digits(appeal_notice_date, 1, 4) - if(digits(appeal_notice_date, 5, 2) <= 2, 1, 0)) / 100) + floor((digits(appeal_notice_date, 1, 4) - if(digits(appeal_notice_date, 5, 2) <= 2, 1, 0)) / 400) + floor((153 * (digits(appeal_notice_date, 5, 2) + if(digits(appeal_notice_date, 5, 2) <= 2, 9, -3)) + 2) / 5) + digits(appeal_notice_date, 7, 2)) > 14",
+        "when": "appeal_notice_date"
+      },
+      "holdWhere": [
+        "appeal_notice_date"
+      ],
+      "fillDate": {
+        "days": -8
+      },
+      "holdNext": "After a judge says no to a request to cancel the judgment, you have 10 days after the notice of that decision was mailed or handed to you to appeal (Code of Civil Procedure section 116.730; form SC-200-INFO). From the date you gave, more than 10 days have passed, so it's too late to appeal. Ask your county's free small claims advisor or a lawyer what you can still do. If the date is wrong, fix it to go on."
     }
   ],
   "formActivations": [],
@@ -6985,13 +7090,11 @@
             "appeal_who_dropdown": "An insurance company that insures a defendant",
             "appeal_insurer_name": "appeal_insurer_name Maria Elena Rodriguez-Vasquez 18[end]",
             "appeal_insured_defendant": "appeal_insured_defendantx[end]",
-            "appeal_insurer_signer": "appeal_insurer_signer",
+            "appeal_business": "Yes, for a business or organization",
+            "appeal_business_dropdown": "Yes, for a business or organization",
+            "appeal_business_signer": "appeal_business_signer",
             "appeal_basis": "I'm the defendant's insurance company, and the judgment against the defendant is more than $2,500",
             "appeal_basis_dropdown": "I'm the defendant's insurance company, and the judgment against the defendant is more than $2,500",
-            "appeal_from": "The court's denial of a motion to vacate (cancel) the small claims judgment",
-            "appeal_from_dropdown": "The court's denial of a motion to vacate (cancel) the small claims judgment",
-            "appeal_in_time": "Yes",
-            "appeal_in_time_dropdown": "Yes",
             "court_name": "Yuba",
             "court_name_yuba": true,
             "court_name_dropdown": "Yuba",
@@ -7160,11 +7263,12 @@
             "case_short_title": "appeal_plaintiff_1_name Maria Elena Rodriguez-Vasquez 1847 North Willo[end] v. appeal_defendant_1_name Maria Elena Rodriguez-Vasquez 1847 North Willo[end]",
             "appeal_court_title": "Superior Court of California, County of Yuba",
             "appeal_insurer_declares": true,
-            "appeal_signer_party": "appeal_insurer_signer",
-            "appeal_signer_name": "appeal_insurer_signer",
+            "appeal_signer_party": "appeal_business_signer",
+            "appeal_party_name": "appeal_business_signer",
+            "appeal_signer_name": "appeal_business_signer",
+            "appeal_from_judgment": true,
             "user_county": "Los Angeles County",
             "appeal_who_insurer": true,
-            "appeal_from_denial": true,
             "appeal_plaintiff_more_1_yes": true,
             "appeal_plaintiff_more_2_yes": true,
             "appeal_plaintiff_more_3_yes": true,
@@ -7184,7 +7288,7 @@
             "appeal_defendant_more_8_yes": true,
             "appeal_defendant_more_9_yes": true,
             "appeal_basis_insurer": true,
-            "appeal_in_time_yes": true,
+            "appeal_business_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -7198,10 +7302,10 @@
             "question-container-1",
             "question-container-2",
             "question-container-3",
-            "question-container-4",
+            "question-container-50",
+            "question-container-51",
             "question-container-47",
-            "question-container-5",
-            "question-container-48",
+            "question-container-49",
             "question-container-6",
             "question-container-7",
             "question-container-8",
@@ -7245,7 +7349,7 @@
             "question-container-46"
           ],
           "markers": true,
-          "logic": "11905:yoeprc"
+          "logic": "11932:1ayrxlx"
         },
         "minimum": {
           "values": {
@@ -7253,13 +7357,11 @@
             "appeal_who_dropdown": "An insurance company that insures a defendant",
             "appeal_insurer_name": "appeal_insurer_name",
             "appeal_insured_defendant": "appeal_insured_defendant",
-            "appeal_insurer_signer": "appeal_insurer_signer",
+            "appeal_business": "Yes, for a business or organization",
+            "appeal_business_dropdown": "Yes, for a business or organization",
+            "appeal_business_signer": "appeal_business_signer",
             "appeal_basis": "I missed the trial, I asked the court to cancel the judgment (form SC-135), and the court said no",
             "appeal_basis_dropdown": "I missed the trial, I asked the court to cancel the judgment (form SC-135), and the court said no",
-            "appeal_from": "The court's denial of a motion to vacate (cancel) the small claims judgment",
-            "appeal_from_dropdown": "The court's denial of a motion to vacate (cancel) the small claims judgment",
-            "appeal_in_time": "Yes",
-            "appeal_in_time_dropdown": "Yes",
             "court_name": "Del Norte",
             "court_name_del_norte": true,
             "court_name_dropdown": "Del Norte",
@@ -7289,15 +7391,16 @@
             "case_short_title": "appeal_plaintiff_1_name v. appeal_defendant_1_name",
             "appeal_court_title": "Superior Court of California, County of Del Norte",
             "appeal_insurer_declares": true,
-            "appeal_signer_party": "appeal_insurer_signer",
-            "appeal_signer_name": "appeal_insurer_signer",
+            "appeal_signer_party": "appeal_business_signer",
+            "appeal_party_name": "appeal_business_signer",
+            "appeal_signer_name": "appeal_business_signer",
+            "appeal_from_denial": true,
             "user_county": "Los Angeles County",
             "appeal_who_insurer": true,
-            "appeal_from_denial": true,
             "appeal_plaintiff_more_1_no": true,
             "appeal_defendant_more_1_no": true,
             "appeal_basis_vacate_denied": true,
-            "appeal_in_time_yes": true,
+            "appeal_business_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -7311,10 +7414,10 @@
             "question-container-1",
             "question-container-2",
             "question-container-3",
-            "question-container-4",
+            "question-container-50",
+            "question-container-51",
             "question-container-47",
-            "question-container-5",
-            "question-container-48",
+            "question-container-49",
             "question-container-6",
             "question-container-7",
             "question-container-8",
@@ -7324,9 +7427,9 @@
             "question-container-29"
           ],
           "markers": true,
-          "logic": "11905:yoeprc"
+          "logic": "11932:1ayrxlx"
         },
-        "bakedAt": "2026-12-11T02:50:18.862Z"
+        "bakedAt": "2026-12-22T07:58:56.684Z"
       },
       "section": {
         "maximum": {
@@ -7335,13 +7438,11 @@
             "appeal_who_dropdown": "An insurance company that insures a defendant",
             "appeal_insurer_name": "appeal_insurer_name Maria Elena Rodriguez-Vasquez 18[end]",
             "appeal_insured_defendant": "appeal_insured_defendantx[end]",
-            "appeal_insurer_signer": "appeal_insurer_signer",
+            "appeal_business": "Yes, for a business or organization",
+            "appeal_business_dropdown": "Yes, for a business or organization",
+            "appeal_business_signer": "appeal_business_signer",
             "appeal_basis": "I'm the defendant's insurance company, and the judgment against the defendant is more than $2,500",
             "appeal_basis_dropdown": "I'm the defendant's insurance company, and the judgment against the defendant is more than $2,500",
-            "appeal_from": "The court's denial of a motion to vacate (cancel) the small claims judgment",
-            "appeal_from_dropdown": "The court's denial of a motion to vacate (cancel) the small claims judgment",
-            "appeal_in_time": "Yes",
-            "appeal_in_time_dropdown": "Yes",
             "court_name": "Yuba",
             "court_name_yuba": true,
             "court_name_dropdown": "Yuba",
@@ -7510,11 +7611,12 @@
             "case_short_title": "appeal_plaintiff_1_name Maria Elena Rodriguez-Vasquez 1847 North Willo[end] v. appeal_defendant_1_name Maria Elena Rodriguez-Vasquez 1847 North Willo[end]",
             "appeal_court_title": "Superior Court of California, County of Yuba",
             "appeal_insurer_declares": true,
-            "appeal_signer_party": "appeal_insurer_signer",
-            "appeal_signer_name": "appeal_insurer_signer",
+            "appeal_signer_party": "appeal_business_signer",
+            "appeal_party_name": "appeal_business_signer",
+            "appeal_signer_name": "appeal_business_signer",
+            "appeal_from_judgment": true,
             "user_county": "Los Angeles County",
             "appeal_who_insurer": true,
-            "appeal_from_denial": true,
             "appeal_plaintiff_more_1_yes": true,
             "appeal_plaintiff_more_2_yes": true,
             "appeal_plaintiff_more_3_yes": true,
@@ -7534,7 +7636,7 @@
             "appeal_defendant_more_8_yes": true,
             "appeal_defendant_more_9_yes": true,
             "appeal_basis_insurer": true,
-            "appeal_in_time_yes": true,
+            "appeal_business_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -7548,10 +7650,10 @@
             "question-container-1",
             "question-container-2",
             "question-container-3",
-            "question-container-4",
+            "question-container-50",
+            "question-container-51",
             "question-container-47",
-            "question-container-5",
-            "question-container-48",
+            "question-container-49",
             "question-container-6",
             "question-container-7",
             "question-container-8",
@@ -7595,7 +7697,7 @@
             "question-container-46"
           ],
           "markers": true,
-          "logic": "11905:yoeprc"
+          "logic": "11932:1ayrxlx"
         },
         "minimum": {
           "values": {
@@ -7603,13 +7705,11 @@
             "appeal_who_dropdown": "An insurance company that insures a defendant",
             "appeal_insurer_name": "appeal_insurer_name",
             "appeal_insured_defendant": "appeal_insured_defendant",
-            "appeal_insurer_signer": "appeal_insurer_signer",
+            "appeal_business": "Yes, for a business or organization",
+            "appeal_business_dropdown": "Yes, for a business or organization",
+            "appeal_business_signer": "appeal_business_signer",
             "appeal_basis": "I missed the trial, I asked the court to cancel the judgment (form SC-135), and the court said no",
             "appeal_basis_dropdown": "I missed the trial, I asked the court to cancel the judgment (form SC-135), and the court said no",
-            "appeal_from": "The court's denial of a motion to vacate (cancel) the small claims judgment",
-            "appeal_from_dropdown": "The court's denial of a motion to vacate (cancel) the small claims judgment",
-            "appeal_in_time": "Yes",
-            "appeal_in_time_dropdown": "Yes",
             "court_name": "Del Norte",
             "court_name_del_norte": true,
             "court_name_dropdown": "Del Norte",
@@ -7639,15 +7739,16 @@
             "case_short_title": "appeal_plaintiff_1_name v. appeal_defendant_1_name",
             "appeal_court_title": "Superior Court of California, County of Del Norte",
             "appeal_insurer_declares": true,
-            "appeal_signer_party": "appeal_insurer_signer",
-            "appeal_signer_name": "appeal_insurer_signer",
+            "appeal_signer_party": "appeal_business_signer",
+            "appeal_party_name": "appeal_business_signer",
+            "appeal_signer_name": "appeal_business_signer",
+            "appeal_from_denial": true,
             "user_county": "Los Angeles County",
             "appeal_who_insurer": true,
-            "appeal_from_denial": true,
             "appeal_plaintiff_more_1_no": true,
             "appeal_defendant_more_1_no": true,
             "appeal_basis_vacate_denied": true,
-            "appeal_in_time_yes": true,
+            "appeal_business_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -7661,10 +7762,10 @@
             "question-container-1",
             "question-container-2",
             "question-container-3",
-            "question-container-4",
+            "question-container-50",
+            "question-container-51",
             "question-container-47",
-            "question-container-5",
-            "question-container-48",
+            "question-container-49",
             "question-container-6",
             "question-container-7",
             "question-container-8",
@@ -7674,11 +7775,11 @@
             "question-container-29"
           ],
           "markers": true,
-          "logic": "11905:yoeprc"
+          "logic": "11932:1ayrxlx"
         },
-        "bakedAt": "2026-12-11T02:50:18.862Z"
+        "bakedAt": "2026-12-22T07:58:56.684Z"
       }
     },
-    "bakedAt": "2026-12-11T02:50:18.863Z"
+    "bakedAt": "2026-12-22T07:58:56.686Z"
   }
 }

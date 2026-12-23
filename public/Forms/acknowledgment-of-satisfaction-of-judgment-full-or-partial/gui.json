@@ -1261,7 +1261,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "If you are the judgment creditor (the one the court ordered to be paid), or the judgment was assigned to you, write your name as it is shown on any Abstract of Judgment that was recorded. A business gives its own name. If you're the creditor's lawyer, give your own name and State Bar number, like this: Ana Ruiz, State Bar No. 245678."
+            "text": "If you are the judgment creditor (the one the court ordered to be paid), or the judgment was assigned to you, write your name as it is shown on any Abstract of Judgment that was recorded. A business gives its own name. If you're a lawyer filing this for a client, give your own name and State Bar number, like this: Ana Ruiz, State Bar No. 245678."
           },
           "infoBox": {
             "enabled": false,
@@ -1602,7 +1602,7 @@
         },
         {
           "questionId": 9,
-          "text": "Are you the judgment creditor, an assignee of record, or the creditor's lawyer?",
+          "text": "Are you the judgment creditor, an assignee of record, or a lawyer for one of them?",
           "type": "dropdown",
           "logic": {
             "enabled": true,
@@ -1641,6 +1641,12 @@
                 "trigger": "A lawyer for the judgment creditor",
                 "type": "checkbox",
                 "nodeId": "satisfied_role_creditor_lawyer",
+                "textboxText": ""
+              },
+              {
+                "trigger": "A lawyer for an assignee of record",
+                "type": "checkbox",
+                "nodeId": "satisfied_role_assignee_lawyer",
                 "textboxText": ""
               }
             ]
@@ -1704,10 +1710,312 @@
           "options": [
             "The judgment creditor (the person or business the court ordered to be paid)",
             "An assignee of record (the judgment was assigned to me, and the assignment was filed with the court)",
-            "A lawyer for the judgment creditor"
+            "A lawyer for the judgment creditor",
+            "A lawyer for an assignee of record"
           ],
           "labels": [],
           "nameId": "satisfied_role",
+          "placeholder": ""
+        },
+        {
+          "questionId": 25,
+          "text": "What is the full name of your client, the assignee of record?",
+          "type": "text",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "9",
+                "prevAnswer": "A lawyer for an assignee of record"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "The person or business the judgment was assigned to. Write the name as it is shown on the acknowledgment of assignment filed with the court."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "satisfied_assignee_name",
+          "placeholder": ""
+        },
+        {
+          "questionId": 26,
+          "text": "What is your client's mailing address?",
+          "type": "text",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "25",
+                "prevAnswer": "Any Text"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Street, city, state and ZIP code, on one line. For example: 4000 MacArthur Blvd Ste 600, Newport Beach, CA 92660."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "satisfied_assignee_address",
+          "placeholder": ""
+        },
+        {
+          "questionId": 27,
+          "text": "Was the assignment of the judgment to your client filed with the court?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "26",
+                "prevAnswer": "Any Text"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "Yes",
+                "type": "checkbox",
+                "nodeId": "satisfied_assignment_filed_yes",
+                "textboxText": ""
+              },
+              {
+                "trigger": "No",
+                "type": "checkbox",
+                "nodeId": "satisfied_assignment_filed_no",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "27",
+                "prevAnswer": "No",
+                "message": "Only the assignee of record can sign this acknowledgment in the creditor's place (Code of Civil Procedure section 680.240). A person the judgment was assigned to becomes the assignee of record by filing an acknowledgment of assignment of judgment with the court (Code of Civil Procedure section 673). Until it is filed, the judgment creditor, or the creditor's lawyer, signs the acknowledgment of satisfaction. Your court's self-help center can help."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "An assignee becomes the assignee of record by filing an acknowledgment of assignment of judgment with the court that entered the judgment."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "labels": [],
+          "nameId": "satisfied_assignment_filed",
           "placeholder": ""
         },
         {
@@ -1717,6 +2025,10 @@
           "logic": {
             "enabled": true,
             "conditions": [
+              {
+                "prevQuestion": "27",
+                "prevAnswer": "Yes"
+              },
               {
                 "prevQuestion": "9",
                 "prevAnswer": "An assignee of record (the judgment was assigned to me, and the assignment was filed with the court)"
@@ -1764,7 +2076,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "The person or business the judgment says is owed the money: your client, if you're the creditor's lawyer, or the one who assigned the judgment to you. Write the name as it is shown on any Abstract of Judgment that was recorded."
+            "text": "The person or business the judgment says is owed the money: your client, if you're the creditor's lawyer, or the one who assigned the judgment. Write the name as it is shown on any Abstract of Judgment that was recorded."
           },
           "infoBox": {
             "enabled": false,
@@ -1892,6 +2204,10 @@
               {
                 "prevQuestion": "9",
                 "prevAnswer": "The judgment creditor (the person or business the court ordered to be paid)"
+              },
+              {
+                "prevQuestion": "27",
+                "prevAnswer": "Yes"
               },
               {
                 "prevQuestion": "9",
@@ -3305,7 +3621,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 5,
-  "questionCounter": 25,
+  "questionCounter": 28,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Acknowledgment of Satisfaction of Judgment (Full or Partial)",
@@ -3532,12 +3848,15 @@
     },
     {
       "nameId": "satisfied_assignee",
-      "_why": "Item 3, the assignee of record: the filer, only when they are the assignee (December 15, 2026: keyed on satisfied_role_assignee_self, since the caption box is worked out).",
+      "_why": "Item 3, the assignee of record: the filer when they are the assignee, otherwise the client an assignee's lawyer names (blank for the creditor and the creditor's lawyer, who are never asked) (December 15, 2026).",
       "joinWhenTicked": {
         "when": "satisfied_role_assignee_self",
         "separator": "",
         "fields": [
           "satisfied_filer_one_line"
+        ],
+        "otherwise": [
+          "satisfied_assignee_client_line"
         ]
       }
     },
@@ -3580,20 +3899,33 @@
     },
     {
       "nameId": "satisfied_role_assignee",
-      "_why": "The caption's ASSIGNEE OF RECORD box, worked out from the answer (December 15, 2026), so an assignee's lawyer can tick it too.",
+      "_why": "The caption's ASSIGNEE OF RECORD box: the assignee files, or an assignee's lawyer does (December 15, 2026).",
       "tickWhen": {
         "any": [
-          "satisfied_role_assignee_self"
+          "satisfied_role_assignee_self",
+          "satisfied_role_assignee_lawyer"
         ]
       }
     },
     {
       "nameId": "satisfied_attorney_for",
-      "_why": "The caption's ATTORNEY FOR box, worked out from the answer (December 15, 2026), so an assignee's lawyer can tick it too.",
+      "_why": "The caption's ATTORNEY FOR box: the creditor's lawyer or an assignee's lawyer files (December 15, 2026).",
       "tickWhen": {
         "any": [
-          "satisfied_role_creditor_lawyer"
+          "satisfied_role_creditor_lawyer",
+          "satisfied_role_assignee_lawyer"
         ]
+      }
+    },
+    {
+      "nameId": "satisfied_assignee_client_line",
+      "_why": "Item 3 when an assignee's lawyer files: the client's name and mailing address on one line (December 15, 2026). No PDF field of its own; satisfied_assignee prints it.",
+      "joinFields": {
+        "fields": [
+          "satisfied_assignee_name",
+          "satisfied_assignee_address"
+        ],
+        "separator": ", "
       }
     }
   ],
@@ -3647,8 +3979,12 @@
             "satisfied_filer_phone": "(555) 555-5555",
             "satisfied_filer_fax": "(555) 555-5555",
             "satisfied_filer_email": "test@example.com",
-            "satisfied_role": "A lawyer for the judgment creditor",
-            "satisfied_role_dropdown": "A lawyer for the judgment creditor",
+            "satisfied_role": "A lawyer for an assignee of record",
+            "satisfied_role_dropdown": "A lawyer for an assignee of record",
+            "satisfied_assignee_name": "satisfied_assignee_name",
+            "satisfied_assignee_address": "satisfied_assignee_address",
+            "satisfied_assignment_filed": "Yes",
+            "satisfied_assignment_filed_dropdown": "Yes",
             "satisfied_original_address": "satisfied_original_street, satisfied_original_city, WY, 90210",
             "satisfied_original_name": "satisfied_original_name",
             "satisfied_original_street": "satisfied_original_street",
@@ -3749,14 +4085,16 @@
             "satisfied_original_place": "satisfied_original_city, WY 90210",
             "satisfied_original_one_line": "satisfied_original_name, satisfied_original_street, satisfied_original_city, WY 90210",
             "satisfied_creditor": "satisfied_original_name, satisfied_original_street, satisfied_original_city, WY 90210",
+            "satisfied_assignee": "satisfied_assignee_name, satisfied_assignee_address",
             "satisfied_title_full": true,
-            "satisfied_role_creditor": true,
+            "satisfied_role_assignee": true,
             "satisfied_attorney_for": true,
+            "satisfied_assignee_client_line": "satisfied_assignee_name, satisfied_assignee_address",
             "user_county": "Los Angeles County",
             "court_county": "Los Angeles County",
             "satisfied_filer_county": "Los Angeles County",
             "satisfied_original_county": "Los Angeles County",
-            "satisfied_role_creditor_lawyer": true,
+            "satisfied_role_assignee_lawyer": true,
             "satisfied_full": true,
             "satisfied_full_other": true,
             "satisfied_renewed_yes": true,
@@ -3765,6 +4103,7 @@
             "satisfied_recorded_certified_copy": true,
             "satisfied_sos_lien_yes": true,
             "satisfied_kind_sc_abstract": true,
+            "satisfied_assignment_filed_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -3785,6 +4124,9 @@
             "question-container-7",
             "question-container-8",
             "question-container-9",
+            "question-container-25",
+            "question-container-26",
+            "question-container-27",
             "question-container-10",
             "question-container-11",
             "question-container-12",
@@ -3799,7 +4141,7 @@
             "question-container-23"
           ],
           "markers": true,
-          "logic": "11096:1siy1fg"
+          "logic": "11689:1r5qzrh"
         },
         "minimum": {
           "values": {
@@ -3831,8 +4173,21 @@
             "satisfied_filer_phone": "(555) 555-5555",
             "satisfied_filer_fax": "(555) 555-5555",
             "satisfied_filer_email": "test@example.com",
-            "satisfied_role": "The judgment creditor (the person or business the court ordered to be paid)",
-            "satisfied_role_dropdown": "The judgment creditor (the person or business the court ordered to be paid)",
+            "satisfied_role": "A lawyer for an assignee of record",
+            "satisfied_role_dropdown": "A lawyer for an assignee of record",
+            "satisfied_assignee_name": "satisfied_assignee_name",
+            "satisfied_assignee_address": "satisfied_assignee_address",
+            "satisfied_assignment_filed": "Yes",
+            "satisfied_assignment_filed_dropdown": "Yes",
+            "satisfied_original_address": "satisfied_original_street, satisfied_original_city, IL, 90210",
+            "satisfied_original_name": "satisfied_original_name",
+            "satisfied_original_street": "satisfied_original_street",
+            "satisfied_original_city": "satisfied_original_city",
+            "satisfied_original_state": "Illinois",
+            "satisfied_original_state_illinois": true,
+            "satisfied_original_state_hidden": "Illinois",
+            "satisfied_original_state_short": "IL",
+            "satisfied_original_zip": "90210",
             "satisfied_kind": "Matured installment: every installment that has come due under an installment judgment has been paid",
             "satisfied_kind_dropdown": "Matured installment: every installment that has come due under an installment judgment has been paid",
             "satisfied_installment_date": "2024-06-15",
@@ -3852,19 +4207,26 @@
             "satisfied_filer_one_line": "satisfied_filer_name, satisfied_filer_street, satisfied_filer_city, IL 90210",
             "satisfied_caption_line_2": "satisfied_filer_street",
             "satisfied_caption_line_3": "satisfied_filer_city, IL 90210",
-            "satisfied_creditor": "satisfied_filer_name, satisfied_filer_street, satisfied_filer_city, IL 90210",
-            "satisfied_creditor_self": "satisfied_filer_name, satisfied_filer_street, satisfied_filer_city, IL 90210",
+            "satisfied_original_city_state": "satisfied_original_city, IL",
+            "satisfied_original_place": "satisfied_original_city, IL 90210",
+            "satisfied_original_one_line": "satisfied_original_name, satisfied_original_street, satisfied_original_city, IL 90210",
+            "satisfied_creditor": "satisfied_original_name, satisfied_original_street, satisfied_original_city, IL 90210",
+            "satisfied_assignee": "satisfied_assignee_name, satisfied_assignee_address",
             "satisfied_title_installment": true,
-            "satisfied_role_creditor": true,
+            "satisfied_role_assignee": true,
+            "satisfied_attorney_for": true,
+            "satisfied_assignee_client_line": "satisfied_assignee_name, satisfied_assignee_address",
             "user_county": "Los Angeles County",
             "court_county": "Los Angeles County",
             "satisfied_filer_county": "Los Angeles County",
-            "satisfied_role_self": true,
+            "satisfied_original_county": "Los Angeles County",
+            "satisfied_role_assignee_lawyer": true,
             "satisfied_installment": true,
             "satisfied_renewed_no": true,
             "satisfied_recorded_no": true,
             "satisfied_sos_lien_no": true,
             "satisfied_kind_sc_abstract": true,
+            "satisfied_assignment_filed_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -3885,6 +4247,10 @@
             "question-container-7",
             "question-container-8",
             "question-container-9",
+            "question-container-25",
+            "question-container-26",
+            "question-container-27",
+            "question-container-10",
             "question-container-11",
             "question-container-14",
             "question-container-15",
@@ -3894,9 +4260,9 @@
             "question-container-22"
           ],
           "markers": true,
-          "logic": "11096:1siy1fg"
+          "logic": "11689:1r5qzrh"
         },
-        "bakedAt": "2026-12-15T18:10:00.202Z"
+        "bakedAt": "2026-12-15T21:40:50.817Z"
       },
       "section": {
         "maximum": {
@@ -3929,8 +4295,12 @@
             "satisfied_filer_phone": "(555) 555-5555",
             "satisfied_filer_fax": "(555) 555-5555",
             "satisfied_filer_email": "test@example.com",
-            "satisfied_role": "A lawyer for the judgment creditor",
-            "satisfied_role_dropdown": "A lawyer for the judgment creditor",
+            "satisfied_role": "A lawyer for an assignee of record",
+            "satisfied_role_dropdown": "A lawyer for an assignee of record",
+            "satisfied_assignee_name": "satisfied_assignee_name",
+            "satisfied_assignee_address": "satisfied_assignee_address",
+            "satisfied_assignment_filed": "Yes",
+            "satisfied_assignment_filed_dropdown": "Yes",
             "satisfied_original_address": "satisfied_original_street, satisfied_original_city, WY, 90210",
             "satisfied_original_name": "satisfied_original_name",
             "satisfied_original_street": "satisfied_original_street",
@@ -4031,14 +4401,16 @@
             "satisfied_original_place": "satisfied_original_city, WY 90210",
             "satisfied_original_one_line": "satisfied_original_name, satisfied_original_street, satisfied_original_city, WY 90210",
             "satisfied_creditor": "satisfied_original_name, satisfied_original_street, satisfied_original_city, WY 90210",
+            "satisfied_assignee": "satisfied_assignee_name, satisfied_assignee_address",
             "satisfied_title_full": true,
-            "satisfied_role_creditor": true,
+            "satisfied_role_assignee": true,
             "satisfied_attorney_for": true,
+            "satisfied_assignee_client_line": "satisfied_assignee_name, satisfied_assignee_address",
             "user_county": "Los Angeles County",
             "court_county": "Los Angeles County",
             "satisfied_filer_county": "Los Angeles County",
             "satisfied_original_county": "Los Angeles County",
-            "satisfied_role_creditor_lawyer": true,
+            "satisfied_role_assignee_lawyer": true,
             "satisfied_full": true,
             "satisfied_full_other": true,
             "satisfied_renewed_yes": true,
@@ -4047,6 +4419,7 @@
             "satisfied_recorded_certified_copy": true,
             "satisfied_sos_lien_yes": true,
             "satisfied_kind_sc_abstract": true,
+            "satisfied_assignment_filed_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -4067,6 +4440,9 @@
             "question-container-7",
             "question-container-8",
             "question-container-9",
+            "question-container-25",
+            "question-container-26",
+            "question-container-27",
             "question-container-10",
             "question-container-11",
             "question-container-12",
@@ -4081,7 +4457,7 @@
             "question-container-23"
           ],
           "markers": true,
-          "logic": "11096:1siy1fg"
+          "logic": "11689:1r5qzrh"
         },
         "minimum": {
           "values": {
@@ -4113,8 +4489,21 @@
             "satisfied_filer_phone": "(555) 555-5555",
             "satisfied_filer_fax": "(555) 555-5555",
             "satisfied_filer_email": "test@example.com",
-            "satisfied_role": "The judgment creditor (the person or business the court ordered to be paid)",
-            "satisfied_role_dropdown": "The judgment creditor (the person or business the court ordered to be paid)",
+            "satisfied_role": "A lawyer for an assignee of record",
+            "satisfied_role_dropdown": "A lawyer for an assignee of record",
+            "satisfied_assignee_name": "satisfied_assignee_name",
+            "satisfied_assignee_address": "satisfied_assignee_address",
+            "satisfied_assignment_filed": "Yes",
+            "satisfied_assignment_filed_dropdown": "Yes",
+            "satisfied_original_address": "satisfied_original_street, satisfied_original_city, IL, 90210",
+            "satisfied_original_name": "satisfied_original_name",
+            "satisfied_original_street": "satisfied_original_street",
+            "satisfied_original_city": "satisfied_original_city",
+            "satisfied_original_state": "Illinois",
+            "satisfied_original_state_illinois": true,
+            "satisfied_original_state_hidden": "Illinois",
+            "satisfied_original_state_short": "IL",
+            "satisfied_original_zip": "90210",
             "satisfied_kind": "Matured installment: every installment that has come due under an installment judgment has been paid",
             "satisfied_kind_dropdown": "Matured installment: every installment that has come due under an installment judgment has been paid",
             "satisfied_installment_date": "2024-06-15",
@@ -4134,19 +4523,26 @@
             "satisfied_filer_one_line": "satisfied_filer_name, satisfied_filer_street, satisfied_filer_city, IL 90210",
             "satisfied_caption_line_2": "satisfied_filer_street",
             "satisfied_caption_line_3": "satisfied_filer_city, IL 90210",
-            "satisfied_creditor": "satisfied_filer_name, satisfied_filer_street, satisfied_filer_city, IL 90210",
-            "satisfied_creditor_self": "satisfied_filer_name, satisfied_filer_street, satisfied_filer_city, IL 90210",
+            "satisfied_original_city_state": "satisfied_original_city, IL",
+            "satisfied_original_place": "satisfied_original_city, IL 90210",
+            "satisfied_original_one_line": "satisfied_original_name, satisfied_original_street, satisfied_original_city, IL 90210",
+            "satisfied_creditor": "satisfied_original_name, satisfied_original_street, satisfied_original_city, IL 90210",
+            "satisfied_assignee": "satisfied_assignee_name, satisfied_assignee_address",
             "satisfied_title_installment": true,
-            "satisfied_role_creditor": true,
+            "satisfied_role_assignee": true,
+            "satisfied_attorney_for": true,
+            "satisfied_assignee_client_line": "satisfied_assignee_name, satisfied_assignee_address",
             "user_county": "Los Angeles County",
             "court_county": "Los Angeles County",
             "satisfied_filer_county": "Los Angeles County",
-            "satisfied_role_self": true,
+            "satisfied_original_county": "Los Angeles County",
+            "satisfied_role_assignee_lawyer": true,
             "satisfied_installment": true,
             "satisfied_renewed_no": true,
             "satisfied_recorded_no": true,
             "satisfied_sos_lien_no": true,
             "satisfied_kind_sc_abstract": true,
+            "satisfied_assignment_filed_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -4167,6 +4563,10 @@
             "question-container-7",
             "question-container-8",
             "question-container-9",
+            "question-container-25",
+            "question-container-26",
+            "question-container-27",
+            "question-container-10",
             "question-container-11",
             "question-container-14",
             "question-container-15",
@@ -4176,11 +4576,11 @@
             "question-container-22"
           ],
           "markers": true,
-          "logic": "11096:1siy1fg"
+          "logic": "11689:1r5qzrh"
         },
-        "bakedAt": "2026-12-15T18:10:00.202Z"
+        "bakedAt": "2026-12-15T21:40:50.817Z"
       }
     },
-    "bakedAt": "2026-12-15T18:10:00.203Z"
+    "bakedAt": "2026-12-15T21:40:50.821Z"
   }
 }

@@ -5,12 +5,464 @@
       "sectionName": "Your Case",
       "questions": [
         {
+          "questionId": 64,
+          "text": "What did the levying officer take, or order held, to pay the judgment?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "Money in a bank or credit union account",
+                "type": "checkbox",
+                "nodeId": "ej160_levy_kind_account",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Other property, like a car, tools, or things in my home",
+                "type": "checkbox",
+                "nodeId": "ej160_levy_kind_property",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Part of my pay, which my employer takes from each paycheck",
+                "type": "checkbox",
+                "nodeId": "ej160_levy_kind_wages",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "64",
+                "prevAnswer": "Part of my pay, which my employer takes from each paycheck",
+                "message": "This claim isn't for a wage garnishment, where your employer takes part of each paycheck. A wage garnishment has its own claim of exemption, with its own rules (Code of Civil Procedure section 706.105). FormStar's \"Claim of Exemption (wage garnishment)\" interview makes it. If your pay was already paid to you and then taken from your bank account, choose the bank account answer instead."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "The Notice of Levy (form EJ-150) says what was levied. The levying officer is usually the sheriff or marshal."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "Money in a bank or credit union account",
+            "Other property, like a car, tools, or things in my home",
+            "Part of my pay, which my employer takes from each paycheck"
+          ],
+          "labels": [],
+          "nameId": "ej160_levy_kind",
+          "placeholder": ""
+        },
+        {
+          "questionId": 65,
+          "text": "What was the debt behind the judgment?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "64",
+                "prevAnswer": "Money in a bank or credit union account"
+              },
+              {
+                "prevQuestion": "64",
+                "prevAnswer": "Other property, like a car, tools, or things in my home"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "A personal debt, like a credit card, a medical bill, a personal loan or rent",
+                "type": "checkbox",
+                "nodeId": "ej160_debt_kind_personal",
+                "textboxText": ""
+              },
+              {
+                "trigger": "A business debt, or something else, like money for damage to someone's car",
+                "type": "checkbox",
+                "nodeId": "ej160_debt_kind_other",
+                "textboxText": ""
+              },
+              {
+                "trigger": "I'm not sure",
+                "type": "checkbox",
+                "nodeId": "ej160_debt_kind_unsure",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "A personal debt is money owed for things mainly for you, your family or your home, like a credit card, a medical bill, a personal loan or rent (Code of Civil Procedure section 683.110). For a personal debt, you can still file this claim after the usual deadline (section 703.520(c))."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "A personal debt, like a credit card, a medical bill, a personal loan or rent",
+            "A business debt, or something else, like money for damage to someone's car",
+            "I'm not sure"
+          ],
+          "labels": [],
+          "nameId": "ej160_debt_kind",
+          "placeholder": ""
+        },
+        {
+          "questionId": 66,
+          "text": "How did you get the Notice of Levy?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "65",
+                "prevAnswer": "A personal debt, like a credit card, a medical bill, a personal loan or rent"
+              },
+              {
+                "prevQuestion": "65",
+                "prevAnswer": "A business debt, or something else, like money for damage to someone's car"
+              },
+              {
+                "prevQuestion": "65",
+                "prevAnswer": "I'm not sure"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "Someone handed it to me",
+                "type": "checkbox",
+                "nodeId": "ej160_served_how_hand",
+                "textboxText": ""
+              },
+              {
+                "trigger": "It was mailed to me in California",
+                "type": "checkbox",
+                "nodeId": "ej160_served_how_mail",
+                "textboxText": ""
+              },
+              {
+                "trigger": "It was mailed to me outside California",
+                "type": "checkbox",
+                "nodeId": "ej160_served_how_mail_out",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "You have 15 days to file this claim after the Notice of Levy is handed to you, or 20 days after it is mailed to you (Code of Civil Procedure section 703.520)."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "Someone handed it to me",
+            "It was mailed to me in California",
+            "It was mailed to me outside California"
+          ],
+          "labels": [],
+          "nameId": "ej160_served_how",
+          "placeholder": ""
+        },
+        {
+          "questionId": 67,
+          "text": "On what date was the Notice of Levy handed to you, or mailed to you?",
+          "type": "date",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "66",
+                "prevAnswer": "Someone handed it to me"
+              },
+              {
+                "prevQuestion": "66",
+                "prevAnswer": "It was mailed to me in California"
+              },
+              {
+                "prevQuestion": "66",
+                "prevAnswer": "It was mailed to me outside California"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Papers the levying officer mails show the date they were mailed (Code of Civil Procedure section 684.120). If you can't find it, use the postmark, or the day it came."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "ej160_served_date",
+          "placeholder": ""
+        },
+        {
           "questionId": 1,
           "text": "Which court is the case in?",
           "type": "multipleTextboxes",
           "logic": {
-            "enabled": false,
-            "conditions": []
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "67",
+                "prevAnswer": "Any Text"
+              }
+            ]
           },
           "jump": {
             "enabled": false,
@@ -180,8 +632,13 @@
           "text": "What is the court case number?",
           "type": "text",
           "logic": {
-            "enabled": false,
-            "conditions": []
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "67",
+                "prevAnswer": "Any Text"
+              }
+            ]
           },
           "jump": {
             "enabled": false,
@@ -1088,7 +1545,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "Your phone number goes at the top of the form. Email and fax are optional."
+            "text": "Your phone number goes at the top of the form. Email and fax are optional. Leave the phone number blank if you have no phone."
           },
           "infoBox": {
             "enabled": false,
@@ -1139,7 +1596,8 @@
               "label": "Phone number",
               "nodeId": "ej160_phone",
               "order": 1,
-              "prefill": ""
+              "prefill": "",
+              "required": "optional"
             },
             {
               "type": "email",
@@ -5061,7 +5519,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "Item 8. For example, where the money in the account came from and when, or how you use the property."
+            "text": "Item 8. For example, where the money in the account came from and when, or how you use the property. If you aren't the judgment debtor, also say how you are connected to them, for example that you are their spouse and the property is community property."
           },
           "infoBox": {
             "enabled": false,
@@ -5170,7 +5628,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "Item 4. If so, a Financial Statement about your household is attached, and this interview fills it in after the claim. As used in the claim, spouse includes a registered domestic partner."
+            "text": "Item 4. Some exemptions protect property only as far as you need it to support yourself and your family, like deposit accounts (hardship). A claim like that must include a Financial Statement about your household (Code of Civil Procedure section 703.530); this interview fills it in after the claim. As used in the claim, spouse includes a registered domestic partner."
           },
           "infoBox": {
             "enabled": false,
@@ -5417,7 +5875,7 @@
         },
         {
           "questionId": 34,
-          "text": "Is the property you claim one of the kinds below, and do you own other property of the same kind?",
+          "text": "Is the property you claim a motor vehicle, property you use for work, or life insurance?",
           "type": "dropdown",
           "logic": {
             "enabled": true,
@@ -5485,7 +5943,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "Item 9: a motor vehicle (or money from selling or insuring one); tools, equipment, a work vehicle or other things used in your or your spouse's trade, business or profession; or the loan value or benefits of life insurance policies. The form then asks for the other property of that kind you own, alone or with other people."
+            "text": "Item 9. That means a motor vehicle (or money from selling or insuring one); tools, equipment, a work vehicle or other things used in your or your spouse's trade, business or profession; or life insurance policies. For these, the law asks you to list the other property of the same kind you own, alone or with other people, or to say you own none (Code of Civil Procedure section 703.520(b)(3))."
           },
           "infoBox": {
             "enabled": false,
@@ -5713,7 +6171,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "Describe each one, for example a 2012 Toyota Corolla."
+            "text": "Describe each one, for example a 2012 Toyota Corolla. If you own no other, write None."
           },
           "infoBox": {
             "enabled": false,
@@ -5814,7 +6272,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "Describe each one."
+            "text": "Describe each one, for example hand tools in your garage. If you own no other, write None."
           },
           "infoBox": {
             "enabled": false,
@@ -5915,7 +6373,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "Describe each one."
+            "text": "Give the company and kind of each policy. If you and your spouse own no other, write None."
           },
           "infoBox": {
             "enabled": false,
@@ -8779,7 +9237,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 9,
-  "questionCounter": 64,
+  "questionCounter": 68,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Claim of Exemption (Bank Account or Property Levy)",
@@ -8815,7 +9273,152 @@
       "join": " "
     }
   ],
-  "alertRules": [],
+  "alertRules": [
+    {
+      "id": "alertRule0",
+      "alertNodeId": "495",
+      "mode": "all",
+      "message": "You claim a motor vehicle (Code of Civil Procedure section 704.010). The claim must then also list the other vehicles you own, alone or with other people, or say you own none (section 703.520(b)(3)). Answer Yes here, then list them, or write None.",
+      "conditions": [
+        {
+          "questionId": "24",
+          "op": "is",
+          "value": "Motor vehicle, car or truck (including proceeds)"
+        },
+        {
+          "questionId": "34",
+          "op": "is",
+          "value": "No"
+        }
+      ]
+    },
+    {
+      "id": "alertRule1",
+      "alertNodeId": "498",
+      "mode": "all",
+      "message": "You claim a motor vehicle (Code of Civil Procedure section 704.010). The claim must then also list the other vehicles you own, alone or with other people, or say you own none (section 703.520(b)(3)). Answer Yes here, then list them, or write None.",
+      "conditions": [
+        {
+          "questionId": "22",
+          "op": "is",
+          "value": "Insurance proceeds for a motor vehicle"
+        },
+        {
+          "questionId": "34",
+          "op": "is",
+          "value": "No"
+        }
+      ]
+    },
+    {
+      "id": "alertRule2",
+      "alertNodeId": "501",
+      "mode": "all",
+      "message": "You claim property you use in your trade, business or profession (Code of Civil Procedure section 704.060). The claim must then also list the other property of that kind you own, alone or with other people, or say you own none (section 703.520(b)(3)). Answer Yes here, then list it, or write None.",
+      "conditions": [
+        {
+          "questionId": "26",
+          "op": "is",
+          "value": "Tools of trade"
+        },
+        {
+          "questionId": "34",
+          "op": "is",
+          "value": "No"
+        }
+      ]
+    },
+    {
+      "id": "alertRule3",
+      "alertNodeId": "504",
+      "mode": "all",
+      "message": "You claim property you use in your trade, business or profession (Code of Civil Procedure section 704.060). The claim must then also list the other property of that kind you own, alone or with other people, or say you own none (section 703.520(b)(3)). Answer Yes here, then list it, or write None.",
+      "conditions": [
+        {
+          "questionId": "26",
+          "op": "is",
+          "value": "Books"
+        },
+        {
+          "questionId": "34",
+          "op": "is",
+          "value": "No"
+        }
+      ]
+    },
+    {
+      "id": "alertRule4",
+      "alertNodeId": "507",
+      "mode": "all",
+      "message": "You claim property you use in your trade, business or profession (Code of Civil Procedure section 704.060). The claim must then also list the other property of that kind you own, alone or with other people, or say you own none (section 703.520(b)(3)). Answer Yes here, then list it, or write None.",
+      "conditions": [
+        {
+          "questionId": "26",
+          "op": "is",
+          "value": "Uniforms"
+        },
+        {
+          "questionId": "34",
+          "op": "is",
+          "value": "No"
+        }
+      ]
+    },
+    {
+      "id": "alertRule5",
+      "alertNodeId": "510",
+      "mode": "all",
+      "message": "You claim life insurance (Code of Civil Procedure section 704.100). The claim must then also list the other life insurance policies you or your spouse own, or say there are none (section 703.520(b)(3)). Answer Yes here, then list them, or write None.",
+      "conditions": [
+        {
+          "questionId": "22",
+          "op": "is",
+          "value": "Life insurance (group)"
+        },
+        {
+          "questionId": "34",
+          "op": "is",
+          "value": "No"
+        }
+      ]
+    },
+    {
+      "id": "alertRule6",
+      "alertNodeId": "513",
+      "mode": "all",
+      "message": "You claim life insurance (Code of Civil Procedure section 704.100). The claim must then also list the other life insurance policies you or your spouse own, or say there are none (section 703.520(b)(3)). Answer Yes here, then list them, or write None.",
+      "conditions": [
+        {
+          "questionId": "22",
+          "op": "is",
+          "value": "Life insurance (individual)"
+        },
+        {
+          "questionId": "34",
+          "op": "is",
+          "value": "No"
+        }
+      ]
+    },
+    {
+      "id": "alertRule7",
+      "alertNodeId": "516",
+      "mode": "all",
+      "message": "You chose deposit accounts (hardship). That law protects money in an account only as far as you need it to support yourself, your spouse and the people who depend on you (Code of Civil Procedure section 704.225). A claim like that must include a Financial Statement about your household (section 703.530). Answer Yes here, and this interview fills it in. Or take that line off if you don't claim you need the money.",
+      "conditions": [
+        {
+          "questionId": "19",
+          "op": "is",
+          "value": "Deposit accounts (hardship)"
+        },
+        {
+          "questionId": "31",
+          "op": "is",
+          "value": "No"
+        }
+      ]
+    }
+  ],
   "linkedCheckboxes": [],
   "inverseCheckboxes": [],
   "fieldCapacity": {
@@ -9771,6 +10374,96 @@
       }
     },
     {
+      "nameId": "ej160_served_ymd",
+      "_why": "Scenario rollout, December 15, 2026 (queue #59, ej160): a claim of exemption must reach the levying officer within 15 days after the Notice of Levy is served on the judgment debtor, or 20 days when it is served by mail (Code Civ. Proc. sec. 703.520(a)); for a personal debt (sec. 683.110(d)) it may be made later, though the levying officer may release the property after 20 days (sec. 703.520(c)); an exemption not claimed in time is waived (sec. 703.030(a)) unless the court relieves the person under sec. 473 (sec. 703.030(c)). The interview now asks how and when the notice came and what the debt was for. The date as one number, YYYYMMDD.",
+      "formula": {
+        "expr": "digits(ej160_served_date)",
+        "when": "ej160_served_date"
+      }
+    },
+    {
+      "nameId": "ej160_served_yy",
+      "_why": "Scenario rollout, December 15, 2026 (queue #59, ej160): a claim of exemption must reach the levying officer within 15 days after the Notice of Levy is served on the judgment debtor, or 20 days when it is served by mail (Code Civ. Proc. sec. 703.520(a)); for a personal debt (sec. 683.110(d)) it may be made later, though the levying officer may release the property after 20 days (sec. 703.520(c)); an exemption not claimed in time is waived (sec. 703.030(a)) unless the court relieves the person under sec. 473 (sec. 703.030(c)). The interview now asks how and when the notice came and what the debt was for. Its year, counted from March so a leap day falls at the end (the days-from-civil count).",
+      "formula": {
+        "expr": "floor(ej160_served_ymd / 10000) - if((floor(ej160_served_ymd / 100) - 100 * floor(ej160_served_ymd / 10000)) <= 2, 1, 0)",
+        "when": "ej160_served_date",
+        "decimals": 0,
+        "plain": true
+      }
+    },
+    {
+      "nameId": "ej160_served_day",
+      "_why": "Scenario rollout, December 15, 2026 (queue #59, ej160): a claim of exemption must reach the levying officer within 15 days after the Notice of Levy is served on the judgment debtor, or 20 days when it is served by mail (Code Civ. Proc. sec. 703.520(a)); for a personal debt (sec. 683.110(d)) it may be made later, though the levying officer may release the property after 20 days (sec. 703.520(c)); an exemption not claimed in time is waived (sec. 703.030(a)) unless the court relieves the person under sec. 473 (sec. 703.030(c)). The interview now asks how and when the notice came and what the debt was for. The date as a count of days, so two dates subtract to the days between them.",
+      "formula": {
+        "expr": "365 * ej160_served_yy + floor(ej160_served_yy / 4) - floor(ej160_served_yy / 100) + floor(ej160_served_yy / 400) + floor((153 * ((floor(ej160_served_ymd / 100) - 100 * floor(ej160_served_ymd / 10000)) + if((floor(ej160_served_ymd / 100) - 100 * floor(ej160_served_ymd / 10000)) <= 2, 9, -3)) + 2) / 5) + ej160_served_ymd - 100 * floor(ej160_served_ymd / 100)",
+        "when": "ej160_served_date",
+        "decimals": 0,
+        "plain": true
+      }
+    },
+    {
+      "nameId": "ej160_today_ymd",
+      "_why": "Scenario rollout, December 15, 2026 (queue #59, ej160): a claim of exemption must reach the levying officer within 15 days after the Notice of Levy is served on the judgment debtor, or 20 days when it is served by mail (Code Civ. Proc. sec. 703.520(a)); for a personal debt (sec. 683.110(d)) it may be made later, though the levying officer may release the property after 20 days (sec. 703.520(c)); an exemption not claimed in time is waived (sec. 703.030(a)) unless the court relieves the person under sec. 473 (sec. 703.030(c)). The interview now asks how and when the notice came and what the debt was for. Today as one number, YYYYMMDD (current_date is MM-DD-YYYY).",
+      "formula": {
+        "expr": "digits(current_date, 5, 4) * 10000 + digits(current_date, 1, 2) * 100 + digits(current_date, 3, 2)",
+        "decimals": 0,
+        "plain": true
+      }
+    },
+    {
+      "nameId": "ej160_today_yy",
+      "_why": "Scenario rollout, December 15, 2026 (queue #59, ej160): a claim of exemption must reach the levying officer within 15 days after the Notice of Levy is served on the judgment debtor, or 20 days when it is served by mail (Code Civ. Proc. sec. 703.520(a)); for a personal debt (sec. 683.110(d)) it may be made later, though the levying officer may release the property after 20 days (sec. 703.520(c)); an exemption not claimed in time is waived (sec. 703.030(a)) unless the court relieves the person under sec. 473 (sec. 703.030(c)). The interview now asks how and when the notice came and what the debt was for. Its year, counted from March.",
+      "formula": {
+        "expr": "floor(ej160_today_ymd / 10000) - if((floor(ej160_today_ymd / 100) - 100 * floor(ej160_today_ymd / 10000)) <= 2, 1, 0)",
+        "decimals": 0,
+        "plain": true
+      }
+    },
+    {
+      "nameId": "ej160_today_day",
+      "_why": "Scenario rollout, December 15, 2026 (queue #59, ej160): a claim of exemption must reach the levying officer within 15 days after the Notice of Levy is served on the judgment debtor, or 20 days when it is served by mail (Code Civ. Proc. sec. 703.520(a)); for a personal debt (sec. 683.110(d)) it may be made later, though the levying officer may release the property after 20 days (sec. 703.520(c)); an exemption not claimed in time is waived (sec. 703.030(a)) unless the court relieves the person under sec. 473 (sec. 703.030(c)). The interview now asks how and when the notice came and what the debt was for. Today as a count of days.",
+      "formula": {
+        "expr": "365 * ej160_today_yy + floor(ej160_today_yy / 4) - floor(ej160_today_yy / 100) + floor(ej160_today_yy / 400) + floor((153 * ((floor(ej160_today_ymd / 100) - 100 * floor(ej160_today_ymd / 10000)) + if((floor(ej160_today_ymd / 100) - 100 * floor(ej160_today_ymd / 10000)) <= 2, 9, -3)) + 2) / 5) + ej160_today_ymd - 100 * floor(ej160_today_ymd / 100)",
+        "decimals": 0,
+        "plain": true
+      }
+    },
+    {
+      "nameId": "ej160_late_flag",
+      "_why": "Scenario rollout, December 15, 2026 (queue #59, ej160): a claim of exemption must reach the levying officer within 15 days after the Notice of Levy is served on the judgment debtor, or 20 days when it is served by mail (Code Civ. Proc. sec. 703.520(a)); for a personal debt (sec. 683.110(d)) it may be made later, though the levying officer may release the property after 20 days (sec. 703.520(c)); an exemption not claimed in time is waived (sec. 703.030(a)) unless the court relieves the person under sec. 473 (sec. 703.030(c)). The interview now asks how and when the notice came and what the debt was for. 1 when the usual deadline has passed (15 days after the notice was handed over, 20 after it was mailed), blank otherwise; the checklist reads it (a step for a late claim on a personal debt, and one for a person not sure what the debt was for).",
+      "formula": {
+        "expr": "ej160_today_day - ej160_served_day > if(ej160_served_how_hand == 1, 15, 20)",
+        "when": "ej160_served_date",
+        "decimals": 0,
+        "plain": true,
+        "blankWhenZero": true
+      }
+    },
+    {
+      "nameId": "ej160_served_future_check",
+      "_why": "Scenario rollout, December 15, 2026 (queue #59, ej160): a claim of exemption must reach the levying officer within 15 days after the Notice of Levy is served on the judgment debtor, or 20 days when it is served by mail (Code Civ. Proc. sec. 703.520(a)); for a personal debt (sec. 683.110(d)) it may be made later, though the levying officer may release the property after 20 days (sec. 703.520(c)); an exemption not claimed in time is waived (sec. 703.030(a)) unless the court relieves the person under sec. 473 (sec. 703.030(c)). The interview now asks how and when the notice came and what the debt was for. A date still to come can't be when the notice was handed over or mailed.",
+      "formula": {
+        "expr": "ej160_served_day > ej160_today_day",
+        "when": "ej160_served_date"
+      },
+      "holdWhere": [
+        "ej160_served_date"
+      ],
+      "holdNext": "That date hasn't come yet. Give the date the Notice of Levy was handed to you, or mailed to you."
+    },
+    {
+      "nameId": "ej160_late_stop_check",
+      "_why": "Scenario rollout, December 15, 2026 (queue #59, ej160): a claim of exemption must reach the levying officer within 15 days after the Notice of Levy is served on the judgment debtor, or 20 days when it is served by mail (Code Civ. Proc. sec. 703.520(a)); for a personal debt (sec. 683.110(d)) it may be made later, though the levying officer may release the property after 20 days (sec. 703.520(c)); an exemption not claimed in time is waived (sec. 703.030(a)) unless the court relieves the person under sec. 473 (sec. 703.030(c)). The interview now asks how and when the notice came and what the debt was for. Past the deadline for a debt that isn't a personal debt holds Next with why and the way left (a motion, sec. 473(b)). It waits 4 days past the deadline before it holds, because a deadline whose last day is a weekend or court holiday moves to the next court day (Code Civ. Proc. secs. 12a, 12b), and the page can't tell holidays; and it gives a notice mailed outside California 35 days (sec. 684.120(b) adds 10 days for an address elsewhere in the United States and 20 outside it), so no one still in time is held.",
+      "formula": {
+        "expr": "ej160_debt_kind_other == 1 && ej160_today_day - ej160_served_day > if(ej160_served_how_hand == 1, 15, if(ej160_served_how_mail == 1, 20, 35)) + 4",
+        "when": "ej160_served_date"
+      },
+      "holdWhere": [
+        "ej160_served_date"
+      ],
+      "holdNext": "Your deadline to file this claim has passed. For a debt that isn't a personal debt, you had 15 days after the Notice of Levy was handed to you, or 20 days after it was mailed to you (Code of Civil Procedure section 703.520). A claim not made in time is lost (section 703.030). A judge can still let you claim it late. To ask, you file a written request called a motion with the court, and show a good reason, like a mistake or something you couldn't help (sections 703.030(c) and 473(b)). Act fast: the levying officer may give the money or property to the creditor at any time. Your court's self-help center or a lawyer can help. If the debt was for personal, family or household things, change your answer about the debt: you can still file this claim (section 703.520(c)). If a date is wrong, fix it."
+    },
+    {
       "nameId": "case_short_title",
       "_why": "The short title on page 2 and on MC-025's header: plaintiff v. defendant, from the caption.",
       "joinFields": {
@@ -10209,6 +10902,13 @@
       "question": {
         "maximum": {
           "values": {
+            "ej160_levy_kind": "Other property, like a car, tools, or things in my home",
+            "ej160_levy_kind_dropdown": "Other property, like a car, tools, or things in my home",
+            "ej160_debt_kind": "I'm not sure",
+            "ej160_debt_kind_dropdown": "I'm not sure",
+            "ej160_served_how": "It was mailed to me outside California",
+            "ej160_served_how_dropdown": "It was mailed to me outside California",
+            "ej160_served_date": "2024-06-15",
             "ej160_court_address": "ej160_court_street Maria Elena Rodriguez-Vasquez 1847 North W[end], ej160_court_city Maria Elen[end], 90210",
             "ej160_court_county_name": "ej160_court_county_name Maria Elenax[end]",
             "ej160_court_branch": "ej160_court_branch Maria Elena Rodriguez-Vasquez 1847 North W[end]",
@@ -10684,6 +11384,9 @@
             "ej160_debtor_name_address": "ej160_debtor_name, ej160_debtor_street, ej160_debtor_city, WY 90210",
             "ej160_law_list": "CCP §§ 704.070, 706.050, 706.051 (wages); CCP §§ 704.070, 706.050; 15 USC § 1673(a) (earnings); CCP § 704.070 (cash); CCP § 704.113 (vacation credits, public employees); Lab C § 404 (employment bonds); CCP § 704.220 (deposit accounts); CCP § 704.225 (deposit accounts, hardship); CCP § 704.080 (Social Security direct deposit); CCP § 704.080 (SSI direct deposit); CCP § 704.080 (public benefits direct deposit); Fin C § 17410 (escrow or trust funds); Welf & I C § 4880(c) (ABLE account); CCP § 704.105 (Scholarshare); Fin C § 1875 (travelers check sales proceeds); 42 USC § 407 (Social Security); 42 USC §§ 1383(d), 407 (Supplemental Security Income); CCP § 704.170; Welf & I C § 17409 (public assistance); CCP § 704.120 (unemployment benefits); CCP § 704.130 (disability insurance benefits); CCP § 704.130 (health insurance benefits); CCP § 704.160 (workers' compensation); 38 USC § 5301 (veterans benefits); 38 USC § 1562 (Medal of Honor benefits); CCP § 704.180 (relocation benefits); CCP § 704.190 (student aid); Ed C § 21116 (educational grant); CCP § 704.230 (FEMA funds); CCP § 704.170 (charity); CCP § 704.120 (strike benefits); 45 USC § 352(e) (railroad unemployment insurance); 33 USC § 916 (longshore and harbor workers); 33 USC § 775 (lighthouse keepers surviving spouses); CCP §§ 704.130, 704.170 (fraternal organization benefits); CCP § 704.115 (private retirement); CCP § 704.110 (public retirement); CCP § 704.110 (public employees benefits); Ins C §§ 10498.5, 10498.6 (segregated benefit funds); 5 USC § 8346 (federal civil service retirement); 45 USC § 231m (railroad retirement); 10 USC § 1440 (military retirement); 10 USC § 1450 (military survivors); CCP § 704.110; Govt C § 31452 (county employees retirement); CCP § 704.110; Govt C § 31913 (peace officers retirement); CCP § 704.110; Govt C § 32210 (fire service retirement); CCP § 704.110; Govt C § 9359.3 (legislators retirement); 28 USC § 376(n) (federal judges survivors); CCP § 704.110; Pub Util C § 28896 (BART District); CCP § 704.110; Pub Util C § 25337 (transit district retirement); CCP § 704.110; Pub Util C § 12337 (municipal utility district retirement); CCP § 704.110 (irrigation system retirement); CCP § 704.100 (group life insurance); CCP § 704.100 (individual life insurance); CCP § 704.130 (disability insurance); CCP § 704.110 (fraternal benefit society); CCP § 704.010 (motor vehicle insurance proceeds); CCP §§ 704.720, 704.730 (homestead); CCP § 704.740 (dwelling house); CCP § 704.710 (housetrailer); CCP § 704.710 (mobilehome); CCP § 704.030 (residential building materials); CCP § 704.720(b) (condemnation proceeds); CCP § 704.010 (motor vehicle); CCP §§ 704.060, 704.710 (boats); CCP § 704.020 (household furnishings and appliances); CCP § 704.020 (clothing); CCP § 704.020 (provisions and fuel); CCP § 704.020 (personal effects); CCP § 704.040 (jewelry, art and heirlooms); CCP § 704.050 (health aids); CCP § 704.200 (cemetery plots); Health & SC § 7925 (cemetery land proceeds); CCP § 704.060 (tools of trade); CCP § 704.060 (books); CCP § 704.060 (uniforms); CCP §§ 695.060, 699.720(a)(1) (business licenses); CCP § 704.140 (personal injury); CCP § 704.150 (wrongful death); CCP § 704.160 (workers' compensation claims); CCP § 704.090 (prisoner's funds); CCP § 704.210 (property not subject to enforcement); 50 USC § 523(b) (servicemembers property); 50 USC § 3934 (military personnel property); CCP § 1801 (general assignment for benefit of creditors)",
             "ej160_laws": "CCP §§ 704.070, 706.050, 706.051 (wages); CCP §§ 704.070, 706.050; 15 USC § 1673(a) (earnings); CCP § 704.070 (cash); CCP § 704.113 (vacation credits, public employees); Lab C § 404 (employment bonds); CCP § 704.220 (deposit accounts); CCP § 704.225 (deposit accounts, hardship); CCP § 704.080 (Social Security direct deposit); CCP § 704.080 (SSI direct deposit); CCP § 704.080 (public benefits direct deposit); Fin C § 17410 (escrow or trust funds); Welf & I C § 4880(c) (ABLE account); CCP § 704.105 (Scholarshare); Fin C § 1875 (travelers check sales proceeds); 42 USC § 407 (Social Security); 42 USC §§ 1383(d), 407 (Supplemental Security Income); CCP § 704.170; Welf & I C § 17409 (public assistance); CCP § 704.120 (unemployment benefits); CCP § 704.130 (disability insurance benefits); CCP § 704.130 (health insurance benefits); CCP § 704.160 (workers' compensation); 38 USC § 5301 (veterans benefits); 38 USC § 1562 (Medal of Honor benefits); CCP § 704.180 (relocation benefits); CCP § 704.190 (student aid); Ed C § 21116 (educational grant); CCP § 704.230 (FEMA funds); CCP § 704.170 (charity); CCP § 704.120 (strike benefits); 45 USC § 352(e) (railroad unemployment insurance); 33 USC § 916 (longshore and harbor workers); 33 USC § 775 (lighthouse keepers surviving spouses); CCP §§ 704.130, 704.170 (fraternal organization benefits); CCP § 704.115 (private retirement); CCP § 704.110 (public retirement); CCP § 704.110 (public employees benefits); Ins C §§ 10498.5, 10498.6 (segregated benefit funds); 5 USC § 8346 (federal civil service retirement); 45 USC § 231m (railroad retirement); 10 USC § 1440 (military retirement); 10 USC § 1450 (military survivors); CCP § 704.110; Govt C § 31452 (county employees retirement); CCP § 704.110; Govt C § 31913 (peace officers retirement); CCP § 704.110; Govt C § 32210 (fire service retirement); CCP § 704.110; Govt C § 9359.3 (legislators retirement); 28 USC § 376(n) (federal judges survivors); CCP § 704.110; Pub Util C § 28896 (BART District); CCP § 704.110; Pub Util C § 25337 (transit district retirement); CCP § 704.110; Pub Util C § 12337 (municipal utility district retirement); CCP § 704.110 (irrigation system retirement); CCP § 704.100 (group life insurance); CCP § 704.100 (individual life insurance); CCP § 704.130 (disability insurance); CCP § 704.110 (fraternal benefit society); CCP § 704.010 (motor vehicle insurance proceeds); CCP §§ 704.720, 704.730 (homestead); CCP § 704.740 (dwelling house); CCP § 704.710 (housetrailer); CCP § 704.710 (mobilehome); CCP § 704.030 (residential building materials); CCP § 704.720(b) (condemnation proceeds); CCP § 704.010 (motor vehicle); CCP §§ 704.060, 704.710 (boats); CCP § 704.020 (household furnishings and appliances); CCP § 704.020 (clothing); CCP § 704.020 (provisions and fuel); CCP § 704.020 (personal effects); CCP § 704.040 (jewelry, art and heirlooms); CCP § 704.050 (health aids); CCP § 704.200 (cemetery plots); Health & SC § 7925 (cemetery land proceeds); CCP § 704.060 (tools of trade); CCP § 704.060 (books); CCP § 704.060 (uniforms); CCP §§ 695.060, 699.720(a)(1) (business licenses); CCP § 704.140 (personal injury); CCP § 704.150 (wrongful death); CCP § 704.160 (workers' compensation claims); CCP § 704.090 (prisoner's funds); CCP § 704.210 (property not subject to enforcement); 50 USC § 523(b) (servicemembers property); 50 USC § 3934 (military personnel property); CCP § 1801 (general assignment for benefit of creditors); ej160_other_law",
+            "ej160_served_ymd": "20240615",
+            "ej160_served_yy": "2024",
+            "ej160_served_day": "739358",
             "ej165_short_title": "ej160_plaintiff_name Maria Elena Rodriguez-Vasquez[end] v. ej160_defendant_name Maria Elena Rodriguez-Vasquez[end]",
             "ej165_levying_file": "~cer_file_number[end]",
             "ej165_case_number": "~e_number[end]",
@@ -10737,6 +11440,9 @@
             "ej165_ewo_in_effect_yes": true,
             "ej165_assignment_in_effect_yes": true,
             "ej160_claimant_role_agent": true,
+            "ej160_levy_kind_property": true,
+            "ej160_debt_kind_unsure": true,
+            "ej160_served_how_mail_out": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -10747,6 +11453,10 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-64",
+            "question-container-65",
+            "question-container-66",
+            "question-container-67",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -10810,10 +11520,17 @@
             "question-container-62"
           ],
           "markers": true,
-          "logic": "20201:hj1htr"
+          "logic": "21735:o7t5y3"
         },
         "minimum": {
           "values": {
+            "ej160_levy_kind": "Other property, like a car, tools, or things in my home",
+            "ej160_levy_kind_dropdown": "Other property, like a car, tools, or things in my home",
+            "ej160_debt_kind": "I'm not sure",
+            "ej160_debt_kind_dropdown": "I'm not sure",
+            "ej160_served_how": "It was mailed to me outside California",
+            "ej160_served_how_dropdown": "It was mailed to me outside California",
+            "ej160_served_date": "2024-06-15",
             "ej160_court_address": "ej160_court_street, ej160_court_city, 90210",
             "ej160_court_county_name": "ej160_court_county_name",
             "ej160_court_branch": "ej160_court_branch",
@@ -10891,6 +11608,9 @@
             "ej160_debtor_cityline": "ej160_debtor_city, IL 90210",
             "ej160_debtor_name_address": "ej160_debtor_name, ej160_debtor_street, ej160_debtor_city, IL 90210",
             "ej160_laws": "ej160_other_law",
+            "ej160_served_ymd": "20240615",
+            "ej160_served_yy": "2024",
+            "ej160_served_day": "739358",
             "ej165_short_title": "ej160_plaintiff_name v. ej160_defendant_name",
             "ej165_levying_file": "ej160_levying_officer_file_number",
             "ej165_case_number": "case_number",
@@ -10906,6 +11626,9 @@
             "ej160_has_automatic_no": true,
             "ej160_item9_no": true,
             "ej160_claimant_role_agent": true,
+            "ej160_levy_kind_property": true,
+            "ej160_debt_kind_unsure": true,
+            "ej160_served_how_mail_out": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -10916,6 +11639,10 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-64",
+            "question-container-65",
+            "question-container-66",
+            "question-container-67",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -10940,13 +11667,20 @@
             "question-container-39"
           ],
           "markers": true,
-          "logic": "20201:hj1htr"
+          "logic": "21735:o7t5y3"
         },
-        "bakedAt": "2026-12-10T01:40:24.660Z"
+        "bakedAt": "2026-12-22T22:06:17.936Z"
       },
       "section": {
         "maximum": {
           "values": {
+            "ej160_levy_kind": "Other property, like a car, tools, or things in my home",
+            "ej160_levy_kind_dropdown": "Other property, like a car, tools, or things in my home",
+            "ej160_debt_kind": "I'm not sure",
+            "ej160_debt_kind_dropdown": "I'm not sure",
+            "ej160_served_how": "It was mailed to me outside California",
+            "ej160_served_how_dropdown": "It was mailed to me outside California",
+            "ej160_served_date": "2024-06-15",
             "ej160_court_address": "ej160_court_street Maria Elena Rodriguez-Vasquez 1847 North W[end], ej160_court_city Maria Elen[end], 90210",
             "ej160_court_county_name": "ej160_court_county_name Maria Elenax[end]",
             "ej160_court_branch": "ej160_court_branch Maria Elena Rodriguez-Vasquez 1847 North W[end]",
@@ -11422,6 +12156,9 @@
             "ej160_debtor_name_address": "ej160_debtor_name, ej160_debtor_street, ej160_debtor_city, WY 90210",
             "ej160_law_list": "CCP §§ 704.070, 706.050, 706.051 (wages); CCP §§ 704.070, 706.050; 15 USC § 1673(a) (earnings); CCP § 704.070 (cash); CCP § 704.113 (vacation credits, public employees); Lab C § 404 (employment bonds); CCP § 704.220 (deposit accounts); CCP § 704.225 (deposit accounts, hardship); CCP § 704.080 (Social Security direct deposit); CCP § 704.080 (SSI direct deposit); CCP § 704.080 (public benefits direct deposit); Fin C § 17410 (escrow or trust funds); Welf & I C § 4880(c) (ABLE account); CCP § 704.105 (Scholarshare); Fin C § 1875 (travelers check sales proceeds); 42 USC § 407 (Social Security); 42 USC §§ 1383(d), 407 (Supplemental Security Income); CCP § 704.170; Welf & I C § 17409 (public assistance); CCP § 704.120 (unemployment benefits); CCP § 704.130 (disability insurance benefits); CCP § 704.130 (health insurance benefits); CCP § 704.160 (workers' compensation); 38 USC § 5301 (veterans benefits); 38 USC § 1562 (Medal of Honor benefits); CCP § 704.180 (relocation benefits); CCP § 704.190 (student aid); Ed C § 21116 (educational grant); CCP § 704.230 (FEMA funds); CCP § 704.170 (charity); CCP § 704.120 (strike benefits); 45 USC § 352(e) (railroad unemployment insurance); 33 USC § 916 (longshore and harbor workers); 33 USC § 775 (lighthouse keepers surviving spouses); CCP §§ 704.130, 704.170 (fraternal organization benefits); CCP § 704.115 (private retirement); CCP § 704.110 (public retirement); CCP § 704.110 (public employees benefits); Ins C §§ 10498.5, 10498.6 (segregated benefit funds); 5 USC § 8346 (federal civil service retirement); 45 USC § 231m (railroad retirement); 10 USC § 1440 (military retirement); 10 USC § 1450 (military survivors); CCP § 704.110; Govt C § 31452 (county employees retirement); CCP § 704.110; Govt C § 31913 (peace officers retirement); CCP § 704.110; Govt C § 32210 (fire service retirement); CCP § 704.110; Govt C § 9359.3 (legislators retirement); 28 USC § 376(n) (federal judges survivors); CCP § 704.110; Pub Util C § 28896 (BART District); CCP § 704.110; Pub Util C § 25337 (transit district retirement); CCP § 704.110; Pub Util C § 12337 (municipal utility district retirement); CCP § 704.110 (irrigation system retirement); CCP § 704.100 (group life insurance); CCP § 704.100 (individual life insurance); CCP § 704.130 (disability insurance); CCP § 704.110 (fraternal benefit society); CCP § 704.010 (motor vehicle insurance proceeds); CCP §§ 704.720, 704.730 (homestead); CCP § 704.740 (dwelling house); CCP § 704.710 (housetrailer); CCP § 704.710 (mobilehome); CCP § 704.030 (residential building materials); CCP § 704.720(b) (condemnation proceeds); CCP § 704.010 (motor vehicle); CCP §§ 704.060, 704.710 (boats); CCP § 704.020 (household furnishings and appliances); CCP § 704.020 (clothing); CCP § 704.020 (provisions and fuel); CCP § 704.020 (personal effects); CCP § 704.040 (jewelry, art and heirlooms); CCP § 704.050 (health aids); CCP § 704.200 (cemetery plots); Health & SC § 7925 (cemetery land proceeds); CCP § 704.060 (tools of trade); CCP § 704.060 (books); CCP § 704.060 (uniforms); CCP §§ 695.060, 699.720(a)(1) (business licenses); CCP § 704.140 (personal injury); CCP § 704.150 (wrongful death); CCP § 704.160 (workers' compensation claims); CCP § 704.090 (prisoner's funds); CCP § 704.210 (property not subject to enforcement); 50 USC § 523(b) (servicemembers property); 50 USC § 3934 (military personnel property); CCP § 1801 (general assignment for benefit of creditors)",
             "ej160_laws": "CCP §§ 704.070, 706.050, 706.051 (wages); CCP §§ 704.070, 706.050; 15 USC § 1673(a) (earnings); CCP § 704.070 (cash); CCP § 704.113 (vacation credits, public employees); Lab C § 404 (employment bonds); CCP § 704.220 (deposit accounts); CCP § 704.225 (deposit accounts, hardship); CCP § 704.080 (Social Security direct deposit); CCP § 704.080 (SSI direct deposit); CCP § 704.080 (public benefits direct deposit); Fin C § 17410 (escrow or trust funds); Welf & I C § 4880(c) (ABLE account); CCP § 704.105 (Scholarshare); Fin C § 1875 (travelers check sales proceeds); 42 USC § 407 (Social Security); 42 USC §§ 1383(d), 407 (Supplemental Security Income); CCP § 704.170; Welf & I C § 17409 (public assistance); CCP § 704.120 (unemployment benefits); CCP § 704.130 (disability insurance benefits); CCP § 704.130 (health insurance benefits); CCP § 704.160 (workers' compensation); 38 USC § 5301 (veterans benefits); 38 USC § 1562 (Medal of Honor benefits); CCP § 704.180 (relocation benefits); CCP § 704.190 (student aid); Ed C § 21116 (educational grant); CCP § 704.230 (FEMA funds); CCP § 704.170 (charity); CCP § 704.120 (strike benefits); 45 USC § 352(e) (railroad unemployment insurance); 33 USC § 916 (longshore and harbor workers); 33 USC § 775 (lighthouse keepers surviving spouses); CCP §§ 704.130, 704.170 (fraternal organization benefits); CCP § 704.115 (private retirement); CCP § 704.110 (public retirement); CCP § 704.110 (public employees benefits); Ins C §§ 10498.5, 10498.6 (segregated benefit funds); 5 USC § 8346 (federal civil service retirement); 45 USC § 231m (railroad retirement); 10 USC § 1440 (military retirement); 10 USC § 1450 (military survivors); CCP § 704.110; Govt C § 31452 (county employees retirement); CCP § 704.110; Govt C § 31913 (peace officers retirement); CCP § 704.110; Govt C § 32210 (fire service retirement); CCP § 704.110; Govt C § 9359.3 (legislators retirement); 28 USC § 376(n) (federal judges survivors); CCP § 704.110; Pub Util C § 28896 (BART District); CCP § 704.110; Pub Util C § 25337 (transit district retirement); CCP § 704.110; Pub Util C § 12337 (municipal utility district retirement); CCP § 704.110 (irrigation system retirement); CCP § 704.100 (group life insurance); CCP § 704.100 (individual life insurance); CCP § 704.130 (disability insurance); CCP § 704.110 (fraternal benefit society); CCP § 704.010 (motor vehicle insurance proceeds); CCP §§ 704.720, 704.730 (homestead); CCP § 704.740 (dwelling house); CCP § 704.710 (housetrailer); CCP § 704.710 (mobilehome); CCP § 704.030 (residential building materials); CCP § 704.720(b) (condemnation proceeds); CCP § 704.010 (motor vehicle); CCP §§ 704.060, 704.710 (boats); CCP § 704.020 (household furnishings and appliances); CCP § 704.020 (clothing); CCP § 704.020 (provisions and fuel); CCP § 704.020 (personal effects); CCP § 704.040 (jewelry, art and heirlooms); CCP § 704.050 (health aids); CCP § 704.200 (cemetery plots); Health & SC § 7925 (cemetery land proceeds); CCP § 704.060 (tools of trade); CCP § 704.060 (books); CCP § 704.060 (uniforms); CCP §§ 695.060, 699.720(a)(1) (business licenses); CCP § 704.140 (personal injury); CCP § 704.150 (wrongful death); CCP § 704.160 (workers' compensation claims); CCP § 704.090 (prisoner's funds); CCP § 704.210 (property not subject to enforcement); 50 USC § 523(b) (servicemembers property); 50 USC § 3934 (military personnel property); CCP § 1801 (general assignment for benefit of creditors); ej160_other_law",
+            "ej160_served_ymd": "20240615",
+            "ej160_served_yy": "2024",
+            "ej160_served_day": "739358",
             "ej165_short_title": "ej160_plaintiff_name Maria Elena Rodriguez-Vasquez[end] v. ej160_defendant_name Maria Elena Rodriguez-Vasquez[end]",
             "ej165_levying_file": "~cer_file_number[end]",
             "ej165_case_number": "~e_number[end]",
@@ -11475,6 +12212,9 @@
             "ej165_ewo_in_effect_yes": true,
             "ej165_assignment_in_effect_yes": true,
             "ej160_claimant_role_agent": true,
+            "ej160_levy_kind_property": true,
+            "ej160_debt_kind_unsure": true,
+            "ej160_served_how_mail_out": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -11485,6 +12225,10 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-64",
+            "question-container-65",
+            "question-container-66",
+            "question-container-67",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -11548,10 +12292,17 @@
             "question-container-62"
           ],
           "markers": true,
-          "logic": "20197:15nhedv"
+          "logic": "21735:o7t5y3"
         },
         "minimum": {
           "values": {
+            "ej160_levy_kind": "Other property, like a car, tools, or things in my home",
+            "ej160_levy_kind_dropdown": "Other property, like a car, tools, or things in my home",
+            "ej160_debt_kind": "I'm not sure",
+            "ej160_debt_kind_dropdown": "I'm not sure",
+            "ej160_served_how": "It was mailed to me outside California",
+            "ej160_served_how_dropdown": "It was mailed to me outside California",
+            "ej160_served_date": "2024-06-15",
             "ej160_court_address": "ej160_court_street, ej160_court_city, 90210",
             "ej160_court_county_name": "ej160_court_county_name",
             "ej160_court_branch": "ej160_court_branch",
@@ -11629,6 +12380,9 @@
             "ej160_debtor_cityline": "ej160_debtor_city, IL 90210",
             "ej160_debtor_name_address": "ej160_debtor_name, ej160_debtor_street, ej160_debtor_city, IL 90210",
             "ej160_laws": "ej160_other_law",
+            "ej160_served_ymd": "20240615",
+            "ej160_served_yy": "2024",
+            "ej160_served_day": "739358",
             "ej165_short_title": "ej160_plaintiff_name v. ej160_defendant_name",
             "ej165_levying_file": "ej160_levying_officer_file_number",
             "ej165_case_number": "case_number",
@@ -11644,6 +12398,9 @@
             "ej160_has_automatic_no": true,
             "ej160_item9_no": true,
             "ej160_claimant_role_agent": true,
+            "ej160_levy_kind_property": true,
+            "ej160_debt_kind_unsure": true,
+            "ej160_served_how_mail_out": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -11654,6 +12411,10 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-64",
+            "question-container-65",
+            "question-container-66",
+            "question-container-67",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -11678,11 +12439,11 @@
             "question-container-39"
           ],
           "markers": true,
-          "logic": "20197:15nhedv"
+          "logic": "21735:o7t5y3"
         },
-        "bakedAt": "2026-12-10T01:40:41.476Z"
+        "bakedAt": "2026-12-22T22:06:17.936Z"
       }
     },
-    "bakedAt": "2026-12-10T01:40:41.476Z"
+    "bakedAt": "2026-12-22T22:06:17.939Z"
   }
 }

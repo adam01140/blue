@@ -33,6 +33,10 @@
         {
           "text": "You don't think you're guilty and want to fight the ticket",
           "card": "traffic-ticket-ask"
+        },
+        {
+          "text": "It's a parking ticket (ask the city or agency that gave it) or a misdemeanor (ask the court's clerk): these aren't for those",
+          "card": null
         }
       ]
     },
@@ -167,16 +171,39 @@
       {
         "name": "Traffic school (California Courts Self-Help Guide)",
         "url": "https://selfhelp.courts.ca.gov/traffic/traffic-school"
+      },
+      {
+        "name": "California Rules of Court, rule 4.335: Ability-to-pay determinations for infraction offenses",
+        "url": "https://courts.ca.gov/cms/rules/index.cfm?title=four&linkid=rule4_335"
       }
     ]
   },
   "checklists": {
     "pay-a-traffic-fine-in-installments": [
       {
-        "text": "Read the agreement. Check the citation number, the violations listed, and the total amount."
+        "text": "Read the agreement. Check the citation number, the violations listed, and the amounts in item 5. They must match what the court gave you: the first payment (at least 10%), the monthly payment, the due day and the last payment date.",
+        "if": {
+          "answer": {
+            "tr300_terms": "Yes"
+          }
+        }
       },
       {
-        "text": "Check the payment terms: the first payment (at least 10%), the monthly amount, the due day, and the last payment date."
+        "text": "Read the agreement. Check the citation number, the violations listed, and the amounts in item 4. They must match what the court gave you: the first payment (at least 10%), the monthly payment, the due day and the last payment date.",
+        "if": {
+          "answer": {
+            "tr310_terms": "Yes"
+          }
+        }
+      },
+      {
+        "text": "The clerk fills in the terms before you sign: the violations, the total, the first payment (at least 10%) and the monthly payments. Read them, and sign only if you can make every payment on time.",
+        "if": {
+          "answerAny": {
+            "tr300_terms": "No",
+            "tr310_terms": "No"
+          }
+        }
       },
       {
         "text": "Make sure the whole balance will be paid within 90 days. That is the limit for traffic school fees.",
@@ -190,13 +217,59 @@
         "text": "Read the rights you give up on page 2."
       },
       {
-        "text": "Sign and date it, with your driver's license or ID number and your address."
+        "text": "Sign and date it. Check your address under your signature, and your driver's license or ID number if you gave one."
       },
       {
-        "text": "Return it to the court clerk before your court date or extension date passes. Include proof of correction for any 'fix-it' violations."
+        "text": "Bring your signed proof of correction for the fix-it violation and give it to the clerk with the agreement (item 2). Keep a copy.",
+        "if": {
+          "answer": {
+            "tr310_fixit": "Yes, and I have proof that I fixed it"
+          }
+        }
+      },
+      {
+        "text": "Return it to the court clerk with your first payment, before your court date or extension date passes."
       },
       {
         "text": "Keep a copy. Put every due date on your calendar."
+      },
+      {
+        "text": "The court may text or call {{tr300_cell}} to remind you about payments. If your number changes, tell the court.",
+        "if": {
+          "answer": {
+            "tr300_sms": "Yes"
+          }
+        }
+      },
+      {
+        "text": "The court may text or call {{tr310_cell}} to remind you about payments. If your number changes, tell the court.",
+        "if": {
+          "answer": {
+            "tr310_sms": "Yes"
+          }
+        }
+      },
+      {
+        "text": "You gave no phone number, so the court will write to you at your address. Watch your mail, and tell the court if you move.",
+        "if": {
+          "answer": {
+            "tr300_sms": "No"
+          },
+          "answerNot": {
+            "tr300_phone_any": "*"
+          }
+        }
+      },
+      {
+        "text": "You gave no phone number, so the court will write to you at your address. Watch your mail, and tell the court if you move.",
+        "if": {
+          "answer": {
+            "tr310_sms": "No"
+          },
+          "answerNot": {
+            "tr310_phone_any": "*"
+          }
+        }
       },
       {
         "text": "Pay by each due date. There is no grace period. If you can't make a payment, contact the court right away."

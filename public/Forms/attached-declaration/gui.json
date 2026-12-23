@@ -5,12 +5,121 @@
       "sectionName": "Your Declaration's Case",
       "questions": [
         {
+          "questionId": 10,
+          "text": "Will this declaration go with another court form or paper?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "Yes, it goes with another form or paper",
+                "type": "checkbox",
+                "nodeId": "mc031s_goes_with_yes",
+                "textboxText": ""
+              },
+              {
+                "trigger": "No, I want to file it by itself",
+                "type": "checkbox",
+                "nodeId": "mc031s_goes_with_no",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "10",
+                "prevAnswer": "No, I want to file it by itself",
+                "message": "This form, MC-031, can't be filed by itself. It's made to go behind another court form or paper, and the two are filed together (form MC-031 and the California Courts Self-Help Guide say so). To give the court a declaration on its own, use a Declaration (form MC-030). FormStar's \"Declaration\" interview makes one for you."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "An attached declaration goes behind another court form or paper, such as a request or a claim, and the two are filed together. It can't be filed by itself."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "Yes, it goes with another form or paper",
+            "No, I want to file it by itself"
+          ],
+          "labels": [],
+          "nameId": "mc031s_goes_with",
+          "placeholder": ""
+        },
+        {
           "questionId": 1,
           "text": "Who is the plaintiff or petitioner?",
           "type": "text",
           "logic": {
-            "enabled": false,
-            "conditions": []
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "10",
+                "prevAnswer": "Yes, it goes with another form or paper"
+              }
+            ]
           },
           "jump": {
             "enabled": false,
@@ -47,7 +156,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "This declaration must be attached to another form or court paper before it can be filed in court (the form says so). Write the plaintiff or petitioner the way the top of that form or paper names them."
+            "text": "Write their name the way the top of the form or paper your declaration goes with names them."
           },
           "infoBox": {
             "enabled": false,
@@ -926,7 +1035,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "Write it in your own words, as many paragraphs as you need. You sign it under penalty of perjury under the laws of California, so everything in it must be true. It can be as long as you need."
+            "text": "Begin with the form and item it goes with, such as SC-100, Item 3. Some forms ask for this at the top. Then write the facts in your own words, as many paragraphs as you need. You sign it under penalty of perjury under the laws of California, so everything in it must be true."
           },
           "infoBox": {
             "enabled": false,
@@ -989,7 +1098,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 3,
-  "questionCounter": 10,
+  "questionCounter": 11,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Attached Declaration",
@@ -1187,6 +1296,8 @@
       "question": {
         "maximum": {
           "values": {
+            "mc031s_goes_with": "Yes, it goes with another form or paper",
+            "mc031s_goes_with_dropdown": "Yes, it goes with another form or paper",
             "mc031s_plaintiff_name": "mc031s_plaintiff_name",
             "mc031s_defendant_name": "mc031s_defendant_name",
             "case_number": "case_number Maria Elen[end]",
@@ -1209,6 +1320,7 @@
             "mc031s_sig_name": "mc031s_name",
             "mc031s_role_lawyer": true,
             "mc031s_side_other": true,
+            "mc031s_goes_with_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -1219,6 +1331,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-10",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -1229,10 +1342,12 @@
             "question-container-9"
           ],
           "markers": true,
-          "logic": "1937:10ooumw"
+          "logic": "2189:jtrbew"
         },
         "minimum": {
           "values": {
+            "mc031s_goes_with": "Yes, it goes with another form or paper",
+            "mc031s_goes_with_dropdown": "Yes, it goes with another form or paper",
             "mc031s_plaintiff_name": "mc031s_plaintiff_name",
             "mc031s_defendant_name": "mc031s_defendant_name",
             "case_number": "case_number",
@@ -1250,6 +1365,7 @@
             "user_county": "Los Angeles County",
             "mc031s_sig_name": "mc031s_name",
             "mc031s_role_other": true,
+            "mc031s_goes_with_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -1260,6 +1376,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-10",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -1269,13 +1386,15 @@
             "question-container-9"
           ],
           "markers": true,
-          "logic": "1937:10ooumw"
+          "logic": "2189:jtrbew"
         },
-        "bakedAt": "2026-12-10T22:48:50.390Z"
+        "bakedAt": "2026-12-15T23:48:42.839Z"
       },
       "section": {
         "maximum": {
           "values": {
+            "mc031s_goes_with": "Yes, it goes with another form or paper",
+            "mc031s_goes_with_dropdown": "Yes, it goes with another form or paper",
             "mc031s_plaintiff_name": "mc031s_plaintiff_name",
             "mc031s_defendant_name": "mc031s_defendant_name",
             "case_number": "case_number Maria Elen[end]",
@@ -1298,6 +1417,7 @@
             "mc031s_sig_name": "mc031s_name",
             "mc031s_role_lawyer": true,
             "mc031s_side_other": true,
+            "mc031s_goes_with_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -1308,6 +1428,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-10",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -1318,10 +1439,12 @@
             "question-container-9"
           ],
           "markers": true,
-          "logic": "1933:julrxo"
+          "logic": "2189:jtrbew"
         },
         "minimum": {
           "values": {
+            "mc031s_goes_with": "Yes, it goes with another form or paper",
+            "mc031s_goes_with_dropdown": "Yes, it goes with another form or paper",
             "mc031s_plaintiff_name": "mc031s_plaintiff_name",
             "mc031s_defendant_name": "mc031s_defendant_name",
             "case_number": "case_number",
@@ -1339,6 +1462,7 @@
             "user_county": "Los Angeles County",
             "mc031s_sig_name": "mc031s_name",
             "mc031s_role_other": true,
+            "mc031s_goes_with_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -1349,6 +1473,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-10",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -1358,11 +1483,11 @@
             "question-container-9"
           ],
           "markers": true,
-          "logic": "1933:julrxo"
+          "logic": "2189:jtrbew"
         },
-        "bakedAt": "2026-12-10T22:49:04.390Z"
+        "bakedAt": "2026-12-15T23:48:42.839Z"
       }
     },
-    "bakedAt": "2026-12-10T22:49:04.390Z"
+    "bakedAt": "2026-12-15T23:48:42.841Z"
   }
 }

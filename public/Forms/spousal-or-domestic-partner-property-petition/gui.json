@@ -5,12 +5,156 @@
       "sectionName": "Court and hearing",
       "questions": [
         {
-          "questionId": 1,
-          "text": "Which county is the superior court where you are filing the petition?",
+          "questionId": 110,
+          "text": "Which of these describes you?",
           "type": "dropdown",
           "logic": {
             "enabled": false,
             "conditions": []
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "I'm the surviving spouse or registered domestic partner",
+                "type": "checkbox",
+                "nodeId": "psp_role_survivor",
+                "textboxText": ""
+              },
+              {
+                "trigger": "I act for the surviving spouse or partner: I'm their personal representative, or the guardian or conservator of their estate",
+                "type": "checkbox",
+                "nodeId": "psp_role_acts_for",
+                "textboxText": ""
+              },
+              {
+                "trigger": "I'm a child, relative or friend of the person who died",
+                "type": "checkbox",
+                "nodeId": "psp_role_family",
+                "textboxText": ""
+              },
+              {
+                "trigger": "We lived together, but we weren't married or registered domestic partners",
+                "type": "checkbox",
+                "nodeId": "psp_role_unregistered",
+                "textboxText": ""
+              },
+              {
+                "trigger": "We were married or registered partners, but the divorce or end of the partnership was final before the death",
+                "type": "checkbox",
+                "nodeId": "psp_role_former",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "110",
+                "prevAnswer": "I'm a child, relative or friend of the person who died",
+                "message": "This petition is only for the surviving spouse or registered domestic partner, or for someone the law lets act for them: their personal representative, or the guardian or conservator of their estate (Probate Code section 13650; form DE-221, item 2). If property should go to you, the estate may need a probate case. FormStar's \"Open a probate estate\" interview makes that petition (form DE-111). If the estate is small, a simpler way may fit. Your court's self-help center can tell you which one."
+              },
+              {
+                "prevQuestion": "110",
+                "prevAnswer": "We lived together, but we weren't married or registered domestic partners",
+                "message": "This petition is only for a surviving spouse or a surviving registered domestic partner (Probate Code sections 13500 and 13650; Family Code section 297.5). A partner who never married the person who died, or never registered the partnership with the California Secretary of State, can't use it. Property may still pass to you under a will or trust, or because you owned it together. A lawyer or your court's self-help center can tell you how. If the estate needs a probate case, FormStar's \"Open a probate estate\" interview makes that petition (form DE-111)."
+              },
+              {
+                "prevQuestion": "110",
+                "prevAnswer": "We were married or registered partners, but the divorce or end of the partnership was final before the death",
+                "message": "Someone whose divorce, annulment or end of the partnership was final before the death is not a surviving spouse or partner, so this petition can't be used (Probate Code section 78). Property may still pass to you because you owned it together, or under a will or trust that still names you. A lawyer or your court's self-help center can tell you how."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "This petition asks the court to say that property goes to the surviving spouse or registered domestic partner of the person who died, without a probate case. Only the survivor, or someone the law lets act for them, can file it."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "I'm the surviving spouse or registered domestic partner",
+            "I act for the surviving spouse or partner: I'm their personal representative, or the guardian or conservator of their estate",
+            "I'm a child, relative or friend of the person who died",
+            "We lived together, but we weren't married or registered domestic partners",
+            "We were married or registered partners, but the divorce or end of the partnership was final before the death"
+          ],
+          "labels": [],
+          "nameId": "psp_role",
+          "placeholder": ""
+        },
+        {
+          "questionId": 1,
+          "text": "Which county is the superior court where you are filing the petition?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "110",
+                "prevAnswer": "I'm the surviving spouse or registered domestic partner"
+              },
+              {
+                "prevQuestion": "110",
+                "prevAnswer": "I act for the surviving spouse or partner: I'm their personal representative, or the guardian or conservator of their estate"
+              }
+            ]
           },
           "jump": {
             "enabled": false,
@@ -2038,7 +2182,7 @@
               {
                 "prevQuestion": "13",
                 "prevAnswer": "They lived in a different California county",
-                "message": "File this petition in the county where your spouse or partner lived when they died. Go back to the first question and choose that county."
+                "message": "This petition belongs in the superior court of the county where your spouse or partner lived when they died (Probate Code sections 7051 and 13650; form DE-221, item 4). Go back to the court question and choose that county."
               }
             ]
           },
@@ -2968,8 +3112,8 @@
             "text": ""
           },
           "subtitle": {
-            "enabled": false,
-            "text": ""
+            "enabled": true,
+            "text": "Optional. Leave it blank if you have no phone."
           },
           "infoBox": {
             "enabled": false,
@@ -3015,7 +3159,8 @@
             "height": 0
           },
           "nameId": "psp_pr_phone",
-          "placeholder": ""
+          "placeholder": "",
+          "required": false
         },
         {
           "questionId": 22,
@@ -3025,8 +3170,16 @@
             "enabled": true,
             "conditions": [
               {
-                "prevQuestion": "21",
+                "prevQuestion": "20",
                 "prevAnswer": "Any Text"
+              },
+              {
+                "prevQuestion": "19",
+                "prevAnswer": "The surviving spouse"
+              },
+              {
+                "prevQuestion": "19",
+                "prevAnswer": "The surviving registered domestic partner"
               }
             ]
           },
@@ -3122,8 +3275,16 @@
             "enabled": true,
             "conditions": [
               {
-                "prevQuestion": "21",
+                "prevQuestion": "20",
                 "prevAnswer": "Any Text"
+              },
+              {
+                "prevQuestion": "19",
+                "prevAnswer": "The surviving spouse"
+              },
+              {
+                "prevQuestion": "19",
+                "prevAnswer": "The surviving registered domestic partner"
               }
             ]
           },
@@ -10019,7 +10180,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 15,
-  "questionCounter": 110,
+  "questionCounter": 111,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Spousal or Domestic Partner Property Petition",
@@ -18768,6 +18929,8 @@
       "question": {
         "maximum": {
           "values": {
+            "psp_role": "I act for the surviving spouse or partner: I'm their personal representative, or the guardian or conservator of their estate",
+            "psp_role_dropdown": "I act for the surviving spouse or partner: I'm their personal representative, or the guardian or conservator of their estate",
             "psp_court_county": "Yuba",
             "psp_court_county_yuba": true,
             "psp_court_county_dropdown": "Yuba",
@@ -19911,6 +20074,7 @@
             "pspfw001_reason_not_enough_income": true,
             "pspfw001_request_payments": true,
             "pspfw001_other_facts_yes": true,
+            "psp_role_acts_for": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -19921,6 +20085,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-110",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -20000,10 +20165,12 @@
             "question-container-106"
           ],
           "markers": true,
-          "logic": "24239:xiyvwx"
+          "logic": "25264:1l22nyc"
         },
         "minimum": {
           "values": {
+            "psp_role": "I act for the surviving spouse or partner: I'm their personal representative, or the guardian or conservator of their estate",
+            "psp_role_dropdown": "I act for the surviving spouse or partner: I'm their personal representative, or the guardian or conservator of their estate",
             "psp_court_county": "Del Norte",
             "psp_court_county_del_norte": true,
             "psp_court_county_dropdown": "Del Norte",
@@ -20149,6 +20316,7 @@
             "psp_probate_none_q": true,
             "psp_fee_waiver_no": true,
             "psp120_proof_now_no": true,
+            "psp_role_acts_for": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -20159,6 +20327,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-110",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -20189,13 +20358,15 @@
             "question-container-84"
           ],
           "markers": true,
-          "logic": "24239:xiyvwx"
+          "logic": "25264:1l22nyc"
         },
-        "bakedAt": "2026-12-11T01:05:20.161Z"
+        "bakedAt": "2026-12-22T04:38:37.352Z"
       },
       "section": {
         "maximum": {
           "values": {
+            "psp_role": "I act for the surviving spouse or partner: I'm their personal representative, or the guardian or conservator of their estate",
+            "psp_role_dropdown": "I act for the surviving spouse or partner: I'm their personal representative, or the guardian or conservator of their estate",
             "psp_court_county": "Yuba",
             "psp_court_county_yuba": true,
             "psp_court_county_dropdown": "Yuba",
@@ -21339,6 +21510,7 @@
             "pspfw001_reason_not_enough_income": true,
             "pspfw001_request_payments": true,
             "pspfw001_other_facts_yes": true,
+            "psp_role_acts_for": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -21349,6 +21521,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-110",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -21428,10 +21601,12 @@
             "question-container-106"
           ],
           "markers": true,
-          "logic": "24233:1mrxgnj"
+          "logic": "25261:1x5lw3n"
         },
         "minimum": {
           "values": {
+            "psp_role": "I act for the surviving spouse or partner: I'm their personal representative, or the guardian or conservator of their estate",
+            "psp_role_dropdown": "I act for the surviving spouse or partner: I'm their personal representative, or the guardian or conservator of their estate",
             "psp_court_county": "Del Norte",
             "psp_court_county_del_norte": true,
             "psp_court_county_dropdown": "Del Norte",
@@ -21577,6 +21752,7 @@
             "psp_probate_none_q": true,
             "psp_fee_waiver_no": true,
             "psp120_proof_now_no": true,
+            "psp_role_acts_for": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -21587,6 +21763,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-110",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -21617,11 +21794,11 @@
             "question-container-84"
           ],
           "markers": true,
-          "logic": "24233:1mrxgnj"
+          "logic": "25261:1x5lw3n"
         },
-        "bakedAt": "2026-12-11T01:05:36.651Z"
+        "bakedAt": "2026-12-22T04:38:55.423Z"
       }
     },
-    "bakedAt": "2026-12-11T01:05:36.652Z"
+    "bakedAt": "2026-12-22T04:38:55.424Z"
   }
 }

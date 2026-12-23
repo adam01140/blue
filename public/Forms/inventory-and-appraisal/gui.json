@@ -5,12 +5,167 @@
       "sectionName": "Court and case",
       "questions": [
         {
-          "questionId": 1,
-          "text": "Which county is the superior court that handles the estate?",
+          "questionId": 56,
+          "text": "Which of these describes you?",
           "type": "dropdown",
           "logic": {
             "enabled": false,
             "conditions": []
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "The court appointed me executor or administrator, and I have my Letters",
+                "type": "checkbox",
+                "nodeId": "pinv_role_pr",
+                "textboxText": ""
+              },
+              {
+                "trigger": "The court hasn't appointed me yet, or my Letters haven't been issued",
+                "type": "checkbox",
+                "nodeId": "pinv_role_waiting",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Someone else is the executor or administrator",
+                "type": "checkbox",
+                "nodeId": "pinv_role_other",
+                "textboxText": ""
+              },
+              {
+                "trigger": "I'm the guardian of a child's estate",
+                "type": "checkbox",
+                "nodeId": "pinv_role_guardian",
+                "textboxText": ""
+              },
+              {
+                "trigger": "I'm passing real property without a full probate case, with a petition or an affidavit",
+                "type": "checkbox",
+                "nodeId": "pinv_role_small_estate",
+                "textboxText": ""
+              },
+              {
+                "trigger": "I'm the conservator of an adult's estate",
+                "type": "checkbox",
+                "nodeId": "pinv_role_conservator",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "56",
+                "prevAnswer": "The court hasn't appointed me yet, or my Letters haven't been issued",
+                "message": "Only the executor or administrator the court appointed can make and sign the inventory (Probate Code section 8800). The appointment starts when the clerk issues the Letters. Until then, no one may act for the estate (Probate Code section 8400). The 4 months to file the inventory start the day the Letters are first issued. If no one has asked the court to open the estate yet, FormStar's \"Open a probate estate\" interview makes the petition. Come back once you have your Letters."
+              },
+              {
+                "prevQuestion": "56",
+                "prevAnswer": "Someone else is the executor or administrator",
+                "message": "The executor or administrator the court appointed makes and signs the inventory. When there are two, each one signs it (Probate Code sections 8800 and 8852). So ask them to make it. If you inherit from the estate and the inventory is late, you can ask the court to order them to file it (Probate Code section 8804). Your court's self-help center can help you with that."
+              },
+              {
+                "prevQuestion": "56",
+                "prevAnswer": "I'm passing real property without a full probate case, with a petition or an affidavit",
+                "message": "When real property passes without a full probate case, its inventory goes with that petition or affidavit, and a probate referee in the county where the property is appraises it (Probate Code sections 13152 and 13200). FormStar's \"Petition to Determine Succession to Primary Residence\" and \"Affidavit re Real Property of Small Value\" interviews make the inventory with those papers. Choose the one that fits."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "The executor or administrator the court appointed makes this inventory, once the court has issued their Letters. Letters are the court paper that lets them act for the estate."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "The court appointed me executor or administrator, and I have my Letters",
+            "The court hasn't appointed me yet, or my Letters haven't been issued",
+            "Someone else is the executor or administrator",
+            "I'm the guardian of a child's estate",
+            "I'm passing real property without a full probate case, with a petition or an affidavit",
+            "I'm the conservator of an adult's estate"
+          ],
+          "labels": [],
+          "nameId": "pinv_role",
+          "placeholder": ""
+        },
+        {
+          "questionId": 1,
+          "text": "Which county is the superior court that handles the estate?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "56",
+                "prevAnswer": "The court appointed me executor or administrator, and I have my Letters"
+              },
+              {
+                "prevQuestion": "56",
+                "prevAnswer": "I'm the guardian of a child's estate"
+              },
+              {
+                "prevQuestion": "56",
+                "prevAnswer": "I'm the conservator of an adult's estate"
+              }
+            ]
           },
           "jump": {
             "enabled": false,
@@ -1186,7 +1341,7 @@
         },
         {
           "questionId": 5,
-          "text": "What was the full name of the person who died?",
+          "text": "What is the full name of the person whose estate this is?",
           "type": "text",
           "logic": {
             "enabled": true,
@@ -1232,7 +1387,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "The form calls this person the decedent. Use the name as it appears in the case."
+            "text": "For a probate estate, the person who died (the form calls them the decedent). For a guardianship, the child; for a conservatorship, the conservatee. Use the name as it appears in the case."
           },
           "infoBox": {
             "enabled": false,
@@ -1282,7 +1437,7 @@
         },
         {
           "questionId": 6,
-          "text": "On what date did the decedent die?",
+          "text": "What is the date of death, or the date the court appointed you guardian or conservator?",
           "type": "date",
           "logic": {
             "enabled": true,
@@ -1328,7 +1483,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "The inventory prints it under the case number."
+            "text": "An executor or administrator gives the date the person died. A guardian or conservator gives the date on their Letters, or the date they were first appointed as a temporary guardian or conservator. The inventory values everything on this date and prints it under the case number. For a guardian or conservator it is due 90 days after it (Probate Code section 2610)."
           },
           "infoBox": {
             "enabled": false,
@@ -1488,7 +1643,11 @@
           ],
           "labels": [],
           "nameId": "pinv_tax_only",
-          "placeholder": ""
+          "placeholder": "",
+          "askedOnlyWhen": {
+            "filled": "pinv_role_pr",
+            "why": "Scenario rollout, December 16, 2026 (coordinator: serve guardians and conservators): a guardian or conservator files DE-160/GC-040 with no property tax certificate (item 5 is about a decedent's real property, Probate Code section 8800(d); Revenue and Taxation Code section 480) and gives the date of appointment, not of death (Probate Code section 2610). Filing only the property tax certificate is for an executor or administrator, so the question is asked only of them."
+          }
         },
         {
           "questionId": 8,
@@ -1500,6 +1659,14 @@
               {
                 "prevQuestion": "7",
                 "prevAnswer": "No"
+              },
+              {
+                "prevQuestion": "56",
+                "prevAnswer": "I'm the guardian of a child's estate"
+              },
+              {
+                "prevQuestion": "56",
+                "prevAnswer": "I'm the conservator of an adult's estate"
               }
             ]
           },
@@ -1516,7 +1683,7 @@
             "enabled": true,
             "configs": [
               {
-                "trigger": "An inventory of the estate",
+                "trigger": "One inventory that lists the whole estate",
                 "type": "checkbox",
                 "nodeId": "pinv_kind_inventory",
                 "textboxText": ""
@@ -1575,7 +1742,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "The title of the inventory (form DE-160) has a box for each kind. An inventory of the whole estate filed at once ticks none of them."
+            "text": "The title of the inventory has a box for each kind. An inventory that lists all of the estate is marked Final, whether it's the only one or comes after partial ones."
           },
           "infoBox": {
             "enabled": false,
@@ -1610,7 +1777,7 @@
             "title": ""
           },
           "options": [
-            "An inventory of the estate",
+            "One inventory that lists the whole estate",
             "A partial inventory",
             "The final inventory, after partial inventories",
             "A supplemental inventory (property found after an earlier inventory)",
@@ -1732,7 +1899,7 @@
             "conditions": [
               {
                 "prevQuestion": "8",
-                "prevAnswer": "An inventory of the estate"
+                "prevAnswer": "One inventory that lists the whole estate"
               },
               {
                 "prevQuestion": "9",
@@ -1804,7 +1971,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "The inventory lists separately the items the personal representative appraises (Probate Code section 8901): for example cash, checking and savings accounts, and insurance or retirement money payable to the estate, whose value is certain."
+            "text": "The inventory lists separately what you value yourself (Probate Code section 8901): cash, checks, bank and credit union accounts, and insurance or retirement money payable to the estate, whose value is certain. If the court ordered that no probate referee is needed, list everything here, with the value you give it. In a decedent's estate, leave out property that passes outside probate, like joint tenancy property, accounts payable on death to a named person, and trust property."
           },
           "infoBox": {
             "enabled": false,
@@ -1894,7 +2061,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "Up to 66 items on 6 pages. Describe each one (for example, the bank, the kind of account and its last four digits) and give its value on the date of death. Item 1 of the inventory adds them up."
+            "text": "Up to 66 items on 6 pages. Describe each one (for example, the bank, the kind of account and its last four digits) and give its value on the date of death, or for a guardian or conservator, the date of appointment. Item 1 of the inventory adds them up. A child's or conservatee's own property is separate property."
           },
           "infoBox": {
             "enabled": false,
@@ -1965,7 +2132,7 @@
             },
             {
               "type": "currency",
-              "label": "Value on the date of death",
+              "label": "Value on the date of death or appointment",
               "nodeId": "pinv_a1_{n}_value",
               "order": 3
             }
@@ -2042,7 +2209,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "Everything else (for example real property, vehicles, stocks, jewelry and household goods) is listed for the probate referee. The probate referee appointed in the case appraises it and fills in the values."
+            "text": "Everything else, for example real property, vehicles, stocks, jewelry and household goods, is listed for the probate referee the court named. The referee appraises it and fills in the values. If the court ordered that no probate referee is needed, answer No."
           },
           "infoBox": {
             "enabled": false,
@@ -2132,7 +2299,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "Up to 66 items on 6 pages. For real property give its street address, Assessor's Parcel Number, the decedent's interest and its legal description; for other property, enough to identify it."
+            "text": "Up to 66 items on 6 pages. For real property give its street address, Assessor's Parcel Number, the estate's share and its legal description; for other property, enough to identify it. The share is, for example, 100 percent, or one-half of community property a decedent and their spouse owned. A child's or conservatee's own property is separate property."
           },
           "infoBox": {
             "enabled": false,
@@ -2477,7 +2644,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "Item 3, your declaration. It includes all money and all claims the estate has against you."
+            "text": "Item 3, your declaration. It includes all money and all claims the estate has against you. A final inventory, with any filed before it, lists all of it. A partial inventory lists a portion."
           },
           "infoBox": {
             "enabled": false,
@@ -2628,11 +2795,15 @@
           ],
           "labels": [],
           "nameId": "pinv_real_property",
-          "placeholder": ""
+          "placeholder": "",
+          "askedOnlyWhen": {
+            "filled": "pinv_role_pr",
+            "why": "Scenario rollout, December 16, 2026 (coordinator: serve guardians and conservators): a guardian or conservator files DE-160/GC-040 with no property tax certificate (item 5 is about a decedent's real property, Probate Code section 8800(d); Revenue and Taxation Code section 480) and gives the date of appointment, not of death (Probate Code section 2610). Item 5 (and the change in ownership question after it) is asked only of an executor or administrator."
+          }
         },
         {
           "questionId": 18,
-          "text": "Has a change of ownership statement been filed with the county recorder or assessor of each county where the decedent owned property?",
+          "text": "Has a change in ownership statement been filed with the county recorder or assessor of each county where the decedent owned real property?",
           "type": "dropdown",
           "logic": {
             "enabled": true,
@@ -2662,7 +2833,7 @@
                 "textboxText": ""
               },
               {
-                "trigger": "No",
+                "trigger": "Not yet",
                 "type": "checkbox",
                 "nodeId": "pinv_cos_filed_no",
                 "textboxText": ""
@@ -2691,7 +2862,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "Item 5b. The county assessor has the form for it."
+            "text": "Item 5b says it has. It's due no later than the day the inventory is filed with the court (Revenue and Taxation Code section 480). The county assessor's office has the statement."
           },
           "infoBox": {
             "enabled": false,
@@ -2727,7 +2898,7 @@
           },
           "options": [
             "Yes",
-            "No"
+            "Not yet"
           ],
           "labels": [],
           "nameId": "pinv_cos_filed",
@@ -2747,12 +2918,20 @@
             "enabled": true,
             "conditions": [
               {
+                "prevQuestion": "16",
+                "prevAnswer": "All of it"
+              },
+              {
+                "prevQuestion": "16",
+                "prevAnswer": "A portion of it"
+              },
+              {
                 "prevQuestion": "18",
                 "prevAnswer": "Yes"
               },
               {
                 "prevQuestion": "18",
-                "prevAnswer": "No"
+                "prevAnswer": "Not yet"
               },
               {
                 "prevQuestion": "17",
@@ -2808,7 +2987,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "The statement about the bond (items 6 to 8) is completed in all cases, and signed by the lawyer, or by you when you have no lawyer. The order for probate says whether a bond was required."
+            "text": "The statement about the bond (items 6 to 8) is completed in all cases, and signed by the lawyer, or by you when you have no lawyer. The court's order appointing you says whether a bond was required."
           },
           "infoBox": {
             "enabled": false,
@@ -3412,7 +3591,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "You are the personal representative: the executor or administrator named in the letters. For a bank or other institution, give its name and the name and title of the officer signing for it. Without a lawyer, the address is the one at the top of each form, where the court sends papers."
+            "text": "You are the one the court appointed: the executor or administrator, or the guardian or conservator, named in the Letters. For a bank or other institution, give its name and the name and title of the officer signing for it. Without a lawyer, the address is the one at the top of each form, where the court sends papers."
           },
           "infoBox": {
             "enabled": false,
@@ -3575,8 +3754,8 @@
             "text": ""
           },
           "subtitle": {
-            "enabled": false,
-            "text": ""
+            "enabled": true,
+            "text": "Leave it blank if you have no phone. With a lawyer, the lawyer's number goes on the forms instead."
           },
           "infoBox": {
             "enabled": false,
@@ -3622,7 +3801,8 @@
             "height": 0
           },
           "nameId": "pinv_pr_phone",
-          "placeholder": ""
+          "placeholder": "",
+          "required": false
         },
         {
           "questionId": 27,
@@ -3632,8 +3812,12 @@
             "enabled": true,
             "conditions": [
               {
-                "prevQuestion": "26",
+                "prevQuestion": "24",
                 "prevAnswer": "Any Text"
+              },
+              {
+                "prevQuestion": "22",
+                "prevAnswer": "No"
               }
             ]
           },
@@ -3723,14 +3907,18 @@
         },
         {
           "questionId": 28,
-          "text": "Did the court appoint two personal representatives to act together?",
+          "text": "Did the court appoint you together with someone else, to act jointly?",
           "type": "dropdown",
           "logic": {
             "enabled": true,
             "conditions": [
               {
-                "prevQuestion": "26",
+                "prevQuestion": "24",
                 "prevAnswer": "Any Text"
+              },
+              {
+                "prevQuestion": "22",
+                "prevAnswer": "No"
               }
             ]
           },
@@ -3826,7 +4014,7 @@
         },
         {
           "questionId": 29,
-          "text": "What is the full name of the other personal representative?",
+          "text": "What is the full name of the other person the court appointed?",
           "type": "text",
           "logic": {
             "enabled": true,
@@ -4258,6 +4446,119 @@
           "nodeId": "pinv_lawyer_q"
         }
       ]
+    },
+    {
+      "sectionId": 8,
+      "sectionName": "Notice of how to object",
+      "questions": [
+        {
+          "questionId": 57,
+          "text": "Did the court appoint you for the person too, or for the estate only?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "jump": {
+            "enabled": true,
+            "conditions": [
+              {
+                "option": "The estate only",
+                "to": "end"
+              },
+              {
+                "option": "The person and the estate",
+                "to": "end"
+              }
+            ]
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "The person and the estate"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "The estate only",
+                "type": "checkbox",
+                "nodeId": "pinvgc042_estate_only",
+                "textboxText": ""
+              },
+              {
+                "trigger": "The person and the estate",
+                "type": "checkbox",
+                "nodeId": "pinvgc042_person_and_estate",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "The top of the notice of how to object (form GC-042) says whether you are guardian or conservator of the estate, or of the person and the estate. Your Letters say which."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "The estate only",
+            "The person and the estate"
+          ],
+          "labels": [],
+          "nameId": "pinvgc042_scope",
+          "placeholder": ""
+        }
+      ]
     }
   ],
   "groups": [
@@ -4333,11 +4634,18 @@
       "groupId": 13,
       "name": "DE-161 (Attachment 2, page 6)",
       "sections": []
+    },
+    {
+      "groupId": 14,
+      "name": "GC-042",
+      "sections": [
+        "Notice of how to object"
+      ]
     }
   ],
   "hiddenFields": [],
-  "sectionCounter": 8,
-  "questionCounter": 56,
+  "sectionCounter": 9,
+  "questionCounter": 58,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Inventory and Appraisal",
@@ -4365,15 +4673,88 @@
       "join": " "
     }
   ],
-  "alertRules": [],
+  "alertRules": [
+    {
+      "id": "alertRule0",
+      "alertNodeId": "387",
+      "mode": "all",
+      "message": "A partial inventory lists only part of the estate, with the rest on a later inventory (Probate Code section 8800). You said this one, with the ones filed before it, lists all of the estate. Then it's the final inventory: change your answer about which inventory you're filing. If more property is still to be listed, change your answer to \"A portion of it\" instead.",
+      "conditions": [
+        {
+          "questionId": "8",
+          "op": "is",
+          "value": "A partial inventory"
+        },
+        {
+          "questionId": "16",
+          "op": "is",
+          "value": "All of it"
+        }
+      ]
+    },
+    {
+      "id": "alertRule1",
+      "alertNodeId": "390",
+      "mode": "all",
+      "message": "A final inventory, with the partial ones filed before it, lists all of the estate you know of (Probate Code section 8800). You said they list only a portion. If more property is still to be listed, this is a partial inventory: change your answer about which inventory you're filing. Otherwise change your answer to \"All of it\".",
+      "conditions": [
+        {
+          "questionId": "8",
+          "op": "is",
+          "value": "The final inventory, after partial inventories"
+        },
+        {
+          "questionId": "16",
+          "op": "is",
+          "value": "A portion of it"
+        }
+      ]
+    },
+    {
+      "id": "alertRule2",
+      "alertNodeId": "393",
+      "mode": "all",
+      "message": "You said this one inventory lists the whole estate, and then that it lists only a portion. If more property is still to be listed later, this is a partial inventory: change your answer about which inventory you're filing (Probate Code section 8800). Otherwise change your answer to \"All of it\".",
+      "conditions": [
+        {
+          "questionId": "8",
+          "op": "is",
+          "value": "One inventory that lists the whole estate"
+        },
+        {
+          "questionId": "16",
+          "op": "is",
+          "value": "A portion of it"
+        }
+      ]
+    },
+    {
+      "id": "alertRule3",
+      "alertNodeId": "396",
+      "mode": "all",
+      "message": "An inventory lists the estate's property, each item on its own line (Probate Code sections 8850 and 8802). You said this one lists nothing you value yourself and nothing for the probate referee. Change one of those answers to list at least one item. If you're filing only the property tax certificate, change your answer to that question instead.",
+      "conditions": [
+        {
+          "questionId": "10",
+          "op": "is",
+          "value": "No"
+        },
+        {
+          "questionId": "12",
+          "op": "is",
+          "value": "No"
+        }
+      ]
+    }
+  ],
   "linkedCheckboxes": [],
   "inverseCheckboxes": [],
   "fieldCapacity": {
-    "pinv_court_county": 41,
-    "pinv_court_street": 66,
-    "pinv_court_mailing": 66,
-    "pinv_court_branch": 66,
-    "pinv_court_city_zip": 66,
+    "pinv_court_county": 32,
+    "pinv_court_street": 51,
+    "pinv_court_mailing": 51,
+    "pinv_court_branch": 51,
+    "pinv_court_city_zip": 51,
     "pinv_decedent_name": 78,
     "pinv_partial_no": 20,
     "case_number": 38,
@@ -4387,10 +4768,10 @@
     "pinv_bond_date": 23,
     "pinv_bond_signer": 54,
     "pinv_caption_block": 315,
-    "pinv_caption_phone": 25,
-    "pinv_fax_print": 21,
-    "pinv_caption_email": 61,
-    "pinv_attorney_for": 61,
+    "pinv_caption_phone": 21,
+    "pinv_fax_print": 19,
+    "pinv_caption_email": 51,
+    "pinv_attorney_for": 51,
     "pinv_total_pr": 28,
     "pinv_total_referee": 28,
     "pinv_total": 28,
@@ -4943,8 +5324,31 @@
       "pinv_a2_60_line": 4,
       "pinv_a2_59_line": 4,
       "pinv_a2_58_line": 4,
-      "pinv_a2_57_line": 4
-    }
+      "pinv_a2_57_line": 4,
+      "pinvgc042_served_1_name": 2,
+      "pinvgc042_served_1_address": 3,
+      "pinvgc042_served_2_name": 2,
+      "pinvgc042_served_2_address": 3,
+      "pinvgc042_served_3_name": 2,
+      "pinvgc042_served_3_address": 3
+    },
+    "pinv_name_bar": 65,
+    "pinvgc042_caption_line_2": 65,
+    "pinvgc042_caption_line_3": 65,
+    "pinvgc042_caption_line_4": 65,
+    "pinvgc042_names": 67,
+    "pinvgc042_date_filed": 18,
+    "pinvgc042_server_address": 89,
+    "pinvgc042_mail_date": 18,
+    "pinvgc042_mail_place": 60,
+    "pinvgc042_server_sign_date": 20,
+    "pinvgc042_server_name": 42,
+    "pinvgc042_served_1_name": 62,
+    "pinvgc042_served_1_address": 169,
+    "pinvgc042_served_2_name": 62,
+    "pinvgc042_served_2_address": 169,
+    "pinvgc042_served_3_name": 62,
+    "pinvgc042_served_3_address": 169
   },
   "projectId": "p_pinv_inventory_appraisal",
   "projectForms": [
@@ -5103,6 +5507,18 @@
       "pdfPages": 1,
       "attachedTo": "DE-160",
       "asksNothing": true
+    },
+    {
+      "name": "GC-042",
+      "index": 13,
+      "firstSection": 8,
+      "lastSection": 8,
+      "alwaysIncluded": false,
+      "pdfFile": "pinvgc042.pdf",
+      "pdfName": "GC-042 Notice of Filing of Inventory and Appraisal and How to Object (mailed with each inventory)",
+      "pdfPages": 2,
+      "attachedTo": "",
+      "asksNothing": false
     }
   ],
   "overflowLinks": [],
@@ -5282,19 +5698,37 @@
       "nameId": "pinv_pr_word_1",
       "wordsWhenTicked": [
         {
-          "when": "pinv_pr_1_name",
+          "when": "pinv_role_pr",
           "words": "Personal representative"
+        },
+        {
+          "when": "pinv_role_guardian",
+          "words": "Guardian"
+        },
+        {
+          "when": "pinv_role_conservator",
+          "words": "Conservator"
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 16, 2026 (coordinator: serve guardians and conservators): ATTORNEY FOR names the guardian or conservator as such."
     },
     {
       "nameId": "pinv_pr_word_2",
       "wordsWhenTicked": [
         {
-          "when": "pinv_pr_2_name",
+          "when": "pinv_role_pr",
           "words": "Personal representatives"
+        },
+        {
+          "when": "pinv_role_guardian",
+          "words": "Guardians"
+        },
+        {
+          "when": "pinv_role_conservator",
+          "words": "Conservators"
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 16, 2026 (coordinator: serve guardians and conservators): ATTORNEY FOR names co-guardians or co-conservators as such."
     },
     {
       "nameId": "pinv_pr_word",
@@ -5339,15 +5773,19 @@
         ],
         "separator": " ",
         "otherwise": [
-          "pinv_pr_1_name"
+          "pinv_pr_names"
         ]
-      }
+      },
+      "_why": "Scenario rollout, December 15, 2026: the statement about the bond is signed by the fiduciary without an attorney (DE-160); with two personal representatives and no lawyer, both are, so both names print, as on the declaration."
     },
     {
       "nameId": "pinv_decedent_box",
       "tickWhen": {
-        "all": []
-      }
+        "all": [
+          "pinv_role_pr"
+        ]
+      },
+      "_why": "Scenario rollout, December 16, 2026 (coordinator: serve guardians and conservators): DECEDENT only for an executor or administrator."
     },
     {
       "nameId": "pinv_partial",
@@ -5360,10 +5798,13 @@
     {
       "nameId": "pinv_final",
       "tickWhen": {
-        "all": [
+        "all": [],
+        "any": [
+          "pinv_kind_inventory",
           "pinv_kind_final"
         ]
-      }
+      },
+      "_why": "Scenario rollout, December 15, 2026: an inventory that lists all of the estate is marked Final, whether it is the only one or follows partial ones (State Controller's Probate Referee Guide, Rev. 3/2025, p. 7). It ticked no box for one inventory of the whole estate."
     },
     {
       "nameId": "pinv_supplemental",
@@ -5536,10 +5977,13 @@
     {
       "nameId": "pinv_tax_filed",
       "tickWhen": {
-        "all": [
-          "pinv_cos_filed_yes"
+        "all": [],
+        "any": [
+          "pinv_cos_filed_yes",
+          "pinv_cos_filed_no"
         ]
-      }
+      },
+      "_why": "Scenario rollout, December 15, 2026: item 5b is ticked when the statement was filed, and when it is not yet filed (Not yet): Revenue and Taxation Code section 480(b) makes it due prior to or at the time the inventory is filed, and the checklist tells that person to file it before signing. Item 5 was left blank, and Probate Code section 8800(d) requires the certification."
     },
     {
       "nameId": "pinv_bond_waived",
@@ -5682,6 +6126,42 @@
           "pinv_a2_56_desc"
         ]
       }
+    },
+    {
+      "nameId": "pinv_conservatee_1",
+      "tickWhen": {
+        "all": [
+          "pinv_role_conservator"
+        ]
+      },
+      "_why": "Scenario rollout, December 16, 2026 (coordinator: serve guardians and conservators): CONSERVATEE in the caption on page 1 for a conservator."
+    },
+    {
+      "nameId": "pinv_minor_1",
+      "tickWhen": {
+        "all": [
+          "pinv_role_guardian"
+        ]
+      },
+      "_why": "Scenario rollout, December 16, 2026 (coordinator: serve guardians and conservators): MINOR in the caption on page 1 for a guardian."
+    },
+    {
+      "nameId": "pinv_conservatee_2",
+      "tickWhen": {
+        "all": [
+          "pinv_role_conservator"
+        ]
+      },
+      "_why": "Scenario rollout, December 16, 2026 (coordinator: serve guardians and conservators): CONSERVATEE in the caption on page 2 for a conservator."
+    },
+    {
+      "nameId": "pinv_minor_2",
+      "tickWhen": {
+        "all": [
+          "pinv_role_guardian"
+        ]
+      },
+      "_why": "Scenario rollout, December 16, 2026 (coordinator: serve guardians and conservators): MINOR in the caption on page 2 for a guardian."
     },
     {
       "nameId": "case_short_title",
@@ -6709,15 +7189,27 @@
       }
     },
     {
+      "nameId": "pinv_a1_12_no_words",
+      "wordsWhenTicked": [
+        {
+          "when": "pinv_a1_12_desc",
+          "words": "12."
+        }
+      ],
+      "_why": "Scenario rollout, December 15, 2026: DE-161 prints 1. in its first row on every page; on page 2 that row holds item 12, so the line starts with its own number."
+    },
+    {
       "nameId": "pinv_a1_12_line",
       "joinWhenTicked": {
         "when": "pinv_a1_12_desc",
         "fields": [
+          "pinv_a1_12_no_words",
           "pinv_a1_12_desc",
           "pinv_a1_12_char_words"
         ],
         "separator": " "
-      }
+      },
+      "_why": "Scenario rollout, December 15, 2026: item 12's line starts with its number (the first row of page 2 prints 1.)."
     },
     {
       "nameId": "pinv_a1_12_value_print",
@@ -7387,90 +7879,100 @@
       "wordsWhenTicked": [
         {
           "when": "pinv_a1_13_desc",
-          "words": "2."
+          "words": "13."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 2's row 2 is item 13 (it printed 2.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a12_no_3",
       "wordsWhenTicked": [
         {
           "when": "pinv_a1_14_desc",
-          "words": "3."
+          "words": "14."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 2's row 3 is item 14 (it printed 3.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a12_no_4",
       "wordsWhenTicked": [
         {
           "when": "pinv_a1_15_desc",
-          "words": "4."
+          "words": "15."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 2's row 4 is item 15 (it printed 4.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a12_no_5",
       "wordsWhenTicked": [
         {
           "when": "pinv_a1_16_desc",
-          "words": "5."
+          "words": "16."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 2's row 5 is item 16 (it printed 5.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a12_no_6",
       "wordsWhenTicked": [
         {
           "when": "pinv_a1_17_desc",
-          "words": "6."
+          "words": "17."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 2's row 6 is item 17 (it printed 6.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a12_no_7",
       "wordsWhenTicked": [
         {
           "when": "pinv_a1_18_desc",
-          "words": "7."
+          "words": "18."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 2's row 7 is item 18 (it printed 7.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a12_no_8",
       "wordsWhenTicked": [
         {
           "when": "pinv_a1_19_desc",
-          "words": "8."
+          "words": "19."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 2's row 8 is item 19 (it printed 8.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a12_no_9",
       "wordsWhenTicked": [
         {
           "when": "pinv_a1_20_desc",
-          "words": "9."
+          "words": "20."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 2's row 9 is item 20 (it printed 9.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a12_no_10",
       "wordsWhenTicked": [
         {
           "when": "pinv_a1_21_desc",
-          "words": "10."
+          "words": "21."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 2's row 10 is item 21 (it printed 10.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a12_no_11",
       "wordsWhenTicked": [
         {
           "when": "pinv_a1_22_desc",
-          "words": "11."
+          "words": "22."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 2's row 11 is item 22 (it printed 11.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a13_need",
@@ -7683,15 +8185,27 @@
       }
     },
     {
+      "nameId": "pinv_a1_23_no_words",
+      "wordsWhenTicked": [
+        {
+          "when": "pinv_a1_23_desc",
+          "words": "23."
+        }
+      ],
+      "_why": "Scenario rollout, December 15, 2026: DE-161 prints 1. in its first row on every page; on page 3 that row holds item 23, so the line starts with its own number."
+    },
+    {
       "nameId": "pinv_a1_23_line",
       "joinWhenTicked": {
         "when": "pinv_a1_23_desc",
         "fields": [
+          "pinv_a1_23_no_words",
           "pinv_a1_23_desc",
           "pinv_a1_23_char_words"
         ],
         "separator": " "
-      }
+      },
+      "_why": "Scenario rollout, December 15, 2026: item 23's line starts with its number (the first row of page 3 prints 1.)."
     },
     {
       "nameId": "pinv_a1_23_value_print",
@@ -8369,90 +8883,100 @@
       "wordsWhenTicked": [
         {
           "when": "pinv_a1_24_desc",
-          "words": "2."
+          "words": "24."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 3's row 2 is item 24 (it printed 2.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a13_no_3",
       "wordsWhenTicked": [
         {
           "when": "pinv_a1_25_desc",
-          "words": "3."
+          "words": "25."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 3's row 3 is item 25 (it printed 3.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a13_no_4",
       "wordsWhenTicked": [
         {
           "when": "pinv_a1_26_desc",
-          "words": "4."
+          "words": "26."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 3's row 4 is item 26 (it printed 4.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a13_no_5",
       "wordsWhenTicked": [
         {
           "when": "pinv_a1_27_desc",
-          "words": "5."
+          "words": "27."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 3's row 5 is item 27 (it printed 5.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a13_no_6",
       "wordsWhenTicked": [
         {
           "when": "pinv_a1_28_desc",
-          "words": "6."
+          "words": "28."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 3's row 6 is item 28 (it printed 6.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a13_no_7",
       "wordsWhenTicked": [
         {
           "when": "pinv_a1_29_desc",
-          "words": "7."
+          "words": "29."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 3's row 7 is item 29 (it printed 7.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a13_no_8",
       "wordsWhenTicked": [
         {
           "when": "pinv_a1_30_desc",
-          "words": "8."
+          "words": "30."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 3's row 8 is item 30 (it printed 8.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a13_no_9",
       "wordsWhenTicked": [
         {
           "when": "pinv_a1_31_desc",
-          "words": "9."
+          "words": "31."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 3's row 9 is item 31 (it printed 9.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a13_no_10",
       "wordsWhenTicked": [
         {
           "when": "pinv_a1_32_desc",
-          "words": "10."
+          "words": "32."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 3's row 10 is item 32 (it printed 10.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a13_no_11",
       "wordsWhenTicked": [
         {
           "when": "pinv_a1_33_desc",
-          "words": "11."
+          "words": "33."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 3's row 11 is item 33 (it printed 11.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a14_need",
@@ -8657,15 +9181,27 @@
       }
     },
     {
+      "nameId": "pinv_a1_34_no_words",
+      "wordsWhenTicked": [
+        {
+          "when": "pinv_a1_34_desc",
+          "words": "34."
+        }
+      ],
+      "_why": "Scenario rollout, December 15, 2026: DE-161 prints 1. in its first row on every page; on page 4 that row holds item 34, so the line starts with its own number."
+    },
+    {
       "nameId": "pinv_a1_34_line",
       "joinWhenTicked": {
         "when": "pinv_a1_34_desc",
         "fields": [
+          "pinv_a1_34_no_words",
           "pinv_a1_34_desc",
           "pinv_a1_34_char_words"
         ],
         "separator": " "
-      }
+      },
+      "_why": "Scenario rollout, December 15, 2026: item 34's line starts with its number (the first row of page 4 prints 1.)."
     },
     {
       "nameId": "pinv_a1_34_value_print",
@@ -9351,90 +9887,100 @@
       "wordsWhenTicked": [
         {
           "when": "pinv_a1_35_desc",
-          "words": "2."
+          "words": "35."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 4's row 2 is item 35 (it printed 2.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a14_no_3",
       "wordsWhenTicked": [
         {
           "when": "pinv_a1_36_desc",
-          "words": "3."
+          "words": "36."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 4's row 3 is item 36 (it printed 3.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a14_no_4",
       "wordsWhenTicked": [
         {
           "when": "pinv_a1_37_desc",
-          "words": "4."
+          "words": "37."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 4's row 4 is item 37 (it printed 4.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a14_no_5",
       "wordsWhenTicked": [
         {
           "when": "pinv_a1_38_desc",
-          "words": "5."
+          "words": "38."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 4's row 5 is item 38 (it printed 5.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a14_no_6",
       "wordsWhenTicked": [
         {
           "when": "pinv_a1_39_desc",
-          "words": "6."
+          "words": "39."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 4's row 6 is item 39 (it printed 6.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a14_no_7",
       "wordsWhenTicked": [
         {
           "when": "pinv_a1_40_desc",
-          "words": "7."
+          "words": "40."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 4's row 7 is item 40 (it printed 7.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a14_no_8",
       "wordsWhenTicked": [
         {
           "when": "pinv_a1_41_desc",
-          "words": "8."
+          "words": "41."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 4's row 8 is item 41 (it printed 8.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a14_no_9",
       "wordsWhenTicked": [
         {
           "when": "pinv_a1_42_desc",
-          "words": "9."
+          "words": "42."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 4's row 9 is item 42 (it printed 9.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a14_no_10",
       "wordsWhenTicked": [
         {
           "when": "pinv_a1_43_desc",
-          "words": "10."
+          "words": "43."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 4's row 10 is item 43 (it printed 10.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a14_no_11",
       "wordsWhenTicked": [
         {
           "when": "pinv_a1_44_desc",
-          "words": "11."
+          "words": "44."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 4's row 11 is item 44 (it printed 11.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a15_need",
@@ -9631,15 +10177,27 @@
       }
     },
     {
+      "nameId": "pinv_a1_45_no_words",
+      "wordsWhenTicked": [
+        {
+          "when": "pinv_a1_45_desc",
+          "words": "45."
+        }
+      ],
+      "_why": "Scenario rollout, December 15, 2026: DE-161 prints 1. in its first row on every page; on page 5 that row holds item 45, so the line starts with its own number."
+    },
+    {
       "nameId": "pinv_a1_45_line",
       "joinWhenTicked": {
         "when": "pinv_a1_45_desc",
         "fields": [
+          "pinv_a1_45_no_words",
           "pinv_a1_45_desc",
           "pinv_a1_45_char_words"
         ],
         "separator": " "
-      }
+      },
+      "_why": "Scenario rollout, December 15, 2026: item 45's line starts with its number (the first row of page 5 prints 1.)."
     },
     {
       "nameId": "pinv_a1_45_value_print",
@@ -10333,90 +10891,100 @@
       "wordsWhenTicked": [
         {
           "when": "pinv_a1_46_desc",
-          "words": "2."
+          "words": "46."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 5's row 2 is item 46 (it printed 2.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a15_no_3",
       "wordsWhenTicked": [
         {
           "when": "pinv_a1_47_desc",
-          "words": "3."
+          "words": "47."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 5's row 3 is item 47 (it printed 3.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a15_no_4",
       "wordsWhenTicked": [
         {
           "when": "pinv_a1_48_desc",
-          "words": "4."
+          "words": "48."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 5's row 4 is item 48 (it printed 4.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a15_no_5",
       "wordsWhenTicked": [
         {
           "when": "pinv_a1_49_desc",
-          "words": "5."
+          "words": "49."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 5's row 5 is item 49 (it printed 5.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a15_no_6",
       "wordsWhenTicked": [
         {
           "when": "pinv_a1_50_desc",
-          "words": "6."
+          "words": "50."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 5's row 6 is item 50 (it printed 6.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a15_no_7",
       "wordsWhenTicked": [
         {
           "when": "pinv_a1_51_desc",
-          "words": "7."
+          "words": "51."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 5's row 7 is item 51 (it printed 7.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a15_no_8",
       "wordsWhenTicked": [
         {
           "when": "pinv_a1_52_desc",
-          "words": "8."
+          "words": "52."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 5's row 8 is item 52 (it printed 8.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a15_no_9",
       "wordsWhenTicked": [
         {
           "when": "pinv_a1_53_desc",
-          "words": "9."
+          "words": "53."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 5's row 9 is item 53 (it printed 9.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a15_no_10",
       "wordsWhenTicked": [
         {
           "when": "pinv_a1_54_desc",
-          "words": "10."
+          "words": "54."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 5's row 10 is item 54 (it printed 10.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a15_no_11",
       "wordsWhenTicked": [
         {
           "when": "pinv_a1_55_desc",
-          "words": "11."
+          "words": "55."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 5's row 11 is item 55 (it printed 11.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a16_need",
@@ -10605,15 +11173,27 @@
       }
     },
     {
+      "nameId": "pinv_a1_56_no_words",
+      "wordsWhenTicked": [
+        {
+          "when": "pinv_a1_56_desc",
+          "words": "56."
+        }
+      ],
+      "_why": "Scenario rollout, December 15, 2026: DE-161 prints 1. in its first row on every page; on page 6 that row holds item 56, so the line starts with its own number."
+    },
+    {
       "nameId": "pinv_a1_56_line",
       "joinWhenTicked": {
         "when": "pinv_a1_56_desc",
         "fields": [
+          "pinv_a1_56_no_words",
           "pinv_a1_56_desc",
           "pinv_a1_56_char_words"
         ],
         "separator": " "
-      }
+      },
+      "_why": "Scenario rollout, December 15, 2026: item 56's line starts with its number (the first row of page 6 prints 1.)."
     },
     {
       "nameId": "pinv_a1_56_value_print",
@@ -11315,90 +11895,100 @@
       "wordsWhenTicked": [
         {
           "when": "pinv_a1_57_desc",
-          "words": "2."
+          "words": "57."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 6's row 2 is item 57 (it printed 2.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a16_no_3",
       "wordsWhenTicked": [
         {
           "when": "pinv_a1_58_desc",
-          "words": "3."
+          "words": "58."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 6's row 3 is item 58 (it printed 3.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a16_no_4",
       "wordsWhenTicked": [
         {
           "when": "pinv_a1_59_desc",
-          "words": "4."
+          "words": "59."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 6's row 4 is item 59 (it printed 4.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a16_no_5",
       "wordsWhenTicked": [
         {
           "when": "pinv_a1_60_desc",
-          "words": "5."
+          "words": "60."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 6's row 5 is item 60 (it printed 5.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a16_no_6",
       "wordsWhenTicked": [
         {
           "when": "pinv_a1_61_desc",
-          "words": "6."
+          "words": "61."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 6's row 6 is item 61 (it printed 6.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a16_no_7",
       "wordsWhenTicked": [
         {
           "when": "pinv_a1_62_desc",
-          "words": "7."
+          "words": "62."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 6's row 7 is item 62 (it printed 7.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a16_no_8",
       "wordsWhenTicked": [
         {
           "when": "pinv_a1_63_desc",
-          "words": "8."
+          "words": "63."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 6's row 8 is item 63 (it printed 8.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a16_no_9",
       "wordsWhenTicked": [
         {
           "when": "pinv_a1_64_desc",
-          "words": "9."
+          "words": "64."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 6's row 9 is item 64 (it printed 9.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a16_no_10",
       "wordsWhenTicked": [
         {
           "when": "pinv_a1_65_desc",
-          "words": "10."
+          "words": "65."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 6's row 10 is item 65 (it printed 10.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a16_no_11",
       "wordsWhenTicked": [
         {
           "when": "pinv_a1_66_desc",
-          "words": "11."
+          "words": "66."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 6's row 11 is item 66 (it printed 11.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv_a1_pages_1",
@@ -12454,15 +13044,27 @@
       }
     },
     {
+      "nameId": "pinv_a2_12_no_words",
+      "wordsWhenTicked": [
+        {
+          "when": "pinv_a2_12_desc",
+          "words": "12."
+        }
+      ],
+      "_why": "Scenario rollout, December 15, 2026: DE-161 prints 1. in its first row on every page; on page 2 that row holds item 12, so the line starts with its own number."
+    },
+    {
       "nameId": "pinv_a2_12_line",
       "joinWhenTicked": {
         "when": "pinv_a2_12_desc",
         "fields": [
+          "pinv_a2_12_no_words",
           "pinv_a2_12_desc",
           "pinv_a2_12_char_words"
         ],
         "separator": " "
-      }
+      },
+      "_why": "Scenario rollout, December 15, 2026: item 12's line starts with its number (the first row of page 2 prints 1.)."
     },
     {
       "nameId": "pinv_a2_13_separate_words",
@@ -13033,90 +13635,100 @@
       "wordsWhenTicked": [
         {
           "when": "pinv_a2_13_desc",
-          "words": "2."
+          "words": "13."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 2's row 2 is item 13 (it printed 2.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a22_no_3",
       "wordsWhenTicked": [
         {
           "when": "pinv_a2_14_desc",
-          "words": "3."
+          "words": "14."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 2's row 3 is item 14 (it printed 3.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a22_no_4",
       "wordsWhenTicked": [
         {
           "when": "pinv_a2_15_desc",
-          "words": "4."
+          "words": "15."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 2's row 4 is item 15 (it printed 4.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a22_no_5",
       "wordsWhenTicked": [
         {
           "when": "pinv_a2_16_desc",
-          "words": "5."
+          "words": "16."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 2's row 5 is item 16 (it printed 5.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a22_no_6",
       "wordsWhenTicked": [
         {
           "when": "pinv_a2_17_desc",
-          "words": "6."
+          "words": "17."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 2's row 6 is item 17 (it printed 6.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a22_no_7",
       "wordsWhenTicked": [
         {
           "when": "pinv_a2_18_desc",
-          "words": "7."
+          "words": "18."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 2's row 7 is item 18 (it printed 7.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a22_no_8",
       "wordsWhenTicked": [
         {
           "when": "pinv_a2_19_desc",
-          "words": "8."
+          "words": "19."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 2's row 8 is item 19 (it printed 8.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a22_no_9",
       "wordsWhenTicked": [
         {
           "when": "pinv_a2_20_desc",
-          "words": "9."
+          "words": "20."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 2's row 9 is item 20 (it printed 9.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a22_no_10",
       "wordsWhenTicked": [
         {
           "when": "pinv_a2_21_desc",
-          "words": "10."
+          "words": "21."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 2's row 10 is item 21 (it printed 10.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a22_no_11",
       "wordsWhenTicked": [
         {
           "when": "pinv_a2_22_desc",
-          "words": "11."
+          "words": "22."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 2's row 11 is item 22 (it printed 11.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a23_need",
@@ -13329,15 +13941,27 @@
       }
     },
     {
+      "nameId": "pinv_a2_23_no_words",
+      "wordsWhenTicked": [
+        {
+          "when": "pinv_a2_23_desc",
+          "words": "23."
+        }
+      ],
+      "_why": "Scenario rollout, December 15, 2026: DE-161 prints 1. in its first row on every page; on page 3 that row holds item 23, so the line starts with its own number."
+    },
+    {
       "nameId": "pinv_a2_23_line",
       "joinWhenTicked": {
         "when": "pinv_a2_23_desc",
         "fields": [
+          "pinv_a2_23_no_words",
           "pinv_a2_23_desc",
           "pinv_a2_23_char_words"
         ],
         "separator": " "
-      }
+      },
+      "_why": "Scenario rollout, December 15, 2026: item 23's line starts with its number (the first row of page 3 prints 1.)."
     },
     {
       "nameId": "pinv_a2_24_separate_words",
@@ -13916,90 +14540,100 @@
       "wordsWhenTicked": [
         {
           "when": "pinv_a2_24_desc",
-          "words": "2."
+          "words": "24."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 3's row 2 is item 24 (it printed 2.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a23_no_3",
       "wordsWhenTicked": [
         {
           "when": "pinv_a2_25_desc",
-          "words": "3."
+          "words": "25."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 3's row 3 is item 25 (it printed 3.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a23_no_4",
       "wordsWhenTicked": [
         {
           "when": "pinv_a2_26_desc",
-          "words": "4."
+          "words": "26."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 3's row 4 is item 26 (it printed 4.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a23_no_5",
       "wordsWhenTicked": [
         {
           "when": "pinv_a2_27_desc",
-          "words": "5."
+          "words": "27."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 3's row 5 is item 27 (it printed 5.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a23_no_6",
       "wordsWhenTicked": [
         {
           "when": "pinv_a2_28_desc",
-          "words": "6."
+          "words": "28."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 3's row 6 is item 28 (it printed 6.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a23_no_7",
       "wordsWhenTicked": [
         {
           "when": "pinv_a2_29_desc",
-          "words": "7."
+          "words": "29."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 3's row 7 is item 29 (it printed 7.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a23_no_8",
       "wordsWhenTicked": [
         {
           "when": "pinv_a2_30_desc",
-          "words": "8."
+          "words": "30."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 3's row 8 is item 30 (it printed 8.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a23_no_9",
       "wordsWhenTicked": [
         {
           "when": "pinv_a2_31_desc",
-          "words": "9."
+          "words": "31."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 3's row 9 is item 31 (it printed 9.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a23_no_10",
       "wordsWhenTicked": [
         {
           "when": "pinv_a2_32_desc",
-          "words": "10."
+          "words": "32."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 3's row 10 is item 32 (it printed 10.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a23_no_11",
       "wordsWhenTicked": [
         {
           "when": "pinv_a2_33_desc",
-          "words": "11."
+          "words": "33."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 3's row 11 is item 33 (it printed 11.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a24_need",
@@ -14204,15 +14838,27 @@
       }
     },
     {
+      "nameId": "pinv_a2_34_no_words",
+      "wordsWhenTicked": [
+        {
+          "when": "pinv_a2_34_desc",
+          "words": "34."
+        }
+      ],
+      "_why": "Scenario rollout, December 15, 2026: DE-161 prints 1. in its first row on every page; on page 4 that row holds item 34, so the line starts with its own number."
+    },
+    {
       "nameId": "pinv_a2_34_line",
       "joinWhenTicked": {
         "when": "pinv_a2_34_desc",
         "fields": [
+          "pinv_a2_34_no_words",
           "pinv_a2_34_desc",
           "pinv_a2_34_char_words"
         ],
         "separator": " "
-      }
+      },
+      "_why": "Scenario rollout, December 15, 2026: item 34's line starts with its number (the first row of page 4 prints 1.)."
     },
     {
       "nameId": "pinv_a2_35_separate_words",
@@ -14799,90 +15445,100 @@
       "wordsWhenTicked": [
         {
           "when": "pinv_a2_35_desc",
-          "words": "2."
+          "words": "35."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 4's row 2 is item 35 (it printed 2.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a24_no_3",
       "wordsWhenTicked": [
         {
           "when": "pinv_a2_36_desc",
-          "words": "3."
+          "words": "36."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 4's row 3 is item 36 (it printed 3.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a24_no_4",
       "wordsWhenTicked": [
         {
           "when": "pinv_a2_37_desc",
-          "words": "4."
+          "words": "37."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 4's row 4 is item 37 (it printed 4.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a24_no_5",
       "wordsWhenTicked": [
         {
           "when": "pinv_a2_38_desc",
-          "words": "5."
+          "words": "38."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 4's row 5 is item 38 (it printed 5.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a24_no_6",
       "wordsWhenTicked": [
         {
           "when": "pinv_a2_39_desc",
-          "words": "6."
+          "words": "39."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 4's row 6 is item 39 (it printed 6.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a24_no_7",
       "wordsWhenTicked": [
         {
           "when": "pinv_a2_40_desc",
-          "words": "7."
+          "words": "40."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 4's row 7 is item 40 (it printed 7.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a24_no_8",
       "wordsWhenTicked": [
         {
           "when": "pinv_a2_41_desc",
-          "words": "8."
+          "words": "41."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 4's row 8 is item 41 (it printed 8.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a24_no_9",
       "wordsWhenTicked": [
         {
           "when": "pinv_a2_42_desc",
-          "words": "9."
+          "words": "42."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 4's row 9 is item 42 (it printed 9.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a24_no_10",
       "wordsWhenTicked": [
         {
           "when": "pinv_a2_43_desc",
-          "words": "10."
+          "words": "43."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 4's row 10 is item 43 (it printed 10.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a24_no_11",
       "wordsWhenTicked": [
         {
           "when": "pinv_a2_44_desc",
-          "words": "11."
+          "words": "44."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 4's row 11 is item 44 (it printed 11.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a25_need",
@@ -15079,15 +15735,27 @@
       }
     },
     {
+      "nameId": "pinv_a2_45_no_words",
+      "wordsWhenTicked": [
+        {
+          "when": "pinv_a2_45_desc",
+          "words": "45."
+        }
+      ],
+      "_why": "Scenario rollout, December 15, 2026: DE-161 prints 1. in its first row on every page; on page 5 that row holds item 45, so the line starts with its own number."
+    },
+    {
       "nameId": "pinv_a2_45_line",
       "joinWhenTicked": {
         "when": "pinv_a2_45_desc",
         "fields": [
+          "pinv_a2_45_no_words",
           "pinv_a2_45_desc",
           "pinv_a2_45_char_words"
         ],
         "separator": " "
-      }
+      },
+      "_why": "Scenario rollout, December 15, 2026: item 45's line starts with its number (the first row of page 5 prints 1.)."
     },
     {
       "nameId": "pinv_a2_46_separate_words",
@@ -15682,90 +16350,100 @@
       "wordsWhenTicked": [
         {
           "when": "pinv_a2_46_desc",
-          "words": "2."
+          "words": "46."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 5's row 2 is item 46 (it printed 2.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a25_no_3",
       "wordsWhenTicked": [
         {
           "when": "pinv_a2_47_desc",
-          "words": "3."
+          "words": "47."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 5's row 3 is item 47 (it printed 3.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a25_no_4",
       "wordsWhenTicked": [
         {
           "when": "pinv_a2_48_desc",
-          "words": "4."
+          "words": "48."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 5's row 4 is item 48 (it printed 4.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a25_no_5",
       "wordsWhenTicked": [
         {
           "when": "pinv_a2_49_desc",
-          "words": "5."
+          "words": "49."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 5's row 5 is item 49 (it printed 5.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a25_no_6",
       "wordsWhenTicked": [
         {
           "when": "pinv_a2_50_desc",
-          "words": "6."
+          "words": "50."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 5's row 6 is item 50 (it printed 6.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a25_no_7",
       "wordsWhenTicked": [
         {
           "when": "pinv_a2_51_desc",
-          "words": "7."
+          "words": "51."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 5's row 7 is item 51 (it printed 7.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a25_no_8",
       "wordsWhenTicked": [
         {
           "when": "pinv_a2_52_desc",
-          "words": "8."
+          "words": "52."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 5's row 8 is item 52 (it printed 8.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a25_no_9",
       "wordsWhenTicked": [
         {
           "when": "pinv_a2_53_desc",
-          "words": "9."
+          "words": "53."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 5's row 9 is item 53 (it printed 9.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a25_no_10",
       "wordsWhenTicked": [
         {
           "when": "pinv_a2_54_desc",
-          "words": "10."
+          "words": "54."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 5's row 10 is item 54 (it printed 10.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a25_no_11",
       "wordsWhenTicked": [
         {
           "when": "pinv_a2_55_desc",
-          "words": "11."
+          "words": "55."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 5's row 11 is item 55 (it printed 11.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a26_need",
@@ -15954,15 +16632,27 @@
       }
     },
     {
+      "nameId": "pinv_a2_56_no_words",
+      "wordsWhenTicked": [
+        {
+          "when": "pinv_a2_56_desc",
+          "words": "56."
+        }
+      ],
+      "_why": "Scenario rollout, December 15, 2026: DE-161 prints 1. in its first row on every page; on page 6 that row holds item 56, so the line starts with its own number."
+    },
+    {
       "nameId": "pinv_a2_56_line",
       "joinWhenTicked": {
         "when": "pinv_a2_56_desc",
         "fields": [
+          "pinv_a2_56_no_words",
           "pinv_a2_56_desc",
           "pinv_a2_56_char_words"
         ],
         "separator": " "
-      }
+      },
+      "_why": "Scenario rollout, December 15, 2026: item 56's line starts with its number (the first row of page 6 prints 1.)."
     },
     {
       "nameId": "pinv_a2_57_separate_words",
@@ -16565,90 +17255,100 @@
       "wordsWhenTicked": [
         {
           "when": "pinv_a2_57_desc",
-          "words": "2."
+          "words": "57."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 6's row 2 is item 57 (it printed 2.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a26_no_3",
       "wordsWhenTicked": [
         {
           "when": "pinv_a2_58_desc",
-          "words": "3."
+          "words": "58."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 6's row 3 is item 58 (it printed 3.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a26_no_4",
       "wordsWhenTicked": [
         {
           "when": "pinv_a2_59_desc",
-          "words": "4."
+          "words": "59."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 6's row 4 is item 59 (it printed 4.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a26_no_5",
       "wordsWhenTicked": [
         {
           "when": "pinv_a2_60_desc",
-          "words": "5."
+          "words": "60."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 6's row 5 is item 60 (it printed 5.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a26_no_6",
       "wordsWhenTicked": [
         {
           "when": "pinv_a2_61_desc",
-          "words": "6."
+          "words": "61."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 6's row 6 is item 61 (it printed 6.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a26_no_7",
       "wordsWhenTicked": [
         {
           "when": "pinv_a2_62_desc",
-          "words": "7."
+          "words": "62."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 6's row 7 is item 62 (it printed 7.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a26_no_8",
       "wordsWhenTicked": [
         {
           "when": "pinv_a2_63_desc",
-          "words": "8."
+          "words": "63."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 6's row 8 is item 63 (it printed 8.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a26_no_9",
       "wordsWhenTicked": [
         {
           "when": "pinv_a2_64_desc",
-          "words": "9."
+          "words": "64."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 6's row 9 is item 64 (it printed 9.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a26_no_10",
       "wordsWhenTicked": [
         {
           "when": "pinv_a2_65_desc",
-          "words": "10."
+          "words": "65."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 6's row 10 is item 65 (it printed 10.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv161a26_no_11",
       "wordsWhenTicked": [
         {
           "when": "pinv_a2_66_desc",
-          "words": "11."
+          "words": "66."
         }
-      ]
+      ],
+      "_why": "Scenario rollout, December 15, 2026: items are numbered through the whole attachment, so page 6's row 11 is item 66 (it printed 11.). The State Controller's Probate Referee Guide numbers each item and carries the numbers on (Rev. 3/2025, pp. 6-7, Appendix B)."
     },
     {
       "nameId": "pinv_a2_pages_1",
@@ -16776,6 +17476,94 @@
           "pinv_a2_pages_upto_6"
         ]
       }
+    },
+    {
+      "nameId": "pinvgc042_caption_line_2",
+      "_why": "With a lawyer: the firm (the street goes on the next line); without one: the filer's street.",
+      "joinWhenTicked": {
+        "when": "pinv_has_lawyer_yes",
+        "fields": [
+          "pinv_lawyer_firm"
+        ],
+        "otherwise": [
+          "pinv_caption_street"
+        ],
+        "separator": " "
+      }
+    },
+    {
+      "nameId": "pinvgc042_caption_line_3",
+      "_why": "With a lawyer: the street; without one: the city line.",
+      "joinWhenTicked": {
+        "when": "pinv_has_lawyer_yes",
+        "fields": [
+          "pinv_caption_street"
+        ],
+        "otherwise": [
+          "pinv_caption_city_line"
+        ],
+        "separator": " "
+      }
+    },
+    {
+      "nameId": "pinvgc042_caption_line_4",
+      "_why": "With a lawyer: the city line; without one: nothing (three lines suffice).",
+      "joinWhenTicked": {
+        "when": "pinv_has_lawyer_yes",
+        "fields": [
+          "pinv_caption_city_line"
+        ],
+        "otherwise": [],
+        "separator": " "
+      }
+    },
+    {
+      "nameId": "pinvgc042_conservatorship",
+      "_why": "Caption: CONSERVATORSHIP for a conservator.",
+      "tickWhen": {
+        "all": [
+          "pinv_role_conservator"
+        ]
+      }
+    },
+    {
+      "nameId": "pinvgc042_guardianship",
+      "_why": "Caption: GUARDIANSHIP for a guardian.",
+      "tickWhen": {
+        "all": [
+          "pinv_role_guardian"
+        ]
+      }
+    },
+    {
+      "nameId": "pinvgc042_conservator",
+      "_why": "Item 1: Conservator of the estate.",
+      "tickWhen": {
+        "all": [
+          "pinv_role_conservator"
+        ]
+      }
+    },
+    {
+      "nameId": "pinvgc042_guardian",
+      "_why": "Item 1: Guardian of the estate.",
+      "tickWhen": {
+        "all": [
+          "pinv_role_guardian"
+        ]
+      }
+    },
+    {
+      "nameId": "pinvgc042_names",
+      "_why": "Item 1: the guardian or conservator who filed the inventory (both, when two act together; they each signed it, Probate Code section 8852 as the interview applies it).",
+      "joinWhenTicked": {
+        "when": "pinv_pr_1_name",
+        "fields": [
+          "pinv_pr_1_name",
+          "pinv_pr_2_name"
+        ],
+        "separator": " and "
+      }
     }
   ],
   "formActivations": [
@@ -16862,6 +17650,24 @@
       "optionNameId": "pinv161a26_need",
       "optionLabel": null,
       "fromForm": "DE-160"
+    },
+    {
+      "targetForm": "GC-042",
+      "unconditional": false,
+      "optionNameId": "pinv_role_conservator",
+      "optionLabel": "I'm the conservator of an adult's estate",
+      "fromForm": "DE-160",
+      "questionId": "56",
+      "questionNameId": "pinv_role"
+    },
+    {
+      "targetForm": "GC-042",
+      "unconditional": false,
+      "optionNameId": "pinv_role_guardian",
+      "optionLabel": "I'm the guardian of a child's estate",
+      "fromForm": "DE-160",
+      "questionId": "56",
+      "questionNameId": "pinv_role"
     }
   ],
   "packetMirrors": [
@@ -16994,23 +17800,23 @@
       "question": {
         "maximum": {
           "values": {
+            "pinv_role": "I'm the conservator of an adult's estate",
+            "pinv_role_dropdown": "I'm the conservator of an adult's estate",
             "pinv_court_county": "Yuba",
             "pinv_court_county_yuba": true,
             "pinv_court_county_dropdown": "Yuba",
-            "pinv_court_street": "pinv_court_street Maria Elena Rodriguez-Vasquez 1847 North Wi[end]",
-            "pinv_court_city": "pinv_court_city Maria Elena[end]",
+            "pinv_court_street": "pinv_court_street Maria Elena Rodriguez-Vasque[end]",
+            "pinv_court_city": "pinv_court_city Mari[end]",
             "pinv_court_state": "California",
             "pinv_court_state_california": true,
             "pinv_court_state_hidden": "California",
             "pinv_court_state_short": "CA",
             "pinv_court_zip_code": "90210",
-            "pinv_court_mailing": "pinv_court_mailing Maria Elena Rodriguez-Vasquez 1847 North W[end]",
-            "pinv_court_branch": "pinv_court_branch Maria Elena Rodriguez-Vasquez 1847 North Wi[end]",
+            "pinv_court_mailing": "pinv_court_mailing Maria Elena Rodriguez-Vasqu[end]",
+            "pinv_court_branch": "pinv_court_branch Maria Elena Rodriguez-Vasque[end]",
             "case_number": "case_number Maria Elena Rodriguez[end]",
             "pinv_decedent_name": "pinv_decedent_name Maria Elena Rodriguez-Vasquez 1847 North Willowbrook A[end]",
             "pinv_death_date": "2024-06-15",
-            "pinv_tax_only": "No",
-            "pinv_tax_only_dropdown": "No",
             "pinv_kind": "A partial inventory",
             "pinv_kind_dropdown": "A partial inventory",
             "pinv_partial_no": "pinv_partial_no[end]",
@@ -17354,10 +18160,6 @@
             "pinv_a2_66_separate_radio": true,
             "pinv_statement": "A portion of it",
             "pinv_statement_dropdown": "A portion of it",
-            "pinv_real_property": "Yes",
-            "pinv_real_property_dropdown": "Yes",
-            "pinv_cos_filed": "Yes",
-            "pinv_cos_filed_dropdown": "Yes",
             "pinv_bond_kind": "A bond was filed",
             "pinv_bond_kind_dropdown": "A bond was filed",
             "pinv_bond_amount": "$100",
@@ -17395,6 +18197,8 @@
             "pinv_lawyer_phone": "(555) 555-5555",
             "pinv_lawyer_fax": "(555) 555-5555",
             "pinv_lawyer_email": "test@example.com",
+            "pinvgc042_scope": "The person and the estate",
+            "pinvgc042_scope_dropdown": "The person and the estate",
             "inventory_and_appraisal_default_checkbox": true,
             "pinv_a1_1_separate": true,
             "pinv_a1_2_separate": true,
@@ -17544,18 +18348,16 @@
             "pinv_name_bar": "pinv_lawyer_name, State Bar No. pinv_lawyer_bar_number",
             "pinv_caption_block": "pinv_lawyer_name, State Bar No. pinv_lawyer_bar_number\npinv_lawyer_firm\npinv_lawyer_street\npinv_lawyer_city, WY 90210",
             "pinv_fax_print": "(555) 555-5555",
-            "pinv_pr_word_1": "Personal representative",
-            "pinv_pr_word_2": "Personal representatives",
-            "pinv_pr_word": "Personal representatives",
-            "pinv_attorney_for_who": "pinv_pr_1_name and pinv_pr_2_name, Personal representatives",
-            "pinv_attorney_for": "pinv_pr_1_name and pinv_pr_2_name, Personal representatives",
+            "pinv_pr_word_1": "Conservator",
+            "pinv_pr_word_2": "Conservators",
+            "pinv_pr_word": "Conservators",
+            "pinv_attorney_for_who": "pinv_pr_1_name and pinv_pr_2_name, Conservators",
+            "pinv_attorney_for": "pinv_pr_1_name and pinv_pr_2_name, Conservators",
             "pinv_signer_name": "pinv_lawyer_name",
-            "pinv_decedent_box": true,
             "pinv_partial": true,
             "pinv_a1_sum": "6,600",
             "pinv_a1_sum_print": "6,600.00",
             "pinv_total_pr": "6,600.00",
-            "pinv_tax_filed": true,
             "pinv_bond_filed": true,
             "pinv_sign_name": "pinv_pr_1_name and pinv_pr_2_name",
             "pinv_bond_signer": "pinv_lawyer_name",
@@ -17571,6 +18373,8 @@
             "pinv161a24_need": true,
             "pinv161a25_need": true,
             "pinv161a26_need": true,
+            "pinv_conservatee_1": true,
+            "pinv_conservatee_2": true,
             "pinv_a1_1_separate_words": "(separate property)",
             "pinv_a1_1_char_words": "(separate property)",
             "pinv_a1_1_line": "pinv_a1_1_desc (separate property)",
@@ -17641,7 +18445,8 @@
             "pinv_a1_pages": "6",
             "pinv_a1_12_separate_words": "(separate property)",
             "pinv_a1_12_char_words": "(separate property)",
-            "pinv_a1_12_line": "pinv_a1_12_desc (separate property)",
+            "pinv_a1_12_no_words": "12.",
+            "pinv_a1_12_line": "12. pinv_a1_12_desc (separate property)",
             "pinv_a1_12_value_print": "100.00",
             "pinv_a1_13_separate_words": "(separate property)",
             "pinv_a1_13_char_words": "(separate property)",
@@ -17685,19 +18490,20 @@
             "pinv_a1_22_value_print": "100.00",
             "pinv161a12_att": "1",
             "pinv161a12_page": "2",
-            "pinv161a12_no_2": "2.",
-            "pinv161a12_no_3": "3.",
-            "pinv161a12_no_4": "4.",
-            "pinv161a12_no_5": "5.",
-            "pinv161a12_no_6": "6.",
-            "pinv161a12_no_7": "7.",
-            "pinv161a12_no_8": "8.",
-            "pinv161a12_no_9": "9.",
-            "pinv161a12_no_10": "10.",
-            "pinv161a12_no_11": "11.",
+            "pinv161a12_no_2": "13.",
+            "pinv161a12_no_3": "14.",
+            "pinv161a12_no_4": "15.",
+            "pinv161a12_no_5": "16.",
+            "pinv161a12_no_6": "17.",
+            "pinv161a12_no_7": "18.",
+            "pinv161a12_no_8": "19.",
+            "pinv161a12_no_9": "20.",
+            "pinv161a12_no_10": "21.",
+            "pinv161a12_no_11": "22.",
             "pinv_a1_23_separate_words": "(separate property)",
             "pinv_a1_23_char_words": "(separate property)",
-            "pinv_a1_23_line": "pinv_a1_23_desc (separate property)",
+            "pinv_a1_23_no_words": "23.",
+            "pinv_a1_23_line": "23. pinv_a1_23_desc (separate property)",
             "pinv_a1_23_value_print": "100.00",
             "pinv_a1_24_separate_words": "(separate property)",
             "pinv_a1_24_char_words": "(separate property)",
@@ -17741,19 +18547,20 @@
             "pinv_a1_33_value_print": "100.00",
             "pinv161a13_att": "1",
             "pinv161a13_page": "3",
-            "pinv161a13_no_2": "2.",
-            "pinv161a13_no_3": "3.",
-            "pinv161a13_no_4": "4.",
-            "pinv161a13_no_5": "5.",
-            "pinv161a13_no_6": "6.",
-            "pinv161a13_no_7": "7.",
-            "pinv161a13_no_8": "8.",
-            "pinv161a13_no_9": "9.",
-            "pinv161a13_no_10": "10.",
-            "pinv161a13_no_11": "11.",
+            "pinv161a13_no_2": "24.",
+            "pinv161a13_no_3": "25.",
+            "pinv161a13_no_4": "26.",
+            "pinv161a13_no_5": "27.",
+            "pinv161a13_no_6": "28.",
+            "pinv161a13_no_7": "29.",
+            "pinv161a13_no_8": "30.",
+            "pinv161a13_no_9": "31.",
+            "pinv161a13_no_10": "32.",
+            "pinv161a13_no_11": "33.",
             "pinv_a1_34_separate_words": "(separate property)",
             "pinv_a1_34_char_words": "(separate property)",
-            "pinv_a1_34_line": "pinv_a1_34_desc (separate property)",
+            "pinv_a1_34_no_words": "34.",
+            "pinv_a1_34_line": "34. pinv_a1_34_desc (separate property)",
             "pinv_a1_34_value_print": "100.00",
             "pinv_a1_35_separate_words": "(separate property)",
             "pinv_a1_35_char_words": "(separate property)",
@@ -17797,19 +18604,20 @@
             "pinv_a1_44_value_print": "100.00",
             "pinv161a14_att": "1",
             "pinv161a14_page": "4",
-            "pinv161a14_no_2": "2.",
-            "pinv161a14_no_3": "3.",
-            "pinv161a14_no_4": "4.",
-            "pinv161a14_no_5": "5.",
-            "pinv161a14_no_6": "6.",
-            "pinv161a14_no_7": "7.",
-            "pinv161a14_no_8": "8.",
-            "pinv161a14_no_9": "9.",
-            "pinv161a14_no_10": "10.",
-            "pinv161a14_no_11": "11.",
+            "pinv161a14_no_2": "35.",
+            "pinv161a14_no_3": "36.",
+            "pinv161a14_no_4": "37.",
+            "pinv161a14_no_5": "38.",
+            "pinv161a14_no_6": "39.",
+            "pinv161a14_no_7": "40.",
+            "pinv161a14_no_8": "41.",
+            "pinv161a14_no_9": "42.",
+            "pinv161a14_no_10": "43.",
+            "pinv161a14_no_11": "44.",
             "pinv_a1_45_separate_words": "(separate property)",
             "pinv_a1_45_char_words": "(separate property)",
-            "pinv_a1_45_line": "pinv_a1_45_desc (separate property)",
+            "pinv_a1_45_no_words": "45.",
+            "pinv_a1_45_line": "45. pinv_a1_45_desc (separate property)",
             "pinv_a1_45_value_print": "100.00",
             "pinv_a1_46_separate_words": "(separate property)",
             "pinv_a1_46_char_words": "(separate property)",
@@ -17853,19 +18661,20 @@
             "pinv_a1_55_value_print": "100.00",
             "pinv161a15_att": "1",
             "pinv161a15_page": "5",
-            "pinv161a15_no_2": "2.",
-            "pinv161a15_no_3": "3.",
-            "pinv161a15_no_4": "4.",
-            "pinv161a15_no_5": "5.",
-            "pinv161a15_no_6": "6.",
-            "pinv161a15_no_7": "7.",
-            "pinv161a15_no_8": "8.",
-            "pinv161a15_no_9": "9.",
-            "pinv161a15_no_10": "10.",
-            "pinv161a15_no_11": "11.",
+            "pinv161a15_no_2": "46.",
+            "pinv161a15_no_3": "47.",
+            "pinv161a15_no_4": "48.",
+            "pinv161a15_no_5": "49.",
+            "pinv161a15_no_6": "50.",
+            "pinv161a15_no_7": "51.",
+            "pinv161a15_no_8": "52.",
+            "pinv161a15_no_9": "53.",
+            "pinv161a15_no_10": "54.",
+            "pinv161a15_no_11": "55.",
             "pinv_a1_56_separate_words": "(separate property)",
             "pinv_a1_56_char_words": "(separate property)",
-            "pinv_a1_56_line": "pinv_a1_56_desc (separate property)",
+            "pinv_a1_56_no_words": "56.",
+            "pinv_a1_56_line": "56. pinv_a1_56_desc (separate property)",
             "pinv_a1_56_value_print": "100.00",
             "pinv_a1_57_separate_words": "(separate property)",
             "pinv_a1_57_char_words": "(separate property)",
@@ -17909,16 +18718,16 @@
             "pinv_a1_66_value_print": "100.00",
             "pinv161a16_att": "1",
             "pinv161a16_page": "6",
-            "pinv161a16_no_2": "2.",
-            "pinv161a16_no_3": "3.",
-            "pinv161a16_no_4": "4.",
-            "pinv161a16_no_5": "5.",
-            "pinv161a16_no_6": "6.",
-            "pinv161a16_no_7": "7.",
-            "pinv161a16_no_8": "8.",
-            "pinv161a16_no_9": "9.",
-            "pinv161a16_no_10": "10.",
-            "pinv161a16_no_11": "11.",
+            "pinv161a16_no_2": "57.",
+            "pinv161a16_no_3": "58.",
+            "pinv161a16_no_4": "59.",
+            "pinv161a16_no_5": "60.",
+            "pinv161a16_no_6": "61.",
+            "pinv161a16_no_7": "62.",
+            "pinv161a16_no_8": "63.",
+            "pinv161a16_no_9": "64.",
+            "pinv161a16_no_10": "65.",
+            "pinv161a16_no_11": "66.",
             "pinv_a2_1_separate_words": "(separate property)",
             "pinv_a2_1_char_words": "(separate property)",
             "pinv_a2_1_line": "pinv_a2_1_desc (separate property)",
@@ -17978,7 +18787,8 @@
             "pinv_a2_pages": "6",
             "pinv_a2_12_separate_words": "(separate property)",
             "pinv_a2_12_char_words": "(separate property)",
-            "pinv_a2_12_line": "pinv_a2_12_desc (separate property)",
+            "pinv_a2_12_no_words": "12.",
+            "pinv_a2_12_line": "12. pinv_a2_12_desc (separate property)",
             "pinv_a2_13_separate_words": "(separate property)",
             "pinv_a2_13_char_words": "(separate property)",
             "pinv_a2_13_line": "pinv_a2_13_desc (separate property)",
@@ -18011,19 +18821,20 @@
             "pinv_a2_22_line": "pinv_a2_22_desc (separate property)",
             "pinv161a22_att": "2",
             "pinv161a22_page": "2",
-            "pinv161a22_no_2": "2.",
-            "pinv161a22_no_3": "3.",
-            "pinv161a22_no_4": "4.",
-            "pinv161a22_no_5": "5.",
-            "pinv161a22_no_6": "6.",
-            "pinv161a22_no_7": "7.",
-            "pinv161a22_no_8": "8.",
-            "pinv161a22_no_9": "9.",
-            "pinv161a22_no_10": "10.",
-            "pinv161a22_no_11": "11.",
+            "pinv161a22_no_2": "13.",
+            "pinv161a22_no_3": "14.",
+            "pinv161a22_no_4": "15.",
+            "pinv161a22_no_5": "16.",
+            "pinv161a22_no_6": "17.",
+            "pinv161a22_no_7": "18.",
+            "pinv161a22_no_8": "19.",
+            "pinv161a22_no_9": "20.",
+            "pinv161a22_no_10": "21.",
+            "pinv161a22_no_11": "22.",
             "pinv_a2_23_separate_words": "(separate property)",
             "pinv_a2_23_char_words": "(separate property)",
-            "pinv_a2_23_line": "pinv_a2_23_desc (separate property)",
+            "pinv_a2_23_no_words": "23.",
+            "pinv_a2_23_line": "23. pinv_a2_23_desc (separate property)",
             "pinv_a2_24_separate_words": "(separate property)",
             "pinv_a2_24_char_words": "(separate property)",
             "pinv_a2_24_line": "pinv_a2_24_desc (separate property)",
@@ -18056,19 +18867,20 @@
             "pinv_a2_33_line": "pinv_a2_33_desc (separate property)",
             "pinv161a23_att": "2",
             "pinv161a23_page": "3",
-            "pinv161a23_no_2": "2.",
-            "pinv161a23_no_3": "3.",
-            "pinv161a23_no_4": "4.",
-            "pinv161a23_no_5": "5.",
-            "pinv161a23_no_6": "6.",
-            "pinv161a23_no_7": "7.",
-            "pinv161a23_no_8": "8.",
-            "pinv161a23_no_9": "9.",
-            "pinv161a23_no_10": "10.",
-            "pinv161a23_no_11": "11.",
+            "pinv161a23_no_2": "24.",
+            "pinv161a23_no_3": "25.",
+            "pinv161a23_no_4": "26.",
+            "pinv161a23_no_5": "27.",
+            "pinv161a23_no_6": "28.",
+            "pinv161a23_no_7": "29.",
+            "pinv161a23_no_8": "30.",
+            "pinv161a23_no_9": "31.",
+            "pinv161a23_no_10": "32.",
+            "pinv161a23_no_11": "33.",
             "pinv_a2_34_separate_words": "(separate property)",
             "pinv_a2_34_char_words": "(separate property)",
-            "pinv_a2_34_line": "pinv_a2_34_desc (separate property)",
+            "pinv_a2_34_no_words": "34.",
+            "pinv_a2_34_line": "34. pinv_a2_34_desc (separate property)",
             "pinv_a2_35_separate_words": "(separate property)",
             "pinv_a2_35_char_words": "(separate property)",
             "pinv_a2_35_line": "pinv_a2_35_desc (separate property)",
@@ -18101,19 +18913,20 @@
             "pinv_a2_44_line": "pinv_a2_44_desc (separate property)",
             "pinv161a24_att": "2",
             "pinv161a24_page": "4",
-            "pinv161a24_no_2": "2.",
-            "pinv161a24_no_3": "3.",
-            "pinv161a24_no_4": "4.",
-            "pinv161a24_no_5": "5.",
-            "pinv161a24_no_6": "6.",
-            "pinv161a24_no_7": "7.",
-            "pinv161a24_no_8": "8.",
-            "pinv161a24_no_9": "9.",
-            "pinv161a24_no_10": "10.",
-            "pinv161a24_no_11": "11.",
+            "pinv161a24_no_2": "35.",
+            "pinv161a24_no_3": "36.",
+            "pinv161a24_no_4": "37.",
+            "pinv161a24_no_5": "38.",
+            "pinv161a24_no_6": "39.",
+            "pinv161a24_no_7": "40.",
+            "pinv161a24_no_8": "41.",
+            "pinv161a24_no_9": "42.",
+            "pinv161a24_no_10": "43.",
+            "pinv161a24_no_11": "44.",
             "pinv_a2_45_separate_words": "(separate property)",
             "pinv_a2_45_char_words": "(separate property)",
-            "pinv_a2_45_line": "pinv_a2_45_desc (separate property)",
+            "pinv_a2_45_no_words": "45.",
+            "pinv_a2_45_line": "45. pinv_a2_45_desc (separate property)",
             "pinv_a2_46_separate_words": "(separate property)",
             "pinv_a2_46_char_words": "(separate property)",
             "pinv_a2_46_line": "pinv_a2_46_desc (separate property)",
@@ -18146,19 +18959,20 @@
             "pinv_a2_55_line": "pinv_a2_55_desc (separate property)",
             "pinv161a25_att": "2",
             "pinv161a25_page": "5",
-            "pinv161a25_no_2": "2.",
-            "pinv161a25_no_3": "3.",
-            "pinv161a25_no_4": "4.",
-            "pinv161a25_no_5": "5.",
-            "pinv161a25_no_6": "6.",
-            "pinv161a25_no_7": "7.",
-            "pinv161a25_no_8": "8.",
-            "pinv161a25_no_9": "9.",
-            "pinv161a25_no_10": "10.",
-            "pinv161a25_no_11": "11.",
+            "pinv161a25_no_2": "46.",
+            "pinv161a25_no_3": "47.",
+            "pinv161a25_no_4": "48.",
+            "pinv161a25_no_5": "49.",
+            "pinv161a25_no_6": "50.",
+            "pinv161a25_no_7": "51.",
+            "pinv161a25_no_8": "52.",
+            "pinv161a25_no_9": "53.",
+            "pinv161a25_no_10": "54.",
+            "pinv161a25_no_11": "55.",
             "pinv_a2_56_separate_words": "(separate property)",
             "pinv_a2_56_char_words": "(separate property)",
-            "pinv_a2_56_line": "pinv_a2_56_desc (separate property)",
+            "pinv_a2_56_no_words": "56.",
+            "pinv_a2_56_line": "56. pinv_a2_56_desc (separate property)",
             "pinv_a2_57_separate_words": "(separate property)",
             "pinv_a2_57_char_words": "(separate property)",
             "pinv_a2_57_line": "pinv_a2_57_desc (separate property)",
@@ -18191,30 +19005,35 @@
             "pinv_a2_66_line": "pinv_a2_66_desc (separate property)",
             "pinv161a26_att": "2",
             "pinv161a26_page": "6",
-            "pinv161a26_no_2": "2.",
-            "pinv161a26_no_3": "3.",
-            "pinv161a26_no_4": "4.",
-            "pinv161a26_no_5": "5.",
-            "pinv161a26_no_6": "6.",
-            "pinv161a26_no_7": "7.",
-            "pinv161a26_no_8": "8.",
-            "pinv161a26_no_9": "9.",
-            "pinv161a26_no_10": "10.",
-            "pinv161a26_no_11": "11.",
+            "pinv161a26_no_2": "57.",
+            "pinv161a26_no_3": "58.",
+            "pinv161a26_no_4": "59.",
+            "pinv161a26_no_5": "60.",
+            "pinv161a26_no_6": "61.",
+            "pinv161a26_no_7": "62.",
+            "pinv161a26_no_8": "63.",
+            "pinv161a26_no_9": "64.",
+            "pinv161a26_no_10": "65.",
+            "pinv161a26_no_11": "66.",
+            "pinvgc042_caption_line_2": "pinv_lawyer_firm",
+            "pinvgc042_caption_line_3": "pinv_lawyer_street",
+            "pinvgc042_caption_line_4": "pinv_lawyer_city, WY 90210",
+            "pinvgc042_conservatorship": true,
+            "pinvgc042_conservator": true,
+            "pinvgc042_names": "pinv_pr_1_name and pinv_pr_2_name",
             "user_county": "Los Angeles County",
-            "pinv_court_city_zip": "pinv_court_city Maria Elena[end] 90210",
-            "pinv_tax_only_no": true,
+            "pinv_court_city_zip": "pinv_court_city Mari[end] 90210",
             "pinv_kind_partial": true,
             "pinv_has_a1_yes": true,
             "pinv_has_a2_yes": true,
             "pinv_portion": true,
-            "pinv_real_property_yes": true,
-            "pinv_cos_filed_yes": true,
             "pinv_bond_kind_filed": true,
             "pinv_bond_insufficient": true,
             "pinv_receipts_yes": true,
             "pinv_two_prs_yes": true,
             "pinv_has_lawyer_yes": true,
+            "pinv_role_conservator": true,
+            "pinvgc042_person_and_estate": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -18225,13 +19044,13 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-56",
             "question-container-1",
             "question-container-2",
             "question-container-3",
             "question-container-4",
             "question-container-5",
             "question-container-6",
-            "question-container-7",
             "question-container-8",
             "question-container-9",
             "question-container-10",
@@ -18239,8 +19058,6 @@
             "question-container-12",
             "question-container-13",
             "question-container-16",
-            "question-container-17",
-            "question-container-18",
             "question-container-19",
             "question-container-20",
             "question-container-21",
@@ -18253,13 +19070,16 @@
             "question-container-28",
             "question-container-29",
             "question-container-30",
-            "question-container-31"
+            "question-container-31",
+            "question-container-57"
           ],
           "markers": true,
-          "logic": "13732:f9cmm7"
+          "logic": "14929:1ef8ymy"
         },
         "minimum": {
           "values": {
+            "pinv_role": "The court appointed me executor or administrator, and I have my Letters",
+            "pinv_role_dropdown": "The court appointed me executor or administrator, and I have my Letters",
             "pinv_court_county": "Del Norte",
             "pinv_court_county_del_norte": true,
             "pinv_court_county_dropdown": "Del Norte",
@@ -18282,10 +19102,12 @@
             "pinv_partial_no": "pinv_partial_no",
             "pinv_has_a1": "No",
             "pinv_has_a1_dropdown": "No",
-            "pinv_has_a2": "No",
-            "pinv_has_a2_dropdown": "No",
-            "pinv_waiver_order": "No",
-            "pinv_waiver_order_dropdown": "No",
+            "pinv_has_a2": "Yes",
+            "pinv_has_a2_dropdown": "Yes",
+            "pinv_a2": "1",
+            "pinv_a2_1": true,
+            "pinv_a2_1_desc": "pinv_a2_1_desc",
+            "pinv_a2_1_separate_radio": true,
             "pinv_statement": "A portion of it",
             "pinv_statement_dropdown": "A portion of it",
             "pinv_real_property": "No",
@@ -18324,6 +19146,7 @@
             "pinv_name_bar": "pinv_pr_1_name",
             "pinv_caption_block": "pinv_pr_1_name\npinv_pr_street\npinv_pr_city, IL 90210",
             "pinv_pr_word_1": "Personal representative",
+            "pinv_pr_word_2": "Personal representatives",
             "pinv_pr_word": "Personal representative",
             "pinv_attorney_for_who": "pinv_pr_1_name, Personal representative",
             "pinv_signer_name": "pinv_pr_1_name",
@@ -18331,19 +19154,34 @@
             "pinv_partial": true,
             "pinv_zero": "0.00",
             "pinv_total_pr": "0.00",
-            "pinv_no_referee": true,
-            "pinv_total": "0.00",
             "pinv_tax_na": true,
             "pinv_bond_filed": true,
             "pinv_sign_name": "pinv_pr_1_name",
             "pinv_bond_signer": "pinv_pr_1_name",
+            "pinv161a21_need": true,
+            "pinv_a2_1_separate_words": "(separate property)",
+            "pinv_a2_1_char_words": "(separate property)",
+            "pinv_a2_1_line": "pinv_a2_1_desc (separate property)",
+            "pinv161a21_att": "2",
+            "pinv161a21_page": "1",
+            "pinv_a2_pages_1": "1",
+            "pinv_a2_pages_upto_2": "1",
+            "pinv_a2_pages_upto_3": "1",
+            "pinv_a2_pages_upto_4": "1",
+            "pinv_a2_pages_upto_5": "1",
+            "pinv_a2_pages_upto_6": "1",
+            "pinv_a2_pages": "1",
+            "pinvgc042_caption_line_2": "pinv_pr_street",
+            "pinvgc042_caption_line_3": "pinv_pr_city, IL 90210",
+            "pinvgc042_names": "pinv_pr_1_name",
+            "pinv_a2_1_separate": true,
             "user_county": "Los Angeles County",
             "pinv_court_city_zip": "pinv_court_city 90210",
+            "pinv_role_pr": true,
             "pinv_tax_only_no": true,
             "pinv_kind_partial": true,
             "pinv_has_a1_no": true,
-            "pinv_has_a2_no": true,
-            "pinv_waiver_order_no": true,
+            "pinv_has_a2_yes": true,
             "pinv_portion": true,
             "pinv_real_property_no": true,
             "pinv_bond_kind_filed": true,
@@ -18361,6 +19199,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-56",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -18372,7 +19211,7 @@
             "question-container-9",
             "question-container-10",
             "question-container-12",
-            "question-container-14",
+            "question-container-13",
             "question-container-16",
             "question-container-17",
             "question-container-19",
@@ -18383,33 +19222,34 @@
             "question-container-26",
             "question-container-27",
             "question-container-28",
-            "question-container-30"
+            "question-container-30",
+            "question-container-57"
           ],
           "markers": true,
-          "logic": "13732:f9cmm7"
+          "logic": "14929:1ef8ymy"
         },
-        "bakedAt": "2026-12-11T00:16:56.000Z"
+        "bakedAt": "2026-12-22T07:55:56.517Z"
       },
       "section": {
         "maximum": {
           "values": {
+            "pinv_role": "I'm the conservator of an adult's estate",
+            "pinv_role_dropdown": "I'm the conservator of an adult's estate",
             "pinv_court_county": "Yuba",
             "pinv_court_county_yuba": true,
             "pinv_court_county_dropdown": "Yuba",
-            "pinv_court_street": "pinv_court_street Maria Elena Rodriguez-Vasquez 1847 North Wi[end]",
-            "pinv_court_city": "pinv_court_city Maria Elena[end]",
+            "pinv_court_street": "pinv_court_street Maria Elena Rodriguez-Vasque[end]",
+            "pinv_court_city": "pinv_court_city Mari[end]",
             "pinv_court_state": "California",
             "pinv_court_state_california": true,
             "pinv_court_state_hidden": "California",
             "pinv_court_state_short": "CA",
             "pinv_court_zip_code": "90210",
-            "pinv_court_mailing": "pinv_court_mailing Maria Elena Rodriguez-Vasquez 1847 North W[end]",
-            "pinv_court_branch": "pinv_court_branch Maria Elena Rodriguez-Vasquez 1847 North Wi[end]",
+            "pinv_court_mailing": "pinv_court_mailing Maria Elena Rodriguez-Vasqu[end]",
+            "pinv_court_branch": "pinv_court_branch Maria Elena Rodriguez-Vasque[end]",
             "case_number": "case_number Maria Elena Rodriguez[end]",
             "pinv_decedent_name": "pinv_decedent_name Maria Elena Rodriguez-Vasquez 1847 North Willowbrook A[end]",
             "pinv_death_date": "2024-06-15",
-            "pinv_tax_only": "No",
-            "pinv_tax_only_dropdown": "No",
             "pinv_kind": "A partial inventory",
             "pinv_kind_dropdown": "A partial inventory",
             "pinv_partial_no": "pinv_partial_no[end]",
@@ -18753,10 +19593,6 @@
             "pinv_a2_66_separate_radio": true,
             "pinv_statement": "A portion of it",
             "pinv_statement_dropdown": "A portion of it",
-            "pinv_real_property": "Yes",
-            "pinv_real_property_dropdown": "Yes",
-            "pinv_cos_filed": "Yes",
-            "pinv_cos_filed_dropdown": "Yes",
             "pinv_bond_kind": "A bond was filed",
             "pinv_bond_kind_dropdown": "A bond was filed",
             "pinv_bond_amount": "$100",
@@ -18794,6 +19630,8 @@
             "pinv_lawyer_phone": "(555) 555-5555",
             "pinv_lawyer_fax": "(555) 555-5555",
             "pinv_lawyer_email": "test@example.com",
+            "pinvgc042_scope": "The person and the estate",
+            "pinvgc042_scope_dropdown": "The person and the estate",
             "inventory_and_appraisal_default_checkbox": true,
             "pinv_a1_1_separate": true,
             "pinv_a1_2_separate": true,
@@ -18943,18 +19781,16 @@
             "pinv_name_bar": "pinv_lawyer_name, State Bar No. pinv_lawyer_bar_number",
             "pinv_caption_block": "pinv_lawyer_name, State Bar No. pinv_lawyer_bar_number\npinv_lawyer_firm\npinv_lawyer_street\npinv_lawyer_city, WY 90210",
             "pinv_fax_print": "(555) 555-5555",
-            "pinv_pr_word_1": "Personal representative",
-            "pinv_pr_word_2": "Personal representatives",
-            "pinv_pr_word": "Personal representatives",
-            "pinv_attorney_for_who": "pinv_pr_1_name and pinv_pr_2_name, Personal representatives",
-            "pinv_attorney_for": "pinv_pr_1_name and pinv_pr_2_name, Personal representatives",
+            "pinv_pr_word_1": "Conservator",
+            "pinv_pr_word_2": "Conservators",
+            "pinv_pr_word": "Conservators",
+            "pinv_attorney_for_who": "pinv_pr_1_name and pinv_pr_2_name, Conservators",
+            "pinv_attorney_for": "pinv_pr_1_name and pinv_pr_2_name, Conservators",
             "pinv_signer_name": "pinv_lawyer_name",
-            "pinv_decedent_box": true,
             "pinv_partial": true,
             "pinv_a1_sum": "6,600",
             "pinv_a1_sum_print": "6,600.00",
             "pinv_total_pr": "6,600.00",
-            "pinv_tax_filed": true,
             "pinv_bond_filed": true,
             "pinv_sign_name": "pinv_pr_1_name and pinv_pr_2_name",
             "pinv_bond_signer": "pinv_lawyer_name",
@@ -18970,6 +19806,8 @@
             "pinv161a24_need": true,
             "pinv161a25_need": true,
             "pinv161a26_need": true,
+            "pinv_conservatee_1": true,
+            "pinv_conservatee_2": true,
             "pinv_a1_1_separate_words": "(separate property)",
             "pinv_a1_1_char_words": "(separate property)",
             "pinv_a1_1_line": "pinv_a1_1_desc (separate property)",
@@ -19040,7 +19878,8 @@
             "pinv_a1_pages": "6",
             "pinv_a1_12_separate_words": "(separate property)",
             "pinv_a1_12_char_words": "(separate property)",
-            "pinv_a1_12_line": "pinv_a1_12_desc (separate property)",
+            "pinv_a1_12_no_words": "12.",
+            "pinv_a1_12_line": "12. pinv_a1_12_desc (separate property)",
             "pinv_a1_12_value_print": "100.00",
             "pinv_a1_13_separate_words": "(separate property)",
             "pinv_a1_13_char_words": "(separate property)",
@@ -19084,19 +19923,20 @@
             "pinv_a1_22_value_print": "100.00",
             "pinv161a12_att": "1",
             "pinv161a12_page": "2",
-            "pinv161a12_no_2": "2.",
-            "pinv161a12_no_3": "3.",
-            "pinv161a12_no_4": "4.",
-            "pinv161a12_no_5": "5.",
-            "pinv161a12_no_6": "6.",
-            "pinv161a12_no_7": "7.",
-            "pinv161a12_no_8": "8.",
-            "pinv161a12_no_9": "9.",
-            "pinv161a12_no_10": "10.",
-            "pinv161a12_no_11": "11.",
+            "pinv161a12_no_2": "13.",
+            "pinv161a12_no_3": "14.",
+            "pinv161a12_no_4": "15.",
+            "pinv161a12_no_5": "16.",
+            "pinv161a12_no_6": "17.",
+            "pinv161a12_no_7": "18.",
+            "pinv161a12_no_8": "19.",
+            "pinv161a12_no_9": "20.",
+            "pinv161a12_no_10": "21.",
+            "pinv161a12_no_11": "22.",
             "pinv_a1_23_separate_words": "(separate property)",
             "pinv_a1_23_char_words": "(separate property)",
-            "pinv_a1_23_line": "pinv_a1_23_desc (separate property)",
+            "pinv_a1_23_no_words": "23.",
+            "pinv_a1_23_line": "23. pinv_a1_23_desc (separate property)",
             "pinv_a1_23_value_print": "100.00",
             "pinv_a1_24_separate_words": "(separate property)",
             "pinv_a1_24_char_words": "(separate property)",
@@ -19140,19 +19980,20 @@
             "pinv_a1_33_value_print": "100.00",
             "pinv161a13_att": "1",
             "pinv161a13_page": "3",
-            "pinv161a13_no_2": "2.",
-            "pinv161a13_no_3": "3.",
-            "pinv161a13_no_4": "4.",
-            "pinv161a13_no_5": "5.",
-            "pinv161a13_no_6": "6.",
-            "pinv161a13_no_7": "7.",
-            "pinv161a13_no_8": "8.",
-            "pinv161a13_no_9": "9.",
-            "pinv161a13_no_10": "10.",
-            "pinv161a13_no_11": "11.",
+            "pinv161a13_no_2": "24.",
+            "pinv161a13_no_3": "25.",
+            "pinv161a13_no_4": "26.",
+            "pinv161a13_no_5": "27.",
+            "pinv161a13_no_6": "28.",
+            "pinv161a13_no_7": "29.",
+            "pinv161a13_no_8": "30.",
+            "pinv161a13_no_9": "31.",
+            "pinv161a13_no_10": "32.",
+            "pinv161a13_no_11": "33.",
             "pinv_a1_34_separate_words": "(separate property)",
             "pinv_a1_34_char_words": "(separate property)",
-            "pinv_a1_34_line": "pinv_a1_34_desc (separate property)",
+            "pinv_a1_34_no_words": "34.",
+            "pinv_a1_34_line": "34. pinv_a1_34_desc (separate property)",
             "pinv_a1_34_value_print": "100.00",
             "pinv_a1_35_separate_words": "(separate property)",
             "pinv_a1_35_char_words": "(separate property)",
@@ -19196,19 +20037,20 @@
             "pinv_a1_44_value_print": "100.00",
             "pinv161a14_att": "1",
             "pinv161a14_page": "4",
-            "pinv161a14_no_2": "2.",
-            "pinv161a14_no_3": "3.",
-            "pinv161a14_no_4": "4.",
-            "pinv161a14_no_5": "5.",
-            "pinv161a14_no_6": "6.",
-            "pinv161a14_no_7": "7.",
-            "pinv161a14_no_8": "8.",
-            "pinv161a14_no_9": "9.",
-            "pinv161a14_no_10": "10.",
-            "pinv161a14_no_11": "11.",
+            "pinv161a14_no_2": "35.",
+            "pinv161a14_no_3": "36.",
+            "pinv161a14_no_4": "37.",
+            "pinv161a14_no_5": "38.",
+            "pinv161a14_no_6": "39.",
+            "pinv161a14_no_7": "40.",
+            "pinv161a14_no_8": "41.",
+            "pinv161a14_no_9": "42.",
+            "pinv161a14_no_10": "43.",
+            "pinv161a14_no_11": "44.",
             "pinv_a1_45_separate_words": "(separate property)",
             "pinv_a1_45_char_words": "(separate property)",
-            "pinv_a1_45_line": "pinv_a1_45_desc (separate property)",
+            "pinv_a1_45_no_words": "45.",
+            "pinv_a1_45_line": "45. pinv_a1_45_desc (separate property)",
             "pinv_a1_45_value_print": "100.00",
             "pinv_a1_46_separate_words": "(separate property)",
             "pinv_a1_46_char_words": "(separate property)",
@@ -19252,19 +20094,20 @@
             "pinv_a1_55_value_print": "100.00",
             "pinv161a15_att": "1",
             "pinv161a15_page": "5",
-            "pinv161a15_no_2": "2.",
-            "pinv161a15_no_3": "3.",
-            "pinv161a15_no_4": "4.",
-            "pinv161a15_no_5": "5.",
-            "pinv161a15_no_6": "6.",
-            "pinv161a15_no_7": "7.",
-            "pinv161a15_no_8": "8.",
-            "pinv161a15_no_9": "9.",
-            "pinv161a15_no_10": "10.",
-            "pinv161a15_no_11": "11.",
+            "pinv161a15_no_2": "46.",
+            "pinv161a15_no_3": "47.",
+            "pinv161a15_no_4": "48.",
+            "pinv161a15_no_5": "49.",
+            "pinv161a15_no_6": "50.",
+            "pinv161a15_no_7": "51.",
+            "pinv161a15_no_8": "52.",
+            "pinv161a15_no_9": "53.",
+            "pinv161a15_no_10": "54.",
+            "pinv161a15_no_11": "55.",
             "pinv_a1_56_separate_words": "(separate property)",
             "pinv_a1_56_char_words": "(separate property)",
-            "pinv_a1_56_line": "pinv_a1_56_desc (separate property)",
+            "pinv_a1_56_no_words": "56.",
+            "pinv_a1_56_line": "56. pinv_a1_56_desc (separate property)",
             "pinv_a1_56_value_print": "100.00",
             "pinv_a1_57_separate_words": "(separate property)",
             "pinv_a1_57_char_words": "(separate property)",
@@ -19308,16 +20151,16 @@
             "pinv_a1_66_value_print": "100.00",
             "pinv161a16_att": "1",
             "pinv161a16_page": "6",
-            "pinv161a16_no_2": "2.",
-            "pinv161a16_no_3": "3.",
-            "pinv161a16_no_4": "4.",
-            "pinv161a16_no_5": "5.",
-            "pinv161a16_no_6": "6.",
-            "pinv161a16_no_7": "7.",
-            "pinv161a16_no_8": "8.",
-            "pinv161a16_no_9": "9.",
-            "pinv161a16_no_10": "10.",
-            "pinv161a16_no_11": "11.",
+            "pinv161a16_no_2": "57.",
+            "pinv161a16_no_3": "58.",
+            "pinv161a16_no_4": "59.",
+            "pinv161a16_no_5": "60.",
+            "pinv161a16_no_6": "61.",
+            "pinv161a16_no_7": "62.",
+            "pinv161a16_no_8": "63.",
+            "pinv161a16_no_9": "64.",
+            "pinv161a16_no_10": "65.",
+            "pinv161a16_no_11": "66.",
             "pinv_a2_1_separate_words": "(separate property)",
             "pinv_a2_1_char_words": "(separate property)",
             "pinv_a2_1_line": "pinv_a2_1_desc (separate property)",
@@ -19377,7 +20220,8 @@
             "pinv_a2_pages": "6",
             "pinv_a2_12_separate_words": "(separate property)",
             "pinv_a2_12_char_words": "(separate property)",
-            "pinv_a2_12_line": "pinv_a2_12_desc (separate property)",
+            "pinv_a2_12_no_words": "12.",
+            "pinv_a2_12_line": "12. pinv_a2_12_desc (separate property)",
             "pinv_a2_13_separate_words": "(separate property)",
             "pinv_a2_13_char_words": "(separate property)",
             "pinv_a2_13_line": "pinv_a2_13_desc (separate property)",
@@ -19410,19 +20254,20 @@
             "pinv_a2_22_line": "pinv_a2_22_desc (separate property)",
             "pinv161a22_att": "2",
             "pinv161a22_page": "2",
-            "pinv161a22_no_2": "2.",
-            "pinv161a22_no_3": "3.",
-            "pinv161a22_no_4": "4.",
-            "pinv161a22_no_5": "5.",
-            "pinv161a22_no_6": "6.",
-            "pinv161a22_no_7": "7.",
-            "pinv161a22_no_8": "8.",
-            "pinv161a22_no_9": "9.",
-            "pinv161a22_no_10": "10.",
-            "pinv161a22_no_11": "11.",
+            "pinv161a22_no_2": "13.",
+            "pinv161a22_no_3": "14.",
+            "pinv161a22_no_4": "15.",
+            "pinv161a22_no_5": "16.",
+            "pinv161a22_no_6": "17.",
+            "pinv161a22_no_7": "18.",
+            "pinv161a22_no_8": "19.",
+            "pinv161a22_no_9": "20.",
+            "pinv161a22_no_10": "21.",
+            "pinv161a22_no_11": "22.",
             "pinv_a2_23_separate_words": "(separate property)",
             "pinv_a2_23_char_words": "(separate property)",
-            "pinv_a2_23_line": "pinv_a2_23_desc (separate property)",
+            "pinv_a2_23_no_words": "23.",
+            "pinv_a2_23_line": "23. pinv_a2_23_desc (separate property)",
             "pinv_a2_24_separate_words": "(separate property)",
             "pinv_a2_24_char_words": "(separate property)",
             "pinv_a2_24_line": "pinv_a2_24_desc (separate property)",
@@ -19455,19 +20300,20 @@
             "pinv_a2_33_line": "pinv_a2_33_desc (separate property)",
             "pinv161a23_att": "2",
             "pinv161a23_page": "3",
-            "pinv161a23_no_2": "2.",
-            "pinv161a23_no_3": "3.",
-            "pinv161a23_no_4": "4.",
-            "pinv161a23_no_5": "5.",
-            "pinv161a23_no_6": "6.",
-            "pinv161a23_no_7": "7.",
-            "pinv161a23_no_8": "8.",
-            "pinv161a23_no_9": "9.",
-            "pinv161a23_no_10": "10.",
-            "pinv161a23_no_11": "11.",
+            "pinv161a23_no_2": "24.",
+            "pinv161a23_no_3": "25.",
+            "pinv161a23_no_4": "26.",
+            "pinv161a23_no_5": "27.",
+            "pinv161a23_no_6": "28.",
+            "pinv161a23_no_7": "29.",
+            "pinv161a23_no_8": "30.",
+            "pinv161a23_no_9": "31.",
+            "pinv161a23_no_10": "32.",
+            "pinv161a23_no_11": "33.",
             "pinv_a2_34_separate_words": "(separate property)",
             "pinv_a2_34_char_words": "(separate property)",
-            "pinv_a2_34_line": "pinv_a2_34_desc (separate property)",
+            "pinv_a2_34_no_words": "34.",
+            "pinv_a2_34_line": "34. pinv_a2_34_desc (separate property)",
             "pinv_a2_35_separate_words": "(separate property)",
             "pinv_a2_35_char_words": "(separate property)",
             "pinv_a2_35_line": "pinv_a2_35_desc (separate property)",
@@ -19500,19 +20346,20 @@
             "pinv_a2_44_line": "pinv_a2_44_desc (separate property)",
             "pinv161a24_att": "2",
             "pinv161a24_page": "4",
-            "pinv161a24_no_2": "2.",
-            "pinv161a24_no_3": "3.",
-            "pinv161a24_no_4": "4.",
-            "pinv161a24_no_5": "5.",
-            "pinv161a24_no_6": "6.",
-            "pinv161a24_no_7": "7.",
-            "pinv161a24_no_8": "8.",
-            "pinv161a24_no_9": "9.",
-            "pinv161a24_no_10": "10.",
-            "pinv161a24_no_11": "11.",
+            "pinv161a24_no_2": "35.",
+            "pinv161a24_no_3": "36.",
+            "pinv161a24_no_4": "37.",
+            "pinv161a24_no_5": "38.",
+            "pinv161a24_no_6": "39.",
+            "pinv161a24_no_7": "40.",
+            "pinv161a24_no_8": "41.",
+            "pinv161a24_no_9": "42.",
+            "pinv161a24_no_10": "43.",
+            "pinv161a24_no_11": "44.",
             "pinv_a2_45_separate_words": "(separate property)",
             "pinv_a2_45_char_words": "(separate property)",
-            "pinv_a2_45_line": "pinv_a2_45_desc (separate property)",
+            "pinv_a2_45_no_words": "45.",
+            "pinv_a2_45_line": "45. pinv_a2_45_desc (separate property)",
             "pinv_a2_46_separate_words": "(separate property)",
             "pinv_a2_46_char_words": "(separate property)",
             "pinv_a2_46_line": "pinv_a2_46_desc (separate property)",
@@ -19545,19 +20392,20 @@
             "pinv_a2_55_line": "pinv_a2_55_desc (separate property)",
             "pinv161a25_att": "2",
             "pinv161a25_page": "5",
-            "pinv161a25_no_2": "2.",
-            "pinv161a25_no_3": "3.",
-            "pinv161a25_no_4": "4.",
-            "pinv161a25_no_5": "5.",
-            "pinv161a25_no_6": "6.",
-            "pinv161a25_no_7": "7.",
-            "pinv161a25_no_8": "8.",
-            "pinv161a25_no_9": "9.",
-            "pinv161a25_no_10": "10.",
-            "pinv161a25_no_11": "11.",
+            "pinv161a25_no_2": "46.",
+            "pinv161a25_no_3": "47.",
+            "pinv161a25_no_4": "48.",
+            "pinv161a25_no_5": "49.",
+            "pinv161a25_no_6": "50.",
+            "pinv161a25_no_7": "51.",
+            "pinv161a25_no_8": "52.",
+            "pinv161a25_no_9": "53.",
+            "pinv161a25_no_10": "54.",
+            "pinv161a25_no_11": "55.",
             "pinv_a2_56_separate_words": "(separate property)",
             "pinv_a2_56_char_words": "(separate property)",
-            "pinv_a2_56_line": "pinv_a2_56_desc (separate property)",
+            "pinv_a2_56_no_words": "56.",
+            "pinv_a2_56_line": "56. pinv_a2_56_desc (separate property)",
             "pinv_a2_57_separate_words": "(separate property)",
             "pinv_a2_57_char_words": "(separate property)",
             "pinv_a2_57_line": "pinv_a2_57_desc (separate property)",
@@ -19590,30 +20438,35 @@
             "pinv_a2_66_line": "pinv_a2_66_desc (separate property)",
             "pinv161a26_att": "2",
             "pinv161a26_page": "6",
-            "pinv161a26_no_2": "2.",
-            "pinv161a26_no_3": "3.",
-            "pinv161a26_no_4": "4.",
-            "pinv161a26_no_5": "5.",
-            "pinv161a26_no_6": "6.",
-            "pinv161a26_no_7": "7.",
-            "pinv161a26_no_8": "8.",
-            "pinv161a26_no_9": "9.",
-            "pinv161a26_no_10": "10.",
-            "pinv161a26_no_11": "11.",
+            "pinv161a26_no_2": "57.",
+            "pinv161a26_no_3": "58.",
+            "pinv161a26_no_4": "59.",
+            "pinv161a26_no_5": "60.",
+            "pinv161a26_no_6": "61.",
+            "pinv161a26_no_7": "62.",
+            "pinv161a26_no_8": "63.",
+            "pinv161a26_no_9": "64.",
+            "pinv161a26_no_10": "65.",
+            "pinv161a26_no_11": "66.",
+            "pinvgc042_caption_line_2": "pinv_lawyer_firm",
+            "pinvgc042_caption_line_3": "pinv_lawyer_street",
+            "pinvgc042_caption_line_4": "pinv_lawyer_city, WY 90210",
+            "pinvgc042_conservatorship": true,
+            "pinvgc042_conservator": true,
+            "pinvgc042_names": "pinv_pr_1_name and pinv_pr_2_name",
             "user_county": "Los Angeles County",
-            "pinv_court_city_zip": "pinv_court_city Maria Elena[end] 90210",
-            "pinv_tax_only_no": true,
+            "pinv_court_city_zip": "pinv_court_city Mari[end] 90210",
             "pinv_kind_partial": true,
             "pinv_has_a1_yes": true,
             "pinv_has_a2_yes": true,
             "pinv_portion": true,
-            "pinv_real_property_yes": true,
-            "pinv_cos_filed_yes": true,
             "pinv_bond_kind_filed": true,
             "pinv_bond_insufficient": true,
             "pinv_receipts_yes": true,
             "pinv_two_prs_yes": true,
             "pinv_has_lawyer_yes": true,
+            "pinv_role_conservator": true,
+            "pinvgc042_person_and_estate": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -19624,13 +20477,13 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-56",
             "question-container-1",
             "question-container-2",
             "question-container-3",
             "question-container-4",
             "question-container-5",
             "question-container-6",
-            "question-container-7",
             "question-container-8",
             "question-container-9",
             "question-container-10",
@@ -19638,8 +20491,6 @@
             "question-container-12",
             "question-container-13",
             "question-container-16",
-            "question-container-17",
-            "question-container-18",
             "question-container-19",
             "question-container-20",
             "question-container-21",
@@ -19652,13 +20503,16 @@
             "question-container-28",
             "question-container-29",
             "question-container-30",
-            "question-container-31"
+            "question-container-31",
+            "question-container-57"
           ],
           "markers": true,
-          "logic": "13726:dd5oil"
+          "logic": "14929:1ef8ymy"
         },
         "minimum": {
           "values": {
+            "pinv_role": "The court appointed me executor or administrator, and I have my Letters",
+            "pinv_role_dropdown": "The court appointed me executor or administrator, and I have my Letters",
             "pinv_court_county": "Del Norte",
             "pinv_court_county_del_norte": true,
             "pinv_court_county_dropdown": "Del Norte",
@@ -19681,10 +20535,12 @@
             "pinv_partial_no": "pinv_partial_no",
             "pinv_has_a1": "No",
             "pinv_has_a1_dropdown": "No",
-            "pinv_has_a2": "No",
-            "pinv_has_a2_dropdown": "No",
-            "pinv_waiver_order": "No",
-            "pinv_waiver_order_dropdown": "No",
+            "pinv_has_a2": "Yes",
+            "pinv_has_a2_dropdown": "Yes",
+            "pinv_a2": "1",
+            "pinv_a2_1": true,
+            "pinv_a2_1_desc": "pinv_a2_1_desc",
+            "pinv_a2_1_separate_radio": true,
             "pinv_statement": "A portion of it",
             "pinv_statement_dropdown": "A portion of it",
             "pinv_real_property": "No",
@@ -19723,6 +20579,7 @@
             "pinv_name_bar": "pinv_pr_1_name",
             "pinv_caption_block": "pinv_pr_1_name\npinv_pr_street\npinv_pr_city, IL 90210",
             "pinv_pr_word_1": "Personal representative",
+            "pinv_pr_word_2": "Personal representatives",
             "pinv_pr_word": "Personal representative",
             "pinv_attorney_for_who": "pinv_pr_1_name, Personal representative",
             "pinv_signer_name": "pinv_pr_1_name",
@@ -19730,19 +20587,34 @@
             "pinv_partial": true,
             "pinv_zero": "0.00",
             "pinv_total_pr": "0.00",
-            "pinv_no_referee": true,
-            "pinv_total": "0.00",
             "pinv_tax_na": true,
             "pinv_bond_filed": true,
             "pinv_sign_name": "pinv_pr_1_name",
             "pinv_bond_signer": "pinv_pr_1_name",
+            "pinv161a21_need": true,
+            "pinv_a2_1_separate_words": "(separate property)",
+            "pinv_a2_1_char_words": "(separate property)",
+            "pinv_a2_1_line": "pinv_a2_1_desc (separate property)",
+            "pinv161a21_att": "2",
+            "pinv161a21_page": "1",
+            "pinv_a2_pages_1": "1",
+            "pinv_a2_pages_upto_2": "1",
+            "pinv_a2_pages_upto_3": "1",
+            "pinv_a2_pages_upto_4": "1",
+            "pinv_a2_pages_upto_5": "1",
+            "pinv_a2_pages_upto_6": "1",
+            "pinv_a2_pages": "1",
+            "pinvgc042_caption_line_2": "pinv_pr_street",
+            "pinvgc042_caption_line_3": "pinv_pr_city, IL 90210",
+            "pinvgc042_names": "pinv_pr_1_name",
+            "pinv_a2_1_separate": true,
             "user_county": "Los Angeles County",
             "pinv_court_city_zip": "pinv_court_city 90210",
+            "pinv_role_pr": true,
             "pinv_tax_only_no": true,
             "pinv_kind_partial": true,
             "pinv_has_a1_no": true,
-            "pinv_has_a2_no": true,
-            "pinv_waiver_order_no": true,
+            "pinv_has_a2_yes": true,
             "pinv_portion": true,
             "pinv_real_property_no": true,
             "pinv_bond_kind_filed": true,
@@ -19760,6 +20632,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-56",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -19771,7 +20644,7 @@
             "question-container-9",
             "question-container-10",
             "question-container-12",
-            "question-container-14",
+            "question-container-13",
             "question-container-16",
             "question-container-17",
             "question-container-19",
@@ -19782,14 +20655,15 @@
             "question-container-26",
             "question-container-27",
             "question-container-28",
-            "question-container-30"
+            "question-container-30",
+            "question-container-57"
           ],
           "markers": true,
-          "logic": "13726:dd5oil"
+          "logic": "14929:1ef8ymy"
         },
-        "bakedAt": "2026-12-11T00:17:11.791Z"
+        "bakedAt": "2026-12-22T07:55:56.517Z"
       }
     },
-    "bakedAt": "2026-12-11T00:17:11.791Z"
+    "bakedAt": "2026-12-22T07:55:56.521Z"
   }
 }

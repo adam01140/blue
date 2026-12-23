@@ -442,13 +442,55 @@
     ],
     "response-to-request-for-elder-or-dependent-adult-abuse-restraining-orders": [
       {
-        "text": "Obey any temporary order (EA-110) until the hearing, even if you disagree. Unless it is only about money, it bans guns: within 24 hours of being served, sell or store them with a licensed gun dealer, or turn them in to law enforcement. Within 48 hours, file the receipt (EA-800) with the court."
+        "text": "Obey any temporary order (EA-110) until the hearing, even if you disagree."
       },
       {
-        "text": "Read your response (EA-120). Make sure it says what you want the judge to know. Sign and date it."
+        "text": "If you got a temporary order (EA-110), it bans guns unless only financial abuse is claimed. Within 24 hours of being served, sell or store your guns, gun parts and ammunition with a licensed gun dealer, or turn them in to law enforcement. Within 48 hours, file the receipt (EA-800) with the court. Give up any body armor too.",
+        "if": {
+          "answerNot": {
+            "ea120_guns_i_do_not_own_or_control_any_firearms_firearm_parts_or_ammunition": "Yes",
+            "ea120_guns_i_have_turned_them_in_to_law_enforcement_or_sold_them_to_or_stored_them_with_a_licensed_gun_dealer": "Yes"
+          }
+        }
       },
       {
-        "text": "Have each witness read their statement (MC-030), then sign and date it.",
+        "text": "Anything you write in your response can be used against you in a criminal case. If you were arrested, are on probation or have a criminal case open, talk to your criminal lawyer before you file it."
+      },
+      {
+        "text": "Read your response (EA-120) and anything attached to it. Make sure it says what you want the judge to know. Sign it."
+      },
+      {
+        "text": "Your lawyer signs EA-120 too, on the lawyer's line on page 5.",
+        "if": {
+          "answer": {
+            "ea120_has_lawyer": [
+              "Yes"
+            ]
+          }
+        }
+      },
+      {
+        "text": "Your response says your firearms receipt is attached. Put a copy of it behind your response (EA-120) before you file. Use the receipt the gun dealer or police gave you (EA-800).",
+        "if": {
+          "answer": {
+            "ea120_guns_receipt": [
+              "I am attaching a copy to this form"
+            ]
+          }
+        }
+      },
+      {
+        "text": "If a police chief or sheriff gave you a letter that lets you have body armor, put a copy behind your response (EA-120). If you got a temporary order (EA-110), you can't have body armor until you have that letter.",
+        "if": {
+          "answer": {
+            "ea120_armor_i_was_granted_an_exception_or_will_ask_for_one_to_have_body_armor": [
+              "Yes"
+            ]
+          }
+        }
+      },
+      {
+        "text": "Have each witness read their statement (MC-030), then sign and date it. Put each one behind your response (EA-120), so it is filed and mailed with it.",
         "if": {
           "anyForms": [
             "MC-030"
@@ -456,16 +498,16 @@
         }
       },
       {
-        "text": "Make copies of everything: one for you and one to mail."
+        "text": "Make 2 copies of everything you signed. You'll need the original and 2 copies to file."
       },
       {
-        "text": "File (turn in) your forms with the court clerk before your court date. There is no fee."
+        "text": "File (turn in) your forms at the courthouse listed on your papers, or e-file if your court allows it. Do it before your court date. There is no fee to file your response."
       },
       {
-        "text": "Have your response served by mail. An adult 18 or older, not you, mails a copy to the person who asked for the order or their lawyer."
+        "text": "Have your response served by mail. An adult 18 or older, not you and not anyone the order would protect, mails a copy of your response and everything attached to it to {{ea120ea250_served_name}}."
       },
       {
-        "text": "The person who mailed it fills out and signs the Proof of Service by Mail (EA-250). File it with the clerk or bring it to your hearing.",
+        "text": "The person who mailed it fills out and signs the Proof of Service of Response by Mail (EA-250). They must live or work in the county where they mail it. File it with the clerk before the hearing and bring a copy to the hearing.",
         "if": {
           "anyForms": [
             "EA-250"
@@ -473,7 +515,7 @@
         }
       },
       {
-        "text": "Turn in your interpreter request (INT-300) or disability accommodation request (MC-410) early. Give MC-410 to the court's ADA coordinator, not with your case papers.",
+        "text": "Turn in your interpreter request (INT-300) or disability accommodation request (MC-410) early. Give MC-410 to the court's ADA coordinator at least 5 days before the hearing, not with your case papers.",
         "if": {
           "anyForms": [
             "INT-300",
@@ -485,21 +527,69 @@
         "text": "Go to your hearing on the date on EA-109. Bring witnesses or their signed statements, and your proof. If you don't go, the judge can make orders against you without hearing from you."
       },
       {
-        "text": "If an order is granted, you must obey it. Unless it is only about money, you can't have guns, gun parts, ammunition or body armor while it lasts. Only a judge can change or end it."
+        "text": "If the judge grants an order, you must obey it. Unless it is only about money, you can't have guns, gun parts, ammunition or body armor while it lasts. You can't cancel it by agreeing with the other person. Only a judge can change or end it."
       }
     ],
     "response-to-petition-for-gun-violence-restraining-order": [
       {
-        "text": "If you were served with a temporary order (GV-110), obey it now. If law enforcement asks for your guns, gun parts, ammunition and magazines, hand them over right away. Otherwise, within 24 hours, turn them in to law enforcement, or sell or store them with a licensed gun dealer."
+        "text": "If you were served with a temporary order (GV-110), obey it until the hearing, even if you disagree."
       },
       {
-        "text": "Get a receipt (GV-800) when you turn them in. Within 48 hours of being served, file it with the court and give a copy to the law enforcement agency that served you."
+        "text": "If you were served with a temporary order (GV-110) and haven't turned in your guns yet, do it now. If law enforcement asks for your guns, gun parts, ammunition and magazines, hand them over right away. Otherwise, within 24 hours of being served, turn them in to law enforcement, or sell or store them with a licensed gun dealer. Give up any body armor too.",
+        "if": {
+          "answerNot": {
+            "gv120_guns_i_do_not_own_or_control_any_firearms_guns_firearm_parts_ammunition_or_magazines": "Yes",
+            "gv120_guns_i_have_turned_them_in_to_a_law_enforcement_officer_or_agency_or_sold_them_to_or_stored_them_with_a_licensed_gun_dealer": "Yes"
+          }
+        }
       },
       {
-        "text": "Read your response (GV-120). Make sure it says what you want the judge to know. Sign and date it."
+        "text": "Get a receipt (GV-800) when you turn in your guns. Within 48 hours of being served, file it with the court and give a copy to the law enforcement agency that served you.",
+        "if": {
+          "answerNot": {
+            "gv120_guns_i_do_not_own_or_control_any_firearms_guns_firearm_parts_ammunition_or_magazines": "Yes",
+            "gv120_guns_receipt": "It has already been filed with the court"
+          }
+        }
       },
       {
-        "text": "Have each witness read their statement (MC-030), then sign and date it.",
+        "text": "Anything you write in your response can be used against you in a criminal case. If you were arrested, are on probation or have a criminal case open, talk to your criminal lawyer before you file it."
+      },
+      {
+        "text": "Read your response (GV-120) and anything attached to it. Make sure it says what you want the judge to know. Sign it."
+      },
+      {
+        "text": "Your lawyer signs GV-120 too, on the lawyer's line on page 3.",
+        "if": {
+          "answer": {
+            "gv120_has_lawyer": [
+              "Yes"
+            ]
+          }
+        }
+      },
+      {
+        "text": "Your response says your firearms receipt is attached. Put a copy of it behind your response (GV-120) before you file. Use the receipt the gun dealer or police gave you (GV-800).",
+        "if": {
+          "answer": {
+            "gv120_guns_receipt": [
+              "I am attaching a copy to this form"
+            ]
+          }
+        }
+      },
+      {
+        "text": "If a police chief or sheriff gave you a letter that lets you have body armor, put a copy behind your response (GV-120). If you got a temporary order (GV-110), you can't have body armor until you have that letter.",
+        "if": {
+          "answer": {
+            "gv120_armor_i_was_granted_an_exception_or_will_ask_for_one_to_have_body_armor": [
+              "Yes"
+            ]
+          }
+        }
+      },
+      {
+        "text": "Have each witness read their statement (MC-030), then sign and date it. Put each one behind your response (GV-120), so it is filed and mailed with it.",
         "if": {
           "anyForms": [
             "MC-030"
@@ -507,13 +597,13 @@
         }
       },
       {
-        "text": "Make copies of everything: one for you and one to mail. Then file (turn in) the originals with the court clerk before your court date. There is no fee."
+        "text": "Make 2 copies of everything you signed. File (turn in) the originals with the court clerk before your court date, or e-file if your court allows it. There is no fee."
       },
       {
-        "text": "Have your response served by mail. An adult 18 or older, not you, mails a copy to the person or agency who asked for the order."
+        "text": "Have your response served by mail. An adult 18 or older who is not a party to the case, so not you, mails a copy of your response and everything attached to it to {{gv120gv250_served_name}}."
       },
       {
-        "text": "The person who mailed it fills out and signs the Proof of Service by Mail (GV-250). File it with the clerk or bring it to your hearing.",
+        "text": "The person who mailed it fills out and signs the Proof of Service by Mail (GV-250). They must live or work in the county where they mail it. File it with the clerk before the hearing and bring a copy to the hearing.",
         "if": {
           "anyForms": [
             "GV-250"
@@ -530,7 +620,7 @@
         }
       },
       {
-        "text": "Go to your hearing on the date on GV-109, in person or by phone or video if allowed. If you don't go, the judge can make an order for 1 to 5 years without hearing from you."
+        "text": "Go to your hearing on the date on GV-109, in person or by phone or video if allowed. Bring witnesses or their signed statements. If you don't go, the judge can make an order for 1 to 5 years without hearing from you."
       },
       {
         "text": "Changed your mind and want to agree to the order? You can file a consent form (GV-125) before the hearing."
@@ -538,16 +628,44 @@
     ],
     "consent-to-gun-violence-restraining-order-and-surrender-of-firearms": [
       {
-        "text": "Read your consent form (GV-125) carefully. By signing, you agree to give up your guns, gun parts, ammunition and magazines. It lasts for the time in the request, 1 to 5 years. You also give up your hearing."
+        "text": "Read your consent form (GV-125) carefully. By signing, you give up your right to have guns, gun parts, ammunition, magazines and body armor. This lasts for the time in the petition, 1 to 5 years, or 1 year if it names no time. You also give up your hearing (Penal Code section 18175)."
       },
       {
         "text": "Sign and date it."
       },
       {
+        "text": "Your lawyer signs GV-125 too, on the lawyer's line on page 2.",
+        "if": {
+          "answer": {
+            "gv125_has_lawyer": [
+              "Yes"
+            ]
+          }
+        }
+      },
+      {
+        "text": "Attach a copy of your receipt for the firearms you turned in, sold or stored. Your form says it is attached (GV-125, item 4b).",
+        "if": {
+          "answer": {
+            "gv125_guns_receipt": [
+              "I am attaching a copy to this form"
+            ]
+          }
+        }
+      },
+      {
+        "text": "Attach a copy of the letter from the chief of police or sheriff that lets you have body armor, if you have one (GV-125, item 5c; Penal Code section 31360).",
+        "if": {
+          "ticked": [
+            "gv125_armor_i_have_or_will_ask_for_an_exception_to_have_body_armor"
+          ]
+        }
+      },
+      {
         "text": "Make 2 copies."
       },
       {
-        "text": "File (turn in) the original at the courthouse listed on your papers, or e-file if your court allows it. There is no fee. The clerk gives you stamped copies."
+        "text": "File (turn in) the original at the courthouse listed on your papers, or e-file if your court allows it. There is no fee (Penal Code section 18121). The clerk gives you stamped copies."
       },
       {
         "text": "Have it served by mail. An adult 18 or older who is not in the case mails a copy to the other side or their lawyer. Use regular first-class mail, not certified mail."
@@ -561,13 +679,26 @@
         }
       },
       {
-        "text": "Within 48 hours of filing your consent, turn in your guns, gun parts, ammunition and magazines to law enforcement, or sell or store them with a licensed gun dealer. If you were served with a temporary order (GV-110), the deadline is sooner: 24 hours after you were served. File the receipt (GV-800) with the court."
+        "text": "Within 48 hours of filing your consent, turn in your guns, gun parts, ammunition and magazines to law enforcement. You can sell them to or store them with a licensed gun dealer instead (Penal Code section 18175). If you were served with a temporary order (GV-110), the deadline is sooner: 24 hours after you were served. File the receipt with the court; you can use form GV-800.",
+        "if": {
+          "ticked": [
+            "gv125_guns_none_of_these_yet"
+          ]
+        }
+      },
+      {
+        "text": "After the court makes the order, give up any body armor you have (GV-125, item 5).",
+        "if": {
+          "ticked": [
+            "gv125_armor_none_of_these"
+          ]
+        }
       },
       {
         "text": "Check with the court whether you still need to go to your court date. Usually the court takes it off the calendar."
       },
       {
-        "text": "Watch your mail for the order (GV-130). Read it and follow it. It can last up to 5 years, and the other side can ask to renew it."
+        "text": "Watch your mail for the order (GV-130). Read it and follow it. It can last up to 5 years, and the other side can ask to renew it. You can ask the court to end it once a year (Penal Code section 18185)."
       }
     ]
   }

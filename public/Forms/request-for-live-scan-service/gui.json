@@ -5,12 +5,230 @@
       "sectionName": "Agency Information",
       "questions": [
         {
+          "questionId": 40,
+          "text": "Why are you getting fingerprinted?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "An employer, licensing board or other agency asked me to",
+                "type": "checkbox",
+                "nodeId": "bcia_purpose_agency",
+                "textboxText": ""
+              },
+              {
+                "trigger": "I want a copy of my own criminal record",
+                "type": "checkbox",
+                "nodeId": "bcia_purpose_own_record",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "40",
+                "prevAnswer": "I want a copy of my own criminal record",
+                "message": "This form sends your fingerprints to an agency for its background check, and the results go to that agency, not to you. To see your own California criminal record, the DOJ has a record review request instead (BCIA 8016RR; Penal Code sections 11120 to 11127). The DOJ's page 'Criminal Records - Request Your Own' at oag.ca.gov explains the steps, the $25 fee and the fee waiver."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "This form is for a background check an agency asked for, like an employer, a licensing board or a volunteer program. The agency gives you its details."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "An employer, licensing board or other agency asked me to",
+            "I want a copy of my own criminal record"
+          ],
+          "labels": [],
+          "nameId": "bcia_purpose",
+          "placeholder": ""
+        },
+        {
+          "questionId": 41,
+          "text": "Where will you be fingerprinted?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "40",
+                "prevAnswer": "An employer, licensing board or other agency asked me to"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "In California",
+                "type": "checkbox",
+                "nodeId": "bcia_where_california",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Outside California",
+                "type": "checkbox",
+                "nodeId": "bcia_where_outside",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "41",
+                "prevAnswer": "Outside California",
+                "message": "Live Scan is only done in California, so this form can't be used outside the state (California DOJ, Applicant Agencies). Outside California, your fingerprints are taken on a paper fingerprint card (FD-258) by a local police agency or a private fingerprint service. Then the agency that asked for your fingerprints sends the card to the DOJ with its fees. Ask that agency for its steps."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": false,
+            "text": ""
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "In California",
+            "Outside California"
+          ],
+          "labels": [],
+          "nameId": "bcia_where",
+          "placeholder": ""
+        },
+        {
           "questionId": 1,
           "text": "What is the agency's ORI code?",
           "type": "text",
           "logic": {
-            "enabled": false,
-            "conditions": []
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "41",
+                "prevAnswer": "In California"
+              }
+            ]
           },
           "jump": {
             "enabled": false,
@@ -4393,7 +4611,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 7,
-  "questionCounter": 40,
+  "questionCounter": 42,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Request for Live Scan Service",
@@ -4490,6 +4708,10 @@
       "question": {
         "maximum": {
           "values": {
+            "bcia_purpose": "An employer, licensing board or other agency asked me to",
+            "bcia_purpose_dropdown": "An employer, licensing board or other agency asked me to",
+            "bcia_where": "In California",
+            "bcia_where_dropdown": "In California",
             "ori_code": "ori_code Maria Elena Rodriguez-Vasquez 1847 North[end]",
             "authorized_applicant_type": "authorized_applicant_type Maria Elena Rodriguez-[end]",
             "license_type_or_working_title": "~se_type_or_working_title[end]",
@@ -4575,6 +4797,8 @@
             "purple": true,
             "is_resubmission_yes": true,
             "employer_information_requested_yes": true,
+            "bcia_purpose_agency": true,
+            "bcia_where_california": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -4585,6 +4809,8 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-40",
+            "question-container-41",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -4626,10 +4852,14 @@
             "question-container-39"
           ],
           "markers": true,
-          "logic": "7656:lmkqwu"
+          "logic": "8127:1kb9rgk"
         },
         "minimum": {
           "values": {
+            "bcia_purpose": "An employer, licensing board or other agency asked me to",
+            "bcia_purpose_dropdown": "An employer, licensing board or other agency asked me to",
+            "bcia_where": "In California",
+            "bcia_where_dropdown": "In California",
             "ori_code": "ori_code",
             "authorized_applicant_type": "authorized_applicant_type",
             "license_type_or_working_title": "license_type_or_working_title",
@@ -4695,6 +4925,8 @@
             "purple": true,
             "is_resubmission_no": true,
             "employer_information_requested_no": true,
+            "bcia_purpose_agency": true,
+            "bcia_where_california": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -4705,6 +4937,8 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-40",
+            "question-container-41",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -4736,13 +4970,17 @@
             "question-container-35"
           ],
           "markers": true,
-          "logic": "7656:lmkqwu"
+          "logic": "8127:1kb9rgk"
         },
-        "bakedAt": "2026-12-09T18:25:57.461Z"
+        "bakedAt": "2026-12-22T02:35:22.906Z"
       },
       "section": {
         "maximum": {
           "values": {
+            "bcia_purpose": "An employer, licensing board or other agency asked me to",
+            "bcia_purpose_dropdown": "An employer, licensing board or other agency asked me to",
+            "bcia_where": "In California",
+            "bcia_where_dropdown": "In California",
             "ori_code": "ori_code Maria Elena Rodriguez-Vasquez 1847 North[end]",
             "authorized_applicant_type": "authorized_applicant_type Maria Elena Rodriguez-[end]",
             "license_type_or_working_title": "~se_type_or_working_title[end]",
@@ -4828,6 +5066,8 @@
             "purple": true,
             "is_resubmission_yes": true,
             "employer_information_requested_yes": true,
+            "bcia_purpose_agency": true,
+            "bcia_where_california": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -4838,6 +5078,8 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-40",
+            "question-container-41",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -4879,10 +5121,14 @@
             "question-container-39"
           ],
           "markers": true,
-          "logic": "7648:184j1uu"
+          "logic": "8127:1kb9rgk"
         },
         "minimum": {
           "values": {
+            "bcia_purpose": "An employer, licensing board or other agency asked me to",
+            "bcia_purpose_dropdown": "An employer, licensing board or other agency asked me to",
+            "bcia_where": "In California",
+            "bcia_where_dropdown": "In California",
             "ori_code": "ori_code",
             "authorized_applicant_type": "authorized_applicant_type",
             "license_type_or_working_title": "license_type_or_working_title",
@@ -4948,6 +5194,8 @@
             "purple": true,
             "is_resubmission_no": true,
             "employer_information_requested_no": true,
+            "bcia_purpose_agency": true,
+            "bcia_where_california": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -4958,6 +5206,8 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-40",
+            "question-container-41",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -4989,11 +5239,11 @@
             "question-container-35"
           ],
           "markers": true,
-          "logic": "7648:184j1uu"
+          "logic": "8127:1kb9rgk"
         },
-        "bakedAt": "2026-12-09T18:26:11.459Z"
+        "bakedAt": "2026-12-22T02:35:22.906Z"
       }
     },
-    "bakedAt": "2026-12-09T18:26:11.459Z"
+    "bakedAt": "2026-12-22T02:35:23.090Z"
   }
 }

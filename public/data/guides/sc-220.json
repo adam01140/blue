@@ -196,10 +196,44 @@
         "text": "Read your request and your financial statement. Make sure every number is true and complete."
       },
       {
-        "text": "Sign and date the Request to Make Payments (SC-220). By signing, you swear it is true."
+        "text": "Sign and date the Request to Make Payments (SC-220). By signing, you swear it is true.",
+        "if": {
+          "answer": {
+            "pay_is_business": "No"
+          }
+        }
       },
       {
-        "text": "Your request must go with a Financial Statement (EJ-165). Sign it and keep it with the request. If it's not in your packet, fill one out before you file."
+        "text": "{{pay_signer_name}} signs and dates the Request to Make Payments (SC-220) for the business. By signing, they swear it is true.",
+        "if": {
+          "answer": {
+            "pay_is_business": "Yes"
+          }
+        }
+      },
+      {
+        "text": "Sign and date the Financial Statement (EJ-165). It goes with your request (form SC-220, page 2).",
+        "if": {
+          "answer": {
+            "fin_spouse_status": "No, I have no spouse"
+          }
+        }
+      },
+      {
+        "text": "Sign and date the Financial Statement (EJ-165). It goes with your request. Your spouse, {{fin_spouse_name}}, signs it too, on the spouse's lines at the end.",
+        "if": {
+          "answer": {
+            "fin_spouse_status": "Yes, and my spouse will sign this Financial Statement too"
+          }
+        }
+      },
+      {
+        "text": "Sign and date the Financial Statement (EJ-165). It goes with your request. You and your spouse live apart, so your spouse doesn't sign it. Item 9 says so.",
+        "if": {
+          "answer": {
+            "fin_spouse_status": "Yes, but my spouse and I are living separate and apart"
+          }
+        }
       },
       {
         "text": "Keep the extra-space page (MC-025) right behind the page it continues.",
@@ -210,7 +244,20 @@
         }
       },
       {
-        "text": "If you owe more than one person or business, there is a separate request for each one. File them all."
+        "text": "You owe more than one person or business, so there is a separate request (SC-220) for each one. File them all, with one financial statement.",
+        "if": {
+          "answer": {
+            "pay_more_1": "Yes"
+          }
+        }
+      },
+      {
+        "text": "Your payments include interest (item 4c). Keep the page that shows how you worked it out right behind that request.",
+        "if": {
+          "answer": {
+            "pay_c1_plan_interest_kind": "Yes, the total includes interest on the unpaid balance of the judgment"
+          }
+        }
       },
       {
         "text": "Make 2 copies of everything. Make one more for each extra person or business you owe."
@@ -223,6 +270,14 @@
       },
       {
         "text": "Watch your mail. The other side has 10 days to respond. Then the court mails you a decision or a hearing date."
+      },
+      {
+        "text": "You gave no phone number, so the court and the other side will reach you by mail. Check your mail every day until the court decides.",
+        "if": {
+          "answer": {
+            "pay_phone": ""
+          }
+        }
       },
       {
         "text": "If you get a hearing date, go to court on that date."

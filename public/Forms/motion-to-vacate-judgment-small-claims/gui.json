@@ -5,12 +5,144 @@
       "sectionName": "Your Motion",
       "questions": [
         {
-          "questionId": 1,
-          "text": "Are you a plaintiff or a defendant in this case?",
+          "questionId": 49,
+          "text": "Did you go to the small claims trial?",
           "type": "dropdown",
           "logic": {
             "enabled": false,
             "conditions": []
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "No, I missed the trial",
+                "type": "checkbox",
+                "nodeId": "vacate_trial_missed",
+                "textboxText": ""
+              },
+              {
+                "trigger": "No, and the claim was never properly served on me",
+                "type": "checkbox",
+                "nodeId": "vacate_trial_not_served",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Yes, I was there",
+                "type": "checkbox",
+                "nodeId": "vacate_trial_went",
+                "textboxText": ""
+              },
+              {
+                "trigger": "I missed it, and I already asked the court to cancel the judgment, but the judge said no",
+                "type": "checkbox",
+                "nodeId": "vacate_trial_denied",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "49",
+                "prevAnswer": "Yes, I was there",
+                "message": "This request is only for someone who missed the trial (Code of Civil Procedure sections 116.720 and 116.730). If you went to the trial and the judge ordered you to pay money on the other side's claim, you can appeal instead, and a different judge hears the whole case again. The deadline is 30 days after the judgment notice was mailed or handed to you (section 116.710; form SC-130). FormStar makes the Notice of Appeal (SC-140) in its Notice of Appeal (Small Claims) interview, listed with the small claims forms. You can't appeal a loss on a claim you filed yourself. If the judgment has a typing mistake, or the judge used the wrong law, FormStar's Request to Correct or Cancel Judgment (Small Claims) interview asks the court to fix it (section 116.725). Your county's free small claims advisor can help."
+              },
+              {
+                "prevQuestion": "49",
+                "prevAnswer": "I missed it, and I already asked the court to cancel the judgment, but the judge said no",
+                "message": "Once a judge has said no to a request to cancel the judgment, the way to challenge that is an appeal, not a new request (Code of Civil Procedure section 116.730; form SC-200-INFO). A defendant has 10 days after the notice of the denial was mailed or handed to them to appeal, and a different judge decides it. FormStar makes the Notice of Appeal (SC-140) in its Notice of Appeal (Small Claims) interview, listed with the small claims forms. A plaintiff can't appeal the decision on a claim they filed (section 116.710). Your county's free small claims advisor can help."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "The trial is the court date when the judge heard the case. If you got there after the judge had already decided it, you missed it. The claim was properly served on you if it reached you a way the law allows, at least 15 days before the trial (20 days if you live in another county): someone who isn't in the case handed it to you, or left it with an adult at your home or work and also mailed it to you, or the clerk mailed it and you signed for it."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "No, I missed the trial",
+            "No, and the claim was never properly served on me",
+            "Yes, I was there",
+            "I missed it, and I already asked the court to cancel the judgment, but the judge said no"
+          ],
+          "labels": [],
+          "nameId": "vacate_trial",
+          "placeholder": ""
+        },
+        {
+          "questionId": 1,
+          "text": "Are you a plaintiff or a defendant in this case?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "49",
+                "prevAnswer": "No, I missed the trial"
+              },
+              {
+                "prevQuestion": "49",
+                "prevAnswer": "No, and the claim was never properly served on me"
+              }
+            ]
           },
           "jump": {
             "enabled": false,
@@ -103,9 +235,9 @@
           "placeholder": ""
         },
         {
-          "questionId": 2,
-          "text": "On what date was the judgment entered against you?",
-          "type": "date",
+          "questionId": 51,
+          "text": "Are you asking for a business or other organization, not for yourself?",
+          "type": "dropdown",
           "logic": {
             "enabled": true,
             "conditions": [
@@ -116,6 +248,221 @@
               {
                 "prevQuestion": "1",
                 "prevAnswer": "A defendant (the claim was filed against me)"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "No, for myself",
+                "type": "checkbox",
+                "nodeId": "vacate_business_no",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Yes, for a business or organization",
+                "type": "checkbox",
+                "nodeId": "vacate_business_yes",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "For example a company, a partnership or a nonprofit that is a plaintiff or defendant in the case."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "No, for myself",
+            "Yes, for a business or organization"
+          ],
+          "labels": [],
+          "nameId": "vacate_business",
+          "placeholder": ""
+        },
+        {
+          "questionId": 52,
+          "text": "Who will sign this request for the business? Give their name and job title.",
+          "type": "text",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "51",
+                "prevAnswer": "No, for myself"
+              },
+              {
+                "prevQuestion": "51",
+                "prevAnswer": "Yes, for a business or organization"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Only an owner, partner, officer, director or regular employee may act for a business in small claims (Code of Civil Procedure section 116.540). For example: Karen J. Liu, Office Manager. The form prints this where it asks for the signer's name."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "vacate_business_signer",
+          "placeholder": "",
+          "askedOnlyWhen": {
+            "filled": "vacate_business_yes",
+            "why": "Asked only for a business: its motion is signed by a person who may act for it (CCP 116.540(b)-(c)), whose name and title print under the signature."
+          }
+        },
+        {
+          "questionId": 2,
+          "text": "On what date was the judgment entered against you?",
+          "type": "date",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "52",
+                "prevAnswer": "Any Text"
+              },
+              {
+                "prevQuestion": "51",
+                "prevAnswer": "No, for myself"
+              },
+              {
+                "prevQuestion": "51",
+                "prevAnswer": "Yes, for a business or organization"
               }
             ]
           },
@@ -203,8 +550,8 @@
           "placeholder": ""
         },
         {
-          "questionId": 3,
-          "text": "On what date did you first learn of the judgment against you?",
+          "questionId": 50,
+          "text": "On what date was the judgment notice mailed or handed to you?",
           "type": "date",
           "logic": {
             "enabled": true,
@@ -249,8 +596,104 @@
             "text": ""
           },
           "subtitle": {
+            "enabled": true,
+            "text": "The notice is form SC-130 or SC-200. If the clerk mailed it, the date is on the clerk's certificate of mailing on the notice. If the clerk handed it to you at court, give that day. If you never got it, the small claims clerk can tell you the date it was mailed."
+          },
+          "infoBox": {
             "enabled": false,
             "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "vacate_notice_date",
+          "placeholder": ""
+        },
+        {
+          "questionId": 3,
+          "text": "On what date did you first learn of the judgment against you?",
+          "type": "date",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "50",
+                "prevAnswer": "Any Text"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "For example, the day the judgment notice reached you, or the day you found out money was being taken from your pay or bank account to pay it."
           },
           "infoBox": {
             "enabled": false,
@@ -359,7 +802,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "The form gives these two reasons. Choose each one that is true."
+            "text": "The form gives these two reasons. Choose each one that is true. If the claim was never properly served on you, choose Another reason too, and say how it was handled and when you found out about the judgment. The judge needs that to give you the extra time."
           },
           "infoBox": {
             "enabled": false,
@@ -616,8 +1059,8 @@
       "sectionName": "The Court and Case",
       "questions": [
         {
-          "questionId": 48,
-          "text": "When was the judgment notice (form SC-130 or SC-200) handed or mailed to you?",
+          "questionId": 7,
+          "text": "Which county is the court in?",
           "type": "dropdown",
           "logic": {
             "enabled": true,
@@ -629,130 +1072,6 @@
               {
                 "prevQuestion": "6",
                 "prevAnswer": "Any Text"
-              }
-            ]
-          },
-          "jump": {
-            "enabled": false,
-            "conditions": []
-          },
-          "conditionalPDF": {
-            "enabled": false,
-            "pdfName": "",
-            "answer": "Yes"
-          },
-          "hiddenLogic": {
-            "enabled": true,
-            "configs": [
-              {
-                "trigger": "30 days ago or less",
-                "type": "checkbox",
-                "nodeId": "vacate_in_time_30",
-                "textboxText": ""
-              },
-              {
-                "trigger": "More than 30 days ago, but the claim was never properly served on me, and I found out about the judgment 180 days ago or less",
-                "type": "checkbox",
-                "nodeId": "vacate_in_time_180",
-                "textboxText": ""
-              },
-              {
-                "trigger": "More than 30 days ago",
-                "type": "checkbox",
-                "nodeId": "vacate_in_time_late",
-                "textboxText": ""
-              }
-            ]
-          },
-          "pdfLogic": {
-            "enabled": false,
-            "conditions": [],
-            "pdfs": []
-          },
-          "alertLogic": {
-            "enabled": true,
-            "message": "",
-            "conditions": [
-              {
-                "prevQuestion": "48",
-                "prevAnswer": "More than 30 days ago",
-                "message": "A request to cancel a judgment must be filed within 30 days after the judgment notice was handed or mailed to you. If the claim was never properly served on you, you have 180 days after you found out, or should have found out, about the judgment (form SC-200-INFO). Ask your county's free small claims advisor what you can still do."
-              }
-            ]
-          },
-          "checklistLogic": {
-            "enabled": false,
-            "conditions": []
-          },
-          "conditionalAlert": {
-            "enabled": false,
-            "prevQuestion": "",
-            "prevAnswer": "",
-            "text": ""
-          },
-          "subtitle": {
-            "enabled": true,
-            "text": "The deadline to ask is 30 days after that. If the claim was never properly served on you, it's 180 days after you found out, or should have found out, about the judgment. The mailing date is on the clerk's certificate of mailing."
-          },
-          "infoBox": {
-            "enabled": false,
-            "text": ""
-          },
-          "pdfPreview": {
-            "enabled": false,
-            "trigger": "",
-            "title": "",
-            "file": "",
-            "priceId": "",
-            "attachment": "Preview Only",
-            "filename": ""
-          },
-          "latexPreview": {
-            "enabled": false,
-            "trigger": "",
-            "title": "",
-            "filename": "",
-            "content": "",
-            "priceId": "",
-            "attachment": "Preview Only"
-          },
-          "status": {
-            "enabled": false,
-            "trigger": "",
-            "title": ""
-          },
-          "hardAlert": {
-            "enabled": false,
-            "trigger": "",
-            "title": ""
-          },
-          "options": [
-            "30 days ago or less",
-            "More than 30 days ago, but the claim was never properly served on me, and I found out about the judgment 180 days ago or less",
-            "More than 30 days ago"
-          ],
-          "labels": [],
-          "nameId": "vacate_in_time",
-          "placeholder": ""
-        },
-        {
-          "questionId": 7,
-          "text": "Which county is the court in?",
-          "type": "dropdown",
-          "logic": {
-            "enabled": true,
-            "conditions": [
-              {
-                "prevQuestion": "48",
-                "prevAnswer": "30 days ago or less"
-              },
-              {
-                "prevQuestion": "48",
-                "prevAnswer": "More than 30 days ago, but the claim was never properly served on me, and I found out about the judgment 180 days ago or less"
-              },
-              {
-                "prevQuestion": "48",
-                "prevAnswer": "More than 30 days ago"
               }
             ]
           },
@@ -6342,7 +6661,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 5,
-  "questionCounter": 49,
+  "questionCounter": 53,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Motion to Vacate Judgment (Small Claims)",
@@ -6401,7 +6720,26 @@
       "join": " "
     }
   ],
-  "alertRules": [],
+  "alertRules": [
+    {
+      "id": "alertRule0",
+      "alertNodeId": "418",
+      "mode": "all",
+      "message": "Only a defendant is served with the claim: the plaintiff is the one who files it. The extra time for a claim that was never properly served is for defendants (Code of Civil Procedure section 116.740). If you filed the claim, choose No, I missed the trial, at the first question. If the claim was filed against you, choose that you're a defendant.",
+      "conditions": [
+        {
+          "questionId": "49",
+          "op": "is",
+          "value": "No, and the claim was never properly served on me"
+        },
+        {
+          "questionId": "1",
+          "op": "is",
+          "value": "A plaintiff (I filed the claim)"
+        }
+      ]
+    }
+  ],
   "linkedCheckboxes": [],
   "inverseCheckboxes": [],
   "fieldCapacity": {
@@ -6938,8 +7276,8 @@
       }
     },
     {
-      "nameId": "vacate_signer_name",
-      "_why": "The name typed under the signature: the filer, listed first on their side.",
+      "nameId": "vacate_filer_name",
+      "_why": "Helper for the printed name: the filer, listed first on their side.",
       "joinWhenTicked": {
         "when": "vacate_role_plaintiff",
         "fields": [
@@ -6948,6 +7286,20 @@
         "otherwise": [
           "vacate_defendant_1_name"
         ]
+      }
+    },
+    {
+      "nameId": "vacate_signer_name",
+      "_why": "The name typed under the signature: for a business, its owner, officer or employee who signs, with their title (CCP 116.540(b)-(c)); otherwise the filer, listed first on their side.",
+      "joinWhenTicked": {
+        "when": "vacate_business_yes",
+        "fields": [
+          "vacate_business_signer"
+        ],
+        "otherwise": [
+          "vacate_filer_name"
+        ],
+        "separator": ""
       }
     },
     {
@@ -6985,6 +7337,126 @@
           "vacate_defendant_others_words"
         ]
       }
+    },
+    {
+      "nameId": "vacate_judgment_future_check",
+      "_why": "Scenario rollout, December 15, 2026 (SC-135). A judgment date still to come holds Next on its page. fillDate dates a filled path 20 days back. Code Civ. Proc. secs. 116.720(a) (a plaintiff who did not appear: within 30 days after the clerk mailed notice of entry of judgment), 116.730(a) (a defendant, the same), 116.740(a) (a defendant not properly served: within 180 days after discovering, or when they should have discovered, the judgment), read on FindLaw December 15, 2026; SC-130 page 2 item c; SC-200-INFO page 2. Inline from the date boxes and current_date, as SC-136 v6 learned: the page checks Next before it works out its other computed boxes, so day-count boxes would read 0 on the first page. Days are counted with the days-from-civil formula.",
+      "formula": {
+        "expr": "(365 * (digits(vacate_judgment_date, 1, 4) - if(digits(vacate_judgment_date, 5, 2) <= 2, 1, 0)) + floor((digits(vacate_judgment_date, 1, 4) - if(digits(vacate_judgment_date, 5, 2) <= 2, 1, 0)) / 4) - floor((digits(vacate_judgment_date, 1, 4) - if(digits(vacate_judgment_date, 5, 2) <= 2, 1, 0)) / 100) + floor((digits(vacate_judgment_date, 1, 4) - if(digits(vacate_judgment_date, 5, 2) <= 2, 1, 0)) / 400) + floor((153 * (digits(vacate_judgment_date, 5, 2) + if(digits(vacate_judgment_date, 5, 2) <= 2, 9, -3)) + 2) / 5) + digits(vacate_judgment_date, 7, 2)) > (365 * (digits(current_date, 5, 4) - if(digits(current_date, 1, 2) <= 2, 1, 0)) + floor((digits(current_date, 5, 4) - if(digits(current_date, 1, 2) <= 2, 1, 0)) / 4) - floor((digits(current_date, 5, 4) - if(digits(current_date, 1, 2) <= 2, 1, 0)) / 100) + floor((digits(current_date, 5, 4) - if(digits(current_date, 1, 2) <= 2, 1, 0)) / 400) + floor((153 * (digits(current_date, 1, 2) + if(digits(current_date, 1, 2) <= 2, 9, -3)) + 2) / 5) + digits(current_date, 3, 2))",
+        "when": "vacate_judgment_date"
+      },
+      "holdWhere": [
+        "vacate_judgment_date"
+      ],
+      "fillDate": {
+        "days": -20
+      },
+      "holdNext": "That date hasn't come yet. Give the date the judgment was entered: it's on the judgment notice (form SC-130 or SC-200). Fix it to go on."
+    },
+    {
+      "nameId": "vacate_notice_future_check",
+      "_why": "Scenario rollout, December 15, 2026 (SC-135). A notice date still to come holds Next. fillDate dates a filled path 18 days back (after the judgment, inside the 30 days). Code Civ. Proc. secs. 116.720(a) (a plaintiff who did not appear: within 30 days after the clerk mailed notice of entry of judgment), 116.730(a) (a defendant, the same), 116.740(a) (a defendant not properly served: within 180 days after discovering, or when they should have discovered, the judgment), read on FindLaw December 15, 2026; SC-130 page 2 item c; SC-200-INFO page 2. Inline from the date boxes and current_date, as SC-136 v6 learned: the page checks Next before it works out its other computed boxes, so day-count boxes would read 0 on the first page. Days are counted with the days-from-civil formula.",
+      "formula": {
+        "expr": "(365 * (digits(vacate_notice_date, 1, 4) - if(digits(vacate_notice_date, 5, 2) <= 2, 1, 0)) + floor((digits(vacate_notice_date, 1, 4) - if(digits(vacate_notice_date, 5, 2) <= 2, 1, 0)) / 4) - floor((digits(vacate_notice_date, 1, 4) - if(digits(vacate_notice_date, 5, 2) <= 2, 1, 0)) / 100) + floor((digits(vacate_notice_date, 1, 4) - if(digits(vacate_notice_date, 5, 2) <= 2, 1, 0)) / 400) + floor((153 * (digits(vacate_notice_date, 5, 2) + if(digits(vacate_notice_date, 5, 2) <= 2, 9, -3)) + 2) / 5) + digits(vacate_notice_date, 7, 2)) > (365 * (digits(current_date, 5, 4) - if(digits(current_date, 1, 2) <= 2, 1, 0)) + floor((digits(current_date, 5, 4) - if(digits(current_date, 1, 2) <= 2, 1, 0)) / 4) - floor((digits(current_date, 5, 4) - if(digits(current_date, 1, 2) <= 2, 1, 0)) / 100) + floor((digits(current_date, 5, 4) - if(digits(current_date, 1, 2) <= 2, 1, 0)) / 400) + floor((153 * (digits(current_date, 1, 2) + if(digits(current_date, 1, 2) <= 2, 9, -3)) + 2) / 5) + digits(current_date, 3, 2))",
+        "when": "vacate_notice_date"
+      },
+      "holdWhere": [
+        "vacate_notice_date"
+      ],
+      "fillDate": {
+        "days": -18
+      },
+      "holdNext": "That date hasn't come yet. Give the date the judgment notice was mailed or handed to you. Fix it to go on."
+    },
+    {
+      "nameId": "vacate_notice_before_judgment_check",
+      "_why": "Scenario rollout, December 15, 2026 (SC-135). The notice of entry of judgment goes out on or after the day the judgment is entered (SC-130 item 14, the clerk's certificate of mailing), so a notice date before the judgment date is a mistake in one of them. Code Civ. Proc. secs. 116.720(a) (a plaintiff who did not appear: within 30 days after the clerk mailed notice of entry of judgment), 116.730(a) (a defendant, the same), 116.740(a) (a defendant not properly served: within 180 days after discovering, or when they should have discovered, the judgment), read on FindLaw December 15, 2026; SC-130 page 2 item c; SC-200-INFO page 2. Inline from the date boxes and current_date, as SC-136 v6 learned: the page checks Next before it works out its other computed boxes, so day-count boxes would read 0 on the first page. Days are counted with the days-from-civil formula.",
+      "formula": {
+        "expr": "!blank(vacate_judgment_date) && (365 * (digits(vacate_notice_date, 1, 4) - if(digits(vacate_notice_date, 5, 2) <= 2, 1, 0)) + floor((digits(vacate_notice_date, 1, 4) - if(digits(vacate_notice_date, 5, 2) <= 2, 1, 0)) / 4) - floor((digits(vacate_notice_date, 1, 4) - if(digits(vacate_notice_date, 5, 2) <= 2, 1, 0)) / 100) + floor((digits(vacate_notice_date, 1, 4) - if(digits(vacate_notice_date, 5, 2) <= 2, 1, 0)) / 400) + floor((153 * (digits(vacate_notice_date, 5, 2) + if(digits(vacate_notice_date, 5, 2) <= 2, 9, -3)) + 2) / 5) + digits(vacate_notice_date, 7, 2)) < (365 * (digits(vacate_judgment_date, 1, 4) - if(digits(vacate_judgment_date, 5, 2) <= 2, 1, 0)) + floor((digits(vacate_judgment_date, 1, 4) - if(digits(vacate_judgment_date, 5, 2) <= 2, 1, 0)) / 4) - floor((digits(vacate_judgment_date, 1, 4) - if(digits(vacate_judgment_date, 5, 2) <= 2, 1, 0)) / 100) + floor((digits(vacate_judgment_date, 1, 4) - if(digits(vacate_judgment_date, 5, 2) <= 2, 1, 0)) / 400) + floor((153 * (digits(vacate_judgment_date, 5, 2) + if(digits(vacate_judgment_date, 5, 2) <= 2, 9, -3)) + 2) / 5) + digits(vacate_judgment_date, 7, 2))",
+        "when": "vacate_notice_date"
+      },
+      "holdWhere": [
+        "vacate_notice_date"
+      ],
+      "fillDate": {
+        "days": -18
+      },
+      "holdNext": "The judgment notice is mailed or handed out on the day the judgment is entered or later. The date you gave comes before the judgment date, so one of them is wrong. Check both against the notice, and fix the one that's wrong to go on."
+    },
+    {
+      "nameId": "vacate_late_plaintiff_check",
+      "_why": "Scenario rollout, December 15, 2026 (SC-135). A plaintiff who did not appear may move to vacate within 30 days after the clerk mailed notice of entry of judgment (sec. 116.720(a)); the 180 days of sec. 116.740 are for a defendant only. Holds a plaintiff more than 30 days after the notice. It waits 4 days past the deadline before it holds, so a deadline that fell on a weekend or court holiday and moved to the next court day (Code Civ. Proc. sec. 12a) is not held by mistake; the checklist states the exact rule. Code Civ. Proc. secs. 116.720(a) (a plaintiff who did not appear: within 30 days after the clerk mailed notice of entry of judgment), 116.730(a) (a defendant, the same), 116.740(a) (a defendant not properly served: within 180 days after discovering, or when they should have discovered, the judgment), read on FindLaw December 15, 2026; SC-130 page 2 item c; SC-200-INFO page 2. Inline from the date boxes and current_date, as SC-136 v6 learned: the page checks Next before it works out its other computed boxes, so day-count boxes would read 0 on the first page. Days are counted with the days-from-civil formula.",
+      "formula": {
+        "expr": "vacate_role_plaintiff == 1 && (365 * (digits(current_date, 5, 4) - if(digits(current_date, 1, 2) <= 2, 1, 0)) + floor((digits(current_date, 5, 4) - if(digits(current_date, 1, 2) <= 2, 1, 0)) / 4) - floor((digits(current_date, 5, 4) - if(digits(current_date, 1, 2) <= 2, 1, 0)) / 100) + floor((digits(current_date, 5, 4) - if(digits(current_date, 1, 2) <= 2, 1, 0)) / 400) + floor((153 * (digits(current_date, 1, 2) + if(digits(current_date, 1, 2) <= 2, 9, -3)) + 2) / 5) + digits(current_date, 3, 2)) - (365 * (digits(vacate_notice_date, 1, 4) - if(digits(vacate_notice_date, 5, 2) <= 2, 1, 0)) + floor((digits(vacate_notice_date, 1, 4) - if(digits(vacate_notice_date, 5, 2) <= 2, 1, 0)) / 4) - floor((digits(vacate_notice_date, 1, 4) - if(digits(vacate_notice_date, 5, 2) <= 2, 1, 0)) / 100) + floor((digits(vacate_notice_date, 1, 4) - if(digits(vacate_notice_date, 5, 2) <= 2, 1, 0)) / 400) + floor((153 * (digits(vacate_notice_date, 5, 2) + if(digits(vacate_notice_date, 5, 2) <= 2, 9, -3)) + 2) / 5) + digits(vacate_notice_date, 7, 2)) > 34",
+        "when": "vacate_notice_date"
+      },
+      "holdWhere": [
+        "vacate_notice_date"
+      ],
+      "fillDate": {
+        "days": -18
+      },
+      "holdNext": "You had 30 days after the judgment notice was mailed or handed to you to ask the court to cancel the judgment (Code of Civil Procedure section 116.720; form SC-130). From the date you gave, more than 30 days have passed, so it's too late for this request. Ask your county's free small claims advisor or a lawyer what you can still do. If the date is wrong, fix it to go on."
+    },
+    {
+      "nameId": "vacate_late_check",
+      "_why": "Scenario rollout, December 15, 2026 (SC-135). A defendant who did not appear may move to vacate within 30 days after the clerk mailed notice of entry of judgment (sec. 116.730(a)); one who was not properly served has 180 days after discovering the judgment instead (sec. 116.740(a)), checked by vacate_late_180_check. Holds a defendant who did not answer that the claim was never properly served (vacate_trial_not_served) more than 30 days after the notice. It waits 4 days past the deadline before it holds, so a deadline that fell on a weekend or court holiday and moved to the next court day (Code Civ. Proc. sec. 12a) is not held by mistake; the checklist states the exact rule. Code Civ. Proc. secs. 116.720(a) (a plaintiff who did not appear: within 30 days after the clerk mailed notice of entry of judgment), 116.730(a) (a defendant, the same), 116.740(a) (a defendant not properly served: within 180 days after discovering, or when they should have discovered, the judgment), read on FindLaw December 15, 2026; SC-130 page 2 item c; SC-200-INFO page 2. Inline from the date boxes and current_date, as SC-136 v6 learned: the page checks Next before it works out its other computed boxes, so day-count boxes would read 0 on the first page. Days are counted with the days-from-civil formula.",
+      "formula": {
+        "expr": "vacate_role_defendant == 1 && vacate_trial_not_served != 1 && (365 * (digits(current_date, 5, 4) - if(digits(current_date, 1, 2) <= 2, 1, 0)) + floor((digits(current_date, 5, 4) - if(digits(current_date, 1, 2) <= 2, 1, 0)) / 4) - floor((digits(current_date, 5, 4) - if(digits(current_date, 1, 2) <= 2, 1, 0)) / 100) + floor((digits(current_date, 5, 4) - if(digits(current_date, 1, 2) <= 2, 1, 0)) / 400) + floor((153 * (digits(current_date, 1, 2) + if(digits(current_date, 1, 2) <= 2, 9, -3)) + 2) / 5) + digits(current_date, 3, 2)) - (365 * (digits(vacate_notice_date, 1, 4) - if(digits(vacate_notice_date, 5, 2) <= 2, 1, 0)) + floor((digits(vacate_notice_date, 1, 4) - if(digits(vacate_notice_date, 5, 2) <= 2, 1, 0)) / 4) - floor((digits(vacate_notice_date, 1, 4) - if(digits(vacate_notice_date, 5, 2) <= 2, 1, 0)) / 100) + floor((digits(vacate_notice_date, 1, 4) - if(digits(vacate_notice_date, 5, 2) <= 2, 1, 0)) / 400) + floor((153 * (digits(vacate_notice_date, 5, 2) + if(digits(vacate_notice_date, 5, 2) <= 2, 9, -3)) + 2) / 5) + digits(vacate_notice_date, 7, 2)) > 34",
+        "when": "vacate_notice_date"
+      },
+      "holdWhere": [
+        "vacate_notice_date"
+      ],
+      "fillDate": {
+        "days": -18
+      },
+      "holdNext": "You had 30 days after the judgment notice was mailed or handed to you to ask the court to cancel the judgment (Code of Civil Procedure section 116.730; form SC-130). From the date you gave, more than 30 days have passed. If the claim was never properly served on you, you have 180 days after you found out about the judgment instead (section 116.740): choose that answer at the first question. Not sure? The clerk can show you the proof of service in the court's file. Otherwise it's too late for this request: ask your county's free small claims advisor or a lawyer what you can still do. If the date is wrong, fix it to go on."
+    },
+    {
+      "nameId": "vacate_learned_future_check",
+      "_why": "Scenario rollout, December 15, 2026 (SC-135). A date of learning of the judgment still to come holds Next. fillDate dates a filled path 15 days back. Code Civ. Proc. secs. 116.720(a) (a plaintiff who did not appear: within 30 days after the clerk mailed notice of entry of judgment), 116.730(a) (a defendant, the same), 116.740(a) (a defendant not properly served: within 180 days after discovering, or when they should have discovered, the judgment), read on FindLaw December 15, 2026; SC-130 page 2 item c; SC-200-INFO page 2. Inline from the date boxes and current_date, as SC-136 v6 learned: the page checks Next before it works out its other computed boxes, so day-count boxes would read 0 on the first page. Days are counted with the days-from-civil formula.",
+      "formula": {
+        "expr": "(365 * (digits(vacate_learned_date, 1, 4) - if(digits(vacate_learned_date, 5, 2) <= 2, 1, 0)) + floor((digits(vacate_learned_date, 1, 4) - if(digits(vacate_learned_date, 5, 2) <= 2, 1, 0)) / 4) - floor((digits(vacate_learned_date, 1, 4) - if(digits(vacate_learned_date, 5, 2) <= 2, 1, 0)) / 100) + floor((digits(vacate_learned_date, 1, 4) - if(digits(vacate_learned_date, 5, 2) <= 2, 1, 0)) / 400) + floor((153 * (digits(vacate_learned_date, 5, 2) + if(digits(vacate_learned_date, 5, 2) <= 2, 9, -3)) + 2) / 5) + digits(vacate_learned_date, 7, 2)) > (365 * (digits(current_date, 5, 4) - if(digits(current_date, 1, 2) <= 2, 1, 0)) + floor((digits(current_date, 5, 4) - if(digits(current_date, 1, 2) <= 2, 1, 0)) / 4) - floor((digits(current_date, 5, 4) - if(digits(current_date, 1, 2) <= 2, 1, 0)) / 100) + floor((digits(current_date, 5, 4) - if(digits(current_date, 1, 2) <= 2, 1, 0)) / 400) + floor((153 * (digits(current_date, 1, 2) + if(digits(current_date, 1, 2) <= 2, 9, -3)) + 2) / 5) + digits(current_date, 3, 2))",
+        "when": "vacate_learned_date"
+      },
+      "holdWhere": [
+        "vacate_learned_date"
+      ],
+      "fillDate": {
+        "days": -15
+      },
+      "holdNext": "That date hasn't come yet. Give the day you first found out about the judgment. Fix it to go on."
+    },
+    {
+      "nameId": "vacate_learned_before_judgment_check",
+      "_why": "Scenario rollout, December 15, 2026 (SC-135). SC-135 item 4 states the date the filer first learned of the entry of judgment, which can't come before item 3's date of entry. Code Civ. Proc. secs. 116.720(a) (a plaintiff who did not appear: within 30 days after the clerk mailed notice of entry of judgment), 116.730(a) (a defendant, the same), 116.740(a) (a defendant not properly served: within 180 days after discovering, or when they should have discovered, the judgment), read on FindLaw December 15, 2026; SC-130 page 2 item c; SC-200-INFO page 2. Inline from the date boxes and current_date, as SC-136 v6 learned: the page checks Next before it works out its other computed boxes, so day-count boxes would read 0 on the first page. Days are counted with the days-from-civil formula.",
+      "formula": {
+        "expr": "!blank(vacate_judgment_date) && (365 * (digits(vacate_learned_date, 1, 4) - if(digits(vacate_learned_date, 5, 2) <= 2, 1, 0)) + floor((digits(vacate_learned_date, 1, 4) - if(digits(vacate_learned_date, 5, 2) <= 2, 1, 0)) / 4) - floor((digits(vacate_learned_date, 1, 4) - if(digits(vacate_learned_date, 5, 2) <= 2, 1, 0)) / 100) + floor((digits(vacate_learned_date, 1, 4) - if(digits(vacate_learned_date, 5, 2) <= 2, 1, 0)) / 400) + floor((153 * (digits(vacate_learned_date, 5, 2) + if(digits(vacate_learned_date, 5, 2) <= 2, 9, -3)) + 2) / 5) + digits(vacate_learned_date, 7, 2)) < (365 * (digits(vacate_judgment_date, 1, 4) - if(digits(vacate_judgment_date, 5, 2) <= 2, 1, 0)) + floor((digits(vacate_judgment_date, 1, 4) - if(digits(vacate_judgment_date, 5, 2) <= 2, 1, 0)) / 4) - floor((digits(vacate_judgment_date, 1, 4) - if(digits(vacate_judgment_date, 5, 2) <= 2, 1, 0)) / 100) + floor((digits(vacate_judgment_date, 1, 4) - if(digits(vacate_judgment_date, 5, 2) <= 2, 1, 0)) / 400) + floor((153 * (digits(vacate_judgment_date, 5, 2) + if(digits(vacate_judgment_date, 5, 2) <= 2, 9, -3)) + 2) / 5) + digits(vacate_judgment_date, 7, 2))",
+        "when": "vacate_learned_date"
+      },
+      "holdWhere": [
+        "vacate_learned_date"
+      ],
+      "fillDate": {
+        "days": -15
+      },
+      "holdNext": "You can't find out about a judgment before it's made. The date you gave comes before the judgment date, so one of them is wrong. Fix the one that's wrong to go on."
+    },
+    {
+      "nameId": "vacate_late_180_check",
+      "_why": "Scenario rollout, December 15, 2026 (SC-135). A defendant not properly served (sec. 116.330/116.340) may move to vacate within 180 days after discovering, or when they should have discovered, the judgment (sec. 116.740(a)), and within the usual 30 days after the notice (sec. 116.730(a)) in any case. Holds such a defendant only when both have passed. The page counts from the date they first learned of it (item 4). It waits 4 days past each deadline before it holds, so a deadline that fell on a weekend or court holiday and moved to the next court day (Code Civ. Proc. sec. 12a) is not held by mistake; the checklist states the exact rule. Code Civ. Proc. secs. 116.720(a) (a plaintiff who did not appear: within 30 days after the clerk mailed notice of entry of judgment), 116.730(a) (a defendant, the same), 116.740(a) (a defendant not properly served: within 180 days after discovering, or when they should have discovered, the judgment), read on FindLaw December 15, 2026; SC-130 page 2 item c; SC-200-INFO page 2. Inline from the date boxes and current_date, as SC-136 v6 learned: the page checks Next before it works out its other computed boxes, so day-count boxes would read 0 on the first page. Days are counted with the days-from-civil formula.",
+      "formula": {
+        "expr": "vacate_trial_not_served == 1 && (365 * (digits(current_date, 5, 4) - if(digits(current_date, 1, 2) <= 2, 1, 0)) + floor((digits(current_date, 5, 4) - if(digits(current_date, 1, 2) <= 2, 1, 0)) / 4) - floor((digits(current_date, 5, 4) - if(digits(current_date, 1, 2) <= 2, 1, 0)) / 100) + floor((digits(current_date, 5, 4) - if(digits(current_date, 1, 2) <= 2, 1, 0)) / 400) + floor((153 * (digits(current_date, 1, 2) + if(digits(current_date, 1, 2) <= 2, 9, -3)) + 2) / 5) + digits(current_date, 3, 2)) - (365 * (digits(vacate_notice_date, 1, 4) - if(digits(vacate_notice_date, 5, 2) <= 2, 1, 0)) + floor((digits(vacate_notice_date, 1, 4) - if(digits(vacate_notice_date, 5, 2) <= 2, 1, 0)) / 4) - floor((digits(vacate_notice_date, 1, 4) - if(digits(vacate_notice_date, 5, 2) <= 2, 1, 0)) / 100) + floor((digits(vacate_notice_date, 1, 4) - if(digits(vacate_notice_date, 5, 2) <= 2, 1, 0)) / 400) + floor((153 * (digits(vacate_notice_date, 5, 2) + if(digits(vacate_notice_date, 5, 2) <= 2, 9, -3)) + 2) / 5) + digits(vacate_notice_date, 7, 2)) > 34 && (365 * (digits(current_date, 5, 4) - if(digits(current_date, 1, 2) <= 2, 1, 0)) + floor((digits(current_date, 5, 4) - if(digits(current_date, 1, 2) <= 2, 1, 0)) / 4) - floor((digits(current_date, 5, 4) - if(digits(current_date, 1, 2) <= 2, 1, 0)) / 100) + floor((digits(current_date, 5, 4) - if(digits(current_date, 1, 2) <= 2, 1, 0)) / 400) + floor((153 * (digits(current_date, 1, 2) + if(digits(current_date, 1, 2) <= 2, 9, -3)) + 2) / 5) + digits(current_date, 3, 2)) - (365 * (digits(vacate_learned_date, 1, 4) - if(digits(vacate_learned_date, 5, 2) <= 2, 1, 0)) + floor((digits(vacate_learned_date, 1, 4) - if(digits(vacate_learned_date, 5, 2) <= 2, 1, 0)) / 4) - floor((digits(vacate_learned_date, 1, 4) - if(digits(vacate_learned_date, 5, 2) <= 2, 1, 0)) / 100) + floor((digits(vacate_learned_date, 1, 4) - if(digits(vacate_learned_date, 5, 2) <= 2, 1, 0)) / 400) + floor((153 * (digits(vacate_learned_date, 5, 2) + if(digits(vacate_learned_date, 5, 2) <= 2, 9, -3)) + 2) / 5) + digits(vacate_learned_date, 7, 2)) > 184",
+        "when": "vacate_learned_date"
+      },
+      "holdWhere": [
+        "vacate_learned_date"
+      ],
+      "fillDate": {
+        "days": -15
+      },
+      "holdNext": "If the claim was never properly served on you, you have 180 days after you found out, or should have found out, about the judgment (Code of Civil Procedure section 116.740). From the dates you gave, more than 180 days have passed since you found out, and more than 30 days since the notice was mailed or handed to you, so it's too late for this request. Ask your county's free small claims advisor or a lawyer what you can still do. If a date is wrong, fix it to go on."
     }
   ],
   "formActivations": [],
@@ -7006,16 +7478,17 @@
       "question": {
         "maximum": {
           "values": {
+            "vacate_trial": "No, and the claim was never properly served on me",
+            "vacate_trial_dropdown": "No, and the claim was never properly served on me",
             "vacate_role": "A defendant (the claim was filed against me)",
             "vacate_role_dropdown": "A defendant (the claim was filed against me)",
-            "vacate_judgment_date": "2024-06-15",
-            "vacate_learned_date": "2024-06-15",
+            "vacate_business": "Yes, for a business or organization",
+            "vacate_business_dropdown": "Yes, for a business or organization",
+            "vacate_business_signer": "vacate_business_signer",
             "vacate_reasons_i_did_not_go_to_the_trial": true,
             "vacate_reasons_another_reason": true,
             "vacate_missed_trial_facts": "vacate_missed_trial_facts Maria Elena Rodrigu[cont] Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring forx[end]",
             "vacate_other_facts": "vacate_other_facts Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los[cont] Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring forx[end]",
-            "vacate_in_time": "More than 30 days ago, but the claim was never properly served on me, and I found out about the judgment 180 days ago or less",
-            "vacate_in_time_dropdown": "More than 30 days ago, but the claim was never properly served on me, and I found out about the judgment 180 days ago or less",
             "court_name": "Yuba",
             "court_name_yuba": true,
             "court_name_dropdown": "Yuba",
@@ -7184,7 +7657,8 @@
             "case_short_title": "vacate_plaintiff_1_name Maria Elena Rodriguez-Vasquez 1847 North Willo[end] v. vacate_defendant_1_name Maria Elena Rodriguez-Vasquez 1847 North Willo[end]",
             "vacate_court_title": "Superior Court of California, County of Yuba",
             "vacate_court": "Superior Court of California, County of Yuba\ncourt_street, court_city, CA 90210",
-            "vacate_signer_name": "vacate_defendant_1_name Maria Elena Rodriguez-Vasquez 1847 North Willo[end]",
+            "vacate_filer_name": "vacate_defendant_1_name Maria Elena Rodriguez-Vasquez 1847 North Willo[end]",
+            "vacate_signer_name": "vacate_business_signer",
             "vacate_plaintiff_others_words": "and the other plaintiffs listed on the attached sheet",
             "vacate_defendant_others_words": "and the other defendants listed on the attached sheet",
             "vacate_notice_to": "vacate_plaintiff_1_name Maria Elena Rodriguez-Vasquez 1847 North Willo[end], vacate_plaintiff_2_name Maria Elena Rodriguez-Vasquez 1847 North Willo[end], and the other plaintiffs listed on the attached sheet",
@@ -7210,7 +7684,8 @@
             "vacate_defendant_more_7_yes": true,
             "vacate_defendant_more_8_yes": true,
             "vacate_defendant_more_9_yes": true,
-            "vacate_in_time_180": true,
+            "vacate_trial_not_served": true,
+            "vacate_business_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -7221,13 +7696,16 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-49",
             "question-container-1",
+            "question-container-51",
+            "question-container-52",
             "question-container-2",
+            "question-container-50",
             "question-container-3",
             "question-container-4",
             "question-container-5",
             "question-container-6",
-            "question-container-48",
             "question-container-7",
             "question-container-8",
             "question-container-9",
@@ -7271,18 +7749,18 @@
             "question-container-47"
           ],
           "markers": true,
-          "logic": "11154:n7b3nn"
+          "logic": "11710:1r1u5yr"
         },
         "minimum": {
           "values": {
+            "vacate_trial": "No, I missed the trial",
+            "vacate_trial_dropdown": "No, I missed the trial",
             "vacate_role": "A defendant (the claim was filed against me)",
             "vacate_role_dropdown": "A defendant (the claim was filed against me)",
-            "vacate_judgment_date": "2024-06-15",
-            "vacate_learned_date": "2024-06-15",
+            "vacate_business": "No, for myself",
+            "vacate_business_dropdown": "No, for myself",
             "vacate_reasons_i_did_not_go_to_the_trial": true,
             "vacate_missed_trial_facts": "vacate_missed_trial_facts",
-            "vacate_in_time": "More than 30 days ago, but the claim was never properly served on me, and I found out about the judgment 180 days ago or less",
-            "vacate_in_time_dropdown": "More than 30 days ago, but the claim was never properly served on me, and I found out about the judgment 180 days ago or less",
             "court_name": "Del Norte",
             "court_name_del_norte": true,
             "court_name_dropdown": "Del Norte",
@@ -7312,6 +7790,7 @@
             "case_short_title": "vacate_plaintiff_1_name v. vacate_defendant_1_name",
             "vacate_court_title": "Superior Court of California, County of Del Norte",
             "vacate_court": "Superior Court of California, County of Del Norte\ncourt_street, court_city, CA 90210",
+            "vacate_filer_name": "vacate_defendant_1_name",
             "vacate_signer_name": "vacate_defendant_1_name",
             "vacate_notice_to": "vacate_plaintiff_1_name",
             "user_county": "Los Angeles County",
@@ -7319,7 +7798,8 @@
             "vacate_reason_missed_trial": true,
             "vacate_plaintiff_more_1_no": true,
             "vacate_defendant_more_1_no": true,
-            "vacate_in_time_180": true,
+            "vacate_trial_missed": true,
+            "vacate_business_no": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -7330,12 +7810,14 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-49",
             "question-container-1",
+            "question-container-51",
             "question-container-2",
+            "question-container-50",
             "question-container-3",
             "question-container-4",
             "question-container-5",
-            "question-container-48",
             "question-container-7",
             "question-container-8",
             "question-container-9",
@@ -7345,23 +7827,24 @@
             "question-container-30"
           ],
           "markers": true,
-          "logic": "11154:n7b3nn"
+          "logic": "11710:1r1u5yr"
         },
-        "bakedAt": "2026-12-11T02:35:59.559Z"
+        "bakedAt": "2026-12-22T06:53:25.188Z"
       },
       "section": {
         "maximum": {
           "values": {
+            "vacate_trial": "No, and the claim was never properly served on me",
+            "vacate_trial_dropdown": "No, and the claim was never properly served on me",
             "vacate_role": "A defendant (the claim was filed against me)",
             "vacate_role_dropdown": "A defendant (the claim was filed against me)",
-            "vacate_judgment_date": "2024-06-15",
-            "vacate_learned_date": "2024-06-15",
+            "vacate_business": "Yes, for a business or organization",
+            "vacate_business_dropdown": "Yes, for a business or organization",
+            "vacate_business_signer": "vacate_business_signer",
             "vacate_reasons_i_did_not_go_to_the_trial": true,
             "vacate_reasons_another_reason": true,
             "vacate_missed_trial_facts": "vacate_missed_trial_facts Maria Elena Rodrigu[cont] Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring forx[end]",
             "vacate_other_facts": "vacate_other_facts Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los[cont] Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring forx[end]",
-            "vacate_in_time": "More than 30 days ago, but the claim was never properly served on me, and I found out about the judgment 180 days ago or less",
-            "vacate_in_time_dropdown": "More than 30 days ago, but the claim was never properly served on me, and I found out about the judgment 180 days ago or less",
             "court_name": "Yuba",
             "court_name_yuba": true,
             "court_name_dropdown": "Yuba",
@@ -7530,7 +8013,8 @@
             "case_short_title": "vacate_plaintiff_1_name Maria Elena Rodriguez-Vasquez 1847 North Willo[end] v. vacate_defendant_1_name Maria Elena Rodriguez-Vasquez 1847 North Willo[end]",
             "vacate_court_title": "Superior Court of California, County of Yuba",
             "vacate_court": "Superior Court of California, County of Yuba\ncourt_street, court_city, CA 90210",
-            "vacate_signer_name": "vacate_defendant_1_name Maria Elena Rodriguez-Vasquez 1847 North Willo[end]",
+            "vacate_filer_name": "vacate_defendant_1_name Maria Elena Rodriguez-Vasquez 1847 North Willo[end]",
+            "vacate_signer_name": "vacate_business_signer",
             "vacate_plaintiff_others_words": "and the other plaintiffs listed on the attached sheet",
             "vacate_defendant_others_words": "and the other defendants listed on the attached sheet",
             "vacate_notice_to": "vacate_plaintiff_1_name Maria Elena Rodriguez-Vasquez 1847 North Willo[end], vacate_plaintiff_2_name Maria Elena Rodriguez-Vasquez 1847 North Willo[end], and the other plaintiffs listed on the attached sheet",
@@ -7556,7 +8040,8 @@
             "vacate_defendant_more_7_yes": true,
             "vacate_defendant_more_8_yes": true,
             "vacate_defendant_more_9_yes": true,
-            "vacate_in_time_180": true,
+            "vacate_trial_not_served": true,
+            "vacate_business_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -7567,13 +8052,16 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-49",
             "question-container-1",
+            "question-container-51",
+            "question-container-52",
             "question-container-2",
+            "question-container-50",
             "question-container-3",
             "question-container-4",
             "question-container-5",
             "question-container-6",
-            "question-container-48",
             "question-container-7",
             "question-container-8",
             "question-container-9",
@@ -7617,18 +8105,18 @@
             "question-container-47"
           ],
           "markers": true,
-          "logic": "11151:a8p2oy"
+          "logic": "11710:1r1u5yr"
         },
         "minimum": {
           "values": {
+            "vacate_trial": "No, I missed the trial",
+            "vacate_trial_dropdown": "No, I missed the trial",
             "vacate_role": "A defendant (the claim was filed against me)",
             "vacate_role_dropdown": "A defendant (the claim was filed against me)",
-            "vacate_judgment_date": "2024-06-15",
-            "vacate_learned_date": "2024-06-15",
+            "vacate_business": "No, for myself",
+            "vacate_business_dropdown": "No, for myself",
             "vacate_reasons_i_did_not_go_to_the_trial": true,
             "vacate_missed_trial_facts": "vacate_missed_trial_facts",
-            "vacate_in_time": "More than 30 days ago, but the claim was never properly served on me, and I found out about the judgment 180 days ago or less",
-            "vacate_in_time_dropdown": "More than 30 days ago, but the claim was never properly served on me, and I found out about the judgment 180 days ago or less",
             "court_name": "Del Norte",
             "court_name_del_norte": true,
             "court_name_dropdown": "Del Norte",
@@ -7658,6 +8146,7 @@
             "case_short_title": "vacate_plaintiff_1_name v. vacate_defendant_1_name",
             "vacate_court_title": "Superior Court of California, County of Del Norte",
             "vacate_court": "Superior Court of California, County of Del Norte\ncourt_street, court_city, CA 90210",
+            "vacate_filer_name": "vacate_defendant_1_name",
             "vacate_signer_name": "vacate_defendant_1_name",
             "vacate_notice_to": "vacate_plaintiff_1_name",
             "user_county": "Los Angeles County",
@@ -7665,7 +8154,8 @@
             "vacate_reason_missed_trial": true,
             "vacate_plaintiff_more_1_no": true,
             "vacate_defendant_more_1_no": true,
-            "vacate_in_time_180": true,
+            "vacate_trial_missed": true,
+            "vacate_business_no": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -7676,12 +8166,14 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-49",
             "question-container-1",
+            "question-container-51",
             "question-container-2",
+            "question-container-50",
             "question-container-3",
             "question-container-4",
             "question-container-5",
-            "question-container-48",
             "question-container-7",
             "question-container-8",
             "question-container-9",
@@ -7691,11 +8183,11 @@
             "question-container-30"
           ],
           "markers": true,
-          "logic": "11151:a8p2oy"
+          "logic": "11710:1r1u5yr"
         },
-        "bakedAt": "2026-12-11T02:36:13.714Z"
+        "bakedAt": "2026-12-22T06:53:25.188Z"
       }
     },
-    "bakedAt": "2026-12-11T02:36:13.715Z"
+    "bakedAt": "2026-12-22T06:53:25.190Z"
   }
 }

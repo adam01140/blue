@@ -199,16 +199,48 @@
         "text": "Print the form. Print an extra copy for yourself. The date by the applicant's signature is today's date. If you sign on a later day, cross it out and write the day you sign."
       },
       {
+        "text": "Read the privacy notices on pages 2 to 4. By signing, you say you received and read them."
+      },
+      {
         "text": "Find a Live Scan site on the DOJ's list (oag.ca.gov/fingerprints/locations), or ask a local police or sheriff's office."
       },
       {
         "text": "Call ahead. Check the hours, the rolling fee, how you can pay, and whether you need an appointment."
       },
       {
-        "text": "Ask the agency who pays the DOJ and FBI fees. If it gave you a billing number, make sure it's on the form."
+        "text": "The agency gave you a billing number ({{agency_billing_number}}), so it pays the DOJ and FBI processing fees. The Live Scan site's own rolling fee may still be yours.",
+        "if": {
+          "ticked": [
+            "agency_billing_number"
+          ]
+        }
+      },
+      {
+        "text": "No billing number is on your form, so you pay the fees at the Live Scan site. That's the DOJ fee, the FBI fee if the FBI box is checked, and the site's rolling fee. Ask the agency first in case it pays them another way.",
+        "if": {
+          "answerNot": {
+            "agency_billing_number": "*"
+          }
+        }
       },
       {
         "text": "Bring the form and a valid photo ID. Expired IDs are not accepted."
+      },
+      {
+        "text": "The FBI box is checked, so your fingerprints are also checked against the FBI's records. Page 4 lists your rights for an FBI check.",
+        "if": {
+          "answer": {
+            "level_of_service_fbi": "Yes"
+          }
+        }
+      },
+      {
+        "text": "Bring proof that your earlier fingerprints were rejected. Your earlier ATI number, {{original_ati_number}}, is on the form.",
+        "if": {
+          "answer": {
+            "is_resubmission": "Yes"
+          }
+        }
       },
       {
         "text": "After your fingerprints are taken, get the receipt with your ATI number. Keep it."

@@ -184,6 +184,31 @@
         "text": "Sign and date it. By signing, you swear it is true."
       },
       {
+        "text": "{{order_requester_signer}} signs the request for the business. Only an owner, partner, officer, director or regular employee may act for a business in small claims (Code of Civil Procedure section 116.540).",
+        "if": {
+          "answer": {
+            "order_requester_business": "Yes, for a business or organization"
+          }
+        }
+      },
+      {
+        "text": "{{order_answerer_signer}} signs the answer for the business. Only an owner, partner, officer, director or regular employee may act for a business in small claims (Code of Civil Procedure section 116.540).",
+        "if": {
+          "answer": {
+            "order_answerer_business": "Yes, for a business or organization"
+          }
+        }
+      },
+      {
+        "text": "If there is a hearing, whoever goes for the business signs an Authorization to Appear (form SC-109) there. It says why they may act for the business (Code of Civil Procedure section 116.540(j)).",
+        "if": {
+          "answerAny": {
+            "order_requester_business": "Yes, for a business or organization",
+            "order_answerer_business": "Yes, for a business or organization"
+          }
+        }
+      },
+      {
         "text": "Keep the extra-space page (MC-025) right behind the form.",
         "if": {
           "anyForms": [
@@ -195,16 +220,52 @@
         "text": "Make a copy for you and one for each other plaintiff and defendant."
       },
       {
-        "text": "If you are asking before the trial and the claim has been served: mail or hand a copy to every other plaintiff and defendant. Write that date on the form."
+        "text": "Before you file, mail or hand a copy to every other plaintiff and defendant, on the date you gave. Item 2 says you did.",
+        "if": {
+          "answer": {
+            "order_claim_served": "Yes"
+          }
+        }
       },
       {
-        "text": "If you are asking: file the form with the small claims clerk. If the trial is over, the clerk mails the copies for you."
+        "text": "The plaintiff's claim hasn't been served yet, so you don't have to give the others a copy of this request.",
+        "if": {
+          "answer": {
+            "order_claim_served": "No"
+          }
+        }
       },
       {
-        "text": "Ask the clerk if there is a fee. If you can't afford it, ask for a fee waiver."
+        "text": "File the form with the small claims clerk. Ask the clerk if there is a fee. If you can't afford it, ask for a fee waiver.",
+        "if": {
+          "answer": {
+            "order_role": "I'm asking the court for an order"
+          }
+        }
       },
       {
-        "text": "If you are answering: mail your answer to the court right away. Also mail a copy to each plaintiff and defendant listed on the form."
+        "text": "The trial is over, so the clerk mails a copy to everyone in the case for you. They get at least 10 days to answer.",
+        "if": {
+          "answer": {
+            "order_when": "Yes, the judge has decided the case"
+          }
+        }
+      },
+      {
+        "text": "Mail your answer to the court right away. Also mail a copy to each plaintiff and defendant listed on the request, on the date you gave. Item 9 says you did.",
+        "if": {
+          "answer": {
+            "order_role": "I'm answering a Request for Court Order someone else filed"
+          }
+        }
+      },
+      {
+        "text": "You asked the court for a hearing (item 8c). Watch your mail for its date.",
+        "if": {
+          "answer": {
+            "order_answer_hearing": "Yes"
+          }
+        }
       },
       {
         "text": "Watch your mail. The court decides by mail, at the trial, or at a hearing."

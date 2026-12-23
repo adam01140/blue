@@ -2128,6 +2128,213 @@
           "placeholder": ""
         },
         {
+          "questionId": 249,
+          "text": "Is the other person filing with you a business or other organization?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "16",
+                "prevAnswer": "No"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "No, a person",
+                "type": "checkbox",
+                "nodeId": "dclaim_defendant_2_business_no",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Yes, a business or organization",
+                "type": "checkbox",
+                "nodeId": "dclaim_defendant_2_business_yes",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "For example a company, a partnership or a nonprofit."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "No, a person",
+            "Yes, a business or organization"
+          ],
+          "labels": [],
+          "nameId": "dclaim_defendant_2_business",
+          "placeholder": ""
+        },
+        {
+          "questionId": 250,
+          "text": "Who will sign for the other person filing with you? Give their name and job title.",
+          "type": "text",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "249",
+                "prevAnswer": "No, a person"
+              },
+              {
+                "prevQuestion": "249",
+                "prevAnswer": "Yes, a business or organization"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Only an owner, partner, officer, director or regular employee may act for a business in small claims (Code of Civil Procedure section 116.540). For example: Karen J. Liu, Office Manager. The form prints this where it asks for the signer's name."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "dclaim_defendant_2_signer",
+          "placeholder": "",
+          "askedOnlyWhen": {
+            "filled": "dclaim_defendant_2_business_yes",
+            "why": "Asked only when defendant 2 is a business: it signs the claim through a person who may act for it (CCP 116.540(b)-(c)), whose name and title print on its signature line."
+          }
+        },
+        {
           "questionId": 17,
           "text": "Is a third person or business filing this claim with you?",
           "type": "dropdown",
@@ -2135,12 +2342,20 @@
             "enabled": true,
             "conditions": [
               {
+                "prevQuestion": "250",
+                "prevAnswer": "Any Text"
+              },
+              {
                 "prevQuestion": "16",
                 "prevAnswer": "Yes"
               },
               {
-                "prevQuestion": "16",
-                "prevAnswer": "No"
+                "prevQuestion": "249",
+                "prevAnswer": "No, a person"
+              },
+              {
+                "prevQuestion": "249",
+                "prevAnswer": "Yes, a business or organization"
               }
             ]
           },
@@ -2455,12 +2670,124 @@
       "sectionName": "Who Sued You",
       "questions": [
         {
+          "questionId": 251,
+          "text": "Who will sign this claim for your business? Give their name and job title.",
+          "type": "text",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "19",
+                "prevAnswer": "Yes"
+              },
+              {
+                "prevQuestion": "19",
+                "prevAnswer": "No"
+              },
+              {
+                "prevQuestion": "18",
+                "prevAnswer": "No"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Only an owner, partner, officer, director or regular employee may act for a business in small claims (Code of Civil Procedure section 116.540). For example: Karen J. Liu, Office Manager. The form prints this where it asks for the signer's name."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "dclaim_defendant_1_signer",
+          "placeholder": "",
+          "askedOnlyWhen": {
+            "filled": "dclaim_defendant_1_dba_no",
+            "why": "Asked only for a business that uses no fictitious business name (its dba answer is No; the dba question is asked only of a business): the claim is signed for it by a person who may act for it (CCP 116.540(b)-(c)). A business with a fictitious name has its signer and title from the SC-103 questions, which print on the claim too."
+          }
+        },
+        {
           "questionId": 20,
           "text": "What is the full name of the person or business that sued you?",
           "type": "text",
           "logic": {
             "enabled": true,
             "conditions": [
+              {
+                "prevQuestion": "251",
+                "prevAnswer": "Any Text"
+              },
               {
                 "prevQuestion": "19",
                 "prevAnswer": "Yes"
@@ -6446,6 +6773,213 @@
           "placeholder": ""
         },
         {
+          "questionId": 252,
+          "text": "Is the third person filing this claim with you a business or other organization?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "52",
+                "prevAnswer": "No"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "No, a person",
+                "type": "checkbox",
+                "nodeId": "dclaim_defendant_3_business_no",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Yes, a business or organization",
+                "type": "checkbox",
+                "nodeId": "dclaim_defendant_3_business_yes",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "For example a company, a partnership or a nonprofit."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "No, a person",
+            "Yes, a business or organization"
+          ],
+          "labels": [],
+          "nameId": "dclaim_defendant_3_business",
+          "placeholder": ""
+        },
+        {
+          "questionId": 253,
+          "text": "Who will sign for the third person filing this claim with you? Give their name and job title.",
+          "type": "text",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "252",
+                "prevAnswer": "No, a person"
+              },
+              {
+                "prevQuestion": "252",
+                "prevAnswer": "Yes, a business or organization"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Only an owner, partner, officer, director or regular employee may act for a business in small claims (Code of Civil Procedure section 116.540). For example: Karen J. Liu, Office Manager. The form prints this where it asks for the signer's name."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "dclaim_defendant_3_signer",
+          "placeholder": "",
+          "askedOnlyWhen": {
+            "filled": "dclaim_defendant_3_business_yes",
+            "why": "Asked only when defendant 3 is a business: it signs the claim through a person who may act for it (CCP 116.540(b)-(c)), whose name and title print on its signature line."
+          }
+        },
+        {
           "questionId": 53,
           "text": "Is a fourth person or business filing this claim with you?",
           "type": "dropdown",
@@ -6453,12 +6987,20 @@
             "enabled": true,
             "conditions": [
               {
+                "prevQuestion": "253",
+                "prevAnswer": "Any Text"
+              },
+              {
                 "prevQuestion": "52",
                 "prevAnswer": "Yes"
               },
               {
-                "prevQuestion": "52",
-                "prevAnswer": "No"
+                "prevQuestion": "252",
+                "prevAnswer": "No, a person"
+              },
+              {
+                "prevQuestion": "252",
+                "prevAnswer": "Yes, a business or organization"
               }
             ]
           },
@@ -7260,6 +7802,213 @@
           "placeholder": ""
         },
         {
+          "questionId": 254,
+          "text": "Is the fourth person filing this claim with you a business or other organization?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "59",
+                "prevAnswer": "No"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "No, a person",
+                "type": "checkbox",
+                "nodeId": "dclaim_defendant_4_business_no",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Yes, a business or organization",
+                "type": "checkbox",
+                "nodeId": "dclaim_defendant_4_business_yes",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "For example a company, a partnership or a nonprofit."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "No, a person",
+            "Yes, a business or organization"
+          ],
+          "labels": [],
+          "nameId": "dclaim_defendant_4_business",
+          "placeholder": ""
+        },
+        {
+          "questionId": 255,
+          "text": "Who will sign for the fourth person filing this claim with you? Give their name and job title.",
+          "type": "text",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "254",
+                "prevAnswer": "No, a person"
+              },
+              {
+                "prevQuestion": "254",
+                "prevAnswer": "Yes, a business or organization"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Only an owner, partner, officer, director or regular employee may act for a business in small claims (Code of Civil Procedure section 116.540). For example: Karen J. Liu, Office Manager. The form prints this where it asks for the signer's name."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "dclaim_defendant_4_signer",
+          "placeholder": "",
+          "askedOnlyWhen": {
+            "filled": "dclaim_defendant_4_business_yes",
+            "why": "Asked only when defendant 4 is a business: it signs the claim through a person who may act for it (CCP 116.540(b)-(c)), whose name and title print on its signature line."
+          }
+        },
+        {
           "questionId": 60,
           "text": "Is a fifth person or business filing this claim with you?",
           "type": "dropdown",
@@ -7267,12 +8016,20 @@
             "enabled": true,
             "conditions": [
               {
+                "prevQuestion": "255",
+                "prevAnswer": "Any Text"
+              },
+              {
                 "prevQuestion": "59",
                 "prevAnswer": "Yes"
               },
               {
-                "prevQuestion": "59",
-                "prevAnswer": "No"
+                "prevQuestion": "254",
+                "prevAnswer": "No, a person"
+              },
+              {
+                "prevQuestion": "254",
+                "prevAnswer": "Yes, a business or organization"
               }
             ]
           },
@@ -9500,6 +10257,213 @@
           "placeholder": ""
         },
         {
+          "questionId": 256,
+          "text": "Is the fifth person filing this claim with you a business or other organization?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "81",
+                "prevAnswer": "No"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "No, a person",
+                "type": "checkbox",
+                "nodeId": "dclaim_defendant_5_business_no",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Yes, a business or organization",
+                "type": "checkbox",
+                "nodeId": "dclaim_defendant_5_business_yes",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "For example a company, a partnership or a nonprofit."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "No, a person",
+            "Yes, a business or organization"
+          ],
+          "labels": [],
+          "nameId": "dclaim_defendant_5_business",
+          "placeholder": ""
+        },
+        {
+          "questionId": 257,
+          "text": "Who will sign for the fifth person filing this claim with you? Give their name and job title.",
+          "type": "text",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "256",
+                "prevAnswer": "No, a person"
+              },
+              {
+                "prevQuestion": "256",
+                "prevAnswer": "Yes, a business or organization"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Only an owner, partner, officer, director or regular employee may act for a business in small claims (Code of Civil Procedure section 116.540). For example: Karen J. Liu, Office Manager. The form prints this where it asks for the signer's name."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "dclaim_defendant_5_signer",
+          "placeholder": "",
+          "askedOnlyWhen": {
+            "filled": "dclaim_defendant_5_business_yes",
+            "why": "Asked only when defendant 5 is a business: it signs the claim through a person who may act for it (CCP 116.540(b)-(c)), whose name and title print on its signature line."
+          }
+        },
+        {
           "questionId": 82,
           "text": "Is a sixth person or business filing this claim with you?",
           "type": "dropdown",
@@ -9507,12 +10471,20 @@
             "enabled": true,
             "conditions": [
               {
+                "prevQuestion": "257",
+                "prevAnswer": "Any Text"
+              },
+              {
                 "prevQuestion": "81",
                 "prevAnswer": "Yes"
               },
               {
-                "prevQuestion": "81",
-                "prevAnswer": "No"
+                "prevQuestion": "256",
+                "prevAnswer": "No, a person"
+              },
+              {
+                "prevQuestion": "256",
+                "prevAnswer": "Yes, a business or organization"
               }
             ]
           },
@@ -10314,6 +11286,213 @@
           "placeholder": ""
         },
         {
+          "questionId": 258,
+          "text": "Is the sixth person filing this claim with you a business or other organization?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "88",
+                "prevAnswer": "No"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "No, a person",
+                "type": "checkbox",
+                "nodeId": "dclaim_defendant_6_business_no",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Yes, a business or organization",
+                "type": "checkbox",
+                "nodeId": "dclaim_defendant_6_business_yes",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "For example a company, a partnership or a nonprofit."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "No, a person",
+            "Yes, a business or organization"
+          ],
+          "labels": [],
+          "nameId": "dclaim_defendant_6_business",
+          "placeholder": ""
+        },
+        {
+          "questionId": 259,
+          "text": "Who will sign for the sixth person filing this claim with you? Give their name and job title.",
+          "type": "text",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "258",
+                "prevAnswer": "No, a person"
+              },
+              {
+                "prevQuestion": "258",
+                "prevAnswer": "Yes, a business or organization"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Only an owner, partner, officer, director or regular employee may act for a business in small claims (Code of Civil Procedure section 116.540). For example: Karen J. Liu, Office Manager. The form prints this where it asks for the signer's name."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "dclaim_defendant_6_signer",
+          "placeholder": "",
+          "askedOnlyWhen": {
+            "filled": "dclaim_defendant_6_business_yes",
+            "why": "Asked only when defendant 6 is a business: it signs the claim through a person who may act for it (CCP 116.540(b)-(c)), whose name and title print on its signature line."
+          }
+        },
+        {
           "questionId": 89,
           "text": "Is a seventh person or business filing this claim with you?",
           "type": "dropdown",
@@ -10321,12 +11500,20 @@
             "enabled": true,
             "conditions": [
               {
+                "prevQuestion": "259",
+                "prevAnswer": "Any Text"
+              },
+              {
                 "prevQuestion": "88",
                 "prevAnswer": "Yes"
               },
               {
-                "prevQuestion": "88",
-                "prevAnswer": "No"
+                "prevQuestion": "258",
+                "prevAnswer": "No, a person"
+              },
+              {
+                "prevQuestion": "258",
+                "prevAnswer": "Yes, a business or organization"
               }
             ]
           },
@@ -12554,6 +13741,213 @@
           "placeholder": ""
         },
         {
+          "questionId": 260,
+          "text": "Is the seventh person filing this claim with you a business or other organization?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "110",
+                "prevAnswer": "No"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "No, a person",
+                "type": "checkbox",
+                "nodeId": "dclaim_defendant_7_business_no",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Yes, a business or organization",
+                "type": "checkbox",
+                "nodeId": "dclaim_defendant_7_business_yes",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "For example a company, a partnership or a nonprofit."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "No, a person",
+            "Yes, a business or organization"
+          ],
+          "labels": [],
+          "nameId": "dclaim_defendant_7_business",
+          "placeholder": ""
+        },
+        {
+          "questionId": 261,
+          "text": "Who will sign for the seventh person filing this claim with you? Give their name and job title.",
+          "type": "text",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "260",
+                "prevAnswer": "No, a person"
+              },
+              {
+                "prevQuestion": "260",
+                "prevAnswer": "Yes, a business or organization"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Only an owner, partner, officer, director or regular employee may act for a business in small claims (Code of Civil Procedure section 116.540). For example: Karen J. Liu, Office Manager. The form prints this where it asks for the signer's name."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "dclaim_defendant_7_signer",
+          "placeholder": "",
+          "askedOnlyWhen": {
+            "filled": "dclaim_defendant_7_business_yes",
+            "why": "Asked only when defendant 7 is a business: it signs the claim through a person who may act for it (CCP 116.540(b)-(c)), whose name and title print on its signature line."
+          }
+        },
+        {
           "questionId": 111,
           "text": "Is a eighth person or business filing this claim with you?",
           "type": "dropdown",
@@ -12561,12 +13955,20 @@
             "enabled": true,
             "conditions": [
               {
+                "prevQuestion": "261",
+                "prevAnswer": "Any Text"
+              },
+              {
                 "prevQuestion": "110",
                 "prevAnswer": "Yes"
               },
               {
-                "prevQuestion": "110",
-                "prevAnswer": "No"
+                "prevQuestion": "260",
+                "prevAnswer": "No, a person"
+              },
+              {
+                "prevQuestion": "260",
+                "prevAnswer": "Yes, a business or organization"
               }
             ]
           },
@@ -13261,8 +14663,8 @@
           "required": false
         },
         {
-          "questionId": 117,
-          "text": "Is the eighth person filing this claim with you doing business under a fictitious name?",
+          "questionId": 262,
+          "text": "Is the eighth person filing this claim with you a business or other organization?",
           "type": "dropdown",
           "logic": {
             "enabled": true,
@@ -13274,6 +14676,221 @@
               {
                 "prevQuestion": "114",
                 "prevAnswer": "No"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "No, a person",
+                "type": "checkbox",
+                "nodeId": "dclaim_defendant_8_business_no",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Yes, a business or organization",
+                "type": "checkbox",
+                "nodeId": "dclaim_defendant_8_business_yes",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "For example a company, a partnership or a nonprofit."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "No, a person",
+            "Yes, a business or organization"
+          ],
+          "labels": [],
+          "nameId": "dclaim_defendant_8_business",
+          "placeholder": ""
+        },
+        {
+          "questionId": 263,
+          "text": "Who will sign for the eighth person filing this claim with you? Give their name and job title.",
+          "type": "text",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "262",
+                "prevAnswer": "No, a person"
+              },
+              {
+                "prevQuestion": "262",
+                "prevAnswer": "Yes, a business or organization"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Only an owner, partner, officer, director or regular employee may act for a business in small claims (Code of Civil Procedure section 116.540). For example: Karen J. Liu, Office Manager. The form prints this where it asks for the signer's name."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "dclaim_defendant_8_signer",
+          "placeholder": "",
+          "askedOnlyWhen": {
+            "filled": "dclaim_defendant_8_business_yes",
+            "why": "Asked only when defendant 8 is a business: it signs the claim through a person who may act for it (CCP 116.540(b)-(c)), whose name and title print on its signature line."
+          }
+        },
+        {
+          "questionId": 117,
+          "text": "Is the eighth person filing this claim with you doing business under a fictitious name?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "263",
+                "prevAnswer": "Any Text"
+              },
+              {
+                "prevQuestion": "262",
+                "prevAnswer": "No, a person"
+              },
+              {
+                "prevQuestion": "262",
+                "prevAnswer": "Yes, a business or organization"
               }
             ]
           },
@@ -15659,7 +17276,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "Only the owner, president, chief executive officer (CEO) or another qualified officer can sign it."
+            "text": "Only the owner, president, chief executive officer (CEO) or another qualified officer can sign it. They also sign the claim for the business, so their name and title print there too."
           },
           "infoBox": {
             "enabled": false,
@@ -16782,7 +18399,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "Only the owner, president, chief executive officer (CEO) or another qualified officer can sign it."
+            "text": "Only the owner, president, chief executive officer (CEO) or another qualified officer can sign it. They also sign the claim for the business, so their name and title print there too."
           },
           "infoBox": {
             "enabled": false,
@@ -17905,7 +19522,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "Only the owner, president, chief executive officer (CEO) or another qualified officer can sign it."
+            "text": "Only the owner, president, chief executive officer (CEO) or another qualified officer can sign it. They also sign the claim for the business, so their name and title print there too."
           },
           "infoBox": {
             "enabled": false,
@@ -19028,7 +20645,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "Only the owner, president, chief executive officer (CEO) or another qualified officer can sign it."
+            "text": "Only the owner, president, chief executive officer (CEO) or another qualified officer can sign it. They also sign the claim for the business, so their name and title print there too."
           },
           "infoBox": {
             "enabled": false,
@@ -20151,7 +21768,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "Only the owner, president, chief executive officer (CEO) or another qualified officer can sign it."
+            "text": "Only the owner, president, chief executive officer (CEO) or another qualified officer can sign it. They also sign the claim for the business, so their name and title print there too."
           },
           "infoBox": {
             "enabled": false,
@@ -21274,7 +22891,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "Only the owner, president, chief executive officer (CEO) or another qualified officer can sign it."
+            "text": "Only the owner, president, chief executive officer (CEO) or another qualified officer can sign it. They also sign the claim for the business, so their name and title print there too."
           },
           "infoBox": {
             "enabled": false,
@@ -22397,7 +24014,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "Only the owner, president, chief executive officer (CEO) or another qualified officer can sign it."
+            "text": "Only the owner, president, chief executive officer (CEO) or another qualified officer can sign it. They also sign the claim for the business, so their name and title print there too."
           },
           "infoBox": {
             "enabled": false,
@@ -23520,7 +25137,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "Only the owner, president, chief executive officer (CEO) or another qualified officer can sign it."
+            "text": "Only the owner, president, chief executive officer (CEO) or another qualified officer can sign it. They also sign the claim for the business, so their name and title print there too."
           },
           "infoBox": {
             "enabled": false,
@@ -25583,7 +27200,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 22,
-  "questionCounter": 249,
+  "questionCounter": 264,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Defendant's Claim and ORDER to Go to Small Claims Court",
@@ -25607,22 +27224,6 @@
       "linkedFieldId": "dclaim_signature_date_1",
       "fields": [
         "current_date"
-      ],
-      "join": " "
-    },
-    {
-      "id": "linkedField2",
-      "linkedFieldId": "dclaim_signature_name_1",
-      "fields": [
-        "dclaim_defendant_1_name"
-      ],
-      "join": " "
-    },
-    {
-      "id": "linkedField3",
-      "linkedFieldId": "dclaim_signature_name_2",
-      "fields": [
-        "dclaim_defendant_2_name"
       ],
       "join": " "
     },
@@ -25964,14 +27565,6 @@
     },
     {
       "id": "linkedField1",
-      "linkedFieldId": "dclaim_feearb_signature_name",
-      "fields": [
-        "dclaim_defendant_1_name"
-      ],
-      "join": " "
-    },
-    {
-      "id": "linkedField2",
       "linkedFieldId": "dclaim_feearb_your_name_page_2",
       "fields": [
         "dclaim_defendant_1_name"
@@ -26621,6 +28214,238 @@
       }
     },
     {
+      "nameId": "dclaim_defendant_1_signs_as",
+      "_why": "Helper: who signs for the filer's business. With a fictitious business name, the SC-103 signer and title; otherwise the signer asked. CCP 116.540(b)-(c): a business signs through an owner, partner, officer, director or regular employee, printed with their title.",
+      "joinWhenTicked": {
+        "when": "dclaim_defendant_1_dba_yes",
+        "fields": [
+          "dclaim_dba_1_signer_name",
+          "dclaim_dba_1_signer_title"
+        ],
+        "separator": ", ",
+        "otherwise": [
+          "dclaim_defendant_1_signer"
+        ]
+      }
+    },
+    {
+      "nameId": "dclaim_defendant_1_prints",
+      "_why": "Helper: the filer's name under each signature: for a business, the person who signs for it with their title; otherwise the filer.",
+      "joinWhenTicked": {
+        "when": "dclaim_filing_as_business_yes",
+        "fields": [
+          "dclaim_defendant_1_signs_as"
+        ],
+        "separator": "",
+        "otherwise": [
+          "dclaim_defendant_1_name"
+        ]
+      }
+    },
+    {
+      "nameId": "dclaim_defendant_2_dba_or_name",
+      "_why": "Helper: defendant 2's printed name when no signer was asked: with a fictitious business name, the SC-103 signer and title; otherwise its own name.",
+      "joinWhenTicked": {
+        "when": "dclaim_defendant_2_dba_yes",
+        "fields": [
+          "dclaim_dba_2_signer_name",
+          "dclaim_dba_2_signer_title"
+        ],
+        "separator": ", ",
+        "otherwise": [
+          "dclaim_defendant_2_name"
+        ]
+      }
+    },
+    {
+      "nameId": "dclaim_defendant_2_prints",
+      "_why": "Helper: defendant 2's name under its signature: for a business, the person who signs for it with their title (the signer asked, or the SC-103 signer); otherwise its own name.",
+      "joinWhenTicked": {
+        "when": "dclaim_defendant_2_business_yes",
+        "fields": [
+          "dclaim_defendant_2_signer"
+        ],
+        "separator": "",
+        "otherwise": [
+          "dclaim_defendant_2_dba_or_name"
+        ]
+      }
+    },
+    {
+      "nameId": "dclaim_defendant_3_dba_or_name",
+      "_why": "Helper: defendant 3's printed name when no signer was asked: with a fictitious business name, the SC-103 signer and title; otherwise its own name.",
+      "joinWhenTicked": {
+        "when": "dclaim_defendant_3_dba_yes",
+        "fields": [
+          "dclaim_dba_3_signer_name",
+          "dclaim_dba_3_signer_title"
+        ],
+        "separator": ", ",
+        "otherwise": [
+          "dclaim_defendant_3_name"
+        ]
+      }
+    },
+    {
+      "nameId": "dclaim_defendant_3_prints",
+      "_why": "Helper: defendant 3's name under its signature: for a business, the person who signs for it with their title (the signer asked, or the SC-103 signer); otherwise its own name.",
+      "joinWhenTicked": {
+        "when": "dclaim_defendant_3_business_yes",
+        "fields": [
+          "dclaim_defendant_3_signer"
+        ],
+        "separator": "",
+        "otherwise": [
+          "dclaim_defendant_3_dba_or_name"
+        ]
+      }
+    },
+    {
+      "nameId": "dclaim_defendant_4_dba_or_name",
+      "_why": "Helper: defendant 4's printed name when no signer was asked: with a fictitious business name, the SC-103 signer and title; otherwise its own name.",
+      "joinWhenTicked": {
+        "when": "dclaim_defendant_4_dba_yes",
+        "fields": [
+          "dclaim_dba_4_signer_name",
+          "dclaim_dba_4_signer_title"
+        ],
+        "separator": ", ",
+        "otherwise": [
+          "dclaim_defendant_4_name"
+        ]
+      }
+    },
+    {
+      "nameId": "dclaim_defendant_4_prints",
+      "_why": "Helper: defendant 4's name under its signature: for a business, the person who signs for it with their title (the signer asked, or the SC-103 signer); otherwise its own name.",
+      "joinWhenTicked": {
+        "when": "dclaim_defendant_4_business_yes",
+        "fields": [
+          "dclaim_defendant_4_signer"
+        ],
+        "separator": "",
+        "otherwise": [
+          "dclaim_defendant_4_dba_or_name"
+        ]
+      }
+    },
+    {
+      "nameId": "dclaim_defendant_5_dba_or_name",
+      "_why": "Helper: defendant 5's printed name when no signer was asked: with a fictitious business name, the SC-103 signer and title; otherwise its own name.",
+      "joinWhenTicked": {
+        "when": "dclaim_defendant_5_dba_yes",
+        "fields": [
+          "dclaim_dba_5_signer_name",
+          "dclaim_dba_5_signer_title"
+        ],
+        "separator": ", ",
+        "otherwise": [
+          "dclaim_defendant_5_name"
+        ]
+      }
+    },
+    {
+      "nameId": "dclaim_defendant_5_prints",
+      "_why": "Helper: defendant 5's name under its signature: for a business, the person who signs for it with their title (the signer asked, or the SC-103 signer); otherwise its own name.",
+      "joinWhenTicked": {
+        "when": "dclaim_defendant_5_business_yes",
+        "fields": [
+          "dclaim_defendant_5_signer"
+        ],
+        "separator": "",
+        "otherwise": [
+          "dclaim_defendant_5_dba_or_name"
+        ]
+      }
+    },
+    {
+      "nameId": "dclaim_defendant_6_dba_or_name",
+      "_why": "Helper: defendant 6's printed name when no signer was asked: with a fictitious business name, the SC-103 signer and title; otherwise its own name.",
+      "joinWhenTicked": {
+        "when": "dclaim_defendant_6_dba_yes",
+        "fields": [
+          "dclaim_dba_6_signer_name",
+          "dclaim_dba_6_signer_title"
+        ],
+        "separator": ", ",
+        "otherwise": [
+          "dclaim_defendant_6_name"
+        ]
+      }
+    },
+    {
+      "nameId": "dclaim_defendant_6_prints",
+      "_why": "Helper: defendant 6's name under its signature: for a business, the person who signs for it with their title (the signer asked, or the SC-103 signer); otherwise its own name.",
+      "joinWhenTicked": {
+        "when": "dclaim_defendant_6_business_yes",
+        "fields": [
+          "dclaim_defendant_6_signer"
+        ],
+        "separator": "",
+        "otherwise": [
+          "dclaim_defendant_6_dba_or_name"
+        ]
+      }
+    },
+    {
+      "nameId": "dclaim_defendant_7_dba_or_name",
+      "_why": "Helper: defendant 7's printed name when no signer was asked: with a fictitious business name, the SC-103 signer and title; otherwise its own name.",
+      "joinWhenTicked": {
+        "when": "dclaim_defendant_7_dba_yes",
+        "fields": [
+          "dclaim_dba_7_signer_name",
+          "dclaim_dba_7_signer_title"
+        ],
+        "separator": ", ",
+        "otherwise": [
+          "dclaim_defendant_7_name"
+        ]
+      }
+    },
+    {
+      "nameId": "dclaim_defendant_7_prints",
+      "_why": "Helper: defendant 7's name under its signature: for a business, the person who signs for it with their title (the signer asked, or the SC-103 signer); otherwise its own name.",
+      "joinWhenTicked": {
+        "when": "dclaim_defendant_7_business_yes",
+        "fields": [
+          "dclaim_defendant_7_signer"
+        ],
+        "separator": "",
+        "otherwise": [
+          "dclaim_defendant_7_dba_or_name"
+        ]
+      }
+    },
+    {
+      "nameId": "dclaim_defendant_8_dba_or_name",
+      "_why": "Helper: defendant 8's printed name when no signer was asked: with a fictitious business name, the SC-103 signer and title; otherwise its own name.",
+      "joinWhenTicked": {
+        "when": "dclaim_defendant_8_dba_yes",
+        "fields": [
+          "dclaim_dba_8_signer_name",
+          "dclaim_dba_8_signer_title"
+        ],
+        "separator": ", ",
+        "otherwise": [
+          "dclaim_defendant_8_name"
+        ]
+      }
+    },
+    {
+      "nameId": "dclaim_defendant_8_prints",
+      "_why": "Helper: defendant 8's name under its signature: for a business, the person who signs for it with their title (the signer asked, or the SC-103 signer); otherwise its own name.",
+      "joinWhenTicked": {
+        "when": "dclaim_defendant_8_business_yes",
+        "fields": [
+          "dclaim_defendant_8_signer"
+        ],
+        "separator": "",
+        "otherwise": [
+          "dclaim_defendant_8_dba_or_name"
+        ]
+      }
+    },
+    {
       "nameId": "dclaim_signature_date_2",
       "_why": "The second defendant's signature is dated only when there is a second defendant.",
       "joinWhenTicked": {
@@ -26638,6 +28463,28 @@
         "all": [
           "dclaim_public_entity_claim_date"
         ]
+      }
+    },
+    {
+      "nameId": "dclaim_signature_name_1",
+      "_why": "The first signer's printed name: the filer, or for a business the person who signs for it with their title. CCP 116.540(b)-(c): a business signs through an owner, partner, officer, director or regular employee, printed with their title.",
+      "joinWhenTicked": {
+        "when": "dclaim_defendant_1_name",
+        "fields": [
+          "dclaim_defendant_1_prints"
+        ],
+        "separator": ""
+      }
+    },
+    {
+      "nameId": "dclaim_signature_name_2",
+      "_why": "The second defendant's printed name, only when there is one: the defendant, or for a business the person who signs for it with their title.",
+      "joinWhenTicked": {
+        "when": "dclaim_defendant_2_name",
+        "fields": [
+          "dclaim_defendant_2_prints"
+        ],
+        "separator": ""
       }
     },
     {
@@ -26742,24 +28589,25 @@
     },
     {
       "nameId": "dclaim_extra_parties_1_fallback_signer",
-      "_why": "Helper: with no defendant of its own, the filer signs the declaration.",
+      "_why": "Helper: with no one of its own on this page, the filer signs the declaration (for a business, the person who signs for it).",
       "joinWhenTicked": {
         "when": "dclaim_extra_parties_1_no_defendant",
         "fields": [
-          "dclaim_defendant_1_name"
-        ]
+          "dclaim_defendant_1_prints"
+        ],
+        "separator": ""
       }
     },
     {
       "nameId": "dclaim_extra_parties_1_signature_name_1",
-      "_why": "The defendants listed here sign it: defendant 3, or the filer when only plaintiffs are listed.",
+      "_why": "The defendants listed here sign it: defendant 3 (for a business, the person who signs for it, with their title), or the filer when no defendant is listed here.",
       "joinWhenTicked": {
         "when": "dclaim_defendant_1_name",
-        "separator": "",
         "fields": [
-          "dclaim_defendant_3_name",
+          "dclaim_defendant_3_prints",
           "dclaim_extra_parties_1_fallback_signer"
-        ]
+        ],
+        "separator": ""
       }
     },
     {
@@ -26774,12 +28622,13 @@
     },
     {
       "nameId": "dclaim_extra_parties_1_signature_name_2",
-      "_why": "Defendant 4 signs the second line when there is one.",
+      "_why": "Defendant 4 signs the second line when there is one (for a business, the person who signs for it, with their title).",
       "joinWhenTicked": {
         "when": "dclaim_defendant_4_name",
         "fields": [
-          "dclaim_defendant_4_name"
-        ]
+          "dclaim_defendant_4_prints"
+        ],
+        "separator": ""
       }
     },
     {
@@ -26831,24 +28680,25 @@
     },
     {
       "nameId": "dclaim_extra_parties_2_fallback_signer",
-      "_why": "Helper: with no defendant of its own, the filer signs the declaration.",
+      "_why": "Helper: with no one of its own on this page, the filer signs the declaration (for a business, the person who signs for it).",
       "joinWhenTicked": {
         "when": "dclaim_extra_parties_2_no_defendant",
         "fields": [
-          "dclaim_defendant_1_name"
-        ]
+          "dclaim_defendant_1_prints"
+        ],
+        "separator": ""
       }
     },
     {
       "nameId": "dclaim_extra_parties_2_signature_name_1",
-      "_why": "The defendants listed here sign it: defendant 5, or the filer when only plaintiffs are listed.",
+      "_why": "The defendants listed here sign it: defendant 5 (for a business, the person who signs for it, with their title), or the filer when no defendant is listed here.",
       "joinWhenTicked": {
         "when": "dclaim_defendant_1_name",
-        "separator": "",
         "fields": [
-          "dclaim_defendant_5_name",
+          "dclaim_defendant_5_prints",
           "dclaim_extra_parties_2_fallback_signer"
-        ]
+        ],
+        "separator": ""
       }
     },
     {
@@ -26863,12 +28713,13 @@
     },
     {
       "nameId": "dclaim_extra_parties_2_signature_name_2",
-      "_why": "Defendant 6 signs the second line when there is one.",
+      "_why": "Defendant 6 signs the second line when there is one (for a business, the person who signs for it, with their title).",
       "joinWhenTicked": {
         "when": "dclaim_defendant_6_name",
         "fields": [
-          "dclaim_defendant_6_name"
-        ]
+          "dclaim_defendant_6_prints"
+        ],
+        "separator": ""
       }
     },
     {
@@ -26920,24 +28771,25 @@
     },
     {
       "nameId": "dclaim_extra_parties_3_fallback_signer",
-      "_why": "Helper: with no defendant of its own, the filer signs the declaration.",
+      "_why": "Helper: with no one of its own on this page, the filer signs the declaration (for a business, the person who signs for it).",
       "joinWhenTicked": {
         "when": "dclaim_extra_parties_3_no_defendant",
         "fields": [
-          "dclaim_defendant_1_name"
-        ]
+          "dclaim_defendant_1_prints"
+        ],
+        "separator": ""
       }
     },
     {
       "nameId": "dclaim_extra_parties_3_signature_name_1",
-      "_why": "The defendants listed here sign it: defendant 7, or the filer when only plaintiffs are listed.",
+      "_why": "The defendants listed here sign it: defendant 7 (for a business, the person who signs for it, with their title), or the filer when no defendant is listed here.",
       "joinWhenTicked": {
         "when": "dclaim_defendant_1_name",
-        "separator": "",
         "fields": [
-          "dclaim_defendant_7_name",
+          "dclaim_defendant_7_prints",
           "dclaim_extra_parties_3_fallback_signer"
-        ]
+        ],
+        "separator": ""
       }
     },
     {
@@ -26952,12 +28804,13 @@
     },
     {
       "nameId": "dclaim_extra_parties_3_signature_name_2",
-      "_why": "Defendant 8 signs the second line when there is one.",
+      "_why": "Defendant 8 signs the second line when there is one (for a business, the person who signs for it, with their title).",
       "joinWhenTicked": {
         "when": "dclaim_defendant_8_name",
         "fields": [
-          "dclaim_defendant_8_name"
-        ]
+          "dclaim_defendant_8_prints"
+        ],
+        "separator": ""
       }
     },
     {
@@ -27078,6 +28931,17 @@
         "when": "dclaim_feearb_amount_in_dispute"
       },
       "holdNext": "Small claims court can decide a lawyer's fee dispute after arbitration only when $6,250 or less is in dispute (Code of Civil Procedure section 116.220; form SC-101). For more than that, the dispute goes to the court's civil division instead. You can still go to the small claims trial and tell your side. Your county's free small claims advisor can help with what to do next. If the amount is wrong, fix it to go on."
+    },
+    {
+      "nameId": "dclaim_feearb_signature_name",
+      "_why": "SC-101's printed name: the filer, or for a business the person who signs for it with their title.",
+      "joinWhenTicked": {
+        "when": "dclaim_defendant_1_name",
+        "fields": [
+          "dclaim_defendant_1_prints"
+        ],
+        "separator": ""
+      }
     }
   ],
   "formActivations": [
@@ -27704,6 +29568,9 @@
             "dclaim_defendant_8_mailing_state_short": "WY",
             "dclaim_defendant_8_mailing_zip": "90210",
             "dclaim_defendant_8_phone": "(555) 555-5555",
+            "dclaim_defendant_8_business": "Yes, a business or organization",
+            "dclaim_defendant_8_business_dropdown": "Yes, a business or organization",
+            "dclaim_defendant_8_signer": "dclaim_defendant_8_signer",
             "dclaim_defendant_8_dba": "Yes",
             "dclaim_defendant_8_dba_dropdown": "Yes",
             "dclaim_plaintiff_7_name": "dclaim_plaintiff_7_name Maria Elena Rodriguez-Vasquez 1847 Northx[end]",
@@ -27880,21 +29747,39 @@
             "dclaim_defendant_names_more": "et al.",
             "dclaim_defendant_names": "dclaim_defendant_1_name Maria Elena Rodriguez-Vasquez 18[end], dclaim_defendant_2_name Maria Elena Rodriguez-Vasquez 18[end], et al.",
             "dclaim_defendant_dba": true,
+            "dclaim_defendant_1_signs_as": "~a_1_signer_name[end], ~_1_signer_title[end]",
+            "dclaim_defendant_1_prints": "~a_1_signer_name[end], ~_1_signer_title[end]",
+            "dclaim_defendant_2_dba_or_name": "~a_2_signer_name[end], ~_2_signer_title[end]",
+            "dclaim_defendant_2_prints": "~a_2_signer_name[end], ~_2_signer_title[end]",
+            "dclaim_defendant_3_dba_or_name": "~a_3_signer_name[end], ~_3_signer_title[end]",
+            "dclaim_defendant_3_prints": "~a_3_signer_name[end], ~_3_signer_title[end]",
+            "dclaim_defendant_4_dba_or_name": "~a_4_signer_name[end], ~_4_signer_title[end]",
+            "dclaim_defendant_4_prints": "~a_4_signer_name[end], ~_4_signer_title[end]",
+            "dclaim_defendant_5_dba_or_name": "~a_5_signer_name[end], ~_5_signer_title[end]",
+            "dclaim_defendant_5_prints": "~a_5_signer_name[end], ~_5_signer_title[end]",
+            "dclaim_defendant_6_dba_or_name": "~a_6_signer_name[end], ~_6_signer_title[end]",
+            "dclaim_defendant_6_prints": "~a_6_signer_name[end], ~_6_signer_title[end]",
+            "dclaim_defendant_7_dba_or_name": "~a_7_signer_name[end], ~_7_signer_title[end]",
+            "dclaim_defendant_7_prints": "~a_7_signer_name[end], ~_7_signer_title[end]",
+            "dclaim_defendant_8_dba_or_name": "~a_8_signer_name[end], ~_8_signer_title[end]",
+            "dclaim_defendant_8_prints": "dclaim_defendant_8_signer",
             "dclaim_public_entity_claim_filed": true,
+            "dclaim_signature_name_1": "~a_1_signer_name[end], ~_1_signer_title[end]",
+            "dclaim_signature_name_2": "~a_2_signer_name[end], ~_2_signer_title[end]",
             "dclaim_extra_parties_copy_1_on": true,
             "dclaim_extra_parties_copy_2_on": true,
             "dclaim_extra_parties_copy_3_on": true,
             "dclaim_extra_parties_copy_3_is_last": true,
-            "dclaim_extra_parties_1_signature_name_1": "dclaim_defendant_3_name Maria Elena Rodriguez-Vasquez 1847 North[end]",
-            "dclaim_extra_parties_1_signature_name_2": "dclaim_defendant_4_namex[end]",
+            "dclaim_extra_parties_1_signature_name_1": "~a_3_signer_name[end], ~_3_signer_title[end]",
+            "dclaim_extra_parties_1_signature_name_2": "~a_4_signer_name[end], ~_4_signer_title[end]",
             "dclaim_extra_parties_1_page": "1",
             "dclaim_extra_parties_1_pages": "3",
-            "dclaim_extra_parties_2_signature_name_1": "dclaim_defendant_5_name Maria Elena Rodriguez-Vasquez 1847 North[end]",
-            "dclaim_extra_parties_2_signature_name_2": "dclaim_defendant_6_namex[end]",
+            "dclaim_extra_parties_2_signature_name_1": "~a_5_signer_name[end], ~_5_signer_title[end]",
+            "dclaim_extra_parties_2_signature_name_2": "~a_6_signer_name[end], ~_6_signer_title[end]",
             "dclaim_extra_parties_2_page": "2",
             "dclaim_extra_parties_2_pages": "3",
-            "dclaim_extra_parties_3_signature_name_1": "dclaim_defendant_7_name Maria Elena Rodriguez-Vasquez 1847 North[end]",
-            "dclaim_extra_parties_3_signature_name_2": "dclaim_defendant_8_namex[end]",
+            "dclaim_extra_parties_3_signature_name_1": "~a_7_signer_name[end], ~_7_signer_title[end]",
+            "dclaim_extra_parties_3_signature_name_2": "dclaim_defendant_8_signer",
             "dclaim_extra_parties_3_page": "3",
             "dclaim_extra_parties_3_pages": "3",
             "dclaim_dba_1_attached": true,
@@ -27905,6 +29790,7 @@
             "dclaim_dba_6_attached": true,
             "dclaim_dba_7_attached": true,
             "dclaim_dba_8_attached": true,
+            "dclaim_feearb_signature_name": "~a_1_signer_name[end], ~_1_signer_title[end]",
             "user_county": "Los Angeles County",
             "dclaim_defendant_1_county": "Los Angeles County",
             "dclaim_defendant_1_mailing_county": "Los Angeles County",
@@ -27939,8 +29825,6 @@
             "dclaim_plaintiff_8_county": "Los Angeles County",
             "dclaim_plaintiff_8_mailing_county": "Los Angeles County",
             "court_name_and_street_address": "Yuba, court_street, court_city, CA 90210",
-            "dclaim_signature_name_1": "dclaim_defendant_1_name Maria Elena Rodriguez-Vasquez 18[end]",
-            "dclaim_signature_name_2": "dclaim_defendant_2_name Maria Elena Rodriguez-Vasquez 18[end]",
             "dclaim_defendant_3_phone_area": "(555)",
             "dclaim_defendant_3_phone_number": "555-5555",
             "dclaim_defendant_4_phone_area": "(555)",
@@ -27973,7 +29857,6 @@
             "dclaim_dba_6_signer": "~a_6_signer_name[end], ~_6_signer_title[end]",
             "dclaim_dba_7_signer": "~a_7_signer_name[end], ~_7_signer_title[end]",
             "dclaim_dba_8_signer": "~a_8_signer_name[end], ~_8_signer_title[end]",
-            "dclaim_feearb_signature_name": "dclaim_defendant_1_name Maria Elena Rodriguez-Vasquez 18[end]",
             "dclaim_feearb_your_name_page_2": "dclaim_defendant_1_name Maria Elena Rodriguez-Vasquez 18[end]",
             "dclaim_defendant_1_has_mailing_yes": true,
             "dclaim_has_second_defendant_yes": true,
@@ -28048,6 +29931,7 @@
             "dclaim_within_limit_person": true,
             "dclaim_big_claims_ok": true,
             "dclaim_plaintiff_is_business_yes": true,
+            "dclaim_defendant_8_business_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -28169,6 +30053,8 @@
             "question-container-114",
             "question-container-115",
             "question-container-116",
+            "question-container-262",
+            "question-container-263",
             "question-container-117",
             "question-container-119",
             "question-container-120",
@@ -28285,7 +30171,7 @@
             "question-container-245"
           ],
           "markers": true,
-          "logic": "47228:k80j02"
+          "logic": "51235:1pmr0mo"
         },
         "minimum": {
           "values": {
@@ -28357,6 +30243,8 @@
             "case_short_title": "dclaim_case_name",
             "dclaim_defendant_names": "dclaim_defendant_1_name",
             "dclaim_no_defendant_dba": true,
+            "dclaim_defendant_1_prints": "dclaim_defendant_1_name",
+            "dclaim_signature_name_1": "dclaim_defendant_1_name",
             "dclaim_extra_parties_copy_1_off": true,
             "dclaim_extra_parties_copy_2_off": true,
             "dclaim_extra_parties_copy_3_off": true,
@@ -28372,12 +30260,11 @@
             "dclaim_extra_parties_3_fallback_signer": "dclaim_defendant_1_name",
             "dclaim_extra_parties_3_signature_name_1": "dclaim_defendant_1_name",
             "dclaim_extra_parties_3_page": "3",
+            "dclaim_feearb_signature_name": "dclaim_defendant_1_name",
             "user_county": "Los Angeles County",
             "dclaim_defendant_1_county": "Los Angeles County",
             "dclaim_plaintiff_1_county": "Los Angeles County",
             "court_name_and_street_address": "Del Norte, court_street, court_city, CA 90210",
-            "dclaim_signature_name_1": "dclaim_defendant_1_name",
-            "dclaim_feearb_signature_name": "dclaim_defendant_1_name",
             "dclaim_feearb_your_name_page_2": "dclaim_defendant_1_name",
             "dclaim_defendant_1_has_mailing_no": true,
             "dclaim_has_second_defendant_no": true,
@@ -28442,9 +30329,9 @@
             "question-container-227"
           ],
           "markers": true,
-          "logic": "47228:k80j02"
+          "logic": "51235:1pmr0mo"
         },
-        "bakedAt": "2026-12-15T13:30:17.487Z"
+        "bakedAt": "2026-12-22T09:20:14.609Z"
       },
       "section": {
         "maximum": {
@@ -28796,6 +30683,9 @@
             "dclaim_defendant_8_mailing_state_short": "WY",
             "dclaim_defendant_8_mailing_zip": "90210",
             "dclaim_defendant_8_phone": "(555) 555-5555",
+            "dclaim_defendant_8_business": "Yes, a business or organization",
+            "dclaim_defendant_8_business_dropdown": "Yes, a business or organization",
+            "dclaim_defendant_8_signer": "dclaim_defendant_8_signer",
             "dclaim_defendant_8_dba": "Yes",
             "dclaim_defendant_8_dba_dropdown": "Yes",
             "dclaim_plaintiff_7_name": "dclaim_plaintiff_7_name Maria Elena Rodriguez-Vasquez 1847 Northx[end]",
@@ -28972,21 +30862,39 @@
             "dclaim_defendant_names_more": "et al.",
             "dclaim_defendant_names": "dclaim_defendant_1_name Maria Elena Rodriguez-Vasquez 18[end], dclaim_defendant_2_name Maria Elena Rodriguez-Vasquez 18[end], et al.",
             "dclaim_defendant_dba": true,
+            "dclaim_defendant_1_signs_as": "~a_1_signer_name[end], ~_1_signer_title[end]",
+            "dclaim_defendant_1_prints": "~a_1_signer_name[end], ~_1_signer_title[end]",
+            "dclaim_defendant_2_dba_or_name": "~a_2_signer_name[end], ~_2_signer_title[end]",
+            "dclaim_defendant_2_prints": "~a_2_signer_name[end], ~_2_signer_title[end]",
+            "dclaim_defendant_3_dba_or_name": "~a_3_signer_name[end], ~_3_signer_title[end]",
+            "dclaim_defendant_3_prints": "~a_3_signer_name[end], ~_3_signer_title[end]",
+            "dclaim_defendant_4_dba_or_name": "~a_4_signer_name[end], ~_4_signer_title[end]",
+            "dclaim_defendant_4_prints": "~a_4_signer_name[end], ~_4_signer_title[end]",
+            "dclaim_defendant_5_dba_or_name": "~a_5_signer_name[end], ~_5_signer_title[end]",
+            "dclaim_defendant_5_prints": "~a_5_signer_name[end], ~_5_signer_title[end]",
+            "dclaim_defendant_6_dba_or_name": "~a_6_signer_name[end], ~_6_signer_title[end]",
+            "dclaim_defendant_6_prints": "~a_6_signer_name[end], ~_6_signer_title[end]",
+            "dclaim_defendant_7_dba_or_name": "~a_7_signer_name[end], ~_7_signer_title[end]",
+            "dclaim_defendant_7_prints": "~a_7_signer_name[end], ~_7_signer_title[end]",
+            "dclaim_defendant_8_dba_or_name": "~a_8_signer_name[end], ~_8_signer_title[end]",
+            "dclaim_defendant_8_prints": "dclaim_defendant_8_signer",
             "dclaim_public_entity_claim_filed": true,
+            "dclaim_signature_name_1": "~a_1_signer_name[end], ~_1_signer_title[end]",
+            "dclaim_signature_name_2": "~a_2_signer_name[end], ~_2_signer_title[end]",
             "dclaim_extra_parties_copy_1_on": true,
             "dclaim_extra_parties_copy_2_on": true,
             "dclaim_extra_parties_copy_3_on": true,
             "dclaim_extra_parties_copy_3_is_last": true,
-            "dclaim_extra_parties_1_signature_name_1": "dclaim_defendant_3_name Maria Elena Rodriguez-Vasquez 1847 North[end]",
-            "dclaim_extra_parties_1_signature_name_2": "dclaim_defendant_4_namex[end]",
+            "dclaim_extra_parties_1_signature_name_1": "~a_3_signer_name[end], ~_3_signer_title[end]",
+            "dclaim_extra_parties_1_signature_name_2": "~a_4_signer_name[end], ~_4_signer_title[end]",
             "dclaim_extra_parties_1_page": "1",
             "dclaim_extra_parties_1_pages": "3",
-            "dclaim_extra_parties_2_signature_name_1": "dclaim_defendant_5_name Maria Elena Rodriguez-Vasquez 1847 North[end]",
-            "dclaim_extra_parties_2_signature_name_2": "dclaim_defendant_6_namex[end]",
+            "dclaim_extra_parties_2_signature_name_1": "~a_5_signer_name[end], ~_5_signer_title[end]",
+            "dclaim_extra_parties_2_signature_name_2": "~a_6_signer_name[end], ~_6_signer_title[end]",
             "dclaim_extra_parties_2_page": "2",
             "dclaim_extra_parties_2_pages": "3",
-            "dclaim_extra_parties_3_signature_name_1": "dclaim_defendant_7_name Maria Elena Rodriguez-Vasquez 1847 North[end]",
-            "dclaim_extra_parties_3_signature_name_2": "dclaim_defendant_8_namex[end]",
+            "dclaim_extra_parties_3_signature_name_1": "~a_7_signer_name[end], ~_7_signer_title[end]",
+            "dclaim_extra_parties_3_signature_name_2": "dclaim_defendant_8_signer",
             "dclaim_extra_parties_3_page": "3",
             "dclaim_extra_parties_3_pages": "3",
             "dclaim_dba_1_attached": true,
@@ -28997,6 +30905,7 @@
             "dclaim_dba_6_attached": true,
             "dclaim_dba_7_attached": true,
             "dclaim_dba_8_attached": true,
+            "dclaim_feearb_signature_name": "~a_1_signer_name[end], ~_1_signer_title[end]",
             "user_county": "Los Angeles County",
             "dclaim_defendant_1_county": "Los Angeles County",
             "dclaim_defendant_1_mailing_county": "Los Angeles County",
@@ -29031,8 +30940,6 @@
             "dclaim_plaintiff_8_county": "Los Angeles County",
             "dclaim_plaintiff_8_mailing_county": "Los Angeles County",
             "court_name_and_street_address": "Yuba, court_street, court_city, CA 90210",
-            "dclaim_signature_name_1": "dclaim_defendant_1_name Maria Elena Rodriguez-Vasquez 18[end]",
-            "dclaim_signature_name_2": "dclaim_defendant_2_name Maria Elena Rodriguez-Vasquez 18[end]",
             "dclaim_defendant_3_phone_area": "(555)",
             "dclaim_defendant_3_phone_number": "555-5555",
             "dclaim_defendant_4_phone_area": "(555)",
@@ -29065,7 +30972,6 @@
             "dclaim_dba_6_signer": "~a_6_signer_name[end], ~_6_signer_title[end]",
             "dclaim_dba_7_signer": "~a_7_signer_name[end], ~_7_signer_title[end]",
             "dclaim_dba_8_signer": "~a_8_signer_name[end], ~_8_signer_title[end]",
-            "dclaim_feearb_signature_name": "dclaim_defendant_1_name Maria Elena Rodriguez-Vasquez 18[end]",
             "dclaim_feearb_your_name_page_2": "dclaim_defendant_1_name Maria Elena Rodriguez-Vasquez 18[end]",
             "dclaim_defendant_1_has_mailing_yes": true,
             "dclaim_has_second_defendant_yes": true,
@@ -29140,6 +31046,7 @@
             "dclaim_within_limit_person": true,
             "dclaim_big_claims_ok": true,
             "dclaim_plaintiff_is_business_yes": true,
+            "dclaim_defendant_8_business_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -29261,6 +31168,8 @@
             "question-container-114",
             "question-container-115",
             "question-container-116",
+            "question-container-262",
+            "question-container-263",
             "question-container-117",
             "question-container-119",
             "question-container-120",
@@ -29377,7 +31286,7 @@
             "question-container-245"
           ],
           "markers": true,
-          "logic": "47202:c5srys"
+          "logic": "51209:pscs2a"
         },
         "minimum": {
           "values": {
@@ -29449,6 +31358,8 @@
             "case_short_title": "dclaim_case_name",
             "dclaim_defendant_names": "dclaim_defendant_1_name",
             "dclaim_no_defendant_dba": true,
+            "dclaim_defendant_1_prints": "dclaim_defendant_1_name",
+            "dclaim_signature_name_1": "dclaim_defendant_1_name",
             "dclaim_extra_parties_copy_1_off": true,
             "dclaim_extra_parties_copy_2_off": true,
             "dclaim_extra_parties_copy_3_off": true,
@@ -29464,12 +31375,11 @@
             "dclaim_extra_parties_3_fallback_signer": "dclaim_defendant_1_name",
             "dclaim_extra_parties_3_signature_name_1": "dclaim_defendant_1_name",
             "dclaim_extra_parties_3_page": "3",
+            "dclaim_feearb_signature_name": "dclaim_defendant_1_name",
             "user_county": "Los Angeles County",
             "dclaim_defendant_1_county": "Los Angeles County",
             "dclaim_plaintiff_1_county": "Los Angeles County",
             "court_name_and_street_address": "Del Norte, court_street, court_city, CA 90210",
-            "dclaim_signature_name_1": "dclaim_defendant_1_name",
-            "dclaim_feearb_signature_name": "dclaim_defendant_1_name",
             "dclaim_feearb_your_name_page_2": "dclaim_defendant_1_name",
             "dclaim_defendant_1_has_mailing_no": true,
             "dclaim_has_second_defendant_no": true,
@@ -29552,11 +31462,11 @@
             "question-container-229"
           ],
           "markers": true,
-          "logic": "47202:c5srys"
+          "logic": "51209:pscs2a"
         },
-        "bakedAt": "2026-12-15T13:30:33.598Z"
+        "bakedAt": "2026-12-22T09:20:32.891Z"
       }
     },
-    "bakedAt": "2026-12-15T13:30:33.598Z"
+    "bakedAt": "2026-12-22T09:20:32.891Z"
   }
 }

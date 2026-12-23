@@ -5,12 +5,242 @@
       "sectionName": "The Case",
       "questions": [
         {
-          "questionId": 1,
-          "text": "Which county is the court in?",
+          "questionId": 127,
+          "text": "Who is filling out this form?",
           "type": "dropdown",
           "logic": {
             "enabled": false,
             "conditions": []
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "The person or business the court ordered to pay, or someone signing for it",
+                "type": "checkbox",
+                "nodeId": "pay_who_debtor",
+                "textboxText": ""
+              },
+              {
+                "trigger": "The person or business the money is owed to (the judgment creditor)",
+                "type": "checkbox",
+                "nodeId": "pay_who_creditor",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "127",
+                "prevAnswer": "The person or business the money is owed to (the judgment creditor)",
+                "message": "This form is for the person or business the court ordered to pay. If you're owed the money and the other side asked to make payments, you answer with a Response to Request to Make Payments (form SC-221) within 10 days after the clerk mailed you the request (California Rules of Court, rule 3.2107). FormStar's interview for a response to a request to make payments makes it. You can also simply agree on payments with the other side."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "This form is for the person or business the court ordered to pay (the judgment debtor). It asks the court for permission to pay over time."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "The person or business the court ordered to pay, or someone signing for it",
+            "The person or business the money is owed to (the judgment creditor)"
+          ],
+          "labels": [],
+          "nameId": "pay_who",
+          "placeholder": ""
+        },
+        {
+          "questionId": 128,
+          "text": "What kind of judgment is it?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "127",
+                "prevAnswer": "The person or business the court ordered to pay, or someone signing for it"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "A small claims judgment that isn't paid in full",
+                "type": "checkbox",
+                "nodeId": "pay_judgment_kind_unpaid",
+                "textboxText": ""
+              },
+              {
+                "trigger": "A small claims judgment that is already paid in full",
+                "type": "checkbox",
+                "nodeId": "pay_judgment_kind_paid",
+                "textboxText": ""
+              },
+              {
+                "trigger": "A judgment from a case that isn't small claims",
+                "type": "checkbox",
+                "nodeId": "pay_judgment_kind_other",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "128",
+                "prevAnswer": "A small claims judgment that is already paid in full",
+                "message": "You don't need the court's permission to make payments on a judgment that's paid in full. Once it's paid, the law makes the judgment creditor tell the court so (Code of Civil Procedure section 116.850(a)). Keep your proof of payment. If they don't, you can ask the clerk to record that it's paid, with your proof and a written statement (section 116.850(c) and (d)). Your court's self-help center can tell you how."
+              },
+              {
+                "prevQuestion": "128",
+                "prevAnswer": "A judgment from a case that isn't small claims",
+                "message": "This request is only for a judgment from a small claims case (Code of Civil Procedure section 116.620). For a judgment from another kind of case, ask the judgment creditor or their lawyer to agree to a payment plan in writing. Your court's self-help center can tell you about your other choices, like a claim of exemption if money is being taken from you."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "A small claims judgment is a decision in a small claims case, on a Notice of Entry of Judgment (form SC-130 or SC-200)."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "A small claims judgment that isn't paid in full",
+            "A small claims judgment that is already paid in full",
+            "A judgment from a case that isn't small claims"
+          ],
+          "labels": [],
+          "nameId": "pay_judgment_kind",
+          "placeholder": ""
+        },
+        {
+          "questionId": 1,
+          "text": "Which county is the court in?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "128",
+                "prevAnswer": "A small claims judgment that isn't paid in full"
+              }
+            ]
           },
           "jump": {
             "enabled": false,
@@ -1110,8 +1340,8 @@
             "text": ""
           },
           "subtitle": {
-            "enabled": false,
-            "text": ""
+            "enabled": true,
+            "text": "Optional. Leave it blank if you have no phone."
           },
           "infoBox": {
             "enabled": false,
@@ -1157,7 +1387,8 @@
             "height": 0
           },
           "nameId": "pay_phone",
-          "placeholder": ""
+          "placeholder": "",
+          "required": false
         },
         {
           "questionId": 9,
@@ -1167,7 +1398,7 @@
             "enabled": true,
             "conditions": [
               {
-                "prevQuestion": "8",
+                "prevQuestion": "6",
                 "prevAnswer": "Any Text"
               }
             ]
@@ -2003,7 +2234,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "Leave it blank if you don't know it."
+            "text": "Item 2. Leave it blank if you don't know it."
           },
           "infoBox": {
             "enabled": false,
@@ -9157,27 +9388,21 @@
             },
             {
               "type": "amount",
-              "label": "Installment payments (car payments and others)",
-              "nodeId": "fin_expense_installments",
-              "order": 10
-            },
-            {
-              "type": "amount",
               "label": "Laundry and cleaning",
               "nodeId": "fin_expense_laundry",
-              "order": 11
+              "order": 10
             },
             {
               "type": "amount",
               "label": "Entertainment",
               "nodeId": "fin_expense_entertainment",
-              "order": 12
+              "order": 11
             },
             {
               "type": "bigParagraph",
               "label": "Other expenses: what they are",
               "nodeId": "fin_expense_other_specify",
-              "order": 13,
+              "order": 12,
               "prefill": "",
               "required": "optional"
             },
@@ -9185,7 +9410,7 @@
               "type": "amount",
               "label": "Other expenses: total each month",
               "nodeId": "fin_expense_other",
-              "order": 14,
+              "order": 13,
               "required": "optional"
             }
           ],
@@ -9234,11 +9459,6 @@
               "label": "",
               "nameId": "fin_expense_transportation",
               "placeholder": "fin_expense_transportation"
-            },
-            {
-              "label": "",
-              "nameId": "fin_expense_installments",
-              "placeholder": "fin_expense_installments"
             },
             {
               "label": "",
@@ -10076,7 +10296,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 16,
-  "questionCounter": 127,
+  "questionCounter": 129,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Request to Make Payments (Small Claims)",
@@ -11091,6 +11311,18 @@
       ]
     },
     {
+      "nameId": "fin_expense_installments",
+      "_why": "EJ-165 item 4j: the total of the installment payments itemized in item 5 (the debts' monthly payments), worked out, not typed beside them (scenario rollout, December 21, 2026).",
+      "sumOf": [
+        "fin_debt_1_payment",
+        "fin_debt_2_payment",
+        "fin_debt_3_payment",
+        "fin_debt_4_payment",
+        "fin_debt_5_payment",
+        "fin_debt_6_payment"
+      ]
+    },
+    {
       "nameId": "fin_total_expenses",
       "_why": "Item 4n: a through m added.",
       "sumOf": [
@@ -11463,6 +11695,10 @@
       "question": {
         "maximum": {
           "values": {
+            "pay_who": "The person or business the court ordered to pay, or someone signing for it",
+            "pay_who_dropdown": "The person or business the court ordered to pay, or someone signing for it",
+            "pay_judgment_kind": "A small claims judgment that isn't paid in full",
+            "pay_judgment_kind_dropdown": "A small claims judgment that isn't paid in full",
             "court_name": "Yuba",
             "court_name_yuba": true,
             "court_name_dropdown": "Yuba",
@@ -11732,7 +11968,6 @@
             "fin_expense_school": "100",
             "fin_expense_support": "100",
             "fin_expense_transportation": "100",
-            "fin_expense_installments": "100",
             "fin_expense_laundry": "100",
             "fin_expense_entertainment": "100",
             "fin_expense_other_specify": "Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one carin[cont] Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring forx[end]",
@@ -11850,7 +12085,8 @@
             "fin_total_income": "-700",
             "fin_bank_total": "800",
             "fin_vehicle_total": "800",
-            "fin_total_expenses": "1,300",
+            "fin_expense_installments": "600",
+            "fin_total_expenses": "1,800",
             "fin_signature_name": "pay_signer_name, pay_signer_title",
             "fin_withholding_order": true,
             "fin_wage_assignment": true,
@@ -11892,6 +12128,8 @@
             "fin_has_withholding_order_yes": true,
             "fin_has_wage_assignment_yes": true,
             "fin_has_other_facts_yes": true,
+            "pay_who_debtor": true,
+            "pay_judgment_kind_unpaid": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -11902,6 +12140,8 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-127",
+            "question-container-128",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -11989,10 +12229,14 @@
             "question-container-124"
           ],
           "markers": true,
-          "logic": "19540:1v78f0g"
+          "logic": "20231:20kym4"
         },
         "minimum": {
           "values": {
+            "pay_who": "The person or business the court ordered to pay, or someone signing for it",
+            "pay_who_dropdown": "The person or business the court ordered to pay, or someone signing for it",
+            "pay_judgment_kind": "A small claims judgment that isn't paid in full",
+            "pay_judgment_kind_dropdown": "A small claims judgment that isn't paid in full",
             "court_name": "Del Norte",
             "court_name_del_norte": true,
             "court_name_dropdown": "Del Norte",
@@ -12076,7 +12320,6 @@
             "fin_expense_school": "100",
             "fin_expense_support": "100",
             "fin_expense_transportation": "100",
-            "fin_expense_installments": "100",
             "fin_expense_laundry": "100",
             "fin_expense_entertainment": "100",
             "fin_expense_other_specify": "fin_expense_other_specify",
@@ -12109,6 +12352,7 @@
             "fin_total_income": "0",
             "fin_bank_total": "100",
             "fin_vehicle_total": "100",
+            "fin_expense_installments": "100",
             "fin_total_expenses": "1,300",
             "fin_signature_name": "pay_name",
             "user_county": "Los Angeles County",
@@ -12126,6 +12370,8 @@
             "fin_has_withholding_order_no": true,
             "fin_has_wage_assignment_no": true,
             "fin_has_other_facts_no": true,
+            "pay_who_debtor": true,
+            "pay_judgment_kind_unpaid": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -12136,6 +12382,8 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-127",
+            "question-container-128",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -12180,13 +12428,17 @@
             "question-container-123"
           ],
           "markers": true,
-          "logic": "19540:1v78f0g"
+          "logic": "20231:20kym4"
         },
-        "bakedAt": "2026-12-11T03:04:53.399Z"
+        "bakedAt": "2026-12-22T02:51:45.681Z"
       },
       "section": {
         "maximum": {
           "values": {
+            "pay_who": "The person or business the court ordered to pay, or someone signing for it",
+            "pay_who_dropdown": "The person or business the court ordered to pay, or someone signing for it",
+            "pay_judgment_kind": "A small claims judgment that isn't paid in full",
+            "pay_judgment_kind_dropdown": "A small claims judgment that isn't paid in full",
             "court_name": "Yuba",
             "court_name_yuba": true,
             "court_name_dropdown": "Yuba",
@@ -12456,7 +12708,6 @@
             "fin_expense_school": "100",
             "fin_expense_support": "100",
             "fin_expense_transportation": "100",
-            "fin_expense_installments": "100",
             "fin_expense_laundry": "100",
             "fin_expense_entertainment": "100",
             "fin_expense_other_specify": "Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one carin[cont] Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring forx[end]",
@@ -12574,7 +12825,8 @@
             "fin_total_income": "-700",
             "fin_bank_total": "800",
             "fin_vehicle_total": "800",
-            "fin_total_expenses": "1,300",
+            "fin_expense_installments": "600",
+            "fin_total_expenses": "1,800",
             "fin_signature_name": "pay_signer_name, pay_signer_title",
             "fin_withholding_order": true,
             "fin_wage_assignment": true,
@@ -12616,6 +12868,8 @@
             "fin_has_withholding_order_yes": true,
             "fin_has_wage_assignment_yes": true,
             "fin_has_other_facts_yes": true,
+            "pay_who_debtor": true,
+            "pay_judgment_kind_unpaid": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -12626,6 +12880,8 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-127",
+            "question-container-128",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -12713,10 +12969,14 @@
             "question-container-124"
           ],
           "markers": true,
-          "logic": "19517:lb8s6b"
+          "logic": "20216:1so7387"
         },
         "minimum": {
           "values": {
+            "pay_who": "The person or business the court ordered to pay, or someone signing for it",
+            "pay_who_dropdown": "The person or business the court ordered to pay, or someone signing for it",
+            "pay_judgment_kind": "A small claims judgment that isn't paid in full",
+            "pay_judgment_kind_dropdown": "A small claims judgment that isn't paid in full",
             "court_name": "Del Norte",
             "court_name_del_norte": true,
             "court_name_dropdown": "Del Norte",
@@ -12800,7 +13060,6 @@
             "fin_expense_school": "100",
             "fin_expense_support": "100",
             "fin_expense_transportation": "100",
-            "fin_expense_installments": "100",
             "fin_expense_laundry": "100",
             "fin_expense_entertainment": "100",
             "fin_expense_other_specify": "fin_expense_other_specify",
@@ -12833,6 +13092,7 @@
             "fin_total_income": "0",
             "fin_bank_total": "100",
             "fin_vehicle_total": "100",
+            "fin_expense_installments": "100",
             "fin_total_expenses": "1,300",
             "fin_signature_name": "pay_name",
             "user_county": "Los Angeles County",
@@ -12850,6 +13110,8 @@
             "fin_has_withholding_order_no": true,
             "fin_has_wage_assignment_no": true,
             "fin_has_other_facts_no": true,
+            "pay_who_debtor": true,
+            "pay_judgment_kind_unpaid": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -12860,6 +13122,8 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-127",
+            "question-container-128",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -12910,11 +13174,11 @@
             "question-container-123"
           ],
           "markers": true,
-          "logic": "19517:lb8s6b"
+          "logic": "20216:1so7387"
         },
-        "bakedAt": "2026-12-11T03:05:09.552Z"
+        "bakedAt": "2026-12-22T02:52:01.719Z"
       }
     },
-    "bakedAt": "2026-12-11T03:05:09.552Z"
+    "bakedAt": "2026-12-22T02:52:01.719Z"
   }
 }

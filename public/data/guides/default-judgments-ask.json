@@ -216,6 +216,14 @@
         "text": "Check that each defendant's name on the request (CIV-100) matches the complaint exactly. If it doesn't match, the clerk can't enter the default."
       },
       {
+        "text": "Before you file, check whether any defendant has filed for bankruptcy: search the federal court records at pacer.uscourts.gov. If one has, don't go on against them. The automatic stay protects them (11 U.S.C. section 362), so ask the bankruptcy court or a lawyer first.",
+        "if": {
+          "answer": {
+            "cvd_bankruptcy": "I don't know"
+          }
+        }
+      },
+      {
         "text": "Check the nonmilitary declaration (item 8). It's filled in from your answers. You can check a defendant's military status at scra.dmdc.osd.mil.",
         "if": {
           "answerNot": {
@@ -398,16 +406,135 @@
     ],
     "ask-for-a-default-judgment-debt-buyer": [
       {
-        "text": "Check that each defendant's name on the request (CIV-105) matches the complaint exactly."
+        "text": "Check that each defendant's name on the request (CIV-105) matches the complaint exactly. If it doesn't match, the clerk can't enter the default."
       },
       {
-        "text": "Check the nonmilitary declaration. It's filled in from your answers. You can check a defendant's military status at scra.dmdc.osd.mil."
+        "text": "Before you file, check whether any defendant has filed for bankruptcy: search the federal court records at pacer.uscourts.gov. If one has, don't go on against them. The automatic stay protects them (11 U.S.C. section 362), so ask the bankruptcy court or a lawyer first.",
+        "if": {
+          "answer": {
+            "fdb_bankruptcy": "I don't know"
+          }
+        }
       },
       {
-        "text": "Sign and date the request in each place it asks."
+        "text": "Check the nonmilitary declaration (item 9). It's filled in from your answers. You can check a defendant's military status at scra.dmdc.osd.mil.",
+        "if": {
+          "answerNot": {
+            "fdb_df_1_mil": [
+              "Yes, they are in the military",
+              "I could not find out"
+            ],
+            "fdb_df_2_mil": [
+              "Yes, they are in the military",
+              "I could not find out"
+            ],
+            "fdb_df_3_mil": [
+              "Yes, they are in the military",
+              "I could not find out"
+            ],
+            "fdb_df_4_mil": [
+              "Yes, they are in the military",
+              "I could not find out"
+            ]
+          }
+        }
       },
       {
-        "text": "Attach a copy of the contract or other paper showing the debtor agreed to the debt. Your sworn declaration (MC-030) must say it is a true copy.",
+        "text": "A defendant is on active duty in the military. Before a judgment, a judge must appoint a lawyer to protect their rights (the Servicemembers Civil Relief Act). Ask the clerk how your court does that. Your declaration about military status (MC-030) tells the judge what you know.",
+        "if": {
+          "answerAny": {
+            "fdb_df_1_mil": "Yes, they are in the military",
+            "fdb_df_2_mil": "Yes, they are in the military",
+            "fdb_df_3_mil": "Yes, they are in the military",
+            "fdb_df_4_mil": "Yes, they are in the military"
+          },
+          "answer": {
+            "fdb_judgment": "Yes"
+          }
+        }
+      },
+      {
+        "text": "You couldn't find out if a defendant is in the military. Your declaration about it (MC-030) tells the judge what you did to find out. The judge decides what to do next. The judge may first ask you to post a bond: money held in case they were on active duty.",
+        "if": {
+          "answerAny": {
+            "fdb_df_1_mil": "I could not find out",
+            "fdb_df_2_mil": "I could not find out",
+            "fdb_df_3_mil": "I could not find out",
+            "fdb_df_4_mil": "I could not find out"
+          },
+          "answer": {
+            "fdb_judgment": "Yes"
+          }
+        }
+      },
+      {
+        "text": "A defendant is in the military, or you couldn't find out. So the nonmilitary declaration (item 9) is left blank. Before any judgment, a judge decides what is needed to protect their rights (the Servicemembers Civil Relief Act).",
+        "if": {
+          "answerAny": {
+            "fdb_df_1_mil": [
+              "Yes, they are in the military",
+              "I could not find out"
+            ],
+            "fdb_df_2_mil": [
+              "Yes, they are in the military",
+              "I could not find out"
+            ],
+            "fdb_df_3_mil": [
+              "Yes, they are in the military",
+              "I could not find out"
+            ],
+            "fdb_df_4_mil": [
+              "Yes, they are in the military",
+              "I could not find out"
+            ]
+          },
+          "answer": {
+            "fdb_judgment": "No, only the entry of default"
+          }
+        }
+      },
+      {
+        "text": "Sign and date the request in each place it asks.",
+        "if": {
+          "answer": {
+            "fdb_has_lawyer": "No"
+          }
+        }
+      },
+      {
+        "text": "Your lawyer signs and dates the request in each place it asks.",
+        "if": {
+          "answer": {
+            "fdb_has_lawyer": "Yes"
+          }
+        }
+      },
+      {
+        "text": "Sign your declaration about the contract and the records (MC-030). Put the contract or other paper behind it as Exhibit A, and the business records as Exhibit B.",
+        "if": {
+          "answer": {
+            "fdb_declarant": "The plaintiff, who is a person"
+          }
+        }
+      },
+      {
+        "text": "Your lawyer signs the declaration about the contract and the records (MC-030). Put the contract or other paper behind it as Exhibit A, and the business records as Exhibit B.",
+        "if": {
+          "answer": {
+            "fdb_declarant": "The plaintiff's lawyer"
+          }
+        }
+      },
+      {
+        "text": "{{fdb_declarant_name}} signs the declaration about the contract and the records (MC-030), since they know the records. Put the contract or other paper behind it as Exhibit A, and the business records as Exhibit B.",
+        "if": {
+          "answer": {
+            "fdb_declarant": "Someone else who knows the records, for example an employee who keeps them"
+          }
+        }
+      },
+      {
+        "text": "Check that the business records in Exhibit B show everything your declaration says (Civil Code section 1788.60). That means who owns the debt, the balance at charge-off and any interest or fees added later, and the date of default or last payment. It also means the first creditor and its account number, the debtor's name and address in its records, and every sale of the debt up to the plaintiff.",
         "if": {
           "anyForms": [
             "MC-030"
@@ -415,10 +542,15 @@
         }
       },
       {
-        "text": "Attach the business records the form asks for, with your sworn declaration that they are real records. They must show: the balance when the first creditor wrote off the debt (the charge-off); interest and fees added later; the first creditor's name and address; and everyone who bought the debt."
+        "text": "Before you ask for the judgment, get every paper the court needs. That means the contract or other paper showing the debtor agreed to the debt, and records showing every sale of the debt up to the plaintiff. The court can't give a judgment without them (Civil Code section 1788.60).",
+        "if": {
+          "answer": {
+            "fdb_docs": "No, some are missing"
+          }
+        }
       },
       {
-        "text": "Check the judgment (JUD-100). The amount can't be more than the complaint asked for.",
+        "text": "Check the judgment (JUD-100). The amount can't be more than the complaint asked for, and the names must match the request exactly.",
         "if": {
           "anyForms": [
             "JUD-100"
@@ -426,7 +558,16 @@
         }
       },
       {
-        "text": "Sign the request for dismissal (CIV-110) to drop anyone you aren't asking a judgment against.",
+        "text": "Your judgment says the defendant must pay the court the fees it waived for you (item 8). Check that the right plaintiff is named there.",
+        "if": {
+          "answer": {
+            "fdb_fee_waiver": "Yes",
+            "fdb_fee_paid": "No"
+          }
+        }
+      },
+      {
+        "text": "Sign the request for dismissal (CIV-110). The court needs it to drop anyone you aren't asking a judgment against.",
         "if": {
           "anyForms": [
             "CIV-110"
@@ -437,16 +578,63 @@
         "text": "Make at least 2 copies of everything: one for you and one for each defendant. Keep any extra pages (MC-025) behind the form they go with."
       },
       {
-        "text": "Mail a copy of the request to each defendant (or their lawyer) by first-class mail, on the date you gave, before you file it. The California Courts guide suggests having an adult who isn't in the case do the mailing. After the copies are in the mail, sign the declaration of mailing (items 6 to 8) of the original and the copies. Whoever mails your other papers fills out a Proof of Service by First-Class Mail (POS-030)."
+        "text": "Mail a copy of the request to each defendant (or their lawyer) by first-class mail, on the date you gave, before you file it. The California Courts guide suggests having an adult who isn't in the case do the mailing. After the copies are in the mail, sign the declaration of mailing (items 6 to 8) of the original and the copies."
       },
       {
-        "text": "File everything with the court clerk within 10 days after the defendant's deadline passed. There is no court fee."
+        "text": "An adult who isn't in the case mails copies of your other papers and fills out a Proof of Service by First-Class Mail (POS-030). A blank POS-030 is in your packet.",
+        "if": {
+          "answer": {
+            "fdb_judgment": "Yes"
+          }
+        }
       },
       {
-        "text": "Ask the clerk if you need a hearing date. The judge may want testimony before giving a judgment."
+        "text": "File the originals and copies with the court clerk within 10 days after the defendant's deadline to respond passed (California Rules of Court, rule 3.110(g)). There is no court fee.",
+        "if": {
+          "answerNot": {
+            "fdb_entered": "Yes"
+          }
+        }
       },
       {
-        "text": "When you get your judgment, keep a copy. You can generally start taking steps to collect it."
+        "text": "File the originals and copies with the court clerk. Ask for the judgment within 45 days after the clerk entered the default (California Rules of Court, rule 3.110(h)). There is no court fee.",
+        "if": {
+          "answer": {
+            "fdb_entered": "Yes"
+          }
+        }
+      },
+      {
+        "text": "Once the clerk enters the default, ask for the judgment within 45 days (California Rules of Court, rule 3.110(h)). You can use this interview again for that: answer that the clerk already entered the default.",
+        "if": {
+          "answer": {
+            "fdb_judgment": "No, only the entry of default"
+          }
+        }
+      },
+      {
+        "text": "A judge reads your request and declarations. The clerk may set a court date if the judge wants testimony (form CIV-105, item 1d). Go to that date with your proof.",
+        "if": {
+          "answer": {
+            "fdb_how": "On the written declarations filed with this request"
+          }
+        }
+      },
+      {
+        "text": "Ask the clerk for a court date (a hearing) where you show the judge your proof (form CIV-105, item 1d). Bring the contract, the business records and anyone who will testify about them.",
+        "if": {
+          "answer": {
+            "fdb_how": "At a hearing, with testimony"
+          }
+        }
+      },
+      {
+        "text": "When you get your judgment, keep a copy. You can generally start taking steps to collect it.",
+        "if": {
+          "answer": {
+            "fdb_judgment": "Yes"
+          }
+        }
       }
     ]
   }

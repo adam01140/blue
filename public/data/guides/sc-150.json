@@ -191,10 +191,46 @@
         "text": "Read your request. Make sure the trial date and your reason are right."
       },
       {
+        "text": "Your trial is close. File this as soon as you can, and call the small claims clerk to ask whether the judge has decided before your trial date.",
+        "if": {
+          "ticked": [
+            "postpone_late_reason"
+          ]
+        }
+      },
+      {
+        "text": "You were sued as a guarantor, and this is your first such request. So the court must move the trial at least 30 days, without a hearing (Code of Civil Procedure section 116.570). The sheet attached for item 4 says so.",
+        "if": {
+          "answer": {
+            "postpone_guarantor": [
+              "Yes, and this is my first*"
+            ]
+          }
+        }
+      },
+      {
+        "text": "You already had the one postponement the law gives a guarantor, so the judge decides this request for a good reason, like anyone else's.",
+        "if": {
+          "answer": {
+            "postpone_guarantor": [
+              "Yes, but I already*"
+            ]
+          }
+        }
+      },
+      {
         "text": "Attach a copy of any proof of your reason, like tickets or emails."
       },
       {
         "text": "Sign and date the request."
+      },
+      {
+        "text": "{{postpone_signer}} signs the request for the business. Only an owner, partner, officer, director or regular employee may act for a business in small claims (Code of Civil Procedure section 116.540).",
+        "if": {
+          "answer": {
+            "postpone_business": "Yes, for a business or organization"
+          }
+        }
       },
       {
         "text": "Keep the extra-space page (MC-025) right behind the request.",
@@ -208,22 +244,68 @@
         "text": "Make a copy for you and one for each other person in the case."
       },
       {
-        "text": "Have someone 18 or older who is not in the case mail or hand a copy to everyone else in the case. You can't do it yourself."
+        "text": "On the day you file, have someone 18 or older who is not in the case mail or hand a copy to everyone else in the case. You can't do it yourself."
       },
       {
         "text": "The server fills out and signs a proof of service: SC-112A if mailed, or SC-104 if handed over. Blank copies of both are in your packet."
       },
       {
-        "text": "File the original request with the signed proof of service attached at the small claims clerk's office."
+        "text": "File the original request with the signed proof of service attached at the small claims clerk's office of the {{court_name}} County court."
       },
       {
-        "text": "Pay the $10 fee if it applies to you, or ask for a fee waiver."
+        "text": "Pay the $10 fee, or ask for a fee waiver (FW-001) when you file.",
+        "if": {
+          "answerAny": {
+            "postpone_role": [
+              "A defendant"
+            ],
+            "postpone_service_served": [
+              "Yes"
+            ]
+          }
+        }
+      },
+      {
+        "text": "The $10 fee applies only once the claim has been served on time. Yours hasn't been served yet, so it shouldn't apply. Ask the clerk if you're not sure.",
+        "if": {
+          "answer": {
+            "postpone_role": [
+              "A plaintiff"
+            ]
+          },
+          "answerNot": {
+            "postpone_service_served": [
+              "Yes"
+            ]
+          }
+        }
+      },
+      {
+        "text": "If the trial is moved, have your claim served on everyone not served yet, at least 15 days before the new date (20 days if they live outside the county).",
+        "if": {
+          "answerAny": {
+            "postpone_service_not_served": [
+              "Yes"
+            ],
+            "postpone_service_unknown": [
+              "Yes"
+            ]
+          }
+        }
       },
       {
         "text": "Watch your mail for the court's decision. It often comes on an Order on Request to Postpone Trial (SC-152)."
       },
       {
         "text": "If the court doesn't move the trial, or you hear nothing, go to court on the original trial date."
+      },
+      {
+        "text": "Whoever goes to the trial for the business signs an Authorization to Appear (form SC-109) there. It says why they may act for the business (Code of Civil Procedure section 116.540(j)).",
+        "if": {
+          "answer": {
+            "postpone_business": "Yes, for a business or organization"
+          }
+        }
       }
     ]
   }

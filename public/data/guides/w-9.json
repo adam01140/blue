@@ -160,7 +160,24 @@
   "checklists": {
     "request-for-taxpayer-identification-number": [
       {
-        "text": "Read the form. Check that the name on line 1 matches the name on your tax return."
+        "text": "Read the form. Check that the name on line 1 matches the name on your tax return.",
+        "if": {
+          "answer": {
+            "w9_who": [
+              "A person*"
+            ]
+          }
+        }
+      },
+      {
+        "text": "Read the form. Line 1 must be the name on the business's own tax return (or the trust's or estate's).",
+        "if": {
+          "answer": {
+            "w9_who": [
+              "A business*"
+            ]
+          }
+        }
       },
       {
         "text": "Check your taxpayer number (TIN) in Part I. It must match the name on line 1."
@@ -169,7 +186,14 @@
         "text": "Print the form."
       },
       {
-        "text": "If the IRS told you that you are subject to backup withholding, cross out item 2 in Part II before you sign."
+        "text": "The IRS told you that you are subject to backup withholding, so cross out item 2 in Part II before you sign.",
+        "if": {
+          "answer": {
+            "w9_backup_notified": [
+              "Yes"
+            ]
+          }
+        }
       },
       {
         "text": "Sign Part II by hand, and check the date. Your signature says the information on the form is true."
@@ -179,6 +203,26 @@
       },
       {
         "text": "Keep a copy for your records."
+      },
+      {
+        "text": "Your address is new to the requester, so the form says NEW at the top of it. The requester may still use your old address until it changes its records.",
+        "if": {
+          "answer": {
+            "w9_address_new": [
+              "Yes"
+            ]
+          }
+        }
+      },
+      {
+        "text": "Your exempt payee code on line 4 covers only some kinds of payments. The chart in the IRS instructions for Form W-9 shows which ones.",
+        "if": {
+          "answer": {
+            "w9_has_exempt_payee": [
+              "Yes"
+            ]
+          }
+        }
       },
       {
         "text": "Without a correct number, a payer may have to hold back 24% of some payments and send it to the IRS. This is called backup withholding."

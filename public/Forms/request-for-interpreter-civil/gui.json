@@ -5,12 +5,121 @@
       "sectionName": "Your Court and Case",
       "questions": [
         {
-          "questionId": 1,
-          "text": "Which county's Superior Court is your case in?",
+          "questionId": 85,
+          "text": "What kind of case is the interpreter for?",
           "type": "dropdown",
           "logic": {
             "enabled": false,
             "conditions": []
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "A civil case, like family, small claims, an eviction, probate, a restraining order or a lawsuit",
+                "type": "checkbox",
+                "nodeId": "int300s_case_kind_civil",
+                "textboxText": ""
+              },
+              {
+                "trigger": "A criminal, traffic or juvenile case",
+                "type": "checkbox",
+                "nodeId": "int300s_case_kind_criminal_juvenile",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "85",
+                "prevAnswer": "A criminal, traffic or juvenile case",
+                "message": "This request (form INT-300) is only for civil cases. In a criminal, traffic or juvenile case, other laws give the right to an interpreter, and the court arranges it another way (Evidence Code section 756(f)). Tell your lawyer, or the clerk's office or the courtroom, that you or your witness need an interpreter, as early as you can. Your court's self-help center can help."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "This request is for civil cases. A civil case is any case that isn't criminal, like a family case, a restraining order, an eviction or a lawsuit."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "A civil case, like family, small claims, an eviction, probate, a restraining order or a lawsuit",
+            "A criminal, traffic or juvenile case"
+          ],
+          "labels": [],
+          "nameId": "int300s_case_kind",
+          "placeholder": ""
+        },
+        {
+          "questionId": 1,
+          "text": "Which county's Superior Court is your case in?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "85",
+                "prevAnswer": "A civil case, like family, small claims, an eviction, probate, a restraining order or a lawsuit"
+              }
+            ]
           },
           "jump": {
             "enabled": false,
@@ -1839,6 +1948,12 @@
                 "type": "checkbox",
                 "nodeId": "int300s_language_other",
                 "textboxText": ""
+              },
+              {
+                "trigger": "A sign language, like American Sign Language (ASL)",
+                "type": "checkbox",
+                "nodeId": "int300s_language_sign",
+                "textboxText": ""
               }
             ]
           },
@@ -1848,9 +1963,15 @@
             "pdfs": []
           },
           "alertLogic": {
-            "enabled": false,
+            "enabled": true,
             "message": "",
-            "conditions": []
+            "conditions": [
+              {
+                "prevQuestion": "13",
+                "prevAnswer": "A sign language, like American Sign Language (ASL)",
+                "message": "This request is for spoken languages. A sign language interpreter is a help for a disability, and you ask for it with a Request for Accommodations (form MC-410), at least five days before the hearing (Civil Code section 54.8; Evidence Code section 754). FormStar's \"Disability Accommodation Request\" fills it in. If a witness needs a spoken language interpreter, answer No to the question before this one and go on."
+              }
+            ]
           },
           "checklistLogic": {
             "enabled": false,
@@ -1909,7 +2030,8 @@
             "Tagalog",
             "Arabic (العربية)",
             "Punjabi (ਪੰਜਾਬੀ)",
-            "Another language"
+            "Another language",
+            "A sign language, like American Sign Language (ASL)"
           ],
           "labels": [],
           "nameId": "int300s_language",
@@ -2486,8 +2608,8 @@
             "text": ""
           },
           "subtitle": {
-            "enabled": false,
-            "text": ""
+            "enabled": true,
+            "text": "For a sign language interpreter, ask with FormStar's \"Disability Accommodation Request\" (form MC-410) instead."
           },
           "infoBox": {
             "enabled": false,
@@ -3213,8 +3335,8 @@
             "text": ""
           },
           "subtitle": {
-            "enabled": false,
-            "text": ""
+            "enabled": true,
+            "text": "For a sign language interpreter, ask with FormStar's \"Disability Accommodation Request\" (form MC-410) instead."
           },
           "infoBox": {
             "enabled": false,
@@ -3940,8 +4062,8 @@
             "text": ""
           },
           "subtitle": {
-            "enabled": false,
-            "text": ""
+            "enabled": true,
+            "text": "For a sign language interpreter, ask with FormStar's \"Disability Accommodation Request\" (form MC-410) instead."
           },
           "infoBox": {
             "enabled": false,
@@ -4667,8 +4789,8 @@
             "text": ""
           },
           "subtitle": {
-            "enabled": false,
-            "text": ""
+            "enabled": true,
+            "text": "For a sign language interpreter, ask with FormStar's \"Disability Accommodation Request\" (form MC-410) instead."
           },
           "infoBox": {
             "enabled": false,
@@ -5153,7 +5275,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 8,
-  "questionCounter": 85,
+  "questionCounter": 86,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Request for Interpreter (Civil)",
@@ -5869,19 +5991,13 @@
     },
     {
       "nameId": "int300s_w2_language_same_box",
-      "_why": "Item 4b \"The language marked above\": the witness needs the listed language the filer ticked in item 3.",
+      "_why": "Item 4b, \"The language marked above\": never on a witness's copy, which marks nothing above (item 3 is the filer's, on copy 1). The witness's language goes on the Other line (December 16, 2026).",
       "tickWhen": {
-        "any": [
-          "int300s_w2_same_spanish",
-          "int300s_w2_same_vietnamese",
-          "int300s_w2_same_korean",
-          "int300s_w2_same_mandarin",
-          "int300s_w2_same_cantonese",
-          "int300s_w2_same_farsi",
-          "int300s_w2_same_russian",
-          "int300s_w2_same_tagalog",
-          "int300s_w2_same_arabic",
-          "int300s_w2_same_punjabi"
+        "all": [
+          "int300s_witness_2_needed_yes"
+        ],
+        "none": [
+          "int300s_witness_2_needed_yes"
         ]
       }
     },
@@ -5965,6 +6081,170 @@
         "fields": [
           "int300s_w2_lang_listed",
           "int300s_w2_lang_typed"
+        ]
+      }
+    },
+    {
+      "nameId": "int300s_c2_item3_needs",
+      "_why": "Never: item 3 is the filer's own request, made on copy 1 (INT-300 item 4: a separate form for each witness; tests/int300-witness-copy.test.js).",
+      "tickWhen": {
+        "all": [
+          "int300s_witness_2_needed_yes"
+        ],
+        "none": [
+          "int300s_witness_2_needed_yes"
+        ]
+      }
+    },
+    {
+      "nameId": "int300s_c2_item3_spanish",
+      "_why": "Never: item 3 is the filer's own request, made on copy 1 (INT-300 item 4: a separate form for each witness; tests/int300-witness-copy.test.js).",
+      "tickWhen": {
+        "all": [
+          "int300s_witness_2_needed_yes"
+        ],
+        "none": [
+          "int300s_witness_2_needed_yes"
+        ]
+      }
+    },
+    {
+      "nameId": "int300s_c2_item3_vietnamese",
+      "_why": "Never: item 3 is the filer's own request, made on copy 1 (INT-300 item 4: a separate form for each witness; tests/int300-witness-copy.test.js).",
+      "tickWhen": {
+        "all": [
+          "int300s_witness_2_needed_yes"
+        ],
+        "none": [
+          "int300s_witness_2_needed_yes"
+        ]
+      }
+    },
+    {
+      "nameId": "int300s_c2_item3_korean",
+      "_why": "Never: item 3 is the filer's own request, made on copy 1 (INT-300 item 4: a separate form for each witness; tests/int300-witness-copy.test.js).",
+      "tickWhen": {
+        "all": [
+          "int300s_witness_2_needed_yes"
+        ],
+        "none": [
+          "int300s_witness_2_needed_yes"
+        ]
+      }
+    },
+    {
+      "nameId": "int300s_c2_item3_mandarin",
+      "_why": "Never: item 3 is the filer's own request, made on copy 1 (INT-300 item 4: a separate form for each witness; tests/int300-witness-copy.test.js).",
+      "tickWhen": {
+        "all": [
+          "int300s_witness_2_needed_yes"
+        ],
+        "none": [
+          "int300s_witness_2_needed_yes"
+        ]
+      }
+    },
+    {
+      "nameId": "int300s_c2_item3_cantonese",
+      "_why": "Never: item 3 is the filer's own request, made on copy 1 (INT-300 item 4: a separate form for each witness; tests/int300-witness-copy.test.js).",
+      "tickWhen": {
+        "all": [
+          "int300s_witness_2_needed_yes"
+        ],
+        "none": [
+          "int300s_witness_2_needed_yes"
+        ]
+      }
+    },
+    {
+      "nameId": "int300s_c2_item3_farsi",
+      "_why": "Never: item 3 is the filer's own request, made on copy 1 (INT-300 item 4: a separate form for each witness; tests/int300-witness-copy.test.js).",
+      "tickWhen": {
+        "all": [
+          "int300s_witness_2_needed_yes"
+        ],
+        "none": [
+          "int300s_witness_2_needed_yes"
+        ]
+      }
+    },
+    {
+      "nameId": "int300s_c2_item3_russian",
+      "_why": "Never: item 3 is the filer's own request, made on copy 1 (INT-300 item 4: a separate form for each witness; tests/int300-witness-copy.test.js).",
+      "tickWhen": {
+        "all": [
+          "int300s_witness_2_needed_yes"
+        ],
+        "none": [
+          "int300s_witness_2_needed_yes"
+        ]
+      }
+    },
+    {
+      "nameId": "int300s_c2_item3_tagalog",
+      "_why": "Never: item 3 is the filer's own request, made on copy 1 (INT-300 item 4: a separate form for each witness; tests/int300-witness-copy.test.js).",
+      "tickWhen": {
+        "all": [
+          "int300s_witness_2_needed_yes"
+        ],
+        "none": [
+          "int300s_witness_2_needed_yes"
+        ]
+      }
+    },
+    {
+      "nameId": "int300s_c2_item3_arabic",
+      "_why": "Never: item 3 is the filer's own request, made on copy 1 (INT-300 item 4: a separate form for each witness; tests/int300-witness-copy.test.js).",
+      "tickWhen": {
+        "all": [
+          "int300s_witness_2_needed_yes"
+        ],
+        "none": [
+          "int300s_witness_2_needed_yes"
+        ]
+      }
+    },
+    {
+      "nameId": "int300s_c2_item3_punjabi",
+      "_why": "Never: item 3 is the filer's own request, made on copy 1 (INT-300 item 4: a separate form for each witness; tests/int300-witness-copy.test.js).",
+      "tickWhen": {
+        "all": [
+          "int300s_witness_2_needed_yes"
+        ],
+        "none": [
+          "int300s_witness_2_needed_yes"
+        ]
+      }
+    },
+    {
+      "nameId": "int300s_c2_item3_other",
+      "_why": "Never: item 3 is the filer's own request, made on copy 1 (INT-300 item 4: a separate form for each witness; tests/int300-witness-copy.test.js).",
+      "tickWhen": {
+        "all": [
+          "int300s_witness_2_needed_yes"
+        ],
+        "none": [
+          "int300s_witness_2_needed_yes"
+        ]
+      }
+    },
+    {
+      "nameId": "int300s_c2_item3_other_name",
+      "_why": "Never: item 3 is the filer's own request, made on copy 1 (INT-300 item 4: a separate form for each witness; tests/int300-witness-copy.test.js). A join on that copy's never-ticked item 3 box, so it stays blank.",
+      "joinWhenTicked": {
+        "when": "int300s_c2_item3_needs",
+        "fields": [
+          "int300s_language_other_name"
+        ]
+      }
+    },
+    {
+      "nameId": "int300s_c2_item3_town",
+      "_why": "Never: item 3 is the filer's own request, made on copy 1 (INT-300 item 4: a separate form for each witness; tests/int300-witness-copy.test.js). A join on that copy's never-ticked item 3 box, so it stays blank.",
+      "joinWhenTicked": {
+        "when": "int300s_c2_item3_needs",
+        "fields": [
+          "int300s_indigenous_town_of_origin"
         ]
       }
     },
@@ -6177,19 +6457,13 @@
     },
     {
       "nameId": "int300s_w3_language_same_box",
-      "_why": "Item 4b \"The language marked above\": the witness needs the listed language the filer ticked in item 3.",
+      "_why": "Item 4b, \"The language marked above\": never on a witness's copy, which marks nothing above (item 3 is the filer's, on copy 1). The witness's language goes on the Other line (December 16, 2026).",
       "tickWhen": {
-        "any": [
-          "int300s_w3_same_spanish",
-          "int300s_w3_same_vietnamese",
-          "int300s_w3_same_korean",
-          "int300s_w3_same_mandarin",
-          "int300s_w3_same_cantonese",
-          "int300s_w3_same_farsi",
-          "int300s_w3_same_russian",
-          "int300s_w3_same_tagalog",
-          "int300s_w3_same_arabic",
-          "int300s_w3_same_punjabi"
+        "all": [
+          "int300s_witness_3_needed_yes"
+        ],
+        "none": [
+          "int300s_witness_3_needed_yes"
         ]
       }
     },
@@ -6273,6 +6547,170 @@
         "fields": [
           "int300s_w3_lang_listed",
           "int300s_w3_lang_typed"
+        ]
+      }
+    },
+    {
+      "nameId": "int300s_c3_item3_needs",
+      "_why": "Never: item 3 is the filer's own request, made on copy 1 (INT-300 item 4: a separate form for each witness; tests/int300-witness-copy.test.js).",
+      "tickWhen": {
+        "all": [
+          "int300s_witness_3_needed_yes"
+        ],
+        "none": [
+          "int300s_witness_3_needed_yes"
+        ]
+      }
+    },
+    {
+      "nameId": "int300s_c3_item3_spanish",
+      "_why": "Never: item 3 is the filer's own request, made on copy 1 (INT-300 item 4: a separate form for each witness; tests/int300-witness-copy.test.js).",
+      "tickWhen": {
+        "all": [
+          "int300s_witness_3_needed_yes"
+        ],
+        "none": [
+          "int300s_witness_3_needed_yes"
+        ]
+      }
+    },
+    {
+      "nameId": "int300s_c3_item3_vietnamese",
+      "_why": "Never: item 3 is the filer's own request, made on copy 1 (INT-300 item 4: a separate form for each witness; tests/int300-witness-copy.test.js).",
+      "tickWhen": {
+        "all": [
+          "int300s_witness_3_needed_yes"
+        ],
+        "none": [
+          "int300s_witness_3_needed_yes"
+        ]
+      }
+    },
+    {
+      "nameId": "int300s_c3_item3_korean",
+      "_why": "Never: item 3 is the filer's own request, made on copy 1 (INT-300 item 4: a separate form for each witness; tests/int300-witness-copy.test.js).",
+      "tickWhen": {
+        "all": [
+          "int300s_witness_3_needed_yes"
+        ],
+        "none": [
+          "int300s_witness_3_needed_yes"
+        ]
+      }
+    },
+    {
+      "nameId": "int300s_c3_item3_mandarin",
+      "_why": "Never: item 3 is the filer's own request, made on copy 1 (INT-300 item 4: a separate form for each witness; tests/int300-witness-copy.test.js).",
+      "tickWhen": {
+        "all": [
+          "int300s_witness_3_needed_yes"
+        ],
+        "none": [
+          "int300s_witness_3_needed_yes"
+        ]
+      }
+    },
+    {
+      "nameId": "int300s_c3_item3_cantonese",
+      "_why": "Never: item 3 is the filer's own request, made on copy 1 (INT-300 item 4: a separate form for each witness; tests/int300-witness-copy.test.js).",
+      "tickWhen": {
+        "all": [
+          "int300s_witness_3_needed_yes"
+        ],
+        "none": [
+          "int300s_witness_3_needed_yes"
+        ]
+      }
+    },
+    {
+      "nameId": "int300s_c3_item3_farsi",
+      "_why": "Never: item 3 is the filer's own request, made on copy 1 (INT-300 item 4: a separate form for each witness; tests/int300-witness-copy.test.js).",
+      "tickWhen": {
+        "all": [
+          "int300s_witness_3_needed_yes"
+        ],
+        "none": [
+          "int300s_witness_3_needed_yes"
+        ]
+      }
+    },
+    {
+      "nameId": "int300s_c3_item3_russian",
+      "_why": "Never: item 3 is the filer's own request, made on copy 1 (INT-300 item 4: a separate form for each witness; tests/int300-witness-copy.test.js).",
+      "tickWhen": {
+        "all": [
+          "int300s_witness_3_needed_yes"
+        ],
+        "none": [
+          "int300s_witness_3_needed_yes"
+        ]
+      }
+    },
+    {
+      "nameId": "int300s_c3_item3_tagalog",
+      "_why": "Never: item 3 is the filer's own request, made on copy 1 (INT-300 item 4: a separate form for each witness; tests/int300-witness-copy.test.js).",
+      "tickWhen": {
+        "all": [
+          "int300s_witness_3_needed_yes"
+        ],
+        "none": [
+          "int300s_witness_3_needed_yes"
+        ]
+      }
+    },
+    {
+      "nameId": "int300s_c3_item3_arabic",
+      "_why": "Never: item 3 is the filer's own request, made on copy 1 (INT-300 item 4: a separate form for each witness; tests/int300-witness-copy.test.js).",
+      "tickWhen": {
+        "all": [
+          "int300s_witness_3_needed_yes"
+        ],
+        "none": [
+          "int300s_witness_3_needed_yes"
+        ]
+      }
+    },
+    {
+      "nameId": "int300s_c3_item3_punjabi",
+      "_why": "Never: item 3 is the filer's own request, made on copy 1 (INT-300 item 4: a separate form for each witness; tests/int300-witness-copy.test.js).",
+      "tickWhen": {
+        "all": [
+          "int300s_witness_3_needed_yes"
+        ],
+        "none": [
+          "int300s_witness_3_needed_yes"
+        ]
+      }
+    },
+    {
+      "nameId": "int300s_c3_item3_other",
+      "_why": "Never: item 3 is the filer's own request, made on copy 1 (INT-300 item 4: a separate form for each witness; tests/int300-witness-copy.test.js).",
+      "tickWhen": {
+        "all": [
+          "int300s_witness_3_needed_yes"
+        ],
+        "none": [
+          "int300s_witness_3_needed_yes"
+        ]
+      }
+    },
+    {
+      "nameId": "int300s_c3_item3_other_name",
+      "_why": "Never: item 3 is the filer's own request, made on copy 1 (INT-300 item 4: a separate form for each witness; tests/int300-witness-copy.test.js). A join on that copy's never-ticked item 3 box, so it stays blank.",
+      "joinWhenTicked": {
+        "when": "int300s_c3_item3_needs",
+        "fields": [
+          "int300s_language_other_name"
+        ]
+      }
+    },
+    {
+      "nameId": "int300s_c3_item3_town",
+      "_why": "Never: item 3 is the filer's own request, made on copy 1 (INT-300 item 4: a separate form for each witness; tests/int300-witness-copy.test.js). A join on that copy's never-ticked item 3 box, so it stays blank.",
+      "joinWhenTicked": {
+        "when": "int300s_c3_item3_needs",
+        "fields": [
+          "int300s_indigenous_town_of_origin"
         ]
       }
     },
@@ -6485,19 +6923,13 @@
     },
     {
       "nameId": "int300s_w4_language_same_box",
-      "_why": "Item 4b \"The language marked above\": the witness needs the listed language the filer ticked in item 3.",
+      "_why": "Item 4b, \"The language marked above\": never on a witness's copy, which marks nothing above (item 3 is the filer's, on copy 1). The witness's language goes on the Other line (December 16, 2026).",
       "tickWhen": {
-        "any": [
-          "int300s_w4_same_spanish",
-          "int300s_w4_same_vietnamese",
-          "int300s_w4_same_korean",
-          "int300s_w4_same_mandarin",
-          "int300s_w4_same_cantonese",
-          "int300s_w4_same_farsi",
-          "int300s_w4_same_russian",
-          "int300s_w4_same_tagalog",
-          "int300s_w4_same_arabic",
-          "int300s_w4_same_punjabi"
+        "all": [
+          "int300s_witness_4_needed_yes"
+        ],
+        "none": [
+          "int300s_witness_4_needed_yes"
         ]
       }
     },
@@ -6581,6 +7013,170 @@
         "fields": [
           "int300s_w4_lang_listed",
           "int300s_w4_lang_typed"
+        ]
+      }
+    },
+    {
+      "nameId": "int300s_c4_item3_needs",
+      "_why": "Never: item 3 is the filer's own request, made on copy 1 (INT-300 item 4: a separate form for each witness; tests/int300-witness-copy.test.js).",
+      "tickWhen": {
+        "all": [
+          "int300s_witness_4_needed_yes"
+        ],
+        "none": [
+          "int300s_witness_4_needed_yes"
+        ]
+      }
+    },
+    {
+      "nameId": "int300s_c4_item3_spanish",
+      "_why": "Never: item 3 is the filer's own request, made on copy 1 (INT-300 item 4: a separate form for each witness; tests/int300-witness-copy.test.js).",
+      "tickWhen": {
+        "all": [
+          "int300s_witness_4_needed_yes"
+        ],
+        "none": [
+          "int300s_witness_4_needed_yes"
+        ]
+      }
+    },
+    {
+      "nameId": "int300s_c4_item3_vietnamese",
+      "_why": "Never: item 3 is the filer's own request, made on copy 1 (INT-300 item 4: a separate form for each witness; tests/int300-witness-copy.test.js).",
+      "tickWhen": {
+        "all": [
+          "int300s_witness_4_needed_yes"
+        ],
+        "none": [
+          "int300s_witness_4_needed_yes"
+        ]
+      }
+    },
+    {
+      "nameId": "int300s_c4_item3_korean",
+      "_why": "Never: item 3 is the filer's own request, made on copy 1 (INT-300 item 4: a separate form for each witness; tests/int300-witness-copy.test.js).",
+      "tickWhen": {
+        "all": [
+          "int300s_witness_4_needed_yes"
+        ],
+        "none": [
+          "int300s_witness_4_needed_yes"
+        ]
+      }
+    },
+    {
+      "nameId": "int300s_c4_item3_mandarin",
+      "_why": "Never: item 3 is the filer's own request, made on copy 1 (INT-300 item 4: a separate form for each witness; tests/int300-witness-copy.test.js).",
+      "tickWhen": {
+        "all": [
+          "int300s_witness_4_needed_yes"
+        ],
+        "none": [
+          "int300s_witness_4_needed_yes"
+        ]
+      }
+    },
+    {
+      "nameId": "int300s_c4_item3_cantonese",
+      "_why": "Never: item 3 is the filer's own request, made on copy 1 (INT-300 item 4: a separate form for each witness; tests/int300-witness-copy.test.js).",
+      "tickWhen": {
+        "all": [
+          "int300s_witness_4_needed_yes"
+        ],
+        "none": [
+          "int300s_witness_4_needed_yes"
+        ]
+      }
+    },
+    {
+      "nameId": "int300s_c4_item3_farsi",
+      "_why": "Never: item 3 is the filer's own request, made on copy 1 (INT-300 item 4: a separate form for each witness; tests/int300-witness-copy.test.js).",
+      "tickWhen": {
+        "all": [
+          "int300s_witness_4_needed_yes"
+        ],
+        "none": [
+          "int300s_witness_4_needed_yes"
+        ]
+      }
+    },
+    {
+      "nameId": "int300s_c4_item3_russian",
+      "_why": "Never: item 3 is the filer's own request, made on copy 1 (INT-300 item 4: a separate form for each witness; tests/int300-witness-copy.test.js).",
+      "tickWhen": {
+        "all": [
+          "int300s_witness_4_needed_yes"
+        ],
+        "none": [
+          "int300s_witness_4_needed_yes"
+        ]
+      }
+    },
+    {
+      "nameId": "int300s_c4_item3_tagalog",
+      "_why": "Never: item 3 is the filer's own request, made on copy 1 (INT-300 item 4: a separate form for each witness; tests/int300-witness-copy.test.js).",
+      "tickWhen": {
+        "all": [
+          "int300s_witness_4_needed_yes"
+        ],
+        "none": [
+          "int300s_witness_4_needed_yes"
+        ]
+      }
+    },
+    {
+      "nameId": "int300s_c4_item3_arabic",
+      "_why": "Never: item 3 is the filer's own request, made on copy 1 (INT-300 item 4: a separate form for each witness; tests/int300-witness-copy.test.js).",
+      "tickWhen": {
+        "all": [
+          "int300s_witness_4_needed_yes"
+        ],
+        "none": [
+          "int300s_witness_4_needed_yes"
+        ]
+      }
+    },
+    {
+      "nameId": "int300s_c4_item3_punjabi",
+      "_why": "Never: item 3 is the filer's own request, made on copy 1 (INT-300 item 4: a separate form for each witness; tests/int300-witness-copy.test.js).",
+      "tickWhen": {
+        "all": [
+          "int300s_witness_4_needed_yes"
+        ],
+        "none": [
+          "int300s_witness_4_needed_yes"
+        ]
+      }
+    },
+    {
+      "nameId": "int300s_c4_item3_other",
+      "_why": "Never: item 3 is the filer's own request, made on copy 1 (INT-300 item 4: a separate form for each witness; tests/int300-witness-copy.test.js).",
+      "tickWhen": {
+        "all": [
+          "int300s_witness_4_needed_yes"
+        ],
+        "none": [
+          "int300s_witness_4_needed_yes"
+        ]
+      }
+    },
+    {
+      "nameId": "int300s_c4_item3_other_name",
+      "_why": "Never: item 3 is the filer's own request, made on copy 1 (INT-300 item 4: a separate form for each witness; tests/int300-witness-copy.test.js). A join on that copy's never-ticked item 3 box, so it stays blank.",
+      "joinWhenTicked": {
+        "when": "int300s_c4_item3_needs",
+        "fields": [
+          "int300s_language_other_name"
+        ]
+      }
+    },
+    {
+      "nameId": "int300s_c4_item3_town",
+      "_why": "Never: item 3 is the filer's own request, made on copy 1 (INT-300 item 4: a separate form for each witness; tests/int300-witness-copy.test.js). A join on that copy's never-ticked item 3 box, so it stays blank.",
+      "joinWhenTicked": {
+        "when": "int300s_c4_item3_needs",
+        "fields": [
+          "int300s_indigenous_town_of_origin"
         ]
       }
     }
@@ -6935,6 +7531,8 @@
       "question": {
         "maximum": {
           "values": {
+            "int300s_case_kind": "A civil case, like family, small claims, an eviction, probate, a restraining order or a lawsuit",
+            "int300s_case_kind_dropdown": "A civil case, like family, small claims, an eviction, probate, a restraining order or a lawsuit",
             "int300s_court_county": "Yuba",
             "int300s_court_county_yuba": true,
             "int300s_court_county_dropdown": "Yuba",
@@ -7061,6 +7659,7 @@
             "int300s_witness_4_needed_yes": true,
             "int300s_w4_lang_other": true,
             "int300s_w4_date_known_yes": true,
+            "int300s_case_kind_civil": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -7071,6 +7670,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-85",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -7107,10 +7707,12 @@
             "question-container-84"
           ],
           "markers": true,
-          "logic": "14034:6q99zu"
+          "logic": "14457:3403wh"
         },
         "minimum": {
           "values": {
+            "int300s_case_kind": "A civil case, like family, small claims, an eviction, probate, a restraining order or a lawsuit",
+            "int300s_case_kind_dropdown": "A civil case, like family, small claims, an eviction, probate, a restraining order or a lawsuit",
             "int300s_court_county": "Del Norte",
             "int300s_court_county_del_norte": true,
             "int300s_court_county_dropdown": "Del Norte",
@@ -7171,6 +7773,7 @@
             "int300s_w1_lang_other": true,
             "int300s_w1_date_known_no": true,
             "int300s_witness_2_needed_no": true,
+            "int300s_case_kind_civil": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -7181,6 +7784,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-85",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -7201,13 +7805,15 @@
             "question-container-81"
           ],
           "markers": true,
-          "logic": "14034:6q99zu"
+          "logic": "14457:3403wh"
         },
-        "bakedAt": "2026-12-10T21:36:25.566Z"
+        "bakedAt": "2026-12-22T23:36:19.188Z"
       },
       "section": {
         "maximum": {
           "values": {
+            "int300s_case_kind": "A civil case, like family, small claims, an eviction, probate, a restraining order or a lawsuit",
+            "int300s_case_kind_dropdown": "A civil case, like family, small claims, an eviction, probate, a restraining order or a lawsuit",
             "int300s_court_county": "Yuba",
             "int300s_court_county_yuba": true,
             "int300s_court_county_dropdown": "Yuba",
@@ -7334,6 +7940,7 @@
             "int300s_witness_4_needed_yes": true,
             "int300s_w4_lang_other": true,
             "int300s_w4_date_known_yes": true,
+            "int300s_case_kind_civil": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -7344,6 +7951,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-85",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -7380,10 +7988,12 @@
             "question-container-84"
           ],
           "markers": true,
-          "logic": "14032:cnxb7o"
+          "logic": "14457:3403wh"
         },
         "minimum": {
           "values": {
+            "int300s_case_kind": "A civil case, like family, small claims, an eviction, probate, a restraining order or a lawsuit",
+            "int300s_case_kind_dropdown": "A civil case, like family, small claims, an eviction, probate, a restraining order or a lawsuit",
             "int300s_court_county": "Del Norte",
             "int300s_court_county_del_norte": true,
             "int300s_court_county_dropdown": "Del Norte",
@@ -7444,6 +8054,7 @@
             "int300s_w1_lang_other": true,
             "int300s_w1_date_known_no": true,
             "int300s_witness_2_needed_no": true,
+            "int300s_case_kind_civil": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -7454,6 +8065,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-85",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -7474,11 +8086,11 @@
             "question-container-81"
           ],
           "markers": true,
-          "logic": "14032:cnxb7o"
+          "logic": "14457:3403wh"
         },
-        "bakedAt": "2026-12-10T21:36:41.384Z"
+        "bakedAt": "2026-12-22T23:36:19.188Z"
       }
     },
-    "bakedAt": "2026-12-10T21:36:41.384Z"
+    "bakedAt": "2026-12-22T23:36:19.189Z"
   }
 }

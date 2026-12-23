@@ -392,11 +392,54 @@
         "text": "Sign and date the claim."
       },
       {
-        "text": "Sign and date the financial statement (EJ-165). You need it when your claim is that you need the money for basic needs. If you're married or in a registered domestic partnership and you live together, your spouse or partner must sign it too.",
+        "text": "You make this claim as the spouse or registered domestic partner of the judgment debtor, {{ej160_debtor_name}}, for property you own together (Code of Civil Procedure section 703.020). You sign it, not them.",
+        "if": {
+          "answer": {
+            "ej160_claimant_role": "I'm their spouse or registered domestic partner, and the property is community property"
+          }
+        }
+      },
+      {
+        "text": "You make this claim for the judgment debtor, {{ej160_debtor_name}}. Keep a copy of the paper that lets you act for them, like a court order or a power of attorney, and bring it if there is a hearing.",
+        "if": {
+          "answer": {
+            "ej160_claimant_role": "I'm acting for them, for example as their guardian, conservator or agent"
+          }
+        }
+      },
+      {
+        "text": "Sign and date the financial statement (EJ-165). It shows your household's income and bills.",
         "if": {
           "anyForms": [
             "EJ-165"
-          ]
+          ],
+          "answer": {
+            "ej165_married": "No"
+          }
+        }
+      },
+      {
+        "text": "Sign and date the financial statement (EJ-165). It shows your household's income and bills. You live with your spouse or partner, so your spouse or partner must sign it too: {{ej165_spouse_name}} signs and prints their name on the spouse's lines at the end.",
+        "if": {
+          "anyForms": [
+            "EJ-165"
+          ],
+          "answer": {
+            "ej165_married": "Yes",
+            "ej165_separate": "No"
+          }
+        }
+      },
+      {
+        "text": "Sign and date the financial statement (EJ-165). It shows your household's income and bills. You and your spouse or partner live apart, so they don't sign it. Item 9 says so.",
+        "if": {
+          "anyForms": [
+            "EJ-165"
+          ],
+          "answer": {
+            "ej165_married": "Yes",
+            "ej165_separate": "Yes"
+          }
         }
       },
       {
@@ -411,16 +454,111 @@
         "text": "Make 2 copies of everything. Keep one for yourself."
       },
       {
-        "text": "File within 15 days after you were served with the Notice of Levy (20 days if it was mailed to you). After the deadline, the money may be given to the creditor."
+        "text": "File within 15 days after the Notice of Levy was handed to you (Code of Civil Procedure section 703.520). If the 15th day is a weekend or court holiday, you have until the next court day. After the deadline, the levying officer may give the money or property to the creditor.",
+        "if": {
+          "answer": {
+            "ej160_served_how": "Someone handed it to me"
+          },
+          "answerNot": {
+            "ej160_late_flag": "1"
+          }
+        }
       },
       {
-        "text": "Take or mail the original and one copy to the levying officer named in the upper right corner of the Notice of Levy. This is usually the sheriff. Don't file it at the court."
+        "text": "File within 20 days after the Notice of Levy was mailed to you (Code of Civil Procedure section 703.520). If the 20th day is a weekend or court holiday, you have until the next court day. After the deadline, the levying officer may give the money or property to the creditor.",
+        "if": {
+          "answer": {
+            "ej160_served_how": [
+              "It was mailed to me in California",
+              "It was mailed to me outside California"
+            ]
+          },
+          "answerNot": {
+            "ej160_late_flag": "1"
+          }
+        }
       },
       {
-        "text": "Good to know: your bank must protect a set amount on its own ($2,325 as of July 1, 2026; it changes each July). You can't use the levied money while your claim is waiting."
+        "text": "Your usual deadline has passed: 15 days after the Notice of Levy was handed to you, or 20 if it was mailed. For a personal debt you can still file this claim (Code of Civil Procedure section 703.520(c)). But the levying officer may now give the money or property to the creditor at any time. Take your claim to the levying officer today.",
+        "if": {
+          "ticked": [
+            "ej160_late_flag"
+          ],
+          "answer": {
+            "ej160_debt_kind": "A personal debt, like a credit card, a medical bill, a personal loan or rent"
+          }
+        }
       },
       {
-        "text": "Watch your mail. The creditor has 10 days to respond. If they don't, your claim is granted, and the levying officer returns your money."
+        "text": "Your usual deadline has passed: 15 days after the Notice of Levy was handed to you, or 20 if it was mailed. If the debt was a personal debt, like a credit card or a medical bill, you can still file this claim (Code of Civil Procedure section 703.520(c)). If it wasn't, a late claim is lost unless a judge lets you claim late (sections 703.030(c) and 473(b)). File today, and ask your court's self-help center or a lawyer right away.",
+        "if": {
+          "ticked": [
+            "ej160_late_flag"
+          ],
+          "answer": {
+            "ej160_debt_kind": "I'm not sure"
+          }
+        }
+      },
+      {
+        "text": "Your deadline may have passed: 15 days after the Notice of Levy was handed to you, or 20 if it was mailed. If its last day was a weekend or court holiday, it moved to the next court day. File today. If the levying officer says it is too late, you can ask the judge to let you claim late (Code of Civil Procedure sections 703.030(c) and 473(b)). Your court's self-help center can help.",
+        "if": {
+          "ticked": [
+            "ej160_late_flag"
+          ],
+          "answer": {
+            "ej160_debt_kind": "A business debt, or something else, like money for damage to someone's car"
+          }
+        }
+      },
+      {
+        "text": "Take or mail the original and one copy to the levying officer named in the upper right corner of the Notice of Levy. This is usually the sheriff. Don't file it at the court. The levying officer sends a copy to the creditor, so you don't have to."
+      },
+      {
+        "text": "Good to know: your bank must protect a set amount on its own ($2,325 as of July 1, 2026; it changes each July). You can't use the levied money while your claim is waiting.",
+        "if": {
+          "answer": {
+            "ej160_levy_kind": "Money in a bank or credit union account"
+          }
+        }
+      },
+      {
+        "text": "Good to know: while your claim is waiting, the levying officer can't sell your property or give it to the creditor (Code of Civil Procedure section 703.610).",
+        "if": {
+          "answer": {
+            "ej160_levy_kind": "Other property, like a car, tools, or things in my home"
+          }
+        }
+      },
+      {
+        "text": "Watch your mail. The creditor has 10 days to respond. If they don't, your claim is granted, and the levying officer returns your money.",
+        "if": {
+          "answer": {
+            "ej160_levy_kind": "Money in a bank or credit union account"
+          },
+          "answerNot": {
+            "ej160_send_to": "Your lawyer"
+          }
+        }
+      },
+      {
+        "text": "Watch your mail. The creditor has 10 days to respond. If they don't, your claim is granted, and the levying officer returns your property.",
+        "if": {
+          "answer": {
+            "ej160_levy_kind": "Other property, like a car, tools, or things in my home"
+          },
+          "answerNot": {
+            "ej160_send_to": "Your lawyer"
+          }
+        }
+      },
+      {
+        "text": "Papers about your claim go to your lawyer, {{ej160_lawyer_name}}. The creditor has 10 days to respond. If they don't, your claim is granted, and the levying officer returns what was levied.",
+        "if": {
+          "answer": {
+            "ej160_send_to": "Your lawyer"
+          }
+        }
       },
       {
         "text": "If the creditor disagrees, you'll get a Notice of Opposition and a Notice of Hearing with the date, time, and place. To answer in writing, use a declaration (MC-030) with proof attached and account numbers blacked out. Have an adult who isn't in the case serve the creditor. Then file the original, 2 copies, and the proof of service at least 5 court days before the hearing."
@@ -429,7 +567,59 @@
         "text": "Ask the clerk if your court posts tentative rulings. In some courts, the hearing is canceled unless you call to say you still want it."
       },
       {
-        "text": "Go to the hearing. Bring pay stubs, bank statements, and bills. If you win, the court orders the levying officer to return the protected money."
+        "text": "Go to the hearing. Bring pay stubs, bank statements, and bills that show what your household needs. If you win, the court orders the levying officer to return the protected money.",
+        "if": {
+          "anyForms": [
+            "EJ-165"
+          ],
+          "answer": {
+            "ej160_levy_kind": "Money in a bank or credit union account"
+          }
+        }
+      },
+      {
+        "text": "Go to the hearing. Bring your benefit award letter, like the one from Social Security, and bank statements that show the deposits. If you win, the court orders the levying officer to return the protected money.",
+        "if": {
+          "ticked": [
+            "ej160_law_accounts_social_security_direct_deposits",
+            "ej160_law_accounts_supplemental_security_income_direct_deposits",
+            "ej160_law_accounts_public_benefits_direct_deposits",
+            "ej160_law_benefits_social_security_benefits",
+            "ej160_law_benefits_supplemental_security_income_ssi",
+            "ej160_law_benefits_public_assistance_and_welfare_payments"
+          ],
+          "answer": {
+            "ej160_levy_kind": "Money in a bank or credit union account"
+          },
+          "answerNot": {
+            "ej160_support_claim": "Yes"
+          }
+        }
+      },
+      {
+        "text": "Go to the hearing. Bring bank statements and papers that show where the money came from. If you win, the court orders the levying officer to return the protected money.",
+        "if": {
+          "answer": {
+            "ej160_levy_kind": "Money in a bank or credit union account"
+          },
+          "answerNot": {
+            "ej160_support_claim": "Yes",
+            "ej160_law_accounts_social_security_direct_deposits": "Yes",
+            "ej160_law_accounts_supplemental_security_income_direct_deposits": "Yes",
+            "ej160_law_accounts_public_benefits_direct_deposits": "Yes",
+            "ej160_law_benefits_social_security_benefits": "Yes",
+            "ej160_law_benefits_supplemental_security_income_ssi": "Yes",
+            "ej160_law_benefits_public_assistance_and_welfare_payments": "Yes"
+          }
+        }
+      },
+      {
+        "text": "Go to the hearing. Bring proof of what the property is worth and how you use it, like a title, receipts or photos. If you win, the court orders the levying officer to return your property.",
+        "if": {
+          "answer": {
+            "ej160_levy_kind": "Other property, like a car, tools, or things in my home"
+          }
+        }
       }
     ]
   }

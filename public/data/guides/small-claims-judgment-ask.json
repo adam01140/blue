@@ -240,39 +240,131 @@
   "checklists": {
     "notice-of-appeal-small-claims": [
       {
-        "text": "Check your deadline: 30 days after the judgment notice (SC-130 or SC-200) was handed or mailed to you. If the court denied your request to cancel, it's 10 days after the denial was mailed."
+        "text": "File it soon. The deadline is 30 days after the judgment notice (SC-130 or SC-200) was mailed or handed to you. If the 30th day is a weekend or court holiday, it moves to the next court day. A late appeal has no effect.",
+        "if": {
+          "answerNot": {
+            "appeal_basis": [
+              "I missed the trial, I asked*"
+            ]
+          }
+        }
+      },
+      {
+        "text": "File it soon. The deadline is 10 days after the notice of the judge's no to your request to cancel was mailed or handed to you. If the 10th day is a weekend or court holiday, it moves to the next court day.",
+        "if": {
+          "answer": {
+            "appeal_basis": [
+              "I missed the trial, I asked*"
+            ]
+          }
+        }
       },
       {
         "text": "Read the form. Check the case number and everyone's names and addresses."
       },
       {
-        "text": "Sign and date the Notice of Appeal (SC-140)."
+        "text": "Sign the Notice of Appeal (SC-140) on the line for the appellant.",
+        "if": {
+          "answerNot": {
+            "appeal_who": [
+              "An insurance company*"
+            ]
+          }
+        }
       },
       {
-        "text": "Keep the extra-space page (MC-025) right behind the notice.",
+        "text": "{{appeal_business_signer}} signs it for the business. Only an owner, partner, officer, director or regular employee may act for a business in small claims (Code of Civil Procedure section 116.540).",
         "if": {
-          "anyForms": [
-            "MC-025"
-          ]
+          "answer": {
+            "appeal_business": "Yes, for a business or organization"
+          },
+          "answerNot": {
+            "appeal_who": [
+              "An insurance company*"
+            ]
+          }
+        }
+      },
+      {
+        "text": "{{appeal_business_signer}} signs twice: on the line for the appellant, and under the insurance company's statement that the judgment against {{appeal_insured_defendant}} is more than $2,500 and its policy covers the matter.",
+        "if": {
+          "answer": {
+            "appeal_who": [
+              "An insurance company*"
+            ]
+          }
         }
       },
       {
         "text": "Make 2 copies."
       },
       {
-        "text": "Give the original and the 2 copies to the small claims clerk."
+        "text": "Give the original and the 2 copies to the small claims clerk of the {{court_name}} County court."
       },
       {
-        "text": "Pay the $75 fee, or ask for a fee waiver."
+        "text": "Pay the $75 fee, or ask for a fee waiver (FW-001) when you file."
       },
       {
-        "text": "The clerk gives you a court date and mails a copy to the other side. Watch your mail for any notice from the superior court."
+        "text": "Filing by mail? Send the original, the 2 copies and the fee or your fee waiver request, with a stamped envelope addressed to you for your copies."
       },
       {
-        "text": "Get ready as if it were the first trial. Gather all your proof and witnesses, with copies for the judge and the other side."
+        "text": "The clerk mails a copy to the other side. The superior court sends you the date to come to court. Watch your mail."
       },
       {
-        "text": "Go to the new trial. A different judge hears the case. Both sides may have a lawyer this time."
+        "text": "Once you file on time, the judgment can't be collected until the appeal is decided."
+      },
+      {
+        "text": "The new trial covers every claim in the case, your own claim too.",
+        "if": {
+          "answer": {
+            "appeal_who": [
+              "I am a plaintiff*"
+            ]
+          }
+        }
+      },
+      {
+        "text": "Get ready as if it were the first trial. Gather all your proof and witnesses, with copies for the judge and the other side.",
+        "if": {
+          "answerNot": {
+            "appeal_basis": [
+              "I missed the trial, I asked*"
+            ]
+          }
+        }
+      },
+      {
+        "text": "Go to the new trial. A different judge hears the case. Both sides may have a lawyer this time.",
+        "if": {
+          "answerNot": {
+            "appeal_basis": [
+              "I missed the trial, I asked*"
+            ]
+          }
+        }
+      },
+      {
+        "text": "At the hearing, a different judge first decides whether your request to cancel should have been granted. If so, the judge may hear the whole case right then, so bring all your proof and witnesses, with copies for the judge and the other side. Both sides may have a lawyer.",
+        "if": {
+          "answer": {
+            "appeal_basis": [
+              "I missed the trial, I asked*"
+            ]
+          }
+        }
+      },
+      {
+        "text": "If no lawyer goes to the new trial for the business, whoever goes for it signs an Authorization to Appear (form SC-109) there. It says why they may act for the business (Code of Civil Procedure sections 116.540(j) and 116.770(c)).",
+        "if": {
+          "answer": {
+            "appeal_business": "Yes, for a business or organization"
+          },
+          "answerNot": {
+            "appeal_who": [
+              "An insurance company*"
+            ]
+          }
+        }
       },
       {
         "text": "If you lose the appeal, the judge can order you to pay some of the other side's costs. That can be up to $150 for lawyer fees and $150 for lost pay and travel. It can be up to $1,000 each if the appeal was filed to harass or delay."
@@ -283,13 +375,48 @@
     ],
     "motion-to-vacate-judgment-small-claims": [
       {
-        "text": "Check your deadline: 30 days after the judgment notice (SC-130 or SC-200) was handed or mailed to you. If you were never properly served the claim, it's 180 days from when you found out, or should have found out, about the judgment."
+        "text": "File it soon. The deadline is 30 days after the judgment notice (SC-130 or SC-200) was mailed or handed to you. If the 30th day is a weekend or court holiday, it moves to the next court day.",
+        "if": {
+          "answerNot": {
+            "vacate_trial": [
+              "No, and the claim*"
+            ]
+          }
+        }
+      },
+      {
+        "text": "File it soon. Because the claim was never properly served on you, your deadline is 180 days after you found out, or should have found out, about the judgment.",
+        "if": {
+          "answer": {
+            "vacate_trial": [
+              "No, and the claim*"
+            ]
+          }
+        }
       },
       {
         "text": "Read the form. Make sure your reason for missing the trial is clear and true."
       },
       {
+        "text": "Make sure your reasons say the claim was never properly served on you, and how and when you found out about the judgment. The judge needs both to give you the 180 days.",
+        "if": {
+          "answer": {
+            "vacate_trial": [
+              "No, and the claim*"
+            ]
+          }
+        }
+      },
+      {
         "text": "Sign and date the declaration. By signing, you swear it is true."
+      },
+      {
+        "text": "{{vacate_business_signer}} signs it for the business. Only an owner, partner, officer, director or regular employee may act for a business in small claims (Code of Civil Procedure section 116.540).",
+        "if": {
+          "answer": {
+            "vacate_business": "Yes, for a business or organization"
+          }
+        }
       },
       {
         "text": "Keep the extra-space page (MC-025) right behind the form.",
@@ -303,22 +430,80 @@
         "text": "Make 2 copies."
       },
       {
-        "text": "Give the original and the 2 copies to the small claims clerk."
+        "text": "Give the original and the 2 copies to the small claims clerk of the {{court_name}} County court."
       },
       {
-        "text": "Pay the $20 fee, or ask for a fee waiver."
+        "text": "Pay the $20 fee, or ask for a fee waiver (FW-001) when you file."
+      },
+      {
+        "text": "Filing by mail? Send the original, the 2 copies and the fee or your fee waiver request, with a stamped envelope addressed to you for your copies."
       },
       {
         "text": "The clerk gives you a hearing date and mails a copy to the other side."
       },
       {
-        "text": "Bring all your witnesses, receipts, and papers. If the judge cancels the judgment, the new trial may happen right then."
+        "text": "Once you file on time, nothing can be collected on the judgment until the judge decides your request.",
+        "if": {
+          "answerNot": {
+            "vacate_trial": [
+              "No, and the claim*"
+            ]
+          }
+        }
+      },
+      {
+        "text": "The other side may already be collecting the judgment. A judge can put that on hold until your request is decided. When you file, ask the clerk how to ask for it.",
+        "if": {
+          "answer": {
+            "vacate_trial": [
+              "No, and the claim*"
+            ]
+          }
+        }
+      },
+      {
+        "text": "Bring your proof of why you missed the trial, and all your witnesses, receipts and papers. If the judge cancels the judgment, the new trial may happen right then."
       },
       {
         "text": "Go to the hearing and tell the judge why you missed the trial."
       },
       {
-        "text": "If the judge says no and the judgment makes you pay money on the other side's claim, you have 10 days from when the denial was mailed to appeal (SC-140). A loss on your own claim can't be appealed."
+        "text": "Whoever goes to the hearing for the business signs an Authorization to Appear (form SC-109) there. It says why they may act for the business (Code of Civil Procedure section 116.540(j)).",
+        "if": {
+          "answer": {
+            "vacate_business": "Yes, for a business or organization"
+          }
+        }
+      },
+      {
+        "text": "If you can't go to the hearing, send the court a written reason why before the hearing date, with a signed statement that supports your request. The law asks a defendant to do one or the other.",
+        "if": {
+          "answer": {
+            "vacate_role": [
+              "A defendant*"
+            ]
+          }
+        }
+      },
+      {
+        "text": "If the judge says no, you have 10 days after the notice of the denial is mailed or handed to you to appeal the denial (SC-140).",
+        "if": {
+          "answer": {
+            "vacate_role": [
+              "A defendant*"
+            ]
+          }
+        }
+      },
+      {
+        "text": "If the judge says no, the decision on your own claim is final: a plaintiff can't appeal it. If the judgment also orders you to pay money on the defendant's claim, ask your county's free small claims advisor right away whether you can appeal that part.",
+        "if": {
+          "answer": {
+            "vacate_role": [
+              "A plaintiff*"
+            ]
+          }
+        }
       }
     ]
   }

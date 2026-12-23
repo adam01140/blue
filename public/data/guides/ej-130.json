@@ -232,6 +232,22 @@
     "text": "Make sure 30 days have passed since the judgment notice was handed or mailed, and no appeal or request to cancel is pending."
    },
    {
+    "text": "Before you file, check whether the debtor has filed for bankruptcy: search the federal court records at pacer.uscourts.gov. If they have, don't collect. The automatic stay protects them (11 U.S.C. section 362), so ask the bankruptcy court or a lawyer first.",
+    "if": {
+     "answer": {
+      "writ_bankruptcy": "I don't know"
+     }
+    }
+   },
+   {
+    "text": "The debtor missed a payment under the court's payment plan. Before you take the writ to the clerk, tell the court in writing that you want the plan canceled, so the whole unpaid balance is due (form SC-222, item 3e). Ask the clerk how your court takes that notice.",
+    "if": {
+     "answer": {
+      "writ_installments": "Yes, and a payment was missed or late"
+     }
+    }
+   },
+   {
     "text": "Read the writ. Check the names, the amounts, and the dates. The forms you sign are dated today. If you sign on a later day, cross out the date and write the day you sign."
    },
    {
@@ -251,17 +267,44 @@
     }
    },
    {
-    "text": "Take the writ to the court clerk. Pay the $40 fee, or ask for a fee waiver. The clerk issues it."
+    "text": "Take the writ to the court clerk. Pay the $40 fee, or ask for a fee waiver. The clerk issues it.",
+    "if": {
+     "answerNot": {
+      "writ_fee_waiver": "Yes"
+     }
+    }
+   },
+   {
+    "text": "Take the writ to the court clerk with a copy of the order waiving your court fees, which covers the fee to issue the writ. The clerk issues it. The sheriff pays the waived fees to the court out of what is collected (item 19b).",
+    "if": {
+     "answer": {
+      "writ_fee_waiver": "Yes"
+     }
+    }
    },
    {
     "text": "Use the writ within 180 days. After that it expires, and you need a new one. Keep receipts for what you spend to collect. You may be able to add those costs later."
    },
    {
-    "text": "Sign the wage garnishment application (WG-001). Take it with the original issued writ to the sheriff in the county where the debtor works. Pay the sheriff's fee.",
+    "text": "Sign the wage garnishment application (WG-001). Take it with the original issued writ to the sheriff in the county where the debtor works. Pay the sheriff's fee, unless the court waived your fees.",
     "if": {
      "anyForms": [
       "WG-001"
-     ]
+     ],
+     "answer": {
+      "writ_lawyer": "No"
+     }
+    }
+   },
+   {
+    "text": "Your lawyer signs the wage garnishment application (WG-001). Take it with the original issued writ to the sheriff in the county where the debtor works. Pay the sheriff's fee, unless the court waived your fees.",
+    "if": {
+     "anyForms": [
+      "WG-001"
+     ],
+     "answer": {
+      "writ_lawyer": "Yes"
+     }
     }
    },
    {
@@ -281,12 +324,39 @@
     }
    },
    {
-    "text": "Sign the sheriff's request (SER-001). On its instructions (SER-001A), write the date the writ was issued (item 3a) and any account number you know (item 4a). If you add a photo of the person or a map, check its box. Give both to the sheriff with the original writ and the fee. Don't file them.",
+    "text": "Sign the sheriff's request (SER-001). On its instructions (SER-001A), write the date the writ was issued (item 3a) and any account number you know (item 4a). If you add a photo of the person or a map, check its box. Give both to the sheriff with the original writ and the fee (unless the court waived your fees). Don't file them.",
     "if": {
      "anyForms": [
       "SER-001",
       "SER-001A"
-     ]
+     ],
+     "answer": {
+      "writ_lawyer": "No"
+     }
+    }
+   },
+   {
+    "text": "Your lawyer signs the sheriff's request (SER-001). On its instructions (SER-001A), write the date the writ was issued (item 3a) and any account number you know (item 4a). If you add a photo of the person or a map, check its box. Give both to the sheriff with the original writ and the fee (unless the court waived your fees). Don't file them.",
+    "if": {
+     "anyForms": [
+      "SER-001",
+      "SER-001A"
+     ],
+     "answer": {
+      "writ_lawyer": "Yes"
+     }
+    }
+   },
+   {
+    "text": "The court waived your fees, and that covers the sheriff's fees too (California Rules of Court, rule 3.55). Give the sheriff a copy of the order waiving your fees instead of paying them.",
+    "if": {
+     "anyForms": [
+      "WG-001",
+      "SER-001"
+     ],
+     "answer": {
+      "writ_fee_waiver": "Yes"
+     }
     }
    },
    {

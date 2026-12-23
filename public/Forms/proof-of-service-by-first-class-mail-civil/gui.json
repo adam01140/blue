@@ -5,12 +5,121 @@
       "sectionName": "Before You Start",
       "questions": [
         {
+          "questionId": 68,
+          "text": "Was a summons one of the papers that were mailed?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "No",
+                "type": "checkbox",
+                "nodeId": "pos030s_summons_no",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Yes, a summons was mailed",
+                "type": "checkbox",
+                "nodeId": "pos030s_summons_yes",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "68",
+                "prevAnswer": "Yes, a summons was mailed",
+                "message": "This proof of service by mail can't show service of a summons and complaint (form POS-030 and its information sheet). A summons has its own rules for service, and its proof goes on a Proof of Service of Summons (form POS-010). FormStar doesn't fill that form, but your court's self-help center can help (selfhelp.courts.ca.gov). If no summons was mailed, choose No."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "A summons is the court paper that starts a case and tells the other side to respond. It usually comes with a complaint or petition."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "No",
+            "Yes, a summons was mailed"
+          ],
+          "labels": [],
+          "nameId": "pos030s_summons",
+          "placeholder": ""
+        },
+        {
           "questionId": 1,
           "text": "What is your full name?",
           "type": "text",
           "logic": {
-            "enabled": false,
-            "conditions": []
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "68",
+                "prevAnswer": "No"
+              }
+            ]
           },
           "jump": {
             "enabled": false,
@@ -250,8 +359,17 @@
           "text": "How old were you when you mailed the papers?",
           "type": "dropdown",
           "logic": {
-            "enabled": false,
-            "conditions": []
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "68",
+                "prevAnswer": "No"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Any Text"
+              }
+            ]
           },
           "jump": {
             "enabled": false,
@@ -1351,7 +1469,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "They go in the top box of the form. Fax and email are optional."
+            "text": "They go in the top box of the form. The phone, fax and email are optional: leave the phone blank if they have no phone."
           },
           "infoBox": {
             "enabled": false,
@@ -1437,7 +1555,8 @@
               "label": "Phone number",
               "nodeId": "pos030s_for_phone",
               "order": 6,
-              "prefill": ""
+              "prefill": "",
+              "required": "optional"
             },
             {
               "type": "phone",
@@ -7942,7 +8061,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 6,
-  "questionCounter": 68,
+  "questionCounter": 69,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Proof of Service by First-Class Mail (Civil)",
@@ -10365,6 +10484,8 @@
       "question": {
         "maximum": {
           "values": {
+            "pos030s_summons": "No",
+            "pos030s_summons_dropdown": "No",
             "pos030s_server_name": "pos030s_server_name Maria Elena Rodriguez-Vasque[end]",
             "pos030s_my_street": "pos030s_my_street",
             "pos030s_my_city": "pos030s_my_city",
@@ -10826,6 +10947,7 @@
             "pos030s_more_srv_10_yes": true,
             "pos030s_more_srv_11_yes": true,
             "pos030s_more_srv_12_yes": true,
+            "pos030s_summons_no": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -10836,6 +10958,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-68",
             "question-container-1",
             "question-container-2",
             "question-container-4",
@@ -10903,10 +11026,12 @@
             "question-container-65"
           ],
           "markers": true,
-          "logic": "10727:kqvn80"
+          "logic": "10968:1plh1w2"
         },
         "minimum": {
           "values": {
+            "pos030s_summons": "No",
+            "pos030s_summons_dropdown": "No",
             "pos030s_server_name": "pos030s_server_name",
             "pos030s_my_street": "pos030s_my_street",
             "pos030s_my_city": "pos030s_my_city",
@@ -11007,6 +11132,7 @@
             "pos030s_mail_business": true,
             "pos030s_more_doc_1_no": true,
             "pos030s_more_srv_1_no": true,
+            "pos030s_summons_no": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -11017,6 +11143,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-68",
             "question-container-1",
             "question-container-2",
             "question-container-4",
@@ -11037,13 +11164,15 @@
             "question-container-42"
           ],
           "markers": true,
-          "logic": "10727:kqvn80"
+          "logic": "10968:1plh1w2"
         },
-        "bakedAt": "2026-12-11T00:41:35.978Z"
+        "bakedAt": "2026-12-22T05:06:59.571Z"
       },
       "section": {
         "maximum": {
           "values": {
+            "pos030s_summons": "No",
+            "pos030s_summons_dropdown": "No",
             "pos030s_server_name": "pos030s_server_name Maria Elena Rodriguez-Vasque[end]",
             "pos030s_my_street": "pos030s_my_street",
             "pos030s_my_city": "pos030s_my_city",
@@ -11505,6 +11634,7 @@
             "pos030s_more_srv_10_yes": true,
             "pos030s_more_srv_11_yes": true,
             "pos030s_more_srv_12_yes": true,
+            "pos030s_summons_no": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -11515,6 +11645,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-68",
             "question-container-1",
             "question-container-2",
             "question-container-4",
@@ -11582,10 +11713,12 @@
             "question-container-65"
           ],
           "markers": true,
-          "logic": "10713:b2k8uu"
+          "logic": "10967:yx5cuf"
         },
         "minimum": {
           "values": {
+            "pos030s_summons": "No",
+            "pos030s_summons_dropdown": "No",
             "pos030s_server_name": "pos030s_server_name",
             "pos030s_my_street": "pos030s_my_street",
             "pos030s_my_city": "pos030s_my_city",
@@ -11686,6 +11819,7 @@
             "pos030s_mail_business": true,
             "pos030s_more_doc_1_no": true,
             "pos030s_more_srv_1_no": true,
+            "pos030s_summons_no": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -11696,6 +11830,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-68",
             "question-container-1",
             "question-container-2",
             "question-container-4",
@@ -11716,11 +11851,11 @@
             "question-container-42"
           ],
           "markers": true,
-          "logic": "10713:b2k8uu"
+          "logic": "10967:yx5cuf"
         },
-        "bakedAt": "2026-12-11T00:41:50.261Z"
+        "bakedAt": "2026-12-22T05:07:14.278Z"
       }
     },
-    "bakedAt": "2026-12-11T00:41:50.261Z"
+    "bakedAt": "2026-12-22T05:07:14.278Z"
   }
 }

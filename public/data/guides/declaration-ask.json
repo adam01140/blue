@@ -2,6 +2,52 @@
   "card": "declaration-ask",
   "destination": "court",
   "referral": "court",
+  "destinationWhen": {
+    "declaration": [
+      {
+        "if": {
+          "answer": {
+            "mc030s_files": [
+              "A party who has no lawyer will"
+            ]
+          }
+        },
+        "kind": "give-to-party"
+      },
+      {
+        "if": {
+          "answer": {
+            "mc030s_files": [
+              "A lawyer for a party will"
+            ]
+          }
+        },
+        "kind": "give-to-party"
+      },
+      {
+        "if": {
+          "answer": {
+            "mc030s_files": [
+              "My lawyer will"
+            ]
+          }
+        },
+        "kind": "give-to-lawyer"
+      }
+    ],
+    "attached-declaration": [
+      {
+        "if": {
+          "answer": {
+            "mc031s_role": [
+              "Something else (for example, a witness)"
+            ]
+          }
+        },
+        "kind": "give-to-party"
+      }
+    ]
+  },
   "intro": {
     "format": 4,
     "title": "Write a declaration for court",
@@ -239,27 +285,101 @@
         "text": "Sign and date it. You sign under penalty of perjury, which means you swear it's true."
       },
       {
-        "text": "Not a party, like a witness? Give the signed declaration to the party who asked for it. That party files it and has it served.",
+        "text": "Give the signed declaration to the party, {{mc030s_fil_name}}, who files and serves it. You don't file it yourself.",
         "if": {
-          "ticked": [
-            "mc030s_other_role"
-          ]
+          "answer": {
+            "mc030s_files": [
+              "A party who has no lawyer will"
+            ]
+          }
         }
       },
       {
-        "text": "Make copies: one for you and one for each other side in the case."
+        "text": "Give the signed declaration to the party's lawyer, {{mc030s_fl_name}}, who files and serves it. You don't file it yourself.",
+        "if": {
+          "answer": {
+            "mc030s_files": [
+              "A lawyer for a party will"
+            ]
+          }
+        }
       },
       {
-        "text": "File (turn in) the original with the clerk of the court where your case is. If it supports another request, file it with that request."
+        "text": "Give the signed declaration to your lawyer, {{mc030s_law_name}}, to file with the court and serve.",
+        "if": {
+          "answer": {
+            "mc030s_files": [
+              "My lawyer will"
+            ]
+          }
+        }
       },
       {
-        "text": "If the other side must get a copy, have it served. Serve means an adult 18 or older who isn't a party in the case mails or hands them a copy. A party can't serve it."
+        "text": "Keep a copy for yourself.",
+        "if": {
+          "answer": {
+            "mc030s_files": [
+              "A party who has no lawyer will",
+              "A lawyer for a party will",
+              "My lawyer will"
+            ]
+          }
+        }
       },
       {
-        "text": "The server fills out a proof of service, and you file it with the court."
+        "text": "Make copies: one for you and one for each other side in the case.",
+        "if": {
+          "answer": {
+            "mc030s_files": [
+              "I will (I do not have a lawyer)",
+              "I will, as a lawyer for a party"
+            ]
+          }
+        }
       },
       {
-        "text": "Bring a copy to your hearing."
+        "text": "File (turn in) the original with the clerk of the court where your case is. If it supports another request, file it with that request.",
+        "if": {
+          "answer": {
+            "mc030s_files": [
+              "I will (I do not have a lawyer)",
+              "I will, as a lawyer for a party"
+            ]
+          }
+        }
+      },
+      {
+        "text": "If the other side must get a copy, have it served. Serve means an adult 18 or older who isn't a party in the case mails or hands them a copy. A party can't serve it.",
+        "if": {
+          "answer": {
+            "mc030s_files": [
+              "I will (I do not have a lawyer)",
+              "I will, as a lawyer for a party"
+            ]
+          }
+        }
+      },
+      {
+        "text": "The server fills out a proof of service, and you file it with the court.",
+        "if": {
+          "answer": {
+            "mc030s_files": [
+              "I will (I do not have a lawyer)",
+              "I will, as a lawyer for a party"
+            ]
+          }
+        }
+      },
+      {
+        "text": "Bring a copy to your hearing.",
+        "if": {
+          "answer": {
+            "mc030s_files": [
+              "I will (I do not have a lawyer)",
+              "I will, as a lawyer for a party"
+            ]
+          }
+        }
       }
     ],
     "attached-declaration": [
@@ -268,6 +388,9 @@
       },
       {
         "text": "Check that the case name and number match the form it goes with."
+      },
+      {
+        "text": "Check that your statement starts with the form and item it goes with, such as SC-100, Item 3. Some forms ask for this at the top."
       },
       {
         "text": "Sign and date it. You sign under penalty of perjury, which means you swear it's true."
@@ -281,16 +404,75 @@
         }
       },
       {
-        "text": "Attach it to the court form or paper it goes with, before you file. It is always filed attached to another paper."
+        "text": "Attach it to the court form or paper it goes with, before you file. It is always filed attached to another paper.",
+        "if": {
+          "answerNot": {
+            "mc031s_role": [
+              "I am a lawyer for one of the parties",
+              "Something else (for example, a witness)"
+            ]
+          }
+        }
       },
       {
-        "text": "File that form with the attachment. Follow that form's own steps for filing."
+        "text": "Attach it to your client's court form or paper it goes with, before you file. It is always filed attached to another paper.",
+        "if": {
+          "answer": {
+            "mc031s_role": [
+              "I am a lawyer for one of the parties"
+            ]
+          }
+        }
       },
       {
-        "text": "Include the attachment in every copy you serve on the other side."
+        "text": "File that form with the attachment. Follow that form's own steps for filing.",
+        "if": {
+          "answerNot": {
+            "mc031s_role": [
+              "Something else (for example, a witness)"
+            ]
+          }
+        }
       },
       {
-        "text": "Keep a copy and bring it to your hearing."
+        "text": "Include the attachment in every copy you serve on the other side.",
+        "if": {
+          "answerNot": {
+            "mc031s_role": [
+              "Something else (for example, a witness)"
+            ]
+          }
+        }
+      },
+      {
+        "text": "Give the signed declaration to the party who asked you for it. That party attaches it to their court form or paper, files them with the clerk and has copies served. You don't file it yourself.",
+        "if": {
+          "answer": {
+            "mc031s_role": [
+              "Something else (for example, a witness)"
+            ]
+          }
+        }
+      },
+      {
+        "text": "Keep a copy and bring it to your hearing.",
+        "if": {
+          "answerNot": {
+            "mc031s_role": [
+              "Something else (for example, a witness)"
+            ]
+          }
+        }
+      },
+      {
+        "text": "Keep a copy for yourself.",
+        "if": {
+          "answer": {
+            "mc031s_role": [
+              "Something else (for example, a witness)"
+            ]
+          }
+        }
       }
     ]
   }

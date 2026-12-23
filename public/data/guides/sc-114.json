@@ -27,6 +27,10 @@
           "card": "sc100"
         },
         {
+          "text": "You want to add a person or business, or change what you ask for. File and serve a changed (amended) claim.",
+          "card": "sc100"
+        },
+        {
           "text": "The judgment was already made and has a name mistake in it. Ask the court to correct the judgment.",
           "card": "sc-108"
         }
@@ -176,13 +180,47 @@
         "text": "Make copies: one for you and one for each other party in the case."
       },
       {
-        "text": "Mail or hand a copy to each other party. You may also tell them by phone, email, or fax."
+        "text": "Mail a copy to each other party on the date in item 3a, at the address you gave.",
+        "if": {
+          "answer": {
+            "amend_copy_how": "Mailed"
+          }
+        }
       },
       {
-        "text": "If someone else mails it for you, they can fill out and sign a Proof of Service by Mail (SC-112A)."
+        "text": "Hand a copy to each other party on the date in item 3a.",
+        "if": {
+          "answer": {
+            "amend_copy_how": "Personally delivered"
+          }
+        }
+      },
+      {
+        "text": "Item 3b says you also told them by phone, email or fax on the date you gave. Make sure that is so before you sign.",
+        "if": {
+          "answer": {
+            "amend_notified": "Yes"
+          }
+        }
+      },
+      {
+        "text": "If someone else mails it for you, they can fill out and sign a Proof of Service by Mail (SC-112A).",
+        "if": {
+          "answer": {
+            "amend_copy_how": "Mailed"
+          }
+        }
       },
       {
         "text": "After the copies are sent, sign and date the original. By signing, you swear a copy was sent on the date written in item 3a."
+      },
+      {
+        "text": "{{amend_signer}} signs the request for the business. Only an owner, partner, officer, director or regular employee may act for a business in small claims (Code of Civil Procedure section 116.540).",
+        "if": {
+          "answer": {
+            "amend_business": "Yes, for a business or organization"
+          }
+        }
       },
       {
         "text": "File the original with the small claims clerk. Keep a copy."
@@ -192,6 +230,14 @@
       },
       {
         "text": "Go to your hearing and bring a copy. The judge decides there: yes, no, or a later hearing date."
+      },
+      {
+        "text": "Whoever goes to the hearing for the business signs an Authorization to Appear (form SC-109) there. It says why they may act for the business (Code of Civil Procedure section 116.540(j)).",
+        "if": {
+          "answer": {
+            "amend_business": "Yes, for a business or organization"
+          }
+        }
       }
     ]
   }

@@ -6,7 +6,10 @@
   "referral.<kind>.text: the help line in the footer of Your Filing Checklist.pdf (js/my-documents.js); .html: the same on the card's intro page and its category page (scripts/build-catalog.js). 'groups': a category whose cards all share a group but not one kind.",
   "Sources for the referrals: courts' self-help centers help with court cases (selfhelp.courts.ca.gov); the State Bar certifies Estate Planning, Trust & Probate Law specialists (calbar.ca.gov, Find a Certified Specialist); legal services for people 60 or older, through each county's Area Agency on Aging (aging.ca.gov, Legal Services); only a lawyer or a representative accredited by the Justice Department's Recognition and Accreditation Program can give immigration legal advice, and a notary public can't (uscis.gov, Avoid Scams: Legal Services; justice.gov/eoir).",
   "Small claims (persona review, December 2, 2026): the small claims forms send people to the county's free small claims advisor ('Your county’s Small Claims Advisor can help for free', SC-100, SC-120, SC-108, SC-290; SC-100-INFO: 'The law requires each county to provide assistance in small claims cases free of charge'). The small claims cards name \"small-claims\"; EJ-001 and EJ-100, which serve civil judgments too, keep \"court\".",
-  "court-sign-later (December 10, 2026): an outside review of ADOPT-203 found the finish screen saying \"print, sign and file them\" while the checklist said \"Don't sign the Adoption Agreement yet. You sign it in front of the judge.\" A court checklist with a step that says not to sign something yet, or to sign it in front of a judge or clerk, contradicts the court line; its line sends the person to the checklist for what to sign now."
+  "court-sign-later (December 10, 2026): an outside review of ADOPT-203 found the finish screen saying \"print, sign and file them\" while the checklist said \"Don't sign the Adoption Agreement yet. You sign it in front of the judge.\" A court checklist with a step that says not to sign something yet, or to sign it in front of a judge or clerk, contradicts the court line; its line sends the person to the checklist for what to sign now.",
+  "give-to-party (December 15, 2026): someone who isn't a party, such as a witness, makes a sworn statement that the party who asked for it files with their own papers (MC-031's witness). The finish screen told the witness to 'file them with the court' while her checklist said 'You don't file it yourself.' A finish line can follow the answers: a guide's \"destinationWhen\": { \"<folder>\": [ { \"if\": { ...as a checklist step's \"if\" }, \"kind\": \"<kind>\" } ] } gives the first kind whose \"if\" holds (js/my-documents.js drawFinishLine; scripts/check-guides.js checks it, and tools/tests/content-lint.test.js holds each saved scenario's finish line to that person's own checklist).",
+  "trust-no-deed (December 15, 2026): the living trust's line says what to record, but someone with no California home or land to put in the trust (has_real_property No) gets no deed and no recording step; the line each saved scenario's person gets is held to their own checklist (tools/tests/content-lint.test.js check 4), which found it.",
+  "give-to-lawyer (December 21, 2026): a party whose own lawyer files the papers (MC-030 'My lawyer will'). The finish screen said 'print, sign and file them with the court' while the checklist said to give the signed declaration to the lawyer to file. A court kind's checklist may not hand the papers to someone else to file: every court kind 'contradicts' \"you don't file it yourself\", and a step that gives them to your lawyer, or to the party, matches another kind's first evidence (destination-rules.js kindProblems; tools/tests/content-lint.test.js check 5 holds the rule itself)."
  ],
  "finish": {
   "court": {
@@ -25,7 +28,8 @@
     "\\b(do not|don.t) file it or e-file it\\b",
     "\\bnot part of your case file\\b",
     "\\b(do not|don.t) sign\\b",
-    "\\bsign[^.]*\\bin front of (the|a) (judge|court clerk|clerk)\\b"
+    "\\bsign[^.]*\\bin front of (the|a) (judge|court clerk|clerk)\\b",
+    "\\byou don.t file (it|them) yourself\\b"
    ]
   },
   "court-sign-later": {
@@ -43,7 +47,8 @@
     "\\bnothing (is|gets) filed with (a|the|any) court\\b",
     "\\b(do not|don.t) file (this form|it) (with|at|in) the court\\b",
     "\\b(do not|don.t) file it or e-file it\\b",
-    "\\bnot part of your case file\\b"
+    "\\bnot part of your case file\\b",
+    "\\byou don.t file (it|them) yourself\\b"
    ]
   },
   "court-notary": {
@@ -61,7 +66,8 @@
     "\\bnothing (is|gets) filed with (a|the|any) court\\b",
     "\\b(do not|don.t) file (this form|it) (with|at|in) the court\\b",
     "\\b(do not|don.t) file it or e-file it\\b",
-    "\\bnot part of your case file\\b"
+    "\\bnot part of your case file\\b",
+    "\\byou don.t file (it|them) yourself\\b"
    ]
   },
   "court-then-recorder": {
@@ -78,7 +84,8 @@
    "contradicts": [
     "\\bnothing (is|gets) filed with (a|the|any) court\\b",
     "\\b(do not|don.t) file (this form|it) (with|at|in) the court\\b",
-    "\\bnot part of your case file\\b"
+    "\\bnot part of your case file\\b",
+    "\\byou don.t file (it|them) yourself\\b"
    ]
   },
   "court-then-sheriff": {
@@ -94,7 +101,8 @@
    "contradicts": [
     "\\bnothing (is|gets) filed with (a|the|any) court\\b",
     "\\b(do not|don.t) file (this form|it) (with|at|in) the court\\b",
-    "\\bnot part of your case file\\b"
+    "\\bnot part of your case file\\b",
+    "\\byou don.t file (it|them) yourself\\b"
    ]
   },
   "referee-then-court": {
@@ -110,7 +118,8 @@
    "contradicts": [
     "\\bnothing (is|gets) filed with (a|the|any) court\\b",
     "\\b(do not|don.t) file (this form|it) (with|at|in) the court\\b",
-    "\\bnot part of your case file\\b"
+    "\\bnot part of your case file\\b",
+    "\\byou don.t file (it|them) yourself\\b"
    ]
   },
   "mail-then-court": {
@@ -125,7 +134,8 @@
    ],
    "contradicts": [
     "\\bnothing (is|gets) filed with (a|the|any) court\\b",
-    "\\bnot part of your case file\\b"
+    "\\bnot part of your case file\\b",
+    "\\byou don.t file (it|them) yourself\\b"
    ]
   },
   "trust": {
@@ -141,6 +151,21 @@
    ],
    "contradicts": [
     "(^|[.!?]\\s+)(file|turn in) (it|them|this form|these forms|your forms|the forms) (with|at|in) the (court|clerk|court clerk)\\b"
+   ]
+  },
+  "trust-no-deed": {
+   "line": "Print them. Your checklist says how to sign them and what to keep.",
+   "court": false,
+   "referrals": [
+    "estate"
+   ],
+   "evidence": [
+    "\\bnothing is filed with a court\\b",
+    "\\bnotary\\b"
+   ],
+   "contradicts": [
+    "(^|[.!?]\\s+)(file|turn in) (it|them|this form|these forms|your forms|the forms) (with|at|in) the (court|clerk|court clerk)\\b",
+    "\\bcounty recorder\\b"
    ]
   },
   "uscis": {
@@ -181,6 +206,36 @@
    ],
    "contradicts": [
     "(^|[.!?]\\s+)(file|turn in) (it|them|this form|these forms|your forms|the forms) (with|at|in) the (court|clerk|court clerk)\\b"
+   ]
+  },
+  "give-to-party": {
+   "line": "Print and sign it. Give it to the party who asked for it; they file it with their papers.",
+   "court": false,
+   "referrals": [
+    "court",
+    "small-claims"
+   ],
+   "evidence": [
+    "\\bgive (it|them|the signed [a-z ]+?) to the party\\b"
+   ],
+   "contradicts": [
+    "(^|[.!?]\\s+)(file|turn in)\\b[^.]*\\b(court|clerk|attachment)\\b",
+    "\\bfile (it|them|this form|these forms|your forms|the forms) (with|at|in) the (court|clerk|court clerk)\\b"
+   ]
+  },
+  "give-to-lawyer": {
+   "line": "Print and sign it, then give it to your lawyer to file with the court.",
+   "court": false,
+   "referrals": [
+    "court",
+    "small-claims"
+   ],
+   "evidence": [
+    "\\bgive (it|them|the signed [a-z ]+?) to your (lawyer|attorney)\\b"
+   ],
+   "contradicts": [
+    "(^|[.!?]\\s+)(file|turn in)\\b[^.]*\\b(court|clerk|attachment)\\b",
+    "\\bfile (it|them|this form|these forms|your forms|the forms) (with|at|in) the (court|clerk|court clerk)\\b"
    ]
   },
   "livescan": {

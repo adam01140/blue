@@ -1194,8 +1194,8 @@
           "placeholder": ""
         },
         {
-          "questionId": 6,
-          "text": "Has the judgment debtor paid the judgment in full?",
+          "questionId": 22,
+          "text": "Has the judgment debtor filed for bankruptcy?",
           "type": "dropdown",
           "logic": {
             "enabled": true,
@@ -1203,6 +1203,126 @@
               {
                 "prevQuestion": "5",
                 "prevAnswer": "Any Text"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "No",
+                "type": "checkbox",
+                "nodeId": "exam_bankruptcy_no",
+                "textboxText": ""
+              },
+              {
+                "trigger": "I don't know",
+                "type": "checkbox",
+                "nodeId": "exam_bankruptcy_unknown",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Yes",
+                "type": "checkbox",
+                "nodeId": "exam_bankruptcy_yes",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "22",
+                "prevAnswer": "Yes",
+                "message": "A person or business that files for bankruptcy is protected by the automatic stay (11 U.S.C. section 362). While it lasts, no one may take steps to collect from them, and an order for them to come to court and answer questions about their money and property is one of those steps. A discharge at the end of the case can wipe out the debt for good. Ask the bankruptcy court that has the case, or a lawyer, whether you may go on."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Bankruptcy is a case in federal court that can stop collection and wipe out debts. Answer Yes if the judgment debtor's bankruptcy case is still open, or ended with the debts wiped out (a discharge)."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "No",
+            "I don't know",
+            "Yes"
+          ],
+          "labels": [],
+          "nameId": "exam_bankruptcy",
+          "placeholder": ""
+        },
+        {
+          "questionId": 6,
+          "text": "Has the judgment debtor paid the judgment in full?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "22",
+                "prevAnswer": "No"
+              },
+              {
+                "prevQuestion": "22",
+                "prevAnswer": "I don't know"
               }
             ]
           },
@@ -1244,7 +1364,7 @@
               {
                 "prevQuestion": "6",
                 "prevAnswer": "It has been paid in full",
-                "message": "This application is only for a judgment that has not been paid (form SC-134, item 5a). You said it has been paid in full. When a judgment is paid, the judgment creditor files an Acknowledgment of Satisfaction of Judgment (form SC-290). FormStar makes it in its \"Acknowledgment of Satisfaction of Judgment (Small Claims)\" interview."
+                "message": "This application is only for a judgment that has not been paid (form SC-134, item 5a). When a small claims judgment has been paid in full, the law says to file an acknowledgment that it's paid right away (Code of Civil Procedure section 116.850). FormStar's \"Acknowledgment of Satisfaction of Judgment (Small Claims)\" interview makes it."
               }
             ]
           },
@@ -1303,8 +1423,8 @@
           "placeholder": ""
         },
         {
-          "questionId": 7,
-          "text": "Did the judgment debtor appeal the judgment?",
+          "questionId": 23,
+          "text": "Did the court approve a plan for the judgment debtor to pay the judgment in installments?",
           "type": "dropdown",
           "logic": {
             "enabled": true,
@@ -1316,6 +1436,126 @@
               {
                 "prevQuestion": "6",
                 "prevAnswer": "It has not been paid in full"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "No",
+                "type": "checkbox",
+                "nodeId": "exam_installments_no",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Yes, and a payment was missed or late",
+                "type": "checkbox",
+                "nodeId": "exam_installments_missed",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Yes, and every payment so far was made in full and on time",
+                "type": "checkbox",
+                "nodeId": "exam_installments_ontime",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "23",
+                "prevAnswer": "Yes, and every payment so far was made in full and on time",
+                "message": "The court approved a plan for the judgment debtor to pay in installments. As long as each payment is made in full and on time, you can't take other steps to collect, like this order (Code of Civil Procedure section 116.620; form SC-220). If a payment is missed or late, you can ask the court to cancel the plan, and then the whole unpaid balance can be collected (form SC-222, item 3e). Come back if that happens."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "The debtor can ask to pay over time (form SC-220). If the court approved it, its order (form SC-222) shows the payments and their due dates."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "No",
+            "Yes, and a payment was missed or late",
+            "Yes, and every payment so far was made in full and on time"
+          ],
+          "labels": [],
+          "nameId": "exam_installments",
+          "placeholder": ""
+        },
+        {
+          "questionId": 7,
+          "text": "Did the judgment debtor appeal the judgment?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "23",
+                "prevAnswer": "No"
+              },
+              {
+                "prevQuestion": "23",
+                "prevAnswer": "Yes, and a payment was missed or late"
               }
             ]
           },
@@ -1363,7 +1603,7 @@
               {
                 "prevQuestion": "7",
                 "prevAnswer": "An appeal is still waiting to be decided",
-                "message": "This application can't be used while an appeal is waiting to be decided (form SC-134, item 5b). Until then, the judgment can't be collected (form SC-133 instructions). Come back if the appeal is dismissed or the judgment debtor loses it."
+                "message": "This application can't be used while an appeal is waiting to be decided (form SC-134, item 5b). Until then, the judgment can't be collected (Code of Civil Procedure section 116.810). Come back if the appeal is dismissed or the judgment debtor loses it."
               }
             ]
           },
@@ -1605,7 +1845,7 @@
               {
                 "prevQuestion": "9",
                 "prevAnswer": "30 days ago or less",
-                "message": "This application can be used only after more than 30 days have passed (form SC-134, item 5d). Count from the day the Notice of Entry of Judgment was mailed or handed to the judgment debtor. In those 30 days, the debtor can pay, appeal, ask to cancel the judgment, or mail you the Statement of Assets. Come back once the 30 days have passed."
+                "message": "This application can be used only after more than 30 days have passed since the Notice of Entry of Judgment was mailed or handed to the judgment debtor (form SC-134, item 5d). In those 30 days, the debtor can pay, appeal, ask to cancel the judgment, or mail you the Statement of Assets, and the judgment can't be collected (Code of Civil Procedure sections 116.810 and 116.830). Come back once the 30 days have passed."
               }
             ]
           },
@@ -1664,12 +1904,120 @@
           "placeholder": ""
         },
         {
+          "questionId": 24,
+          "text": "On what date was the Notice of Entry of Judgment mailed or handed to the judgment debtor?",
+          "type": "date",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "9",
+                "prevAnswer": "30 days ago or less"
+              },
+              {
+                "prevQuestion": "9",
+                "prevAnswer": "More than 30 days ago"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "The notice is form SC-130 (or SC-200). Use the date on the clerk's certificate of mailing, or the day it was handed to the debtor at the court."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "exam_notice_date",
+          "placeholder": "",
+          "askedOnlyWhen": {
+            "filled": "exam_30_days_no",
+            "why": "Asked only of a filer who says more than 30 days have passed (item 5d): the page checks that date (CCP 116.810(a), 116.830(b); SC-130 item 12). '30 days ago or less' stops already."
+          }
+        },
+        {
           "questionId": 10,
           "text": "Have you received a completed Judgment Debtor's Statement of Assets from the judgment debtor?",
           "type": "dropdown",
           "logic": {
             "enabled": true,
             "conditions": [
+              {
+                "prevQuestion": "24",
+                "prevAnswer": "Any Text"
+              },
               {
                 "prevQuestion": "9",
                 "prevAnswer": "30 days ago or less"
@@ -1777,8 +2125,8 @@
           "placeholder": ""
         },
         {
-          "questionId": 11,
-          "text": "Where does the judgment debtor live or have a place of business?",
+          "questionId": 25,
+          "text": "Has the judgment debtor already been questioned in court about their money and property for this judgment?",
           "type": "dropdown",
           "logic": {
             "enabled": true,
@@ -1790,6 +2138,115 @@
               {
                 "prevQuestion": "10",
                 "prevAnswer": "I have not received it"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "No",
+                "type": "checkbox",
+                "nodeId": "exam_examined_before_no",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Yes",
+                "type": "checkbox",
+                "nodeId": "exam_examined_before_yes",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "25",
+                "prevAnswer": "Yes",
+                "message": "This order is for a first examination. To question the judgment debtor again, the form is the Application and Order for Appearance and Examination (form EJ-125), as SC-134's own instructions say. Within 120 days after an earlier examination, the court orders another one only if you show a good reason (Code of Civil Procedure section 708.110). FormStar makes it in its \"Ask the court to question a debtor\" interview."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "An examination: a court date where the debtor answered your questions under oath."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "No",
+            "Yes"
+          ],
+          "labels": [],
+          "nameId": "exam_examined_before",
+          "placeholder": ""
+        },
+        {
+          "questionId": 11,
+          "text": "Where does the judgment debtor live or have a place of business?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "25",
+                "prevAnswer": "No"
               }
             ]
           },
@@ -2490,7 +2947,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 4,
-  "questionCounter": 22,
+  "questionCounter": 26,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Order to Produce Statement of Assets and Appear for Examination (Small Claims)",
@@ -2706,6 +3163,116 @@
           "exam_consumer_debt_no"
         ]
       }
+    },
+    {
+      "nameId": "exam_notice_ymd",
+      "_why": "Scenario rollout #74, December 16, 2026 (as EJ-130 v11): the judgment can't be enforced, and the debtor's 30 days to send the Statement of Assets (SC-133) haven't run, until 30 days after the Notice of Entry of Judgment was mailed or handed out (CCP 116.810(a), 116.830(b); SC-134 item 5d; SC-130 item 12). The date as one number, YYYYMMDD.",
+      "formula": {
+        "expr": "digits(exam_notice_date)",
+        "when": "exam_notice_date"
+      }
+    },
+    {
+      "nameId": "exam_notice_yy",
+      "_why": "Scenario rollout #74, December 16, 2026 (as EJ-130 v11): the judgment can't be enforced, and the debtor's 30 days to send the Statement of Assets (SC-133) haven't run, until 30 days after the Notice of Entry of Judgment was mailed or handed out (CCP 116.810(a), 116.830(b); SC-134 item 5d; SC-130 item 12). Its year, counted from March (the days-from-civil count).",
+      "formula": {
+        "expr": "floor(exam_notice_ymd / 10000) - if((floor(exam_notice_ymd / 100) - 100 * floor(exam_notice_ymd / 10000)) <= 2, 1, 0)",
+        "when": "exam_notice_date",
+        "decimals": 0,
+        "plain": true
+      }
+    },
+    {
+      "nameId": "exam_notice_day",
+      "_why": "Scenario rollout #74, December 16, 2026 (as EJ-130 v11): the judgment can't be enforced, and the debtor's 30 days to send the Statement of Assets (SC-133) haven't run, until 30 days after the Notice of Entry of Judgment was mailed or handed out (CCP 116.810(a), 116.830(b); SC-134 item 5d; SC-130 item 12). The date as a count of days.",
+      "formula": {
+        "expr": "365 * exam_notice_yy + floor(exam_notice_yy / 4) - floor(exam_notice_yy / 100) + floor(exam_notice_yy / 400) + floor((153 * ((floor(exam_notice_ymd / 100) - 100 * floor(exam_notice_ymd / 10000)) + if((floor(exam_notice_ymd / 100) - 100 * floor(exam_notice_ymd / 10000)) <= 2, 9, -3)) + 2) / 5) + exam_notice_ymd - 100 * floor(exam_notice_ymd / 100)",
+        "when": "exam_notice_date",
+        "decimals": 0,
+        "plain": true
+      }
+    },
+    {
+      "nameId": "exam_hearing_ymd",
+      "_why": "Scenario rollout #74, December 16, 2026: the order must be served on the debtor in person at least 30 days before the examination (CCP 708.110(d); SC-134, 'This order must be served no less than 30 days before the date set for the examination', and its instructions item 4). The date as one number, YYYYMMDD.",
+      "formula": {
+        "expr": "digits(exam_hearing_date)",
+        "when": "exam_hearing_date"
+      }
+    },
+    {
+      "nameId": "exam_hearing_yy",
+      "_why": "Scenario rollout #74, December 16, 2026: the order must be served on the debtor in person at least 30 days before the examination (CCP 708.110(d); SC-134, 'This order must be served no less than 30 days before the date set for the examination', and its instructions item 4). Its year, counted from March (the days-from-civil count).",
+      "formula": {
+        "expr": "floor(exam_hearing_ymd / 10000) - if((floor(exam_hearing_ymd / 100) - 100 * floor(exam_hearing_ymd / 10000)) <= 2, 1, 0)",
+        "when": "exam_hearing_date",
+        "decimals": 0,
+        "plain": true
+      }
+    },
+    {
+      "nameId": "exam_hearing_day",
+      "_why": "Scenario rollout #74, December 16, 2026: the order must be served on the debtor in person at least 30 days before the examination (CCP 708.110(d); SC-134, 'This order must be served no less than 30 days before the date set for the examination', and its instructions item 4). The date as a count of days.",
+      "formula": {
+        "expr": "365 * exam_hearing_yy + floor(exam_hearing_yy / 4) - floor(exam_hearing_yy / 100) + floor(exam_hearing_yy / 400) + floor((153 * ((floor(exam_hearing_ymd / 100) - 100 * floor(exam_hearing_ymd / 10000)) + if((floor(exam_hearing_ymd / 100) - 100 * floor(exam_hearing_ymd / 10000)) <= 2, 9, -3)) + 2) / 5) + exam_hearing_ymd - 100 * floor(exam_hearing_ymd / 100)",
+        "when": "exam_hearing_date",
+        "decimals": 0,
+        "plain": true
+      }
+    },
+    {
+      "nameId": "exam_today_ymd",
+      "_why": "Scenario rollout #74, December 16, 2026 (as EJ-130 v11): the judgment can't be enforced, and the debtor's 30 days to send the Statement of Assets (SC-133) haven't run, until 30 days after the Notice of Entry of Judgment was mailed or handed out (CCP 116.810(a), 116.830(b); SC-134 item 5d; SC-130 item 12). Today as one number, YYYYMMDD (current_date is MM-DD-YYYY).",
+      "formula": {
+        "expr": "digits(current_date, 5, 4) * 10000 + digits(current_date, 1, 2) * 100 + digits(current_date, 3, 2)",
+        "decimals": 0,
+        "plain": true
+      }
+    },
+    {
+      "nameId": "exam_today_yy",
+      "_why": "Scenario rollout #74, December 16, 2026 (as EJ-130 v11): the judgment can't be enforced, and the debtor's 30 days to send the Statement of Assets (SC-133) haven't run, until 30 days after the Notice of Entry of Judgment was mailed or handed out (CCP 116.810(a), 116.830(b); SC-134 item 5d; SC-130 item 12). Its year, counted from March.",
+      "formula": {
+        "expr": "floor(exam_today_ymd / 10000) - if((floor(exam_today_ymd / 100) - 100 * floor(exam_today_ymd / 10000)) <= 2, 1, 0)",
+        "decimals": 0,
+        "plain": true
+      }
+    },
+    {
+      "nameId": "exam_today_day",
+      "_why": "Scenario rollout #74, December 16, 2026 (as EJ-130 v11): the judgment can't be enforced, and the debtor's 30 days to send the Statement of Assets (SC-133) haven't run, until 30 days after the Notice of Entry of Judgment was mailed or handed out (CCP 116.810(a), 116.830(b); SC-134 item 5d; SC-130 item 12). Today as a count of days.",
+      "formula": {
+        "expr": "365 * exam_today_yy + floor(exam_today_yy / 4) - floor(exam_today_yy / 100) + floor(exam_today_yy / 400) + floor((153 * ((floor(exam_today_ymd / 100) - 100 * floor(exam_today_ymd / 10000)) + if((floor(exam_today_ymd / 100) - 100 * floor(exam_today_ymd / 10000)) <= 2, 9, -3)) + 2) / 5) + exam_today_ymd - 100 * floor(exam_today_ymd / 100)",
+        "decimals": 0,
+        "plain": true
+      }
+    },
+    {
+      "nameId": "exam_notice_too_soon",
+      "_why": "Scenario rollout #74, December 16, 2026 (as EJ-130 v11): the judgment can't be enforced, and the debtor's 30 days to send the Statement of Assets (SC-133) haven't run, until 30 days after the Notice of Entry of Judgment was mailed or handed out (CCP 116.810(a), 116.830(b); SC-134 item 5d; SC-130 item 12). Held while 30 days or fewer have passed since the notice (or it is dated in the future), on the date's page.",
+      "formula": {
+        "expr": "exam_today_day - exam_notice_day <= 30",
+        "when": "exam_notice_date"
+      },
+      "holdWhere": [
+        "exam_notice_date"
+      ],
+      "holdNext": "The judgment debtor's 30 days haven't run out yet. They have 30 days after the Notice of Entry of Judgment was mailed or handed to them to appeal, to ask the court to cancel the judgment, or to send you the Statement of Assets (form SC-133), and until then the judgment can't be collected (Code of Civil Procedure sections 116.810 and 116.830; form SC-134, item 5d). Come back after that. If the date is wrong, fix it to go on."
+    },
+    {
+      "nameId": "exam_hearing_too_soon",
+      "_why": "Scenario rollout #74, December 16, 2026: the order must be served on the debtor in person at least 30 days before the examination (CCP 708.110(d); SC-134, 'This order must be served no less than 30 days before the date set for the examination', and its instructions item 4). Held while the hearing is less than 30 days away (or already past), on the hearing's page.",
+      "formula": {
+        "expr": "exam_hearing_day - exam_today_day < 30",
+        "when": "exam_hearing_date"
+      },
+      "holdWhere": [
+        "exam_hearing_date"
+      ],
+      "holdNext": "The order must be handed to the judgment debtor by a sheriff, marshal or registered process server at least 30 days before the hearing (Code of Civil Procedure section 708.110; form SC-134). This hearing is less than 30 days away, so there isn't time. Ask the small claims clerk for a later hearing date. If the date is wrong, fix it to go on.",
+      "fillDate": {
+        "days": 45
+      }
     }
   ],
   "formActivations": [
@@ -2833,22 +3400,28 @@
             "exam_defendant_8_address": "exam_defendant_8_address",
             "exam_defendant_8_phone": "(555) 555-5555",
             "exam_debtor_name": "exam_debtor_name Maria Elena Rodri[end]",
+            "exam_bankruptcy": "I don't know",
+            "exam_bankruptcy_dropdown": "I don't know",
             "exam_paid": "It has not been paid in full",
             "exam_paid_dropdown": "It has not been paid in full",
+            "exam_installments": "Yes, and a payment was missed or late",
+            "exam_installments_dropdown": "Yes, and a payment was missed or late",
             "exam_appeal": "No appeal was filed",
             "exam_appeal_dropdown": "No appeal was filed",
             "exam_vacate": "No motion was filed",
             "exam_vacate_dropdown": "No motion was filed",
             "exam_30_days": "More than 30 days ago",
             "exam_30_days_dropdown": "More than 30 days ago",
+            "exam_notice_date": "2024-06-15",
             "exam_got_sc133": "I have not received it",
             "exam_got_sc133_dropdown": "I have not received it",
+            "exam_examined_before": "No",
+            "exam_examined_before_dropdown": "No",
             "exam_nearby": "In this county, or within 150 miles of the court",
             "exam_nearby_dropdown": "In this county, or within 150 miles of the court",
             "exam_consumer_debt": "It does not say that",
             "exam_consumer_debt_dropdown": "It does not say that",
             "exam_creditor_name": "exam_creditor_name Maria Elena R[end]",
-            "exam_hearing_date": "2024-06-15",
             "exam_hearing_time": "~_time[end]",
             "exam_hearing_dept": "~aring_dept[end]",
             "exam_hearing_room": "~room[end]",
@@ -2865,6 +3438,9 @@
             "exam_defendant_box": "exam_defendant_1_name, exam_defendant_1_address",
             "case_short_title": "exam_plaintiff_1_name v. exam_defendant_1_name",
             "exam_not_consumer_debt": true,
+            "exam_notice_ymd": "20240615",
+            "exam_notice_yy": "2024",
+            "exam_notice_day": "739358",
             "user_county": "Los Angeles County",
             "court_county": "Los Angeles County",
             "exam_paid_no": true,
@@ -2875,6 +3451,9 @@
             "exam_nearby_no": true,
             "exam_consumer_debt_no": true,
             "exam_elsewhere_yes": true,
+            "exam_bankruptcy_unknown": true,
+            "exam_installments_missed": true,
+            "exam_examined_before_no": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -2891,11 +3470,15 @@
             "question-container-3",
             "question-container-4",
             "question-container-5",
+            "question-container-22",
             "question-container-6",
+            "question-container-23",
             "question-container-7",
             "question-container-8",
             "question-container-9",
+            "question-container-24",
             "question-container-10",
+            "question-container-25",
             "question-container-11",
             "question-container-12",
             "question-container-13",
@@ -2904,7 +3487,7 @@
             "question-container-16"
           ],
           "markers": true,
-          "logic": "8905:cec9sd"
+          "logic": "9826:1uy5w7f"
         },
         "minimum": {
           "values": {
@@ -2930,22 +3513,28 @@
             "exam_defendant_1_address": "exam_defendant_1_address",
             "exam_defendant_1_phone": "(555) 555-5555",
             "exam_debtor_name": "exam_debtor_name",
+            "exam_bankruptcy": "No",
+            "exam_bankruptcy_dropdown": "No",
             "exam_paid": "It has not been paid in full",
             "exam_paid_dropdown": "It has not been paid in full",
+            "exam_installments": "No",
+            "exam_installments_dropdown": "No",
             "exam_appeal": "No appeal was filed",
             "exam_appeal_dropdown": "No appeal was filed",
             "exam_vacate": "No motion was filed",
             "exam_vacate_dropdown": "No motion was filed",
             "exam_30_days": "More than 30 days ago",
             "exam_30_days_dropdown": "More than 30 days ago",
+            "exam_notice_date": "2024-06-15",
             "exam_got_sc133": "I have not received it",
             "exam_got_sc133_dropdown": "I have not received it",
+            "exam_examined_before": "No",
+            "exam_examined_before_dropdown": "No",
             "exam_nearby": "In this county, or within 150 miles of the court",
             "exam_nearby_dropdown": "In this county, or within 150 miles of the court",
             "exam_consumer_debt": "It does not say that",
             "exam_consumer_debt_dropdown": "It does not say that",
             "exam_creditor_name": "exam_creditor_name",
-            "exam_hearing_date": "2024-06-15",
             "exam_hearing_time": "exam_hearing_time",
             "exam_hearing_dept": "exam_hearing_dept",
             "exam_hearing_room": "exam_hearing_room",
@@ -2959,6 +3548,9 @@
             "exam_defendant_box": "exam_defendant_1_name, exam_defendant_1_address",
             "case_short_title": "exam_plaintiff_1_name v. exam_defendant_1_name",
             "exam_not_consumer_debt": true,
+            "exam_notice_ymd": "20240615",
+            "exam_notice_yy": "2024",
+            "exam_notice_day": "739358",
             "user_county": "Los Angeles County",
             "court_county": "Los Angeles County",
             "exam_paid_no": true,
@@ -2969,6 +3561,9 @@
             "exam_nearby_no": true,
             "exam_consumer_debt_no": true,
             "exam_elsewhere_no": true,
+            "exam_bankruptcy_no": true,
+            "exam_installments_no": true,
+            "exam_examined_before_no": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -2985,11 +3580,15 @@
             "question-container-3",
             "question-container-4",
             "question-container-5",
+            "question-container-22",
             "question-container-6",
+            "question-container-23",
             "question-container-7",
             "question-container-8",
             "question-container-9",
+            "question-container-24",
             "question-container-10",
+            "question-container-25",
             "question-container-11",
             "question-container-12",
             "question-container-13",
@@ -2997,9 +3596,9 @@
             "question-container-15"
           ],
           "markers": true,
-          "logic": "8905:cec9sd"
+          "logic": "9826:1uy5w7f"
         },
-        "bakedAt": "2026-12-11T02:29:06.087Z"
+        "bakedAt": "2026-12-22T22:32:03.808Z"
       },
       "section": {
         "maximum": {
@@ -3068,22 +3667,28 @@
             "exam_defendant_8_address": "exam_defendant_8_address",
             "exam_defendant_8_phone": "(555) 555-5555",
             "exam_debtor_name": "exam_debtor_name Maria Elena Rodri[end]",
+            "exam_bankruptcy": "I don't know",
+            "exam_bankruptcy_dropdown": "I don't know",
             "exam_paid": "It has not been paid in full",
             "exam_paid_dropdown": "It has not been paid in full",
+            "exam_installments": "Yes, and a payment was missed or late",
+            "exam_installments_dropdown": "Yes, and a payment was missed or late",
             "exam_appeal": "No appeal was filed",
             "exam_appeal_dropdown": "No appeal was filed",
             "exam_vacate": "No motion was filed",
             "exam_vacate_dropdown": "No motion was filed",
             "exam_30_days": "More than 30 days ago",
             "exam_30_days_dropdown": "More than 30 days ago",
+            "exam_notice_date": "2024-06-15",
             "exam_got_sc133": "I have not received it",
             "exam_got_sc133_dropdown": "I have not received it",
+            "exam_examined_before": "No",
+            "exam_examined_before_dropdown": "No",
             "exam_nearby": "In this county, or within 150 miles of the court",
             "exam_nearby_dropdown": "In this county, or within 150 miles of the court",
             "exam_consumer_debt": "It does not say that",
             "exam_consumer_debt_dropdown": "It does not say that",
             "exam_creditor_name": "exam_creditor_name Maria Elena R[end]",
-            "exam_hearing_date": "2024-06-15",
             "exam_hearing_time": "~_time[end]",
             "exam_hearing_dept": "~aring_dept[end]",
             "exam_hearing_room": "~room[end]",
@@ -3100,6 +3705,9 @@
             "exam_defendant_box": "exam_defendant_1_name, exam_defendant_1_address",
             "case_short_title": "exam_plaintiff_1_name v. exam_defendant_1_name",
             "exam_not_consumer_debt": true,
+            "exam_notice_ymd": "20240615",
+            "exam_notice_yy": "2024",
+            "exam_notice_day": "739358",
             "user_county": "Los Angeles County",
             "court_county": "Los Angeles County",
             "exam_paid_no": true,
@@ -3110,6 +3718,9 @@
             "exam_nearby_no": true,
             "exam_consumer_debt_no": true,
             "exam_elsewhere_yes": true,
+            "exam_bankruptcy_unknown": true,
+            "exam_installments_missed": true,
+            "exam_examined_before_no": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -3126,11 +3737,15 @@
             "question-container-3",
             "question-container-4",
             "question-container-5",
+            "question-container-22",
             "question-container-6",
+            "question-container-23",
             "question-container-7",
             "question-container-8",
             "question-container-9",
+            "question-container-24",
             "question-container-10",
+            "question-container-25",
             "question-container-11",
             "question-container-12",
             "question-container-13",
@@ -3139,7 +3754,7 @@
             "question-container-16"
           ],
           "markers": true,
-          "logic": "8890:r0kf8o"
+          "logic": "9820:1y52x9l"
         },
         "minimum": {
           "values": {
@@ -3165,22 +3780,28 @@
             "exam_defendant_1_address": "exam_defendant_1_address",
             "exam_defendant_1_phone": "(555) 555-5555",
             "exam_debtor_name": "exam_debtor_name",
+            "exam_bankruptcy": "No",
+            "exam_bankruptcy_dropdown": "No",
             "exam_paid": "It has not been paid in full",
             "exam_paid_dropdown": "It has not been paid in full",
+            "exam_installments": "No",
+            "exam_installments_dropdown": "No",
             "exam_appeal": "No appeal was filed",
             "exam_appeal_dropdown": "No appeal was filed",
             "exam_vacate": "No motion was filed",
             "exam_vacate_dropdown": "No motion was filed",
             "exam_30_days": "More than 30 days ago",
             "exam_30_days_dropdown": "More than 30 days ago",
+            "exam_notice_date": "2024-06-15",
             "exam_got_sc133": "I have not received it",
             "exam_got_sc133_dropdown": "I have not received it",
+            "exam_examined_before": "No",
+            "exam_examined_before_dropdown": "No",
             "exam_nearby": "In this county, or within 150 miles of the court",
             "exam_nearby_dropdown": "In this county, or within 150 miles of the court",
             "exam_consumer_debt": "It does not say that",
             "exam_consumer_debt_dropdown": "It does not say that",
             "exam_creditor_name": "exam_creditor_name",
-            "exam_hearing_date": "2024-06-15",
             "exam_hearing_time": "exam_hearing_time",
             "exam_hearing_dept": "exam_hearing_dept",
             "exam_hearing_room": "exam_hearing_room",
@@ -3194,6 +3815,9 @@
             "exam_defendant_box": "exam_defendant_1_name, exam_defendant_1_address",
             "case_short_title": "exam_plaintiff_1_name v. exam_defendant_1_name",
             "exam_not_consumer_debt": true,
+            "exam_notice_ymd": "20240615",
+            "exam_notice_yy": "2024",
+            "exam_notice_day": "739358",
             "user_county": "Los Angeles County",
             "court_county": "Los Angeles County",
             "exam_paid_no": true,
@@ -3204,6 +3828,9 @@
             "exam_nearby_no": true,
             "exam_consumer_debt_no": true,
             "exam_elsewhere_no": true,
+            "exam_bankruptcy_no": true,
+            "exam_installments_no": true,
+            "exam_examined_before_no": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -3220,11 +3847,15 @@
             "question-container-3",
             "question-container-4",
             "question-container-5",
+            "question-container-22",
             "question-container-6",
+            "question-container-23",
             "question-container-7",
             "question-container-8",
             "question-container-9",
+            "question-container-24",
             "question-container-10",
+            "question-container-25",
             "question-container-11",
             "question-container-12",
             "question-container-13",
@@ -3232,11 +3863,11 @@
             "question-container-15"
           ],
           "markers": true,
-          "logic": "8890:r0kf8o"
+          "logic": "9820:1y52x9l"
         },
-        "bakedAt": "2026-12-11T02:29:20.287Z"
+        "bakedAt": "2026-12-22T22:32:21.271Z"
       }
     },
-    "bakedAt": "2026-12-11T02:29:20.287Z"
+    "bakedAt": "2026-12-22T22:32:21.271Z"
   }
 }

@@ -1137,115 +1137,6 @@
       "sectionName": "Your New Trial Request",
       "questions": [
         {
-          "questionId": 14,
-          "text": "Will this request reach the court within 20 days after the date the clerk mailed the decision?",
-          "type": "dropdown",
-          "logic": {
-            "enabled": true,
-            "conditions": [
-              {
-                "prevQuestion": "8",
-                "prevAnswer": "Any Text"
-              }
-            ]
-          },
-          "jump": {
-            "enabled": false,
-            "conditions": []
-          },
-          "conditionalPDF": {
-            "enabled": false,
-            "pdfName": "",
-            "answer": "Yes"
-          },
-          "hiddenLogic": {
-            "enabled": true,
-            "configs": [
-              {
-                "trigger": "Yes",
-                "type": "checkbox",
-                "nodeId": "tr220_in_time_yes",
-                "textboxText": ""
-              },
-              {
-                "trigger": "No, more than 20 days have passed",
-                "type": "checkbox",
-                "nodeId": "tr220_in_time_late",
-                "textboxText": ""
-              }
-            ]
-          },
-          "pdfLogic": {
-            "enabled": false,
-            "conditions": [],
-            "pdfs": []
-          },
-          "alertLogic": {
-            "enabled": true,
-            "message": "",
-            "conditions": [
-              {
-                "prevQuestion": "14",
-                "prevAnswer": "No, more than 20 days have passed",
-                "message": "The court must receive a request for a new trial within 20 days after the clerk mailed the decision. If it comes late, there can be no new trial and the case is closed (form TR-220; California Rules of Court, rule 4.210). Ask the court's clerk or self-help center what you can still do."
-              }
-            ]
-          },
-          "checklistLogic": {
-            "enabled": false,
-            "conditions": []
-          },
-          "conditionalAlert": {
-            "enabled": false,
-            "prevQuestion": "",
-            "prevAnswer": "",
-            "text": ""
-          },
-          "subtitle": {
-            "enabled": true,
-            "text": "Count 20 days from the mailing date you just gave. The court must receive the request by then, so mail it early or take it to the clerk."
-          },
-          "infoBox": {
-            "enabled": false,
-            "text": ""
-          },
-          "pdfPreview": {
-            "enabled": false,
-            "trigger": "",
-            "title": "",
-            "file": "",
-            "priceId": "",
-            "attachment": "Preview Only",
-            "filename": ""
-          },
-          "latexPreview": {
-            "enabled": false,
-            "trigger": "",
-            "title": "",
-            "filename": "",
-            "content": "",
-            "priceId": "",
-            "attachment": "Preview Only"
-          },
-          "status": {
-            "enabled": false,
-            "trigger": "",
-            "title": ""
-          },
-          "hardAlert": {
-            "enabled": false,
-            "trigger": "",
-            "title": ""
-          },
-          "options": [
-            "Yes",
-            "No, more than 20 days have passed"
-          ],
-          "labels": [],
-          "nameId": "tr220_in_time",
-          "placeholder": ""
-        },
-        {
           "questionId": 9,
           "text": "What is your full name?",
           "type": "text",
@@ -1253,12 +1144,8 @@
             "enabled": true,
             "conditions": [
               {
-                "prevQuestion": "14",
-                "prevAnswer": "Yes"
-              },
-              {
-                "prevQuestion": "14",
-                "prevAnswer": "No, more than 20 days have passed"
+                "prevQuestion": "8",
+                "prevAnswer": "Any Text"
               }
             ]
           },
@@ -1461,7 +1348,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 3,
-  "questionCounter": 15,
+  "questionCounter": 14,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Request for New Trial (Trial de Novo)",
@@ -1586,6 +1473,21 @@
         ],
         "prefix": "People v. "
       }
+    },
+    {
+      "nameId": "tr220_too_late_check",
+      "_why": "Scenario rollout, December 21, 2026: the court must receive the request for a new trial within 20 calendar days after the clerk delivered or mailed the decision (Cal. Rules of Court, rule 4.210(b)(7): 'If the defendant's request is not timely received, no new trial may be held and the case must be closed'; TR-220 item 2). Days from the mailing date (item 1, YYYY-MM-DD) to today (current_date, MM-DD-YYYY), each as a count of days, leap years counted: more than 20 holds Next on the mailing date's page. It replaces the question that asked the same (v-1 took its stop off; this publish deletes it). fillDate dates a filled path 5 days back, so the fill buttons and recorded paths pass on any day.",
+      "formula": {
+        "expr": "(365 * (digits(current_date, 5, 4) - (digits(current_date, 1, 2) <= 2)) + floor((digits(current_date, 5, 4) - (digits(current_date, 1, 2) <= 2)) / 4) - floor((digits(current_date, 5, 4) - (digits(current_date, 1, 2) <= 2)) / 100) + floor((digits(current_date, 5, 4) - (digits(current_date, 1, 2) <= 2)) / 400) + floor((153 * (digits(current_date, 1, 2) + if(digits(current_date, 1, 2) <= 2, 9, -3)) + 2) / 5) + digits(current_date, 3, 2)) - (365 * (digits(tr220_decision_mailed_date, 1, 4) - (digits(tr220_decision_mailed_date, 5, 2) <= 2)) + floor((digits(tr220_decision_mailed_date, 1, 4) - (digits(tr220_decision_mailed_date, 5, 2) <= 2)) / 4) - floor((digits(tr220_decision_mailed_date, 1, 4) - (digits(tr220_decision_mailed_date, 5, 2) <= 2)) / 100) + floor((digits(tr220_decision_mailed_date, 1, 4) - (digits(tr220_decision_mailed_date, 5, 2) <= 2)) / 400) + floor((153 * (digits(tr220_decision_mailed_date, 5, 2) + if(digits(tr220_decision_mailed_date, 5, 2) <= 2, 9, -3)) + 2) / 5) + digits(tr220_decision_mailed_date, 7, 2)) > 20",
+        "when": "tr220_decision_mailed_date"
+      },
+      "fillDate": {
+        "days": -5
+      },
+      "holdWhere": [
+        "tr220_decision_mailed_date"
+      ],
+      "holdNext": "More than 20 days have passed since the clerk mailed the decision. The court must receive a request for a new trial within 20 days of that date. If it comes late, there can be no new trial and the case is closed (form TR-220, item 2; California Rules of Court, rule 4.210). Ask the court's clerk or self-help center what you can still do. If the date is wrong, fix it to go on."
     }
   ],
   "formActivations": [],
@@ -1623,9 +1525,6 @@
             "tr220_court_mailing_address": "tr220_court_mailing_address Maria Elena Rodri[end]",
             "tr220_court_branch_name": "tr220_court_branch_name Maria Elena Rodriguez[end]",
             "case_number": "case_number Maria Elena[end]",
-            "tr220_decision_mailed_date": "2024-06-15",
-            "tr220_in_time": "Yes",
-            "tr220_in_time_dropdown": "Yes",
             "tr220_defendant_name": "tr220_defendant_name Maria Elena Rodriguez-Va[end]",
             "tr220_violations": "Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-[cont] Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring forx[end]",
             "request_for_new_trial_trial_de_novo__default_checkbox": true,
@@ -1637,7 +1536,6 @@
             "tr220_court_city_and_zip": "tr220_court_city Ma[end] 90210",
             "tr220_signature_name": "tr220_defendant_name Maria Elena Rodriguez-Va[end]",
             "tr220_mycitations_unsure": true,
-            "tr220_in_time_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -1656,12 +1554,11 @@
             "question-container-6",
             "question-container-7",
             "question-container-8",
-            "question-container-14",
             "question-container-9",
             "question-container-10"
           ],
           "markers": true,
-          "logic": "4718:137ll4g"
+          "logic": "4473:13eoakz"
         },
         "minimum": {
           "values": {
@@ -1681,9 +1578,6 @@
             "tr220_court_mailing_address": "tr220_court_mailing_address",
             "tr220_court_branch_name": "tr220_court_branch_name",
             "case_number": "case_number",
-            "tr220_decision_mailed_date": "2024-06-15",
-            "tr220_in_time": "Yes",
-            "tr220_in_time_dropdown": "Yes",
             "tr220_defendant_name": "tr220_defendant_name",
             "tr220_violations": "tr220_violations",
             "__projectId": "p_tr220_trial_de_novo",
@@ -1694,7 +1588,6 @@
             "tr220_court_city_and_zip": "tr220_court_city 90210",
             "tr220_signature_name": "tr220_defendant_name",
             "tr220_mycitations_no": true,
-            "tr220_in_time_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -1713,14 +1606,13 @@
             "question-container-6",
             "question-container-7",
             "question-container-8",
-            "question-container-14",
             "question-container-9",
             "question-container-10"
           ],
           "markers": true,
-          "logic": "4718:137ll4g"
+          "logic": "4473:13eoakz"
         },
-        "bakedAt": "2026-12-09T16:04:08.182Z"
+        "bakedAt": "2026-12-21T23:43:32.425Z"
       },
       "section": {
         "maximum": {
@@ -1741,9 +1633,6 @@
             "tr220_court_mailing_address": "tr220_court_mailing_address Maria Elena Rodri[end]",
             "tr220_court_branch_name": "tr220_court_branch_name Maria Elena Rodriguez[end]",
             "case_number": "case_number Maria Elena[end]",
-            "tr220_decision_mailed_date": "2024-06-15",
-            "tr220_in_time": "Yes",
-            "tr220_in_time_dropdown": "Yes",
             "tr220_defendant_name": "tr220_defendant_name Maria Elena Rodriguez-Va[end]",
             "tr220_violations": "Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-[cont] Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring forx[end]",
             "request_for_new_trial_trial_de_novo__default_checkbox": true,
@@ -1755,7 +1644,6 @@
             "tr220_court_city_and_zip": "tr220_court_city Ma[end] 90210",
             "tr220_signature_name": "tr220_defendant_name Maria Elena Rodriguez-Va[end]",
             "tr220_mycitations_unsure": true,
-            "tr220_in_time_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -1774,12 +1662,11 @@
             "question-container-6",
             "question-container-7",
             "question-container-8",
-            "question-container-14",
             "question-container-9",
             "question-container-10"
           ],
           "markers": true,
-          "logic": "4708:ywt59e"
+          "logic": "4464:153p35c"
         },
         "minimum": {
           "values": {
@@ -1799,9 +1686,6 @@
             "tr220_court_mailing_address": "tr220_court_mailing_address",
             "tr220_court_branch_name": "tr220_court_branch_name",
             "case_number": "case_number",
-            "tr220_decision_mailed_date": "2024-06-15",
-            "tr220_in_time": "Yes",
-            "tr220_in_time_dropdown": "Yes",
             "tr220_defendant_name": "tr220_defendant_name",
             "tr220_violations": "tr220_violations",
             "__projectId": "p_tr220_trial_de_novo",
@@ -1812,7 +1696,6 @@
             "tr220_court_city_and_zip": "tr220_court_city 90210",
             "tr220_signature_name": "tr220_defendant_name",
             "tr220_mycitations_no": true,
-            "tr220_in_time_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -1831,16 +1714,15 @@
             "question-container-6",
             "question-container-7",
             "question-container-8",
-            "question-container-14",
             "question-container-9",
             "question-container-10"
           ],
           "markers": true,
-          "logic": "4708:ywt59e"
+          "logic": "4464:153p35c"
         },
-        "bakedAt": "2026-12-09T16:04:22.255Z"
+        "bakedAt": "2026-12-21T23:43:46.411Z"
       }
     },
-    "bakedAt": "2026-12-09T16:04:22.255Z"
+    "bakedAt": "2026-12-21T23:43:46.411Z"
   }
 }

@@ -217,7 +217,14 @@
         "text": "File it with the juvenile court in the county where you went to court for the offense."
       },
       {
-        "text": "If you don't have a lawyer, you don't serve it. The court sends copies to probation and the prosecutor."
+        "text": "If you don't have a lawyer, you don't serve it. The court sends copies to probation and the prosecutor.",
+        "if": {
+          "answer": {
+            "jv744_has_lawyer": [
+              "No"
+            ]
+          }
+        }
       },
       {
         "text": "Your lawyer serves the request and files the proof of service (CR-106).",
@@ -228,10 +235,79 @@
         }
       },
       {
-        "text": "Watch your mail. If there will be a hearing, you'll be told the date, time, and place."
+        "text": "You're still on probation for this offense, so you ask the judge for new orders under the new law (item 3). The new orders can't be worse than your original ones.",
+        "if": {
+          "answer": {
+            "jv744_remedy": [
+              "I am still on probation for it, and I ask to be resentenced"
+            ]
+          }
+        }
       },
       {
-        "text": "If there's a hearing and you didn't give up your right to be there, go on time. If you asked for an interpreter, one should be there."
+        "text": "You finished probation for this offense, so you ask the judge to change it to an infraction, which is treated like a traffic ticket (item 4).",
+        "if": {
+          "answer": {
+            "jv744_remedy": [
+              "I finished probation for it, and I ask that it be changed to an infraction"
+            ]
+          }
+        }
+      },
+      {
+        "text": "You didn't ask for a hearing, so the judge can decide your request without one (item 5). Watch your mail for the judge's order.",
+        "if": {
+          "answer": {
+            "jv744_hearing": [
+              "No hearing"
+            ]
+          }
+        }
+      },
+      {
+        "text": "If the prosecuting agency opposes your request, the court sets a hearing (item 5a). Watch your mail for the date, time, and place.",
+        "if": {
+          "answer": {
+            "jv744_hearing": [
+              "A hearing only if the prosecuting agency opposes my request"
+            ]
+          }
+        }
+      },
+      {
+        "text": "You asked for a hearing even if no one opposes your request (item 5b). Watch your mail for the date, time, and place.",
+        "if": {
+          "answer": {
+            "jv744_hearing": [
+              "A hearing even if the prosecuting agency does not oppose my request"
+            ]
+          }
+        }
+      },
+      {
+        "text": "You gave up your right to be at a hearing (item 5c), so the judge can decide without you there.",
+        "if": {
+          "answer": {
+            "jv744_item5c_waive_appearance": [
+              "Yes"
+            ]
+          }
+        }
+      },
+      {
+        "text": "If there's a hearing, go on time. If you asked for an interpreter, one should be there. If you're in custody then, ask your lawyer or the public defender how you'll take part.",
+        "if": {
+          "answer": {
+            "jv744_item5c_waive_appearance": [
+              "No"
+            ]
+          },
+          "answerNot": {
+            "jv744_hearing": [
+              "No hearing"
+            ]
+          }
+        }
       },
       {
         "text": "Keep a copy of the judge's order in a safe place."

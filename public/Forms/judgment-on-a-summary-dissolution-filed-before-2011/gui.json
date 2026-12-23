@@ -50,7 +50,7 @@
               {
                 "prevQuestion": "1",
                 "prevAnswer": "It was filed on or after January 1, 2011",
-                "message": "This judgment form is only for a joint petition (form FL-800) filed before January 1, 2011 (form FL-820, item 1). For a petition filed on or after that date, the judgment is form FL-825 instead. FormStar makes FL-825 with the joint petition in its \"Summary dissolution (short, simple divorce)\" interview. If your petition was filed before 2011, go back and change your answer."
+                "message": "This request is only for a joint petition (form FL-800) filed before January 1, 2011 (form FL-820, item 1). You don't need it for a petition filed since then. Its judgment is the Judgment (form FL-825) you turned in with the petition. Your divorce becomes final on the date in item 1a of that Judgment, six months after the petition was filed (Family Code section 2403). If you never got your copy, ask the court clerk. If your petition was filed before 2011, change your answer."
               }
             ]
           },
@@ -110,7 +110,7 @@
         },
         {
           "questionId": 2,
-          "text": "Is it true that no notice of revocation has been filed, and that the two of you have not gotten back together?",
+          "text": "Has either of you filed a Notice of Revocation (form FL-830), or have the two of you gotten back together?",
           "type": "dropdown",
           "logic": {
             "enabled": true,
@@ -138,13 +138,13 @@
             "enabled": true,
             "configs": [
               {
-                "trigger": "That isn't true",
+                "trigger": "Yes",
                 "type": "checkbox",
                 "nodeId": "fl820_no_revocation_no",
                 "textboxText": ""
               },
               {
-                "trigger": "Yes, that is true",
+                "trigger": "No, neither one",
                 "type": "checkbox",
                 "nodeId": "fl820_no_revocation_yes",
                 "textboxText": ""
@@ -162,8 +162,8 @@
             "conditions": [
               {
                 "prevQuestion": "2",
-                "prevAnswer": "That isn't true",
-                "message": "When you sign this request, you swear under penalty of perjury that two things are true (form FL-820, item 2). No notice of revocation (the paper that stops a summary dissolution) has been filed. And the two of you have not gotten back together. If either one isn't true, you can't sign it. If you answered by mistake, choose \"Yes, that is true\". Otherwise, your court's family law facilitator or self-help center can tell you what to do next."
+                "prevAnswer": "Yes",
+                "message": "Then you can't ask for this judgment. If either of you filed a Notice of Revocation (form FL-830), that ended this summary dissolution (Family Code section 2402). If the two of you got back together, you can't swear that you haven't, which this request says (form FL-820, item 2). If one of you still wants a divorce, it starts with a Petition (form FL-100). FormStar's Divorce or legal separation interview makes it. If you answered by mistake, choose \"No, neither one\"."
               }
             ]
           },
@@ -179,7 +179,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "FL-820 item 2 says: \"No notice of revocation has been filed, and the parties have not become reconciled.\" You sign the request under penalty of perjury."
+            "text": "A Notice of Revocation is the paper that stops a summary dissolution. When you sign this request, you swear under penalty of perjury that neither one happened (FL-820 item 2)."
           },
           "infoBox": {
             "enabled": false,
@@ -214,8 +214,8 @@
             "title": ""
           },
           "options": [
-            "That isn't true",
-            "Yes, that is true"
+            "Yes",
+            "No, neither one"
           ],
           "labels": [],
           "nameId": "fl820_no_revocation",
@@ -236,11 +236,11 @@
             "conditions": [
               {
                 "prevQuestion": "2",
-                "prevAnswer": "That isn't true"
+                "prevAnswer": "Yes"
               },
               {
                 "prevQuestion": "2",
-                "prevAnswer": "Yes, that is true"
+                "prevAnswer": "No, neither one"
               }
             ]
           },
@@ -2779,14 +2779,6 @@
         "current_date"
       ],
       "join": " "
-    },
-    {
-      "id": "linkedField2",
-      "linkedFieldId": "fl820_restore_date",
-      "fields": [
-        "current_date"
-      ],
-      "join": " "
     }
   ],
   "alertRules": [],
@@ -2896,16 +2888,14 @@
     },
     {
       "nameId": "fl820_restore_name",
-      "_why": "The printed name under item 4: the spouse asking for the former name (the one making the request).",
+      "_why": "The printed name under item 4: the spouse making this request, only when that spouse asks for a former name (fl820_wants_name_yes). Before December 21, 2026 it printed the filer's name under item 4 for everyone (scenario rollout).",
       "joinWhenTicked": {
-        "when": "fl820_filer_husband",
+        "when": "fl820_wants_name_yes",
         "separator": "",
         "fields": [
-          "fl820_husband_name"
+          "fl820_signature_name"
         ],
-        "otherwise": [
-          "fl820_wife_name"
-        ]
+        "otherwise": []
       }
     },
     {
@@ -3079,6 +3069,42 @@
           "fl820_case_number"
         ]
       }
+    },
+    {
+      "nameId": "fl820_filed_too_recently_check",
+      "_why": "Scenario rollout (December 16, 2026): a judgment on a summary dissolution can be had only once six months have passed since the joint petition was filed (Family Code section 2403; FL-810: the six-month waiting period is mandated by law). A filing date less than six months back (or one still to come) holds Next on the date's page. Such a date is also after 2011, so the words say this request isn't the form for it either (FL-820 item 1). fillDate: a date before 2011, so the recorded fills pass both checks.",
+      "formula": {
+        "expr": "(digits(current_date, 5, 4) - digits(fl820_petition_filed_on, 1, 4)) * 12 + digits(current_date, 1, 2) - digits(fl820_petition_filed_on, 5, 2) - (digits(current_date, 3, 2) < digits(fl820_petition_filed_on, 7, 2)) < 6",
+        "when": "fl820_petition_filed_on"
+      },
+      "fillDate": {
+        "months": -204
+      },
+      "holdNext": "Your joint petition was filed less than six months ago. A summary dissolution can't end until six months after the joint petition was filed (Family Code section 2403). Also, this request is only for a petition filed before January 1, 2011 (form FL-820, item 1). For a petition filed since then, the judgment is the Judgment (form FL-825) you turned in with the petition, and your divorce becomes final on the date in its item 1a. You don't need this request. If the date you typed is wrong, fix it."
+    },
+    {
+      "nameId": "fl820_filed_after_2010_check",
+      "_why": "Scenario rollout (December 16, 2026): FL-820 item 1 is only for a joint petition filed before January 1, 2011; for one filed since then the judgment is FL-825. A filing date on or after January 1, 2011 (six months back or more; the check above speaks for a later one) holds Next on the date's page, so the date can't contradict the first page's answer. fillDate as above.",
+      "formula": {
+        "expr": "digits(fl820_petition_filed_on, 1, 8) >= 20110101 && (digits(current_date, 5, 4) - digits(fl820_petition_filed_on, 1, 4)) * 12 + digits(current_date, 1, 2) - digits(fl820_petition_filed_on, 5, 2) - (digits(current_date, 3, 2) < digits(fl820_petition_filed_on, 7, 2)) >= 6",
+        "when": "fl820_petition_filed_on"
+      },
+      "fillDate": {
+        "months": -204
+      },
+      "holdNext": "The date you typed is on or after January 1, 2011. This request is only for a joint petition filed before then (form FL-820, item 1). For a petition filed since then, the judgment is the Judgment (form FL-825) you turned in with the petition. Your divorce becomes final on the date in its item 1a, six months after the petition was filed (Family Code section 2403). If you never got your copy, ask the court clerk. If the date you typed is wrong, fix it."
+    },
+    {
+      "nameId": "fl820_restore_date",
+      "_why": "Item 4's date, under the signature of the spouse asking for a former name: today's date, only when the filer asks for one (fl820_wants_name_yes). It was a linked copy of today's date, printed for everyone, so item 4's signature block was filled in for people who asked for nothing (scenario rollout, December 21, 2026).",
+      "joinWhenTicked": {
+        "when": "fl820_wants_name_yes",
+        "separator": "",
+        "fields": [
+          "current_date"
+        ],
+        "otherwise": []
+      }
     }
   ],
   "formActivations": [],
@@ -3102,8 +3128,8 @@
           "values": {
             "fl820_filed_before_2011": "Yes, before January 1, 2011",
             "fl820_filed_before_2011_dropdown": "Yes, before January 1, 2011",
-            "fl820_no_revocation": "Yes, that is true",
-            "fl820_no_revocation_dropdown": "Yes, that is true",
+            "fl820_no_revocation": "No, neither one",
+            "fl820_no_revocation_dropdown": "No, neither one",
             "fl820_court_county": "Yuba",
             "fl820_court_county_yuba": true,
             "fl820_court_county_dropdown": "Yuba",
@@ -3119,7 +3145,6 @@
             "fl820_court_mailing": "fl820_court_mailing Maria Elena Rodriguez-Vasquez[end]",
             "fl820_court_branch": "fl820_court_branch Maria Elena Rodriguez-Vasquezx[end]",
             "fl820_case_number": "fl820_case_number Maria Elen[end]",
-            "fl820_petition_filed_on": "2024-06-15",
             "fl820_filer": "The wife named on the joint petition",
             "fl820_filer_dropdown": "The wife named on the joint petition",
             "fl820_husband_name": "fl820_husband_name Maria Elena Rodrigue[end]",
@@ -3206,14 +3231,14 @@
             "question-container-19"
           ],
           "markers": true,
-          "logic": "8584:kcr1w9"
+          "logic": "8556:1izy8jz"
         },
         "minimum": {
           "values": {
             "fl820_filed_before_2011": "Yes, before January 1, 2011",
             "fl820_filed_before_2011_dropdown": "Yes, before January 1, 2011",
-            "fl820_no_revocation": "Yes, that is true",
-            "fl820_no_revocation_dropdown": "Yes, that is true",
+            "fl820_no_revocation": "No, neither one",
+            "fl820_no_revocation_dropdown": "No, neither one",
             "fl820_court_county": "Del Norte",
             "fl820_court_county_del_norte": true,
             "fl820_court_county_dropdown": "Del Norte",
@@ -3228,7 +3253,6 @@
             "fl820_court_has_mailing_dropdown": "No",
             "fl820_court_branch": "fl820_court_branch",
             "fl820_case_number": "fl820_case_number",
-            "fl820_petition_filed_on": "2024-06-15",
             "fl820_filer": "The wife named on the joint petition",
             "fl820_filer_dropdown": "The wife named on the joint petition",
             "fl820_husband_name": "fl820_husband_name",
@@ -3257,7 +3281,6 @@
             "__projectId": "p_fl820_summary_dissolution_judgment",
             "fl820_filer_name": "fl820_wife_name",
             "fl820_signature_name": "fl820_wife_name",
-            "fl820_restore_name": "fl820_wife_name",
             "fl820_my_csz_line": "fl820_my_city IL 90210",
             "fl820_other_csz": "fl820_other_city IL 90210",
             "fl820_husband_street": "fl820_other_street",
@@ -3306,17 +3329,17 @@
             "question-container-18"
           ],
           "markers": true,
-          "logic": "8584:kcr1w9"
+          "logic": "8556:1izy8jz"
         },
-        "bakedAt": "2026-12-10T16:07:10.060Z"
+        "bakedAt": "2026-12-22T01:44:30.711Z"
       },
       "section": {
         "maximum": {
           "values": {
             "fl820_filed_before_2011": "Yes, before January 1, 2011",
             "fl820_filed_before_2011_dropdown": "Yes, before January 1, 2011",
-            "fl820_no_revocation": "Yes, that is true",
-            "fl820_no_revocation_dropdown": "Yes, that is true",
+            "fl820_no_revocation": "No, neither one",
+            "fl820_no_revocation_dropdown": "No, neither one",
             "fl820_court_county": "Yuba",
             "fl820_court_county_yuba": true,
             "fl820_court_county_dropdown": "Yuba",
@@ -3332,7 +3355,6 @@
             "fl820_court_mailing": "fl820_court_mailing Maria Elena Rodriguez-Vasquez[end]",
             "fl820_court_branch": "fl820_court_branch Maria Elena Rodriguez-Vasquezx[end]",
             "fl820_case_number": "fl820_case_number Maria Elen[end]",
-            "fl820_petition_filed_on": "2024-06-15",
             "fl820_filer": "The wife named on the joint petition",
             "fl820_filer_dropdown": "The wife named on the joint petition",
             "fl820_husband_name": "fl820_husband_name Maria Elena Rodrigue[end]",
@@ -3419,14 +3441,14 @@
             "question-container-19"
           ],
           "markers": true,
-          "logic": "8580:j8599p"
+          "logic": "8552:15y67dv"
         },
         "minimum": {
           "values": {
             "fl820_filed_before_2011": "Yes, before January 1, 2011",
             "fl820_filed_before_2011_dropdown": "Yes, before January 1, 2011",
-            "fl820_no_revocation": "Yes, that is true",
-            "fl820_no_revocation_dropdown": "Yes, that is true",
+            "fl820_no_revocation": "No, neither one",
+            "fl820_no_revocation_dropdown": "No, neither one",
             "fl820_court_county": "Del Norte",
             "fl820_court_county_del_norte": true,
             "fl820_court_county_dropdown": "Del Norte",
@@ -3441,7 +3463,6 @@
             "fl820_court_has_mailing_dropdown": "No",
             "fl820_court_branch": "fl820_court_branch",
             "fl820_case_number": "fl820_case_number",
-            "fl820_petition_filed_on": "2024-06-15",
             "fl820_filer": "The wife named on the joint petition",
             "fl820_filer_dropdown": "The wife named on the joint petition",
             "fl820_husband_name": "fl820_husband_name",
@@ -3470,7 +3491,6 @@
             "__projectId": "p_fl820_summary_dissolution_judgment",
             "fl820_filer_name": "fl820_wife_name",
             "fl820_signature_name": "fl820_wife_name",
-            "fl820_restore_name": "fl820_wife_name",
             "fl820_my_csz_line": "fl820_my_city IL 90210",
             "fl820_other_csz": "fl820_other_city IL 90210",
             "fl820_husband_street": "fl820_other_street",
@@ -3519,11 +3539,11 @@
             "question-container-18"
           ],
           "markers": true,
-          "logic": "8580:j8599p"
+          "logic": "8552:15y67dv"
         },
-        "bakedAt": "2026-12-10T16:07:24.168Z"
+        "bakedAt": "2026-12-22T01:44:45.002Z"
       }
     },
-    "bakedAt": "2026-12-10T16:07:24.168Z"
+    "bakedAt": "2026-12-22T01:44:45.002Z"
   }
 }

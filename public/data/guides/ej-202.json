@@ -72,7 +72,7 @@
         "You were served with an Application for Reinstatement of Judgment Lien (EJ-200)",
         "A court ordered the creditor to give back money or property it took from you",
         "You haven't gotten all of it back",
-        "You were served 15 days ago or less"
+        "The application was mailed to you in the last 20 days (25 days to another state)"
       ],
       "no": [
         {
@@ -223,13 +223,57 @@
         "text": "Make sure item 3 is true: the creditor has not given back all the money and property the court ordered."
       },
       {
-        "text": "Sign and date the response. You sign under penalty of perjury."
+        "text": "Sign and date the response. You sign under penalty of perjury.",
+        "if": {
+          "answer": {
+            "ej202_has_lawyer": [
+              "No"
+            ]
+          }
+        }
+      },
+      {
+        "text": "Your lawyer signs it and files it for you. The top of the form gives your lawyer's name and address, and \"Attorney for\" names you.",
+        "if": {
+          "answer": {
+            "ej202_has_lawyer": [
+              "Yes"
+            ]
+          }
+        }
       },
       {
         "text": "Make at least 2 copies: one for you and one for the creditor."
       },
       {
-        "text": "File the original with the court clerk within 15 days after you were served with the creditor's application (EJ-200)."
+        "text": "File the original with the court clerk within 15 days after the application was mailed to you. Because it was mailed to you in California, you get 5 more days: 20 days in all (Code of Civil Procedure sections 697.420(c) and 684.120). If the last day is a weekend or court holiday, you have until the next court day.",
+        "if": {
+          "answer": {
+            "ej202_mailed_where": [
+              "To an address in California"
+            ]
+          }
+        }
+      },
+      {
+        "text": "File the original with the court clerk within 15 days after the application was mailed to you. Because it was mailed to you in another state, you get 10 more days: 25 days in all (Code of Civil Procedure sections 697.420(c) and 684.120). If the last day is a weekend or court holiday, you have until the next court day.",
+        "if": {
+          "answer": {
+            "ej202_mailed_where": [
+              "To an address in another state"
+            ]
+          }
+        }
+      },
+      {
+        "text": "File the original with the court clerk within 15 days after the application was mailed to you. Because it was mailed to you in another country, you get 20 more days: 35 days in all (Code of Civil Procedure sections 697.420(c) and 684.120). If the last day is a weekend or court holiday, you have until the next court day.",
+        "if": {
+          "answer": {
+            "ej202_mailed_where": [
+              "To an address in another country"
+            ]
+          }
+        }
       },
       {
         "text": "Ask the clerk if there is a fee. If you can't afford it, ask for a fee waiver (FW-001)."

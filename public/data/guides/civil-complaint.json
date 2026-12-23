@@ -27,7 +27,7 @@
    ],
    "no": [
     {
-     "text": "The amount is small enough for small claims court, which is simpler and cheaper",
+     "text": "Your claim is small enough for small claims court: $12,500 or less for a person, $6,250 for a business. It's simpler and cheaper",
      "card": "sc100"
     },
     {
@@ -248,7 +248,24 @@
     "text": "Read every page. Check each name and address, the amount you are asking for, and the dates."
    },
    {
-    "text": "Sign and date the complaint (PLD-C-001) and the cover sheet (CM-010) where they ask. If more than one plaintiff has no lawyer, each of them signs the complaint."
+    "text": "Sign and date the complaint (PLD-C-001) and the cover sheet (CM-010) where they ask. If more than one plaintiff has no lawyer, each of them signs the complaint.",
+    "if": {
+     "answer": {
+      "civ_has_lawyer": [
+       "No"
+      ]
+     }
+    }
+   },
+   {
+    "text": "Your lawyer signs and dates the complaint (PLD-C-001) and the cover sheet (CM-010) where they ask.",
+    "if": {
+     "answer": {
+      "civ_has_lawyer": [
+       "Yes"
+      ]
+     }
+    }
    },
    {
     "text": "Keep the breach of contract page (PLD-C-001(1)) right behind the complaint. A cause of action is your legal reason for suing.",
@@ -275,6 +292,36 @@
     }
    },
    {
+    "text": "Number the cause of action pages. Each one has a \"Page\" box at the top: write its page number in the whole complaint. The complaint itself is pages 1 and 2, so the first cause of action page is page 3.",
+    "if": {
+     "anyForms": [
+      "PLD-C-001(1)",
+      "PLD-C-001(2)",
+      "PLD-C-001(3)"
+     ]
+    }
+   },
+   {
+    "text": "Put the pages you are adding, like a copy of the agreement, right after the cause of action pages. If you added them in FormStar, they are in your papers. If not, print them and put them there. Item 2 of the complaint counts them, so add the number of pages you said.",
+    "if": {
+     "answer": {
+      "civ_has_exhibits": [
+       "Yes"
+      ]
+     }
+    }
+   },
+   {
+    "text": "Write \"Exhibit A\" at the bottom of the first page of the copy of the agreement. The breach of contract page says the agreement is attached as Exhibit A.",
+    "if": {
+     "answer": {
+      "civ_bc_how": [
+       "A copy of the agreement is attached as Exhibit A"
+      ]
+     }
+    }
+   },
+   {
     "text": "Keep any extra pages (MC-025) right behind the form they go with.",
     "if": {
      "anyForms": [
@@ -289,22 +336,17 @@
     "text": "Make copies: one for you and one for each person you are suing."
    },
    {
-    "text": "File the summons (SUM-100), the complaint, and the cover sheet (CM-010) at the superior court in the county where you are suing. If you mail them, send the original and 2 copies, the fee, and a stamped envelope addressed to you. Some courts allow online filing."
+    "text": "File the summons (SUM-100), the complaint, and the cover sheet (CM-010) at the superior court in the county where you are suing. If you mail them, send the original and 2 copies, the fee or your fee waiver request, and a stamped envelope addressed to you. Some courts allow online filing."
    },
    {
-    "text": "Pay the filing fee when you file: $225, $370, or $435, depending on how much you are asking for. Some of these fees are a little higher in Riverside, San Bernardino and San Francisco counties.",
+    "text": "Pay the filing fee when you file: $225, because you are asking for $10,000 or less. It is a little higher in Riverside, San Bernardino and San Francisco counties.",
     "if": {
      "answer": {
-      "civ_fee_waiver": [
-       "No"
+      "civ_lim_under_10k": [
+       "Yes"
       ]
-     }
-    }
-   },
-   {
-    "text": "File your fee waiver request (FW-001) with your papers and pay nothing now. The clerk takes no fee while the judge decides it. If the judge turns the request down you will be told what to pay and by when.",
-    "if": {
-     "answer": {
+     },
+     "answerNot": {
       "civ_fee_waiver": [
        "Yes"
       ]
@@ -312,7 +354,40 @@
     }
    },
    {
-    "text": "Sign your fee waiver request (FW-001). You sign it under penalty of perjury. File it with your other forms instead of paying the fee. Also give the clerk its order (FW-003). Its top is filled in, and the judge fills in the rest.",
+    "text": "Pay the filing fee when you file: $370, because you are asking for more than $10,000 but not more than $35,000. It is a little higher in Riverside, San Bernardino and San Francisco counties.",
+    "if": {
+     "answer": {
+      "civ_over_10k": [
+       "Yes"
+      ],
+      "civ_is_limited": [
+       "Yes"
+      ]
+     },
+     "answerNot": {
+      "civ_fee_waiver": [
+       "Yes"
+      ]
+     }
+    }
+   },
+   {
+    "text": "Pay the filing fee when you file: $435, because you are asking for more than $35,000. That makes it an unlimited civil case. The fee is a little higher in Riverside, San Bernardino and San Francisco counties.",
+    "if": {
+     "answer": {
+      "civ_is_unlimited": [
+       "Yes"
+      ]
+     },
+     "answerNot": {
+      "civ_fee_waiver": [
+       "Yes"
+      ]
+     }
+    }
+   },
+   {
+    "text": "Sign your fee waiver request (FW-001). You sign it under penalty of perjury. File it with your other papers and pay nothing now: the clerk takes no fee while the judge decides it. Also give the clerk its order (FW-003). Its top is filled in, and the judge fills in the rest. If the judge says no, you will be told what to pay and by when.",
     "if": {
      "anyForms": [
       "FW-001"
@@ -321,6 +396,33 @@
    },
    {
     "text": "Have each person you sued served with a stamped copy of the summons, the complaint and the ADR package. In a collections case (a debt of $35,000 or less for something bought on credit), serve the cover sheet (CM-010) too. The server must be 18 or older and not in the case. You can't serve them yourself. For a business, serve its agent for service."
+   },
+   {
+    "text": "Before a business you sued is served, fill in the box at the bottom of its copy of the summons, called \"Notice to the person served\". Check 3, write the business's name, and check the law that fits it, like CCP 416.10 for a corporation. If its copy doesn't say this, the court can't give you a default judgment against the business (Code of Civil Procedure section 412.30).",
+    "if": {
+     "answerAny": {
+      "civ_df_1_kind": [
+       "A business, form unknown",
+       "A corporation",
+       "An unincorporated entity*"
+      ],
+      "civ_df_2_kind": [
+       "A business, form unknown",
+       "A corporation",
+       "An unincorporated entity*"
+      ],
+      "civ_df_3_kind": [
+       "A business, form unknown",
+       "A corporation",
+       "An unincorporated entity*"
+      ],
+      "civ_df_4_kind": [
+       "A business, form unknown",
+       "A corporation",
+       "An unincorporated entity*"
+      ]
+     }
+    }
    },
    {
     "text": "The server fills out and signs a proof of service (POS-010) for each person served. File the original and a copy with the clerk within 60 days after you filed the case. In a collections case you have 180 days."

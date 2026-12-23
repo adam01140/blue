@@ -1698,6 +1698,12 @@
                 "type": "checkbox",
                 "nodeId": "gd_kind_name",
                 "textboxText": ""
+              },
+              {
+                "trigger": "I'm under 18 and want to ask the court myself, without a parent or guardian",
+                "type": "checkbox",
+                "nodeId": "gd_kind_minor_alone",
+                "textboxText": ""
               }
             ]
           },
@@ -1707,9 +1713,15 @@
             "pdfs": []
           },
           "alertLogic": {
-            "enabled": false,
+            "enabled": true,
             "message": "",
-            "conditions": []
+            "conditions": [
+              {
+                "prevQuestion": "9",
+                "prevAnswer": "I'm under 18 and want to ask the court myself, without a parent or guardian",
+                "message": "Someone under 18 can't bring this petition alone. A parent signs it and asks the court for you. Your guardian can too, or, when all your parents have died and no guardian was appointed, a near relative or friend (Health and Safety Code section 103430(b); Code of Civil Procedure section 1276(a); form NC-500-INFO, item 1). You can still sign a statement on the petition yourself. Ask a parent or guardian to start this interview and choose the petition for a child under 18. If a court has declared you emancipated, or you need help, ask your court's self-help center (selfhelp.courts.ca.gov)."
+              }
+            ]
           },
           "checklistLogic": {
             "enabled": false,
@@ -1760,7 +1772,8 @@
           "options": [
             "Recognize my change of gender and sex identifier (I am 18 or older)",
             "Recognize the change of gender and sex identifier of a child under 18 (filed by a parent, guardian or other adult)",
-            "Change a name to conform to gender identity, not asking the court to recognize a change of gender"
+            "Change a name to conform to gender identity, not asking the court to recognize a change of gender",
+            "I'm under 18 and want to ask the court myself, without a parent or guardian"
           ],
           "labels": [],
           "nameId": "gd_kind",
@@ -2764,6 +2777,12 @@
                 "type": "checkbox",
                 "nodeId": "nc300_court_why_mar",
                 "textboxText": ""
+              },
+              {
+                "trigger": "None of these is true for this county",
+                "type": "checkbox",
+                "nodeId": "nc300_court_why_none",
+                "textboxText": ""
               }
             ]
           },
@@ -2773,9 +2792,15 @@
             "pdfs": []
           },
           "alertLogic": {
-            "enabled": false,
+            "enabled": true,
             "message": "",
-            "conditions": []
+            "conditions": [
+              {
+                "prevQuestion": "19",
+                "prevAnswer": "None of these is true for this county",
+                "message": "A petition that changes your name goes to the superior court of the county where you live. If you live outside California, it goes to the county that issued your birth certificate (or your child's), or the county where you married (Code of Civil Procedure section 1276; form NC-300-INFO, item 2). Go back to the first page and choose that county. If you only want the court to recognize your gender, without a name change, any county's court can hear it (Health and Safety Code section 103425(a)): go back and answer No name change."
+              }
+            ]
           },
           "checklistLogic": {
             "enabled": false,
@@ -2826,7 +2851,8 @@
           "options": [
             "I live in this county",
             "I live outside California, and my birth certificate, or my child's, was issued in this county",
-            "I live outside California, and I was married in this county"
+            "I live outside California, and I was married in this county",
+            "None of these is true for this county"
           ],
           "labels": [],
           "nameId": "nc300_court_why",
@@ -3516,7 +3542,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "The declaration on the form asks this under penalty of perjury."
+            "text": "You declare this under penalty of perjury. If you must register, the law says the judge has to say no to the name change unless the judge decides it is in the interest of justice and won't put public safety at risk (Code of Civil Procedure section 1279.5). That rule is about the name change, not the request about your gender. If the judge grants the name change, you must tell the police chief of your city, or the county sheriff if you don't live in a city, within 5 working days."
           },
           "infoBox": {
             "enabled": false,
@@ -13962,6 +13988,115 @@
           "placeholder": ""
         },
         {
+          "questionId": 410,
+          "text": "Is this the right court for the child's name change?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "155",
+                "prevAnswer": "Change it as part of this petition"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "Yes",
+                "type": "checkbox",
+                "nodeId": "nc500_venue_yes",
+                "textboxText": ""
+              },
+              {
+                "trigger": "No",
+                "type": "checkbox",
+                "nodeId": "nc500_venue_no",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "410",
+                "prevAnswer": "No",
+                "message": "A name change goes to the superior court of the county where the child lives. For a child who lives outside California, it goes to the county that issued the child's birth certificate (Code of Civil Procedure section 1276; form NC-500-INFO, item 2). Go back to the first page and choose that county. If you only want the court to recognize the child's gender, without a name change, any county's court can hear it (form NC-500-INFO, item 2): go back and answer No name change."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "A name change goes to the court of the county where the child lives. For a child who lives outside California, it goes to the county that issued the child's birth certificate (form NC-500, item 10c)."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "labels": [],
+          "nameId": "nc500_venue",
+          "placeholder": ""
+        },
+        {
           "questionId": 156,
           "text": "What is the full name the child wants to have?",
           "type": "text",
@@ -13969,8 +14104,8 @@
             "enabled": true,
             "conditions": [
               {
-                "prevQuestion": "155",
-                "prevAnswer": "Change it as part of this petition"
+                "prevQuestion": "410",
+                "prevAnswer": "Yes"
               }
             ]
           },
@@ -15424,6 +15559,12 @@
                 "type": "checkbox",
                 "nodeId": "nc200_court_bc",
                 "textboxText": ""
+              },
+              {
+                "trigger": "None of these is true for this county",
+                "type": "checkbox",
+                "nodeId": "nc200_court_none",
+                "textboxText": ""
               }
             ]
           },
@@ -15433,9 +15574,15 @@
             "pdfs": []
           },
           "alertLogic": {
-            "enabled": false,
+            "enabled": true,
             "message": "",
-            "conditions": []
+            "conditions": [
+              {
+                "prevQuestion": "198",
+                "prevAnswer": "None of these is true for this county",
+                "message": "A name change goes to the superior court of the county where the person whose name is changing lives. If they live outside California, it goes to the county that issued the birth certificate or the marriage license they want changed (Code of Civil Procedure section 1276; form NC-200-INFO, item 1). Go back to the first page and choose that county."
+              }
+            ]
           },
           "checklistLogic": {
             "enabled": false,
@@ -15486,7 +15633,8 @@
           "options": [
             "The person whose name is changing lives in this county",
             "They live outside California, and want the name changed on a marriage license from this county",
-            "They live outside California, and want the name changed on a birth certificate (theirs or their child's) issued in this county"
+            "They live outside California, and want the name changed on a birth certificate (theirs or their child's) issued in this county",
+            "None of these is true for this county"
           ],
           "labels": [],
           "nameId": "nc200_court",
@@ -16790,7 +16938,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "The declaration on the form asks this under penalty of perjury."
+            "text": "You declare this under penalty of perjury. If you must register, the law says the judge has to say no unless the judge decides the new name is in the interest of justice and won't put public safety at risk (Code of Civil Procedure section 1279.5). If the judge grants it, you must tell the police chief of your city, or the county sheriff if you don't live in a city, within 5 working days."
           },
           "infoBox": {
             "enabled": false,
@@ -25425,7 +25573,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 25,
-  "questionCounter": 410,
+  "questionCounter": 411,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Change of Gender and Name",
@@ -27031,6 +27179,18 @@
           "nc300_in_custody"
         ]
       }
+    },
+    {
+      "nameId": "nc300_adult_age_check",
+      "_why": "Scenario rollout (December 15, 2026): NC-300 item 1 says the petitioner \"is 18 years old or older\", and NC-300-INFO item 1 says minors must use NC-500, which a parent, guardian, or near relative or friend signs (Health and Safety Code 103430(b)). A birth date under 18 on the adult petition holds Next. Today minus the birth date, both as YYYYMMDD, is under 180000 until the 18th birthday (the N-400's rule). The fill buttons date the birth 900 months back.",
+      "formula": {
+        "expr": "(digits(current_date, 5, 4) * 10000 + digits(current_date, 1, 2) * 100 + digits(current_date, 3, 2)) - digits(nc300_dob) < 180000",
+        "when": "nc300_dob"
+      },
+      "fillDate": {
+        "months": -900
+      },
+      "holdNext": "This petition is only for people 18 or older (form NC-300, item 1). From your date of birth, you are not 18 yet. For someone under 18, a parent or guardian asks the court and signs the petition (Health and Safety Code section 103430(b); form NC-500-INFO, item 1). Ask a parent or guardian to start this interview and choose the petition for a child under 18. If the date is wrong, fix it to go on."
     },
     {
       "nameId": "nc300_any_name",
@@ -29795,6 +29955,18 @@
       }
     },
     {
+      "nameId": "nc500_minor_age_check",
+      "_why": "Scenario rollout (December 15, 2026): NC-500 is only for a person under 18 (NC-500 item 10a(3) \"presently under 18 years of age\"; NC-500-INFO item 4: petitioners 18 or older use NC-300). A child's birth date 18 or more years back holds Next. The fill buttons date the birth 120 months back, so a recorded path never ages past 18.",
+      "formula": {
+        "expr": "(digits(current_date, 5, 4) * 10000 + digits(current_date, 1, 2) * 100 + digits(current_date, 3, 2)) - digits(nc500_dob) >= 180000",
+        "when": "nc500_dob"
+      },
+      "fillDate": {
+        "months": -120
+      },
+      "holdNext": "This petition is only for a child under 18 (form NC-500, item 10a). From the date of birth, the child is 18 or older. An adult asks the court on their own petition (form NC-500-INFO, item 4): they start this interview and choose the petition for themselves. If the date is wrong, fix it to go on."
+    },
+    {
       "nameId": "nc500_co_on",
       "_why": "Two parents file together.",
       "tickWhen": {
@@ -31481,6 +31653,30 @@
           "nc200_ns_more1_yes"
         ]
       }
+    },
+    {
+      "nameId": "nc200_adult_age_check",
+      "_why": "Scenario rollout (December 15, 2026): a person asks for their own name change only at 18 or older; a minor's petition is made by a parent, guardian, or near relative or friend (Code of Civil Procedure 1276(a)(1); NC-200 item 3). A birth date under 18 on 'My own name' holds Next. Today minus the birth date, both as YYYYMMDD, is under 180000 until the 18th birthday. The fill buttons date the birth 900 months back.",
+      "formula": {
+        "expr": "(digits(current_date, 5, 4) * 10000 + digits(current_date, 1, 2) * 100 + digits(current_date, 3, 2)) - digits(nc200_s_dob) < 180000",
+        "when": "nc200_s_dob"
+      },
+      "fillDate": {
+        "months": -900
+      },
+      "holdNext": "Asking for your own name change is only for people 18 or older. From your date of birth, you are not 18 yet. For someone under 18, a parent, guardian, or near relative asks the court (Code of Civil Procedure section 1276(a); form NC-200, item 3). Ask a parent or guardian to start this interview and choose a child's name. If the date is wrong, fix it to go on."
+    },
+    {
+      "nameId": "nc200_minor_age_check",
+      "_why": "Scenario rollout (December 15, 2026): the child's choice is for a person under 18; an adult petitions for their own name (Code of Civil Procedure 1276(a)(1)). A child's birth date 18 or more years back holds Next. The fill buttons date the birth 120 months back, so a recorded path never ages past 18.",
+      "formula": {
+        "expr": "(digits(current_date, 5, 4) * 10000 + digits(current_date, 1, 2) * 100 + digits(current_date, 3, 2)) - digits(nc200_c_dob) >= 180000",
+        "when": "nc200_c_dob"
+      },
+      "fillDate": {
+        "months": -120
+      },
+      "holdNext": "A child's name change is for someone under 18 (form NC-200, item 5a). From the date of birth, the child is 18 or older. An adult asks for their own name change (Code of Civil Procedure section 1276(a)): they start this interview and choose their own name. If the date is wrong, fix it to go on."
     },
     {
       "nameId": "nc500_co_on",
@@ -36177,7 +36373,6 @@
             "nc300_gender_dropdown": "Nonbinary",
             "nc300_res": "I live outside California, and want a change to a California certificate",
             "nc300_res_dropdown": "I live outside California, and want a change to a California certificate",
-            "nc300_dob": "2024-06-15",
             "nc300_name": "Change it as part of this petition",
             "nc300_name_dropdown": "Change it as part of this petition",
             "nc300_proposed_q": "nc300_proposed_q",
@@ -36575,7 +36770,6 @@
             "nc300_present_name": "gd_name Maria Elena Rodriguez-Vasquez 184[end]",
             "nc300_bcf": true,
             "nc300_proposed": "nc300_proposed_q",
-            "nc300_dob_box": "06-15-2024",
             "nc300_birthplace_box": "nc300_birthplace",
             "nc300_res_street": "gd_street Maria Elena Rodriguez-Vasquez 1847 North Willowbroo[end]",
             "nc300_res_city": "gd_city Maria Elenax[end]",
@@ -36645,7 +36839,6 @@
             "nc312_date": "06-15-2024",
             "nc312_county": "nc300_mar_county",
             "nc312_myname": "nc300_mar_myname",
-            "nc312_mydob": "06-15-2024",
             "nc312_spouse": "nc300_mar_spouse",
             "nc312_spouse_dob": "06-15-2024",
             "nc312_confidential": true,
@@ -36896,7 +37089,7 @@
             "question-container-407"
           ],
           "markers": true,
-          "logic": "51141:1an6u88"
+          "logic": "51447:17lug10"
         },
         "minimum": {
           "values": {
@@ -36942,7 +37135,6 @@
             "nc200_ch_zip_code": "90210",
             "nc200_ch_county": "nc200_ch_county",
             "nc200_c_proposed": "nc200_c_proposed",
-            "nc200_c_dob": "2024-06-15",
             "nc200_c_birthplace": "nc200_c_birthplace",
             "nc200_c_bcs": "Female",
             "nc200_c_bcs_dropdown": "Female",
@@ -36988,7 +37180,6 @@
             "nc200_res_zip_code": "90210",
             "nc200_present": "nc200_child",
             "nc200_proposed": "nc200_c_proposed",
-            "nc200_dob_box": "06-15-2024",
             "nc200_under18": true,
             "nc200_birthplace_box": "nc200_c_birthplace",
             "nc200_bc_female": true,
@@ -37088,9 +37279,9 @@
             "question-container-380"
           ],
           "markers": true,
-          "logic": "51141:1an6u88"
+          "logic": "51447:17lug10"
         },
-        "bakedAt": "2026-12-15T08:00:58.074Z"
+        "bakedAt": "2026-12-16T05:41:32.654Z"
       },
       "section": {
         "maximum": {
@@ -37125,7 +37316,6 @@
             "nc300_gender_dropdown": "Nonbinary",
             "nc300_res": "I live outside California, and want a change to a California certificate",
             "nc300_res_dropdown": "I live outside California, and want a change to a California certificate",
-            "nc300_dob": "2024-06-15",
             "nc300_name": "Change it as part of this petition",
             "nc300_name_dropdown": "Change it as part of this petition",
             "nc300_proposed_q": "nc300_proposed_q",
@@ -37523,7 +37713,6 @@
             "nc300_present_name": "gd_name Maria Elena Rodriguez-Vasquez 184[end]",
             "nc300_bcf": true,
             "nc300_proposed": "nc300_proposed_q",
-            "nc300_dob_box": "06-15-2024",
             "nc300_birthplace_box": "nc300_birthplace",
             "nc300_res_street": "gd_street Maria Elena Rodriguez-Vasquez 1847 North Willowbroo[end]",
             "nc300_res_city": "gd_city Maria Elenax[end]",
@@ -37593,7 +37782,6 @@
             "nc312_date": "06-15-2024",
             "nc312_county": "nc300_mar_county",
             "nc312_myname": "nc300_mar_myname",
-            "nc312_mydob": "06-15-2024",
             "nc312_spouse": "nc300_mar_spouse",
             "nc312_spouse_dob": "06-15-2024",
             "nc312_confidential": true,
@@ -37848,7 +38036,7 @@
             "question-container-407"
           ],
           "markers": true,
-          "logic": "51126:hyc11f"
+          "logic": "51432:155i7rz"
         },
         "minimum": {
           "values": {
@@ -37894,7 +38082,6 @@
             "nc200_ch_zip_code": "90210",
             "nc200_ch_county": "nc200_ch_county",
             "nc200_c_proposed": "nc200_c_proposed",
-            "nc200_c_dob": "2024-06-15",
             "nc200_c_birthplace": "nc200_c_birthplace",
             "nc200_c_bcs": "Female",
             "nc200_c_bcs_dropdown": "Female",
@@ -37940,7 +38127,6 @@
             "nc200_res_zip_code": "90210",
             "nc200_present": "nc200_child",
             "nc200_proposed": "nc200_c_proposed",
-            "nc200_dob_box": "06-15-2024",
             "nc200_under18": true,
             "nc200_birthplace_box": "nc200_c_birthplace",
             "nc200_bc_female": true,
@@ -38044,11 +38230,11 @@
             "question-container-380"
           ],
           "markers": true,
-          "logic": "51126:hyc11f"
+          "logic": "51432:155i7rz"
         },
-        "bakedAt": "2026-12-15T08:01:16.734Z"
+        "bakedAt": "2026-12-16T05:41:51.271Z"
       }
     },
-    "bakedAt": "2026-12-15T08:01:16.735Z"
+    "bakedAt": "2026-12-16T05:41:51.271Z"
   }
 }

@@ -353,15 +353,33 @@
     ],
     "change-or-end-a-civil-harassment-restraining-order": [
       {
-        "text": "Read your request (CH-600) and sign it. The forms you sign are dated today. If you sign on a later day, cross out the date and write the day you sign. Attach a copy of your current order."
+        "text": "Read your request (CH-600) and sign it. The forms you sign are dated today. If you sign on a later day, cross out the date and write the day you sign. Attach a copy of your current order (CH-130, or CH-730 if it was renewed)."
       },
       {
-        "text": "Attach the extra-space page (MC-025) behind the page it continues.",
+        "if": {
+          "anyForms": [
+            "CIV-010"
+          ]
+        },
+        "text": "A child under 12 makes this request only through an adult the judge names, called a guardian ad litem (Code of Civil Procedure 372 and 374). You sign the child's request (CH-600) for them. Turn in your request to be named (CIV-010) with it, and the order for it (CIV-011) from your packet, with its top filled in. The judge names you by signing CIV-011. If the judge already named you the child's guardian ad litem in this case, you don't need CIV-010 and CIV-011 again: bring a copy of that order instead."
+      },
+      {
+        "if": {
+          "answer": {
+            "ch600civ010_has_property_guardian": [
+              "Yes"
+            ]
+          }
+        },
+        "text": "After you file, give the guardian of the child's estate notice of your request to be named guardian ad litem, with a copy of CIV-010. CIV-010 item 6d asks for this."
+      },
+      {
         "if": {
           "anyForms": [
             "MC-025"
           ]
-        }
+        },
+        "text": "Attach the extra-space page (MC-025) behind the page it continues."
       },
       {
         "text": "Make copies of everything: one for you and one to serve."
@@ -373,47 +391,86 @@
         "text": "Look at CH-610 for your court date and the deadline to serve the other side. The current order stays in effect unless the judge ends it."
       },
       {
-        "text": "Have the other side served with CH-600, CH-610 and a blank response (CH-620). The server must be 18 or older and not you."
+        "if": {
+          "answer": {
+            "ch600_role": [
+              "The restrained person (the person the order is against)"
+            ]
+          }
+        },
+        "text": "The restrained person is asking, so the protected person must be served in person (CH-610, item 4b). An adult who is not you hands them CH-600, CH-610 and a blank response (CH-620). Serving the papers never allows contact the order forbids: the order must still be obeyed."
       },
       {
-        "text": "If you are the restrained person, the papers must be handed to the protected person. If you are the protected person, they can be mailed to the restrained person."
+        "if": {
+          "answer": {
+            "ch600_role": [
+              "The protected person (the person the order protects)"
+            ]
+          }
+        },
+        "text": "The protected person is asking, so the papers can be mailed to the restrained person or handed to them (CH-610, item 4c). An adult who is not you mails or hands them CH-600, CH-610 and a blank response (CH-620)."
       },
       {
-        "text": "To have the sheriff serve, give them the request for sheriff service (SER-001) and the papers. The sheriff gives you a proof of service to file or bring to your hearing.",
         "if": {
           "anyForms": [
             "SER-001"
           ]
-        }
+        },
+        "text": "To have the sheriff serve, give them the request for sheriff service (SER-001) and the papers. The sheriff gives you a proof of service to file or bring to your hearing."
       },
       {
-        "text": "The server signs a proof of service: CH-200 if they handed over the papers, CH-250 if they mailed them. File it with the clerk or bring it to your hearing.",
         "if": {
           "anyForms": [
-            "CH-200",
-            "CH-250"
+            "CH-200"
           ]
-        }
+        },
+        "text": "If the papers were handed to the restrained person, the server fills out and signs the Proof of Personal Service (CH-200) in your packet. File it with the clerk or bring it to your hearing."
       },
       {
-        "text": "Turn in your interpreter request (INT-300) or disability accommodation request (MC-410) early. Give MC-410 to the court's ADA coordinator, not with your case papers.",
+        "if": {
+          "anyForms": [
+            "CH-250"
+          ]
+        },
+        "text": "If the papers were mailed, the server fills out and signs the Proof of Service by Mail (CH-250) in your packet. File it with the clerk or bring it to your hearing."
+      },
+      {
+        "if": {
+          "anyForms": [
+            "FL-330"
+          ]
+        },
+        "text": "Your server fills out and signs the Proof of Personal Service in your packet (FL-330). CH-200 is only for papers handed to the restrained person, so it doesn't fit here. File FL-330 with the clerk or bring it to your hearing."
+      },
+      {
         "if": {
           "anyForms": [
             "INT-300",
             "MC-410"
           ]
-        }
+        },
+        "text": "Turn in your interpreter request (INT-300) or disability accommodation request (MC-410) early. Give MC-410 to the court's ADA coordinator, not with your case papers."
       },
       {
-        "text": "Go to your hearing. Bring your proof, witnesses and a copy of all your papers."
+        "text": "Go to your hearing. Bring your proof of service, your witnesses and a copy of all your papers. The current order stays in effect until the judge changes or ends it."
       },
       {
-        "text": "The judge's decision goes on the order form (CH-630). Get a signed copy and keep it with you."
+        "text": "The judge's decision goes on the order form (CH-630) in your packet. Bring it to the hearing. Get a signed copy and keep it with you."
       }
     ],
     "change-or-end-an-elder-or-dependent-adult-abuse-restraining-order": [
       {
-        "text": "Read the request (EA-600) and sign it. The forms you sign are dated today. If you sign on a later day, cross out the date and write the day you sign. Attach a copy of the current order."
+        "text": "Read your request (EA-600) and sign it. The forms you sign are dated today. If you sign on a later day, cross out the date and write the day you sign. Attach a copy of the current order (EA-130, or EA-730 if it was renewed)."
+      },
+      {
+        "text": "Your lawyer signs EA-600 too, on the lawyer's line on page 3.",
+        "if": {
+          "answer": {
+            "ea600_has_lawyer": [
+              "Yes"
+            ]
+          }
+        }
       },
       {
         "text": "Attach the extra-space page (MC-025) behind the page it continues.",
@@ -427,19 +484,72 @@
         "text": "Make copies of everything: one for you and one for each person to serve."
       },
       {
-        "text": "File (turn in) the request and the Notice of Hearing (EA-610) with the court clerk. Ask the clerk if there is a fee."
+        "text": "File (turn in) your request and the Notice of Hearing (EA-610) with the court clerk. There is no fee to file them."
       },
       {
-        "text": "Look at EA-610 for the court date and the deadline to serve. The current order stays in effect unless the judge ends it."
+        "text": "Look at EA-610 for your court date and the deadline to serve (item 4a). The current order stays in effect unless the judge ends it."
       },
       {
-        "text": "Have the other side served with EA-600, EA-610 and a blank response (EA-620). The server must be 18 or older and not you."
+        "text": "You are the protected person, so the papers can be mailed to the restrained person or handed to them (EA-610, item 4d). An adult who is not you mails or hands them EA-600, EA-610 and a blank response (EA-620).",
+        "if": {
+          "answer": {
+            "ea600_role": [
+              "I am the protected elder or dependent adult"
+            ]
+          }
+        }
       },
       {
-        "text": "If you are the restrained person, the papers must be handed to the protected person. If someone else first asked for the order for them, serve that person too (mail is okay). If you are the protected person, the restrained person can be served by mail."
+        "text": "You are the restrained person, so the protected person must be served in person (EA-610, item 4b). An adult who is not you hands them EA-600, EA-610 and a blank response (EA-620). Serving the papers never allows contact the order forbids: you must still obey it.",
+        "if": {
+          "answer": {
+            "ea600_role": [
+              "I am the restrained person"
+            ]
+          }
+        }
       },
       {
-        "text": "To have the sheriff serve, give them the request for sheriff service (SER-001) and the papers. The sheriff gives you a proof of service to file or bring to your hearing.",
+        "text": "Someone else first asked for the order for the protected person, so {{ea600_requester_name}} must be served too, in person or by mail (EA-610, item 4b), with the same papers.",
+        "if": {
+          "answer": {
+            "ea600_role": [
+              "I am the restrained person"
+            ],
+            "ea600_requester_different": [
+              "Yes"
+            ]
+          }
+        }
+      },
+      {
+        "text": "You are asking without the protected person's request, so the protected person must be served in person (EA-610, item 4c). The restrained person must be served too, by mail or in person. An adult who is not you serves each of them with EA-600, EA-610 and a blank response (EA-620).",
+        "if": {
+          "answer": {
+            "ea600_role": [
+              "I am a conservator or another person (for example the person who asked for the order for the elder or dependent adult)"
+            ],
+            "ea600_at_request": [
+              "No"
+            ]
+          }
+        }
+      },
+      {
+        "text": "You are asking at the protected person's request, so the restrained person is served, by mail or in person (EA-610, item 4a). An adult who is not you mails or hands them EA-600, EA-610 and a blank response (EA-620).",
+        "if": {
+          "answer": {
+            "ea600_role": [
+              "I am a conservator or another person (for example the person who asked for the order for the elder or dependent adult)"
+            ],
+            "ea600_at_request": [
+              "Yes"
+            ]
+          }
+        }
+      },
+      {
+        "text": "To have the sheriff or marshal serve, give them the request for sheriff service (SER-001) and the papers. Each person they serve has a SER-001 of their own. The sheriff gives you a proof of service to file or bring to your hearing.",
         "if": {
           "anyForms": [
             "SER-001"
@@ -447,10 +557,25 @@
         }
       },
       {
-        "text": "The server signs a proof of service: EA-200 if they handed over the papers, EA-250 if they mailed them. File it with the clerk or bring it to the hearing.",
+        "text": "If the papers are handed to the restrained person, the server fills out and signs the Proof of Personal Service (EA-200) in your packet. File it with the clerk or bring it to your hearing.",
         "if": {
           "anyForms": [
-            "EA-200",
+            "EA-200"
+          ]
+        }
+      },
+      {
+        "text": "Your server fills out and signs a Proof of Personal Service (FL-330) in your packet for each person they hand the papers to, other than the restrained person. EA-200 is only for papers handed to the restrained person, so it doesn't fit here. File it with the clerk or bring it to your hearing.",
+        "if": {
+          "anyForms": [
+            "FL-330"
+          ]
+        }
+      },
+      {
+        "text": "If the papers are mailed, the server fills out and signs the Proof of Service of Response by Mail (EA-250) in your packet. EA-610 names this form for mailed papers, and its item 5a names the person they were mailed to. The server must live or work in the county where they mail them. File it with the clerk or bring it to your hearing.",
+        "if": {
+          "anyForms": [
             "EA-250"
           ]
         }
@@ -465,18 +590,45 @@
         }
       },
       {
-        "text": "Go to the hearing. Bring your proof, witnesses and a copy of all the papers."
+        "text": "Go to your hearing. Bring your proof of service, your witnesses and a copy of all your papers. The current order stays in effect until the judge changes or ends it."
       },
       {
-        "text": "The judge's decision goes on the order form (EA-630). Get a signed copy and keep it."
+        "text": "The judge's decision goes on the order form (EA-630) in your packet. Bring it to the hearing. Get a signed copy and keep it with you."
       }
     ],
     "end-a-gun-violence-restraining-order": [
       {
-        "text": "Check that you can ask now. You can ask to end the order only once a year while it lasts, and once a year during a renewal. If the court said no before, wait a year."
+        "text": "Read your request (GV-600) and sign it. The forms you sign are dated today. If you sign on a later day, cross out the date and write the day you sign."
       },
       {
-        "text": "Read your request (GV-600) and sign it. The forms you sign are dated today. If you sign on a later day, cross out the date and write the day you sign. Attach a copy of your current order."
+        "text": "Attach a copy of your current order (GV-030) behind your request. Your request says it is attached (GV-600, item 3b).",
+        "if": {
+          "answer": {
+            "gv600_order": [
+              "Gun Violence Restraining Order After Hearing on EPO-002 (form GV-030)"
+            ]
+          }
+        }
+      },
+      {
+        "text": "Attach a copy of your current order (GV-130) behind your request. Your request says it is attached (GV-600, item 3b).",
+        "if": {
+          "answer": {
+            "gv600_order": [
+              "Gun Violence Restraining Order After Hearing or On Consent to Gun Violence Restraining Order and Surrender of Firearms (form GV-130)"
+            ]
+          }
+        }
+      },
+      {
+        "text": "Attach a copy of your current order, the renewal order (GV-730), behind your request. Your request says it is attached (GV-600, item 3b).",
+        "if": {
+          "answer": {
+            "gv600_order": [
+              "Order on Request to Renew Gun Violence Restraining Order (form GV-730)"
+            ]
+          }
+        }
       },
       {
         "text": "Attach the extra-space page (MC-025) behind the page it continues.",
@@ -490,16 +642,16 @@
         "text": "Make copies of everything: one for you and one to serve."
       },
       {
-        "text": "File (turn in) your request and the Notice of Hearing (GV-610) with the court clerk. Ask the clerk if there is a fee."
+        "text": "File (turn in) your request and the Notice of Hearing (GV-610) with the court clerk. There is no fee to file them (Penal Code section 18121)."
       },
       {
-        "text": "Look at item 4 of GV-610. It says if the papers must be handed over or can be mailed, and the deadline."
+        "text": "Look at GV-610 for your court date. Its item 4 says if the papers must be handed to the petitioner (4a) or may be mailed (4b), and how many days before the hearing. The current order stays in effect unless the judge ends it."
       },
       {
-        "text": "Have them served with GV-600, GV-610 and a blank response (GV-620). The server must be 18 or older and not you."
+        "text": "An adult who is not you serves the petitioner, {{gv600_petitioner_name}}, with your request (GV-600, with the order attached), GV-610 and a blank response (GV-620)."
       },
       {
-        "text": "To have the sheriff serve, give them the request for sheriff service (SER-001) and the papers. The sheriff gives you a proof of service to file or bring to your hearing.",
+        "text": "To have the sheriff or marshal serve, give them the request for sheriff service (SER-001) and the papers. SER-001 (page 5) says serving a gun violence restraining order is free; ask the sheriff's office if that covers this request. The sheriff gives you a proof of service to file or bring to your hearing.",
         "if": {
           "anyForms": [
             "SER-001"
@@ -507,12 +659,33 @@
         }
       },
       {
-        "text": "The server fills out and signs the Proof of Personal Service (GV-200) or the Proof of Service by Mail (GV-250). File it with the clerk or bring it to your hearing.",
+        "text": "Your server hands the papers to the petitioner, then fills out and signs the Proof of Personal Service (FL-330) in your packet. GV-200 is only for papers handed to the restrained person, so it doesn't fit here. File FL-330 with the clerk or bring it to your hearing.",
         "if": {
-          "anyForms": [
-            "GV-200",
-            "GV-250"
-          ]
+          "answer": {
+            "gv600_serve": [
+              "Someone else will hand the papers to them in person"
+            ]
+          }
+        }
+      },
+      {
+        "text": "The papers may be mailed only if GV-610 item 4b is checked. Then your server mails them to the petitioner or the petitioner's lawyer, and fills out and signs the Proof of Service by Mail (GV-250) in your packet. The server must be 18 or older, not a party, and live or work in the county where they mail them. File it with the clerk or bring it to your hearing. If item 4a is checked instead, the papers must be handed over: come back and choose the sheriff or someone else to hand them over.",
+        "if": {
+          "answer": {
+            "gv600_serve": [
+              "Someone will mail the papers to them"
+            ]
+          }
+        }
+      },
+      {
+        "text": "You don't know yet how the papers will be served, so your packet has both proofs. If GV-610 item 4a is checked, the papers must be handed to the petitioner, and your server signs the Proof of Personal Service (FL-330). If item 4b is checked, they may be mailed, and your server signs the Proof of Service by Mail (GV-250); they must live or work in the county where they mail them. File the signed proof with the clerk or bring it to your hearing.",
+        "if": {
+          "answer": {
+            "gv600_serve": [
+              "I don't know yet"
+            ]
+          }
         }
       },
       {
@@ -525,10 +698,13 @@
         }
       },
       {
-        "text": "Go to your hearing. Bring your proof, witnesses and a copy of all your papers."
+        "text": "The petitioner may answer on GV-620 and must have a copy mailed to you before the hearing. Go to your hearing. Bring your proof of service, your witnesses and a copy of all your papers."
       },
       {
-        "text": "Keep obeying the current order until the judge ends it. The judge's decision goes on the order form (GV-630). Keep a signed copy."
+        "text": "The judge's decision goes on the order form (GV-630) in your packet. Bring it to the hearing. Get a signed copy and keep it with you. Keep obeying the current order until the judge ends it."
+      },
+      {
+        "text": "If the judge ends the order, firearms you turned in don't come back by themselves. Ask the law enforcement agency or gun dealer that holds them. Before law enforcement returns them, the California Department of Justice must approve your Law Enforcement Release Application (Penal Code section 33850)."
       }
     ]
   }

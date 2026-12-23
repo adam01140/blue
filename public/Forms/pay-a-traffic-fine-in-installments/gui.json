@@ -5,12 +5,265 @@
       "sectionName": "Your Ticket",
       "questions": [
         {
-          "questionId": 1,
-          "text": "What do you want to pay in installments?",
+          "questionId": 38,
+          "text": "What is your ticket for?",
           "type": "dropdown",
           "logic": {
             "enabled": false,
             "conditions": []
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "A traffic infraction, like speeding or running a red light",
+                "type": "checkbox",
+                "nodeId": "tr310_kind_infraction",
+                "textboxText": ""
+              },
+              {
+                "trigger": "A traffic infraction, but my ticket says I must go to court",
+                "type": "checkbox",
+                "nodeId": "tr310_kind_must_appear",
+                "textboxText": ""
+              },
+              {
+                "trigger": "A misdemeanor",
+                "type": "checkbox",
+                "nodeId": "tr310_kind_misdemeanor",
+                "textboxText": ""
+              },
+              {
+                "trigger": "A parking ticket",
+                "type": "checkbox",
+                "nodeId": "tr310_kind_parking",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "38",
+                "prevAnswer": "A traffic infraction, but my ticket says I must go to court",
+                "message": "These agreements are only for tickets that don't require you to go to court (Vehicle Code section 40510.5; forms TR-300 and TR-310, item 1). Go to court on the date on your ticket. There you can ask the judge to let you pay over time, or to look at what you can afford to pay (California Rules of Court, rule 4.335). The court's self-help center can help for free."
+              },
+              {
+                "prevQuestion": "38",
+                "prevAnswer": "A misdemeanor",
+                "message": "These agreements are not for misdemeanors. They are only for traffic infractions (Vehicle Code section 40510.5; forms TR-300 and TR-310, item 1). A misdemeanor is a more serious crime that can bring jail time. The judge in your criminal case decides how its fine is paid, and can let you pay over time (Penal Code section 1205). Ask the court's clerk how to ask the judge for help paying it. The court's self-help center can help for free."
+              },
+              {
+                "prevQuestion": "38",
+                "prevAnswer": "A parking ticket",
+                "message": "These agreements are not for parking tickets (forms TR-300 and TR-310, item 1). A parking ticket goes first to the city or agency that gave it to you, not to the court. If you can't afford it, ask that agency for a payment plan. It must offer one to people with a low income or who get public benefits (Vehicle Code section 40220). Your parking ticket says how to reach them."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "These agreements are only for traffic infractions that don't require you to go to court, like most speeding and red-light tickets (forms TR-300 and TR-310, item 1). Your ticket or the court's notice says if you must go to court."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "A traffic infraction, like speeding or running a red light",
+            "A traffic infraction, but my ticket says I must go to court",
+            "A misdemeanor",
+            "A parking ticket"
+          ],
+          "labels": [],
+          "nameId": "tr310_ticket_kind",
+          "placeholder": ""
+        },
+        {
+          "questionId": 39,
+          "text": "Does your ticket have a 'fix-it' violation?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "38",
+                "prevAnswer": "A traffic infraction, like speeding or running a red light"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "No",
+                "type": "checkbox",
+                "nodeId": "tr310_fixit_no",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Yes, and I have proof that I fixed it",
+                "type": "checkbox",
+                "nodeId": "tr310_fixit_proof",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Yes, but I haven't fixed it or don't have proof yet",
+                "type": "checkbox",
+                "nodeId": "tr310_fixit_no_proof",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "39",
+                "prevAnswer": "Yes, but I haven't fixed it or don't have proof yet",
+                "message": "With either agreement, you give the court proof of correction for every fix-it violation (forms TR-300 and TR-310, item 2; Vehicle Code section 40510.5). First fix the problem. Then have the proof of correction on your ticket signed, often by a police officer (California Courts Self-Help Guide). Then come back before your court date. If your ticket is only a fix-it violation, showing the proof and paying the $25 fee may be all you need."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "A 'fix-it' violation is a problem you can correct, like a broken light or an expired registration. Your ticket says if a violation is correctable."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "No",
+            "Yes, and I have proof that I fixed it",
+            "Yes, but I haven't fixed it or don't have proof yet"
+          ],
+          "labels": [],
+          "nameId": "tr310_fixit",
+          "placeholder": ""
+        },
+        {
+          "questionId": 1,
+          "text": "What do you want to pay in installments?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "39",
+                "prevAnswer": "No"
+              },
+              {
+                "prevQuestion": "39",
+                "prevAnswer": "Yes, and I have proof that I fixed it"
+              }
+            ]
           },
           "jump": {
             "enabled": false,
@@ -35,6 +288,12 @@
                 "type": "checkbox",
                 "nodeId": "tr310_which_tvs",
                 "textboxText": ""
+              },
+              {
+                "trigger": "Neither. I can't afford even small monthly payments",
+                "type": "checkbox",
+                "nodeId": "tr310_which_cant_afford",
+                "textboxText": ""
               }
             ]
           },
@@ -44,9 +303,15 @@
             "pdfs": []
           },
           "alertLogic": {
-            "enabled": false,
+            "enabled": true,
             "message": "",
-            "conditions": []
+            "conditions": [
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Neither. I can't afford even small monthly payments",
+                "message": "If you can't afford even small monthly payments, you can ask the court to look at what you can afford to pay. The court can lower the fine, give you more time, set up smaller payments, or let you do community service (California Rules of Court, rule 4.335). FormStar's \"Can't Afford to Pay Fine\" interview helps you ask (form TR-320). The court's self-help center can help for free."
+              }
+            ]
           },
           "checklistLogic": {
             "enabled": false,
@@ -96,7 +361,8 @@
           },
           "options": [
             "The bail for my ticket (pay and forfeit bail)",
-            "Traffic violator school fees"
+            "Traffic violator school fees",
+            "Neither. I can't afford even small monthly payments"
           ],
           "labels": [],
           "nameId": "tr310_which",
@@ -622,7 +888,7 @@
               {
                 "prevQuestion": "6",
                 "prevAnswer": "It has passed",
-                "message": "This agreement is only for a ticket whose court appearance date, or extension date, has not passed yet (form TR-300). You said it has passed. The court decides whether to allow installment payments, so ask the court's clerk what you can still do."
+                "message": "Both agreements are only for a ticket whose court date, or extension date, hasn't passed yet (forms TR-300 and TR-310, item 2; Vehicle Code section 40510.5). Once it has passed, or after a judge has decided your case, ask the court's clerk what you can still do. The court may have added a late fee of up to $100. If you can't afford to pay, FormStar's \"Can't Afford to Pay Fine\" interview asks the court to look at what you can pay (form TR-320)."
               }
             ]
           },
@@ -638,7 +904,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "The form says your court appearance date or extension date has not passed, and that you are providing proof of correction for any correctable violations (\"fix-it\" tickets)."
+            "text": "Your court date is on your ticket or the court's notice. An extension date is a later date the court gave you."
           },
           "infoBox": {
             "enabled": false,
@@ -1255,6 +1521,102 @@
           "placeholder": ""
         },
         {
+          "questionId": 13,
+          "text": "What did the court set for paying the rest?",
+          "type": "text",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "11",
+                "prevAnswer": "Another way the court set"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "In the court's words, for example: the full remaining balance by March 15, 2027."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "tr300_other_text",
+          "placeholder": ""
+        },
+        {
           "questionId": 12,
           "text": "What are the monthly installments?",
           "type": "multipleTextboxes",
@@ -1357,24 +1719,17 @@
               "order": 1
             },
             {
-              "type": "label",
-              "label": "Day of the month it is due (for example 15th)",
-              "nodeId": "tr300_day",
-              "order": 2,
-              "prefill": ""
-            },
-            {
               "type": "date",
               "label": "First monthly payment on (date)",
               "nodeId": "tr300_start",
-              "order": 3,
+              "order": 2,
               "prefill": ""
             },
             {
               "type": "date",
               "label": "Paid in full on or before (date)",
               "nodeId": "tr300_end",
-              "order": 4,
+              "order": 3,
               "prefill": ""
             }
           ],
@@ -1383,11 +1738,6 @@
               "label": "",
               "nameId": "tr300_monthly",
               "placeholder": "tr300_monthly"
-            },
-            {
-              "label": "",
-              "nameId": "tr300_day",
-              "placeholder": "tr300_day"
             },
             {
               "label": "",
@@ -1402,102 +1752,6 @@
           ],
           "amounts": [],
           "nodeId": "tr300_installments"
-        },
-        {
-          "questionId": 13,
-          "text": "What did the court set for paying the rest?",
-          "type": "text",
-          "logic": {
-            "enabled": true,
-            "conditions": [
-              {
-                "prevQuestion": "11",
-                "prevAnswer": "Another way the court set"
-              }
-            ]
-          },
-          "jump": {
-            "enabled": false,
-            "conditions": []
-          },
-          "conditionalPDF": {
-            "enabled": false,
-            "pdfName": "",
-            "answer": "Yes"
-          },
-          "hiddenLogic": {
-            "enabled": false,
-            "configs": []
-          },
-          "pdfLogic": {
-            "enabled": false,
-            "conditions": [],
-            "pdfs": []
-          },
-          "alertLogic": {
-            "enabled": false,
-            "message": "",
-            "conditions": []
-          },
-          "checklistLogic": {
-            "enabled": false,
-            "conditions": []
-          },
-          "conditionalAlert": {
-            "enabled": false,
-            "prevQuestion": "",
-            "prevAnswer": "",
-            "text": ""
-          },
-          "subtitle": {
-            "enabled": true,
-            "text": "In the court's words, for example: the full remaining balance by March 15, 2027."
-          },
-          "infoBox": {
-            "enabled": false,
-            "text": ""
-          },
-          "pdfPreview": {
-            "enabled": false,
-            "trigger": "",
-            "title": "",
-            "file": "",
-            "priceId": "",
-            "attachment": "Preview Only",
-            "filename": ""
-          },
-          "latexPreview": {
-            "enabled": false,
-            "trigger": "",
-            "title": "",
-            "filename": "",
-            "content": "",
-            "priceId": "",
-            "attachment": "Preview Only"
-          },
-          "status": {
-            "enabled": false,
-            "trigger": "",
-            "title": ""
-          },
-          "hardAlert": {
-            "enabled": false,
-            "trigger": "",
-            "title": ""
-          },
-          "options": [],
-          "labels": [],
-          "linking": {
-            "enabled": false,
-            "targetId": ""
-          },
-          "image": {
-            "url": "",
-            "width": 0,
-            "height": 0
-          },
-          "nameId": "tr300_other_text",
-          "placeholder": ""
         }
       ]
     },
@@ -1561,7 +1815,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "It is printed under your signature."
+            "text": "Leave this blank if you don't have one. It is printed under your signature."
           },
           "infoBox": {
             "enabled": false,
@@ -1607,7 +1861,8 @@
             "height": 0
           },
           "nameId": "tr300_dl",
-          "placeholder": ""
+          "placeholder": "",
+          "required": false
         },
         {
           "questionId": 15,
@@ -1617,8 +1872,16 @@
             "enabled": true,
             "conditions": [
               {
-                "prevQuestion": "14",
+                "prevQuestion": "11",
+                "prevAnswer": "In monthly installments"
+              },
+              {
+                "prevQuestion": "13",
                 "prevAnswer": "Any Text"
+              },
+              {
+                "prevQuestion": "7",
+                "prevAnswer": "No"
               }
             ]
           },
@@ -1767,8 +2030,16 @@
             "enabled": true,
             "conditions": [
               {
-                "prevQuestion": "14",
+                "prevQuestion": "11",
+                "prevAnswer": "In monthly installments"
+              },
+              {
+                "prevQuestion": "13",
                 "prevAnswer": "Any Text"
+              },
+              {
+                "prevQuestion": "7",
+                "prevAnswer": "No"
               }
             ]
           },
@@ -2006,7 +2277,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "Optional. It is printed under your signature."
+            "text": "Optional. Leave it blank if you have no phone. It is printed under your signature."
           },
           "infoBox": {
             "enabled": false,
@@ -3017,6 +3288,102 @@
           "placeholder": ""
         },
         {
+          "questionId": 29,
+          "text": "What did the court set for paying the rest?",
+          "type": "text",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "27",
+                "prevAnswer": "Another way the court set"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "In the court's words, for example: the full remaining balance by March 15, 2027."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "tr310_other_text",
+          "placeholder": ""
+        },
+        {
           "questionId": 28,
           "text": "What are the monthly installments?",
           "type": "multipleTextboxes",
@@ -3119,24 +3486,17 @@
               "order": 1
             },
             {
-              "type": "label",
-              "label": "Day of the month it is due (for example 15th)",
-              "nodeId": "tr310_day",
-              "order": 2,
-              "prefill": ""
-            },
-            {
               "type": "date",
               "label": "First monthly payment on (date)",
               "nodeId": "tr310_start",
-              "order": 3,
+              "order": 2,
               "prefill": ""
             },
             {
               "type": "date",
               "label": "Paid in full on or before (date)",
               "nodeId": "tr310_end",
-              "order": 4,
+              "order": 3,
               "prefill": ""
             }
           ],
@@ -3145,11 +3505,6 @@
               "label": "",
               "nameId": "tr310_monthly",
               "placeholder": "tr310_monthly"
-            },
-            {
-              "label": "",
-              "nameId": "tr310_day",
-              "placeholder": "tr310_day"
             },
             {
               "label": "",
@@ -3164,102 +3519,6 @@
           ],
           "amounts": [],
           "nodeId": "tr310_installments"
-        },
-        {
-          "questionId": 29,
-          "text": "What did the court set for paying the rest?",
-          "type": "text",
-          "logic": {
-            "enabled": true,
-            "conditions": [
-              {
-                "prevQuestion": "27",
-                "prevAnswer": "Another way the court set"
-              }
-            ]
-          },
-          "jump": {
-            "enabled": false,
-            "conditions": []
-          },
-          "conditionalPDF": {
-            "enabled": false,
-            "pdfName": "",
-            "answer": "Yes"
-          },
-          "hiddenLogic": {
-            "enabled": false,
-            "configs": []
-          },
-          "pdfLogic": {
-            "enabled": false,
-            "conditions": [],
-            "pdfs": []
-          },
-          "alertLogic": {
-            "enabled": false,
-            "message": "",
-            "conditions": []
-          },
-          "checklistLogic": {
-            "enabled": false,
-            "conditions": []
-          },
-          "conditionalAlert": {
-            "enabled": false,
-            "prevQuestion": "",
-            "prevAnswer": "",
-            "text": ""
-          },
-          "subtitle": {
-            "enabled": true,
-            "text": "In the court's words, for example: the full remaining balance by March 15, 2027."
-          },
-          "infoBox": {
-            "enabled": false,
-            "text": ""
-          },
-          "pdfPreview": {
-            "enabled": false,
-            "trigger": "",
-            "title": "",
-            "file": "",
-            "priceId": "",
-            "attachment": "Preview Only",
-            "filename": ""
-          },
-          "latexPreview": {
-            "enabled": false,
-            "trigger": "",
-            "title": "",
-            "filename": "",
-            "content": "",
-            "priceId": "",
-            "attachment": "Preview Only"
-          },
-          "status": {
-            "enabled": false,
-            "trigger": "",
-            "title": ""
-          },
-          "hardAlert": {
-            "enabled": false,
-            "trigger": "",
-            "title": ""
-          },
-          "options": [],
-          "labels": [],
-          "linking": {
-            "enabled": false,
-            "targetId": ""
-          },
-          "image": {
-            "url": "",
-            "width": 0,
-            "height": 0
-          },
-          "nameId": "tr310_other_text",
-          "placeholder": ""
         }
       ]
     },
@@ -3323,7 +3582,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "It is printed under your signature."
+            "text": "Leave this blank if you don't have one. It is printed under your signature."
           },
           "infoBox": {
             "enabled": false,
@@ -3369,7 +3628,8 @@
             "height": 0
           },
           "nameId": "tr310_dl",
-          "placeholder": ""
+          "placeholder": "",
+          "required": false
         },
         {
           "questionId": 31,
@@ -3379,8 +3639,16 @@
             "enabled": true,
             "conditions": [
               {
-                "prevQuestion": "30",
+                "prevQuestion": "27",
+                "prevAnswer": "In monthly installments, within 90 days"
+              },
+              {
+                "prevQuestion": "29",
                 "prevAnswer": "Any Text"
+              },
+              {
+                "prevQuestion": "22",
+                "prevAnswer": "No"
               }
             ]
           },
@@ -3529,8 +3797,16 @@
             "enabled": true,
             "conditions": [
               {
-                "prevQuestion": "30",
+                "prevQuestion": "27",
+                "prevAnswer": "In monthly installments, within 90 days"
+              },
+              {
+                "prevQuestion": "29",
                 "prevAnswer": "Any Text"
+              },
+              {
+                "prevQuestion": "22",
+                "prevAnswer": "No"
               }
             ]
           },
@@ -3768,7 +4044,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "Optional. It is printed under your signature."
+            "text": "Optional. Leave it blank if you have no phone. It is printed under your signature."
           },
           "infoBox": {
             "enabled": false,
@@ -4141,7 +4417,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 6,
-  "questionCounter": 38,
+  "questionCounter": 40,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Pay a Traffic Fine in Installments",
@@ -4400,6 +4676,112 @@
       }
     },
     {
+      "nameId": "tr300_initial_check",
+      "_why": "Scenario rollout, December 15, 2026: TR-300 item 5 prints 'Initial Payment (10% minimum)', and the clerk may accept at least 10 percent of the total (Vehicle Code section 40510.5). A first payment under 10% of the total, or over the total, holds Next with what to check; worked in cents so 10% of an odd amount isn't missed by rounding. The remaining balance is worked out (differenceOf), never typed.",
+      "formula": {
+        "expr": "round(tr300_initial * 100, 0) * 10 < round(tr300_total * 100, 0) || tr300_initial > tr300_total",
+        "when": "tr300_initial"
+      },
+      "holdWhere": [
+        "tr300_initial"
+      ],
+      "holdNext": "The first payment must be at least 10% of the total bail, and no more than the total (form TR-300, item 5; Vehicle Code section 40510.5). Check the amounts the court gave you."
+    },
+    {
+      "nameId": "tr300_day_num",
+      "_why": "Scenario rollout follow-up, December 16, 2026: TR-300 item 5 asks the installments 'due on the __ day of each month, starting on (date)'. The day is the first monthly payment's day of the month, so it is worked out from that date (the typed box was dropped, edit-flowchart.js dropBox on a plain question) and printed as 1st, 2nd, 3rd, 4th ... 31st. This is the day as a number.",
+      "formula": {
+        "expr": "digits(tr300_start, 7, 2) * 1",
+        "when": "tr300_start",
+        "plain": true,
+        "decimals": 0,
+        "blankWhenZero": true
+      }
+    },
+    {
+      "nameId": "tr300_day_st",
+      "_why": "Ticked (1) when the worked-out day takes 'st': 1, 21, 31.",
+      "formula": {
+        "expr": "tr300_day_num == 1 || tr300_day_num == 21 || tr300_day_num == 31",
+        "when": "tr300_start",
+        "blankWhenZero": true
+      }
+    },
+    {
+      "nameId": "tr300_day_nd",
+      "_why": "Ticked (1) when the worked-out day takes 'nd': 2, 22.",
+      "formula": {
+        "expr": "tr300_day_num == 2 || tr300_day_num == 22",
+        "when": "tr300_start",
+        "blankWhenZero": true
+      }
+    },
+    {
+      "nameId": "tr300_day_rd",
+      "_why": "Ticked (1) when the worked-out day takes 'rd': 3, 23.",
+      "formula": {
+        "expr": "tr300_day_num == 3 || tr300_day_num == 23",
+        "when": "tr300_start",
+        "blankWhenZero": true
+      }
+    },
+    {
+      "nameId": "tr300_day_th",
+      "_why": "Ticked (1) for every other day: 'th'.",
+      "formula": {
+        "expr": "tr300_day_num > 0 && !(tr300_day_num == 1 || tr300_day_num == 21 || tr300_day_num == 31 || tr300_day_num == 2 || tr300_day_num == 22 || tr300_day_num == 3 || tr300_day_num == 23)",
+        "when": "tr300_start",
+        "blankWhenZero": true
+      }
+    },
+    {
+      "nameId": "tr300_day_suffix",
+      "_why": "The day's ending, from the box ticked above (words, never a formula).",
+      "wordsWhenTicked": [
+        {
+          "when": "tr300_day_st",
+          "words": "st"
+        },
+        {
+          "when": "tr300_day_nd",
+          "words": "nd"
+        },
+        {
+          "when": "tr300_day_rd",
+          "words": "rd"
+        },
+        {
+          "when": "tr300_day_th",
+          "words": "th"
+        }
+      ],
+      "separator": ""
+    },
+    {
+      "nameId": "tr300_day",
+      "_why": "Scenario rollout follow-up, December 16, 2026: TR-300 item 5 asks the installments 'due on the __ day of each month, starting on (date)'. The day is the first monthly payment's day of the month, so it is worked out from that date (the typed box was dropped, edit-flowchart.js dropBox on a plain question) and printed as 1st, 2nd, 3rd, 4th ... 31st. The paper's box, the number and its ending joined: '20th'.",
+      "joinFields": {
+        "fields": [
+          "tr300_day_num",
+          "tr300_day_suffix"
+        ],
+        "separator": ""
+      }
+    },
+    {
+      "nameId": "tr300_dates_check",
+      "_why": "Scenario rollout, December 15, 2026: TR-300 item 5: the date the balance is paid in full can't come before the first monthly payment.",
+      "formula": {
+        "expr": "digits(tr300_end) * 1 < digits(tr300_start) * 1",
+        "when": "tr300_end"
+      },
+      "holdWhere": [
+        "tr300_end",
+        "tr300_start"
+      ],
+      "holdNext": "The date it must be paid in full can't be before the first monthly payment (form TR-300, item 5). Check the dates the court gave you."
+    },
+    {
       "nameId": "tr310_citation",
       "_why": "The caption, from the opening section's answers (asked once for either agreement).",
       "joinFields": {
@@ -4569,6 +4951,136 @@
           "tr310_email_ok_yes"
         ]
       }
+    },
+    {
+      "nameId": "tr310_initial_check",
+      "_why": "Scenario rollout, December 15, 2026: TR-310 item 4 prints 'Initial Payment (10% minimum)', and the clerk may accept at least 10 percent of the total (Vehicle Code section 42007). A first payment under 10% of the total, or over the total, holds Next with what to check; worked in cents so 10% of an odd amount isn't missed by rounding. The remaining balance is worked out (differenceOf), never typed.",
+      "formula": {
+        "expr": "round(tr310_initial * 100, 0) * 10 < round(tr310_total * 100, 0) || tr310_initial > tr310_total",
+        "when": "tr310_initial"
+      },
+      "holdWhere": [
+        "tr310_initial"
+      ],
+      "holdNext": "The first payment must be at least 10% of the total fee, and no more than the total (form TR-310, item 4; Vehicle Code section 42007). Check the amounts the court gave you."
+    },
+    {
+      "nameId": "tr310_day_num",
+      "_why": "Scenario rollout follow-up, December 16, 2026: TR-310 item 4 asks the installments 'due on the __ day of each month, starting on (date)'. The day is the first monthly payment's day of the month, so it is worked out from that date (the typed box was dropped, edit-flowchart.js dropBox on a plain question) and printed as 1st, 2nd, 3rd, 4th ... 31st. This is the day as a number.",
+      "formula": {
+        "expr": "digits(tr310_start, 7, 2) * 1",
+        "when": "tr310_start",
+        "plain": true,
+        "decimals": 0,
+        "blankWhenZero": true
+      }
+    },
+    {
+      "nameId": "tr310_day_st",
+      "_why": "Ticked (1) when the worked-out day takes 'st': 1, 21, 31.",
+      "formula": {
+        "expr": "tr310_day_num == 1 || tr310_day_num == 21 || tr310_day_num == 31",
+        "when": "tr310_start",
+        "blankWhenZero": true
+      }
+    },
+    {
+      "nameId": "tr310_day_nd",
+      "_why": "Ticked (1) when the worked-out day takes 'nd': 2, 22.",
+      "formula": {
+        "expr": "tr310_day_num == 2 || tr310_day_num == 22",
+        "when": "tr310_start",
+        "blankWhenZero": true
+      }
+    },
+    {
+      "nameId": "tr310_day_rd",
+      "_why": "Ticked (1) when the worked-out day takes 'rd': 3, 23.",
+      "formula": {
+        "expr": "tr310_day_num == 3 || tr310_day_num == 23",
+        "when": "tr310_start",
+        "blankWhenZero": true
+      }
+    },
+    {
+      "nameId": "tr310_day_th",
+      "_why": "Ticked (1) for every other day: 'th'.",
+      "formula": {
+        "expr": "tr310_day_num > 0 && !(tr310_day_num == 1 || tr310_day_num == 21 || tr310_day_num == 31 || tr310_day_num == 2 || tr310_day_num == 22 || tr310_day_num == 3 || tr310_day_num == 23)",
+        "when": "tr310_start",
+        "blankWhenZero": true
+      }
+    },
+    {
+      "nameId": "tr310_day_suffix",
+      "_why": "The day's ending, from the box ticked above (words, never a formula).",
+      "wordsWhenTicked": [
+        {
+          "when": "tr310_day_st",
+          "words": "st"
+        },
+        {
+          "when": "tr310_day_nd",
+          "words": "nd"
+        },
+        {
+          "when": "tr310_day_rd",
+          "words": "rd"
+        },
+        {
+          "when": "tr310_day_th",
+          "words": "th"
+        }
+      ],
+      "separator": ""
+    },
+    {
+      "nameId": "tr310_day",
+      "_why": "Scenario rollout follow-up, December 16, 2026: TR-310 item 4 asks the installments 'due on the __ day of each month, starting on (date)'. The day is the first monthly payment's day of the month, so it is worked out from that date (the typed box was dropped, edit-flowchart.js dropBox on a plain question) and printed as 1st, 2nd, 3rd, 4th ... 31st. The paper's box, the number and its ending joined: '20th'.",
+      "joinFields": {
+        "fields": [
+          "tr310_day_num",
+          "tr310_day_suffix"
+        ],
+        "separator": ""
+      }
+    },
+    {
+      "nameId": "tr310_dates_check",
+      "_why": "Scenario rollout, December 15, 2026: TR-310 item 4: the date the balance is paid in full can't come before the first monthly payment.",
+      "formula": {
+        "expr": "digits(tr310_end) * 1 < digits(tr310_start) * 1",
+        "when": "tr310_end"
+      },
+      "holdWhere": [
+        "tr310_end",
+        "tr310_start"
+      ],
+      "holdNext": "The date it must be paid in full can't be before the first monthly payment (form TR-310, item 4). Check the dates the court gave you."
+    },
+    {
+      "nameId": "tr310_ninety_days_check",
+      "_why": "Scenario rollout, December 15, 2026: traffic violator school fees in installments are paid on a schedule of no more than 90 days (Vehicle Code section 42007(a)(2)); TR-310 item 4: 'I agree to pay the remaining balance within 90 days.' Days from today (the date the agreement is signed, current_date MM-DD-YYYY) to the paid-in-full date (YYYY-MM-DD), each as a count of days, leap years counted: more than 90 holds Next.",
+      "formula": {
+        "expr": "(365 * (digits(tr310_end, 1, 4) - (digits(tr310_end, 5, 2) <= 2)) + floor((digits(tr310_end, 1, 4) - (digits(tr310_end, 5, 2) <= 2)) / 4) - floor((digits(tr310_end, 1, 4) - (digits(tr310_end, 5, 2) <= 2)) / 100) + floor((digits(tr310_end, 1, 4) - (digits(tr310_end, 5, 2) <= 2)) / 400) + floor((153 * (digits(tr310_end, 5, 2) + if(digits(tr310_end, 5, 2) <= 2, 9, -3)) + 2) / 5) + digits(tr310_end, 7, 2)) - (365 * (digits(current_date, 5, 4) - (digits(current_date, 1, 2) <= 2)) + floor((digits(current_date, 5, 4) - (digits(current_date, 1, 2) <= 2)) / 4) - floor((digits(current_date, 5, 4) - (digits(current_date, 1, 2) <= 2)) / 100) + floor((digits(current_date, 5, 4) - (digits(current_date, 1, 2) <= 2)) / 400) + floor((153 * (digits(current_date, 1, 2) + if(digits(current_date, 1, 2) <= 2, 9, -3)) + 2) / 5) + digits(current_date, 3, 2)) > 90",
+        "when": "tr310_end"
+      },
+      "holdWhere": [
+        "tr310_end"
+      ],
+      "holdNext": "Traffic school fees must be paid in full within 90 days (Vehicle Code section 42007; form TR-310, item 4). The date you gave is more than 90 days from today. Check the date the court gave you, or ask the court's clerk."
+    },
+    {
+      "nameId": "tr310_fee_check",
+      "_why": "Scenario rollout, December 15, 2026: TR-310 item 4, 'The total fee (including an administrative fee of $__) is $__': the administrative fee is part of the total, so one over the total holds Next.",
+      "formula": {
+        "expr": "tr310_admin_fee > tr310_total",
+        "when": "tr310_total"
+      },
+      "holdWhere": [
+        "tr310_total"
+      ],
+      "holdNext": "The administrative fee is part of the total fee, so it can't be more than the total (form TR-310, item 4). Check the amounts the court gave you."
     }
   ],
   "formActivations": [
@@ -4595,6 +5107,10 @@
       "question": {
         "maximum": {
           "values": {
+            "tr310_ticket_kind": "A traffic infraction, like speeding or running a red light",
+            "tr310_ticket_kind_dropdown": "A traffic infraction, like speeding or running a red light",
+            "tr310_fixit": "Yes, and I have proof that I fixed it",
+            "tr310_fixit_dropdown": "Yes, and I have proof that I fixed it",
             "tr310_which": "Traffic violator school fees",
             "tr310_which_dropdown": "Traffic violator school fees",
             "tr300_citation": "tr300_citation Maria Elena Rodrig[end]",
@@ -4622,7 +5138,6 @@
             "tr310_plan": "In monthly installments, within 90 days",
             "tr310_plan_dropdown": "In monthly installments, within 90 days",
             "tr310_monthly": "100",
-            "tr310_day": "~_day",
             "tr310_start": "2024-06-15",
             "tr310_end": "2024-06-15",
             "tr310_dl": "tr310_dl Maria Elena Rodri[end]",
@@ -4657,6 +5172,10 @@
             "tr310_phone": "(555) 555-5555",
             "tr310_email": "test@example.com",
             "tr310_email_box": true,
+            "tr310_day_num": "15",
+            "tr310_day_th": "1",
+            "tr310_day_suffix": "th",
+            "tr310_day": "15th",
             "user_county": "Los Angeles County",
             "tr300_court_city_and_zip": "tr300_court_city Maria Elen[end] 90210",
             "tr300_sig_name": "tr300_defendant Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Av[end]",
@@ -4667,6 +5186,8 @@
             "tr310_plan_monthly": true,
             "tr310_sms_yes": true,
             "tr310_email_ok_yes": true,
+            "tr310_kind_infraction": true,
+            "tr310_fixit_proof": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -4677,6 +5198,8 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-38",
+            "question-container-39",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -4699,10 +5222,14 @@
             "question-container-36"
           ],
           "markers": true,
-          "logic": "5909:8dypjt"
+          "logic": "7014:1gaxjf9"
         },
         "minimum": {
           "values": {
+            "tr310_ticket_kind": "A traffic infraction, like speeding or running a red light",
+            "tr310_ticket_kind_dropdown": "A traffic infraction, like speeding or running a red light",
+            "tr310_fixit": "No",
+            "tr310_fixit_dropdown": "No",
             "tr310_which": "The bail for my ticket (pay and forfeit bail)",
             "tr310_which_dropdown": "The bail for my ticket (pay and forfeit bail)",
             "tr300_citation": "tr300_citation",
@@ -4755,6 +5282,8 @@
             "tr300_terms_no": true,
             "tr300_sms_no": true,
             "tr300_email_ok_no": true,
+            "tr310_kind_infraction": true,
+            "tr310_fixit_no": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -4765,6 +5294,8 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-38",
+            "question-container-39",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -4781,13 +5312,17 @@
             "question-container-22"
           ],
           "markers": true,
-          "logic": "5909:8dypjt"
+          "logic": "7014:1gaxjf9"
         },
-        "bakedAt": "2026-12-11T03:34:37.319Z"
+        "bakedAt": "2026-12-22T02:23:27.656Z"
       },
       "section": {
         "maximum": {
           "values": {
+            "tr310_ticket_kind": "A traffic infraction, like speeding or running a red light",
+            "tr310_ticket_kind_dropdown": "A traffic infraction, like speeding or running a red light",
+            "tr310_fixit": "Yes, and I have proof that I fixed it",
+            "tr310_fixit_dropdown": "Yes, and I have proof that I fixed it",
             "tr310_which": "Traffic violator school fees",
             "tr310_which_dropdown": "Traffic violator school fees",
             "tr300_citation": "tr300_citation Maria Elena Rodrig[end]",
@@ -4815,7 +5350,6 @@
             "tr310_plan": "In monthly installments, within 90 days",
             "tr310_plan_dropdown": "In monthly installments, within 90 days",
             "tr310_monthly": "100",
-            "tr310_day": "~_day",
             "tr310_start": "2024-06-15",
             "tr310_end": "2024-06-15",
             "tr310_dl": "tr310_dl Maria Elena Rodri[end]",
@@ -4850,6 +5384,10 @@
             "tr310_phone": "(555) 555-5555",
             "tr310_email": "test@example.com",
             "tr310_email_box": true,
+            "tr310_day_num": "15",
+            "tr310_day_th": "1",
+            "tr310_day_suffix": "th",
+            "tr310_day": "15th",
             "user_county": "Los Angeles County",
             "tr300_court_city_and_zip": "tr300_court_city Maria Elen[end] 90210",
             "tr300_sig_name": "tr300_defendant Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Av[end]",
@@ -4860,6 +5398,8 @@
             "tr310_plan_monthly": true,
             "tr310_sms_yes": true,
             "tr310_email_ok_yes": true,
+            "tr310_kind_infraction": true,
+            "tr310_fixit_proof": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -4870,6 +5410,8 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-38",
+            "question-container-39",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -4892,10 +5434,14 @@
             "question-container-36"
           ],
           "markers": true,
-          "logic": "5903:sg30qf"
+          "logic": "7014:1gaxjf9"
         },
         "minimum": {
           "values": {
+            "tr310_ticket_kind": "A traffic infraction, like speeding or running a red light",
+            "tr310_ticket_kind_dropdown": "A traffic infraction, like speeding or running a red light",
+            "tr310_fixit": "No",
+            "tr310_fixit_dropdown": "No",
             "tr310_which": "The bail for my ticket (pay and forfeit bail)",
             "tr310_which_dropdown": "The bail for my ticket (pay and forfeit bail)",
             "tr300_citation": "tr300_citation",
@@ -4948,6 +5494,8 @@
             "tr300_terms_no": true,
             "tr300_sms_no": true,
             "tr300_email_ok_no": true,
+            "tr310_kind_infraction": true,
+            "tr310_fixit_no": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -4958,6 +5506,8 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-38",
+            "question-container-39",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -4974,11 +5524,11 @@
             "question-container-22"
           ],
           "markers": true,
-          "logic": "5903:sg30qf"
+          "logic": "7014:1gaxjf9"
         },
-        "bakedAt": "2026-12-11T03:34:54.934Z"
+        "bakedAt": "2026-12-22T02:23:27.656Z"
       }
     },
-    "bakedAt": "2026-12-11T03:34:54.934Z"
+    "bakedAt": "2026-12-22T02:23:27.661Z"
   }
 }

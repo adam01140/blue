@@ -711,6 +711,34 @@
                 min-width: 44px;
             }
         }
+        /* Paper, last of all so nothing later overrides it. Nothing a filer
+           presses or uses to find their way belongs on paper, the sheet is
+           white, and every answer box is an outline wide enough to write in. */
+        @media print {
+          header, footer, nav, .mobile-nav, .mobile-nav-overlay, .mobile-menu-toggle,
+          .desktop-nav, .cart-circle, .sign-in-btn, .pro-footer, .signin-modal,
+          .signin-modal-overlay, .question-progress, .stepper-step, .stepper-line,
+          .stepper-progress-bar, .question-nav, .question-nav-btn { display: none !important; }
+          html, body, #box, #questions, .section-form-card, .question-container,
+          .entry-container, .address-field, .text-input-container, .date-input-container {
+            background: #fff !important; background-image: none !important;
+            box-shadow: none !important; }
+          body, .section-title, .question-text, .fw-question-title { color: #000 !important; }
+          #box, .section-form-card, .question-container { border: 0 !important;
+            margin: 0 !important; padding-top: 0 !important; }
+          .entry-container { border: 1px solid #bbb !important; }
+          input, select, textarea, .address-input, .address-select,
+          .address-select-main, .address-select-trigger {
+            background: #fff !important; color: #000 !important;
+            border: 1px solid #666 !important; box-shadow: none !important;
+            print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+          .question-container, .entry-container { break-inside: avoid; page-break-inside: avoid; }
+          /* The page is one screen tall on screen, which on paper is one sheet:
+             left as it was, a form two sheets long printed a third, blank. */
+          html, body { height: auto !important; min-height: 0 !important; }
+          #questions, #box { height: auto !important; min-height: 0 !important;
+            padding-bottom: 0 !important; }
+        }
     </style>
     <script>
       // Is the form moving because a person moved it?
@@ -1424,7 +1452,7 @@ document.addEventListener("DOMContentLoaded", function() {
         <button type="button" class="question-nav-btn question-prev" aria-label="Previous question" data-section="1">&larr;</button>
         <button type="button" class="question-nav-btn question-next" aria-label="Next question" data-section="1">&rarr;</button>
       </div>
-    <br><br><div class="navigation-buttons" style="display:none;"></div></div></div><div id="section2" class="section"><div class="section-form-card"><center><h1 class="section-title">About You</h1><div id="question-container-7" data-question-id="7" class="question-container question-item hidden" data-section="2" data-question-index="1" data-conditional="1"><label class="fw-question-title"><h3 class="question-text">What is your full name?</h3></label><p class="subtitle-text question-subtitle" style="margin-top: -10px; font-size: 0.9em; color: #666;">Write it the way it appears on your ticket.</p><div class="text-input-container"><input type="text" id="tr320_name" name="tr320_name" placeholder=""></div></div><div id="question-container-8" data-question-id="8" class="question-container question-item hidden" data-section="2" data-question-index="2" data-conditional="1"><label class="fw-question-title"><h3 class="question-text">What is your street or mailing address?</h3></label><p class="subtitle-text question-subtitle" style="margin-top: -10px; font-size: 0.9em; color: #666;">The court will mail papers here.</p><div id="labelContainer8"></div><input type="text" id="tr320_address_address" name="tr320_address_address" data-address-composite="1" style="display: none;"><div class="entry-container" style="border-radius: 12px; padding: 20px; margin: 10px auto; background-color: rgb(248, 249, 255); box-shadow: rgba(41, 128, 185, 0.15) 0px 4px 8px; transition: 0.3s; display: inline-block; width: auto; min-width: min(585px, 100%); max-width: 100%; box-sizing: border-box; border: 2px solid rgb(41, 128, 185) !important;"><div class="address-field"><input type="text" id="tr320_street" name="tr320_street" placeholder="Street address or P.O. box" class="address-input"></div><div class="address-field"><input type="text" id="tr320_city" name="tr320_city" placeholder="City" class="address-input"></div><div class="address-field"><select id="tr320_state" name="tr320_state" class="address-select" onchange="if (window.updateStateHiddenFields) updateStateHiddenFields(this, 'tr320_state_hidden', 'tr320_state_short');"><option value="">Select State</option><option value="Alabama">Alabama</option><option value="Alaska">Alaska</option><option value="Arizona">Arizona</option><option value="Arkansas">Arkansas</option><option value="California">California</option><option value="Colorado">Colorado</option><option value="Connecticut">Connecticut</option><option value="Delaware">Delaware</option><option value="Florida">Florida</option><option value="Georgia">Georgia</option><option value="Hawaii">Hawaii</option><option value="Idaho">Idaho</option><option value="Illinois">Illinois</option><option value="Indiana">Indiana</option><option value="Iowa">Iowa</option><option value="Kansas">Kansas</option><option value="Kentucky">Kentucky</option><option value="Louisiana">Louisiana</option><option value="Maine">Maine</option><option value="Maryland">Maryland</option><option value="Massachusetts">Massachusetts</option><option value="Michigan">Michigan</option><option value="Minnesota">Minnesota</option><option value="Mississippi">Mississippi</option><option value="Missouri">Missouri</option><option value="Montana">Montana</option><option value="Nebraska">Nebraska</option><option value="Nevada">Nevada</option><option value="New Hampshire">New Hampshire</option><option value="New Jersey">New Jersey</option><option value="New Mexico">New Mexico</option><option value="New York">New York</option><option value="North Carolina">North Carolina</option><option value="North Dakota">North Dakota</option><option value="Ohio">Ohio</option><option value="Oklahoma">Oklahoma</option><option value="Oregon">Oregon</option><option value="Pennsylvania">Pennsylvania</option><option value="Rhode Island">Rhode Island</option><option value="South Carolina">South Carolina</option><option value="South Dakota">South Dakota</option><option value="Tennessee">Tennessee</option><option value="Texas">Texas</option><option value="Utah">Utah</option><option value="Vermont">Vermont</option><option value="Virginia">Virginia</option><option value="Washington">Washington</option><option value="West Virginia">West Virginia</option><option value="Wisconsin">Wisconsin</option><option value="Wyoming">Wyoming</option></select><input type="text" id="tr320_state_hidden" name="tr320_state_hidden" style="display:none"><input type="text" id="tr320_state_short" name="tr320_state_short" style="display:none"></div><div class="address-field"><input type="text" id="tr320_zip" name="tr320_zip" placeholder="ZIP code" class="address-input"></div></div><br></div><div id="question-container-9" data-question-id="9" class="question-container question-item hidden" data-section="2" data-question-index="3" data-conditional="1"><label class="fw-question-title"><h3 class="question-text">What is your phone number?</h3></label><div class="text-input-container"><input type="tel" id="tr320_phone" name="tr320_phone" placeholder="Phone Number" maxlength="14" oninput="formatPhoneInput(this)"><input type="hidden" id="tr320_phone_code" name="tr320_phone_code"><input type="hidden" id="tr320_phone_no_code" name="tr320_phone_no_code"></div></div><div id="question-container-10" data-question-id="10" class="question-container question-item hidden" data-section="2" data-question-index="4" data-conditional="1"><label class="fw-question-title"><h3 class="question-text">May the court send you text messages at this number?</h3></label><p class="subtitle-text question-subtitle" style="margin-top: -10px; font-size: 0.9em; color: #666;">Some courts don't use text messages to contact people. Message and data rates would apply.</p><select id="tr320_ok_to_text" name="tr320_ok_to_text" data-question-id="10" data-fw-choice-list="1"
+    <br><br><div class="navigation-buttons" style="display:none;"></div></div></div><div id="section2" class="section"><div class="section-form-card"><center><h1 class="section-title">About You</h1><div id="question-container-7" data-question-id="7" class="question-container question-item hidden" data-section="2" data-question-index="1" data-conditional="1"><label class="fw-question-title"><h3 class="question-text">What is your full name?</h3></label><p class="subtitle-text question-subtitle" style="margin-top: -10px; font-size: 0.9em; color: #666;">Write it the way it appears on your ticket.</p><div class="text-input-container"><input type="text" id="tr320_name" name="tr320_name" placeholder=""></div></div><div id="question-container-8" data-question-id="8" class="question-container question-item hidden" data-section="2" data-question-index="2" data-conditional="1"><label class="fw-question-title"><h3 class="question-text">What is your street or mailing address?</h3></label><p class="subtitle-text question-subtitle" style="margin-top: -10px; font-size: 0.9em; color: #666;">The court will mail papers here.</p><div id="labelContainer8"></div><input type="text" id="tr320_address_address" name="tr320_address_address" data-address-composite="1" style="display: none;"><div class="entry-container" style="border-radius: 12px; padding: 20px; margin: 10px auto; background-color: rgb(248, 249, 255); box-shadow: rgba(41, 128, 185, 0.15) 0px 4px 8px; transition: 0.3s; display: inline-block; width: auto; min-width: min(585px, 100%); max-width: 100%; box-sizing: border-box; border: 2px solid rgb(41, 128, 185) !important;"><div class="address-field"><input type="text" id="tr320_street" name="tr320_street" placeholder="Street address or P.O. box" class="address-input"></div><div class="address-field"><input type="text" id="tr320_city" name="tr320_city" placeholder="City" class="address-input"></div><div class="address-field"><select id="tr320_state" name="tr320_state" class="address-select" onchange="if (window.updateStateHiddenFields) updateStateHiddenFields(this, 'tr320_state_hidden', 'tr320_state_short');"><option value="">Select State</option><option value="Alabama">Alabama</option><option value="Alaska">Alaska</option><option value="Arizona">Arizona</option><option value="Arkansas">Arkansas</option><option value="California">California</option><option value="Colorado">Colorado</option><option value="Connecticut">Connecticut</option><option value="Delaware">Delaware</option><option value="Florida">Florida</option><option value="Georgia">Georgia</option><option value="Hawaii">Hawaii</option><option value="Idaho">Idaho</option><option value="Illinois">Illinois</option><option value="Indiana">Indiana</option><option value="Iowa">Iowa</option><option value="Kansas">Kansas</option><option value="Kentucky">Kentucky</option><option value="Louisiana">Louisiana</option><option value="Maine">Maine</option><option value="Maryland">Maryland</option><option value="Massachusetts">Massachusetts</option><option value="Michigan">Michigan</option><option value="Minnesota">Minnesota</option><option value="Mississippi">Mississippi</option><option value="Missouri">Missouri</option><option value="Montana">Montana</option><option value="Nebraska">Nebraska</option><option value="Nevada">Nevada</option><option value="New Hampshire">New Hampshire</option><option value="New Jersey">New Jersey</option><option value="New Mexico">New Mexico</option><option value="New York">New York</option><option value="North Carolina">North Carolina</option><option value="North Dakota">North Dakota</option><option value="Ohio">Ohio</option><option value="Oklahoma">Oklahoma</option><option value="Oregon">Oregon</option><option value="Pennsylvania">Pennsylvania</option><option value="Rhode Island">Rhode Island</option><option value="South Carolina">South Carolina</option><option value="South Dakota">South Dakota</option><option value="Tennessee">Tennessee</option><option value="Texas">Texas</option><option value="Utah">Utah</option><option value="Vermont">Vermont</option><option value="Virginia">Virginia</option><option value="Washington">Washington</option><option value="West Virginia">West Virginia</option><option value="Wisconsin">Wisconsin</option><option value="Wyoming">Wyoming</option></select><input type="text" id="tr320_state_hidden" name="tr320_state_hidden" style="display:none"><input type="text" id="tr320_state_short" name="tr320_state_short" style="display:none"></div><div class="address-field"><input type="text" id="tr320_zip" name="tr320_zip" placeholder="ZIP code" class="address-input"></div></div><br></div><div id="question-container-9" data-question-id="9" class="question-container question-item hidden" data-section="2" data-question-index="3" data-conditional="1" data-optional="1"><label class="fw-question-title"><h3 class="question-text">What is your phone number?</h3></label><p class="subtitle-text question-subtitle" style="margin-top: -10px; font-size: 0.9em; color: #666;">Optional. Leave it blank if you have no phone.</p><div class="text-input-container"><input type="tel" id="tr320_phone" name="tr320_phone" placeholder="Phone Number" maxlength="14" oninput="formatPhoneInput(this)"><input type="hidden" id="tr320_phone_code" name="tr320_phone_code"><input type="hidden" id="tr320_phone_no_code" name="tr320_phone_no_code"></div></div><div id="question-container-10" data-question-id="10" class="question-container question-item hidden" data-section="2" data-question-index="4" data-conditional="1"><label class="fw-question-title"><h3 class="question-text">May the court send you text messages at this number?</h3></label><p class="subtitle-text question-subtitle" style="margin-top: -10px; font-size: 0.9em; color: #666;">Some courts don't use text messages to contact people. Message and data rates would apply. If you have no phone, choose No.</p><select id="tr320_ok_to_text" name="tr320_ok_to_text" data-question-id="10" data-fw-choice-list="1"
                       onchange="dropdownMirror(this, 'tr320_ok_to_text'); updateHiddenLogic('tr320_ok_to_text', this.value); updateLinkedFields(); clearInactiveLinkedFields();">
                        <option value="" disabled selected>Select an option</option><option value="Yes">Yes</option><option value="No">No</option></select><br>
               <div id="dropdowntext_tr320_ok_to_text"></div>
@@ -1680,7 +1708,7 @@ document.addEventListener("DOMContentLoaded", function() {
                        <option value="" disabled selected>Select an option</option><option value="Yes">Yes</option><option value="No, not that I can remember">No, not that I can remember</option></select><br>
               <div id="dropdowntext_tr320_told_court_before"></div>
               <input type="text" id="tr320_told_court_before_dropdown" name="tr320_told_court_before_dropdown"
-                   readonly style="display:none;"></div><div id="question-container-29" data-question-id="29" class="question-container question-item hidden" data-section="4" data-question-index="4" data-conditional="1"><label class="fw-question-title"><h3 class="question-text">Has anything changed in your family's life since you told the court?</h3></label><select id="tr320_has_changes" name="tr320_has_changes" data-question-id="29" data-fw-choice-list="1"
+                   readonly style="display:none;"></div><div id="question-container-29" data-question-id="29" class="question-container question-item hidden" data-section="4" data-question-index="4" data-conditional="1"><label class="fw-question-title"><h3 class="question-text">Has anything changed in your family's life since you told the court?</h3></label><p class="subtitle-text question-subtitle" style="margin-top: -10px; font-size: 0.9em; color: #666;">If the court already decided whether you can afford this fine, it looks at a new request only when something has changed (California Rules of Court, rule 4.335).</p><select id="tr320_has_changes" name="tr320_has_changes" data-question-id="29" data-fw-choice-list="1"
                       onchange="dropdownMirror(this, 'tr320_has_changes'); updateHiddenLogic('tr320_has_changes', this.value); updateLinkedFields(); clearInactiveLinkedFields();">
                        <option value="" disabled selected>Select an option</option><option value="Yes">Yes</option><option value="No">No</option></select><br>
               <div id="dropdowntext_tr320_has_changes"></div>
@@ -1845,7 +1873,7 @@ document.addEventListener("DOMContentLoaded", function() {
               <input type="text" id="tr320_case_decided_dropdown" name="tr320_case_decided_dropdown"
                    readonly style="display:none;"></div><div id="question-container-38" data-question-id="38" class="question-container question-item hidden" data-section="6" data-question-index="2" data-conditional="1"><label class="fw-question-title"><h3 class="question-text">Which plea are you entering?</h3></label><p class="subtitle-text question-subtitle" style="margin-top: -10px; font-size: 0.9em; color: #666;">By entering a plea you give up these rights: to be represented by a lawyer you hire; to a speedy and public trial in front of a judge; to testify, to present evidence, and to use court orders without cost to make witnesses come and evidence be produced for you; to have the witnesses against you testify under oath in court, and to question them; and to remain silent and not incriminate yourself. A no contest plea is a way of saying, "I don't believe I did all that the officer charges, but I admit violating the law"; the court treats it the same as a guilty plea and will find you guilty. Once you admit responsibility, you will have a conviction for this traffic offense that will be reported to the DMV.</p><select id="tr320_plea" name="tr320_plea" data-question-id="38" data-fw-choice-list="1"
                       onchange="dropdownMirror(this, 'tr320_plea'); updateHiddenLogic('tr320_plea', this.value); updateLinkedFields(); clearInactiveLinkedFields();">
-                       <option value="" disabled selected>Select an option</option><option value="No contest">No contest</option><option value="Guilty">Guilty</option></select><br>
+                       <option value="" disabled selected>Select an option</option><option value="No contest">No contest</option><option value="Guilty">Guilty</option><option value="Neither. I don't want to plead guilty or no contest">Neither. I don't want to plead guilty or no contest</option></select><br>
               <div id="dropdowntext_tr320_plea"></div>
               <input type="text" id="tr320_plea_dropdown" name="tr320_plea_dropdown"
                    readonly style="display:none;"></div>
@@ -3429,8 +3457,10 @@ document.addEventListener("DOMContentLoaded", function() {
 window.formId = 'TR-320/CR-320 Can\'t Afford to Pay Fine: Traffic and Other Infractions';
 var questionSlugMap = {"1":"which_county_is_the_court_in","2":"what_is_the_court_s_street_address","3":"do_you_have_a_case_number_for_this_fine","4":"what_is_the_case_number","5":"do_you_have_your_ticket_number","6":"what_is_the_number_on_your_ticket","7":"what_is_your_full_name","8":"what_is_your_street_or_mailing_address","9":"what_is_your_phone_number","10":"may_the_court_send_you_text_messages_at_this_number","11":"do_you_want_to_give_the_court_an_email_address","12":"what_is_your_email_address","13":"may_the_court_email_you_at_this_address","14":"what_type_of_income_do_you_have","15":"which_public_benefits_do_you_get","16":"how_much_money_do_you_take_home_from_work_or_get_from_other_sources","17":"how_often_do_you_get_that_amount","18":"over_what_period_do_you_get_that_amount","19":"how_many_other_people_does_this_money_support","20":"would_paying_the_fine_cause_you_problems_like_not_having_enough_money_for_rent_or_other_basic_living_expenses","21":"which_of_these_would_paying_the_fine_cause_for_you","22":"how_much_do_you_pay_for_rent_or_mortgage","23":"what_other_problems_would_paying_the_fine_cause","24":"how_often_do_you_pay_that_rent_or_mortgage_amount","25":"over_what_period_do_you_pay_that_rent_or_mortgage_amount","26":"do_you_have_anything_that_shows_your_public_benefits_income_or_expenses","27":"why_don_t_you_have_any_papers_to_show","28":"have_you_told_the_court_before_that_you_can_t_pay_this_fine","29":"has_anything_changed_in_your_family_s_life_since_you_told_the_court","30":"what_has_changed_in_your_family_s_life_since_then","31":"what_else_has_changed_in_your_family_s_life","32":"what_are_you_asking_the_court_to_do","33":"what_monthly_payment_are_you_asking_for","34":"what_new_deadline_to_pay_are_you_asking_for","35":"is_there_anything_else_you_want_the_court_to_know_about_why_you_can_t_pay_the_fine_or_about_what_you_are_asking_for","36":"what_else_do_you_want_the_court_to_know","37":"has_the_court_already_decided_your_case","38":"which_plea_are_you_entering","39":"what_is_the_fine_for"};
 var questionNameIds = {"1":"tr320_court_county","2":"tr320_court_location","3":"tr320_has_case_number","4":"case_number","5":"tr320_has_ticket_number","6":"tr320_ticket_number","7":"tr320_name","8":"tr320_address","9":"tr320_phone","10":"tr320_ok_to_text","11":"tr320_has_email","12":"tr320_email","13":"tr320_ok_to_email","14":"tr320_income_type","15":"which_public_benefits_do_you_get","16":"tr320_income_amount","17":"tr320_income_frequency","18":"tr320_income_every_other_period","19":"tr320_other_people_supported","20":"tr320_has_hardship","21":"which_of_these_would_paying_the_fine_cause_for_you","22":"tr320_rent_amount","23":"tr320_hardship_other_explain","24":"tr320_rent_frequency","25":"tr320_rent_every_other_period","26":"tr320_proof","27":"tr320_proof_none_reason","28":"tr320_told_court_before","29":"tr320_has_changes","30":"what_has_changed_in_your_family_s_life_since_then","31":"tr320_change_other_explain","32":"what_are_you_asking_the_court_to_do","33":"tr320_payment_plan","34":"tr320_more_time_deadline","35":"tr320_has_other_information","36":"tr320_other_information","37":"tr320_case_decided","38":"tr320_plea","39":"tr320_fine_kind"};
-window.__FORM_LOGIC__ = {"1":{"type":"dropdown","nameId":"tr320_court_county","logic":[{"q":"39","a":"A traffic ticket or another infraction","t":"dropdown"},{"q":"39","a":"A misdemeanor","t":"dropdown"},{"q":"39","a":"A parking ticket","t":"dropdown"},{"q":"39","a":"A 'fix-it' ticket I want dismissed or lowered by showing I fixed the problem","t":"dropdown"}],"alwaysVisibleStacked":true,"options":["Alameda","Alpine","Amador","Butte","Calaveras","Colusa","Contra Costa","Del Norte","El Dorado","Fresno","Glenn","Humboldt","Imperial","Inyo","Kern","Kings","Lake","Lassen","Los Angeles","Madera","Marin","Mariposa","Mendocino","Merced","Modoc","Mono","Monterey","Napa","Nevada","Orange","Placer","Plumas","Riverside","Sacramento","San Benito","San Bernardino","San Diego","San Francisco","San Joaquin","San Luis Obispo","San Mateo","Santa Barbara","Santa Clara","Santa Cruz","Shasta","Sierra","Siskiyou","Solano","Sonoma","Stanislaus","Sutter","Tehama","Trinity","Tulare","Tuolumne","Ventura","Yolo","Yuba"]},"2":{"type":"multipleTextboxes","nameId":"tr320_court_location","logic":[{"q":"1","a":"Alameda","t":"dropdown"},{"q":"1","a":"Alpine","t":"dropdown"},{"q":"1","a":"Amador","t":"dropdown"},{"q":"1","a":"Butte","t":"dropdown"},{"q":"1","a":"Calaveras","t":"dropdown"},{"q":"1","a":"Colusa","t":"dropdown"},{"q":"1","a":"Contra Costa","t":"dropdown"},{"q":"1","a":"Del Norte","t":"dropdown"},{"q":"1","a":"El Dorado","t":"dropdown"},{"q":"1","a":"Fresno","t":"dropdown"},{"q":"1","a":"Glenn","t":"dropdown"},{"q":"1","a":"Humboldt","t":"dropdown"},{"q":"1","a":"Imperial","t":"dropdown"},{"q":"1","a":"Inyo","t":"dropdown"},{"q":"1","a":"Kern","t":"dropdown"},{"q":"1","a":"Kings","t":"dropdown"},{"q":"1","a":"Lake","t":"dropdown"},{"q":"1","a":"Lassen","t":"dropdown"},{"q":"1","a":"Los Angeles","t":"dropdown"},{"q":"1","a":"Madera","t":"dropdown"},{"q":"1","a":"Marin","t":"dropdown"},{"q":"1","a":"Mariposa","t":"dropdown"},{"q":"1","a":"Mendocino","t":"dropdown"},{"q":"1","a":"Merced","t":"dropdown"},{"q":"1","a":"Modoc","t":"dropdown"},{"q":"1","a":"Mono","t":"dropdown"},{"q":"1","a":"Monterey","t":"dropdown"},{"q":"1","a":"Napa","t":"dropdown"},{"q":"1","a":"Nevada","t":"dropdown"},{"q":"1","a":"Orange","t":"dropdown"},{"q":"1","a":"Placer","t":"dropdown"},{"q":"1","a":"Plumas","t":"dropdown"},{"q":"1","a":"Riverside","t":"dropdown"},{"q":"1","a":"Sacramento","t":"dropdown"},{"q":"1","a":"San Benito","t":"dropdown"},{"q":"1","a":"San Bernardino","t":"dropdown"},{"q":"1","a":"San Diego","t":"dropdown"},{"q":"1","a":"San Francisco","t":"dropdown"},{"q":"1","a":"San Joaquin","t":"dropdown"},{"q":"1","a":"San Luis Obispo","t":"dropdown"},{"q":"1","a":"San Mateo","t":"dropdown"},{"q":"1","a":"Santa Barbara","t":"dropdown"},{"q":"1","a":"Santa Clara","t":"dropdown"},{"q":"1","a":"Santa Cruz","t":"dropdown"},{"q":"1","a":"Shasta","t":"dropdown"},{"q":"1","a":"Sierra","t":"dropdown"},{"q":"1","a":"Siskiyou","t":"dropdown"},{"q":"1","a":"Solano","t":"dropdown"},{"q":"1","a":"Sonoma","t":"dropdown"},{"q":"1","a":"Stanislaus","t":"dropdown"},{"q":"1","a":"Sutter","t":"dropdown"},{"q":"1","a":"Tehama","t":"dropdown"},{"q":"1","a":"Trinity","t":"dropdown"},{"q":"1","a":"Tulare","t":"dropdown"},{"q":"1","a":"Tuolumne","t":"dropdown"},{"q":"1","a":"Ventura","t":"dropdown"},{"q":"1","a":"Yolo","t":"dropdown"},{"q":"1","a":"Yuba","t":"dropdown"}],"alwaysVisibleStacked":true,"options":[]},"3":{"type":"dropdown","nameId":"tr320_has_case_number","logic":[{"q":"2","a":"Any Text","t":"multipleTextboxes"}],"alwaysVisibleStacked":true,"options":["Yes","No"]},"4":{"type":"text","nameId":"case_number","logic":[{"q":"3","a":"Yes","t":"dropdown"}],"alwaysVisibleStacked":false,"options":[]},"5":{"type":"dropdown","nameId":"tr320_has_ticket_number","logic":[{"q":"4","a":"Any Text","t":"text"},{"q":"3","a":"No","t":"dropdown"}],"alwaysVisibleStacked":false,"options":["Yes","No"]},"6":{"type":"bigParagraph","nameId":"tr320_ticket_number","logic":[{"q":"5","a":"Yes","t":"dropdown"}],"alwaysVisibleStacked":false,"options":[]},"7":{"type":"text","nameId":"tr320_name","logic":[{"q":"6","a":"Any Text","t":"bigParagraph"},{"q":"5","a":"No","t":"dropdown"}],"alwaysVisibleStacked":false,"options":[]},"8":{"type":"multipleTextboxes","nameId":"tr320_address","logic":[{"q":"7","a":"Any Text","t":"text"}],"alwaysVisibleStacked":false,"options":[]},"9":{"type":"phone","nameId":"tr320_phone","logic":[{"q":"7","a":"Any Text","t":"text"}],"alwaysVisibleStacked":false,"options":[]},"10":{"type":"dropdown","nameId":"tr320_ok_to_text","logic":[{"q":"9","a":"Any Text","t":"phone"}],"alwaysVisibleStacked":false,"options":["Yes","No"]},"11":{"type":"dropdown","nameId":"tr320_has_email","logic":[{"q":"10","a":"Yes","t":"dropdown"},{"q":"10","a":"No","t":"dropdown"}],"alwaysVisibleStacked":false,"options":["Yes","No"]},"12":{"type":"email","nameId":"tr320_email","logic":[{"q":"11","a":"Yes","t":"dropdown"}],"alwaysVisibleStacked":false,"options":[]},"13":{"type":"dropdown","nameId":"tr320_ok_to_email","logic":[{"q":"12","a":"Any Text","t":"email"}],"alwaysVisibleStacked":false,"options":["Yes","No"]},"14":{"type":"dropdown","nameId":"tr320_income_type","logic":[{"q":"13","a":"Yes","t":"dropdown"},{"q":"13","a":"No","t":"dropdown"},{"q":"11","a":"No","t":"dropdown"}],"alwaysVisibleStacked":false,"options":["I don't get money from any source","I get public benefits","I don't get public benefits, but I get money from other sources"]},"15":{"type":"checkbox","nameId":"which_public_benefits_do_you_get","logic":[{"q":"14","a":"I get public benefits","t":"dropdown"}],"alwaysVisibleStacked":false,"options":["CalFresh (food stamps)","Medi-Cal","General Assistance / county relief","SSI: Supplemental Security Income","SSP: State Supplementary Payment","IHSS: In-Home Supportive Services","CalWORKs: California Work Opportunity and Responsibility to Kids Act","TANF: Temporary Assistance for Needy Families","WIC: California Special Supplemental Nutrition Program for Women, Infants, and Children","CAPI: Cash Assistance Program for Immigrants","Unemployment compensation","Other","None of these"]},"16":{"type":"money","nameId":"tr320_income_amount","logic":[{"q":"14","a":"I don't get public benefits, but I get money from other sources","t":"dropdown"}],"alwaysVisibleStacked":false,"options":[]},"17":{"type":"dropdown","nameId":"tr320_income_frequency","logic":[{"q":"16","a":"Any Text","t":"money"}],"alwaysVisibleStacked":false,"options":["Every year","Every 2 weeks","Twice a month","Every week","Every month","Every season","Other"]},"18":{"type":"text","nameId":"tr320_income_every_other_period","logic":[{"q":"17","a":"Other","t":"dropdown"}],"alwaysVisibleStacked":false,"options":[]},"19":{"type":"money","nameId":"tr320_other_people_supported","logic":[{"q":"17","a":"Every year","t":"dropdown"},{"q":"17","a":"Every 2 weeks","t":"dropdown"},{"q":"17","a":"Twice a month","t":"dropdown"},{"q":"17","a":"Every week","t":"dropdown"},{"q":"17","a":"Every month","t":"dropdown"},{"q":"17","a":"Every season","t":"dropdown"},{"q":"18","a":"Any Text","t":"text"}],"alwaysVisibleStacked":false,"options":[]},"20":{"type":"dropdown","nameId":"tr320_has_hardship","logic":[{"q":"17","a":"Every year","t":"dropdown"},{"q":"17","a":"Every 2 weeks","t":"dropdown"},{"q":"17","a":"Twice a month","t":"dropdown"},{"q":"17","a":"Every week","t":"dropdown"},{"q":"17","a":"Every month","t":"dropdown"},{"q":"17","a":"Every season","t":"dropdown"},{"q":"18","a":"Any Text","t":"text"}],"alwaysVisibleStacked":false,"options":["Yes","No"]},"21":{"type":"checkbox","nameId":"which_of_these_would_paying_the_fine_cause_for_you","logic":[{"q":"20","a":"Yes","t":"dropdown"}],"alwaysVisibleStacked":false,"options":["Not enough money to pay my rent or mortgage","Not enough money for other basic living expenses","Not enough money to pay my debt for other court cases","Other problems"]},"22":{"type":"money","nameId":"tr320_rent_amount","logic":[{"q":"21","a":"Not enough money to pay my rent or mortgage","t":"checkbox"}],"alwaysVisibleStacked":false,"options":[]},"23":{"type":"bigParagraph","nameId":"tr320_hardship_other_explain","logic":[{"q":"21","a":"Other problems","t":"checkbox"}],"alwaysVisibleStacked":false,"options":[]},"24":{"type":"dropdown","nameId":"tr320_rent_frequency","logic":[{"q":"22","a":"Any Text","t":"money"}],"alwaysVisibleStacked":false,"options":["Every month","Every week","Other"]},"25":{"type":"text","nameId":"tr320_rent_every_other_period","logic":[{"q":"24","a":"Other","t":"dropdown"}],"alwaysVisibleStacked":false,"options":[]},"26":{"type":"dropdown","nameId":"tr320_proof","logic":[{"q":"14","a":"I don't get money from any source","t":"dropdown"},{"q":"15","a":"CalFresh (food stamps)","t":"checkbox"},{"q":"15","a":"Medi-Cal","t":"checkbox"},{"q":"15","a":"General Assistance / county relief","t":"checkbox"},{"q":"15","a":"SSI: Supplemental Security Income","t":"checkbox"},{"q":"15","a":"SSP: State Supplementary Payment","t":"checkbox"},{"q":"15","a":"IHSS: In-Home Supportive Services","t":"checkbox"},{"q":"15","a":"CalWORKs: California Work Opportunity and Responsibility to Kids Act","t":"checkbox"},{"q":"15","a":"TANF: Temporary Assistance for Needy Families","t":"checkbox"},{"q":"15","a":"WIC: California Special Supplemental Nutrition Program for Women, Infants, and Children","t":"checkbox"},{"q":"15","a":"CAPI: Cash Assistance Program for Immigrants","t":"checkbox"},{"q":"15","a":"Unemployment compensation","t":"checkbox"},{"q":"15","a":"Other","t":"checkbox"},{"q":"15","a":"None of these","t":"checkbox"},{"q":"24","a":"Every month","t":"dropdown"},{"q":"24","a":"Every week","t":"dropdown"},{"q":"25","a":"Any Text","t":"text"},{"q":"21","a":"Not enough money for other basic living expenses","t":"checkbox"},{"q":"21","a":"Not enough money to pay my debt for other court cases","t":"checkbox"},{"q":"23","a":"Any Text","t":"bigParagraph"},{"q":"20","a":"No","t":"dropdown"}],"alwaysVisibleStacked":false,"options":["Yes, I'm attaching copies to this form","No, I don't have any papers to show"]},"27":{"type":"bigParagraph","nameId":"tr320_proof_none_reason","logic":[{"q":"26","a":"No, I don't have any papers to show","t":"dropdown"}],"alwaysVisibleStacked":false,"options":[]},"28":{"type":"dropdown","nameId":"tr320_told_court_before","logic":[{"q":"26","a":"Yes, I'm attaching copies to this form","t":"dropdown"},{"q":"27","a":"Any Text","t":"bigParagraph"}],"alwaysVisibleStacked":false,"options":["Yes","No, not that I can remember"]},"29":{"type":"dropdown","nameId":"tr320_has_changes","logic":[{"q":"28","a":"Yes","t":"dropdown"}],"alwaysVisibleStacked":false,"options":["Yes","No"]},"30":{"type":"checkbox","nameId":"what_has_changed_in_your_family_s_life_since_then","logic":[{"q":"29","a":"Yes","t":"dropdown"}],"alwaysVisibleStacked":false,"options":["Lost job or reduced hours at work","Started to receive public benefits","Suffered a serious illness or disability","Something else"]},"31":{"type":"bigParagraph","nameId":"tr320_change_other_explain","logic":[{"q":"30","a":"Something else","t":"checkbox"}],"alwaysVisibleStacked":false,"options":[]},"32":{"type":"checkbox","nameId":"what_are_you_asking_the_court_to_do","logic":[{"q":"30","a":"Lost job or reduced hours at work","t":"checkbox"},{"q":"30","a":"Started to receive public benefits","t":"checkbox"},{"q":"30","a":"Suffered a serious illness or disability","t":"checkbox"},{"q":"31","a":"Any Text","t":"bigParagraph"},{"q":"29","a":"No","t":"dropdown"},{"q":"28","a":"No, not that I can remember","t":"dropdown"}],"alwaysVisibleStacked":false,"options":["Lower the amount I owe on the fine","A payment plan","More time to pay","Community service instead of paying the fine"]},"33":{"type":"multipleTextboxes","nameId":"tr320_payment_plan","logic":[{"q":"32","a":"A payment plan","t":"checkbox"}],"alwaysVisibleStacked":false,"options":[]},"34":{"type":"date","nameId":"tr320_more_time_deadline","logic":[{"q":"32","a":"More time to pay","t":"checkbox"}],"alwaysVisibleStacked":false,"options":[]},"35":{"type":"dropdown","nameId":"tr320_has_other_information","logic":[{"q":"32","a":"Lower the amount I owe on the fine","t":"checkbox"},{"q":"32","a":"A payment plan","t":"checkbox"},{"q":"34","a":"Any Text","t":"date"},{"q":"32","a":"Community service instead of paying the fine","t":"checkbox"}],"alwaysVisibleStacked":false,"options":["Yes","No"]},"36":{"type":"bigParagraph","nameId":"tr320_other_information","logic":[{"q":"35","a":"Yes","t":"dropdown"}],"alwaysVisibleStacked":false,"options":[]},"37":{"type":"dropdown","nameId":"tr320_case_decided","logic":[{"q":"36","a":"Any Text","t":"bigParagraph"},{"q":"35","a":"No","t":"dropdown"}],"alwaysVisibleStacked":false,"options":["Yes","No, not yet"]},"38":{"type":"dropdown","nameId":"tr320_plea","logic":[{"q":"37","a":"No, not yet","t":"dropdown"}],"alwaysVisibleStacked":false,"options":["No contest","Guilty"]},"39":{"type":"dropdown","nameId":"tr320_fine_kind","logic":[],"alwaysVisibleStacked":false,"options":["A traffic ticket or another infraction","A misdemeanor","A parking ticket","A 'fix-it' ticket I want dismissed or lowered by showing I fixed the problem"]}};
-window.__BAKED_FILLS__ = {"maximum":{"values":{"tr320_fine_kind":"A traffic ticket or another infraction","tr320_fine_kind_dropdown":"A traffic ticket or another infraction","tr320_court_county":"Yuba","tr320_court_county_yuba":true,"tr320_court_county_dropdown":"Yuba","tr320_court_street":"tr320_court_street","tr320_court_city":"tr320_court_city","tr320_court_state":"California","tr320_court_state_california":true,"tr320_court_state_hidden":"California","tr320_court_state_short":"CA","tr320_court_zip_code":"90210","tr320_has_case_number":"Yes","tr320_has_case_number_dropdown":"Yes","case_number":"case_number Maria Elena Ro[end]","tr320_has_ticket_number":"Yes","tr320_has_ticket_number_dropdown":"Yes","tr320_ticket_number":"tr320_ticket_number Maria Elena R[end]","tr320_name":"tr320_name Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angelesx[end]","tr320_street":"tr320_street Maria Elena Rodriguez-Vasquezx[end]","tr320_city":"tr320_city M[end]","tr320_state":"Wyoming","tr320_state_wyoming":true,"tr320_state_hidden":"Wyoming","tr320_state_short":"WY","tr320_zip":"90210","tr320_phone":"(555) 555-5555","tr320_ok_to_text":"Yes","tr320_ok_to_text_dropdown":"Yes","tr320_has_email":"Yes","tr320_has_email_dropdown":"Yes","tr320_email":"test@example.com","tr320_ok_to_email":"Yes","tr320_ok_to_email_dropdown":"Yes","tr320_income_type":"I don't get public benefits, but I get money from other sources","tr320_income_type_dropdown":"I don't get public benefits, but I get money from other sources","tr320_income_amount":"100","tr320_income_frequency":"Other","tr320_income_frequency_dropdown":"Other","tr320_income_every_other_period":"tr320_income_every_other_period Maria Elena Rodr[end]","tr320_other_people_supported":"100","tr320_has_hardship":"Yes","tr320_has_hardship_dropdown":"Yes","tr320_hardship_not_enough_money_to_pay_my_rent_or_mortgage":true,"tr320_hardship_not_enough_money_for_other_basic_living_expenses":true,"tr320_hardship_not_enough_money_to_pay_my_debt_for_other_court_cases":true,"tr320_hardship_other_problems":true,"tr320_rent_amount":"100","tr320_hardship_other_explain":"Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowb[end]","tr320_rent_frequency":"Other","tr320_rent_frequency_dropdown":"Other","tr320_rent_every_other_period":"~320_rent_every_other_period[end]","tr320_proof":"No, I don't have any papers to show","tr320_proof_dropdown":"No, I don't have any papers to show","tr320_proof_none_reason":"Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the on[end]","tr320_told_court_before":"Yes","tr320_told_court_before_dropdown":"Yes","tr320_has_changes":"Yes","tr320_has_changes_dropdown":"Yes","tr320_changes_lost_job_or_reduced_hours_at_work":true,"tr320_changes_started_to_receive_public_benefits":true,"tr320_changes_suffered_a_serious_illness_or_disability":true,"tr320_changes_something_else":true,"tr320_change_other_explain":"Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. Shex[end]","tr320_ask_lower_the_amount_i_owe_on_the_fine":true,"tr320_ask_a_payment_plan":true,"tr320_ask_more_time_to_pay":true,"tr320_ask_community_service_instead_of_paying_the_fine":true,"tr320_payment_plan_amount":"100","tr320_payment_plan_day":"~day[end]","tr320_more_time_deadline":"2024-06-15","tr320_has_other_information":"Yes","tr320_has_other_information_dropdown":"Yes","tr320_other_information":"Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria El[cont] Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring forx[end]","tr320_case_decided":"No, not yet","tr320_case_decided_dropdown":"No, not yet","tr320_plea":"Guilty","tr320_plea_dropdown":"Guilty","can_t_afford_to_pay_fine_traffic_and_other_infractions_default_checkbox":true,"__projectId":"p_tr320_cant_afford_fine","tr320_court_state_zip":"CA 90210","tr320_court_street_address":"tr320_court_street, tr320_court_city, CA 90210","case_short_title":"People v. tr320_name Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angelesx[end]","user_county":"Los Angeles County","tr320_county":"Los Angeles County","tr320_court_name_and_street_address":"Yuba, tr320_court_street, tr320_court_city, CA 90210","tr320_signature_name":"tr320_name Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angelesx[end]","tr320_has_case_number_yes":true,"tr320_has_ticket_number_yes":true,"tr320_ok_to_text_yes":true,"tr320_has_email_yes":true,"tr320_ok_to_email_yes":true,"tr320_income_other_sources":true,"tr320_income_every_other":true,"tr320_has_hardship_yes":true,"tr320_hardship_rent":true,"tr320_hardship_basic_expenses":true,"tr320_hardship_court_debt":true,"tr320_hardship_other":true,"tr320_change_lost_job":true,"tr320_change_started_benefits":true,"tr320_change_illness":true,"tr320_change_other":true,"tr320_ask_lower_amount":true,"tr320_ask_payment_plan":true,"tr320_ask_more_time":true,"tr320_ask_community_service":true,"tr320_rent_every_other":true,"tr320_proof_none":true,"tr320_told_court_before_yes":true,"tr320_has_changes_yes":true,"tr320_has_other_information_yes":true,"tr320_case_decided_no":true,"tr320_plea_guilty":true,"tr320_kind_infraction":true,"user_firstname":"user_firstname","user_lastname":"user_lastname","user_email":"test@example.com","user_phone":"(555) 555-5555","user_street":"user_street","user_city":"user_city","user_state":"Test Value","user_zip":"90210"},"shown":["question-container-39","question-container-1","question-container-2","question-container-3","question-container-4","question-container-5","question-container-6","question-container-7","question-container-8","question-container-9","question-container-10","question-container-11","question-container-12","question-container-13","question-container-14","question-container-16","question-container-17","question-container-18","question-container-19","question-container-20","question-container-21","question-container-22","question-container-23","question-container-24","question-container-25","question-container-26","question-container-27","question-container-28","question-container-29","question-container-30","question-container-31","question-container-32","question-container-33","question-container-34","question-container-35","question-container-36","question-container-37","question-container-38"],"markers":true,"logic":"13169:gam808"},"minimum":{"values":{"tr320_fine_kind":"A traffic ticket or another infraction","tr320_fine_kind_dropdown":"A traffic ticket or another infraction","tr320_court_county":"Del Norte","tr320_court_county_del_norte":true,"tr320_court_county_dropdown":"Del Norte","tr320_court_street":"tr320_court_street","tr320_court_city":"tr320_court_city","tr320_court_state":"California","tr320_court_state_california":true,"tr320_court_state_hidden":"California","tr320_court_state_short":"CA","tr320_court_zip_code":"90210","tr320_has_case_number":"No","tr320_has_case_number_dropdown":"No","tr320_has_ticket_number":"No","tr320_has_ticket_number_dropdown":"No","tr320_name":"tr320_name","tr320_street":"tr320_street","tr320_city":"tr320_city","tr320_state":"Illinois","tr320_state_illinois":true,"tr320_state_hidden":"Illinois","tr320_state_short":"IL","tr320_zip":"90210","tr320_phone":"(555) 555-5555","tr320_ok_to_text":"No","tr320_ok_to_text_dropdown":"No","tr320_has_email":"No","tr320_has_email_dropdown":"No","tr320_income_type":"I don't get public benefits, but I get money from other sources","tr320_income_type_dropdown":"I don't get public benefits, but I get money from other sources","tr320_income_amount":"100","tr320_income_frequency":"Other","tr320_income_frequency_dropdown":"Other","tr320_income_every_other_period":"tr320_income_every_other_period","tr320_other_people_supported":"100","tr320_has_hardship":"No","tr320_has_hardship_dropdown":"No","tr320_proof":"No, I don't have any papers to show","tr320_proof_dropdown":"No, I don't have any papers to show","tr320_proof_none_reason":"tr320_proof_none_reason","tr320_told_court_before":"No, not that I can remember","tr320_told_court_before_dropdown":"No, not that I can remember","tr320_ask_lower_the_amount_i_owe_on_the_fine":true,"tr320_has_other_information":"No","tr320_has_other_information_dropdown":"No","tr320_case_decided":"No, not yet","tr320_case_decided_dropdown":"No, not yet","tr320_plea":"No contest","tr320_plea_dropdown":"No contest","__projectId":"p_tr320_cant_afford_fine","tr320_court_state_zip":"CA 90210","tr320_court_street_address":"tr320_court_street, tr320_court_city, CA 90210","case_short_title":"People v. tr320_name","user_county":"Los Angeles County","tr320_county":"Los Angeles County","tr320_court_name_and_street_address":"Del Norte, tr320_court_street, tr320_court_city, CA 90210","tr320_signature_name":"tr320_name","tr320_has_case_number_no":true,"tr320_has_ticket_number_no":true,"tr320_ok_to_text_no":true,"tr320_has_email_no":true,"tr320_income_other_sources":true,"tr320_income_every_other":true,"tr320_has_hardship_no":true,"tr320_proof_none":true,"tr320_told_court_before_no":true,"tr320_ask_lower_amount":true,"tr320_has_other_information_no":true,"tr320_case_decided_no":true,"tr320_plea_no_contest":true,"tr320_kind_infraction":true,"user_firstname":"user_firstname","user_lastname":"user_lastname","user_email":"test@example.com","user_phone":"(555) 555-5555","user_street":"user_street","user_city":"user_city","user_state":"Test Value","user_zip":"90210"},"shown":["question-container-39","question-container-1","question-container-2","question-container-3","question-container-5","question-container-7","question-container-8","question-container-9","question-container-10","question-container-11","question-container-14","question-container-16","question-container-17","question-container-18","question-container-19","question-container-20","question-container-26","question-container-27","question-container-28","question-container-32","question-container-35","question-container-37","question-container-38"],"markers":true,"logic":"13169:gam808"},"bakedAt":"2026-12-11T03:42:20.459Z"};
+window.__FORM_LOGIC__ = {"1":{"type":"dropdown","nameId":"tr320_court_county","logic":[{"q":"39","a":"A traffic ticket or another infraction","t":"dropdown"},{"q":"39","a":"A misdemeanor","t":"dropdown"},{"q":"39","a":"A parking ticket","t":"dropdown"},{"q":"39","a":"A 'fix-it' ticket I want dismissed or lowered by showing I fixed the problem","t":"dropdown"}],"alwaysVisibleStacked":true,"options":["Alameda","Alpine","Amador","Butte","Calaveras","Colusa","Contra Costa","Del Norte","El Dorado","Fresno","Glenn","Humboldt","Imperial","Inyo","Kern","Kings","Lake","Lassen","Los Angeles","Madera","Marin","Mariposa","Mendocino","Merced","Modoc","Mono","Monterey","Napa","Nevada","Orange","Placer","Plumas","Riverside","Sacramento","San Benito","San Bernardino","San Diego","San Francisco","San Joaquin","San Luis Obispo","San Mateo","Santa Barbara","Santa Clara","Santa Cruz","Shasta","Sierra","Siskiyou","Solano","Sonoma","Stanislaus","Sutter","Tehama","Trinity","Tulare","Tuolumne","Ventura","Yolo","Yuba"]},"2":{"type":"multipleTextboxes","nameId":"tr320_court_location","logic":[{"q":"1","a":"Alameda","t":"dropdown"},{"q":"1","a":"Alpine","t":"dropdown"},{"q":"1","a":"Amador","t":"dropdown"},{"q":"1","a":"Butte","t":"dropdown"},{"q":"1","a":"Calaveras","t":"dropdown"},{"q":"1","a":"Colusa","t":"dropdown"},{"q":"1","a":"Contra Costa","t":"dropdown"},{"q":"1","a":"Del Norte","t":"dropdown"},{"q":"1","a":"El Dorado","t":"dropdown"},{"q":"1","a":"Fresno","t":"dropdown"},{"q":"1","a":"Glenn","t":"dropdown"},{"q":"1","a":"Humboldt","t":"dropdown"},{"q":"1","a":"Imperial","t":"dropdown"},{"q":"1","a":"Inyo","t":"dropdown"},{"q":"1","a":"Kern","t":"dropdown"},{"q":"1","a":"Kings","t":"dropdown"},{"q":"1","a":"Lake","t":"dropdown"},{"q":"1","a":"Lassen","t":"dropdown"},{"q":"1","a":"Los Angeles","t":"dropdown"},{"q":"1","a":"Madera","t":"dropdown"},{"q":"1","a":"Marin","t":"dropdown"},{"q":"1","a":"Mariposa","t":"dropdown"},{"q":"1","a":"Mendocino","t":"dropdown"},{"q":"1","a":"Merced","t":"dropdown"},{"q":"1","a":"Modoc","t":"dropdown"},{"q":"1","a":"Mono","t":"dropdown"},{"q":"1","a":"Monterey","t":"dropdown"},{"q":"1","a":"Napa","t":"dropdown"},{"q":"1","a":"Nevada","t":"dropdown"},{"q":"1","a":"Orange","t":"dropdown"},{"q":"1","a":"Placer","t":"dropdown"},{"q":"1","a":"Plumas","t":"dropdown"},{"q":"1","a":"Riverside","t":"dropdown"},{"q":"1","a":"Sacramento","t":"dropdown"},{"q":"1","a":"San Benito","t":"dropdown"},{"q":"1","a":"San Bernardino","t":"dropdown"},{"q":"1","a":"San Diego","t":"dropdown"},{"q":"1","a":"San Francisco","t":"dropdown"},{"q":"1","a":"San Joaquin","t":"dropdown"},{"q":"1","a":"San Luis Obispo","t":"dropdown"},{"q":"1","a":"San Mateo","t":"dropdown"},{"q":"1","a":"Santa Barbara","t":"dropdown"},{"q":"1","a":"Santa Clara","t":"dropdown"},{"q":"1","a":"Santa Cruz","t":"dropdown"},{"q":"1","a":"Shasta","t":"dropdown"},{"q":"1","a":"Sierra","t":"dropdown"},{"q":"1","a":"Siskiyou","t":"dropdown"},{"q":"1","a":"Solano","t":"dropdown"},{"q":"1","a":"Sonoma","t":"dropdown"},{"q":"1","a":"Stanislaus","t":"dropdown"},{"q":"1","a":"Sutter","t":"dropdown"},{"q":"1","a":"Tehama","t":"dropdown"},{"q":"1","a":"Trinity","t":"dropdown"},{"q":"1","a":"Tulare","t":"dropdown"},{"q":"1","a":"Tuolumne","t":"dropdown"},{"q":"1","a":"Ventura","t":"dropdown"},{"q":"1","a":"Yolo","t":"dropdown"},{"q":"1","a":"Yuba","t":"dropdown"}],"alwaysVisibleStacked":true,"options":[]},"3":{"type":"dropdown","nameId":"tr320_has_case_number","logic":[{"q":"2","a":"Any Text","t":"multipleTextboxes"}],"alwaysVisibleStacked":true,"options":["Yes","No"]},"4":{"type":"text","nameId":"case_number","logic":[{"q":"3","a":"Yes","t":"dropdown"}],"alwaysVisibleStacked":false,"options":[]},"5":{"type":"dropdown","nameId":"tr320_has_ticket_number","logic":[{"q":"4","a":"Any Text","t":"text"},{"q":"3","a":"No","t":"dropdown"}],"alwaysVisibleStacked":false,"options":["Yes","No"]},"6":{"type":"bigParagraph","nameId":"tr320_ticket_number","logic":[{"q":"5","a":"Yes","t":"dropdown"}],"alwaysVisibleStacked":false,"options":[]},"7":{"type":"text","nameId":"tr320_name","logic":[{"q":"6","a":"Any Text","t":"bigParagraph"},{"q":"5","a":"No","t":"dropdown"}],"alwaysVisibleStacked":false,"options":[]},"8":{"type":"multipleTextboxes","nameId":"tr320_address","logic":[{"q":"7","a":"Any Text","t":"text"}],"alwaysVisibleStacked":false,"options":[]},"9":{"type":"phone","nameId":"tr320_phone","logic":[{"q":"7","a":"Any Text","t":"text"}],"alwaysVisibleStacked":false,"options":[]},"10":{"type":"dropdown","nameId":"tr320_ok_to_text","logic":[{"q":"7","a":"Any Text","t":"text"}],"alwaysVisibleStacked":false,"options":["Yes","No"]},"11":{"type":"dropdown","nameId":"tr320_has_email","logic":[{"q":"10","a":"Yes","t":"dropdown"},{"q":"10","a":"No","t":"dropdown"}],"alwaysVisibleStacked":false,"options":["Yes","No"]},"12":{"type":"email","nameId":"tr320_email","logic":[{"q":"11","a":"Yes","t":"dropdown"}],"alwaysVisibleStacked":false,"options":[]},"13":{"type":"dropdown","nameId":"tr320_ok_to_email","logic":[{"q":"12","a":"Any Text","t":"email"}],"alwaysVisibleStacked":false,"options":["Yes","No"]},"14":{"type":"dropdown","nameId":"tr320_income_type","logic":[{"q":"13","a":"Yes","t":"dropdown"},{"q":"13","a":"No","t":"dropdown"},{"q":"11","a":"No","t":"dropdown"}],"alwaysVisibleStacked":false,"options":["I don't get money from any source","I get public benefits","I don't get public benefits, but I get money from other sources"]},"15":{"type":"checkbox","nameId":"which_public_benefits_do_you_get","logic":[{"q":"14","a":"I get public benefits","t":"dropdown"}],"alwaysVisibleStacked":false,"options":["CalFresh (food stamps)","Medi-Cal","General Assistance / county relief","SSI: Supplemental Security Income","SSP: State Supplementary Payment","IHSS: In-Home Supportive Services","CalWORKs: California Work Opportunity and Responsibility to Kids Act","TANF: Temporary Assistance for Needy Families","WIC: California Special Supplemental Nutrition Program for Women, Infants, and Children","CAPI: Cash Assistance Program for Immigrants","Unemployment compensation","Other","None of these"]},"16":{"type":"money","nameId":"tr320_income_amount","logic":[{"q":"14","a":"I don't get public benefits, but I get money from other sources","t":"dropdown"}],"alwaysVisibleStacked":false,"options":[]},"17":{"type":"dropdown","nameId":"tr320_income_frequency","logic":[{"q":"16","a":"Any Text","t":"money"}],"alwaysVisibleStacked":false,"options":["Every year","Every 2 weeks","Twice a month","Every week","Every month","Every season","Other"]},"18":{"type":"text","nameId":"tr320_income_every_other_period","logic":[{"q":"17","a":"Other","t":"dropdown"}],"alwaysVisibleStacked":false,"options":[]},"19":{"type":"money","nameId":"tr320_other_people_supported","logic":[{"q":"17","a":"Every year","t":"dropdown"},{"q":"17","a":"Every 2 weeks","t":"dropdown"},{"q":"17","a":"Twice a month","t":"dropdown"},{"q":"17","a":"Every week","t":"dropdown"},{"q":"17","a":"Every month","t":"dropdown"},{"q":"17","a":"Every season","t":"dropdown"},{"q":"18","a":"Any Text","t":"text"}],"alwaysVisibleStacked":false,"options":[]},"20":{"type":"dropdown","nameId":"tr320_has_hardship","logic":[{"q":"17","a":"Every year","t":"dropdown"},{"q":"17","a":"Every 2 weeks","t":"dropdown"},{"q":"17","a":"Twice a month","t":"dropdown"},{"q":"17","a":"Every week","t":"dropdown"},{"q":"17","a":"Every month","t":"dropdown"},{"q":"17","a":"Every season","t":"dropdown"},{"q":"18","a":"Any Text","t":"text"}],"alwaysVisibleStacked":false,"options":["Yes","No"]},"21":{"type":"checkbox","nameId":"which_of_these_would_paying_the_fine_cause_for_you","logic":[{"q":"20","a":"Yes","t":"dropdown"}],"alwaysVisibleStacked":false,"options":["Not enough money to pay my rent or mortgage","Not enough money for other basic living expenses","Not enough money to pay my debt for other court cases","Other problems"]},"22":{"type":"money","nameId":"tr320_rent_amount","logic":[{"q":"21","a":"Not enough money to pay my rent or mortgage","t":"checkbox"}],"alwaysVisibleStacked":false,"options":[]},"23":{"type":"bigParagraph","nameId":"tr320_hardship_other_explain","logic":[{"q":"21","a":"Other problems","t":"checkbox"}],"alwaysVisibleStacked":false,"options":[]},"24":{"type":"dropdown","nameId":"tr320_rent_frequency","logic":[{"q":"22","a":"Any Text","t":"money"}],"alwaysVisibleStacked":false,"options":["Every month","Every week","Other"]},"25":{"type":"text","nameId":"tr320_rent_every_other_period","logic":[{"q":"24","a":"Other","t":"dropdown"}],"alwaysVisibleStacked":false,"options":[]},"26":{"type":"dropdown","nameId":"tr320_proof","logic":[{"q":"14","a":"I don't get money from any source","t":"dropdown"},{"q":"15","a":"CalFresh (food stamps)","t":"checkbox"},{"q":"15","a":"Medi-Cal","t":"checkbox"},{"q":"15","a":"General Assistance / county relief","t":"checkbox"},{"q":"15","a":"SSI: Supplemental Security Income","t":"checkbox"},{"q":"15","a":"SSP: State Supplementary Payment","t":"checkbox"},{"q":"15","a":"IHSS: In-Home Supportive Services","t":"checkbox"},{"q":"15","a":"CalWORKs: California Work Opportunity and Responsibility to Kids Act","t":"checkbox"},{"q":"15","a":"TANF: Temporary Assistance for Needy Families","t":"checkbox"},{"q":"15","a":"WIC: California Special Supplemental Nutrition Program for Women, Infants, and Children","t":"checkbox"},{"q":"15","a":"CAPI: Cash Assistance Program for Immigrants","t":"checkbox"},{"q":"15","a":"Unemployment compensation","t":"checkbox"},{"q":"15","a":"Other","t":"checkbox"},{"q":"15","a":"None of these","t":"checkbox"},{"q":"24","a":"Every month","t":"dropdown"},{"q":"24","a":"Every week","t":"dropdown"},{"q":"25","a":"Any Text","t":"text"},{"q":"21","a":"Not enough money for other basic living expenses","t":"checkbox"},{"q":"21","a":"Not enough money to pay my debt for other court cases","t":"checkbox"},{"q":"23","a":"Any Text","t":"bigParagraph"},{"q":"20","a":"No","t":"dropdown"}],"alwaysVisibleStacked":false,"options":["Yes, I'm attaching copies to this form","No, I don't have any papers to show"]},"27":{"type":"bigParagraph","nameId":"tr320_proof_none_reason","logic":[{"q":"26","a":"No, I don't have any papers to show","t":"dropdown"}],"alwaysVisibleStacked":false,"options":[]},"28":{"type":"dropdown","nameId":"tr320_told_court_before","logic":[{"q":"26","a":"Yes, I'm attaching copies to this form","t":"dropdown"},{"q":"27","a":"Any Text","t":"bigParagraph"}],"alwaysVisibleStacked":false,"options":["Yes","No, not that I can remember"]},"29":{"type":"dropdown","nameId":"tr320_has_changes","logic":[{"q":"28","a":"Yes","t":"dropdown"}],"alwaysVisibleStacked":false,"options":["Yes","No"]},"30":{"type":"checkbox","nameId":"what_has_changed_in_your_family_s_life_since_then","logic":[{"q":"29","a":"Yes","t":"dropdown"}],"alwaysVisibleStacked":false,"options":["Lost job or reduced hours at work","Started to receive public benefits","Suffered a serious illness or disability","Something else"]},"31":{"type":"bigParagraph","nameId":"tr320_change_other_explain","logic":[{"q":"30","a":"Something else","t":"checkbox"}],"alwaysVisibleStacked":false,"options":[]},"32":{"type":"checkbox","nameId":"what_are_you_asking_the_court_to_do","logic":[{"q":"30","a":"Lost job or reduced hours at work","t":"checkbox"},{"q":"30","a":"Started to receive public benefits","t":"checkbox"},{"q":"30","a":"Suffered a serious illness or disability","t":"checkbox"},{"q":"31","a":"Any Text","t":"bigParagraph"},{"q":"29","a":"No","t":"dropdown"},{"q":"28","a":"No, not that I can remember","t":"dropdown"}],"alwaysVisibleStacked":false,"options":["Lower the amount I owe on the fine","A payment plan","More time to pay","Community service instead of paying the fine"]},"33":{"type":"multipleTextboxes","nameId":"tr320_payment_plan","logic":[{"q":"32","a":"A payment plan","t":"checkbox"}],"alwaysVisibleStacked":false,"options":[]},"34":{"type":"date","nameId":"tr320_more_time_deadline","logic":[{"q":"32","a":"More time to pay","t":"checkbox"}],"alwaysVisibleStacked":false,"options":[]},"35":{"type":"dropdown","nameId":"tr320_has_other_information","logic":[{"q":"32","a":"Lower the amount I owe on the fine","t":"checkbox"},{"q":"32","a":"A payment plan","t":"checkbox"},{"q":"34","a":"Any Text","t":"date"},{"q":"32","a":"Community service instead of paying the fine","t":"checkbox"}],"alwaysVisibleStacked":false,"options":["Yes","No"]},"36":{"type":"bigParagraph","nameId":"tr320_other_information","logic":[{"q":"35","a":"Yes","t":"dropdown"}],"alwaysVisibleStacked":false,"options":[]},"37":{"type":"dropdown","nameId":"tr320_case_decided","logic":[{"q":"36","a":"Any Text","t":"bigParagraph"},{"q":"35","a":"No","t":"dropdown"}],"alwaysVisibleStacked":false,"options":["Yes","No, not yet"]},"38":{"type":"dropdown","nameId":"tr320_plea","logic":[{"q":"37","a":"No, not yet","t":"dropdown"}],"alwaysVisibleStacked":false,"options":["No contest","Guilty","Neither. I don't want to plead guilty or no contest"]},"39":{"type":"dropdown","nameId":"tr320_fine_kind","logic":[],"alwaysVisibleStacked":false,"options":["A traffic ticket or another infraction","A misdemeanor","A parking ticket","A 'fix-it' ticket I want dismissed or lowered by showing I fixed the problem"]}};
+window.__FW_ASKED_ONLY_WHEN__ = {};
+window.fwAskedOnlyWhenOpen = function (qid) { var held = window.__FW_ASKED_ONLY_WHEN_HELD__; if (held && Object.prototype.hasOwnProperty.call(held, String(qid))) return !!held[String(qid)]; var box = (window.__FW_ASKED_ONLY_WHEN__ || {})[String(qid)]; if (!box) return true; var el = document.getElementById(box); if (!el) return false; if (el.type === 'checkbox' || el.type === 'radio') return !!el.checked; return String(el.value || '').trim() !== ''; };
+window.__BAKED_FILLS__ = {"maximum":{"values":{"tr320_fine_kind":"A traffic ticket or another infraction","tr320_fine_kind_dropdown":"A traffic ticket or another infraction","tr320_court_county":"Yuba","tr320_court_county_yuba":true,"tr320_court_county_dropdown":"Yuba","tr320_court_street":"tr320_court_street","tr320_court_city":"tr320_court_city","tr320_court_state":"California","tr320_court_state_california":true,"tr320_court_state_hidden":"California","tr320_court_state_short":"CA","tr320_court_zip_code":"90210","tr320_has_case_number":"Yes","tr320_has_case_number_dropdown":"Yes","case_number":"case_number Maria Elena Ro[end]","tr320_has_ticket_number":"Yes","tr320_has_ticket_number_dropdown":"Yes","tr320_ticket_number":"tr320_ticket_number Maria Elena R[end]","tr320_name":"tr320_name Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angelesx[end]","tr320_street":"tr320_street Maria Elena Rodriguez-Vasquezx[end]","tr320_city":"tr320_city M[end]","tr320_state":"Wyoming","tr320_state_wyoming":true,"tr320_state_hidden":"Wyoming","tr320_state_short":"WY","tr320_zip":"90210","tr320_phone":"(555) 555-5555","tr320_ok_to_text":"Yes","tr320_ok_to_text_dropdown":"Yes","tr320_has_email":"Yes","tr320_has_email_dropdown":"Yes","tr320_email":"test@example.com","tr320_ok_to_email":"Yes","tr320_ok_to_email_dropdown":"Yes","tr320_income_type":"I don't get public benefits, but I get money from other sources","tr320_income_type_dropdown":"I don't get public benefits, but I get money from other sources","tr320_income_amount":"100","tr320_income_frequency":"Other","tr320_income_frequency_dropdown":"Other","tr320_income_every_other_period":"tr320_income_every_other_period Maria Elena Rodr[end]","tr320_other_people_supported":"100","tr320_has_hardship":"Yes","tr320_has_hardship_dropdown":"Yes","tr320_hardship_not_enough_money_to_pay_my_rent_or_mortgage":true,"tr320_hardship_not_enough_money_for_other_basic_living_expenses":true,"tr320_hardship_not_enough_money_to_pay_my_debt_for_other_court_cases":true,"tr320_hardship_other_problems":true,"tr320_rent_amount":"100","tr320_hardship_other_explain":"Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowb[end]","tr320_rent_frequency":"Other","tr320_rent_frequency_dropdown":"Other","tr320_rent_every_other_period":"~320_rent_every_other_period[end]","tr320_proof":"No, I don't have any papers to show","tr320_proof_dropdown":"No, I don't have any papers to show","tr320_proof_none_reason":"Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the on[end]","tr320_told_court_before":"Yes","tr320_told_court_before_dropdown":"Yes","tr320_has_changes":"Yes","tr320_has_changes_dropdown":"Yes","tr320_changes_lost_job_or_reduced_hours_at_work":true,"tr320_changes_started_to_receive_public_benefits":true,"tr320_changes_suffered_a_serious_illness_or_disability":true,"tr320_changes_something_else":true,"tr320_change_other_explain":"Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. Shex[end]","tr320_ask_lower_the_amount_i_owe_on_the_fine":true,"tr320_ask_a_payment_plan":true,"tr320_ask_more_time_to_pay":true,"tr320_ask_community_service_instead_of_paying_the_fine":true,"tr320_payment_plan_amount":"100","tr320_payment_plan_day":"~day[end]","tr320_more_time_deadline":"2024-06-15","tr320_has_other_information":"Yes","tr320_has_other_information_dropdown":"Yes","tr320_other_information":"Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria El[cont] Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring forx[end]","tr320_case_decided":"No, not yet","tr320_case_decided_dropdown":"No, not yet","tr320_plea":"Guilty","tr320_plea_dropdown":"Guilty","can_t_afford_to_pay_fine_traffic_and_other_infractions_default_checkbox":true,"__projectId":"p_tr320_cant_afford_fine","tr320_court_state_zip":"CA 90210","tr320_court_street_address":"tr320_court_street, tr320_court_city, CA 90210","case_short_title":"People v. tr320_name Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angelesx[end]","user_county":"Los Angeles County","tr320_county":"Los Angeles County","tr320_court_name_and_street_address":"Yuba, tr320_court_street, tr320_court_city, CA 90210","tr320_signature_name":"tr320_name Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angelesx[end]","tr320_has_case_number_yes":true,"tr320_has_ticket_number_yes":true,"tr320_ok_to_text_yes":true,"tr320_has_email_yes":true,"tr320_ok_to_email_yes":true,"tr320_income_other_sources":true,"tr320_income_every_other":true,"tr320_has_hardship_yes":true,"tr320_hardship_rent":true,"tr320_hardship_basic_expenses":true,"tr320_hardship_court_debt":true,"tr320_hardship_other":true,"tr320_change_lost_job":true,"tr320_change_started_benefits":true,"tr320_change_illness":true,"tr320_change_other":true,"tr320_ask_lower_amount":true,"tr320_ask_payment_plan":true,"tr320_ask_more_time":true,"tr320_ask_community_service":true,"tr320_rent_every_other":true,"tr320_proof_none":true,"tr320_told_court_before_yes":true,"tr320_has_changes_yes":true,"tr320_has_other_information_yes":true,"tr320_case_decided_no":true,"tr320_plea_guilty":true,"tr320_kind_infraction":true,"user_firstname":"user_firstname","user_lastname":"user_lastname","user_email":"test@example.com","user_phone":"(555) 555-5555","user_street":"user_street","user_city":"user_city","user_state":"Test Value","user_zip":"90210"},"shown":["question-container-39","question-container-1","question-container-2","question-container-3","question-container-4","question-container-5","question-container-6","question-container-7","question-container-8","question-container-9","question-container-10","question-container-11","question-container-12","question-container-13","question-container-14","question-container-16","question-container-17","question-container-18","question-container-19","question-container-20","question-container-21","question-container-22","question-container-23","question-container-24","question-container-25","question-container-26","question-container-27","question-container-28","question-container-29","question-container-30","question-container-31","question-container-32","question-container-33","question-container-34","question-container-35","question-container-36","question-container-37","question-container-38"],"markers":true,"logic":"13222:15ydjsy"},"minimum":{"values":{"tr320_fine_kind":"A traffic ticket or another infraction","tr320_fine_kind_dropdown":"A traffic ticket or another infraction","tr320_court_county":"Del Norte","tr320_court_county_del_norte":true,"tr320_court_county_dropdown":"Del Norte","tr320_court_street":"tr320_court_street","tr320_court_city":"tr320_court_city","tr320_court_state":"California","tr320_court_state_california":true,"tr320_court_state_hidden":"California","tr320_court_state_short":"CA","tr320_court_zip_code":"90210","tr320_has_case_number":"No","tr320_has_case_number_dropdown":"No","tr320_has_ticket_number":"No","tr320_has_ticket_number_dropdown":"No","tr320_name":"tr320_name","tr320_street":"tr320_street","tr320_city":"tr320_city","tr320_state":"Illinois","tr320_state_illinois":true,"tr320_state_hidden":"Illinois","tr320_state_short":"IL","tr320_zip":"90210","tr320_phone":"(555) 555-5555","tr320_ok_to_text":"No","tr320_ok_to_text_dropdown":"No","tr320_has_email":"No","tr320_has_email_dropdown":"No","tr320_income_type":"I don't get public benefits, but I get money from other sources","tr320_income_type_dropdown":"I don't get public benefits, but I get money from other sources","tr320_income_amount":"100","tr320_income_frequency":"Other","tr320_income_frequency_dropdown":"Other","tr320_income_every_other_period":"tr320_income_every_other_period","tr320_other_people_supported":"100","tr320_has_hardship":"No","tr320_has_hardship_dropdown":"No","tr320_proof":"No, I don't have any papers to show","tr320_proof_dropdown":"No, I don't have any papers to show","tr320_proof_none_reason":"tr320_proof_none_reason","tr320_told_court_before":"No, not that I can remember","tr320_told_court_before_dropdown":"No, not that I can remember","tr320_ask_lower_the_amount_i_owe_on_the_fine":true,"tr320_has_other_information":"No","tr320_has_other_information_dropdown":"No","tr320_case_decided":"No, not yet","tr320_case_decided_dropdown":"No, not yet","tr320_plea":"No contest","tr320_plea_dropdown":"No contest","__projectId":"p_tr320_cant_afford_fine","tr320_court_state_zip":"CA 90210","tr320_court_street_address":"tr320_court_street, tr320_court_city, CA 90210","case_short_title":"People v. tr320_name","user_county":"Los Angeles County","tr320_county":"Los Angeles County","tr320_court_name_and_street_address":"Del Norte, tr320_court_street, tr320_court_city, CA 90210","tr320_signature_name":"tr320_name","tr320_has_case_number_no":true,"tr320_has_ticket_number_no":true,"tr320_ok_to_text_no":true,"tr320_has_email_no":true,"tr320_income_other_sources":true,"tr320_income_every_other":true,"tr320_has_hardship_no":true,"tr320_proof_none":true,"tr320_told_court_before_no":true,"tr320_ask_lower_amount":true,"tr320_has_other_information_no":true,"tr320_case_decided_no":true,"tr320_plea_no_contest":true,"tr320_kind_infraction":true,"user_firstname":"user_firstname","user_lastname":"user_lastname","user_email":"test@example.com","user_phone":"(555) 555-5555","user_street":"user_street","user_city":"user_city","user_state":"Test Value","user_zip":"90210"},"shown":["question-container-39","question-container-1","question-container-2","question-container-3","question-container-5","question-container-7","question-container-8","question-container-9","question-container-10","question-container-11","question-container-14","question-container-16","question-container-17","question-container-18","question-container-19","question-container-20","question-container-26","question-container-27","question-container-28","question-container-32","question-container-35","question-container-37","question-container-38"],"markers":true,"logic":"13222:15ydjsy"},"bakedAt":"2026-12-16T06:15:56.731Z"};
 var linkedCheckboxes = [];
 var inverseCheckboxes = [];
 var checkboxRequiredMap = {"15":true,"21":true,"30":true,"32":true};
@@ -5507,7 +5537,7 @@ window.pdfPreviewQuestions = [];
             ];
             const defaultOption = document.createElement('option');
             defaultOption.value = '';
-            defaultOption.textContent = 'Select State';
+            defaultOption.textContent = 'Select a state (or country)';
             input.appendChild(defaultOption);
             states.forEach(state => {
               const option = document.createElement('option');
@@ -5515,6 +5545,18 @@ window.pdfPreviewQuestions = [];
               option.textContent = state;
               input.appendChild(option);
             });
+            // A home outside the U.S. (December 13, 2026): FL-105/GC-120 lists every place a child lived for five
+            // years, and a child who lived in another country (most special immigrant juvenile cases) could not be
+            // entered. The countries follow the states; the papers print the country's name.
+            const abroad = document.createElement('optgroup');
+            abroad.label = 'Countries outside the U.S.';
+            ['Afghanistan','Albania','Algeria','Andorra','Angola','Antigua and Barbuda','Argentina','Armenia','Australia','Austria','Azerbaijan','Bahamas','Bahrain','Bangladesh','Barbados','Belarus','Belgium','Belize','Benin','Bhutan','Bolivia','Bosnia and Herzegovina','Botswana','Brazil','Brunei','Bulgaria','Burkina Faso','Burundi','Cabo Verde','Cambodia','Cameroon','Canada','Central African Republic','Chad','Chile','China','Colombia','Comoros','Congo','Costa Rica','Croatia','Cuba','Cyprus','Czechia','Democratic Republic of the Congo','Denmark','Djibouti','Dominica','Dominican Republic','Ecuador','Egypt','El Salvador','Equatorial Guinea','Eritrea','Estonia','Eswatini','Ethiopia','Fiji','Finland','France','Gabon','Gambia','Georgia (country)','Germany','Ghana','Greece','Grenada','Guatemala','Guinea','Guinea-Bissau','Guyana','Haiti','Honduras','Hong Kong','Hungary','Iceland','India','Indonesia','Iran','Iraq','Ireland','Israel','Italy','Ivory Coast','Jamaica','Japan','Jordan','Kazakhstan','Kenya','Kiribati','Kosovo','Kuwait','Kyrgyzstan','Laos','Latvia','Lebanon','Lesotho','Liberia','Libya','Liechtenstein','Lithuania','Luxembourg','Madagascar','Malawi','Malaysia','Maldives','Mali','Malta','Marshall Islands','Mauritania','Mauritius','Mexico','Micronesia','Moldova','Monaco','Mongolia','Montenegro','Morocco','Mozambique','Myanmar','Namibia','Nauru','Nepal','Netherlands','New Zealand','Nicaragua','Niger','Nigeria','North Korea','North Macedonia','Norway','Oman','Pakistan','Palau','Palestine','Panama','Papua New Guinea','Paraguay','Peru','Philippines','Poland','Portugal','Qatar','Romania','Russia','Rwanda','Saint Kitts and Nevis','Saint Lucia','Saint Vincent and the Grenadines','Samoa','San Marino','Sao Tome and Principe','Saudi Arabia','Senegal','Serbia','Seychelles','Sierra Leone','Singapore','Slovakia','Slovenia','Solomon Islands','Somalia','South Africa','South Korea','South Sudan','Spain','Sri Lanka','Sudan','Suriname','Sweden','Switzerland','Syria','Taiwan','Tajikistan','Tanzania','Thailand','Timor-Leste','Togo','Tonga','Trinidad and Tobago','Tunisia','Turkey','Turkmenistan','Tuvalu','Uganda','Ukraine','United Arab Emirates','United Kingdom','Uruguay','Uzbekistan','Vanuatu','Vatican City','Venezuela','Vietnam','Yemen','Zambia','Zimbabwe'].forEach(country => {
+              const option = document.createElement('option');
+              option.value = country;
+              option.textContent = country;
+              abroad.appendChild(option);
+            });
+            input.appendChild(abroad);
 
             // CRITICAL FIX: Use inline onchange attribute instead of addEventListener
             // addEventListener does NOT persist when DOM is serialized to HTML via outerHTML
@@ -5781,10 +5823,16 @@ function isFieldPartOfTriggerSequence(fieldName, fieldId) {
       'South Carolina','South Dakota','Tennessee','Texas','Utah','Vermont','Virginia',
       'Washington','West Virginia','Wisconsin','Wyoming'
     ];
-    let options = '<option value="">Select State</option>';
+    let options = '<option value="">Select a state (or country)</option>';
     states.forEach(state => {
       options += '<option value="' + state + '">' + state + '</option>';
     });
+    // A home outside the U.S. (December 13, 2026): the countries follow the states; the papers print the name.
+    options += '<optgroup label="Countries outside the U.S.">';
+    ['Afghanistan','Albania','Algeria','Andorra','Angola','Antigua and Barbuda','Argentina','Armenia','Australia','Austria','Azerbaijan','Bahamas','Bahrain','Bangladesh','Barbados','Belarus','Belgium','Belize','Benin','Bhutan','Bolivia','Bosnia and Herzegovina','Botswana','Brazil','Brunei','Bulgaria','Burkina Faso','Burundi','Cabo Verde','Cambodia','Cameroon','Canada','Central African Republic','Chad','Chile','China','Colombia','Comoros','Congo','Costa Rica','Croatia','Cuba','Cyprus','Czechia','Democratic Republic of the Congo','Denmark','Djibouti','Dominica','Dominican Republic','Ecuador','Egypt','El Salvador','Equatorial Guinea','Eritrea','Estonia','Eswatini','Ethiopia','Fiji','Finland','France','Gabon','Gambia','Georgia (country)','Germany','Ghana','Greece','Grenada','Guatemala','Guinea','Guinea-Bissau','Guyana','Haiti','Honduras','Hong Kong','Hungary','Iceland','India','Indonesia','Iran','Iraq','Ireland','Israel','Italy','Ivory Coast','Jamaica','Japan','Jordan','Kazakhstan','Kenya','Kiribati','Kosovo','Kuwait','Kyrgyzstan','Laos','Latvia','Lebanon','Lesotho','Liberia','Libya','Liechtenstein','Lithuania','Luxembourg','Madagascar','Malawi','Malaysia','Maldives','Mali','Malta','Marshall Islands','Mauritania','Mauritius','Mexico','Micronesia','Moldova','Monaco','Mongolia','Montenegro','Morocco','Mozambique','Myanmar','Namibia','Nauru','Nepal','Netherlands','New Zealand','Nicaragua','Niger','Nigeria','North Korea','North Macedonia','Norway','Oman','Pakistan','Palau','Palestine','Panama','Papua New Guinea','Paraguay','Peru','Philippines','Poland','Portugal','Qatar','Romania','Russia','Rwanda','Saint Kitts and Nevis','Saint Lucia','Saint Vincent and the Grenadines','Samoa','San Marino','Sao Tome and Principe','Saudi Arabia','Senegal','Serbia','Seychelles','Sierra Leone','Singapore','Slovakia','Slovenia','Solomon Islands','Somalia','South Africa','South Korea','South Sudan','Spain','Sri Lanka','Sudan','Suriname','Sweden','Switzerland','Syria','Taiwan','Tajikistan','Tanzania','Thailand','Timor-Leste','Togo','Tonga','Trinidad and Tobago','Tunisia','Turkey','Turkmenistan','Tuvalu','Uganda','Ukraine','United Arab Emirates','United Kingdom','Uruguay','Uzbekistan','Vanuatu','Vatican City','Venezuela','Vietnam','Yemen','Zambia','Zimbabwe'].forEach(country => {
+      options += '<option value="' + country + '">' + country + '</option>';
+    });
+    options += '</optgroup>';
     // Hidden full-state input id (always different from the <select> id)
     const hiddenFullId = id + '_hidden';
     // Hidden short-state input id:
@@ -5850,7 +5898,7 @@ function isFieldPartOfTriggerSequence(fieldName, fieldId) {
       'Tennessee': 'TN','Texas': 'TX','Utah': 'UT','Vermont': 'VT','Virginia': 'VA','Washington': 'WA',
       'West Virginia': 'WV','Wisconsin': 'WI','Wyoming': 'WY'
     };
-    const short = map[full] || '';
+    const short = map[full] || full;   // a country is written out (December 13, 2026)
 
     fullField.value  = full;
     shortField.value = short;
@@ -5886,7 +5934,7 @@ function buildCheckboxName (questionId, rawNameId, labelText){
 var conditionalPDFs = [];
 var pdfLogicPDFs = [];
 var checkboxPdfEntries = [];
-var alertLogics = [{"questionId":"39","conditions":[{"prevQuestion":"39","prevAnswer":"A misdemeanor","message":"This form is not for misdemeanors (form TR-320). Ask the court's clerk or self-help center how to ask for help paying a misdemeanor fine."},{"prevQuestion":"39","prevAnswer":"A parking ticket","message":"This form is not for parking tickets (form TR-320). Read your parking ticket to find out what you can do. Parking tickets are handled by the city or agency that gave them."},{"prevQuestion":"39","prevAnswer":"A 'fix-it' ticket I want dismissed or lowered by showing I fixed the problem","message":"This form isn't for asking to have a 'fix-it' ticket dismissed or lowered with proof of correction (form TR-320). Follow the steps on your ticket for showing proof of correction, or ask the court's clerk."}]}];
+var alertLogics = [{"questionId":"39","conditions":[{"prevQuestion":"39","prevAnswer":"A misdemeanor","message":"This form is not for misdemeanors (form TR-320, page 1). It is only for infractions, like most traffic tickets, which are punished by a fine (California Rules of Court, rule 4.335). A misdemeanor is a more serious crime that can bring jail time. The judge in your criminal case decides how its fine is paid, and can let you pay over time (Penal Code section 1205). Ask the court's clerk how to ask the judge for help paying it. The court's self-help center can help for free."},{"prevQuestion":"39","prevAnswer":"A parking ticket","message":"This form is not for parking tickets (form TR-320, page 1). A parking ticket goes first to the city or agency that gave it to you, not to the court. If you can't afford it, ask that agency for a payment plan. It must offer one to people with a low income or who get public benefits (Vehicle Code section 40220). Your parking ticket says how to reach them."},{"prevQuestion":"39","prevAnswer":"A 'fix-it' ticket I want dismissed or lowered by showing I fixed the problem","message":"This form is not for getting a 'fix-it' ticket dismissed or lowered with proof of correction (form TR-320, page 1). To clear a fix-it ticket, fix the problem by the due date and get the proof of correction on your ticket signed, often by a police officer. Then show it to the court and pay the $25 fee (California Courts Self-Help Guide). If you still owe a fine after that and can't afford it, come back and choose 'A traffic ticket or another infraction'."}]},{"questionId":"38","conditions":[{"prevQuestion":"38","prevAnswer":"Neither. I don't want to plead guilty or no contest","message":"To use this form before your case is decided, you must plead guilty or no contest (form TR-320, item 7). If you don't want to admit you're responsible, or you don't understand your rights, don't use this form. Instead, contact your court to set up a court appearance. There you can plead not guilty, or ask the judge to look at what you can afford to pay (California Rules of Court, rule 4.335). Your court's self-help center can help for free."}]}];
 var checklistLogics = [];
 var checklistItems = [];
 var conditionalAlerts = [];
@@ -5894,7 +5942,7 @@ var labelMap = {"length":0};
 var amountMap = {"length":0};
 var labelNodeIdsMap = {};
 var linkedDropdowns = [];
-var hiddenLogicConfigs = [{"questionId":"39","questionNameId":"tr320_fine_kind","trigger":"A traffic ticket or another infraction","type":"checkbox","nodeId":"tr320_kind_infraction","textboxText":""},{"questionId":"39","questionNameId":"tr320_fine_kind","trigger":"A misdemeanor","type":"checkbox","nodeId":"tr320_kind_misdemeanor","textboxText":""},{"questionId":"39","questionNameId":"tr320_fine_kind","trigger":"A parking ticket","type":"checkbox","nodeId":"tr320_kind_parking","textboxText":""},{"questionId":"39","questionNameId":"tr320_fine_kind","trigger":"A 'fix-it' ticket I want dismissed or lowered by showing I fixed the problem","type":"checkbox","nodeId":"tr320_kind_fixit","textboxText":""},{"questionId":"3","questionNameId":"tr320_has_case_number","trigger":"Yes","type":"checkbox","nodeId":"tr320_has_case_number_yes","textboxText":""},{"questionId":"3","questionNameId":"tr320_has_case_number","trigger":"No","type":"checkbox","nodeId":"tr320_has_case_number_no","textboxText":""},{"questionId":"5","questionNameId":"tr320_has_ticket_number","trigger":"Yes","type":"checkbox","nodeId":"tr320_has_ticket_number_yes","textboxText":""},{"questionId":"5","questionNameId":"tr320_has_ticket_number","trigger":"No","type":"checkbox","nodeId":"tr320_has_ticket_number_no","textboxText":""},{"questionId":"10","questionNameId":"tr320_ok_to_text","trigger":"Yes","type":"checkbox","nodeId":"tr320_ok_to_text_yes","textboxText":""},{"questionId":"10","questionNameId":"tr320_ok_to_text","trigger":"No","type":"checkbox","nodeId":"tr320_ok_to_text_no","textboxText":""},{"questionId":"11","questionNameId":"tr320_has_email","trigger":"Yes","type":"checkbox","nodeId":"tr320_has_email_yes","textboxText":""},{"questionId":"11","questionNameId":"tr320_has_email","trigger":"No","type":"checkbox","nodeId":"tr320_has_email_no","textboxText":""},{"questionId":"13","questionNameId":"tr320_ok_to_email","trigger":"Yes","type":"checkbox","nodeId":"tr320_ok_to_email_yes","textboxText":""},{"questionId":"13","questionNameId":"tr320_ok_to_email","trigger":"No","type":"checkbox","nodeId":"tr320_ok_to_email_no","textboxText":""},{"questionId":"14","questionNameId":"tr320_income_type","trigger":"I don't get money from any source","type":"checkbox","nodeId":"tr320_income_none","textboxText":""},{"questionId":"14","questionNameId":"tr320_income_type","trigger":"I get public benefits","type":"checkbox","nodeId":"tr320_income_benefits","textboxText":""},{"questionId":"14","questionNameId":"tr320_income_type","trigger":"I don't get public benefits, but I get money from other sources","type":"checkbox","nodeId":"tr320_income_other_sources","textboxText":""},{"questionId":"15","questionNameId":"which_public_benefits_do_you_get","trigger":"CalFresh (food stamps)","type":"checkbox","nodeId":"tr320_benefit_calfresh","textboxText":""},{"questionId":"15","questionNameId":"which_public_benefits_do_you_get","trigger":"Medi-Cal","type":"checkbox","nodeId":"tr320_benefit_medi_cal","textboxText":""},{"questionId":"15","questionNameId":"which_public_benefits_do_you_get","trigger":"General Assistance / county relief","type":"checkbox","nodeId":"tr320_benefit_general_assistance","textboxText":""},{"questionId":"15","questionNameId":"which_public_benefits_do_you_get","trigger":"SSI: Supplemental Security Income","type":"checkbox","nodeId":"tr320_benefit_ssi","textboxText":""},{"questionId":"15","questionNameId":"which_public_benefits_do_you_get","trigger":"SSP: State Supplementary Payment","type":"checkbox","nodeId":"tr320_benefit_ssp","textboxText":""},{"questionId":"15","questionNameId":"which_public_benefits_do_you_get","trigger":"IHSS: In-Home Supportive Services","type":"checkbox","nodeId":"tr320_benefit_ihss","textboxText":""},{"questionId":"15","questionNameId":"which_public_benefits_do_you_get","trigger":"CalWORKs: California Work Opportunity and Responsibility to Kids Act","type":"checkbox","nodeId":"tr320_benefit_calworks","textboxText":""},{"questionId":"15","questionNameId":"which_public_benefits_do_you_get","trigger":"TANF: Temporary Assistance for Needy Families","type":"checkbox","nodeId":"tr320_benefit_tanf","textboxText":""},{"questionId":"15","questionNameId":"which_public_benefits_do_you_get","trigger":"WIC: California Special Supplemental Nutrition Program for Women, Infants, and Children","type":"checkbox","nodeId":"tr320_benefit_wic","textboxText":""},{"questionId":"15","questionNameId":"which_public_benefits_do_you_get","trigger":"CAPI: Cash Assistance Program for Immigrants","type":"checkbox","nodeId":"tr320_benefit_capi","textboxText":""},{"questionId":"15","questionNameId":"which_public_benefits_do_you_get","trigger":"Unemployment compensation","type":"checkbox","nodeId":"tr320_benefit_unemployment","textboxText":""},{"questionId":"15","questionNameId":"which_public_benefits_do_you_get","trigger":"Other","type":"checkbox","nodeId":"tr320_benefit_other","textboxText":""},{"questionId":"15","questionNameId":"which_public_benefits_do_you_get","trigger":"None of these","type":"checkbox","nodeId":"tr320_benefit_none_of_the_above","textboxText":""},{"questionId":"17","questionNameId":"tr320_income_frequency","trigger":"Every year","type":"checkbox","nodeId":"tr320_income_every_year","textboxText":""},{"questionId":"17","questionNameId":"tr320_income_frequency","trigger":"Every 2 weeks","type":"checkbox","nodeId":"tr320_income_every_two_weeks","textboxText":""},{"questionId":"17","questionNameId":"tr320_income_frequency","trigger":"Twice a month","type":"checkbox","nodeId":"tr320_income_twice_a_month","textboxText":""},{"questionId":"17","questionNameId":"tr320_income_frequency","trigger":"Every week","type":"checkbox","nodeId":"tr320_income_every_week","textboxText":""},{"questionId":"17","questionNameId":"tr320_income_frequency","trigger":"Every month","type":"checkbox","nodeId":"tr320_income_every_month","textboxText":""},{"questionId":"17","questionNameId":"tr320_income_frequency","trigger":"Every season","type":"checkbox","nodeId":"tr320_income_every_season","textboxText":""},{"questionId":"17","questionNameId":"tr320_income_frequency","trigger":"Other","type":"checkbox","nodeId":"tr320_income_every_other","textboxText":""},{"questionId":"20","questionNameId":"tr320_has_hardship","trigger":"Yes","type":"checkbox","nodeId":"tr320_has_hardship_yes","textboxText":""},{"questionId":"20","questionNameId":"tr320_has_hardship","trigger":"No","type":"checkbox","nodeId":"tr320_has_hardship_no","textboxText":""},{"questionId":"21","questionNameId":"which_of_these_would_paying_the_fine_cause_for_you","trigger":"Not enough money to pay my rent or mortgage","type":"checkbox","nodeId":"tr320_hardship_rent","textboxText":""},{"questionId":"21","questionNameId":"which_of_these_would_paying_the_fine_cause_for_you","trigger":"Not enough money for other basic living expenses","type":"checkbox","nodeId":"tr320_hardship_basic_expenses","textboxText":""},{"questionId":"21","questionNameId":"which_of_these_would_paying_the_fine_cause_for_you","trigger":"Not enough money to pay my debt for other court cases","type":"checkbox","nodeId":"tr320_hardship_court_debt","textboxText":""},{"questionId":"21","questionNameId":"which_of_these_would_paying_the_fine_cause_for_you","trigger":"Other problems","type":"checkbox","nodeId":"tr320_hardship_other","textboxText":""},{"questionId":"24","questionNameId":"tr320_rent_frequency","trigger":"Every month","type":"checkbox","nodeId":"tr320_rent_every_month","textboxText":""},{"questionId":"24","questionNameId":"tr320_rent_frequency","trigger":"Every week","type":"checkbox","nodeId":"tr320_rent_every_week","textboxText":""},{"questionId":"24","questionNameId":"tr320_rent_frequency","trigger":"Other","type":"checkbox","nodeId":"tr320_rent_every_other","textboxText":""},{"questionId":"26","questionNameId":"tr320_proof","trigger":"Yes, I'm attaching copies to this form","type":"checkbox","nodeId":"tr320_proof_attached","textboxText":""},{"questionId":"26","questionNameId":"tr320_proof","trigger":"No, I don't have any papers to show","type":"checkbox","nodeId":"tr320_proof_none","textboxText":""},{"questionId":"28","questionNameId":"tr320_told_court_before","trigger":"Yes","type":"checkbox","nodeId":"tr320_told_court_before_yes","textboxText":""},{"questionId":"28","questionNameId":"tr320_told_court_before","trigger":"No, not that I can remember","type":"checkbox","nodeId":"tr320_told_court_before_no","textboxText":""},{"questionId":"29","questionNameId":"tr320_has_changes","trigger":"Yes","type":"checkbox","nodeId":"tr320_has_changes_yes","textboxText":""},{"questionId":"29","questionNameId":"tr320_has_changes","trigger":"No","type":"checkbox","nodeId":"tr320_has_changes_no","textboxText":""},{"questionId":"30","questionNameId":"what_has_changed_in_your_family_s_life_since_then","trigger":"Lost job or reduced hours at work","type":"checkbox","nodeId":"tr320_change_lost_job","textboxText":""},{"questionId":"30","questionNameId":"what_has_changed_in_your_family_s_life_since_then","trigger":"Started to receive public benefits","type":"checkbox","nodeId":"tr320_change_started_benefits","textboxText":""},{"questionId":"30","questionNameId":"what_has_changed_in_your_family_s_life_since_then","trigger":"Suffered a serious illness or disability","type":"checkbox","nodeId":"tr320_change_illness","textboxText":""},{"questionId":"30","questionNameId":"what_has_changed_in_your_family_s_life_since_then","trigger":"Something else","type":"checkbox","nodeId":"tr320_change_other","textboxText":""},{"questionId":"32","questionNameId":"what_are_you_asking_the_court_to_do","trigger":"Lower the amount I owe on the fine","type":"checkbox","nodeId":"tr320_ask_lower_amount","textboxText":""},{"questionId":"32","questionNameId":"what_are_you_asking_the_court_to_do","trigger":"A payment plan","type":"checkbox","nodeId":"tr320_ask_payment_plan","textboxText":""},{"questionId":"32","questionNameId":"what_are_you_asking_the_court_to_do","trigger":"More time to pay","type":"checkbox","nodeId":"tr320_ask_more_time","textboxText":""},{"questionId":"32","questionNameId":"what_are_you_asking_the_court_to_do","trigger":"Community service instead of paying the fine","type":"checkbox","nodeId":"tr320_ask_community_service","textboxText":""},{"questionId":"35","questionNameId":"tr320_has_other_information","trigger":"Yes","type":"checkbox","nodeId":"tr320_has_other_information_yes","textboxText":""},{"questionId":"35","questionNameId":"tr320_has_other_information","trigger":"No","type":"checkbox","nodeId":"tr320_has_other_information_no","textboxText":""},{"questionId":"37","questionNameId":"tr320_case_decided","trigger":"Yes","type":"checkbox","nodeId":"tr320_case_decided_yes","textboxText":""},{"questionId":"37","questionNameId":"tr320_case_decided","trigger":"No, not yet","type":"checkbox","nodeId":"tr320_case_decided_no","textboxText":""},{"questionId":"38","questionNameId":"tr320_plea","trigger":"No contest","type":"checkbox","nodeId":"tr320_plea_no_contest","textboxText":""},{"questionId":"38","questionNameId":"tr320_plea","trigger":"Guilty","type":"checkbox","nodeId":"tr320_plea_guilty","textboxText":""}];
+var hiddenLogicConfigs = [{"questionId":"39","questionNameId":"tr320_fine_kind","trigger":"A traffic ticket or another infraction","type":"checkbox","nodeId":"tr320_kind_infraction","textboxText":""},{"questionId":"39","questionNameId":"tr320_fine_kind","trigger":"A misdemeanor","type":"checkbox","nodeId":"tr320_kind_misdemeanor","textboxText":""},{"questionId":"39","questionNameId":"tr320_fine_kind","trigger":"A parking ticket","type":"checkbox","nodeId":"tr320_kind_parking","textboxText":""},{"questionId":"39","questionNameId":"tr320_fine_kind","trigger":"A 'fix-it' ticket I want dismissed or lowered by showing I fixed the problem","type":"checkbox","nodeId":"tr320_kind_fixit","textboxText":""},{"questionId":"3","questionNameId":"tr320_has_case_number","trigger":"Yes","type":"checkbox","nodeId":"tr320_has_case_number_yes","textboxText":""},{"questionId":"3","questionNameId":"tr320_has_case_number","trigger":"No","type":"checkbox","nodeId":"tr320_has_case_number_no","textboxText":""},{"questionId":"5","questionNameId":"tr320_has_ticket_number","trigger":"Yes","type":"checkbox","nodeId":"tr320_has_ticket_number_yes","textboxText":""},{"questionId":"5","questionNameId":"tr320_has_ticket_number","trigger":"No","type":"checkbox","nodeId":"tr320_has_ticket_number_no","textboxText":""},{"questionId":"10","questionNameId":"tr320_ok_to_text","trigger":"Yes","type":"checkbox","nodeId":"tr320_ok_to_text_yes","textboxText":""},{"questionId":"10","questionNameId":"tr320_ok_to_text","trigger":"No","type":"checkbox","nodeId":"tr320_ok_to_text_no","textboxText":""},{"questionId":"11","questionNameId":"tr320_has_email","trigger":"Yes","type":"checkbox","nodeId":"tr320_has_email_yes","textboxText":""},{"questionId":"11","questionNameId":"tr320_has_email","trigger":"No","type":"checkbox","nodeId":"tr320_has_email_no","textboxText":""},{"questionId":"13","questionNameId":"tr320_ok_to_email","trigger":"Yes","type":"checkbox","nodeId":"tr320_ok_to_email_yes","textboxText":""},{"questionId":"13","questionNameId":"tr320_ok_to_email","trigger":"No","type":"checkbox","nodeId":"tr320_ok_to_email_no","textboxText":""},{"questionId":"14","questionNameId":"tr320_income_type","trigger":"I don't get money from any source","type":"checkbox","nodeId":"tr320_income_none","textboxText":""},{"questionId":"14","questionNameId":"tr320_income_type","trigger":"I get public benefits","type":"checkbox","nodeId":"tr320_income_benefits","textboxText":""},{"questionId":"14","questionNameId":"tr320_income_type","trigger":"I don't get public benefits, but I get money from other sources","type":"checkbox","nodeId":"tr320_income_other_sources","textboxText":""},{"questionId":"15","questionNameId":"which_public_benefits_do_you_get","trigger":"CalFresh (food stamps)","type":"checkbox","nodeId":"tr320_benefit_calfresh","textboxText":""},{"questionId":"15","questionNameId":"which_public_benefits_do_you_get","trigger":"Medi-Cal","type":"checkbox","nodeId":"tr320_benefit_medi_cal","textboxText":""},{"questionId":"15","questionNameId":"which_public_benefits_do_you_get","trigger":"General Assistance / county relief","type":"checkbox","nodeId":"tr320_benefit_general_assistance","textboxText":""},{"questionId":"15","questionNameId":"which_public_benefits_do_you_get","trigger":"SSI: Supplemental Security Income","type":"checkbox","nodeId":"tr320_benefit_ssi","textboxText":""},{"questionId":"15","questionNameId":"which_public_benefits_do_you_get","trigger":"SSP: State Supplementary Payment","type":"checkbox","nodeId":"tr320_benefit_ssp","textboxText":""},{"questionId":"15","questionNameId":"which_public_benefits_do_you_get","trigger":"IHSS: In-Home Supportive Services","type":"checkbox","nodeId":"tr320_benefit_ihss","textboxText":""},{"questionId":"15","questionNameId":"which_public_benefits_do_you_get","trigger":"CalWORKs: California Work Opportunity and Responsibility to Kids Act","type":"checkbox","nodeId":"tr320_benefit_calworks","textboxText":""},{"questionId":"15","questionNameId":"which_public_benefits_do_you_get","trigger":"TANF: Temporary Assistance for Needy Families","type":"checkbox","nodeId":"tr320_benefit_tanf","textboxText":""},{"questionId":"15","questionNameId":"which_public_benefits_do_you_get","trigger":"WIC: California Special Supplemental Nutrition Program for Women, Infants, and Children","type":"checkbox","nodeId":"tr320_benefit_wic","textboxText":""},{"questionId":"15","questionNameId":"which_public_benefits_do_you_get","trigger":"CAPI: Cash Assistance Program for Immigrants","type":"checkbox","nodeId":"tr320_benefit_capi","textboxText":""},{"questionId":"15","questionNameId":"which_public_benefits_do_you_get","trigger":"Unemployment compensation","type":"checkbox","nodeId":"tr320_benefit_unemployment","textboxText":""},{"questionId":"15","questionNameId":"which_public_benefits_do_you_get","trigger":"Other","type":"checkbox","nodeId":"tr320_benefit_other","textboxText":""},{"questionId":"15","questionNameId":"which_public_benefits_do_you_get","trigger":"None of these","type":"checkbox","nodeId":"tr320_benefit_none_of_the_above","textboxText":""},{"questionId":"17","questionNameId":"tr320_income_frequency","trigger":"Every year","type":"checkbox","nodeId":"tr320_income_every_year","textboxText":""},{"questionId":"17","questionNameId":"tr320_income_frequency","trigger":"Every 2 weeks","type":"checkbox","nodeId":"tr320_income_every_two_weeks","textboxText":""},{"questionId":"17","questionNameId":"tr320_income_frequency","trigger":"Twice a month","type":"checkbox","nodeId":"tr320_income_twice_a_month","textboxText":""},{"questionId":"17","questionNameId":"tr320_income_frequency","trigger":"Every week","type":"checkbox","nodeId":"tr320_income_every_week","textboxText":""},{"questionId":"17","questionNameId":"tr320_income_frequency","trigger":"Every month","type":"checkbox","nodeId":"tr320_income_every_month","textboxText":""},{"questionId":"17","questionNameId":"tr320_income_frequency","trigger":"Every season","type":"checkbox","nodeId":"tr320_income_every_season","textboxText":""},{"questionId":"17","questionNameId":"tr320_income_frequency","trigger":"Other","type":"checkbox","nodeId":"tr320_income_every_other","textboxText":""},{"questionId":"20","questionNameId":"tr320_has_hardship","trigger":"Yes","type":"checkbox","nodeId":"tr320_has_hardship_yes","textboxText":""},{"questionId":"20","questionNameId":"tr320_has_hardship","trigger":"No","type":"checkbox","nodeId":"tr320_has_hardship_no","textboxText":""},{"questionId":"21","questionNameId":"which_of_these_would_paying_the_fine_cause_for_you","trigger":"Not enough money to pay my rent or mortgage","type":"checkbox","nodeId":"tr320_hardship_rent","textboxText":""},{"questionId":"21","questionNameId":"which_of_these_would_paying_the_fine_cause_for_you","trigger":"Not enough money for other basic living expenses","type":"checkbox","nodeId":"tr320_hardship_basic_expenses","textboxText":""},{"questionId":"21","questionNameId":"which_of_these_would_paying_the_fine_cause_for_you","trigger":"Not enough money to pay my debt for other court cases","type":"checkbox","nodeId":"tr320_hardship_court_debt","textboxText":""},{"questionId":"21","questionNameId":"which_of_these_would_paying_the_fine_cause_for_you","trigger":"Other problems","type":"checkbox","nodeId":"tr320_hardship_other","textboxText":""},{"questionId":"24","questionNameId":"tr320_rent_frequency","trigger":"Every month","type":"checkbox","nodeId":"tr320_rent_every_month","textboxText":""},{"questionId":"24","questionNameId":"tr320_rent_frequency","trigger":"Every week","type":"checkbox","nodeId":"tr320_rent_every_week","textboxText":""},{"questionId":"24","questionNameId":"tr320_rent_frequency","trigger":"Other","type":"checkbox","nodeId":"tr320_rent_every_other","textboxText":""},{"questionId":"26","questionNameId":"tr320_proof","trigger":"Yes, I'm attaching copies to this form","type":"checkbox","nodeId":"tr320_proof_attached","textboxText":""},{"questionId":"26","questionNameId":"tr320_proof","trigger":"No, I don't have any papers to show","type":"checkbox","nodeId":"tr320_proof_none","textboxText":""},{"questionId":"28","questionNameId":"tr320_told_court_before","trigger":"Yes","type":"checkbox","nodeId":"tr320_told_court_before_yes","textboxText":""},{"questionId":"28","questionNameId":"tr320_told_court_before","trigger":"No, not that I can remember","type":"checkbox","nodeId":"tr320_told_court_before_no","textboxText":""},{"questionId":"29","questionNameId":"tr320_has_changes","trigger":"Yes","type":"checkbox","nodeId":"tr320_has_changes_yes","textboxText":""},{"questionId":"29","questionNameId":"tr320_has_changes","trigger":"No","type":"checkbox","nodeId":"tr320_has_changes_no","textboxText":""},{"questionId":"30","questionNameId":"what_has_changed_in_your_family_s_life_since_then","trigger":"Lost job or reduced hours at work","type":"checkbox","nodeId":"tr320_change_lost_job","textboxText":""},{"questionId":"30","questionNameId":"what_has_changed_in_your_family_s_life_since_then","trigger":"Started to receive public benefits","type":"checkbox","nodeId":"tr320_change_started_benefits","textboxText":""},{"questionId":"30","questionNameId":"what_has_changed_in_your_family_s_life_since_then","trigger":"Suffered a serious illness or disability","type":"checkbox","nodeId":"tr320_change_illness","textboxText":""},{"questionId":"30","questionNameId":"what_has_changed_in_your_family_s_life_since_then","trigger":"Something else","type":"checkbox","nodeId":"tr320_change_other","textboxText":""},{"questionId":"32","questionNameId":"what_are_you_asking_the_court_to_do","trigger":"Lower the amount I owe on the fine","type":"checkbox","nodeId":"tr320_ask_lower_amount","textboxText":""},{"questionId":"32","questionNameId":"what_are_you_asking_the_court_to_do","trigger":"A payment plan","type":"checkbox","nodeId":"tr320_ask_payment_plan","textboxText":""},{"questionId":"32","questionNameId":"what_are_you_asking_the_court_to_do","trigger":"More time to pay","type":"checkbox","nodeId":"tr320_ask_more_time","textboxText":""},{"questionId":"32","questionNameId":"what_are_you_asking_the_court_to_do","trigger":"Community service instead of paying the fine","type":"checkbox","nodeId":"tr320_ask_community_service","textboxText":""},{"questionId":"35","questionNameId":"tr320_has_other_information","trigger":"Yes","type":"checkbox","nodeId":"tr320_has_other_information_yes","textboxText":""},{"questionId":"35","questionNameId":"tr320_has_other_information","trigger":"No","type":"checkbox","nodeId":"tr320_has_other_information_no","textboxText":""},{"questionId":"37","questionNameId":"tr320_case_decided","trigger":"Yes","type":"checkbox","nodeId":"tr320_case_decided_yes","textboxText":""},{"questionId":"37","questionNameId":"tr320_case_decided","trigger":"No, not yet","type":"checkbox","nodeId":"tr320_case_decided_no","textboxText":""},{"questionId":"38","questionNameId":"tr320_plea","trigger":"No contest","type":"checkbox","nodeId":"tr320_plea_no_contest","textboxText":""},{"questionId":"38","questionNameId":"tr320_plea","trigger":"Guilty","type":"checkbox","nodeId":"tr320_plea_guilty","textboxText":""},{"questionId":"38","questionNameId":"tr320_plea","trigger":"Neither. I don't want to plead guilty or no contest","type":"checkbox","nodeId":"tr320_plea_neither","textboxText":""}];
 var linkedFields = [{"linkedFieldId":"tr320_court_name_and_street_address","fields":["tr320_court_county","tr320_court_street_address"],"join":", "},{"linkedFieldId":"tr320_signature_date","fields":["current_date"],"join":" "},{"linkedFieldId":"tr320_signature_name","fields":["tr320_name"],"join":" "}];
 var alertRules = [];
 var computedFields = [{"nameId":"tr320_court_state_zip","_why":"The court’s state and ZIP code, for the lines below.","joinFields":{"fields":["tr320_court_state_short","tr320_court_zip_code"],"separator":" "}},{"nameId":"tr320_court_street_address","_why":"The court’s whole address on one line, as the question used to take it.","joinFields":{"fields":["tr320_court_street","tr320_court_city","tr320_court_state_zip"],"separator":", "}},{"nameId":"case_short_title","_why":"MC-025, the page item 6 continues on, asks for a SHORT TITLE. A traffic or infraction case is the People against the person cited: 'People v.' and the filer's name. No PDF field of its own; generate.js reads it into each MC-025 page's header.","joinFields":{"fields":["tr320_name"],"prefix":"People v. "}}];
@@ -6948,6 +6996,7 @@ var hiddenTextCalculations = [];
       if(val2Lower===cPrevAns){ anyMatch=true; } else { } } else { }
     } else { var boxQ=document.getElementById('question-container-' + cPrevQNum); if(boxQ && !boxQ.classList.contains('hidden')){ var boxes=boxQ.querySelectorAll('input, select, textarea'); for(var bi=0; bi<boxes.length; bi++){ var bx=boxes[bi]; if(bx.type==='hidden' || bx.disabled) continue; var bv=(bx.type==='checkbox' || bx.type==='radio') ? (bx.checked ? String(bx.value || '') : '') : String(bx.value || '').trim(); if(bv==='' || bv.toLowerCase()==='select an option') continue; if(bv.toLowerCase()===cPrevAns){ anyMatch=true; break; } } } }
   })();
+ if(anyMatch && typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen("4")){ anyMatch=false; }
  if(anyMatch){ thisQ.classList.remove("hidden"); } else { 
    if(!(window.__fwSettling && thisQ.classList.contains('hidden'))){
    if(typeof fwQuestionRuledOut !== 'function' || fwQuestionRuledOut("4")){
@@ -7049,6 +7098,7 @@ var hiddenTextCalculations = [];
       if(val2Lower===cPrevAns){ anyMatch=true; } else { } } else { }
     } else { var boxQ=document.getElementById('question-container-' + cPrevQNum); if(boxQ && !boxQ.classList.contains('hidden')){ var boxes=boxQ.querySelectorAll('input, select, textarea'); for(var bi=0; bi<boxes.length; bi++){ var bx=boxes[bi]; if(bx.type==='hidden' || bx.disabled) continue; var bv=(bx.type==='checkbox' || bx.type==='radio') ? (bx.checked ? String(bx.value || '') : '') : String(bx.value || '').trim(); if(bv==='' || bv.toLowerCase()==='select an option') continue; if(bv.toLowerCase()===cPrevAns){ anyMatch=true; break; } } } }
   })();
+ if(anyMatch && typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen("5")){ anyMatch=false; }
  if(anyMatch){ thisQ.classList.remove("hidden"); } else { 
    if(!(window.__fwSettling && thisQ.classList.contains('hidden'))){
    if(typeof fwQuestionRuledOut !== 'function' || fwQuestionRuledOut("5")){
@@ -7146,6 +7196,7 @@ var hiddenTextCalculations = [];
       if(val2Lower===cPrevAns){ anyMatch=true; } else { } } else { }
     } else { var boxQ=document.getElementById('question-container-' + cPrevQNum); if(boxQ && !boxQ.classList.contains('hidden')){ var boxes=boxQ.querySelectorAll('input, select, textarea'); for(var bi=0; bi<boxes.length; bi++){ var bx=boxes[bi]; if(bx.type==='hidden' || bx.disabled) continue; var bv=(bx.type==='checkbox' || bx.type==='radio') ? (bx.checked ? String(bx.value || '') : '') : String(bx.value || '').trim(); if(bv==='' || bv.toLowerCase()==='select an option') continue; if(bv.toLowerCase()===cPrevAns){ anyMatch=true; break; } } } }
   })();
+ if(anyMatch && typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen("6")){ anyMatch=false; }
  if(anyMatch){ thisQ.classList.remove("hidden"); } else { 
    if(!(window.__fwSettling && thisQ.classList.contains('hidden'))){
    if(typeof fwQuestionRuledOut !== 'function' || fwQuestionRuledOut("6")){
@@ -7247,6 +7298,7 @@ var hiddenTextCalculations = [];
       if(val2Lower===cPrevAns){ anyMatch=true; } else { } } else { }
     } else { var boxQ=document.getElementById('question-container-' + cPrevQNum); if(boxQ && !boxQ.classList.contains('hidden')){ var boxes=boxQ.querySelectorAll('input, select, textarea'); for(var bi=0; bi<boxes.length; bi++){ var bx=boxes[bi]; if(bx.type==='hidden' || bx.disabled) continue; var bv=(bx.type==='checkbox' || bx.type==='radio') ? (bx.checked ? String(bx.value || '') : '') : String(bx.value || '').trim(); if(bv==='' || bv.toLowerCase()==='select an option') continue; if(bv.toLowerCase()===cPrevAns){ anyMatch=true; break; } } } }
   })();
+ if(anyMatch && typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen("7")){ anyMatch=false; }
  if(anyMatch){ thisQ.classList.remove("hidden"); } else { 
    if(!(window.__fwSettling && thisQ.classList.contains('hidden'))){
    if(typeof fwQuestionRuledOut !== 'function' || fwQuestionRuledOut("7")){
@@ -7344,6 +7396,7 @@ var hiddenTextCalculations = [];
       if(val2Lower !== ""){ anyMatch=true; } else { } }
     } else { var boxQ=document.getElementById('question-container-' + cPrevQNum); if(boxQ && !boxQ.classList.contains('hidden')){ var boxes=boxQ.querySelectorAll('input, select, textarea'); for(var bi=0; bi<boxes.length; bi++){ var bx=boxes[bi]; if(bx.type==='hidden' || bx.disabled) continue; var bv=(bx.type==='checkbox' || bx.type==='radio') ? (bx.checked ? String(bx.value || '') : '') : String(bx.value || '').trim(); if(bv==='' || bv.toLowerCase()==='select an option') continue; anyMatch=true; break; } } }
   })();
+ if(anyMatch && typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen("8")){ anyMatch=false; }
  if(anyMatch){ thisQ.classList.remove("hidden"); } else { 
    if(!(window.__fwSettling && thisQ.classList.contains('hidden'))){
    if(typeof fwQuestionRuledOut !== 'function' || fwQuestionRuledOut("8")){
@@ -7436,6 +7489,7 @@ var hiddenTextCalculations = [];
       if(val2Lower !== ""){ anyMatch=true; } else { } }
     } else { var boxQ=document.getElementById('question-container-' + cPrevQNum); if(boxQ && !boxQ.classList.contains('hidden')){ var boxes=boxQ.querySelectorAll('input, select, textarea'); for(var bi=0; bi<boxes.length; bi++){ var bx=boxes[bi]; if(bx.type==='hidden' || bx.disabled) continue; var bv=(bx.type==='checkbox' || bx.type==='radio') ? (bx.checked ? String(bx.value || '') : '') : String(bx.value || '').trim(); if(bv==='' || bv.toLowerCase()==='select an option') continue; anyMatch=true; break; } } }
   })();
+ if(anyMatch && typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen("9")){ anyMatch=false; }
  if(anyMatch){ thisQ.classList.remove("hidden"); } else { 
    if(!(window.__fwSettling && thisQ.classList.contains('hidden'))){
    if(typeof fwQuestionRuledOut !== 'function' || fwQuestionRuledOut("9")){
@@ -7520,14 +7574,15 @@ var hiddenTextCalculations = [];
  function updateVisibility(){
   var anyMatch=false;
   (function(){
-    var cPrevType="phone";
+    var cPrevType="text";
     var cPrevAns="any text";
-    var cPrevQNum="9";
+    var cPrevQNum="7";
     var el2=document.getElementById(questionNameIds[cPrevQNum]) || document.getElementById("answer"+cPrevQNum);
     if(el2){ var prevQContainer = document.getElementById('question-container-' + cPrevQNum); var prevQIsVisible = prevQContainer && !prevQContainer.classList.contains('hidden'); var val2= el2.value.trim(); var isDropdownPlaceholder = false; if(el2.tagName === 'SELECT'){ var placeholderOpt = el2.querySelector('option[value=""][disabled]'); isDropdownPlaceholder = (val2 === "" && el2.selectedIndex === 0) || (placeholderOpt && placeholderOpt.selected); } var prevQIsAnswered = prevQIsVisible && val2 !== "" && val2 !== "select an option" && val2.toLowerCase() !== "select an option" && !isDropdownPlaceholder; if(prevQIsAnswered){ var val2Lower = val2.toLowerCase();
       if(val2Lower !== ""){ anyMatch=true; } else { } }
     } else { var boxQ=document.getElementById('question-container-' + cPrevQNum); if(boxQ && !boxQ.classList.contains('hidden')){ var boxes=boxQ.querySelectorAll('input, select, textarea'); for(var bi=0; bi<boxes.length; bi++){ var bx=boxes[bi]; if(bx.type==='hidden' || bx.disabled) continue; var bv=(bx.type==='checkbox' || bx.type==='radio') ? (bx.checked ? String(bx.value || '') : '') : String(bx.value || '').trim(); if(bv==='' || bv.toLowerCase()==='select an option') continue; anyMatch=true; break; } } }
   })();
+ if(anyMatch && typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen("10")){ anyMatch=false; }
  if(anyMatch){ thisQ.classList.remove("hidden"); } else { 
    if(!(window.__fwSettling && thisQ.classList.contains('hidden'))){
    if(typeof fwQuestionRuledOut !== 'function' || fwQuestionRuledOut("10")){
@@ -7599,7 +7654,7 @@ var hiddenTextCalculations = [];
   }
 }
  (function(){
-   var textQuestion = "9";
+   var textQuestion = "7";
    var el3= document.getElementById(questionNameIds[textQuestion]) || document.getElementById("answer"+textQuestion);
    if(el3){ el3.addEventListener("input", function(){ updateVisibility();}); el3.addEventListener("change", function(){ updateVisibility();}); } else { var boxQ3=document.getElementById('question-container-' + textQuestion); if(boxQ3){ boxQ3.addEventListener('input', function(){ updateVisibility(); }); boxQ3.addEventListener('change', function(){ updateVisibility(); }); } }
  })();
@@ -7629,6 +7684,7 @@ var hiddenTextCalculations = [];
       if(val2Lower===cPrevAns){ anyMatch=true; } else { } } else { }
     } else { var boxQ=document.getElementById('question-container-' + cPrevQNum); if(boxQ && !boxQ.classList.contains('hidden')){ var boxes=boxQ.querySelectorAll('input, select, textarea'); for(var bi=0; bi<boxes.length; bi++){ var bx=boxes[bi]; if(bx.type==='hidden' || bx.disabled) continue; var bv=(bx.type==='checkbox' || bx.type==='radio') ? (bx.checked ? String(bx.value || '') : '') : String(bx.value || '').trim(); if(bv==='' || bv.toLowerCase()==='select an option') continue; if(bv.toLowerCase()===cPrevAns){ anyMatch=true; break; } } } }
   })();
+ if(anyMatch && typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen("11")){ anyMatch=false; }
  if(anyMatch){ thisQ.classList.remove("hidden"); } else { 
    if(!(window.__fwSettling && thisQ.classList.contains('hidden'))){
    if(typeof fwQuestionRuledOut !== 'function' || fwQuestionRuledOut("11")){
@@ -7726,6 +7782,7 @@ var hiddenTextCalculations = [];
       if(val2Lower===cPrevAns){ anyMatch=true; } else { } } else { }
     } else { var boxQ=document.getElementById('question-container-' + cPrevQNum); if(boxQ && !boxQ.classList.contains('hidden')){ var boxes=boxQ.querySelectorAll('input, select, textarea'); for(var bi=0; bi<boxes.length; bi++){ var bx=boxes[bi]; if(bx.type==='hidden' || bx.disabled) continue; var bv=(bx.type==='checkbox' || bx.type==='radio') ? (bx.checked ? String(bx.value || '') : '') : String(bx.value || '').trim(); if(bv==='' || bv.toLowerCase()==='select an option') continue; if(bv.toLowerCase()===cPrevAns){ anyMatch=true; break; } } } }
   })();
+ if(anyMatch && typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen("12")){ anyMatch=false; }
  if(anyMatch){ thisQ.classList.remove("hidden"); } else { 
    if(!(window.__fwSettling && thisQ.classList.contains('hidden'))){
    if(typeof fwQuestionRuledOut !== 'function' || fwQuestionRuledOut("12")){
@@ -7818,6 +7875,7 @@ var hiddenTextCalculations = [];
       if(val2Lower !== ""){ anyMatch=true; } else { } }
     } else { var boxQ=document.getElementById('question-container-' + cPrevQNum); if(boxQ && !boxQ.classList.contains('hidden')){ var boxes=boxQ.querySelectorAll('input, select, textarea'); for(var bi=0; bi<boxes.length; bi++){ var bx=boxes[bi]; if(bx.type==='hidden' || bx.disabled) continue; var bv=(bx.type==='checkbox' || bx.type==='radio') ? (bx.checked ? String(bx.value || '') : '') : String(bx.value || '').trim(); if(bv==='' || bv.toLowerCase()==='select an option') continue; anyMatch=true; break; } } }
   })();
+ if(anyMatch && typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen("13")){ anyMatch=false; }
  if(anyMatch){ thisQ.classList.remove("hidden"); } else { 
    if(!(window.__fwSettling && thisQ.classList.contains('hidden'))){
    if(typeof fwQuestionRuledOut !== 'function' || fwQuestionRuledOut("13")){
@@ -7928,6 +7986,7 @@ var hiddenTextCalculations = [];
       if(val2Lower===cPrevAns){ anyMatch=true; } else { } } else { }
     } else { var boxQ=document.getElementById('question-container-' + cPrevQNum); if(boxQ && !boxQ.classList.contains('hidden')){ var boxes=boxQ.querySelectorAll('input, select, textarea'); for(var bi=0; bi<boxes.length; bi++){ var bx=boxes[bi]; if(bx.type==='hidden' || bx.disabled) continue; var bv=(bx.type==='checkbox' || bx.type==='radio') ? (bx.checked ? String(bx.value || '') : '') : String(bx.value || '').trim(); if(bv==='' || bv.toLowerCase()==='select an option') continue; if(bv.toLowerCase()===cPrevAns){ anyMatch=true; break; } } } }
   })();
+ if(anyMatch && typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen("14")){ anyMatch=false; }
  if(anyMatch){ thisQ.classList.remove("hidden"); } else { 
    if(!(window.__fwSettling && thisQ.classList.contains('hidden'))){
    if(typeof fwQuestionRuledOut !== 'function' || fwQuestionRuledOut("14")){
@@ -8032,6 +8091,7 @@ allAreRequiredMap[15] = false;
       if(val2Lower===cPrevAns){ anyMatch=true; } else { } } else { }
     } else { var boxQ=document.getElementById('question-container-' + cPrevQNum); if(boxQ && !boxQ.classList.contains('hidden')){ var boxes=boxQ.querySelectorAll('input, select, textarea'); for(var bi=0; bi<boxes.length; bi++){ var bx=boxes[bi]; if(bx.type==='hidden' || bx.disabled) continue; var bv=(bx.type==='checkbox' || bx.type==='radio') ? (bx.checked ? String(bx.value || '') : '') : String(bx.value || '').trim(); if(bv==='' || bv.toLowerCase()==='select an option') continue; if(bv.toLowerCase()===cPrevAns){ anyMatch=true; break; } } } }
   })();
+ if(anyMatch && typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen("15")){ anyMatch=false; }
  if(anyMatch){ thisQ.classList.remove("hidden"); } else { 
    if(!(window.__fwSettling && thisQ.classList.contains('hidden'))){
    if(typeof fwQuestionRuledOut !== 'function' || fwQuestionRuledOut("15")){
@@ -8124,6 +8184,7 @@ allAreRequiredMap[15] = false;
       if(val2Lower===cPrevAns){ anyMatch=true; } else { } } else { }
     } else { var boxQ=document.getElementById('question-container-' + cPrevQNum); if(boxQ && !boxQ.classList.contains('hidden')){ var boxes=boxQ.querySelectorAll('input, select, textarea'); for(var bi=0; bi<boxes.length; bi++){ var bx=boxes[bi]; if(bx.type==='hidden' || bx.disabled) continue; var bv=(bx.type==='checkbox' || bx.type==='radio') ? (bx.checked ? String(bx.value || '') : '') : String(bx.value || '').trim(); if(bv==='' || bv.toLowerCase()==='select an option') continue; if(bv.toLowerCase()===cPrevAns){ anyMatch=true; break; } } } }
   })();
+ if(anyMatch && typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen("16")){ anyMatch=false; }
  if(anyMatch){ thisQ.classList.remove("hidden"); } else { 
    if(!(window.__fwSettling && thisQ.classList.contains('hidden'))){
    if(typeof fwQuestionRuledOut !== 'function' || fwQuestionRuledOut("16")){
@@ -8216,6 +8277,7 @@ allAreRequiredMap[15] = false;
       if(val2Lower !== ""){ anyMatch=true; } else { } }
     } else { var boxQ=document.getElementById('question-container-' + cPrevQNum); if(boxQ && !boxQ.classList.contains('hidden')){ var boxes=boxQ.querySelectorAll('input, select, textarea'); for(var bi=0; bi<boxes.length; bi++){ var bx=boxes[bi]; if(bx.type==='hidden' || bx.disabled) continue; var bv=(bx.type==='checkbox' || bx.type==='radio') ? (bx.checked ? String(bx.value || '') : '') : String(bx.value || '').trim(); if(bv==='' || bv.toLowerCase()==='select an option') continue; anyMatch=true; break; } } }
   })();
+ if(anyMatch && typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen("17")){ anyMatch=false; }
  if(anyMatch){ thisQ.classList.remove("hidden"); } else { 
    if(!(window.__fwSettling && thisQ.classList.contains('hidden'))){
    if(typeof fwQuestionRuledOut !== 'function' || fwQuestionRuledOut("17")){
@@ -8308,6 +8370,7 @@ allAreRequiredMap[15] = false;
       if(val2Lower===cPrevAns){ anyMatch=true; } else { } } else { }
     } else { var boxQ=document.getElementById('question-container-' + cPrevQNum); if(boxQ && !boxQ.classList.contains('hidden')){ var boxes=boxQ.querySelectorAll('input, select, textarea'); for(var bi=0; bi<boxes.length; bi++){ var bx=boxes[bi]; if(bx.type==='hidden' || bx.disabled) continue; var bv=(bx.type==='checkbox' || bx.type==='radio') ? (bx.checked ? String(bx.value || '') : '') : String(bx.value || '').trim(); if(bv==='' || bv.toLowerCase()==='select an option') continue; if(bv.toLowerCase()===cPrevAns){ anyMatch=true; break; } } } }
   })();
+ if(anyMatch && typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen("18")){ anyMatch=false; }
  if(anyMatch){ thisQ.classList.remove("hidden"); } else { 
    if(!(window.__fwSettling && thisQ.classList.contains('hidden'))){
    if(typeof fwQuestionRuledOut !== 'function' || fwQuestionRuledOut("18")){
@@ -8454,6 +8517,7 @@ allAreRequiredMap[15] = false;
       if(val2Lower !== ""){ anyMatch=true; } else { } }
     } else { var boxQ=document.getElementById('question-container-' + cPrevQNum); if(boxQ && !boxQ.classList.contains('hidden')){ var boxes=boxQ.querySelectorAll('input, select, textarea'); for(var bi=0; bi<boxes.length; bi++){ var bx=boxes[bi]; if(bx.type==='hidden' || bx.disabled) continue; var bv=(bx.type==='checkbox' || bx.type==='radio') ? (bx.checked ? String(bx.value || '') : '') : String(bx.value || '').trim(); if(bv==='' || bv.toLowerCase()==='select an option') continue; anyMatch=true; break; } } }
   })();
+ if(anyMatch && typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen("19")){ anyMatch=false; }
  if(anyMatch){ thisQ.classList.remove("hidden"); } else { 
    if(!(window.__fwSettling && thisQ.classList.contains('hidden'))){
    if(typeof fwQuestionRuledOut !== 'function' || fwQuestionRuledOut("19")){
@@ -8630,6 +8694,7 @@ allAreRequiredMap[15] = false;
       if(val2Lower !== ""){ anyMatch=true; } else { } }
     } else { var boxQ=document.getElementById('question-container-' + cPrevQNum); if(boxQ && !boxQ.classList.contains('hidden')){ var boxes=boxQ.querySelectorAll('input, select, textarea'); for(var bi=0; bi<boxes.length; bi++){ var bx=boxes[bi]; if(bx.type==='hidden' || bx.disabled) continue; var bv=(bx.type==='checkbox' || bx.type==='radio') ? (bx.checked ? String(bx.value || '') : '') : String(bx.value || '').trim(); if(bv==='' || bv.toLowerCase()==='select an option') continue; anyMatch=true; break; } } }
   })();
+ if(anyMatch && typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen("20")){ anyMatch=false; }
  if(anyMatch){ thisQ.classList.remove("hidden"); } else { 
    if(!(window.__fwSettling && thisQ.classList.contains('hidden'))){
    if(typeof fwQuestionRuledOut !== 'function' || fwQuestionRuledOut("20")){
@@ -8754,6 +8819,7 @@ allAreRequiredMap[21] = false;
       if(val2Lower===cPrevAns){ anyMatch=true; } else { } } else { }
     } else { var boxQ=document.getElementById('question-container-' + cPrevQNum); if(boxQ && !boxQ.classList.contains('hidden')){ var boxes=boxQ.querySelectorAll('input, select, textarea'); for(var bi=0; bi<boxes.length; bi++){ var bx=boxes[bi]; if(bx.type==='hidden' || bx.disabled) continue; var bv=(bx.type==='checkbox' || bx.type==='radio') ? (bx.checked ? String(bx.value || '') : '') : String(bx.value || '').trim(); if(bv==='' || bv.toLowerCase()==='select an option') continue; if(bv.toLowerCase()===cPrevAns){ anyMatch=true; break; } } } }
   })();
+ if(anyMatch && typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen("21")){ anyMatch=false; }
  if(anyMatch){ thisQ.classList.remove("hidden"); } else { 
    if(!(window.__fwSettling && thisQ.classList.contains('hidden'))){
    if(typeof fwQuestionRuledOut !== 'function' || fwQuestionRuledOut("21")){
@@ -8856,6 +8922,7 @@ allAreRequiredMap[21] = false;
       if(el2){ var val2= el2.value.trim().toLowerCase(); if(val2===cPrevAns){ anyMatch=true; } else { } }
     }
   })();
+ if(anyMatch && typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen("22")){ anyMatch=false; }
  if(anyMatch){ thisQ.classList.remove("hidden"); } else { 
    if(!(window.__fwSettling && thisQ.classList.contains('hidden'))){
    if(typeof fwQuestionRuledOut !== 'function' || fwQuestionRuledOut("22")){
@@ -8959,6 +9026,7 @@ allAreRequiredMap[21] = false;
       if(el2){ var val2= el2.value.trim().toLowerCase(); if(val2===cPrevAns){ anyMatch=true; } else { } }
     }
   })();
+ if(anyMatch && typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen("23")){ anyMatch=false; }
  if(anyMatch){ thisQ.classList.remove("hidden"); } else { 
    if(!(window.__fwSettling && thisQ.classList.contains('hidden'))){
    if(typeof fwQuestionRuledOut !== 'function' || fwQuestionRuledOut("23")){
@@ -9052,6 +9120,7 @@ allAreRequiredMap[21] = false;
       if(val2Lower !== ""){ anyMatch=true; } else { } }
     } else { var boxQ=document.getElementById('question-container-' + cPrevQNum); if(boxQ && !boxQ.classList.contains('hidden')){ var boxes=boxQ.querySelectorAll('input, select, textarea'); for(var bi=0; bi<boxes.length; bi++){ var bx=boxes[bi]; if(bx.type==='hidden' || bx.disabled) continue; var bv=(bx.type==='checkbox' || bx.type==='radio') ? (bx.checked ? String(bx.value || '') : '') : String(bx.value || '').trim(); if(bv==='' || bv.toLowerCase()==='select an option') continue; anyMatch=true; break; } } }
   })();
+ if(anyMatch && typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen("24")){ anyMatch=false; }
  if(anyMatch){ thisQ.classList.remove("hidden"); } else { 
    if(!(window.__fwSettling && thisQ.classList.contains('hidden'))){
    if(typeof fwQuestionRuledOut !== 'function' || fwQuestionRuledOut("24")){
@@ -9144,6 +9213,7 @@ allAreRequiredMap[21] = false;
       if(val2Lower===cPrevAns){ anyMatch=true; } else { } } else { }
     } else { var boxQ=document.getElementById('question-container-' + cPrevQNum); if(boxQ && !boxQ.classList.contains('hidden')){ var boxes=boxQ.querySelectorAll('input, select, textarea'); for(var bi=0; bi<boxes.length; bi++){ var bx=boxes[bi]; if(bx.type==='hidden' || bx.disabled) continue; var bv=(bx.type==='checkbox' || bx.type==='radio') ? (bx.checked ? String(bx.value || '') : '') : String(bx.value || '').trim(); if(bv==='' || bv.toLowerCase()==='select an option') continue; if(bv.toLowerCase()===cPrevAns){ anyMatch=true; break; } } } }
   })();
+ if(anyMatch && typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen("25")){ anyMatch=false; }
  if(anyMatch){ thisQ.classList.remove("hidden"); } else { 
    if(!(window.__fwSettling && thisQ.classList.contains('hidden'))){
    if(typeof fwQuestionRuledOut !== 'function' || fwQuestionRuledOut("25")){
@@ -9566,6 +9636,7 @@ allAreRequiredMap[21] = false;
       if(val2Lower===cPrevAns){ anyMatch=true; } else { } } else { }
     } else { var boxQ=document.getElementById('question-container-' + cPrevQNum); if(boxQ && !boxQ.classList.contains('hidden')){ var boxes=boxQ.querySelectorAll('input, select, textarea'); for(var bi=0; bi<boxes.length; bi++){ var bx=boxes[bi]; if(bx.type==='hidden' || bx.disabled) continue; var bv=(bx.type==='checkbox' || bx.type==='radio') ? (bx.checked ? String(bx.value || '') : '') : String(bx.value || '').trim(); if(bv==='' || bv.toLowerCase()==='select an option') continue; if(bv.toLowerCase()===cPrevAns){ anyMatch=true; break; } } } }
   })();
+ if(anyMatch && typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen("26")){ anyMatch=false; }
  if(anyMatch){ thisQ.classList.remove("hidden"); } else { 
    if(!(window.__fwSettling && thisQ.classList.contains('hidden'))){
    if(typeof fwQuestionRuledOut !== 'function' || fwQuestionRuledOut("26")){
@@ -9773,6 +9844,7 @@ allAreRequiredMap[21] = false;
       if(val2Lower===cPrevAns){ anyMatch=true; } else { } } else { }
     } else { var boxQ=document.getElementById('question-container-' + cPrevQNum); if(boxQ && !boxQ.classList.contains('hidden')){ var boxes=boxQ.querySelectorAll('input, select, textarea'); for(var bi=0; bi<boxes.length; bi++){ var bx=boxes[bi]; if(bx.type==='hidden' || bx.disabled) continue; var bv=(bx.type==='checkbox' || bx.type==='radio') ? (bx.checked ? String(bx.value || '') : '') : String(bx.value || '').trim(); if(bv==='' || bv.toLowerCase()==='select an option') continue; if(bv.toLowerCase()===cPrevAns){ anyMatch=true; break; } } } }
   })();
+ if(anyMatch && typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen("27")){ anyMatch=false; }
  if(anyMatch){ thisQ.classList.remove("hidden"); } else { 
    if(!(window.__fwSettling && thisQ.classList.contains('hidden'))){
    if(typeof fwQuestionRuledOut !== 'function' || fwQuestionRuledOut("27")){
@@ -9874,6 +9946,7 @@ allAreRequiredMap[21] = false;
       if(val2Lower !== ""){ anyMatch=true; } else { } }
     } else { var boxQ=document.getElementById('question-container-' + cPrevQNum); if(boxQ && !boxQ.classList.contains('hidden')){ var boxes=boxQ.querySelectorAll('input, select, textarea'); for(var bi=0; bi<boxes.length; bi++){ var bx=boxes[bi]; if(bx.type==='hidden' || bx.disabled) continue; var bv=(bx.type==='checkbox' || bx.type==='radio') ? (bx.checked ? String(bx.value || '') : '') : String(bx.value || '').trim(); if(bv==='' || bv.toLowerCase()==='select an option') continue; anyMatch=true; break; } } }
   })();
+ if(anyMatch && typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen("28")){ anyMatch=false; }
  if(anyMatch){ thisQ.classList.remove("hidden"); } else { 
    if(!(window.__fwSettling && thisQ.classList.contains('hidden'))){
    if(typeof fwQuestionRuledOut !== 'function' || fwQuestionRuledOut("28")){
@@ -9971,6 +10044,7 @@ allAreRequiredMap[21] = false;
       if(val2Lower===cPrevAns){ anyMatch=true; } else { } } else { }
     } else { var boxQ=document.getElementById('question-container-' + cPrevQNum); if(boxQ && !boxQ.classList.contains('hidden')){ var boxes=boxQ.querySelectorAll('input, select, textarea'); for(var bi=0; bi<boxes.length; bi++){ var bx=boxes[bi]; if(bx.type==='hidden' || bx.disabled) continue; var bv=(bx.type==='checkbox' || bx.type==='radio') ? (bx.checked ? String(bx.value || '') : '') : String(bx.value || '').trim(); if(bv==='' || bv.toLowerCase()==='select an option') continue; if(bv.toLowerCase()===cPrevAns){ anyMatch=true; break; } } } }
   })();
+ if(anyMatch && typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen("29")){ anyMatch=false; }
  if(anyMatch){ thisQ.classList.remove("hidden"); } else { 
    if(!(window.__fwSettling && thisQ.classList.contains('hidden'))){
    if(typeof fwQuestionRuledOut !== 'function' || fwQuestionRuledOut("29")){
@@ -10065,6 +10139,7 @@ allAreRequiredMap[30] = false;
       if(val2Lower===cPrevAns){ anyMatch=true; } else { } } else { }
     } else { var boxQ=document.getElementById('question-container-' + cPrevQNum); if(boxQ && !boxQ.classList.contains('hidden')){ var boxes=boxQ.querySelectorAll('input, select, textarea'); for(var bi=0; bi<boxes.length; bi++){ var bx=boxes[bi]; if(bx.type==='hidden' || bx.disabled) continue; var bv=(bx.type==='checkbox' || bx.type==='radio') ? (bx.checked ? String(bx.value || '') : '') : String(bx.value || '').trim(); if(bv==='' || bv.toLowerCase()==='select an option') continue; if(bv.toLowerCase()===cPrevAns){ anyMatch=true; break; } } } }
   })();
+ if(anyMatch && typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen("30")){ anyMatch=false; }
  if(anyMatch){ thisQ.classList.remove("hidden"); } else { 
    if(!(window.__fwSettling && thisQ.classList.contains('hidden'))){
    if(typeof fwQuestionRuledOut !== 'function' || fwQuestionRuledOut("30")){
@@ -10167,6 +10242,7 @@ allAreRequiredMap[30] = false;
       if(el2){ var val2= el2.value.trim().toLowerCase(); if(val2===cPrevAns){ anyMatch=true; } else { } }
     }
   })();
+ if(anyMatch && typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen("31")){ anyMatch=false; }
  if(anyMatch){ thisQ.classList.remove("hidden"); } else { 
    if(!(window.__fwSettling && thisQ.classList.contains('hidden'))){
    if(typeof fwQuestionRuledOut !== 'function' || fwQuestionRuledOut("31")){
@@ -10337,6 +10413,7 @@ allAreRequiredMap[32] = false;
       if(val2Lower===cPrevAns){ anyMatch=true; } else { } } else { }
     } else { var boxQ=document.getElementById('question-container-' + cPrevQNum); if(boxQ && !boxQ.classList.contains('hidden')){ var boxes=boxQ.querySelectorAll('input, select, textarea'); for(var bi=0; bi<boxes.length; bi++){ var bx=boxes[bi]; if(bx.type==='hidden' || bx.disabled) continue; var bv=(bx.type==='checkbox' || bx.type==='radio') ? (bx.checked ? String(bx.value || '') : '') : String(bx.value || '').trim(); if(bv==='' || bv.toLowerCase()==='select an option') continue; if(bv.toLowerCase()===cPrevAns){ anyMatch=true; break; } } } }
   })();
+ if(anyMatch && typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen("32")){ anyMatch=false; }
  if(anyMatch){ thisQ.classList.remove("hidden"); } else { 
    if(!(window.__fwSettling && thisQ.classList.contains('hidden'))){
    if(typeof fwQuestionRuledOut !== 'function' || fwQuestionRuledOut("32")){
@@ -10467,6 +10544,7 @@ allAreRequiredMap[32] = false;
       if(el2){ var val2= el2.value.trim().toLowerCase(); if(val2===cPrevAns){ anyMatch=true; } else { } }
     }
   })();
+ if(anyMatch && typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen("33")){ anyMatch=false; }
  if(anyMatch){ thisQ.classList.remove("hidden"); } else { 
    if(!(window.__fwSettling && thisQ.classList.contains('hidden'))){
    if(typeof fwQuestionRuledOut !== 'function' || fwQuestionRuledOut("33")){
@@ -10570,6 +10648,7 @@ allAreRequiredMap[32] = false;
       if(el2){ var val2= el2.value.trim().toLowerCase(); if(val2===cPrevAns){ anyMatch=true; } else { } }
     }
   })();
+ if(anyMatch && typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen("34")){ anyMatch=false; }
  if(anyMatch){ thisQ.classList.remove("hidden"); } else { 
    if(!(window.__fwSettling && thisQ.classList.contains('hidden'))){
    if(typeof fwQuestionRuledOut !== 'function' || fwQuestionRuledOut("34")){
@@ -10720,6 +10799,7 @@ allAreRequiredMap[32] = false;
       if(el2){ var val2= el2.value.trim().toLowerCase(); if(val2===cPrevAns){ anyMatch=true; } else { } }
     }
   })();
+ if(anyMatch && typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen("35")){ anyMatch=false; }
  if(anyMatch){ thisQ.classList.remove("hidden"); } else { 
    if(!(window.__fwSettling && thisQ.classList.contains('hidden'))){
    if(typeof fwQuestionRuledOut !== 'function' || fwQuestionRuledOut("35")){
@@ -10830,6 +10910,7 @@ allAreRequiredMap[32] = false;
       if(val2Lower===cPrevAns){ anyMatch=true; } else { } } else { }
     } else { var boxQ=document.getElementById('question-container-' + cPrevQNum); if(boxQ && !boxQ.classList.contains('hidden')){ var boxes=boxQ.querySelectorAll('input, select, textarea'); for(var bi=0; bi<boxes.length; bi++){ var bx=boxes[bi]; if(bx.type==='hidden' || bx.disabled) continue; var bv=(bx.type==='checkbox' || bx.type==='radio') ? (bx.checked ? String(bx.value || '') : '') : String(bx.value || '').trim(); if(bv==='' || bv.toLowerCase()==='select an option') continue; if(bv.toLowerCase()===cPrevAns){ anyMatch=true; break; } } } }
   })();
+ if(anyMatch && typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen("36")){ anyMatch=false; }
  if(anyMatch){ thisQ.classList.remove("hidden"); } else { 
    if(!(window.__fwSettling && thisQ.classList.contains('hidden'))){
    if(typeof fwQuestionRuledOut !== 'function' || fwQuestionRuledOut("36")){
@@ -10931,6 +11012,7 @@ allAreRequiredMap[32] = false;
       if(val2Lower===cPrevAns){ anyMatch=true; } else { } } else { }
     } else { var boxQ=document.getElementById('question-container-' + cPrevQNum); if(boxQ && !boxQ.classList.contains('hidden')){ var boxes=boxQ.querySelectorAll('input, select, textarea'); for(var bi=0; bi<boxes.length; bi++){ var bx=boxes[bi]; if(bx.type==='hidden' || bx.disabled) continue; var bv=(bx.type==='checkbox' || bx.type==='radio') ? (bx.checked ? String(bx.value || '') : '') : String(bx.value || '').trim(); if(bv==='' || bv.toLowerCase()==='select an option') continue; if(bv.toLowerCase()===cPrevAns){ anyMatch=true; break; } } } }
   })();
+ if(anyMatch && typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen("37")){ anyMatch=false; }
  if(anyMatch){ thisQ.classList.remove("hidden"); } else { 
    if(!(window.__fwSettling && thisQ.classList.contains('hidden'))){
    if(typeof fwQuestionRuledOut !== 'function' || fwQuestionRuledOut("37")){
@@ -11028,6 +11110,7 @@ allAreRequiredMap[32] = false;
       if(val2Lower===cPrevAns){ anyMatch=true; } else { } } else { }
     } else { var boxQ=document.getElementById('question-container-' + cPrevQNum); if(boxQ && !boxQ.classList.contains('hidden')){ var boxes=boxQ.querySelectorAll('input, select, textarea'); for(var bi=0; bi<boxes.length; bi++){ var bx=boxes[bi]; if(bx.type==='hidden' || bx.disabled) continue; var bv=(bx.type==='checkbox' || bx.type==='radio') ? (bx.checked ? String(bx.value || '') : '') : String(bx.value || '').trim(); if(bv==='' || bv.toLowerCase()==='select an option') continue; if(bv.toLowerCase()===cPrevAns){ anyMatch=true; break; } } } }
   })();
+ if(anyMatch && typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen("38")){ anyMatch=false; }
  if(anyMatch){ thisQ.classList.remove("hidden"); } else { 
    if(!(window.__fwSettling && thisQ.classList.contains('hidden'))){
    if(typeof fwQuestionRuledOut !== 'function' || fwQuestionRuledOut("38")){
@@ -13693,7 +13776,7 @@ function showTextboxLabels(questionId, count){
                         const optionalBox = entryContainer.lastElementChild;
                         optionalBox.setAttribute('data-optional', '1');
                         const optionalInput = optionalBox.querySelector('input, textarea');
-                        if (optionalInput && optionalInput.placeholder) optionalInput.placeholder += ' (optional)';
+                        if (optionalInput && optionalInput.placeholder && optionalInput.placeholder.indexOf('(optional)') === -1) optionalInput.placeholder += ' (optional)';
                     }
                     // Verify the input was created with correct value (after a slight delay)
                     setTimeout(() => {
@@ -14443,9 +14526,11 @@ function showTextboxLabels(questionId, count){
             if (box.getAttribute('data-optional') === '1') return;
             box.setAttribute('data-optional', '1');
             var caption = box.querySelector('.fw-date-caption');
-            if (el.tagName === 'SELECT' && el.options.length) el.options[0].textContent += ' (optional)';
-            else if (caption) caption.textContent += ' (optional)';
-            else if (el.placeholder) el.placeholder += ' (optional)';
+            // Said once: a name that already ends "(optional)" is left as it is.
+            var unsaid = function (t) { return String(t || '').indexOf('(optional)') === -1; };
+            if (el.tagName === 'SELECT' && el.options.length) { if (unsaid(el.options[0].textContent)) el.options[0].textContent += ' (optional)'; }
+            else if (caption) { if (unsaid(caption.textContent)) caption.textContent += ' (optional)'; }
+            else if (el.placeholder && unsaid(el.placeholder)) el.placeholder += ' (optional)';
         });
         // Append the entry container to the main container
         container.appendChild(entryContainer);
@@ -15477,6 +15562,14 @@ function reportLinkedFieldShapes() {
 function alertQuestionAnswers(questionId) {
   const container = document.getElementById('question-container-' + questionId);
   if (!container) return [];
+  // A question its conditions hide holds nothing for a stop (December 15, 2026). The page empties a hidden question
+  // only when the person leaves its page (resetHiddenQuestionsToDefaults), so an answer given in a follow-up and then
+  // shut away by changing the answer that opened it still counted, and a stop could hold the person on an answer
+  // they had taken back (I-90's first version 7: a fee stop on a reason no longer chosen). The papers never carry it
+  // (the page empties it before they are made), and the fill solver reads a hidden question as empty too
+  // (solverRuleFires). Hidden means the class the conditions set; the question page's one-at-a-time display is not it.
+  // tests/stop-hidden-answer.test.js.
+  if (container.classList.contains('hidden')) return [];
   const answers = [];
   const add = function (text) {
     const value = String(text === null || text === undefined ? '' : text).trim();
@@ -16105,6 +16198,82 @@ function computedMoneyText(nameId, n, centsTyped){
     if (rest || centsTyped) out += "." + (rest < 10 ? "0" : "") + rest;
     return (n < 0 && cents ? "-" : "") + out;
 }
+/**
+ * The pages of an uploaded paper, for the page counts (pagesOfFormsAttachedTo; December 15, 2026). An image is one
+ * page. A PDF is its page objects ("/Type /Page"), read in its plain objects and inside its compressed object streams
+ * (ObjStm), where most PDFs made since 2010 keep them; one that can't be read counts 1, the least a paper is. Worked
+ * out once per file, in the background: until then this says null, and the counts are worked out again when it knows.
+ */
+var fwUploadPagesKnown = (typeof WeakMap === 'function') ? new WeakMap() : null;
+function fwUploadPages(file){
+    if (!file) return 0;
+    var type = String(file.type || '').toLowerCase();
+    var name = String(file.name || '').toLowerCase();
+    var image = type.indexOf('image/') === 0 || ['.jpg', '.jpeg', '.png', '.gif', '.heic', '.webp', '.tif', '.tiff'].some(function(ext){
+        return name.slice(-ext.length) === ext;
+    });
+    if (image) return 1;
+    if (!fwUploadPagesKnown || typeof file.arrayBuffer !== 'function') return 1;
+    var known = fwUploadPagesKnown.get(file);
+    if (typeof known === 'number') return known;
+    if (known === undefined){
+        fwUploadPagesKnown.set(file, 'counting');
+        fwCountPdfPages(file).then(function(n){ fwUploadPagesKnown.set(file, n > 0 ? n : 1); },
+            function(){ fwUploadPagesKnown.set(file, 1); }).then(function(){
+            if (typeof applyComputedFields === 'function') { try { applyComputedFields(); } catch (e) { /* ignore */ } }
+        });
+    }
+    return null;
+}
+function fwLatin1(bytes){
+    var out = '';
+    for (var i = 0; i < bytes.length; i += 8192) out += String.fromCharCode.apply(null, bytes.subarray(i, i + 8192));
+    return out;
+}
+// How many page objects a PDF's text holds: "/Type", any spaces, "/Page", and not a longer name (/Pages, /PageLabel).
+function fwPageObjects(text){
+    var n = 0, at = 0;
+    var space = function(c){ return c === 32 || c === 10 || c === 13 || c === 9 || c === 12 || c === 0; };
+    var nameChar = function(c){ return (c >= 48 && c <= 57) || (c >= 65 && c <= 90) || (c >= 97 && c <= 122); };
+    while (true){
+        var k = text.indexOf('/Type', at);
+        if (k === -1) break;
+        var j = k + 5;
+        while (j < text.length && space(text.charCodeAt(j))) j++;
+        if (text.substr(j, 5) === '/Page' && !nameChar(text.charCodeAt(j + 5))) n++;
+        at = k + 5;
+    }
+    return n;
+}
+async function fwInflate(bytes){
+    var stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate'));
+    return new Uint8Array(await new Response(stream).arrayBuffer());
+}
+async function fwCountPdfPages(file){
+    var bytes = new Uint8Array(await file.arrayBuffer());
+    var text = fwLatin1(bytes);
+    var pages = fwPageObjects(text);
+    if (typeof DecompressionStream !== 'function') return pages;
+    var at = 0;
+    while (true){
+        var k = text.indexOf('/ObjStm', at);
+        if (k === -1) break;
+        var s = text.indexOf('stream', k);
+        if (s === -1) break;
+        var start = s + 6;
+        if (text.charCodeAt(start) === 13) start++;
+        if (text.charCodeAt(start) === 10) start++;
+        var end = text.indexOf('endstream', start);
+        if (end === -1) break;
+        at = end + 9;
+        var stop = end;
+        while (stop > start && (text.charCodeAt(stop - 1) === 10 || text.charCodeAt(stop - 1) === 13)) stop--;
+        if (text.slice(Math.max(0, k - 400), s).indexOf('/FlateDecode') === -1) continue;
+        try { pages += fwPageObjects(fwLatin1(await fwInflate(bytes.subarray(start, stop)))); } catch (e) { /* not one we can read */ }
+    }
+    return pages;
+}
+
 function writeComputedField(nameId, value, multiline){
     var el = document.getElementById(nameId);
     if (!el){
@@ -17397,6 +17566,19 @@ function fwFormulaText(rule){
 /** Next held while a "holdNext" formula holds for a box on the page being left. */
 function fwFormulaHolds(leaving){
     var rules = (typeof computedFields !== "undefined" && computedFields) ? computedFields : [];
+    // The boxes a hold reads that the page works out (a date as YYYYMMDD, a day count, a total) are worked out first
+    // (December 15, 2026). Next asks the holds before handleNext works them out, and a person's edit works them out only
+    // a moment later (fwSettleAfterPersonEdit, 120 ms): Next pressed sooner read them as they were - missing on a first
+    // page, so 0 - and held a filer it shouldn't (CIV-100's "filed less than 30 days ago" for a case filed last year;
+    // SC-136 v4 held filers on page 1) or let one through it should have held. Only on a page with such a hold: a few
+    // milliseconds on the biggest. tests/hold-reads-worked-out.test.js.
+    var hasHold = false;
+    for (var h = 0; h < rules.length && !hasHold; h++) hasHold = !!(rules[h] && rules[h].formula && rules[h].holdNext);
+    if (!hasHold) return false;
+    try {
+        if (typeof fwRefreshDerivedFields === "function") fwRefreshDerivedFields();
+        else if (typeof applyComputedFields === "function") applyComputedFields();
+    } catch (e) { /* the holds below read what there is */ }
     for (var i = 0; i < rules.length; i++){
         var rule = rules[i];
         if (!rule || !rule.formula || !rule.holdNext) continue;
@@ -17419,6 +17601,22 @@ function fwFormulaHolds(leaving){
     return false;
 }
 
+/**
+ * Answers joined with a separator that names the unit (", Apt. ") keep only its comma before an answer that names its
+ * own unit ("Apt 12", "Unit B", "#4", "Suite 200"): GC-255, GC-260, GC-020 and GC-021 printed "Apt. Apt 12", and the
+ * conservatorship and guardianship petitions join the same way (December 15, 2026; tests/join-unit.test.js). No
+ * backslash in these patterns: this script is a template literal in generate.js.
+ */
+function fwJoinWithUnit(parts, sep){
+    var unitSep = /(apt|apartment|unit|suite|ste)[.]?[ ]*$/i;
+    var namesUnit = /^[ ]*(#|(apt|apartment|unit|suite|ste|room|rm|space|spc|lot|bldg|building|floor|fl)([^a-z]|$))/i;
+    var out = "";
+    parts.forEach(function(p, i){
+        if (i === 0) { out = p; return; }
+        out += (unitSep.test(sep) && namesUnit.test(p) ? sep.replace(unitSep, "") : sep) + p;
+    });
+    return out;
+}
 function applyComputedFields(){
     // Which project produced this run. It has no PDF field and is meant not to
     // - it rides along in the answers so the publish step knows whose output
@@ -17533,7 +17731,7 @@ function applyComputedFields(){
                 var v = el ? computedSourceValue(el) : "";
                 if (v) joined.push(v);
             });
-            writeComputedField(rule.nameId, joined.join(jw.separator == null ? ", " : jw.separator));
+            writeComputedField(rule.nameId, fwJoinWithUnit(joined, jw.separator == null ? ", " : jw.separator));
             return;
         }
         if (Array.isArray(rule.wordsWhenTicked)){
@@ -17728,6 +17926,33 @@ function applyComputedFields(){
                     steps++;
                 }
                 if (up === target) total += continuationSheets(att);
+            });
+            // And the papers the filer uploads for a form in that stack (December 15, 2026). An upload question says
+            // which forms its paper is attached to ("attachedTo"): GC-310(S)'s nomination by a parent is GC-310
+            // Attachment 3c(1), asked on a GC-314 page, and GC-310 item 14 said 3 pages where the filer attached 4.
+            // Counted while its question is shown, in a form that is on: an image as 1 page, a PDF as its pages
+            // (fwUploadPages, worked out once per file; 1 until it is).
+            var uploadsSeen = {};
+            (Array.isArray(window.fileUploadQuestions) ? window.fileUploadQuestions : []).forEach(function(uq){
+                var tied = Array.isArray(uq && uq.attachedTo) ? uq.attachedTo : [];
+                if (!tied.length || uploadsSeen[uq.questionId]) return;
+                uploadsSeen[uq.questionId] = true;
+                var leads = tied.some(function(name){
+                    var u = String(name || ''), n = 0;
+                    while (u && u !== target && byName[u] && n < 8){ u = byName[u].attachedTo || ''; n++; }
+                    return u === target;
+                });
+                if (!leads) return;
+                var ubox = document.getElementById('question-container-' + uq.questionId);
+                if (ubox && ubox.classList.contains('hidden')) return;
+                var usec = ubox ? ubox.closest('.section[id^="section"]') : null;
+                var uform = (usec && typeof formOwningSection === 'function') ? formOwningSection(parseInt(String(usec.id).replace('section', ''), 10)) : null;
+                if (uform && !isFormActivated(uform)) return;
+                var ufiles = window.uploadedFiles ? window.uploadedFiles[uq.questionId] : null;
+                (Array.isArray(ufiles) ? ufiles : (ufiles ? [ufiles] : [])).forEach(function(file){
+                    var p = (typeof fwUploadPages === 'function') ? fwUploadPages(file) : 1;
+                    total += (p === null || p === undefined) ? 1 : p;
+                });
             });
             // A count of the whole pleading - PLD-C-010 item 1, "This pleading,
             // including attachments and exhibits, consists of the following
@@ -23832,6 +24057,9 @@ function fwQuestionRuledOut(qid, memo) {
   memo = memo || {};
   qid = String(qid);
   if (memo[qid] !== undefined) return memo[qid];
+  // Shut because the box it waits for is empty (askedOnlyWhen): the third child's page once the third child is gone is
+  // ruled out, and emptied, so nothing of it reaches the papers.
+  if (typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen(qid)) { memo[qid] = true; return true; }
   var model = (window.__FORM_LOGIC__ || {})[qid];
   if (!model || !model.logic || !model.logic.length) { memo[qid] = false; return false; }
   // A question cannot rule itself out through a loop of conditions: it waits.
@@ -25397,6 +25625,8 @@ function solverVisible(qid, model, answers, cache, stack) {
     if (typeof val !== 'string' || val.trim() === '') continue;
     match = SOLVER_ANY.indexOf(want) !== -1 || val.trim().toLowerCase() === want;
   }
+  // The same "asked only while a box holds something" gate as the emitted updateVisibility (askedOnlyWhen).
+  if (match && typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen(String(qid))) match = false;
   stack[qid] = false;
   cache[qid] = match;
   return match;
@@ -25558,10 +25788,17 @@ function solverActivationBonus(answers, visible, formWorth) {
  * this the fill could choose its way into a disqualifier - the divorce
  * judgment's minimum path, the respondent filing with no agreement - and the
  * nav audit's walk stopped there.
+ *
+ * This is a test of the answers as they stand when one question is chosen. A
+ * question the solver's own work in progress has out of view still keeps its
+ * answer in the model, and may come back on screen with it. So the settled
+ * path is tested once more as a whole (solverStopsSetOff, in solveFillPath's
+ * settle): CIV-100 chose "Yes, they are in the military" while "A clerk's
+ * judgment" was briefly out of view (December 15, 2026).
  */
 function solverRulesFire(qid, model, ids, answers, off) {
-  const rules = (typeof alertRules !== 'undefined' && alertRules) ? alertRules : (window.alertRules || []);
-  if (!rules || !rules.length) return false;
+  const rules = solverStopRules();
+  if (!rules.length) return false;
   let vis = null;
   for (let i = 0; i < rules.length; i++) {
     const rule = rules[i];
@@ -25569,27 +25806,59 @@ function solverRulesFire(qid, model, ids, answers, off) {
     if (!conds.length || !rule.message) continue;
     if (!conds.some(function (c) { return String(c.questionId) === String(qid); })) continue;
     if (!vis) vis = solverVisibility(model, ids, answers, off);
-    let undecided = false;
-    const results = conds.map(function (c) {
-      const q = String(c.questionId);
-      let raw = vis[q] === false ? undefined : answers[q];
-      if (raw === undefined && vis[q] !== false && model[q]) {
-        // Not chosen yet: a written answer will be there; a choice is open.
-        if ((model[q].options || []).length) { undecided = true; return false; }
-        raw = 'x';
-      }
-      const list = raw === undefined || raw === null ? [] : (raw instanceof Set ? Array.from(raw) : [String(raw)]);
-      const held = list.filter(function (a) { return String(a).trim() !== ''; });
-      const op = c.op || 'is';
-      if (op === 'answered') return held.length > 0;
-      if (op === 'notAnswered') return held.length === 0;
-      const want = String(c.value == null ? '' : c.value).trim().toLowerCase();
-      const hit = !!want && held.some(function (a) { return String(a).trim().toLowerCase() === want; });
-      return op === 'isNot' ? !hit : hit;
-    });
-    if (rule.mode === 'any' ? results.some(Boolean) : (!undecided && results.every(Boolean))) return true;
+    if (solverRuleFires(rule, model, vis, answers)) return true;
   }
   return false;
+}
+
+/** The page's rules about several answers (alertRules): the stops a fill must not set off. */
+function solverStopRules() {
+  const rules = (typeof alertRules !== 'undefined' && alertRules) ? alertRules : (window.alertRules || []);
+  return (rules && rules.length) ? rules : [];
+}
+
+/**
+ * Does this one rule fire on these answers, with vis the questions on screen?
+ * The test solverRulesFire describes: a question holds its answer while it is
+ * on screen and nothing once it is not; one still to be chosen leaves an "all"
+ * rule undecided (not fired), and a written one counts as answered.
+ */
+function solverRuleFires(rule, model, vis, answers) {
+  const conds = (rule && rule.conditions) || [];
+  if (!conds.length || !rule.message) return false;
+  let undecided = false;
+  const results = conds.map(function (c) {
+    const q = String(c.questionId);
+    let raw = vis[q] === false ? undefined : answers[q];
+    if (raw === undefined && vis[q] !== false && model[q]) {
+      // Not chosen yet: a written answer will be there; a choice is open.
+      if ((model[q].options || []).length) { undecided = true; return false; }
+      raw = 'x';
+    }
+    const list = raw === undefined || raw === null ? [] : (raw instanceof Set ? Array.from(raw) : [String(raw)]);
+    const held = list.filter(function (a) { return String(a).trim() !== ''; });
+    const op = c.op || 'is';
+    if (op === 'answered') return held.length > 0;
+    if (op === 'notAnswered') return held.length === 0;
+    const want = String(c.value == null ? '' : c.value).trim().toLowerCase();
+    const hit = !!want && held.some(function (a) { return String(a).trim().toLowerCase() === want; });
+    return op === 'isNot' ? !hit : hit;
+  });
+  return rule.mode === 'any' ? results.some(Boolean) : (!undecided && results.every(Boolean));
+}
+
+/**
+ * Every stop these answers set off as they stand, whichever questions it is
+ * about. Empty on a settled path: the settle takes back an answer for each
+ * (solveFillPath), and the finished plan lists any left (plan.stops). The
+ * settle passes the visibility it already has (seen): read again on every
+ * settle, it cost the widen pass a tenth of its time on the big packets.
+ */
+function solverStopsSetOff(model, ids, answers, off, seen) {
+  const rules = solverStopRules();
+  if (!rules.length) return [];
+  const vis = seen || solverVisibility(model, ids, answers, off);
+  return rules.filter(function (rule) { return solverRuleFires(rule, model, vis, answers); });
 }
 
 /**
@@ -25629,6 +25898,31 @@ function solverOptionsFor(qid, model) {
 }
 
 /**
+ * The answers the page stops the filer at, question by question: a hard alert
+ * on a dropdown answer, and a question's own alert on an earlier answer
+ * (alertLogics). Not an answer that jumps to the end: that finishes the form.
+ * solverOptionsFor leaves these out while a question has another answer; a
+ * question with no other (a note whose one answer, "I've read this", stops)
+ * keeps them, and the settle turns back before it (solveFillPath, deadEnd).
+ * Read once per solve; only questions with such an answer are listed.
+ */
+function solverStopAnswers(model) {
+  const out = {};
+  Object.keys(model).forEach(function (qid) {
+    const options = model[qid].options || [];
+    if (!options.length || model[qid].type === 'checkbox') return;
+    const container = document.getElementById('question-container-' + qid);
+    const el = container ? container.querySelector('select') : null;
+    const stops = options.filter(function (v) {
+      if (el && typeof wouldTriggerHardAlertOnSelect === 'function' && wouldTriggerHardAlertOnSelect(el, v)) return true;
+      return typeof solverAlertLogicHits === 'function' && solverAlertLogicHits(qid, v);
+    });
+    if (stops.length) out[qid] = stops;
+  });
+  return out;
+}
+
+/**
  * Settle the whole interview: what is asked, and what each answer is.
  *
  * Answering one question reveals the next, so this is a fixed point like the
@@ -25663,6 +25957,11 @@ function solveFillPath(options) {
     : ['yes', 'llc', 'limited liability company', 'partnership', 'trust/estate', 'trust',
       'other', 's corporation', 'c corporation', 'individual/sole proprietor', 'individual'];
 
+  // The answers the page stops at (solverStopAnswers), and, while one settle
+  // runs, the answers of a question that led only into one (deadEnd, below).
+  const stopAnswers = (typeof solverStopAnswers === 'function') ? solverStopAnswers(model) : {};
+  let avoid = {};
+
   // The answers a question can be given without ending the run.
   const allowed = function (qid) {
     const q = model[qid];
@@ -25679,6 +25978,11 @@ function solveFillPath(options) {
       });
       if (had === undefined) delete answers[qid]; else answers[qid] = had;
       if (safe.length) opts = safe;
+    }
+    const shun = avoid[qid];
+    if (shun && opts.length) {
+      const rest = opts.filter(function (v) { return shun.indexOf(v) === -1; });
+      if (rest.length) opts = rest;
     }
     return opts;
   };
@@ -25771,8 +26075,116 @@ function solveFillPath(options) {
   // every answer lets one round walk a chain end to end; a snapshot taken once
   // per round advances it by a single link, and a fixed cap of forty then
   // stopped halfway through the packet with fifty-eight questions never asked.
+  //
+  // A settled path sets off no stop (alertRules) between its answers (December
+  // 15, 2026). choose() keeps an answer that sets one off out of the path, as
+  // the answers stand when it chooses; but a question that already holds an
+  // answer is not chosen again, and the widen pass below changes answers under
+  // ones already given. CIV-100 (ask-for-a-default-judgment, publish v9): the
+  // first defendant a trust, so no military question, and "A clerk's judgment".
+  // The widen pass tried "A person"; while that defendant's own questions were
+  // still to be answered, the judgment questions behind them were out of view,
+  // so "Yes, they are in the military" was chosen against no judgment at all -
+  // and the judgment question came back on screen still holding "A clerk's
+  // judgment". The recorded maximum path stopped on section 6, and the widen
+  // pass could not undo it (each question had one answer left, the other one's
+  // answer). So once a round changes nothing, the whole path is tested against
+  // every stop, and for one it sets off, the last of the stop's questions whose
+  // answer is not one it may have is asked again - as the filer the stop speaks
+  // to goes back and changes it ("choose A court judgment instead"). Twice per
+  // question per settle at most, so a page that keeps changing its mind ends.
+  const order = {};
+  ids.forEach(function (qid, i) { order[qid] = i; });
+  const undoStop = function (retried) {
+    // Called with visible just read for these answers.
+    const fired = solverStopsSetOff(model, ids, answers, off, visible);
+    const key = function (v) { return String(v == null ? '' : v).trim().toLowerCase(); };
+    for (let f = 0; f < fired.length; f++) {
+      const seen = {};
+      const qs = (fired[f].conditions || []).map(function (c) { return String(c.questionId); }).filter(function (q) {
+        if (seen[q] || !model[q] || !visible[q] || answers[q] === undefined || !(model[q].options || []).length) return false;
+        seen[q] = true;
+        return true;
+      }).sort(function (a, b) { return order[b] - order[a]; });
+      for (let k = 0; k < qs.length; k++) {
+        const q = qs[k];
+        if ((retried[q] || 0) >= 2) continue;
+        const may = allowed(q).map(key);
+        const held = answers[q];
+        const given = (held && held.has) ? Array.from(held) : [held];
+        if (given.every(function (v) { return may.indexOf(key(v)) !== -1; })) continue;
+        retried[q] = (retried[q] || 0) + 1;
+        delete answers[q];
+        return true;
+      }
+    }
+    return false;
+  };
+  // A question whose every answer stops the page, on the path (December 15,
+  // 2026). solverOptionsFor keeps a question's answers whole when each one is a
+  // stop, and choose() looks one question ahead, so nothing turned back before
+  // it: I-90 version 8's maximum path answered its card "expires within the
+  // next 90 days", which opens a note whose one answer, "I've read this", is a
+  // stop, and the nav gate's walk was held on page 7. The same for a stop about
+  // several answers (alertRules) that undoStop could not answer around. So once
+  // the answers settle, for each such question - earliest first - its own other
+  // answer if it has one, else the latest question whose answer shows it is
+  // asked again without that answer (avoid, for the rest of the settle); and if
+  // none can be, the same one step further back. Twice per question per settle.
+  const shows = function (c) {
+    const want = String(c.a == null ? '' : c.a).trim().toLowerCase();
+    if (!want || c.t === 'checkbox' || c.t === 'fileUpload' || !visible[c.q]) return false;
+    const val = answers[c.q];
+    if (typeof val !== 'string' || val.trim() === '') return false;
+    return SOLVER_ANY.indexOf(want) !== -1 || val.trim().toLowerCase() === want;
+  };
+  const choice = function (q) { return !!model[q] && (model[q].options || []).length > 0 && typeof answers[q] === 'string'; };
+  const deadEnd = function (retried) {
+    const ends = [];
+    Object.keys(stopAnswers).forEach(function (q) {
+      if (visible[q] && typeof answers[q] === 'string' && stopAnswers[q].indexOf(answers[q]) !== -1) ends.push(q);
+    });
+    solverStopsSetOff(model, ids, answers, off, visible).forEach(function (rule) {
+      const qs = (rule.conditions || []).map(function (c) { return String(c.questionId); })
+        .filter(function (q) { return visible[q] && choice(q); }).sort(function (a, b) { return order[b] - order[a]; });
+      if (qs.length && ends.indexOf(qs[0]) === -1) ends.push(qs[0]);
+    });
+    ends.sort(function (a, b) { return order[a] - order[b]; });
+    for (let e = 0; e < ends.length; e++) {
+      let d = ends[e];
+      for (let step = 0; step < 4 && d; step++) {
+        const held = answers[d];
+        if ((retried[d] || 0) < 2 && allowed(d).some(function (v) {
+          return v !== held && (stopAnswers[d] || []).indexOf(v) === -1;
+        })) {
+          retried[d] = (retried[d] || 0) + 1;
+          (avoid[d] = avoid[d] || []).push(held);
+          delete answers[d];
+          return true;
+        }
+        const seen = {};
+        const gates = ((model[d] && model[d].logic) || []).filter(shows).map(function (c) { return String(c.q); })
+          .filter(function (g) { if (seen[g] || !choice(g)) return false; seen[g] = true; return true; })
+          .sort(function (a, b) { return order[b] - order[a]; });
+        for (let k = 0; k < gates.length; k++) {
+          const g = gates[k];
+          if ((retried[g] || 0) >= 2) continue;
+          const shun = (avoid[g] || []).concat([answers[g]]);
+          if (!allowed(g).some(function (v) { return shun.indexOf(v) === -1; })) continue;
+          avoid[g] = shun;
+          retried[g] = (retried[g] || 0) + 1;
+          delete answers[g];
+          return true;
+        }
+        d = gates[0];
+      }
+    }
+    return false;
+  };
   const settle = function () {
     visible = solverVisibility(model, ids, answers, off);
+    const retried = {};
+    avoid = {};
     let r = 0;
     for (; r < ids.length + 8; r++) {
       let changed = false;
@@ -25794,8 +26206,14 @@ function solveFillPath(options) {
         }
       }
       visible = solverVisibility(model, ids, answers, off);
+      // Settled: then no stop between its answers (above).
+      if (!changed && (undoStop(retried) || deadEnd(retried))) {
+        changed = true;
+        visible = solverVisibility(model, ids, answers, off);
+      }
       if (!changed) break;
     }
+    avoid = {};
     return r;
   };
   rounds = settle();
@@ -25999,12 +26417,17 @@ function solveFillPath(options) {
           if (q.type === 'checkbox' || q.type === 'numberedDropdown') continue;
           if (!inScope(qid) || answers[qid] === undefined || !visible[qid]) continue;
           const opts = allowed(qid);
-          if (opts.length < 2) continue;
+          // An answer that sets off a stop where it stands is no path at all, however wide: the answers
+          // that don't are tried, and the widest of them is kept even where it is narrower. Skipped as a
+          // question with one answer left, CIV-100's judgment question kept the one it may not have
+          // (December 15, 2026). The settle takes such answers back first (undoStop); this is the net.
+          const stuck = opts.length > 0 && opts.indexOf(answers[qid]) === -1;
+          if (opts.length < 2 && !stuck) continue;
           const kept = answers, keptVisible = visible;
           let winner = null, winnerVisible = null;
           for (let o = 0; o < opts.length; o++) {
             if (opts[o] === kept[qid]) continue;
-            if (depth && deeper <= 0) break;
+            if (depth && deeper <= 0 && !stuck) break;
             if (depth) deeper--;
             answers = copy(kept);
             answers[qid] = opts[o];
@@ -26012,7 +26435,7 @@ function solveFillPath(options) {
             // Then what this change opened, chosen the widest way as well.
             if (depth < 3 && deeper > 0) widen(function (x) { return !keptVisible[x]; }, depth + 1);
             const w = widthOf(answers);
-            if (w > best) { best = w; winner = answers; winnerVisible = visible; }
+            if (w > best || (stuck && !winner)) { best = w; winner = answers; winnerVisible = visible; }
           }
           answers = winner || kept;
           visible = winnerVisible || keptVisible;
@@ -26035,8 +26458,22 @@ function solveFillPath(options) {
     extra[also] = choose(also);
     delete answers[also];
   }
+  // The stops the finished path still sets off: none, unless every answer one
+  // of its questions has sets it off. The page would hold Next there, so the
+  // plan names them (plan.stops) and the console says so: the nav audit's
+  // "Next is disabled" then has its reason (tests/solver-multipage-stop.test.js).
+  const stops = solverStopsSetOff(model, ids, answers, off).map(function (rule) {
+    return String(rule.id || rule.alertNodeId || 'a stop');
+  });
+  Object.keys(stopAnswers).forEach(function (q) {
+    if (visible[q] && typeof answers[q] === 'string' && stopAnswers[q].indexOf(answers[q]) !== -1) stops.push('Q' + q + ' "' + answers[q] + '"');
+  });
+  if (stops.length && typeof console !== 'undefined') {
+    console.warn('[fill] the ' + (minimum ? 'minimum' : 'maximum') + ' path sets off ' + stops.join(', ')
+      + ': the fill could not answer around it');
+  }
   return { model: model, ids: ids, answers: answers, visible: visible, rounds: rounds, extra: extra,
-    off: off || {} };
+    off: off || {}, stops: stops };
 }
 
 /**
@@ -26279,6 +26716,36 @@ function fillSolvedPhoneSplits() {
 }
 
 /**
+ * Would choosing this box or answer stop the filer? Asked of the controls the
+ * solved plan doesn't own (fillSolvedRemainder): a question's own alert on the
+ * answer (alertLogics), or a stop about several answers (alertRules) on its
+ * question, read off the page as it stands with the control chosen (put back
+ * after). December 15, 2026: I-912's "which forms" checklist has a one-box stop
+ * ("A form that isn't on this list"); the plan left the box out, and the sweep
+ * below ticked it anyway, so the maximum path stopped on page 1.
+ */
+function fwControlSetsOffStop(el, choose) {
+  const container = el && el.closest ? el.closest('.question-container') : null;
+  const qid = container && container.id ? container.id.replace('question-container-', '') : '';
+  if (!qid) return false;
+  if (typeof solverAlertLogicHits === 'function' && solverAlertLogicHits(qid, el.value)) return true;
+  const rules = (typeof solverStopRules === 'function') ? solverStopRules() : [];
+  const mine = rules.filter(function (rule) {
+    return rule && rule.message && (rule.conditions || []).some(function (c) { return String(c.questionId) === qid; });
+  });
+  if (!mine.length || typeof alertConditionHolds !== 'function') return false;
+  const undo = choose();
+  try {
+    return mine.some(function (rule) {
+      const conds = rule.conditions || [];
+      if (!conds.every(function (c) { return !!document.getElementById('question-container-' + c.questionId); })) return false;
+      const held = conds.map(alertConditionHolds);
+      return rule.mode === 'any' ? held.some(Boolean) : held.every(Boolean);
+    });
+  } finally { undo(); }
+}
+
+/**
  * Answer what the model does not describe: the fields inside a combined or
  * repeating block.
  *
@@ -26306,7 +26773,12 @@ function fillSolvedRemainder(plan) {
   document.querySelectorAll('select').forEach(function (sel) {
     if (!eligible(sel) || owned.has(sel)) return;
     const opts = getSelectOptions(sel).filter(function (o) {
-      return !wouldOptionJumpToEnd(sel, o.value) && !wouldTriggerHardAlertOnSelect(sel, o.value);
+      return !wouldOptionJumpToEnd(sel, o.value) && !wouldTriggerHardAlertOnSelect(sel, o.value)
+        && !fwControlSetsOffStop({ closest: function (q) { return sel.closest(q); }, value: o.value }, function () {
+          const was = sel.value;
+          sel.value = o.value;
+          return function () { sel.value = was; };
+        });
     });
     if (!opts.length) return;
     let pick = null;
@@ -26332,6 +26804,12 @@ function fillSolvedRemainder(plan) {
       if (owned.has(group[i])) { radioGroupDone[r.name] = true; return; }
     }
     if (wouldOptionJumpToEnd(r, r.value)) return;
+    // A choice that stops the filer: the next one in the group is tried.
+    if (!r.checked && fwControlSetsOffStop(r, function () {
+      const was = Array.prototype.filter.call(group, function (g) { return g.checked; });
+      r.checked = true;
+      return function () { r.checked = false; was.forEach(function (g) { g.checked = true; }); };
+    })) return;
     radioGroupDone[r.name] = true;
     // A draft may have left a different option in this group chosen. What the
     // fill did not choose comes off.
@@ -26347,10 +26825,13 @@ function fillSolvedRemainder(plan) {
 
   if (!minimum) {
     document.querySelectorAll('input[type="checkbox"]').forEach(function (cb) {
-      if (!eligible(cb) || cb.checked) return;
+      // A box the plan decided stays as the plan has it: the plan leaves out a box that sets off a stop
+      // (solverRulesFire, solverOptionsFor), and this sweep ticked it back (I-912, December 15, 2026).
+      if (!eligible(cb) || cb.checked || owned.has(cb)) return;
       const container = cb.closest('.question-container');
       if (container && container.querySelector('input[type="radio"]')) return;  // mark only one
       if (wouldOptionJumpToEnd(cb, cb.value) || wouldTriggerHardAlertOnSelect(cb, cb.value)) return;
+      if (fwControlSetsOffStop(cb, function () { cb.checked = true; return function () { cb.checked = false; }; })) return;
       cb.checked = true;
       triggerFieldChange(cb);
     });
@@ -26515,6 +26996,11 @@ async function settleSolvedPath(plan) {
  */
 async function fillSolvedPath(options) {
   const minimum = !!(options && options.minimum);
+  // The questions asked only while a box holds something are open or shut by what is on the page, and the solve
+  // plans before it writes: on the guardianship's maximum path the third child's name was not written yet, so the
+  // third child's page was left out of the plan and then opened by the names the plan wrote. So the path is solved
+  // again whenever writing it opened or shut one of them (below), as it is for the forms it switched off.
+  let askedOnlyWhen = solverAskedOnlyWhenState();
   let plan = solveFillPath({ minimum: minimum });
   if (!plan) return null;
   await writeSolvedPath(plan);
@@ -26536,7 +27022,9 @@ async function fillSolvedPath(options) {
     // it is brought up to date before the forms are read.
     if (typeof applyOverflowLinks === 'function') { try { applyOverflowLinks(); } catch (e) { /* ignore */ } }
     const offSections = solverSwitchedOffSections();
-    if (solverSameSections(offSections, plan.offSections || {})) break;
+    const askedNow = solverAskedOnlyWhenState();
+    if (solverSameSections(offSections, plan.offSections || {}) && askedNow === askedOnlyWhen) break;
+    askedOnlyWhen = askedNow;
     const next = solveFillPath({ minimum: minimum, off: solverQuestionsIn(plan.ids, offSections) });
     if (!next) break;
     next.offSections = offSections;
@@ -26550,9 +27038,46 @@ async function fillSolvedPath(options) {
 }
 
 /**
+ * Which of the questions asked only while a box holds something (askedOnlyWhen) are open on the page now, as one
+ * string to compare. Empty on a form with none, so such a form solves exactly as before.
+ */
+function solverAskedOnlyWhenState() {
+  const rules = window.__FW_ASKED_ONLY_WHEN__ || {};
+  if (typeof fwAskedOnlyWhenOpen !== 'function') return '';
+  return Object.keys(rules).sort().map(function (qid) { return qid + (fwAskedOnlyWhenOpen(qid) ? '+' : '-'); }).join(',');
+}
+
+/**
  * Write one solved path to the page and hold it there until the page is quiet.
  */
 async function writeSolvedPath(plan, label) {
+  // The questions asked only while a box holds something are held open or shut as the plan has them (answered or not)
+  // while it is written; the page reads the boxes again once it is quiet.
+  return fwHoldAskedOnlyWhen(function (qid) {
+    var a = plan && plan.answers ? plan.answers[qid] : undefined;
+    return a !== undefined && a !== null && a !== '' && !(a && a.size === 0);
+  }, function () { return writeSolvedPathHeld(plan, label); });
+}
+
+/**
+ * Run a fill's write with each askedOnlyWhen question held open or shut by open(qid); afterwards the page reads its boxes
+ * again. The hold is always taken off, whatever the write does. No settle here: run inside the fill, a whole-page settle
+ * emptied the children's entries the write had just filled (tests/asked-only-when-fill.test.js); the next change settles.
+ */
+async function fwHoldAskedOnlyWhen(open, write) {
+  var rules = window.__FW_ASKED_ONLY_WHEN__ || {};
+  var qids = Object.keys(rules);
+  if (!qids.length) return write();
+  var held = {};
+  qids.forEach(function (qid) { held[qid] = !!open(qid); });
+  window.__FW_ASKED_ONLY_WHEN_HELD__ = held;
+  try { return await write(); }
+  finally {
+    window.__FW_ASKED_ONLY_WHEN_HELD__ = null;
+  }
+}
+
+async function writeSolvedPathHeld(plan, label) {
   // The long one. Writing the answers takes most of the run, so the bar has
   // to be told that before the main thread is taken rather than after - and
   // it has to be drawn before, too.
@@ -26765,7 +27290,8 @@ function hasValidatedShape(el) {
 // filled path's date falls: "fillDate": { "days": N } or { "months": N } from today. The renewals of restraining orders
 // hold an end date already past or more than 3 months away (C2 persona review, December 2, 2026); the fixed sample
 // 2024-06-15 stopped every filled path there, and any fixed date would on some day. Recordings leave the box out
-// (fwDateDerivedIds), so a recorded path writes it again from the day it runs (applyBakedFill).
+// (fwDateDerivedIds(true)), so a recorded path writes it again from the day it runs, where the path asks it
+// (applyBakedFill, fwBakedDateOnPath). It is the filer's own date, so a paper signed later prints it (fwDateDerivedIds).
 function fwFillDateFor(el) {
   if (!el || !el.id) return null;
   var rules = (typeof computedFields !== 'undefined' && computedFields) ? computedFields : (window.computedFields || []);
@@ -27808,7 +28334,17 @@ function bakedControls() {
 // because it says the same thing tomorrow - and the parts matter: dropping an
 // address composite's city left the composite to rebuild itself from a state
 // alone, so seven children's home addresses came out as "WY".
-function fwDateDerivedIds() {
+//
+// Two sets (December 15, 2026). fwDateDerivedIds() is what the page itself fills
+// from today: current_date and what joins it - the dates a paper signed later
+// leaves blank (fwSignedLaterBlanks). fwDateDerivedIds(true) is what a recording
+// leaves out: those, and also a date a check holds Next on that a filled path
+// dates from today (fwFillDateFor), with what is worked out from it. That date
+// is typed by the filer, so it is no date from today on the paper: in one set,
+// DE-305's date of death (fillDate 7 months back) went blank on the affidavit,
+// a paper signed before a notary, for every filer. Called with true on a page
+// built before this, it gets the one set that page had.
+function fwDateDerivedIds(alsoFillDates) {
   var list = (typeof linkedFields !== 'undefined' && linkedFields) ? linkedFields : (window.linkedFields || []);
   // The computed fields can be dated too (November 21, 2026): DV-300's signature dates are a
   // joinWhenTicked of current_date, which this walk of linkedFields alone never reached, so a fill
@@ -27816,7 +28352,8 @@ function fwDateDerivedIds() {
   // own nameId and its _why.
   var rules = (typeof computedFields !== 'undefined' && computedFields) ? computedFields : (window.computedFields || []);
   var size = list.length + ':' + rules.length;
-  var memo = window.__fwDateDerivedIds;
+  var memoKey = alsoFillDates ? '__fwUnrecordedIds' : '__fwDateDerivedIds';
+  var memo = window[memoKey];
   if (memo && memo.n === size) return memo.ids;
   var sourcesOf = function (rule) {
     var out = [];
@@ -27833,7 +28370,7 @@ function fwDateDerivedIds() {
   rules.forEach(function (r) { if (r && r.nameId) edges.push({ id: r.nameId, from: sourcesOf(r) }); });
   var ids = { current_date: true };
   // A date box whose filled value is worked out from today (fwFillDateFor) is not recorded either.
-  rules.forEach(function (r) { if (r && r.holdNext && r.fillDate && r.formula && r.formula.when) ids[r.formula.when] = true; });
+  if (alsoFillDates) rules.forEach(function (r) { if (r && r.holdNext && r.fillDate && r.formula && r.formula.when) ids[r.formula.when] = true; });
   for (var pass = 0; pass < 8; pass++) {
     var grew = false;
     edges.forEach(function (e) {
@@ -27844,7 +28381,7 @@ function fwDateDerivedIds() {
     });
     if (!grew) break;
   }
-  window.__fwDateDerivedIds = { n: size, ids: ids };
+  window[memoKey] = { n: size, ids: ids };
   return ids;
 }
 
@@ -27853,7 +28390,7 @@ function fwDateDerivedIds() {
 // above, which are hidden only by a style, so the type test walks past them.
 function bakedSkip(el) {
   if (!el.id || el.type === 'file' || el.type === 'button' || el.type === 'submit' || el.type === 'hidden') return true;
-  return fwDateDerivedIds()[el.id] === true;
+  return fwDateDerivedIds(true)[el.id] === true;
 }
 
 /** The fields that do not hold what was recorded, once a fill is finished. */
@@ -27873,6 +28410,32 @@ function bakedFillDifferences(snap) {
            missing: missing.length, missingIds: missing.slice(0, 20) };
 }
 
+/**
+ * Is this date box one the recorded path asks? A date a check holds Next on (fwFillDateFor) is left out of the
+ * recording, so the recording cannot say whether the fill wrote it; it says which questions were on screen (shown).
+ * The worked-out fill writes a box only on a question it shows, outside any part the page hid and in a form that is
+ * on (fillSolvedRemainder: solverFieldEligible, solverInOffForm), and empties every question it does not show
+ * (applySolvedPath). applyBakedFill wrote the day's date into every such box: N-400's first v9 (December 15, 2026)
+ * put a marriage date, a spouse's citizenship date and a Green Card date into the minimum path's hidden questions
+ * (a single filer's), so the button's page was not the worked-out one, the nav gate failed, and the papers - which
+ * take every named box, shown or not - printed all three. tests/fill-date-paths.test.js.
+ */
+function fwBakedDateOnPath(el, snap) {
+  if (!el || el.disabled) return false;
+  var container = el.closest('.question-container');
+  if (container && container.id && Array.isArray(snap && snap.shown) && snap.shown.indexOf(container.id) === -1) return false;
+  for (var up = el.parentElement; up && up !== container; up = up.parentElement) {
+    if (up.classList && up.classList.contains('hidden')) return false;
+  }
+  var section = el.closest('.section[id^="section"]');
+  var n = section ? parseInt(String(section.id).replace('section', ''), 10) : NaN;
+  if (!isNaN(n) && typeof formOwningSection === 'function' && typeof isFormActivated === 'function') {
+    var form = formOwningSection(n);
+    if (form && !isFormActivated(form)) return false;
+  }
+  return true;
+}
+
 async function applyBakedFill(snap) {
   var values = snap.values;
   var shown = new Set(snap.shown || []);
@@ -27884,9 +28447,12 @@ async function applyBakedFill(snap) {
   // Put one control in its recorded state, without firing anything. Returns
   // whether it moved.
   var write = function (el) {
-    // A date a check holds Next on is not in the recording: it is written for the day the path is put back.
+    // A date a check holds Next on is not in the recording: it is written for the day the path is put back -
+    // where the path asks it, and emptied elsewhere, as every other box the recording does not hold
+    // (fwBakedDateOnPath).
     var fresh = typeof fwFillDateFor === 'function' ? fwFillDateFor(el) : null;
     if (fresh !== null) {
+      if (typeof fwBakedDateOnPath === 'function' && !fwBakedDateOnPath(el, snap)) fresh = '';
       if (String(el.value || '') === fresh) return false;
       el.value = fresh;
       return true;
@@ -28037,7 +28603,10 @@ async function fillMaximumPath(options) {
     if (baked) {
       fillProgress({ text: 'Filling from the recorded path', percent: 50 });
       await fillPaint();
-      window.__lastBakedRepairs = await applyBakedFill(baked);   // the settle's repairs: 0 on a page in step (tests/baked-fill-settle.test.js)
+      // The questions asked only while a box holds something: open or shut as the recording had them on screen.
+      var bakedShown = new Set(baked.shown || []);
+      window.__lastBakedRepairs = await fwHoldAskedOnlyWhen(function (qid) { return bakedShown.has('question-container-' + qid); },
+        function () { return applyBakedFill(baked); });   // the settle's repairs: 0 on a page in step (tests/baked-fill-settle.test.js)
     } else if (solvable) {
       fillProgress({ text: 'Working out the path', percent: 4 });
       await fillPaint();
@@ -28445,7 +29014,8 @@ function updateStateHiddenFields(dropdown, hiddenFullId, hiddenShortId) {
         'Tennessee': 'TN', 'Texas': 'TX', 'Utah': 'UT', 'Vermont': 'VT', 'Virginia': 'VA', 'Washington': 'WA',
         'West Virginia': 'WV', 'Wisconsin': 'WI', 'Wyoming': 'WY'
     };
-    const abbreviation = selectedState ? (stateAbbreviations[selectedState] || '') : '';
+    // A country (a home outside the U.S.) has no two-letter code: it is written out (December 13, 2026).
+    const abbreviation = selectedState ? (stateAbbreviations[selectedState] || selectedState) : '';
 
     if (shortField) {
         shortField.value = abbreviation;
@@ -28526,6 +29096,8 @@ async function handleFileUpload(questionId, input) {
 
 // Display all uploaded files for a question
 function displayUploadedFiles(questionId) {
+  // An upload added, taken off or put back changes the pages a form has attached (pagesOfFormsAttachedTo).
+  if (typeof applyComputedFields === 'function') { try { applyComputedFields(); } catch (e) { /* ignore */ } }
   const previewBody = document.getElementById('fileUploadPreviewBody' + questionId);
   if (!previewBody) return;
 

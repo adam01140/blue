@@ -5,12 +5,167 @@
       "sectionName": "Court and case",
       "questions": [
         {
-          "questionId": 1,
-          "text": "Which county is the superior court that handles the estate?",
+          "questionId": 19,
+          "text": "Which of these describes you?",
           "type": "dropdown",
           "logic": {
             "enabled": false,
             "conditions": []
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "I'm the executor or administrator, and the court has ordered final distribution",
+                "type": "checkbox",
+                "nodeId": "pcl_role_pr",
+                "textboxText": ""
+              },
+              {
+                "trigger": "The court hasn't ordered final distribution yet",
+                "type": "checkbox",
+                "nodeId": "pcl_role_no_order",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Someone else is the executor or administrator",
+                "type": "checkbox",
+                "nodeId": "pcl_role_other",
+                "textboxText": ""
+              },
+              {
+                "trigger": "I'm the conservator of an adult's estate, and I've transferred the estate as the court ordered",
+                "type": "checkbox",
+                "nodeId": "pcl_role_conservator",
+                "textboxText": ""
+              },
+              {
+                "trigger": "I'm the guardian of a child's estate, and I've transferred the estate as the court ordered",
+                "type": "checkbox",
+                "nodeId": "pcl_role_guardian",
+                "textboxText": ""
+              },
+              {
+                "trigger": "I'm a guardian or conservator, and the court hasn't settled my final account yet",
+                "type": "checkbox",
+                "nodeId": "pcl_role_gc_no_order",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "19",
+                "prevAnswer": "The court hasn't ordered final distribution yet",
+                "message": "Discharge is the last step. It comes after the court's order for final distribution, and after you hand out the property as that order says (Probate Code sections 11640 and 11753). First ask the court for final distribution, with your final account or a waiver of it. Come back once the order is made and everything is handed out. Your court's self-help center can help."
+              },
+              {
+                "prevQuestion": "19",
+                "prevAnswer": "Someone else is the executor or administrator",
+                "message": "The executor or administrator asks the court for their own discharge (Probate Code section 11753; DE-295 item 1). Ask them to do it. If you received property from the estate, sign the receipt they send you, so they can file it with their petition."
+              },
+              {
+                "prevQuestion": "19",
+                "prevAnswer": "I'm a guardian or conservator, and the court hasn't settled my final account yet",
+                "message": "Discharge is the last step. A guardian or conservator asks for it after the court settles the final account and orders where the estate goes, and after the estate is transferred that way, with a receipt from each person who received property (Probate Code section 2627; form DE-295/GC-395, items 1 and 2). First ask the court to settle your final account. Come back once the order is made and the estate is transferred. Your court's self-help center can help."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "The executor or administrator, or the guardian or conservator of an estate, asks for their own discharge. It is the last step, after the court's final order and after everything in the estate is handed out or transferred."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "I'm the executor or administrator, and the court has ordered final distribution",
+            "The court hasn't ordered final distribution yet",
+            "Someone else is the executor or administrator",
+            "I'm the conservator of an adult's estate, and I've transferred the estate as the court ordered",
+            "I'm the guardian of a child's estate, and I've transferred the estate as the court ordered",
+            "I'm a guardian or conservator, and the court hasn't settled my final account yet"
+          ],
+          "labels": [],
+          "nameId": "pcl_role",
+          "placeholder": ""
+        },
+        {
+          "questionId": 1,
+          "text": "Which county is the superior court that handles the estate?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "19",
+                "prevAnswer": "I'm the executor or administrator, and the court has ordered final distribution"
+              },
+              {
+                "prevQuestion": "19",
+                "prevAnswer": "I'm the conservator of an adult's estate, and I've transferred the estate as the court ordered"
+              },
+              {
+                "prevQuestion": "19",
+                "prevAnswer": "I'm the guardian of a child's estate, and I've transferred the estate as the court ordered"
+              }
+            ]
           },
           "jump": {
             "enabled": false,
@@ -1136,7 +1291,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "It is at the top of the order for probate and the letters."
+            "text": "It is at the top of the court's orders and your letters."
           },
           "infoBox": {
             "enabled": false,
@@ -1186,7 +1341,7 @@
         },
         {
           "questionId": 5,
-          "text": "What was the full name of the person who died?",
+          "text": "What is the full name of the person whose estate this is?",
           "type": "text",
           "logic": {
             "enabled": true,
@@ -1232,7 +1387,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "The form calls this person the decedent. Use the name as it appears in the case."
+            "text": "For the estate of someone who died, that person (the form calls them the decedent). For a conservatorship, the conservatee. For a guardianship, the child. Use the name as it appears in the case."
           },
           "infoBox": {
             "enabled": false,
@@ -1288,7 +1443,7 @@
       "questions": [
         {
           "questionId": 18,
-          "text": "Have you given out all of the estate's property, the way the court's distribution orders say?",
+          "text": "Have you given out or transferred all of the estate's property, the way the court's orders say?",
           "type": "dropdown",
           "logic": {
             "enabled": true,
@@ -1337,7 +1492,7 @@
               {
                 "prevQuestion": "18",
                 "prevAnswer": "Not yet",
-                "message": "This petition says you have given out all of the estate's property as the court ordered (DE-295 item 1). File it after everything has been handed out and each person who got property has signed a receipt."
+                "message": "You can be discharged only after you have handed out or transferred all of the estate's property as the court's orders say (Probate Code section 11753 for an estate, section 2627 for a guardianship or conservatorship; form DE-295/GC-395, item 1). Finish handing it out, and get a signed receipt from each person who receives property. Then come back and make this petition."
               }
             ]
           },
@@ -1353,7 +1508,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "Item 1 of the petition says you have, and you sign it under penalty of perjury. This petition is the last step, after everything is handed out."
+            "text": "Item 1 of the petition says you have, and you sign it under penalty of perjury. This petition is the last step, after everything is handed out or transferred."
           },
           "infoBox": {
             "enabled": false,
@@ -1396,19 +1551,135 @@
           "placeholder": ""
         },
         {
-          "questionId": 6,
-          "text": "On what date was the order for final distribution filed?",
-          "type": "date",
+          "questionId": 20,
+          "text": "Do you have a signed receipt from everyone who received property from the estate?",
+          "type": "dropdown",
           "logic": {
             "enabled": true,
             "conditions": [
               {
                 "prevQuestion": "18",
                 "prevAnswer": "Yes, everything has been given out"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "Yes, from everyone",
+                "type": "checkbox",
+                "nodeId": "pcl_receipts_yes",
+                "textboxText": ""
               },
               {
-                "prevQuestion": "18",
-                "prevAnswer": "Not yet"
+                "trigger": "I'm the only one who received the estate",
+                "type": "checkbox",
+                "nodeId": "pcl_receipts_sole",
+                "textboxText": ""
+              },
+              {
+                "trigger": "No, at least one receipt is missing",
+                "type": "checkbox",
+                "nodeId": "pcl_receipts_missing",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "20",
+                "prevAnswer": "No, at least one receipt is missing",
+                "message": "The court discharges you only after receipts for every asset handed out or transferred are filed (Probate Code section 11753 for an estate, section 2627 for a guardianship or conservatorship). Ask for the missing receipt again. If you can't get it after a reasonable effort, and the person has the property, the court may excuse it: ask the court to excuse the receipt before you make this petition. Your court's self-help center can help."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "The court needs a receipt for every asset handed out, filed before or with this petition (Probate Code section 11753)."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "Yes, from everyone",
+            "I'm the only one who received the estate",
+            "No, at least one receipt is missing"
+          ],
+          "labels": [],
+          "nameId": "pcl_receipts",
+          "placeholder": ""
+        },
+        {
+          "questionId": 21,
+          "text": "On what date did the child turn 18?",
+          "type": "date",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "20",
+                "prevAnswer": "Yes, from everyone"
+              },
+              {
+                "prevQuestion": "20",
+                "prevAnswer": "I'm the only one who received the estate"
               }
             ]
           },
@@ -1447,7 +1718,108 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "Item 1. The petition for final distribution, and the order on it, are written on pleading paper, not on a Judicial Council form, so they are not part of this interview. This petition (form DE-295) asks the court to discharge you after you have distributed the estate as that order says."
+            "text": "Item 2f, when the guardianship of the estate ended because the child became an adult. If it ended another way, for example the child died, leave it blank."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "pcl_majority_date",
+          "placeholder": "",
+          "required": false
+        },
+        {
+          "questionId": 6,
+          "text": "On what date was the court's final order filed?",
+          "type": "date",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "20",
+                "prevAnswer": "Yes, from everyone"
+              },
+              {
+                "prevQuestion": "20",
+                "prevAnswer": "I'm the only one who received the estate"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Item 1. For an executor or administrator, the order for final distribution. For a guardian or conservator, the order on your final account that says who gets the estate. Those orders are written on pleading paper, not on a Judicial Council form, so they are not part of this interview."
           },
           "infoBox": {
             "enabled": false,
@@ -2027,7 +2399,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "You are the personal representative: the executor or administrator named in the letters. For a bank or other institution, give its name and the name and title of the officer signing for it. Without a lawyer, the address is the one at the top of each form, where the court sends papers."
+            "text": "You are the one the court appointed: the executor or administrator named in the letters, or the guardian or conservator of the estate. For a bank or other institution, give its name and the name and title of the officer signing for it. Without a lawyer, the address is the one at the top of each form, where the court sends papers."
           },
           "infoBox": {
             "enabled": false,
@@ -2202,8 +2574,8 @@
             "text": ""
           },
           "subtitle": {
-            "enabled": false,
-            "text": ""
+            "enabled": true,
+            "text": "Leave it blank if you have no phone. With a lawyer, the lawyer's number goes on the form instead."
           },
           "infoBox": {
             "enabled": false,
@@ -2249,7 +2621,8 @@
             "height": 0
           },
           "nameId": "pcl_pr_phone",
-          "placeholder": ""
+          "placeholder": "",
+          "required": false
         },
         {
           "questionId": 13,
@@ -2259,8 +2632,24 @@
             "enabled": true,
             "conditions": [
               {
-                "prevQuestion": "12",
+                "prevQuestion": "9",
+                "prevAnswer": "All personal property (money, stocks, bonds and other securities) has been delivered or transferred as the court ordered, and the receipts of everyone who received it are on file or are filed with this petition"
+              },
+              {
+                "prevQuestion": "9",
+                "prevAnswer": "No personal property is on hand for distribution or transfer"
+              },
+              {
+                "prevQuestion": "10",
                 "prevAnswer": "Any Text"
+              },
+              {
+                "prevQuestion": "9",
+                "prevAnswer": "No real property is on hand for distribution or transfer"
+              },
+              {
+                "prevQuestion": "9",
+                "prevAnswer": "No receipts are required because you are the only person who receives the estate"
               }
             ]
           },
@@ -2350,14 +2739,30 @@
         },
         {
           "questionId": 14,
-          "text": "Did the court appoint two personal representatives to act together?",
+          "text": "Did the court appoint someone else to act together with you?",
           "type": "dropdown",
           "logic": {
             "enabled": true,
             "conditions": [
               {
-                "prevQuestion": "12",
+                "prevQuestion": "9",
+                "prevAnswer": "All personal property (money, stocks, bonds and other securities) has been delivered or transferred as the court ordered, and the receipts of everyone who received it are on file or are filed with this petition"
+              },
+              {
+                "prevQuestion": "9",
+                "prevAnswer": "No personal property is on hand for distribution or transfer"
+              },
+              {
+                "prevQuestion": "10",
                 "prevAnswer": "Any Text"
+              },
+              {
+                "prevQuestion": "9",
+                "prevAnswer": "No real property is on hand for distribution or transfer"
+              },
+              {
+                "prevQuestion": "9",
+                "prevAnswer": "No receipts are required because you are the only person who receives the estate"
               }
             ]
           },
@@ -2453,7 +2858,7 @@
         },
         {
           "questionId": 15,
-          "text": "What is the full name of the other personal representative?",
+          "text": "What is the full name of the other person the court appointed?",
           "type": "text",
           "logic": {
             "enabled": true,
@@ -2900,7 +3305,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 4,
-  "questionCounter": 19,
+  "questionCounter": 22,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Final Discharge of a Personal Representative",
@@ -3145,19 +3550,37 @@
     },
     {
       "nameId": "pcl_pr_word_1",
+      "_why": "The capacity after the name on 'Attorney for': personal representative, conservator or guardian (scenario rollout, December 21, 2026).",
       "wordsWhenTicked": [
         {
-          "when": "pcl_pr_1_name",
+          "when": "pcl_role_pr",
           "words": "Personal representative"
+        },
+        {
+          "when": "pcl_role_conservator",
+          "words": "Conservator"
+        },
+        {
+          "when": "pcl_role_guardian",
+          "words": "Guardian"
         }
       ]
     },
     {
       "nameId": "pcl_pr_word_2",
+      "_why": "The same, for two appointed together.",
       "wordsWhenTicked": [
         {
-          "when": "pcl_pr_2_name",
+          "when": "pcl_role_pr",
           "words": "Personal representatives"
+        },
+        {
+          "when": "pcl_role_conservator",
+          "words": "Conservators"
+        },
+        {
+          "when": "pcl_role_guardian",
+          "words": "Guardians"
         }
       ]
     },
@@ -3245,6 +3668,144 @@
         ],
         "separator": "; "
       }
+    },
+    {
+      "nameId": "pcl_final_order_future_check",
+      "_why": "Scenario rollout, December 21, 2026: DE-295 item 1 says the property was handed out as the final order (already filed) says; an order date still to come is a mistake. Dates compared as YYYYMMDD (current_date is MM-DD-YYYY, the date box YYYY-MM-DD).",
+      "formula": {
+        "expr": "digits(pcl_final_order_date) > digits(current_date, 5, 4) * 10000 + digits(current_date, 1, 2) * 100 + digits(current_date, 3, 2)",
+        "when": "pcl_final_order_date"
+      },
+      "holdWhere": [
+        "pcl_final_order_date"
+      ],
+      "holdNext": "The order for final distribution must already be made and filed before you ask to be discharged (Probate Code section 11753; DE-295 item 1). The date you gave is still to come. Fix the date, or come back after the order is filed and everything is handed out."
+    },
+    {
+      "nameId": "pcl_title_estate",
+      "_why": "Caption: ESTATE, for an executor or administrator (DE-295).",
+      "tickWhen": {
+        "all": [
+          "pcl_role_pr"
+        ]
+      }
+    },
+    {
+      "nameId": "pcl_decedent_box",
+      "_why": "Caption: DECEDENT, for an executor or administrator.",
+      "tickWhen": {
+        "all": [
+          "pcl_role_pr"
+        ]
+      }
+    },
+    {
+      "nameId": "pcl_is_pr_1",
+      "_why": "Item 1: petitioner is the personal representative.",
+      "tickWhen": {
+        "all": [
+          "pcl_role_pr"
+        ]
+      }
+    },
+    {
+      "nameId": "pcl_is_pr_2",
+      "_why": "Order: discharged as personal representative.",
+      "tickWhen": {
+        "all": [
+          "pcl_role_pr"
+        ]
+      }
+    },
+    {
+      "nameId": "pcl_conservatorship",
+      "_why": "Caption: CONSERVATORSHIP, for a conservator (GC-395).",
+      "tickWhen": {
+        "all": [
+          "pcl_role_conservator"
+        ]
+      }
+    },
+    {
+      "nameId": "pcl_conservatee",
+      "_why": "Caption: CONSERVATEE, for a conservator.",
+      "tickWhen": {
+        "all": [
+          "pcl_role_conservator"
+        ]
+      }
+    },
+    {
+      "nameId": "pcl_conservator_1",
+      "_why": "Item 1: petitioner is the conservator of the estate.",
+      "tickWhen": {
+        "all": [
+          "pcl_role_conservator"
+        ]
+      }
+    },
+    {
+      "nameId": "pcl_conservator_2",
+      "_why": "Order: discharged as conservator.",
+      "tickWhen": {
+        "all": [
+          "pcl_role_conservator"
+        ]
+      }
+    },
+    {
+      "nameId": "pcl_guardianship",
+      "_why": "Caption: GUARDIANSHIP OF, for a guardian (GC-395).",
+      "tickWhen": {
+        "all": [
+          "pcl_role_guardian"
+        ]
+      }
+    },
+    {
+      "nameId": "pcl_minor",
+      "_why": "Caption: MINOR, for a guardian.",
+      "tickWhen": {
+        "all": [
+          "pcl_role_guardian"
+        ]
+      }
+    },
+    {
+      "nameId": "pcl_guardian_1",
+      "_why": "Item 1: petitioner is the guardian of the estate.",
+      "tickWhen": {
+        "all": [
+          "pcl_role_guardian"
+        ]
+      }
+    },
+    {
+      "nameId": "pcl_guardian_2",
+      "_why": "Order: discharged as guardian.",
+      "tickWhen": {
+        "all": [
+          "pcl_role_guardian"
+        ]
+      }
+    },
+    {
+      "nameId": "pcl_2f_minor",
+      "_why": "Item 2f: the minor attained the age of majority, when the guardian gives that date (Probate Code section 2627; GC-395).",
+      "tickWhen": {
+        "all": [
+          "pcl_majority_date"
+        ]
+      }
+    },
+    {
+      "nameId": "pcl_2f_date",
+      "_why": "Item 2f: the date the minor attained the age of majority.",
+      "joinFields": {
+        "fields": [
+          "pcl_majority_date"
+        ]
+      }
     }
   ],
   "formActivations": [],
@@ -3267,6 +3828,8 @@
       "question": {
         "maximum": {
           "values": {
+            "pcl_role": "I'm the guardian of a child's estate, and I've transferred the estate as the court ordered",
+            "pcl_role_dropdown": "I'm the guardian of a child's estate, and I've transferred the estate as the court ordered",
             "pcl_court_county": "Yuba",
             "pcl_court_county_yuba": true,
             "pcl_court_county_dropdown": "Yuba",
@@ -3283,6 +3846,9 @@
             "pcl_decedent_name": "pcl_decedent_name Maria Elena Rodriguez-Vasquez 1847 North Willow[end]",
             "pcl_all_distributed": "Yes, everything has been given out",
             "pcl_all_distributed_dropdown": "Yes, everything has been given out",
+            "pcl_receipts": "Yes, from everyone",
+            "pcl_receipts_dropdown": "Yes, from everyone",
+            "pcl_majority_date": "2024-06-15",
             "pcl_final_order_date": "2024-06-15",
             "pcl_preliminary": "Yes",
             "pcl_preliminary_dropdown": "Yes",
@@ -3338,17 +3904,23 @@
             "pcl_name_bar": "pcl_lawyer_name, State Bar No. pcl_lawyer_bar_number",
             "pcl_caption_block": "pcl_lawyer_name, State Bar No. pcl_lawyer_bar_number\npcl_lawyer_firm\npcl_lawyer_street\npcl_lawyer_city, WY 90210",
             "pcl_fax_print": "(555) 555-5555",
-            "pcl_pr_word_1": "Personal representative",
-            "pcl_pr_word_2": "Personal representatives",
-            "pcl_pr_word": "Personal representatives",
-            "pcl_attorney_for_who": "pcl_pr_1_name and pcl_pr_2_name, Personal representatives",
-            "pcl_attorney_for": "pcl_pr_1_name and pcl_pr_2_name, Personal representatives",
+            "pcl_pr_word_1": "Guardian",
+            "pcl_pr_word_2": "Guardians",
+            "pcl_pr_word": "Guardians",
+            "pcl_attorney_for_who": "pcl_pr_1_name and pcl_pr_2_name, Guardians",
+            "pcl_attorney_for": "pcl_pr_1_name and pcl_pr_2_name, Guardians",
             "pcl_always": true,
             "pcl_sign_name": "pcl_pr_1_name and pcl_pr_2_name",
             "pcl_order_name": "pcl_pr_1_name and pcl_pr_2_name",
             "pcl_final_words": "Final order: 06-15-2024",
             "pcl_prelim_words": "preliminary orders: 2024-06-15",
             "pcl_order_dates": "Final order: 06-15-2024; preliminary orders: 2024-06-15",
+            "pcl_guardianship": true,
+            "pcl_minor": true,
+            "pcl_guardian_1": true,
+            "pcl_guardian_2": true,
+            "pcl_2f_minor": true,
+            "pcl_2f_date": "06-15-2024",
             "user_county": "Los Angeles County",
             "pcl_court_city_zip": "pcl_court_city Maria Elenax[end] 90210",
             "pcl_preliminary_yes": true,
@@ -3360,6 +3932,8 @@
             "pcl_two_prs_yes": true,
             "pcl_has_lawyer_yes": true,
             "pcl_all_distributed_yes": true,
+            "pcl_role_guardian": true,
+            "pcl_receipts_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -3370,12 +3944,15 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-19",
             "question-container-1",
             "question-container-2",
             "question-container-3",
             "question-container-4",
             "question-container-5",
             "question-container-18",
+            "question-container-20",
+            "question-container-21",
             "question-container-6",
             "question-container-7",
             "question-container-8",
@@ -3390,10 +3967,12 @@
             "question-container-17"
           ],
           "markers": true,
-          "logic": "11809:n8w26d"
+          "logic": "14314:1vytzkw"
         },
         "minimum": {
           "values": {
+            "pcl_role": "I'm the guardian of a child's estate, and I've transferred the estate as the court ordered",
+            "pcl_role_dropdown": "I'm the guardian of a child's estate, and I've transferred the estate as the court ordered",
             "pcl_court_county": "Del Norte",
             "pcl_court_county_del_norte": true,
             "pcl_court_county_dropdown": "Del Norte",
@@ -3410,6 +3989,9 @@
             "pcl_decedent_name": "pcl_decedent_name",
             "pcl_all_distributed": "Yes, everything has been given out",
             "pcl_all_distributed_dropdown": "Yes, everything has been given out",
+            "pcl_receipts": "I'm the only one who received the estate",
+            "pcl_receipts_dropdown": "I'm the only one who received the estate",
+            "pcl_majority_date": "2024-06-15",
             "pcl_final_order_date": "2024-06-15",
             "pcl_preliminary": "No",
             "pcl_preliminary_dropdown": "No",
@@ -3440,14 +4022,21 @@
             "pcl_caption_email": "test@example.com",
             "pcl_name_bar": "pcl_pr_1_name",
             "pcl_caption_block": "pcl_pr_1_name\npcl_pr_street\npcl_pr_city, IL 90210",
-            "pcl_pr_word_1": "Personal representative",
-            "pcl_pr_word": "Personal representative",
-            "pcl_attorney_for_who": "pcl_pr_1_name, Personal representative",
+            "pcl_pr_word_1": "Guardian",
+            "pcl_pr_word_2": "Guardians",
+            "pcl_pr_word": "Guardian",
+            "pcl_attorney_for_who": "pcl_pr_1_name, Guardian",
             "pcl_always": true,
             "pcl_sign_name": "pcl_pr_1_name",
             "pcl_order_name": "pcl_pr_1_name",
             "pcl_final_words": "Final order: 06-15-2024",
             "pcl_order_dates": "Final order: 06-15-2024",
+            "pcl_guardianship": true,
+            "pcl_minor": true,
+            "pcl_guardian_1": true,
+            "pcl_guardian_2": true,
+            "pcl_2f_minor": true,
+            "pcl_2f_date": "06-15-2024",
             "user_county": "Los Angeles County",
             "pcl_court_city_zip": "pcl_court_city 90210",
             "pcl_preliminary_no": true,
@@ -3455,6 +4044,8 @@
             "pcl_two_prs_no": true,
             "pcl_has_lawyer_no": true,
             "pcl_all_distributed_yes": true,
+            "pcl_role_guardian": true,
+            "pcl_receipts_sole": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -3465,12 +4056,15 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-19",
             "question-container-1",
             "question-container-2",
             "question-container-3",
             "question-container-4",
             "question-container-5",
             "question-container-18",
+            "question-container-20",
+            "question-container-21",
             "question-container-6",
             "question-container-7",
             "question-container-9",
@@ -3481,13 +4075,15 @@
             "question-container-16"
           ],
           "markers": true,
-          "logic": "11809:n8w26d"
+          "logic": "14314:1vytzkw"
         },
-        "bakedAt": "2026-12-10T23:49:33.208Z"
+        "bakedAt": "2026-12-22T07:39:58.316Z"
       },
       "section": {
         "maximum": {
           "values": {
+            "pcl_role": "I'm the guardian of a child's estate, and I've transferred the estate as the court ordered",
+            "pcl_role_dropdown": "I'm the guardian of a child's estate, and I've transferred the estate as the court ordered",
             "pcl_court_county": "Yuba",
             "pcl_court_county_yuba": true,
             "pcl_court_county_dropdown": "Yuba",
@@ -3504,6 +4100,9 @@
             "pcl_decedent_name": "pcl_decedent_name Maria Elena Rodriguez-Vasquez 1847 North Willow[end]",
             "pcl_all_distributed": "Yes, everything has been given out",
             "pcl_all_distributed_dropdown": "Yes, everything has been given out",
+            "pcl_receipts": "Yes, from everyone",
+            "pcl_receipts_dropdown": "Yes, from everyone",
+            "pcl_majority_date": "2024-06-15",
             "pcl_final_order_date": "2024-06-15",
             "pcl_preliminary": "Yes",
             "pcl_preliminary_dropdown": "Yes",
@@ -3559,17 +4158,23 @@
             "pcl_name_bar": "pcl_lawyer_name, State Bar No. pcl_lawyer_bar_number",
             "pcl_caption_block": "pcl_lawyer_name, State Bar No. pcl_lawyer_bar_number\npcl_lawyer_firm\npcl_lawyer_street\npcl_lawyer_city, WY 90210",
             "pcl_fax_print": "(555) 555-5555",
-            "pcl_pr_word_1": "Personal representative",
-            "pcl_pr_word_2": "Personal representatives",
-            "pcl_pr_word": "Personal representatives",
-            "pcl_attorney_for_who": "pcl_pr_1_name and pcl_pr_2_name, Personal representatives",
-            "pcl_attorney_for": "pcl_pr_1_name and pcl_pr_2_name, Personal representatives",
+            "pcl_pr_word_1": "Guardian",
+            "pcl_pr_word_2": "Guardians",
+            "pcl_pr_word": "Guardians",
+            "pcl_attorney_for_who": "pcl_pr_1_name and pcl_pr_2_name, Guardians",
+            "pcl_attorney_for": "pcl_pr_1_name and pcl_pr_2_name, Guardians",
             "pcl_always": true,
             "pcl_sign_name": "pcl_pr_1_name and pcl_pr_2_name",
             "pcl_order_name": "pcl_pr_1_name and pcl_pr_2_name",
             "pcl_final_words": "Final order: 06-15-2024",
             "pcl_prelim_words": "preliminary orders: 2024-06-15",
             "pcl_order_dates": "Final order: 06-15-2024; preliminary orders: 2024-06-15",
+            "pcl_guardianship": true,
+            "pcl_minor": true,
+            "pcl_guardian_1": true,
+            "pcl_guardian_2": true,
+            "pcl_2f_minor": true,
+            "pcl_2f_date": "06-15-2024",
             "user_county": "Los Angeles County",
             "pcl_court_city_zip": "pcl_court_city Maria Elenax[end] 90210",
             "pcl_preliminary_yes": true,
@@ -3581,6 +4186,8 @@
             "pcl_two_prs_yes": true,
             "pcl_has_lawyer_yes": true,
             "pcl_all_distributed_yes": true,
+            "pcl_role_guardian": true,
+            "pcl_receipts_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -3591,12 +4198,15 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-19",
             "question-container-1",
             "question-container-2",
             "question-container-3",
             "question-container-4",
             "question-container-5",
             "question-container-18",
+            "question-container-20",
+            "question-container-21",
             "question-container-6",
             "question-container-7",
             "question-container-8",
@@ -3611,10 +4221,12 @@
             "question-container-17"
           ],
           "markers": true,
-          "logic": "11802:1a1xwyg"
+          "logic": "14314:1vytzkw"
         },
         "minimum": {
           "values": {
+            "pcl_role": "I'm the guardian of a child's estate, and I've transferred the estate as the court ordered",
+            "pcl_role_dropdown": "I'm the guardian of a child's estate, and I've transferred the estate as the court ordered",
             "pcl_court_county": "Del Norte",
             "pcl_court_county_del_norte": true,
             "pcl_court_county_dropdown": "Del Norte",
@@ -3631,6 +4243,9 @@
             "pcl_decedent_name": "pcl_decedent_name",
             "pcl_all_distributed": "Yes, everything has been given out",
             "pcl_all_distributed_dropdown": "Yes, everything has been given out",
+            "pcl_receipts": "I'm the only one who received the estate",
+            "pcl_receipts_dropdown": "I'm the only one who received the estate",
+            "pcl_majority_date": "2024-06-15",
             "pcl_final_order_date": "2024-06-15",
             "pcl_preliminary": "No",
             "pcl_preliminary_dropdown": "No",
@@ -3661,14 +4276,21 @@
             "pcl_caption_email": "test@example.com",
             "pcl_name_bar": "pcl_pr_1_name",
             "pcl_caption_block": "pcl_pr_1_name\npcl_pr_street\npcl_pr_city, IL 90210",
-            "pcl_pr_word_1": "Personal representative",
-            "pcl_pr_word": "Personal representative",
-            "pcl_attorney_for_who": "pcl_pr_1_name, Personal representative",
+            "pcl_pr_word_1": "Guardian",
+            "pcl_pr_word_2": "Guardians",
+            "pcl_pr_word": "Guardian",
+            "pcl_attorney_for_who": "pcl_pr_1_name, Guardian",
             "pcl_always": true,
             "pcl_sign_name": "pcl_pr_1_name",
             "pcl_order_name": "pcl_pr_1_name",
             "pcl_final_words": "Final order: 06-15-2024",
             "pcl_order_dates": "Final order: 06-15-2024",
+            "pcl_guardianship": true,
+            "pcl_minor": true,
+            "pcl_guardian_1": true,
+            "pcl_guardian_2": true,
+            "pcl_2f_minor": true,
+            "pcl_2f_date": "06-15-2024",
             "user_county": "Los Angeles County",
             "pcl_court_city_zip": "pcl_court_city 90210",
             "pcl_preliminary_no": true,
@@ -3676,6 +4298,8 @@
             "pcl_two_prs_no": true,
             "pcl_has_lawyer_no": true,
             "pcl_all_distributed_yes": true,
+            "pcl_role_guardian": true,
+            "pcl_receipts_sole": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -3686,12 +4310,15 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-19",
             "question-container-1",
             "question-container-2",
             "question-container-3",
             "question-container-4",
             "question-container-5",
             "question-container-18",
+            "question-container-20",
+            "question-container-21",
             "question-container-6",
             "question-container-7",
             "question-container-9",
@@ -3702,11 +4329,11 @@
             "question-container-16"
           ],
           "markers": true,
-          "logic": "11802:1a1xwyg"
+          "logic": "14314:1vytzkw"
         },
-        "bakedAt": "2026-12-10T23:49:47.289Z"
+        "bakedAt": "2026-12-22T07:39:58.316Z"
       }
     },
-    "bakedAt": "2026-12-10T23:49:47.289Z"
+    "bakedAt": "2026-12-22T07:39:58.318Z"
   }
 }

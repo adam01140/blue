@@ -191,7 +191,20 @@
         "text": "Read the form. Make sure every answer is true and complete."
       },
       {
-        "text": "Sign and date it. You are signing under penalty of perjury, a promise that it is true."
+        "text": "Sign and date it. You are signing under penalty of perjury, a promise that it is true.",
+        "if": {
+          "answer": {
+            "assets_debtor_kind": "Yes, a person (an individual)"
+          }
+        }
+      },
+      {
+        "text": "{{assets_signer_name}} signs and dates it for {{assets_debtor_name}}, under penalty of perjury, a promise that it is true.",
+        "if": {
+          "answer": {
+            "assets_debtor_kind": "No, a corporation, partnership or governmental agency"
+          }
+        }
       },
       {
         "text": "Keep the extra-space page (MC-025) right behind the form.",
@@ -208,22 +221,61 @@
         "text": "Mail or deliver it to the judgment creditor at the address on your judgment notice (SC-130 or SC-200)."
       },
       {
-        "text": "Send it within 30 days after the judgment notice was mailed or handed to you. If you appealed or asked to cancel and lost, send it within 30 days after you get that decision."
+        "text": "Send it within 30 days after the judgment notice was mailed or handed to you (Code of Civil Procedure section 116.830).",
+        "if": {
+          "answer": {
+            "assets_status": "It isn't paid in full, and no appeal or request to cancel it was filed"
+          }
+        }
+      },
+      {
+        "text": "You lost your appeal or your request to cancel the judgment. Send it within 30 days after the clerk mailed or handed you that decision (Code of Civil Procedure section 116.830(b)).",
+        "if": {
+          "answer": {
+            "assets_status": "An appeal or request to cancel it was filed and lost"
+          }
+        }
+      },
+      {
+        "text": "Bring this completed form to court on the date in your order (SC-134), and go. If you don't go, the judge may issue a warrant for your arrest.",
+        "if": {
+          "answer": {
+            "assets_status": "The court ordered the debtor to come to court and bring this form"
+          }
+        }
       },
       {
         "text": "Keep a copy. Want proof you sent it? Someone 18 or older who is not in the case can mail it and sign a Proof of Service by Mail (SC-112A)."
       },
       {
-        "text": "If you don't send it, the court can order you to come to court and answer questions. It can also order you to pay fees or penalties."
+        "text": "If you don't send it, the court can order you to come to court and answer questions. It can also order you to pay fees or penalties.",
+        "if": {
+          "answer": {
+            "assets_status": [
+              "It isn't paid in full, and no appeal or request to cancel it was filed",
+              "An appeal or request to cancel it was filed and lost"
+            ]
+          }
+        }
       },
       {
-        "text": "If you were ordered to come to a debtor's exam, bring this completed form and go to court on that date. If you don't go, the judge may issue a warrant for your arrest."
+        "text": "You offered a monthly payment in item 14. If the judgment creditor won't agree, you can ask the court to let you pay in installments. FormStar's \"Request to Make Payments (Small Claims)\" interview makes that request (form SC-220).",
+        "if": {
+          "answer": {
+            "assets_can_pay_monthly": "Yes"
+          }
+        }
       },
       {
         "text": "Sending this form does not stop collection. You still owe the money, plus interest on any unpaid amount."
       },
       {
-        "text": "If money is taken from your pay or bank account, some of it may be protected. You can file a claim of exemption to ask the court to protect it."
+        "text": "If money is taken from your pay or bank account, some of it may be protected. You can ask to keep it with a claim of exemption, made to the levying officer (usually the sheriff), not the court. FormStar's claim of exemption interviews make it.",
+        "if": {
+          "answer": {
+            "assets_debtor_kind": "Yes, a person (an individual)"
+          }
+        }
       }
     ]
   }

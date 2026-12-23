@@ -5,12 +5,265 @@
       "sectionName": "Your Case",
       "questions": [
         {
+          "questionId": 38,
+          "text": "What papers did you get about money being taken from your pay?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "An Application for Earnings Withholding Order for Taxes (form WG-020)",
+                "type": "checkbox",
+                "nodeId": "wg026_papers_application",
+                "textboxText": ""
+              },
+              {
+                "trigger": "A withholding order for taxes that a tax agency sent straight to my employer",
+                "type": "checkbox",
+                "nodeId": "wg026_papers_agency_order",
+                "textboxText": ""
+              },
+              {
+                "trigger": "An Earnings Withholding Order (form WG-002) from a sheriff or marshal, for a creditor's court judgment",
+                "type": "checkbox",
+                "nodeId": "wg026_papers_creditor",
+                "textboxText": ""
+              },
+              {
+                "trigger": "An Earnings Withholding Order for Support (form WG-004), for child or spousal support",
+                "type": "checkbox",
+                "nodeId": "wg026_papers_support",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "38",
+                "prevAnswer": "A withholding order for taxes that a tax agency sent straight to my employer",
+                "message": "This claim is only for a tax agency's request to the court to take your pay (an Application for Earnings Withholding Order for Taxes, form WG-020). When the agency sends its order straight to your employer, no court hearing is set. Instead, you ask the agency itself for a hearing to lower the amount taken. You can ask at any time, and the agency must decide within 15 days (Code of Civil Procedure section 706.075). Use the phone number or address on the order. Your court's self-help center can help."
+              },
+              {
+                "prevQuestion": "38",
+                "prevAnswer": "An Earnings Withholding Order (form WG-002) from a sheriff or marshal, for a creditor's court judgment",
+                "message": "This claim is only for a California tax agency's request to the court. When a sheriff or marshal (the levying officer) served your employer an Earnings Withholding Order for a creditor's court judgment, the claim of exemption is form WG-006. You give it to the levying officer, not the court (Code of Civil Procedure section 706.105). FormStar's \"Claim of Exemption (wage garnishment)\" fills it in for you."
+              },
+              {
+                "prevQuestion": "38",
+                "prevAnswer": "An Earnings Withholding Order for Support (form WG-004), for child or spousal support",
+                "message": "This claim can't be used for an order that collects child or spousal support. The law doesn't let you keep pay you need for support from an order that collects support (Code of Civil Procedure section 706.051(c)(3)). Half of your pay after the deductions the law requires is already protected (section 706.052). You can ask the family court that ordered the support to change it, or to divide your pay fairly among everyone you must support. FormStar's \"Request for Order: custody, visitation or support\" can start that request. Your court's family law facilitator or self-help center can help, for free."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Look at the title at the top of the first page. This claim answers a California tax agency's request to the court."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "An Application for Earnings Withholding Order for Taxes (form WG-020)",
+            "A withholding order for taxes that a tax agency sent straight to my employer",
+            "An Earnings Withholding Order (form WG-002) from a sheriff or marshal, for a creditor's court judgment",
+            "An Earnings Withholding Order for Support (form WG-004), for child or spousal support"
+          ],
+          "labels": [],
+          "nameId": "wg026_papers_kind",
+          "placeholder": ""
+        },
+        {
+          "questionId": 39,
+          "text": "Has the court hearing on the tax agency's application already happened?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "38",
+                "prevAnswer": "An Application for Earnings Withholding Order for Taxes (form WG-020)"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "No, not yet",
+                "type": "checkbox",
+                "nodeId": "wg026_hearing_not_yet",
+                "textboxText": ""
+              },
+              {
+                "trigger": "I don't have the date yet",
+                "type": "checkbox",
+                "nodeId": "wg026_hearing_no_date",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Yes, it already happened",
+                "type": "checkbox",
+                "nodeId": "wg026_hearing_passed",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "39",
+                "prevAnswer": "Yes, it already happened",
+                "message": "This claim is decided at the court hearing on the tax agency's application. That's where the judge decides how much of your pay you keep (Code of Civil Procedure section 706.076; form WG-020). If the hearing already happened, the judge has already decided how much is taken. To ask for less now, ask the tax agency for a hearing. You can ask at any time, and the agency must decide within 15 days (section 706.075). Your court's self-help center can help."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "The court clerk mails you a notice with the date, time and place of the hearing. You may not have it yet."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "No, not yet",
+            "I don't have the date yet",
+            "Yes, it already happened"
+          ],
+          "labels": [],
+          "nameId": "wg026_hearing_status",
+          "placeholder": ""
+        },
+        {
           "questionId": 1,
           "text": "Which court is the case in?",
           "type": "multipleTextboxes",
           "logic": {
-            "enabled": false,
-            "conditions": []
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "39",
+                "prevAnswer": "No, not yet"
+              },
+              {
+                "prevQuestion": "39",
+                "prevAnswer": "I don't have the date yet"
+              }
+            ]
           },
           "jump": {
             "enabled": false,
@@ -180,8 +433,17 @@
           "text": "What is the case number?",
           "type": "text",
           "logic": {
-            "enabled": false,
-            "conditions": []
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "39",
+                "prevAnswer": "No, not yet"
+              },
+              {
+                "prevQuestion": "39",
+                "prevAnswer": "I don't have the date yet"
+              }
+            ]
           },
           "jump": {
             "enabled": false,
@@ -1088,7 +1350,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "They go at the top of the form. The fax number is optional."
+            "text": "They go at the top of the form. Leave the phone number blank if you have no phone. The fax number is optional."
           },
           "infoBox": {
             "enabled": false,
@@ -1139,7 +1401,8 @@
               "label": "Phone number",
               "nodeId": "wg026_phone",
               "order": 1,
-              "prefill": ""
+              "prefill": "",
+              "required": "optional"
             },
             {
               "type": "phone",
@@ -4420,7 +4683,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 8,
-  "questionCounter": 38,
+  "questionCounter": 40,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Claim of Exemption and Financial Declaration (State Tax)",
@@ -5090,6 +5353,10 @@
       "question": {
         "maximum": {
           "values": {
+            "wg026_papers_kind": "An Application for Earnings Withholding Order for Taxes (form WG-020)",
+            "wg026_papers_kind_dropdown": "An Application for Earnings Withholding Order for Taxes (form WG-020)",
+            "wg026_hearing_status": "I don't have the date yet",
+            "wg026_hearing_status_dropdown": "I don't have the date yet",
             "wg026_court_address": "wg026_court_street Maria Elena Rodriguez-Vasquez 1847[end], wg026_court_city Mariax[end], 90210",
             "wg026_court_county_name": "wg026_court_county_name",
             "wg026_court_branch": "wg026_court_branch Maria Elena Rodriguez-Vasquez 1847[end]",
@@ -5398,6 +5665,8 @@
             "wg026_others_garnished_yes": true,
             "wg026_support_order_yes": true,
             "wg026_has_other_facts_yes": true,
+            "wg026_papers_application": true,
+            "wg026_hearing_no_date": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -5408,6 +5677,8 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-38",
+            "question-container-39",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -5445,10 +5716,14 @@
             "question-container-37"
           ],
           "markers": true,
-          "logic": "6494:7hh1p2"
+          "logic": "7425:1yo9347"
         },
         "minimum": {
           "values": {
+            "wg026_papers_kind": "An Application for Earnings Withholding Order for Taxes (form WG-020)",
+            "wg026_papers_kind_dropdown": "An Application for Earnings Withholding Order for Taxes (form WG-020)",
+            "wg026_hearing_status": "No, not yet",
+            "wg026_hearing_status_dropdown": "No, not yet",
             "wg026_court_address": "wg026_court_street, wg026_court_city, 90210",
             "wg026_court_county_name": "wg026_court_county_name",
             "wg026_court_branch": "wg026_court_branch",
@@ -5578,6 +5853,8 @@
             "wg026_others_garnished_no": true,
             "wg026_support_order_no": true,
             "wg026_has_other_facts_no": true,
+            "wg026_papers_application": true,
+            "wg026_hearing_not_yet": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -5588,6 +5865,8 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-38",
+            "question-container-39",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -5621,13 +5900,17 @@
             "question-container-36"
           ],
           "markers": true,
-          "logic": "6494:7hh1p2"
+          "logic": "7425:1yo9347"
         },
-        "bakedAt": "2026-12-11T04:13:01.857Z"
+        "bakedAt": "2026-12-16T07:13:44.328Z"
       },
       "section": {
         "maximum": {
           "values": {
+            "wg026_papers_kind": "An Application for Earnings Withholding Order for Taxes (form WG-020)",
+            "wg026_papers_kind_dropdown": "An Application for Earnings Withholding Order for Taxes (form WG-020)",
+            "wg026_hearing_status": "I don't have the date yet",
+            "wg026_hearing_status_dropdown": "I don't have the date yet",
             "wg026_court_address": "wg026_court_street Maria Elena Rodriguez-Vasquez 1847[end], wg026_court_city Mariax[end], 90210",
             "wg026_court_county_name": "wg026_court_county_name",
             "wg026_court_branch": "wg026_court_branch Maria Elena Rodriguez-Vasquez 1847[end]",
@@ -5936,6 +6219,8 @@
             "wg026_others_garnished_yes": true,
             "wg026_support_order_yes": true,
             "wg026_has_other_facts_yes": true,
+            "wg026_papers_application": true,
+            "wg026_hearing_no_date": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -5946,6 +6231,8 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-38",
+            "question-container-39",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -5983,10 +6270,14 @@
             "question-container-37"
           ],
           "markers": true,
-          "logic": "6490:12713be"
+          "logic": "7425:1yo9347"
         },
         "minimum": {
           "values": {
+            "wg026_papers_kind": "An Application for Earnings Withholding Order for Taxes (form WG-020)",
+            "wg026_papers_kind_dropdown": "An Application for Earnings Withholding Order for Taxes (form WG-020)",
+            "wg026_hearing_status": "No, not yet",
+            "wg026_hearing_status_dropdown": "No, not yet",
             "wg026_court_address": "wg026_court_street, wg026_court_city, 90210",
             "wg026_court_county_name": "wg026_court_county_name",
             "wg026_court_branch": "wg026_court_branch",
@@ -6116,6 +6407,8 @@
             "wg026_others_garnished_no": true,
             "wg026_support_order_no": true,
             "wg026_has_other_facts_no": true,
+            "wg026_papers_application": true,
+            "wg026_hearing_not_yet": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -6126,6 +6419,8 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-38",
+            "question-container-39",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -6159,11 +6454,11 @@
             "question-container-36"
           ],
           "markers": true,
-          "logic": "6490:12713be"
+          "logic": "7425:1yo9347"
         },
-        "bakedAt": "2026-12-11T04:13:16.195Z"
+        "bakedAt": "2026-12-16T07:13:44.328Z"
       }
     },
-    "bakedAt": "2026-12-11T04:13:16.195Z"
+    "bakedAt": "2026-12-16T07:13:44.330Z"
   }
 }

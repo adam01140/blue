@@ -1885,7 +1885,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "Where the court can send you papers. Some of the forms have a line for email."
+            "text": "Where the court can send you papers. Some of the forms have a line for email. Leave the phone number blank if you have no phone."
           },
           "infoBox": {
             "enabled": false,
@@ -1972,7 +1972,8 @@
               "label": "Phone",
               "nodeId": "gc310_pet1_phone",
               "order": 6,
-              "prefill": ""
+              "prefill": "",
+              "required": "optional"
             },
             {
               "type": "email",
@@ -3542,8 +3543,8 @@
             "text": ""
           },
           "subtitle": {
-            "enabled": false,
-            "text": ""
+            "enabled": true,
+            "text": "Optional. Leave it blank if they have no phone."
           },
           "infoBox": {
             "enabled": false,
@@ -3589,7 +3590,8 @@
             "height": 0
           },
           "nameId": "gc310_pet2_phone",
-          "placeholder": ""
+          "placeholder": "",
+          "required": false
         },
         {
           "questionId": 31,
@@ -3599,8 +3601,48 @@
             "enabled": true,
             "conditions": [
               {
-                "prevQuestion": "30",
+                "prevQuestion": "28",
+                "prevAnswer": "Spouse"
+              },
+              {
+                "prevQuestion": "28",
+                "prevAnswer": "Registered domestic partner, or former domestic partner"
+              },
+              {
+                "prevQuestion": "28",
+                "prevAnswer": "Child"
+              },
+              {
+                "prevQuestion": "28",
+                "prevAnswer": "Parent"
+              },
+              {
+                "prevQuestion": "28",
+                "prevAnswer": "Brother or sister"
+              },
+              {
+                "prevQuestion": "28",
+                "prevAnswer": "Grandchild"
+              },
+              {
+                "prevQuestion": "28",
+                "prevAnswer": "Grandparent"
+              },
+              {
+                "prevQuestion": "29",
                 "prevAnswer": "Any Text"
+              },
+              {
+                "prevQuestion": "28",
+                "prevAnswer": "Friend"
+              },
+              {
+                "prevQuestion": "28",
+                "prevAnswer": "Someone else who cares about them (for example, a neighbor or caregiver)"
+              },
+              {
+                "prevQuestion": "28",
+                "prevAnswer": "Their guardian (appointed by a court when they were a minor)"
               }
             ]
           },
@@ -19122,6 +19164,9 @@
           "_why": "flowchart-edits/add-form.js --upload: the document the filer said they will attach goes into the packet",
           "uploadTitle": "Add a copy of the paper that nominated you.",
           "fileTitle": "Nomination of conservator (GC-310 Attachment 3c(1), GC-314 Attachment 3)",
+          "attachedTo": [
+            "GC-310"
+          ],
           "required": false
         },
         {
@@ -21986,6 +22031,12 @@
                 "type": "checkbox",
                 "nodeId": "gc314_c1_licensed_no",
                 "textboxText": ""
+              },
+              {
+                "trigger": "No, and I am not a lawyer, CPA or enrolled agent",
+                "type": "checkbox",
+                "nodeId": "gc314_c1_licensed_none",
+                "textboxText": ""
               }
             ]
           },
@@ -21995,9 +22046,15 @@
             "pdfs": []
           },
           "alertLogic": {
-            "enabled": false,
+            "enabled": true,
             "message": "",
-            "conditions": []
+            "conditions": [
+              {
+                "prevQuestion": "209",
+                "prevAnswer": "No, and I am not a lawyer, CPA or enrolled agent",
+                "message": "A court can appoint a professional fiduciary (someone paid to manage the care or money of people who aren't their family) only if they hold a license from the Professional Fiduciaries Bureau (Probate Code section 2340; Business and Professions Code section 6530). Lawyers don't need the license, and neither do CPAs or enrolled agents working within their own license. Without it, the court can't appoint you. Go back and propose someone who can serve, such as a family member or a licensed professional fiduciary. Your court's self-help center can help."
+              }
+            ]
           },
           "checklistLogic": {
             "enabled": false,
@@ -22011,7 +22068,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "A license from the Professional Fiduciaries Bureau of the Department of Consumer Affairs. The license information goes in the Professional Fiduciary Attachment the fiduciary signs."
+            "text": "A license from the Professional Fiduciaries Bureau of the Department of Consumer Affairs. The packet makes the Professional Fiduciary Attachment (form GC-310(A-PF)) that the professional fiduciary signs, with the license or the reason none is needed. Lawyers don't need this license, and neither do CPAs or enrolled agents working within their own license (Business and Professions Code section 6530)."
           },
           "infoBox": {
             "enabled": false,
@@ -22047,7 +22104,8 @@
           },
           "options": [
             "Yes",
-            "No"
+            "No",
+            "No, and I am not a lawyer, CPA or enrolled agent"
           ],
           "labels": [],
           "nameId": "gc314_c1_licensed",
@@ -23345,6 +23403,9 @@
           "_why": "flowchart-edits/add-form.js --upload: the document the filer said they will attach goes into the packet",
           "uploadTitle": "Add a copy of the paper that nominated you.",
           "fileTitle": "Nomination of second conservator (GC-310 Attachment 3c(1), GC-314 Attachment 3)",
+          "attachedTo": [
+            "GC-310"
+          ],
           "required": false
         },
         {
@@ -26209,6 +26270,12 @@
                 "type": "checkbox",
                 "nodeId": "gc314_c2_licensed_no",
                 "textboxText": ""
+              },
+              {
+                "trigger": "No, and I am not a lawyer, CPA or enrolled agent",
+                "type": "checkbox",
+                "nodeId": "gc314_c2_licensed_none",
+                "textboxText": ""
               }
             ]
           },
@@ -26218,9 +26285,15 @@
             "pdfs": []
           },
           "alertLogic": {
-            "enabled": false,
+            "enabled": true,
             "message": "",
-            "conditions": []
+            "conditions": [
+              {
+                "prevQuestion": "255",
+                "prevAnswer": "No, and I am not a lawyer, CPA or enrolled agent",
+                "message": "A court can appoint a professional fiduciary (someone paid to manage the care or money of people who aren't their family) only if they hold a license from the Professional Fiduciaries Bureau (Probate Code section 2340; Business and Professions Code section 6530). Lawyers don't need the license, and neither do CPAs or enrolled agents working within their own license. Without it, the court can't appoint the other person filing with you. Go back and propose someone who can serve, such as a family member or a licensed professional fiduciary. Your court's self-help center can help."
+              }
+            ]
           },
           "checklistLogic": {
             "enabled": false,
@@ -26234,7 +26307,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "A license from the Professional Fiduciaries Bureau of the Department of Consumer Affairs. The license information goes in the Professional Fiduciary Attachment the fiduciary signs."
+            "text": "A license from the Professional Fiduciaries Bureau of the Department of Consumer Affairs. The packet makes the Professional Fiduciary Attachment (form GC-310(A-PF)) that the professional fiduciary signs, with the license or the reason none is needed. Lawyers don't need this license, and neither do CPAs or enrolled agents working within their own license (Business and Professions Code section 6530)."
           },
           "infoBox": {
             "enabled": false,
@@ -26270,7 +26343,8 @@
           },
           "options": [
             "Yes",
-            "No"
+            "No",
+            "No, and I am not a lawyer, CPA or enrolled agent"
           ],
           "labels": [],
           "nameId": "gc314_c2_licensed",
@@ -27568,6 +27642,9 @@
           "_why": "flowchart-edits/add-form.js --upload: the document the filer said they will attach goes into the packet",
           "uploadTitle": "Add a copy of the paper that nominated you.",
           "fileTitle": "Nomination of third conservator (GC-310 Attachment 3c(1), GC-314 Attachment 3)",
+          "attachedTo": [
+            "GC-310"
+          ],
           "required": false
         },
         {
@@ -30432,6 +30509,12 @@
                 "type": "checkbox",
                 "nodeId": "gc314_c3_licensed_no",
                 "textboxText": ""
+              },
+              {
+                "trigger": "No, and I am not a lawyer, CPA or enrolled agent",
+                "type": "checkbox",
+                "nodeId": "gc314_c3_licensed_none",
+                "textboxText": ""
               }
             ]
           },
@@ -30441,9 +30524,15 @@
             "pdfs": []
           },
           "alertLogic": {
-            "enabled": false,
+            "enabled": true,
             "message": "",
-            "conditions": []
+            "conditions": [
+              {
+                "prevQuestion": "301",
+                "prevAnswer": "No, and I am not a lawyer, CPA or enrolled agent",
+                "message": "A court can appoint a professional fiduciary (someone paid to manage the care or money of people who aren't their family) only if they hold a license from the Professional Fiduciaries Bureau (Probate Code section 2340; Business and Professions Code section 6530). Lawyers don't need the license, and neither do CPAs or enrolled agents working within their own license. Without it, the court can't appoint the person you proposed. Go back and propose someone who can serve, such as a family member or a licensed professional fiduciary. Your court's self-help center can help."
+              }
+            ]
           },
           "checklistLogic": {
             "enabled": false,
@@ -30457,7 +30546,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "A license from the Professional Fiduciaries Bureau of the Department of Consumer Affairs. The license information goes in the Professional Fiduciary Attachment the fiduciary signs."
+            "text": "A license from the Professional Fiduciaries Bureau of the Department of Consumer Affairs. The packet makes the Professional Fiduciary Attachment (form GC-310(A-PF)) that the professional fiduciary signs, with the license or the reason none is needed. Lawyers don't need this license, and neither do CPAs or enrolled agents working within their own license (Business and Professions Code section 6530)."
           },
           "infoBox": {
             "enabled": false,
@@ -30493,7 +30582,8 @@
           },
           "options": [
             "Yes",
-            "No"
+            "No",
+            "No, and I am not a lawyer, CPA or enrolled agent"
           ],
           "labels": [],
           "nameId": "gc314_c3_licensed",
@@ -50040,6 +50130,4007 @@
           "placeholder": ""
         }
       ]
+    },
+    {
+      "sectionId": 35,
+      "sectionName": "Your fiduciary attachment",
+      "questions": [
+        {
+          "questionId": 610,
+          "text": "What is your license number from the Professional Fiduciaries Bureau?",
+          "type": "text",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "209",
+                "prevAnswer": "Yes"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "It is on your license from the Bureau, part of the Department of Consumer Affairs."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "gc310apf_license_no",
+          "placeholder": ""
+        },
+        {
+          "questionId": 611,
+          "text": "Why don't you need a license from the Professional Fiduciaries Bureau?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "209",
+                "prevAnswer": "No"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "I am a lawyer licensed by the State Bar of California",
+                "type": "checkbox",
+                "nodeId": "gc310apf_1b",
+                "textboxText": ""
+              },
+              {
+                "trigger": "I am a CPA licensed by the California State Board of Accountancy",
+                "type": "checkbox",
+                "nodeId": "gc310apf_1c1",
+                "textboxText": ""
+              },
+              {
+                "trigger": "I am an enrolled agent who may practice before the IRS",
+                "type": "checkbox",
+                "nodeId": "gc310apf_1c2",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "A lawyer needs no fiduciary license. A CPA or an enrolled agent needs none only while the work is within their own profession (Business and Professions Code section 6530)."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "I am a lawyer licensed by the State Bar of California",
+            "I am a CPA licensed by the California State Board of Accountancy",
+            "I am an enrolled agent who may practice before the IRS"
+          ],
+          "labels": [],
+          "nameId": "gc310apf_exempt",
+          "placeholder": ""
+        },
+        {
+          "questionId": 612,
+          "text": "On what date was your license issued, or last renewed?",
+          "type": "date",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "610",
+                "prevAnswer": "Any Text"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "If it has been renewed, the date of the last renewal."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "gc310apf_license_date",
+          "placeholder": ""
+        },
+        {
+          "questionId": 613,
+          "text": "What is your State Bar number?",
+          "type": "text",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "611",
+                "prevAnswer": "I am a lawyer licensed by the State Bar of California"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": true,
+            "conditions": [
+              {
+                "option": "Any Text",
+                "to": "end"
+              }
+            ]
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Any Text"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": false,
+            "text": ""
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "gc310apf_bar_no",
+          "placeholder": ""
+        },
+        {
+          "questionId": 614,
+          "text": "What is your CPA license number?",
+          "type": "text",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "611",
+                "prevAnswer": "I am a CPA licensed by the California State Board of Accountancy"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "From the California State Board of Accountancy."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "gc310apf_cpa_no",
+          "placeholder": ""
+        },
+        {
+          "questionId": 615,
+          "text": "When does your current enrollment period as an enrolled agent end?",
+          "type": "date",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "611",
+                "prevAnswer": "I am an enrolled agent who may practice before the IRS"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": false,
+            "text": ""
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "gc310apf_ea_expires",
+          "placeholder": ""
+        },
+        {
+          "questionId": 616,
+          "text": "When does your license expire?",
+          "type": "date",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "612",
+                "prevAnswer": "Any Text"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "The court's order appointing the conservator (form GC-340, item 15) lists it."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "gc310apf_license_expires",
+          "placeholder": ""
+        },
+        {
+          "questionId": 617,
+          "text": "When does your CPA license expire?",
+          "type": "date",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "614",
+                "prevAnswer": "Any Text"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": false,
+            "text": ""
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "gc310apf_cpa_expires",
+          "placeholder": ""
+        },
+        {
+          "questionId": 618,
+          "text": "What fees do you propose to charge the conservatee's estate?",
+          "type": "bigParagraph",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "616",
+                "prevAnswer": "Any Text"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Your hourly rates, or another statement of what you would be paid from the estate. For example: \"$120 an hour for my own work, $60 an hour for my staff, and costs at what they cost me.\" The court can still lower fees later (Probate Code section 1821(c)(1))."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "gc310apf_fees",
+          "placeholder": ""
+        },
+        {
+          "questionId": 619,
+          "text": "Did someone ask you to file this petition?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "618",
+                "prevAnswer": "Any Text"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "Yes",
+                "type": "checkbox",
+                "nodeId": "gc310apf_2a",
+                "textboxText": ""
+              },
+              {
+                "trigger": "No",
+                "type": "checkbox",
+                "nodeId": "gc310apf_2b",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "A licensed professional fiduciary who files the petition says who engaged them, or how they came to file it (Probate Code section 1821(c))."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "labels": [],
+          "nameId": "gc310apf_engaged",
+          "placeholder": ""
+        },
+        {
+          "questionId": 620,
+          "text": "Who asked you to file this petition?",
+          "type": "text",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "619",
+                "prevAnswer": "Yes"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Their name, for example the conservatee's niece, or a hospital social worker."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "gc310apf_engaged_by",
+          "placeholder": ""
+        },
+        {
+          "questionId": 621,
+          "text": "Before you were asked to file, did you have any relationship with the conservatee, their family or their friends?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "620",
+                "prevAnswer": "Any Text"
+              },
+              {
+                "prevQuestion": "619",
+                "prevAnswer": "No"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "Yes",
+                "type": "checkbox",
+                "nodeId": "gc310apf_2c_prior",
+                "textboxText": ""
+              },
+              {
+                "trigger": "No",
+                "type": "checkbox",
+                "nodeId": "gc310apf_2c_none",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "For example, you managed their trust, or you are a friend of the family."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "labels": [],
+          "nameId": "gc310apf_prior",
+          "placeholder": ""
+        },
+        {
+          "questionId": 622,
+          "text": "What was that relationship?",
+          "type": "bigParagraph",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "621",
+                "prevAnswer": "Yes"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "With the conservatee, their family or their friends, before you were asked to file. Write as much as you need."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "gc310apf_prior_text",
+          "placeholder": ""
+        },
+        {
+          "questionId": 623,
+          "text": "How did you come to file this petition?",
+          "type": "bigParagraph",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "622",
+                "prevAnswer": "Any Text"
+              },
+              {
+                "prevQuestion": "621",
+                "prevAnswer": "No"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": true,
+            "conditions": [
+              {
+                "option": "Any Text",
+                "to": "end"
+              }
+            ]
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Any Text"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Who contacted you, when, and what they asked you to do. For example: \"The conservatee's niece called me on November 3, after her uncle's conservator died, and asked me to take over his estate.\" Write as much as you need."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "gc310apf_engaged_how",
+          "placeholder": ""
+        },
+        {
+          "questionId": 624,
+          "text": "Why would serving as conservator be part of your work as a CPA or enrolled agent?",
+          "type": "bigParagraph",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "617",
+                "prevAnswer": "Any Text"
+              },
+              {
+                "prevQuestion": "615",
+                "prevAnswer": "Any Text"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": true,
+            "conditions": [
+              {
+                "option": "Any Text",
+                "to": "end"
+              }
+            ]
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Any Text"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "The facts that show it is within the practice of your profession. For example, the estate is mostly tax matters and investment accounts you already keep for the family. The exemption covers you only within your profession (Business and Professions Code section 6530)."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "gc310apf_scope",
+          "placeholder": ""
+        }
+      ]
+    },
+    {
+      "sectionId": 36,
+      "sectionName": "Co-filer's fiduciary attachment",
+      "questions": [
+        {
+          "questionId": 626,
+          "text": "What is your license number from the Professional Fiduciaries Bureau?",
+          "type": "text",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "255",
+                "prevAnswer": "Yes"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "These questions go on the Professional Fiduciary Attachment (form GC-310(A-PF)) for the other person filing with you. They are asked as \"you\": answer them as that person would. It is on your license from the Bureau, part of the Department of Consumer Affairs."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "gc310apfc2_license_no",
+          "placeholder": ""
+        },
+        {
+          "questionId": 627,
+          "text": "Why don't you need a license from the Professional Fiduciaries Bureau?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "255",
+                "prevAnswer": "No"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "I am a lawyer licensed by the State Bar of California",
+                "type": "checkbox",
+                "nodeId": "gc310apfc2_1b",
+                "textboxText": ""
+              },
+              {
+                "trigger": "I am a CPA licensed by the California State Board of Accountancy",
+                "type": "checkbox",
+                "nodeId": "gc310apfc2_1c1",
+                "textboxText": ""
+              },
+              {
+                "trigger": "I am an enrolled agent who may practice before the IRS",
+                "type": "checkbox",
+                "nodeId": "gc310apfc2_1c2",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "These questions go on the Professional Fiduciary Attachment (form GC-310(A-PF)) for the other person filing with you. They are asked as \"you\": answer them as that person would. A lawyer needs no fiduciary license. A CPA or an enrolled agent needs none only while the work is within their own profession (Business and Professions Code section 6530)."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "I am a lawyer licensed by the State Bar of California",
+            "I am a CPA licensed by the California State Board of Accountancy",
+            "I am an enrolled agent who may practice before the IRS"
+          ],
+          "labels": [],
+          "nameId": "gc310apfc2_exempt",
+          "placeholder": ""
+        },
+        {
+          "questionId": 628,
+          "text": "On what date was your license issued, or last renewed?",
+          "type": "date",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "626",
+                "prevAnswer": "Any Text"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "If it has been renewed, the date of the last renewal."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "gc310apfc2_license_date",
+          "placeholder": ""
+        },
+        {
+          "questionId": 629,
+          "text": "What is your State Bar number?",
+          "type": "text",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "627",
+                "prevAnswer": "I am a lawyer licensed by the State Bar of California"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": true,
+            "conditions": [
+              {
+                "option": "Any Text",
+                "to": "end"
+              }
+            ]
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Any Text"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": false,
+            "text": ""
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "gc310apfc2_bar_no",
+          "placeholder": ""
+        },
+        {
+          "questionId": 630,
+          "text": "What is your CPA license number?",
+          "type": "text",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "627",
+                "prevAnswer": "I am a CPA licensed by the California State Board of Accountancy"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "From the California State Board of Accountancy."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "gc310apfc2_cpa_no",
+          "placeholder": ""
+        },
+        {
+          "questionId": 631,
+          "text": "When does your current enrollment period as an enrolled agent end?",
+          "type": "date",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "627",
+                "prevAnswer": "I am an enrolled agent who may practice before the IRS"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": false,
+            "text": ""
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "gc310apfc2_ea_expires",
+          "placeholder": ""
+        },
+        {
+          "questionId": 632,
+          "text": "When does your license expire?",
+          "type": "date",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "628",
+                "prevAnswer": "Any Text"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "The court's order appointing the conservator (form GC-340, item 15) lists it."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "gc310apfc2_license_expires",
+          "placeholder": ""
+        },
+        {
+          "questionId": 633,
+          "text": "When does your CPA license expire?",
+          "type": "date",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "630",
+                "prevAnswer": "Any Text"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": false,
+            "text": ""
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "gc310apfc2_cpa_expires",
+          "placeholder": ""
+        },
+        {
+          "questionId": 634,
+          "text": "What fees do you propose to charge the conservatee's estate?",
+          "type": "bigParagraph",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "632",
+                "prevAnswer": "Any Text"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Your hourly rates, or another statement of what you would be paid from the estate. For example: \"$120 an hour for my own work, $60 an hour for my staff, and costs at what they cost me.\" The court can still lower fees later (Probate Code section 1821(c)(1))."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "gc310apfc2_fees",
+          "placeholder": ""
+        },
+        {
+          "questionId": 635,
+          "text": "Did someone ask you to file this petition?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "634",
+                "prevAnswer": "Any Text"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "Yes",
+                "type": "checkbox",
+                "nodeId": "gc310apfc2_2a",
+                "textboxText": ""
+              },
+              {
+                "trigger": "No",
+                "type": "checkbox",
+                "nodeId": "gc310apfc2_2b",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "A licensed professional fiduciary who files the petition says who engaged them, or how they came to file it (Probate Code section 1821(c))."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "labels": [],
+          "nameId": "gc310apfc2_engaged",
+          "placeholder": ""
+        },
+        {
+          "questionId": 636,
+          "text": "Who asked you to file this petition?",
+          "type": "text",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "635",
+                "prevAnswer": "Yes"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Their name, for example the conservatee's niece, or a hospital social worker."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "gc310apfc2_engaged_by",
+          "placeholder": ""
+        },
+        {
+          "questionId": 637,
+          "text": "Before you were asked to file, did you have any relationship with the conservatee, their family or their friends?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "636",
+                "prevAnswer": "Any Text"
+              },
+              {
+                "prevQuestion": "635",
+                "prevAnswer": "No"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "Yes",
+                "type": "checkbox",
+                "nodeId": "gc310apfc2_2c_prior",
+                "textboxText": ""
+              },
+              {
+                "trigger": "No",
+                "type": "checkbox",
+                "nodeId": "gc310apfc2_2c_none",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "For example, you managed their trust, or you are a friend of the family."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "labels": [],
+          "nameId": "gc310apfc2_prior",
+          "placeholder": ""
+        },
+        {
+          "questionId": 638,
+          "text": "What was that relationship?",
+          "type": "bigParagraph",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "637",
+                "prevAnswer": "Yes"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "With the conservatee, their family or their friends, before you were asked to file. Write as much as you need."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "gc310apfc2_prior_text",
+          "placeholder": ""
+        },
+        {
+          "questionId": 639,
+          "text": "How did you come to file this petition?",
+          "type": "bigParagraph",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "638",
+                "prevAnswer": "Any Text"
+              },
+              {
+                "prevQuestion": "637",
+                "prevAnswer": "No"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": true,
+            "conditions": [
+              {
+                "option": "Any Text",
+                "to": "end"
+              }
+            ]
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Any Text"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Who contacted you, when, and what they asked you to do. For example: \"The conservatee's niece called me on November 3, after her uncle's conservator died, and asked me to take over his estate.\" Write as much as you need."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "gc310apfc2_engaged_how",
+          "placeholder": ""
+        },
+        {
+          "questionId": 640,
+          "text": "Why would serving as conservator be part of your work as a CPA or enrolled agent?",
+          "type": "bigParagraph",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "633",
+                "prevAnswer": "Any Text"
+              },
+              {
+                "prevQuestion": "631",
+                "prevAnswer": "Any Text"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": true,
+            "conditions": [
+              {
+                "option": "Any Text",
+                "to": "end"
+              }
+            ]
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Any Text"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "The facts that show it is within the practice of your profession. For example, the estate is mostly tax matters and investment accounts you already keep for the family. The exemption covers you only within your profession (Business and Professions Code section 6530)."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "gc310apfc2_scope",
+          "placeholder": ""
+        }
+      ]
+    },
+    {
+      "sectionId": 37,
+      "sectionName": "Proposed fiduciary attachment",
+      "questions": [
+        {
+          "questionId": 642,
+          "text": "What is your license number from the Professional Fiduciaries Bureau?",
+          "type": "text",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "301",
+                "prevAnswer": "Yes"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "These questions go on the Professional Fiduciary Attachment (form GC-310(A-PF)) for the person you propose who is not filing. They are asked as \"you\": answer them as that person would. It is on your license from the Bureau, part of the Department of Consumer Affairs."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "gc310apfc3_license_no",
+          "placeholder": ""
+        },
+        {
+          "questionId": 643,
+          "text": "Why don't you need a license from the Professional Fiduciaries Bureau?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "301",
+                "prevAnswer": "No"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "I am a lawyer licensed by the State Bar of California",
+                "type": "checkbox",
+                "nodeId": "gc310apfc3_1b",
+                "textboxText": ""
+              },
+              {
+                "trigger": "I am a CPA licensed by the California State Board of Accountancy",
+                "type": "checkbox",
+                "nodeId": "gc310apfc3_1c1",
+                "textboxText": ""
+              },
+              {
+                "trigger": "I am an enrolled agent who may practice before the IRS",
+                "type": "checkbox",
+                "nodeId": "gc310apfc3_1c2",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "These questions go on the Professional Fiduciary Attachment (form GC-310(A-PF)) for the person you propose who is not filing. They are asked as \"you\": answer them as that person would. A lawyer needs no fiduciary license. A CPA or an enrolled agent needs none only while the work is within their own profession (Business and Professions Code section 6530)."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "I am a lawyer licensed by the State Bar of California",
+            "I am a CPA licensed by the California State Board of Accountancy",
+            "I am an enrolled agent who may practice before the IRS"
+          ],
+          "labels": [],
+          "nameId": "gc310apfc3_exempt",
+          "placeholder": ""
+        },
+        {
+          "questionId": 644,
+          "text": "On what date was your license issued, or last renewed?",
+          "type": "date",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "642",
+                "prevAnswer": "Any Text"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "If it has been renewed, the date of the last renewal."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "gc310apfc3_license_date",
+          "placeholder": ""
+        },
+        {
+          "questionId": 645,
+          "text": "What is your State Bar number?",
+          "type": "text",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "643",
+                "prevAnswer": "I am a lawyer licensed by the State Bar of California"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": true,
+            "conditions": [
+              {
+                "option": "Any Text",
+                "to": "end"
+              }
+            ]
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Any Text"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": false,
+            "text": ""
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "gc310apfc3_bar_no",
+          "placeholder": ""
+        },
+        {
+          "questionId": 646,
+          "text": "What is your CPA license number?",
+          "type": "text",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "643",
+                "prevAnswer": "I am a CPA licensed by the California State Board of Accountancy"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "From the California State Board of Accountancy."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "gc310apfc3_cpa_no",
+          "placeholder": ""
+        },
+        {
+          "questionId": 647,
+          "text": "When does your current enrollment period as an enrolled agent end?",
+          "type": "date",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "643",
+                "prevAnswer": "I am an enrolled agent who may practice before the IRS"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": false,
+            "text": ""
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "gc310apfc3_ea_expires",
+          "placeholder": ""
+        },
+        {
+          "questionId": 648,
+          "text": "When does your license expire?",
+          "type": "date",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "644",
+                "prevAnswer": "Any Text"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "The court's order appointing the conservator (form GC-340, item 15) lists it."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "gc310apfc3_license_expires",
+          "placeholder": ""
+        },
+        {
+          "questionId": 649,
+          "text": "When does your CPA license expire?",
+          "type": "date",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "646",
+                "prevAnswer": "Any Text"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": false,
+            "text": ""
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "gc310apfc3_cpa_expires",
+          "placeholder": ""
+        },
+        {
+          "questionId": 650,
+          "text": "What fees do you propose to charge the conservatee's estate?",
+          "type": "bigParagraph",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "648",
+                "prevAnswer": "Any Text"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": true,
+            "conditions": [
+              {
+                "option": "Any Text",
+                "to": "end"
+              }
+            ]
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Any Text"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Your hourly rates, or another statement of what you would be paid from the estate. For example: \"$120 an hour for my own work, $60 an hour for my staff, and costs at what they cost me.\" The court can still lower fees later (Probate Code section 1821(c)(1))."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "gc310apfc3_fees",
+          "placeholder": ""
+        },
+        {
+          "questionId": 651,
+          "text": "Why would serving as conservator be part of your work as a CPA or enrolled agent?",
+          "type": "bigParagraph",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "649",
+                "prevAnswer": "Any Text"
+              },
+              {
+                "prevQuestion": "647",
+                "prevAnswer": "Any Text"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": true,
+            "conditions": [
+              {
+                "option": "Any Text",
+                "to": "end"
+              }
+            ]
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Any Text"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "The facts that show it is within the practice of your profession. For example, the estate is mostly tax matters and investment accounts you already keep for the family. The exemption covers you only within your profession (Business and Professions Code section 6530)."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "gc310apfc3_scope",
+          "placeholder": ""
+        }
+      ]
     }
   ],
   "groups": [
@@ -50234,11 +54325,32 @@
       "groupId": 28,
       "name": "GC-341",
       "sections": []
+    },
+    {
+      "groupId": 29,
+      "name": "GC-310(A-PF)",
+      "sections": [
+        "Your fiduciary attachment"
+      ]
+    },
+    {
+      "groupId": 30,
+      "name": "GC-310(A-PF) (2)",
+      "sections": [
+        "Co-filer's fiduciary attachment"
+      ]
+    },
+    {
+      "groupId": 31,
+      "name": "GC-310(A-PF) (3)",
+      "sections": [
+        "Proposed fiduciary attachment"
+      ]
     }
   ],
   "hiddenFields": [],
-  "sectionCounter": 35,
-  "questionCounter": 609,
+  "sectionCounter": 38,
+  "questionCounter": 652,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Conservatorship of an Adult",
@@ -50319,6 +54431,30 @@
       "linkedFieldId": "gc310fw_signature_printed_name",
       "fields": [
         "gc310_pet1_name"
+      ],
+      "join": " "
+    },
+    {
+      "id": "linkedField0",
+      "linkedFieldId": "gc310apf_sign_date",
+      "fields": [
+        "current_date"
+      ],
+      "join": " "
+    },
+    {
+      "id": "linkedField0",
+      "linkedFieldId": "gc310apfc2_sign_date",
+      "fields": [
+        "current_date"
+      ],
+      "join": " "
+    },
+    {
+      "id": "linkedField0",
+      "linkedFieldId": "gc310apfc3_sign_date",
+      "fields": [
+        "current_date"
       ],
       "join": " "
     }
@@ -51146,7 +55282,16 @@
       "gc310gc325_kept_29": 3,
       "gc310_ce_current_addr": 2,
       "gc310gc341_kept_7": 2,
-      "gc310gc341_kept_9": 2
+      "gc310gc341_kept_9": 2,
+      "gc310apf_scope": 16,
+      "gc310apf_2b_text": 12,
+      "gc310apf_prior_text": 16,
+      "gc310apfc2_scope": 16,
+      "gc310apfc2_2b_text": 12,
+      "gc310apfc2_prior_text": 16,
+      "gc310apfc3_scope": 16,
+      "gc310apfc3_2b_text": 12,
+      "gc310apfc3_prior_text": 16
     },
     "gc310fw003gc_page1_t29": 19,
     "gc310fw003gc_page1_filltext17": 22,
@@ -51208,7 +55353,51 @@
     "gc310gc341_kept_10": 31,
     "gc310gc341_kept_11": 31,
     "gc310gc341_kept_12": 31,
-    "gc310gc341_kept_13": 31
+    "gc310gc341_kept_13": 31,
+    "gc310apf_form": 6,
+    "gc310apf_unlabeled_38": 46,
+    "gc310apf_license_no": 16,
+    "gc310apf_license_date": 47,
+    "gc310apf_bar_no": 62,
+    "gc310apf_cpa_no": 15,
+    "gc310apf_cpa_expires": 20,
+    "gc310apf_ea_expires": 25,
+    "gc310apf_scope": 1287,
+    "gc310apf_scope_pages": 2,
+    "gc310apf_engaged_by": 44,
+    "gc310apf_2b_text": 986,
+    "gc310apf_prior_text": 1417,
+    "gc310apf_sign_date": 20,
+    "gc310apfc2_name": 39,
+    "gc310apfc2_form": 6,
+    "gc310apfc2_unlabeled_38": 46,
+    "gc310apfc2_license_no": 16,
+    "gc310apfc2_license_date": 47,
+    "gc310apfc2_bar_no": 62,
+    "gc310apfc2_cpa_no": 15,
+    "gc310apfc2_cpa_expires": 20,
+    "gc310apfc2_ea_expires": 25,
+    "gc310apfc2_scope": 1287,
+    "gc310apfc2_scope_pages": 2,
+    "gc310apfc2_engaged_by": 44,
+    "gc310apfc2_2b_text": 986,
+    "gc310apfc2_prior_text": 1417,
+    "gc310apfc2_sign_date": 20,
+    "gc310apfc3_name": 39,
+    "gc310apfc3_form": 6,
+    "gc310apfc3_unlabeled_38": 46,
+    "gc310apfc3_license_no": 16,
+    "gc310apfc3_license_date": 47,
+    "gc310apfc3_bar_no": 62,
+    "gc310apfc3_cpa_no": 15,
+    "gc310apfc3_cpa_expires": 20,
+    "gc310apfc3_ea_expires": 25,
+    "gc310apfc3_scope": 1287,
+    "gc310apfc3_scope_pages": 2,
+    "gc310apfc3_engaged_by": 44,
+    "gc310apfc3_2b_text": 986,
+    "gc310apfc3_prior_text": 1417,
+    "gc310apfc3_sign_date": 20
   },
   "projectId": "p_gc310_conservatorship",
   "projectForms": [
@@ -51547,6 +55736,42 @@
       "pdfPages": 4,
       "attachedTo": "",
       "asksNothing": true
+    },
+    {
+      "name": "GC-310(A-PF)",
+      "index": 28,
+      "firstSection": 35,
+      "lastSection": 35,
+      "alwaysIncluded": false,
+      "pdfFile": "gc310apf.pdf",
+      "pdfName": "GC-310(A-PF) Professional Fiduciary Attachment (the professional fiduciary signs it)",
+      "pdfPages": 2,
+      "attachedTo": "GC-310",
+      "asksNothing": false
+    },
+    {
+      "name": "GC-310(A-PF) (2)",
+      "index": 29,
+      "firstSection": 36,
+      "lastSection": 36,
+      "alwaysIncluded": false,
+      "pdfFile": "gc310apfc2.pdf",
+      "pdfName": "GC-310(A-PF) (2) Professional Fiduciary Attachment (the professional fiduciary signs it)",
+      "pdfPages": 2,
+      "attachedTo": "GC-310",
+      "asksNothing": false
+    },
+    {
+      "name": "GC-310(A-PF) (3)",
+      "index": 30,
+      "firstSection": 37,
+      "lastSection": 37,
+      "alwaysIncluded": false,
+      "pdfFile": "gc310apfc3.pdf",
+      "pdfName": "GC-310(A-PF) (3) Professional Fiduciary Attachment (the professional fiduciary signs it)",
+      "pdfPages": 2,
+      "attachedTo": "GC-310",
+      "asksNothing": false
     }
   ],
   "overflowLinks": [
@@ -53008,6 +57233,58 @@
         "attachmentNumber": "Attachment to GC-341"
       },
       "_why": "GC-341 page 3: \"Continued on an attachment.\" Page 4 item 4: \"the names and addresses not shown on the Proof of Delivery by Mail must be shown on one or more additional pages attached to this form.\""
+    },
+    {
+      "nameId": "gc310apf_fees",
+      "noBox": true,
+      "page": {
+        "name": "GC310_Attachment_3c7_fees",
+        "heading": "GC-310, Attachment 3c(7)",
+        "item": "3c(7)",
+        "itemTitle": "Proposed Fee Schedule of the Professional Fiduciary (Probate Code section 1821(c)(1))",
+        "form": "GC-310",
+        "attachmentNumber": "Attachment 3c(7)"
+      },
+      "_why": "Probate Code section 1821(c)(1); GC-310 has no box for the fee schedule."
+    },
+    {
+      "nameId": "gc111_att7c",
+      "noBox": true,
+      "page": {
+        "name": "GC111_Attachment_7c",
+        "heading": "GC-111, Attachment 7c",
+        "item": "7c",
+        "itemTitle": "Circumstances of the Professional Fiduciary's Engagement",
+        "form": "GC-111",
+        "attachmentNumber": "Attachment 7c"
+      },
+      "_why": "GC-111 item 7c says the circumstances \"are described in attachment 7c\"; it has no box for them."
+    },
+    {
+      "nameId": "gc310apfc2_fees",
+      "noBox": true,
+      "page": {
+        "name": "GC310_Attachment_3c7_fees_c2",
+        "heading": "GC-310, Attachment 3c(7)",
+        "item": "3c(7)",
+        "itemTitle": "Proposed Fee Schedule of the Professional Fiduciary (Probate Code section 1821(c)(1))",
+        "form": "GC-310",
+        "attachmentNumber": "Attachment 3c(7)"
+      },
+      "_why": "Probate Code section 1821(c)(1); GC-310 has no box for the fee schedule."
+    },
+    {
+      "nameId": "gc310apfc3_fees",
+      "noBox": true,
+      "page": {
+        "name": "GC310_Attachment_3c7_fees_c3",
+        "heading": "GC-310, Attachment 3c(7)",
+        "item": "3c(7)",
+        "itemTitle": "Proposed Fee Schedule of the Professional Fiduciary (Probate Code section 1821(c)(1))",
+        "form": "GC-310",
+        "attachmentNumber": "Attachment 3c(7)"
+      },
+      "_why": "Probate Code section 1821(c)(1); GC-310 has no box for the fee schedule."
     }
   ],
   "computedFields": [
@@ -55420,6 +59697,57 @@
           "current_date"
         ],
         "separator": " "
+      }
+    },
+    {
+      "nameId": "gc310_3b12",
+      "_why": "GC-310 item 3b(12): the petitioner is a professional fiduciary licensed by the Professional Fiduciaries Bureau (GC-314 item 18); the license number is in item 1 of the attached GC-310(A-PF).",
+      "tickWhen": {
+        "all": [],
+        "any": [
+          "gc314_c1_licensed_yes",
+          "gc314_c2_licensed_yes"
+        ]
+      }
+    },
+    {
+      "nameId": "gc310_3c7",
+      "_why": "GC-310 item 3c(7): a proposed conservator is a professional fiduciary (GC-314 item 17); the statement is in item 1 of the attached GC-310(A-PF).",
+      "tickWhen": {
+        "all": [],
+        "any": [
+          "gc314_c1_professional_yes",
+          "gc314_c2_professional_yes",
+          "gc314_c3_professional_yes"
+        ]
+      }
+    },
+    {
+      "nameId": "gc310_3d",
+      "_why": "GC-310 item 3d: complete it when the petitioner is licensed by the Professional Fiduciaries Bureau.",
+      "tickWhen": {
+        "all": [
+          "gc310_3b12"
+        ]
+      }
+    },
+    {
+      "nameId": "gc310_3d1",
+      "_why": "GC-310 item 3d(1): the statements are in item 2 of the attached GC-310(A-PF).",
+      "tickWhen": {
+        "all": [
+          "gc310_3b12"
+        ]
+      }
+    },
+    {
+      "nameId": "gc310_3d2",
+      "_why": "GC-310 item 3d(2): a temporary conservatorship petition (GC-111, item 7) is filed with this one and has the statements too.",
+      "tickWhen": {
+        "all": [
+          "gc310_3b12",
+          "gc310_ask_10_yes"
+        ]
       }
     },
     {
@@ -62270,6 +66598,98 @@
       }
     },
     {
+      "nameId": "gc111_7",
+      "_why": "GC-111 item 7: the petitioner is a professional fiduciary licensed by the Professional Fiduciaries Bureau (GC-314 item 18).",
+      "tickWhen": {
+        "all": [],
+        "any": [
+          "gc314_c1_licensed_yes",
+          "gc314_c2_licensed_yes"
+        ]
+      }
+    },
+    {
+      "nameId": "gc111_7a_license",
+      "_why": "GC-111 item 7a: the license number (GC-310(A-PF) item 1a).",
+      "joinWhenTicked": {
+        "when": "gc111_7",
+        "fields": [
+          "gc310apf_license_no",
+          "gc310apfc2_license_no"
+        ],
+        "separator": "; "
+      }
+    },
+    {
+      "nameId": "gc111_7a_date",
+      "_why": "GC-111 item 7a: issued or last renewed on (GC-310(A-PF) item 1a).",
+      "joinWhenTicked": {
+        "when": "gc111_7",
+        "fields": [
+          "gc310apf_license_date",
+          "gc310apfc2_license_date"
+        ],
+        "separator": "; "
+      }
+    },
+    {
+      "nameId": "gc111_7b_name",
+      "_why": "GC-111 item 7b: requested to file by (name), as GC-310(A-PF) item 2a.",
+      "joinWhenTicked": {
+        "when": "gc111_7",
+        "fields": [
+          "gc310apf_engaged_by",
+          "gc310apfc2_engaged_by"
+        ],
+        "separator": "; "
+      }
+    },
+    {
+      "nameId": "gc111_7d1",
+      "_why": "GC-111 item 7d(1): no prior relationship (GC-310(A-PF) item 2c).",
+      "tickWhen": {
+        "all": [
+          "gc111_7"
+        ],
+        "any": [
+          "gc310apf_2c_none",
+          "gc310apfc2_2c_none"
+        ]
+      }
+    },
+    {
+      "nameId": "gc111_7d2",
+      "_why": "GC-111 item 7d(2): a prior relationship (GC-310(A-PF) item 2c).",
+      "tickWhen": {
+        "all": [
+          "gc111_7"
+        ],
+        "any": [
+          "gc310apf_2c_prior",
+          "gc310apfc2_2c_prior"
+        ]
+      }
+    },
+    {
+      "nameId": "gc111_7d2_gc310",
+      "_why": "GC-111 item 7d(2): the relationship is described in an attachment to the GC-310 filed with it (the Professional Fiduciary Attachment, item 2c).",
+      "tickWhen": {
+        "all": [
+          "gc111_7d2"
+        ]
+      }
+    },
+    {
+      "nameId": "gc111_7d2_where",
+      "_why": "GC-111 item 7d(2): \"(specify attachment to general petition)\".",
+      "wordsWhenTicked": [
+        {
+          "when": "gc111_7d2_gc310",
+          "words": "Professional Fiduciary Attachment (GC-310(A-PF)), item 2c"
+        }
+      ]
+    },
+    {
       "nameId": "gc310_is_person",
       "tickWhen": {
         "all": [
@@ -67736,6 +72156,69 @@
       }
     },
     {
+      "nameId": "gc340_14",
+      "_why": "GC-340 item 14: a proposed conservator is a professional fiduciary (GC-314 item 17; GC-310 item 3c(7)).",
+      "tickWhen": {
+        "all": [],
+        "any": [
+          "gc314_c1_professional_yes",
+          "gc314_c2_professional_yes",
+          "gc314_c3_professional_yes"
+        ]
+      }
+    },
+    {
+      "nameId": "gc340_15",
+      "_why": "GC-340 item 15: licensed by the Professional Fiduciaries Bureau (GC-314 item 18).",
+      "tickWhen": {
+        "all": [],
+        "any": [
+          "gc314_c1_licensed_yes",
+          "gc314_c2_licensed_yes",
+          "gc314_c3_licensed_yes"
+        ]
+      }
+    },
+    {
+      "nameId": "gc340_15_license",
+      "_why": "GC-340 item 15 License no., from the Professional Fiduciary Attachment item 1a.",
+      "joinWhenTicked": {
+        "when": "gc340_15",
+        "fields": [
+          "gc310apf_license_no",
+          "gc310apfc2_license_no",
+          "gc310apfc3_license_no"
+        ],
+        "separator": "; "
+      }
+    },
+    {
+      "nameId": "gc340_15_issued",
+      "_why": "GC-340 item 15 Issuance or last renewal date (GC-310(A-PF) item 1a).",
+      "joinWhenTicked": {
+        "when": "gc340_15",
+        "fields": [
+          "gc310apf_license_date",
+          "gc310apfc2_license_date",
+          "gc310apfc3_license_date"
+        ],
+        "separator": "; "
+      }
+    },
+    {
+      "nameId": "gc340_15_expires",
+      "_why": "GC-340 item 15 Expiration date.",
+      "joinWhenTicked": {
+        "when": "gc340_15",
+        "fields": [
+          "gc310apf_license_expires",
+          "gc310apfc2_license_expires",
+          "gc310apfc3_license_expires"
+        ],
+        "separator": "; "
+      }
+    },
+    {
       "nameId": "gc310_is_person",
       "tickWhen": {
         "all": [
@@ -70771,6 +75254,210 @@
           "gc310gc341_more_16"
         ]
       }
+    },
+    {
+      "nameId": "gc310apf_item1",
+      "_why": "Item 1: the professional fiduciary on this copy is proposed as conservator.",
+      "tickWhen": {
+        "all": []
+      }
+    },
+    {
+      "nameId": "gc310apf_conservator",
+      "_why": "Item 1: \"conservator\" (this goes with a conservatorship petition).",
+      "tickWhen": {
+        "all": []
+      }
+    },
+    {
+      "nameId": "gc310apf_form",
+      "_why": "\"Attachment to form (GC-210 or GC-310)\": GC-310.",
+      "wordsWhenTicked": [
+        {
+          "when": "gc310apf_item1",
+          "words": "GC-310"
+        }
+      ]
+    },
+    {
+      "nameId": "gc310apf_1a",
+      "_why": "Item 1a: licensed by the Professional Fiduciaries Bureau (GC-314 item 18, \"I am currently licensed\").",
+      "tickWhen": {
+        "all": [
+          "gc314_c1_licensed_yes"
+        ]
+      }
+    },
+    {
+      "nameId": "gc310apf_1c",
+      "_why": "Item 1c: exempt while acting within the scope of practice of a CPA (1c(1)) or an enrolled agent (1c(2)).",
+      "tickWhen": {
+        "all": [],
+        "any": [
+          "gc310apf_1c1",
+          "gc310apf_1c2"
+        ]
+      }
+    },
+    {
+      "nameId": "gc310apf_item2",
+      "_why": "Item 2: a licensed professional fiduciary who files the petition completes page 2 (GC-310 item 3d).",
+      "tickWhen": {
+        "all": [
+          "gc314_c1_licensed_yes"
+        ]
+      }
+    },
+    {
+      "nameId": "gc310apf_2b_text",
+      "_why": "Item 2b's words: the circumstances, only when no one person engaged them (\"Select a. or b.\").",
+      "joinWhenTicked": {
+        "when": "gc310apf_2b",
+        "fields": [
+          "gc310apf_engaged_how"
+        ],
+        "separator": " "
+      }
+    },
+    {
+      "nameId": "gc111_att7c",
+      "_why": "GC-111 item 7c's Attachment 7c: the circumstances of the licensed petitioner's engagement, while a temporary conservator is asked for too (GC-310 item 10).",
+      "joinWhenTicked": {
+        "when": "gc310_ask_10_yes",
+        "fields": [
+          "gc310apf_engaged_how",
+          "gc310apfc2_engaged_how"
+        ],
+        "separator": " "
+      }
+    },
+    {
+      "nameId": "gc310apfc2_name",
+      "_why": "The professional fiduciary's name, as the petition gives it (gc310_pet2_name).",
+      "joinFields": {
+        "fields": [
+          "gc310_pet2_name"
+        ],
+        "separator": " "
+      }
+    },
+    {
+      "nameId": "gc310apfc2_item1",
+      "_why": "Item 1: the professional fiduciary on this copy is proposed as conservator.",
+      "tickWhen": {
+        "all": []
+      }
+    },
+    {
+      "nameId": "gc310apfc2_conservator",
+      "_why": "Item 1: \"conservator\" (this goes with a conservatorship petition).",
+      "tickWhen": {
+        "all": []
+      }
+    },
+    {
+      "nameId": "gc310apfc2_form",
+      "_why": "\"Attachment to form (GC-210 or GC-310)\": GC-310.",
+      "wordsWhenTicked": [
+        {
+          "when": "gc310apfc2_item1",
+          "words": "GC-310"
+        }
+      ]
+    },
+    {
+      "nameId": "gc310apfc2_1a",
+      "_why": "Item 1a: licensed by the Professional Fiduciaries Bureau (GC-314 item 18, \"I am currently licensed\").",
+      "tickWhen": {
+        "all": [
+          "gc314_c2_licensed_yes"
+        ]
+      }
+    },
+    {
+      "nameId": "gc310apfc2_1c",
+      "_why": "Item 1c: exempt while acting within the scope of practice of a CPA (1c(1)) or an enrolled agent (1c(2)).",
+      "tickWhen": {
+        "all": [],
+        "any": [
+          "gc310apfc2_1c1",
+          "gc310apfc2_1c2"
+        ]
+      }
+    },
+    {
+      "nameId": "gc310apfc2_item2",
+      "_why": "Item 2: a licensed professional fiduciary who files the petition completes page 2 (GC-310 item 3d).",
+      "tickWhen": {
+        "all": [
+          "gc314_c2_licensed_yes"
+        ]
+      }
+    },
+    {
+      "nameId": "gc310apfc2_2b_text",
+      "_why": "Item 2b's words: the circumstances, only when no one person engaged them (\"Select a. or b.\").",
+      "joinWhenTicked": {
+        "when": "gc310apfc2_2b",
+        "fields": [
+          "gc310apfc2_engaged_how"
+        ],
+        "separator": " "
+      }
+    },
+    {
+      "nameId": "gc310apfc3_name",
+      "_why": "The professional fiduciary's name, as the petition gives it (gc310_o1_name).",
+      "joinFields": {
+        "fields": [
+          "gc310_o1_name"
+        ],
+        "separator": " "
+      }
+    },
+    {
+      "nameId": "gc310apfc3_item1",
+      "_why": "Item 1: the professional fiduciary on this copy is proposed as conservator.",
+      "tickWhen": {
+        "all": []
+      }
+    },
+    {
+      "nameId": "gc310apfc3_conservator",
+      "_why": "Item 1: \"conservator\" (this goes with a conservatorship petition).",
+      "tickWhen": {
+        "all": []
+      }
+    },
+    {
+      "nameId": "gc310apfc3_form",
+      "_why": "\"Attachment to form (GC-210 or GC-310)\": GC-310.",
+      "wordsWhenTicked": [
+        {
+          "when": "gc310apfc3_item1",
+          "words": "GC-310"
+        }
+      ]
+    },
+    {
+      "nameId": "gc310apfc3_1a",
+      "_why": "Item 1a: licensed by the Professional Fiduciaries Bureau (GC-314 item 18, \"I am currently licensed\").",
+      "tickWhen": {
+        "all": [
+          "gc314_c3_licensed_yes"
+        ]
+      }
+    },
+    {
+      "nameId": "gc310apfc3_1c",
+      "_why": "Item 1c: exempt while acting within the scope of practice of a CPA (1c(1)) or an enrolled agent (1c(2)).",
+      "tickWhen": {
+        "all": [],
+        "any": [
+          "gc310apfc3_1c1",
+          "gc310apfc3_1c2"
+        ]
+      }
     }
   ],
   "formActivations": [
@@ -71012,6 +75699,33 @@
       "optionNameId": null,
       "optionLabel": null,
       "fromForm": "GC-310"
+    },
+    {
+      "targetForm": "GC-310(A-PF)",
+      "unconditional": false,
+      "optionNameId": "gc314_c1_professional_yes",
+      "optionLabel": "Yes",
+      "fromForm": "GC-314",
+      "questionId": "208",
+      "questionNameId": "gc314_c1_professional"
+    },
+    {
+      "targetForm": "GC-310(A-PF) (2)",
+      "unconditional": false,
+      "optionNameId": "gc314_c2_professional_yes",
+      "optionLabel": "Yes",
+      "fromForm": "GC-314 (2)",
+      "questionId": "254",
+      "questionNameId": "gc314_c2_professional"
+    },
+    {
+      "targetForm": "GC-310(A-PF) (3)",
+      "unconditional": false,
+      "optionNameId": "gc314_c3_professional_yes",
+      "optionLabel": "Yes",
+      "fromForm": "GC-314 (3)",
+      "questionId": "300",
+      "questionNameId": "gc314_c3_professional"
     },
     {
       "targetForm": "POS-015",
@@ -71661,6 +76375,39 @@
         {
           "questionId": 137,
           "section": 12
+        }
+      ]
+    },
+    {
+      "nameId": "gc314_c1_licensed",
+      "askedInSection": 14,
+      "questionId": 209,
+      "alsoAnswers": [
+        {
+          "questionId": 609,
+          "section": 35
+        }
+      ]
+    },
+    {
+      "nameId": "gc314_c2_licensed",
+      "askedInSection": 15,
+      "questionId": 255,
+      "alsoAnswers": [
+        {
+          "questionId": 625,
+          "section": 36
+        }
+      ]
+    },
+    {
+      "nameId": "gc314_c3_licensed",
+      "askedInSection": 16,
+      "questionId": 301,
+      "alsoAnswers": [
+        {
+          "questionId": 641,
+          "section": 37
         }
       ]
     },
@@ -72449,8 +77196,8 @@
             "gc314_c3_item16_explain": "gc314_c3_item16_explain",
             "gc314_c3_professional": "Yes",
             "gc314_c3_professional_dropdown": "Yes",
-            "gc314_c3_licensed": "Yes",
-            "gc314_c3_licensed_dropdown": "Yes",
+            "gc314_c3_licensed": "No",
+            "gc314_c3_licensed_dropdown": "No",
             "gc314_c3_corporate": "Yes",
             "gc314_c3_corporate_dropdown": "Yes",
             "gc314_c3_corporation_name": "gc314_c3_corporation_name Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Av[end]",
@@ -73574,6 +78321,33 @@
             "gc310fw_other_facts": "Yes",
             "gc310fw_other_facts_dropdown": "Yes",
             "gc310fw_other_facts_text": "gc310fw_other_facts_text",
+            "gc310apf_license_no": "~license_no[end]",
+            "gc310apf_license_date": "2024-06-15",
+            "gc310apf_license_expires": "2024-06-15",
+            "gc310apf_fees": "gc310apf_fees",
+            "gc310apf_engaged": "Yes",
+            "gc310apf_engaged_dropdown": "Yes",
+            "gc310apf_engaged_by": "Test Value",
+            "gc310apf_prior": "Yes",
+            "gc310apf_prior_dropdown": "Yes",
+            "gc310apf_prior_text": "Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90[end]",
+            "gc310apf_engaged_how": "Maximum path test content for PDF export coverage.",
+            "gc310apfc2_license_no": "~license_no[end]",
+            "gc310apfc2_license_date": "2024-06-15",
+            "gc310apfc2_license_expires": "2024-06-15",
+            "gc310apfc2_fees": "gc310apfc2_fees",
+            "gc310apfc2_engaged": "Yes",
+            "gc310apfc2_engaged_dropdown": "Yes",
+            "gc310apfc2_engaged_by": "Test Value",
+            "gc310apfc2_prior": "Yes",
+            "gc310apfc2_prior_dropdown": "Yes",
+            "gc310apfc2_prior_text": "Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90[end]",
+            "gc310apfc2_engaged_how": "Maximum path test content for PDF export coverage.",
+            "gc310apfc3_exempt": "I am a CPA licensed by the California State Board of Accountancy",
+            "gc310apfc3_exempt_dropdown": "I am a CPA licensed by the California State Board of Accountancy",
+            "gc310apfc3_cpa_no": "~c3_cpa_no[end]",
+            "gc310apfc3_cpa_expires": "2024-06-15",
+            "gc310apfc3_scope": "Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has[end]",
             "conservatorship_of_an_adult_default_checkbox": true,
             "gc310_5c1_attachment": true,
             "gc310_5c2_attachment": true,
@@ -73765,7 +78539,12 @@
             "gc310_9b_later": true,
             "gc310_11a": true,
             "gc310_12": true,
-            "gc310_pages_attached": "22",
+            "gc310_pages_attached": "30",
+            "gc310_3b12": true,
+            "gc310_3c7": true,
+            "gc310_3d": true,
+            "gc310_3d1": true,
+            "gc310_3d2": true,
             "gc312_2_petitioner": true,
             "gc312_2_proposed": true,
             "gc312_3": true,
@@ -73928,7 +78707,14 @@
             "gc111_att8c": "gc310_3f2",
             "gc111_9c": true,
             "gc111_10": true,
-            "gc111_pages": "10",
+            "gc111_pages": "11",
+            "gc111_7": true,
+            "gc111_7a_license": "~license_no[end]; ~license_no[end]",
+            "gc111_7a_date": "06-15-2024; 06-15-2024",
+            "gc111_7b_name": "Test Value; Test Value",
+            "gc111_7d2": true,
+            "gc111_7d2_gc310": true,
+            "gc111_7d2_where": "Professional Fiduciary Attachment (GC-310(A-PF)), item 2c",
             "gc020t_conservatorship": true,
             "gc020t_conservatee": true,
             "gc141_dept_box": true,
@@ -74007,6 +78793,11 @@
             "gc340_pages_count": "7",
             "gc340_any_att": true,
             "gc340_pages": "7",
+            "gc340_14": true,
+            "gc340_15": true,
+            "gc340_15_license": "~license_no[end]; ~license_no[end]",
+            "gc340_15_issued": "06-15-2024; 06-15-2024",
+            "gc340_15_expires": "06-15-2024; 06-15-2024",
             "gc350_title_person": true,
             "gc350_names": "gc310_pet1_name Maria Elena Rodri[end] and gc310_pet2_name Maria Elena Rodriguez-V[end]",
             "gc350_1": true,
@@ -74133,6 +78924,23 @@
             "gc310gc341_more_16": "gc310_rel_16_name Maria Elena Rodriguez-Vasq[end]: gc310_rel_16_address Maria Elena Rodriguez-Vasquez 1847[end]",
             "gc310gc341_continued": true,
             "gc310gc341_more": "Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2[end]: Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and wo[end]\nMaria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2[end]: Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and wo[end]\nMaria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2[end]: Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and wo[end]\ngc310_rel_8_name Maria Elena Rodriguez-Vasqu[end]: gc310_rel_8_address Maria Elena Rodriguez-Vasquez 1847x[end]\ngc310_rel_9_name Maria Elena Rodriguez-Vasqu[end]: gc310_rel_9_address Maria Elena Rodriguez-Vasquez 1847x[end]\ngc310_rel_10_name Maria Elena Rodriguez-Vasq[end]: gc310_rel_10_address Maria Elena Rodriguez-Vasquez 1847[end]\ngc310_rel_11_name Maria Elena Rodriguez-Vasq[end]: gc310_rel_11_address Maria Elena Rodriguez-Vasquez 1847[end]\ngc310_rel_12_name Maria Elena Rodriguez-Vasq[end]: gc310_rel_12_address Maria Elena Rodriguez-Vasquez 1847[end]\ngc310_rel_13_name Maria Elena Rodriguez-Vasq[end]: gc310_rel_13_address Maria Elena Rodriguez-Vasquez 1847[end]\ngc310_rel_14_name Maria Elena Rodriguez-Vasq[end]: gc310_rel_14_address Maria Elena Rodriguez-Vasquez 1847[end]\ngc310_rel_15_name Maria Elena Rodriguez-Vasq[end]: gc310_rel_15_address Maria Elena Rodriguez-Vasquez 1847[end]\ngc310_rel_16_name Maria Elena Rodriguez-Vasq[end]: gc310_rel_16_address Maria Elena Rodriguez-Vasquez 1847[end]",
+            "gc310apf_item1": true,
+            "gc310apf_conservator": true,
+            "gc310apf_form": "GC-310",
+            "gc310apf_1a": true,
+            "gc310apf_item2": true,
+            "gc111_att7c": "Maximum path test content for PDF export coverage. Maximum path test content for PDF export coverage.",
+            "gc310apfc2_name": "gc310_pet2_name Maria Elena Rodriguez-V[end]",
+            "gc310apfc2_item1": true,
+            "gc310apfc2_conservator": true,
+            "gc310apfc2_form": "GC-310",
+            "gc310apfc2_1a": true,
+            "gc310apfc2_item2": true,
+            "gc310apfc3_name": "gc310_o1_name Maria Elena Rodriguez-Vas[end]",
+            "gc310apfc3_item1": true,
+            "gc310apfc3_conservator": true,
+            "gc310apfc3_form": "GC-310",
+            "gc310apfc3_1c": true,
             "user_county": "Los Angeles County",
             "gc310_pet1_county": "Los Angeles County",
             "gc310_pet2_county": "Los Angeles County",
@@ -74319,7 +79127,7 @@
             "gc314_c3_removed_yes": true,
             "gc314_c3_adverse_yes": true,
             "gc314_c3_professional_yes": true,
-            "gc314_c3_licensed_yes": true,
+            "gc314_c3_licensed_no": true,
             "gc314_c3_corporate_yes": true,
             "gc314_c3_social_worker_yes": true,
             "gc335_married": true,
@@ -74378,6 +79186,11 @@
             "gc310fw_trust_3_role_trustor": true,
             "gc310fw_trust_3_another_yes": true,
             "gc310fw_trust_4_role_trustor": true,
+            "gc310apf_2a": true,
+            "gc310apf_2c_prior": true,
+            "gc310apfc2_2a": true,
+            "gc310apfc2_2c_prior": true,
+            "gc310apfc3_1c1": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -74822,10 +79635,32 @@
             "question-container-576",
             "question-container-577",
             "question-container-578",
-            "question-container-579"
+            "question-container-579",
+            "question-container-610",
+            "question-container-612",
+            "question-container-616",
+            "question-container-618",
+            "question-container-619",
+            "question-container-620",
+            "question-container-621",
+            "question-container-622",
+            "question-container-623",
+            "question-container-626",
+            "question-container-628",
+            "question-container-632",
+            "question-container-634",
+            "question-container-635",
+            "question-container-636",
+            "question-container-637",
+            "question-container-638",
+            "question-container-639",
+            "question-container-643",
+            "question-container-646",
+            "question-container-649",
+            "question-container-651"
           ],
           "markers": true,
-          "logic": "100976:1fzbor4"
+          "logic": "108856:1ne8ldg"
         },
         "minimum": {
           "values": {
@@ -75090,6 +79925,15 @@
             "gc310gc325_proposed": true,
             "gc310gc325_1b": true,
             "gc310gc341_3a": true,
+            "gc310apf_item1": true,
+            "gc310apf_conservator": true,
+            "gc310apf_form": "GC-310",
+            "gc310apfc2_item1": true,
+            "gc310apfc2_conservator": true,
+            "gc310apfc2_form": "GC-310",
+            "gc310apfc3_item1": true,
+            "gc310apfc3_conservator": true,
+            "gc310apfc3_form": "GC-310",
             "user_county": "Los Angeles County",
             "gc310_pet1_county": "Los Angeles County",
             "gc310_ce_res_county": "Los Angeles County",
@@ -75199,9 +80043,9 @@
             "question-container-580"
           ],
           "markers": true,
-          "logic": "100976:1fzbor4"
+          "logic": "108856:1ne8ldg"
         },
-        "bakedAt": "2026-12-11T11:39:47.669Z"
+        "bakedAt": "2026-12-16T05:21:17.203Z"
       },
       "section": {
         "maximum": {
@@ -75774,8 +80618,8 @@
             "gc314_c3_item16_explain": "gc314_c3_item16_explain",
             "gc314_c3_professional": "Yes",
             "gc314_c3_professional_dropdown": "Yes",
-            "gc314_c3_licensed": "Yes",
-            "gc314_c3_licensed_dropdown": "Yes",
+            "gc314_c3_licensed": "No",
+            "gc314_c3_licensed_dropdown": "No",
             "gc314_c3_corporate": "Yes",
             "gc314_c3_corporate_dropdown": "Yes",
             "gc314_c3_corporation_name": "gc314_c3_corporation_name Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Av[end]",
@@ -76899,6 +81743,33 @@
             "gc310fw_other_facts": "Yes",
             "gc310fw_other_facts_dropdown": "Yes",
             "gc310fw_other_facts_text": "gc310fw_other_facts_text",
+            "gc310apf_license_no": "~license_no[end]",
+            "gc310apf_license_date": "2024-06-15",
+            "gc310apf_license_expires": "2024-06-15",
+            "gc310apf_fees": "gc310apf_fees",
+            "gc310apf_engaged": "Yes",
+            "gc310apf_engaged_dropdown": "Yes",
+            "gc310apf_engaged_by": "Test Value",
+            "gc310apf_prior": "Yes",
+            "gc310apf_prior_dropdown": "Yes",
+            "gc310apf_prior_text": "Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90[end]",
+            "gc310apf_engaged_how": "Maximum path test content for PDF export coverage.",
+            "gc310apfc2_license_no": "~license_no[end]",
+            "gc310apfc2_license_date": "2024-06-15",
+            "gc310apfc2_license_expires": "2024-06-15",
+            "gc310apfc2_fees": "gc310apfc2_fees",
+            "gc310apfc2_engaged": "Yes",
+            "gc310apfc2_engaged_dropdown": "Yes",
+            "gc310apfc2_engaged_by": "Test Value",
+            "gc310apfc2_prior": "Yes",
+            "gc310apfc2_prior_dropdown": "Yes",
+            "gc310apfc2_prior_text": "Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90[end]",
+            "gc310apfc2_engaged_how": "Maximum path test content for PDF export coverage.",
+            "gc310apfc3_exempt": "I am a CPA licensed by the California State Board of Accountancy",
+            "gc310apfc3_exempt_dropdown": "I am a CPA licensed by the California State Board of Accountancy",
+            "gc310apfc3_cpa_no": "~c3_cpa_no[end]",
+            "gc310apfc3_cpa_expires": "2024-06-15",
+            "gc310apfc3_scope": "Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has[end]",
             "conservatorship_of_an_adult_default_checkbox": true,
             "gc310_5c1_attachment": true,
             "gc310_5c2_attachment": true,
@@ -77090,7 +81961,12 @@
             "gc310_9b_later": true,
             "gc310_11a": true,
             "gc310_12": true,
-            "gc310_pages_attached": "22",
+            "gc310_pages_attached": "30",
+            "gc310_3b12": true,
+            "gc310_3c7": true,
+            "gc310_3d": true,
+            "gc310_3d1": true,
+            "gc310_3d2": true,
             "gc312_2_petitioner": true,
             "gc312_2_proposed": true,
             "gc312_3": true,
@@ -77253,7 +82129,14 @@
             "gc111_att8c": "gc310_3f2",
             "gc111_9c": true,
             "gc111_10": true,
-            "gc111_pages": "10",
+            "gc111_pages": "11",
+            "gc111_7": true,
+            "gc111_7a_license": "~license_no[end]; ~license_no[end]",
+            "gc111_7a_date": "06-15-2024; 06-15-2024",
+            "gc111_7b_name": "Test Value; Test Value",
+            "gc111_7d2": true,
+            "gc111_7d2_gc310": true,
+            "gc111_7d2_where": "Professional Fiduciary Attachment (GC-310(A-PF)), item 2c",
             "gc020t_conservatorship": true,
             "gc020t_conservatee": true,
             "gc141_dept_box": true,
@@ -77332,6 +82215,11 @@
             "gc340_pages_count": "7",
             "gc340_any_att": true,
             "gc340_pages": "7",
+            "gc340_14": true,
+            "gc340_15": true,
+            "gc340_15_license": "~license_no[end]; ~license_no[end]",
+            "gc340_15_issued": "06-15-2024; 06-15-2024",
+            "gc340_15_expires": "06-15-2024; 06-15-2024",
             "gc350_title_person": true,
             "gc350_names": "gc310_pet1_name Maria Elena Rodri[end] and gc310_pet2_name Maria Elena Rodriguez-V[end]",
             "gc350_1": true,
@@ -77458,6 +82346,23 @@
             "gc310gc341_more_16": "gc310_rel_16_name Maria Elena Rodriguez-Vasq[end]: gc310_rel_16_address Maria Elena Rodriguez-Vasquez 1847[end]",
             "gc310gc341_continued": true,
             "gc310gc341_more": "Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2[end]: Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and wo[end]\nMaria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2[end]: Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and wo[end]\nMaria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2[end]: Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and wo[end]\ngc310_rel_8_name Maria Elena Rodriguez-Vasqu[end]: gc310_rel_8_address Maria Elena Rodriguez-Vasquez 1847x[end]\ngc310_rel_9_name Maria Elena Rodriguez-Vasqu[end]: gc310_rel_9_address Maria Elena Rodriguez-Vasquez 1847x[end]\ngc310_rel_10_name Maria Elena Rodriguez-Vasq[end]: gc310_rel_10_address Maria Elena Rodriguez-Vasquez 1847[end]\ngc310_rel_11_name Maria Elena Rodriguez-Vasq[end]: gc310_rel_11_address Maria Elena Rodriguez-Vasquez 1847[end]\ngc310_rel_12_name Maria Elena Rodriguez-Vasq[end]: gc310_rel_12_address Maria Elena Rodriguez-Vasquez 1847[end]\ngc310_rel_13_name Maria Elena Rodriguez-Vasq[end]: gc310_rel_13_address Maria Elena Rodriguez-Vasquez 1847[end]\ngc310_rel_14_name Maria Elena Rodriguez-Vasq[end]: gc310_rel_14_address Maria Elena Rodriguez-Vasquez 1847[end]\ngc310_rel_15_name Maria Elena Rodriguez-Vasq[end]: gc310_rel_15_address Maria Elena Rodriguez-Vasquez 1847[end]\ngc310_rel_16_name Maria Elena Rodriguez-Vasq[end]: gc310_rel_16_address Maria Elena Rodriguez-Vasquez 1847[end]",
+            "gc310apf_item1": true,
+            "gc310apf_conservator": true,
+            "gc310apf_form": "GC-310",
+            "gc310apf_1a": true,
+            "gc310apf_item2": true,
+            "gc111_att7c": "Maximum path test content for PDF export coverage. Maximum path test content for PDF export coverage.",
+            "gc310apfc2_name": "gc310_pet2_name Maria Elena Rodriguez-V[end]",
+            "gc310apfc2_item1": true,
+            "gc310apfc2_conservator": true,
+            "gc310apfc2_form": "GC-310",
+            "gc310apfc2_1a": true,
+            "gc310apfc2_item2": true,
+            "gc310apfc3_name": "gc310_o1_name Maria Elena Rodriguez-Vas[end]",
+            "gc310apfc3_item1": true,
+            "gc310apfc3_conservator": true,
+            "gc310apfc3_form": "GC-310",
+            "gc310apfc3_1c": true,
             "user_county": "Los Angeles County",
             "gc310_pet1_county": "Los Angeles County",
             "gc310_pet2_county": "Los Angeles County",
@@ -77644,7 +82549,7 @@
             "gc314_c3_removed_yes": true,
             "gc314_c3_adverse_yes": true,
             "gc314_c3_professional_yes": true,
-            "gc314_c3_licensed_yes": true,
+            "gc314_c3_licensed_no": true,
             "gc314_c3_corporate_yes": true,
             "gc314_c3_social_worker_yes": true,
             "gc335_married": true,
@@ -77703,6 +82608,11 @@
             "gc310fw_trust_3_role_trustor": true,
             "gc310fw_trust_3_another_yes": true,
             "gc310fw_trust_4_role_trustor": true,
+            "gc310apf_2a": true,
+            "gc310apf_2c_prior": true,
+            "gc310apfc2_2a": true,
+            "gc310apfc2_2c_prior": true,
+            "gc310apfc3_1c1": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -78147,10 +83057,32 @@
             "question-container-576",
             "question-container-577",
             "question-container-578",
-            "question-container-579"
+            "question-container-579",
+            "question-container-610",
+            "question-container-612",
+            "question-container-616",
+            "question-container-618",
+            "question-container-619",
+            "question-container-620",
+            "question-container-621",
+            "question-container-622",
+            "question-container-623",
+            "question-container-626",
+            "question-container-628",
+            "question-container-632",
+            "question-container-634",
+            "question-container-635",
+            "question-container-636",
+            "question-container-637",
+            "question-container-638",
+            "question-container-639",
+            "question-container-643",
+            "question-container-646",
+            "question-container-649",
+            "question-container-651"
           ],
           "markers": true,
-          "logic": "100943:1lzemd"
+          "logic": "108823:147fr55"
         },
         "minimum": {
           "values": {
@@ -78415,6 +83347,15 @@
             "gc310gc325_proposed": true,
             "gc310gc325_1b": true,
             "gc310gc341_3a": true,
+            "gc310apf_item1": true,
+            "gc310apf_conservator": true,
+            "gc310apf_form": "GC-310",
+            "gc310apfc2_item1": true,
+            "gc310apfc2_conservator": true,
+            "gc310apfc2_form": "GC-310",
+            "gc310apfc3_item1": true,
+            "gc310apfc3_conservator": true,
+            "gc310apfc3_form": "GC-310",
             "user_county": "Los Angeles County",
             "gc310_pet1_county": "Los Angeles County",
             "gc310_ce_res_county": "Los Angeles County",
@@ -78554,11 +83495,11 @@
             "question-container-580"
           ],
           "markers": true,
-          "logic": "100943:1lzemd"
+          "logic": "108823:147fr55"
         },
-        "bakedAt": "2026-12-11T11:40:07.277Z"
+        "bakedAt": "2026-12-16T05:21:37.129Z"
       }
     },
-    "bakedAt": "2026-12-11T11:40:07.277Z"
+    "bakedAt": "2026-12-16T05:21:37.129Z"
   }
 }

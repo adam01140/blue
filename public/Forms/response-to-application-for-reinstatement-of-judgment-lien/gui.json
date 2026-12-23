@@ -176,12 +176,145 @@
           "nodeId": "ej202_court"
         },
         {
+          "questionId": 13,
+          "text": "Which of these is true for you?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "I am the judgment debtor (the judgment is against me), and the creditor's Application for Reinstatement of Judgment Lien (form EJ-200) was mailed to me",
+                "type": "checkbox",
+                "nodeId": "ej202_role_debtor",
+                "textboxText": ""
+              },
+              {
+                "trigger": "I am the judgment creditor, or the creditor's lawyer",
+                "type": "checkbox",
+                "nodeId": "ej202_role_creditor",
+                "textboxText": ""
+              },
+              {
+                "trigger": "I am someone else, like a family member of the judgment debtor",
+                "type": "checkbox",
+                "nodeId": "ej202_role_other",
+                "textboxText": ""
+              },
+              {
+                "trigger": "I got a different paper about the judgment, not form EJ-200",
+                "type": "checkbox",
+                "nodeId": "ej202_role_other_paper",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "13",
+                "prevAnswer": "I am the judgment creditor, or the creditor's lawyer",
+                "message": "This response is only for the judgment debtor, the person the judgment is against (form EJ-202, item 1; Code of Civil Procedure section 697.420(c)). A judgment creditor asks to put a released lien back with an Application for Reinstatement of Judgment Lien (form EJ-200), mailed to the judgment debtor. If the debtor files this response, the court denies the application, and the creditor must ask again by motion, with a hearing. FormStar doesn't make the application, so ask a lawyer or your court's self-help center for help; the self-help center is free."
+              },
+              {
+                "prevQuestion": "13",
+                "prevAnswer": "I am someone else, like a family member of the judgment debtor",
+                "message": "Only the judgment debtor named in the application can make this response (form EJ-202, item 1; Code of Civil Procedure section 697.420(c)). A family member or friend can't file it for them. You can sit with them while they answer this interview. If you are their lawyer, pick the first answer and answer for the person you represent. Your court's self-help center can help, for free."
+              },
+              {
+                "prevQuestion": "13",
+                "prevAnswer": "I got a different paper about the judgment, not form EJ-200",
+                "message": "This response answers only an Application for Reinstatement of Judgment Lien (form EJ-200), which asks the court to put a released lien back (Code of Civil Procedure sections 697.420 and 697.680). Other papers about a judgment have their own answers. If a creditor is taking money from your pay or a bank account, you can claim money you need to live on: FormStar's \"Claim of Exemption\" interviews make that claim. The form number is at the top right of the paper you got. Your court's self-help center can help you find the right answer, for free."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "This response is for the person the judgment is against (the judgment debtor), after the judgment creditor mails them an application to put a released lien back."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "I am the judgment debtor (the judgment is against me), and the creditor's Application for Reinstatement of Judgment Lien (form EJ-200) was mailed to me",
+            "I am the judgment creditor, or the creditor's lawyer",
+            "I am someone else, like a family member of the judgment debtor",
+            "I got a different paper about the judgment, not form EJ-200"
+          ],
+          "labels": [],
+          "nameId": "ej202_role",
+          "placeholder": ""
+        },
+        {
           "questionId": 2,
           "text": "What is the case number?",
           "type": "text",
           "logic": {
-            "enabled": false,
-            "conditions": []
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "13",
+                "prevAnswer": "I am the judgment debtor (the judgment is against me), and the creditor's Application for Reinstatement of Judgment Lien (form EJ-200) was mailed to me"
+              }
+            ]
           },
           "jump": {
             "enabled": false,
@@ -992,7 +1125,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "Your phone number goes at the top of the form. Email and fax are optional."
+            "text": "They go at the top of the form. Leave the phone blank if you have no phone. Email and fax are optional too."
           },
           "infoBox": {
             "enabled": false,
@@ -1043,7 +1176,8 @@
               "label": "Phone number",
               "nodeId": "ej202_phone",
               "order": 1,
-              "prefill": ""
+              "prefill": "",
+              "required": "optional"
             },
             {
               "type": "email",
@@ -1285,6 +1419,212 @@
           "placeholder": ""
         },
         {
+          "questionId": 14,
+          "text": "On what date was the application mailed to you?",
+          "type": "date",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "10",
+                "prevAnswer": "Any Text"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "The creditor mails it to you by first-class mail. The date is on its proof of service or on the envelope's postmark. If you can't find either, use the day it came."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "ej202_mailed_date",
+          "placeholder": ""
+        },
+        {
+          "questionId": 15,
+          "text": "Where was it mailed to you?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "14",
+                "prevAnswer": "Any Text"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "To an address in California",
+                "type": "checkbox",
+                "nodeId": "ej202_mailed_where_ca",
+                "textboxText": ""
+              },
+              {
+                "trigger": "To an address in another state",
+                "type": "checkbox",
+                "nodeId": "ej202_mailed_where_us",
+                "textboxText": ""
+              },
+              {
+                "trigger": "To an address in another country",
+                "type": "checkbox",
+                "nodeId": "ej202_mailed_where_abroad",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Mail gives you more days to answer: 5 more for an address in California, 10 for another state and 20 for another country."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "To an address in California",
+            "To an address in another state",
+            "To an address in another country"
+          ],
+          "labels": [],
+          "nameId": "ej202_mailed_where",
+          "placeholder": ""
+        },
+        {
           "questionId": 11,
           "text": "What is the name of the judgment creditor who filed it?",
           "type": "text",
@@ -1292,8 +1632,16 @@
             "enabled": true,
             "conditions": [
               {
-                "prevQuestion": "10",
-                "prevAnswer": "Any Text"
+                "prevQuestion": "15",
+                "prevAnswer": "To an address in California"
+              },
+              {
+                "prevQuestion": "15",
+                "prevAnswer": "To an address in another state"
+              },
+              {
+                "prevQuestion": "15",
+                "prevAnswer": "To an address in another country"
               }
             ]
           },
@@ -1514,7 +1862,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 4,
-  "questionCounter": 13,
+  "questionCounter": 16,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Response to Application for Reinstatement of Judgment Lien",
@@ -1735,6 +2083,76 @@
           "ej202_debtor_name"
         ]
       }
+    },
+    {
+      "nameId": "ej202_mailed_ymd",
+      "_why": "The date as YYYYMMDD, to count days (the claim of exemption's day count, ej160 v5).",
+      "formula": {
+        "expr": "digits(ej202_mailed_date)",
+        "when": "ej202_mailed_date"
+      }
+    },
+    {
+      "nameId": "ej202_mailed_yy",
+      "_why": "The year, counted from March, for the day number.",
+      "formula": {
+        "expr": "floor(ej202_mailed_ymd / 10000) - if((floor(ej202_mailed_ymd / 100) - 100 * floor(ej202_mailed_ymd / 10000)) <= 2, 1, 0)",
+        "decimals": 0,
+        "plain": true,
+        "when": "ej202_mailed_date"
+      }
+    },
+    {
+      "nameId": "ej202_mailed_day",
+      "_why": "A day number (days since a fixed day), so two dates can be subtracted.",
+      "formula": {
+        "expr": "365 * ej202_mailed_yy + floor(ej202_mailed_yy / 4) - floor(ej202_mailed_yy / 100) + floor(ej202_mailed_yy / 400) + floor((153 * ((floor(ej202_mailed_ymd / 100) - 100 * floor(ej202_mailed_ymd / 10000)) + if((floor(ej202_mailed_ymd / 100) - 100 * floor(ej202_mailed_ymd / 10000)) <= 2, 9, -3)) + 2) / 5) + ej202_mailed_ymd - 100 * floor(ej202_mailed_ymd / 100)",
+        "decimals": 0,
+        "plain": true,
+        "when": "ej202_mailed_date"
+      }
+    },
+    {
+      "nameId": "ej202_today_ymd",
+      "_why": "Today as YYYYMMDD, to count days (the claim of exemption's day count, ej160 v5).",
+      "formula": {
+        "expr": "digits(current_date, 5, 4) * 10000 + digits(current_date, 1, 2) * 100 + digits(current_date, 3, 2)",
+        "decimals": 0,
+        "plain": true
+      }
+    },
+    {
+      "nameId": "ej202_today_yy",
+      "_why": "The year, counted from March, for the day number.",
+      "formula": {
+        "expr": "floor(ej202_today_ymd / 10000) - if((floor(ej202_today_ymd / 100) - 100 * floor(ej202_today_ymd / 10000)) <= 2, 1, 0)",
+        "decimals": 0,
+        "plain": true
+      }
+    },
+    {
+      "nameId": "ej202_today_day",
+      "_why": "A day number (days since a fixed day), so two dates can be subtracted.",
+      "formula": {
+        "expr": "365 * ej202_today_yy + floor(ej202_today_yy / 4) - floor(ej202_today_yy / 100) + floor(ej202_today_yy / 400) + floor((153 * ((floor(ej202_today_ymd / 100) - 100 * floor(ej202_today_ymd / 10000)) + if((floor(ej202_today_ymd / 100) - 100 * floor(ej202_today_ymd / 10000)) <= 2, 9, -3)) + 2) / 5) + ej202_today_ymd - 100 * floor(ej202_today_ymd / 100)",
+        "decimals": 0,
+        "plain": true
+      }
+    },
+    {
+      "nameId": "ej202_late_check",
+      "_why": "Scenario rollout, December 21, 2026 (queue #93, ej202): the judgment debtor may file this response within 15 days after the application is served (Code Civ. Proc. 697.420(c)(2), 697.680(c)(2)), and the creditor serves it by first-class mail (697.420(c)(1)); mail service is complete when mailed, and the time is extended 5 days for an address in California, 10 elsewhere in the United States and 20 outside it (684.120(b), enforcement of judgments). With no response the reinstatement takes effect (697.420(c)(4), 697.680(c)(4)). It waits 4 days past the deadline before it holds, because a last day that is a weekend or court holiday moves to the next court day (Code Civ. Proc. 12a, 12b) and the page can't tell holidays (the claim of exemption's late hold, ej160 v5). The mailing place unanswered counts as outside the United States, so no one still in time is held.",
+      "formula": {
+        "expr": "ej202_today_day - ej202_mailed_day > 15 + if(ej202_mailed_where_ca == 1, 5, if(ej202_mailed_where_us == 1, 10, 20)) + 4",
+        "when": "ej202_mailed_date"
+      },
+      "fillDate": {
+        "days": -5
+      },
+      "holdWhere": [
+        "ej202_mailed_date"
+      ],
+      "holdNext": "Your time to file this response has passed. You had 15 days after the application was mailed to you, plus 5 more days for an address in California, 10 for another state or 20 for another country (Code of Civil Procedure sections 697.420(c) and 684.120). When no response is filed in time, the court puts the judgment lien back in place. A judge may still let you respond late for a good reason, like a mistake or something you couldn't help: you ask in a written request called a motion (section 473(b)). Talk to a lawyer or your court's self-help center right away; the self-help center is free. If the date is wrong, fix it to go on."
     }
   ],
   "formActivations": [],
@@ -1751,6 +2169,8 @@
             "ej202_court_mailing": "ej202_court_mailing Maria Elena Rodriguez-Vasquez 1847 Northx[end]",
             "ej202_court_city": "ej202_court_city Maria Elen[end]",
             "ej202_court_zip": "90210",
+            "ej202_role": "I am the judgment debtor (the judgment is against me), and the creditor's Application for Reinstatement of Judgment Lien (form EJ-200) was mailed to me",
+            "ej202_role_dropdown": "I am the judgment debtor (the judgment is against me), and the creditor's Application for Reinstatement of Judgment Lien (form EJ-200) was mailed to me",
             "case_number": "case_number Maria Elena Rodriguez[end]",
             "ej202_plaintiff_name": "ej202_plaintiff_name Maria Elena Rodriguez-Vasquez[end]",
             "ej202_defendant_name": "ej202_defendant_name Maria Elena Rodriguez-Vasquez[end]",
@@ -1772,6 +2192,8 @@
             "ej202_lawyer_email": "test@example.com",
             "ej202_debtor_name": "ej202_debtor_name Maria Elena Rodriguez-Vasquez 1847 Northx[end]",
             "ej202_application_date": "2024-06-15",
+            "ej202_mailed_where": "To an address in another state",
+            "ej202_mailed_where_dropdown": "To an address in another state",
             "ej202_creditor_name": "ej202_creditor_name Maria Elena Rodriguez-Vasqu[end]",
             "ej202_returned": "They have not returned all of it",
             "ej202_returned_dropdown": "They have not returned all of it",
@@ -1793,6 +2215,8 @@
             "ej202_court_city_and_zip": "ej202_court_city Maria Elen[end] 90210",
             "ej202_has_lawyer_yes": true,
             "ej202_returned_they_have_not_returned_all_of_it": true,
+            "ej202_role_debtor": true,
+            "ej202_mailed_where_us": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -1804,6 +2228,7 @@
           },
           "shown": [
             "question-container-1",
+            "question-container-13",
             "question-container-2",
             "question-container-3",
             "question-container-4",
@@ -1811,11 +2236,13 @@
             "question-container-7",
             "question-container-9",
             "question-container-10",
+            "question-container-14",
+            "question-container-15",
             "question-container-11",
             "question-container-12"
           ],
           "markers": true,
-          "logic": "1728:1k3qxq"
+          "logic": "2877:1q9titd"
         },
         "minimum": {
           "values": {
@@ -1826,6 +2253,8 @@
             "ej202_court_mailing": "ej202_court_mailing",
             "ej202_court_city": "ej202_court_city",
             "ej202_court_zip": "90210",
+            "ej202_role": "I am the judgment debtor (the judgment is against me), and the creditor's Application for Reinstatement of Judgment Lien (form EJ-200) was mailed to me",
+            "ej202_role_dropdown": "I am the judgment debtor (the judgment is against me), and the creditor's Application for Reinstatement of Judgment Lien (form EJ-200) was mailed to me",
             "case_number": "case_number",
             "ej202_plaintiff_name": "ej202_plaintiff_name",
             "ej202_defendant_name": "ej202_defendant_name",
@@ -1843,6 +2272,8 @@
             "ej202_fax": "(555) 555-5555",
             "ej202_debtor_name": "ej202_debtor_name",
             "ej202_application_date": "2024-06-15",
+            "ej202_mailed_where": "To an address in another state",
+            "ej202_mailed_where_dropdown": "To an address in another state",
             "ej202_creditor_name": "ej202_creditor_name",
             "ej202_returned": "They have not returned all of it",
             "ej202_returned_dropdown": "They have not returned all of it",
@@ -1862,6 +2293,8 @@
             "ej202_court_city_and_zip": "ej202_court_city 90210",
             "ej202_has_lawyer_no": true,
             "ej202_returned_they_have_not_returned_all_of_it": true,
+            "ej202_role_debtor": true,
+            "ej202_mailed_where_us": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -1873,6 +2306,7 @@
           },
           "shown": [
             "question-container-1",
+            "question-container-13",
             "question-container-2",
             "question-container-3",
             "question-container-4",
@@ -1881,13 +2315,15 @@
             "question-container-8",
             "question-container-9",
             "question-container-10",
+            "question-container-14",
+            "question-container-15",
             "question-container-11",
             "question-container-12"
           ],
           "markers": true,
-          "logic": "1728:1k3qxq"
+          "logic": "2877:1q9titd"
         },
-        "bakedAt": "2026-12-10T01:50:04.176Z"
+        "bakedAt": "2026-12-22T23:35:29.926Z"
       },
       "section": {
         "maximum": {
@@ -1899,6 +2335,8 @@
             "ej202_court_mailing": "ej202_court_mailing Maria Elena Rodriguez-Vasquez 1847 Northx[end]",
             "ej202_court_city": "ej202_court_city Maria Elen[end]",
             "ej202_court_zip": "90210",
+            "ej202_role": "I am the judgment debtor (the judgment is against me), and the creditor's Application for Reinstatement of Judgment Lien (form EJ-200) was mailed to me",
+            "ej202_role_dropdown": "I am the judgment debtor (the judgment is against me), and the creditor's Application for Reinstatement of Judgment Lien (form EJ-200) was mailed to me",
             "case_number": "case_number Maria Elena Rodriguez[end]",
             "ej202_plaintiff_name": "ej202_plaintiff_name Maria Elena Rodriguez-Vasquez[end]",
             "ej202_defendant_name": "ej202_defendant_name Maria Elena Rodriguez-Vasquez[end]",
@@ -1920,6 +2358,8 @@
             "ej202_lawyer_email": "test@example.com",
             "ej202_debtor_name": "ej202_debtor_name Maria Elena Rodriguez-Vasquez 1847 Northx[end]",
             "ej202_application_date": "2024-06-15",
+            "ej202_mailed_where": "To an address in another state",
+            "ej202_mailed_where_dropdown": "To an address in another state",
             "ej202_creditor_name": "ej202_creditor_name Maria Elena Rodriguez-Vasqu[end]",
             "ej202_returned": "They have not returned all of it",
             "ej202_returned_dropdown": "They have not returned all of it",
@@ -1941,6 +2381,8 @@
             "ej202_court_city_and_zip": "ej202_court_city Maria Elen[end] 90210",
             "ej202_has_lawyer_yes": true,
             "ej202_returned_they_have_not_returned_all_of_it": true,
+            "ej202_role_debtor": true,
+            "ej202_mailed_where_us": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -1952,6 +2394,7 @@
           },
           "shown": [
             "question-container-1",
+            "question-container-13",
             "question-container-2",
             "question-container-3",
             "question-container-4",
@@ -1959,11 +2402,13 @@
             "question-container-7",
             "question-container-9",
             "question-container-10",
+            "question-container-14",
+            "question-container-15",
             "question-container-11",
             "question-container-12"
           ],
           "markers": true,
-          "logic": "1721:18hmg4x"
+          "logic": "2877:1q9titd"
         },
         "minimum": {
           "values": {
@@ -1974,6 +2419,8 @@
             "ej202_court_mailing": "ej202_court_mailing",
             "ej202_court_city": "ej202_court_city",
             "ej202_court_zip": "90210",
+            "ej202_role": "I am the judgment debtor (the judgment is against me), and the creditor's Application for Reinstatement of Judgment Lien (form EJ-200) was mailed to me",
+            "ej202_role_dropdown": "I am the judgment debtor (the judgment is against me), and the creditor's Application for Reinstatement of Judgment Lien (form EJ-200) was mailed to me",
             "case_number": "case_number",
             "ej202_plaintiff_name": "ej202_plaintiff_name",
             "ej202_defendant_name": "ej202_defendant_name",
@@ -1991,6 +2438,8 @@
             "ej202_fax": "(555) 555-5555",
             "ej202_debtor_name": "ej202_debtor_name",
             "ej202_application_date": "2024-06-15",
+            "ej202_mailed_where": "To an address in another state",
+            "ej202_mailed_where_dropdown": "To an address in another state",
             "ej202_creditor_name": "ej202_creditor_name",
             "ej202_returned": "They have not returned all of it",
             "ej202_returned_dropdown": "They have not returned all of it",
@@ -2010,6 +2459,8 @@
             "ej202_court_city_and_zip": "ej202_court_city 90210",
             "ej202_has_lawyer_no": true,
             "ej202_returned_they_have_not_returned_all_of_it": true,
+            "ej202_role_debtor": true,
+            "ej202_mailed_where_us": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -2021,6 +2472,7 @@
           },
           "shown": [
             "question-container-1",
+            "question-container-13",
             "question-container-2",
             "question-container-3",
             "question-container-4",
@@ -2029,15 +2481,17 @@
             "question-container-8",
             "question-container-9",
             "question-container-10",
+            "question-container-14",
+            "question-container-15",
             "question-container-11",
             "question-container-12"
           ],
           "markers": true,
-          "logic": "1721:18hmg4x"
+          "logic": "2877:1q9titd"
         },
-        "bakedAt": "2026-12-10T01:50:18.524Z"
+        "bakedAt": "2026-12-22T23:35:29.926Z"
       }
     },
-    "bakedAt": "2026-12-10T01:50:18.524Z"
+    "bakedAt": "2026-12-22T23:35:29.927Z"
   }
 }

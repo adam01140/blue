@@ -209,15 +209,38 @@
   "checklists": {
     "spousal-or-domestic-partner-property-petition": [
       {
-        "text": "Read every page. Check names, dates, and the description of each property. Sign the petition (DE-221). The forms you sign are dated today. If you sign on a later day, cross out the date and write the day you sign. Attach copies of the will and any codicils, and any written property agreement between you and your spouse or partner."
+        "text": "Read every page. Check names, dates, and the description of each property in Attachments 7a and 7b."
       },
       {
-        "text": "Sign the fee waiver request (FW-001). File it with your petition and the fee waiver order (FW-003). The top of the order is filled in. The judge fills in the rest.",
+        "text": "Sign and date the petition (DE-221) at the end, under penalty of perjury. The forms you sign are dated today. If you sign on a later day, cross out the date and write the day you sign.",
         "if": {
-          "anyForms": [
-            "FW-001",
-            "FW-003"
-          ]
+          "answer": {
+            "psp_has_lawyer": "No"
+          }
+        }
+      },
+      {
+        "text": "You sign the petition (DE-221) under penalty of perjury, and your lawyer, {{psp_lawyer_name}}, signs it too. The forms are dated today. If you sign on a later day, cross out the date and write the day you sign.",
+        "if": {
+          "answer": {
+            "psp_has_lawyer": "Yes"
+          }
+        }
+      },
+      {
+        "text": "Attach copies of the will and any codicils as Attachment 4c, with a typed copy of any handwritten one and an English translation of any in another language (item 4c).",
+        "if": {
+          "answer": {
+            "psp_has_will": "Yes"
+          }
+        }
+      },
+      {
+        "text": "Attach a copy of your written agreement about dividing the community property as Attachment 8 (item 8).",
+        "if": {
+          "answer": {
+            "psp_agreement": "Yes"
+          }
         }
       },
       {
@@ -229,19 +252,96 @@
         }
       },
       {
-        "text": "File the original and a copy with the probate clerk in the county where your spouse or partner lived. If they lived outside California, use the county where they left property. Pay the $435 fee, unless you ask for a fee waiver. The clerk gives you a hearing date."
+        "text": "Sign the fee waiver request (FW-001). File it with your petition and the fee waiver order (FW-003). The top of the order is filled in. The judge fills in the rest.",
+        "if": {
+          "anyForms": [
+            "FW-001",
+            "FW-003"
+          ]
+        }
       },
       {
-        "text": "House or land: within 150 days after the death, file a Change in Ownership Statement, Death of Real Property Owner (BOE-502-D) with the county assessor where it is. It doesn't go to the court. A transfer to a spouse or partner usually isn't reassessed, but filing late can bring a penalty."
+        "text": "File the original and a copy with the probate clerk under the estate's case number, {{case_number}}. Pay the $435 fee, unless you ask for a fee waiver.",
+        "if": {
+          "answer": {
+            "psp_has_case_number": "Yes"
+          }
+        }
       },
       {
-        "text": "Write the hearing date on the notice of hearing (DE-120)."
+        "text": "File the original and a copy with the probate clerk in the county where your spouse or partner lived. If they lived outside California, use the county where they left property. Pay the $435 fee, unless you ask for a fee waiver. The clerk gives you a hearing date.",
+        "if": {
+          "answer": {
+            "psp_has_case_number": "No"
+          }
+        }
       },
       {
-        "text": "Have an adult who is not you mail the petition and the notice of hearing to everyone listed in the petition. Do it at least 15 days before the hearing."
+        "text": "Write the hearing date, time and department on the petition (DE-221), the notice of hearing (DE-120) and the order (DE-226).",
+        "if": {
+          "answer": {
+            "psp_hearing_known": "No"
+          }
+        }
       },
       {
-        "text": "The person who mailed the papers fills in and signs the proof of mailing on page 2 of the notice of hearing. File it with the clerk before the hearing."
+        "text": "House or land: within 150 days after the death, file a Change in Ownership Statement, Death of Real Property Owner (BOE-502-D) with the county assessor where it is. It doesn't go to the court. A transfer to a spouse or partner usually isn't reassessed, but filing late can bring a penalty.",
+        "if": {
+          "ticked": [
+            "psp_p7a_1_apn",
+            "psp_p7a_2_apn",
+            "psp_p7a_3_apn",
+            "psp_p7a_4_apn",
+            "psp_p7a_5_apn",
+            "psp_p7a_6_apn",
+            "psp_p7a_7_apn",
+            "psp_p7a_8_apn",
+            "psp_p7a_9_apn",
+            "psp_p7a_10_apn",
+            "psp_p7b_1_apn",
+            "psp_p7b_2_apn",
+            "psp_p7b_3_apn",
+            "psp_p7b_4_apn",
+            "psp_p7b_5_apn",
+            "psp_p7b_6_apn",
+            "psp_p7b_7_apn",
+            "psp_p7b_8_apn",
+            "psp_p7b_9_apn",
+            "psp_p7b_10_apn"
+          ]
+        }
+      },
+      {
+        "text": "You asked for a probate referee (item 1c). An inventory and appraisal isn't required for this petition. Once the court appoints the referee, send them an Inventory and Appraisal (DE-160) listing the property to value, with papers that show what each item is. The State Controller lists referees by county at sco.ca.gov.",
+        "if": {
+          "ticked": [
+            "psp_requests_immediate_appointment_of_a_probate_referee"
+          ]
+        }
+      },
+      {
+        "text": "Have an adult who is not you mail the notice of hearing (DE-120) and a copy of the petition to everyone listed in the petition (items 9 to 11). Do it at least 15 days before the hearing (Probate Code sections 1220 and 13655).",
+        "if": {
+          "answer": {
+            "psp120_proof_now": "No, not yet"
+          }
+        }
+      },
+      {
+        "text": "The person who mailed the papers fills in and signs the proof of mailing on page 2 of the notice of hearing. File it with the clerk before the hearing.",
+        "if": {
+          "answer": {
+            "psp120_proof_now": "No, not yet"
+          }
+        }
+      },
+      {
+        "text": "The notice of hearing (DE-120) must be mailed at least 15 days before the hearing to everyone listed in the petition (Probate Code sections 1220 and 13655). Check that it was. {{psp120_server_name}} signs the proof of mailing on page 2. File it with the clerk before the hearing.",
+        "if": {
+          "answer": {
+            "psp120_proof_now": "Yes"
+          }
+        }
       },
       {
         "text": "Follow your court's rule for turning in the proposed order (DE-226). Some courts want it a few days before the hearing."
@@ -253,7 +353,34 @@
         "text": "Go to the hearing. If the judge signs the order, get certified copies from the clerk."
       },
       {
-        "text": "Record a certified copy of the order with the county recorder where any real property is. The recorder may also ask for a Preliminary Change of Ownership Report. Show copies to banks and others to move accounts into your name."
+        "text": "Record a certified copy of the order with the county recorder where the real property is. The recorder may also ask for a Preliminary Change of Ownership Report.",
+        "if": {
+          "ticked": [
+            "psp_p7a_1_apn",
+            "psp_p7a_2_apn",
+            "psp_p7a_3_apn",
+            "psp_p7a_4_apn",
+            "psp_p7a_5_apn",
+            "psp_p7a_6_apn",
+            "psp_p7a_7_apn",
+            "psp_p7a_8_apn",
+            "psp_p7a_9_apn",
+            "psp_p7a_10_apn",
+            "psp_p7b_1_apn",
+            "psp_p7b_2_apn",
+            "psp_p7b_3_apn",
+            "psp_p7b_4_apn",
+            "psp_p7b_5_apn",
+            "psp_p7b_6_apn",
+            "psp_p7b_7_apn",
+            "psp_p7b_8_apn",
+            "psp_p7b_9_apn",
+            "psp_p7b_10_apn"
+          ]
+        }
+      },
+      {
+        "text": "Show certified copies of the order to banks and others to move the property into your name."
       }
     ]
   }

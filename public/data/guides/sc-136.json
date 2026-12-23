@@ -34,6 +34,10 @@
         {
           "text": "You're the one who owes the money. Your Statement of Assets (SC-133) is a different form.",
           "card": "sc-133"
+        },
+        {
+          "text": "The debtor filed for bankruptcy. Collection stops while the case is open: ask the bankruptcy court or a lawyer first.",
+          "card": null
         }
       ]
     },
@@ -203,6 +207,14 @@
         "text": "Before you file, make sure every statement in item 5 of SC-136 is still true. The judgment isn't paid, and the debtor hasn't sent you a Statement of Assets (SC-133)."
       },
       {
+        "text": "You don't know whether the debtor filed for bankruptcy. Check before you file SC-136: search the debtor's name in the federal courts' online records (PACER, pacer.uscourts.gov), or ask the bankruptcy court's clerk. A bankruptcy stops collection (11 U.S.C. section 362).",
+        "if": {
+          "answer": {
+            "cdexam_bankruptcy": "I don't know"
+          }
+        }
+      },
+      {
         "text": "Your SC-136 has the hearing date the clerk gave you on page 1. The papers must be handed to {{cdexam_debtor_name}} at least 30 days before that date, so set up service right after you file.",
         "if": {
           "ticked": [
@@ -224,10 +236,9 @@
       {
         "text": "Put the extra page that lists the other parties right behind SC-136. It goes with the original and every copy.",
         "if": {
-          "answerAny": {
-            "cdexam_more_plaintiffs": "Yes",
-            "cdexam_more_defendants": "Yes"
-          }
+          "anyForms": [
+            "MC-025"
+          ]
         }
       },
       {

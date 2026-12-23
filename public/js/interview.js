@@ -1137,6 +1137,71 @@
     };
   }
 
+  /* ---- Next answers for the page in front of the filer -------------------------------- */
+  // Each page's Next is worked out by its own controller (the generator's questionNavControllers), which counts a box
+  // on a page that is not on screen as nothing to wait on, and only its own Next and Back worked it out again on
+  // arrival. Answers kept in this browser come back on the page the person left (restoreDraft, below, shows it with
+  // navigateSection), and that page kept the Next it had while out of sight: on the Request for Interpreter's
+  // third-witness page, its court date not yet typed, Next was ready, and a press went on past the date, because the
+  // page then moved on anyway under its own "Please Complete All Questions" (December 22, 2026). Pages built since do
+  // both of these themselves (generate.js marks navigateSection.fwNextAnswersPage); on pages built before:
+  //   - every page shown works its Next out again;
+  //   - a press on Next whose page check fails keeps the filer on the page (the last page's Next, which finishes the
+  //     form, too), with the first question Next waits on in front of them (one question at a time: the only one drawn).
+  // Tested by tools/tests/section-next.test.js ("kept answers").
+  function nextAnswersShownPage(toUnanswered) {
+    var sec = form.querySelector('.section.active');
+    var controller = sec && window.questionNavControllers && window.questionNavControllers[sec.id];
+    if (typeof controller !== 'function') return;
+    var at;
+    if (toUnanswered && typeof window.fwQuestionAnswered === 'function') {
+      var items = sec.querySelectorAll('.question-container.question-item');
+      for (var i = 0; i < items.length; i++) {
+        if (!items[i].classList.contains('hidden') && !window.fwQuestionAnswered(items[i])) { at = i; break; }
+      }
+    }
+    try { controller(at); } catch (e) { /* a page whose controller is not set up yet */ }
+  }
+  if (typeof window.navigateSection === 'function' && !window.navigateSection.fwNextAnswersPage
+      && window.__FORM_QUESTION_STYLE__ !== 'all') {
+    var pageNavigateSection = window.navigateSection;
+    window.navigateSection = function (sectionNumber) {
+      var out = pageNavigateSection.apply(this, arguments);
+      if (sectionNumber !== 'end') nextAnswersShownPage(false);
+      return out;
+    };
+    window.navigateSection.fwNextAnswersPage = true;
+    if (typeof window.validateAndProceed === 'function') {
+      var pageValidateAndProceed = window.validateAndProceed;
+      window.validateAndProceed = function () {
+        var result = pageValidateAndProceed.apply(this, arguments);
+        if (result !== false) return result;
+        // The page has said "Please Complete All Questions". 'alert' is the answer its Next stays on the page for
+        // (and takes the page back off the history); false went on to the next page.
+        nextAnswersShownPage(true);
+        return 'alert';
+      };
+    }
+  }
+  // The last page's Next finishes the form (the generator's 'submit' Next), and finishing never asked the page's check:
+  // a Next left ready with a box empty finished the form without the box. Heard before the button's own listener, on
+  // every page whose generator didn't do it (navigateSection.fwFinishAnswersPage marks those that do: built later on
+  // December 22, 2026; pages built earlier that day have the two parts above but not this one).
+  if (typeof window.navigateSection === 'function' && !window.navigateSection.fwFinishAnswersPage
+      && window.__FORM_QUESTION_STYLE__ !== 'all') {
+    document.addEventListener('click', function (e) {
+      var next = e.target && e.target.closest && e.target.closest('.question-next');
+      if (!next || next.disabled || next.hasAttribute('disabled') || next.dataset.advanceMode !== 'submit') return;
+      var section = next.closest('.section');
+      if (!section || typeof window.validateCurrentSection !== 'function') return;
+      if (window.validateCurrentSection(section.id.replace('section', ''), true)) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      if (typeof window.showValidationPopup === 'function') window.showValidationPopup();
+      nextAnswersShownPage(true);
+    }, true);
+  }
+
   /* ---- A press on a Next that isn't ready says why ------------------------------------- */
   // The generator keeps Next disabled until every question in the section is answered, and a
   // disabled button does nothing when pressed: someone who missed a question had no way to find it.

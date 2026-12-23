@@ -210,10 +210,23 @@
     "text": "Check the box under the title. FormStar checked 'Hearing on shortened time', or 'Without hearing' if you asked for an order without one. 'Without hearing' needs item 6b to explain why the judge must act right away."
    },
    {
-    "text": "Sign and date the application in both places. You sign under penalty of perjury."
+    "text": "Sign and date the application in both places. You sign under penalty of perjury.",
+    "if": {
+     "answer": {
+      "ej157_has_lawyer": "No"
+     }
+    }
    },
    {
-    "text": "This asks only about the protected amount. To protect more, like money from your paychecks or Social Security, also file a Claim of Exemption (EJ-160) with the levying officer. Do it within 15 days after the Notice of Levy was handed to you, or 20 days if it was mailed. Form EJ-155 lists the money that's protected.",
+    "text": "Your lawyer, {{ej157_lawyer_name}}, signs the application on the first signature line. {{ej157_declaration_name}} signs the declaration under it, under penalty of perjury.",
+    "if": {
+     "answer": {
+      "ej157_has_lawyer": "Yes"
+     }
+    }
+   },
+   {
+    "text": "This asks only about the protected amount. To protect more, like money from your paychecks or Social Security, also file a Claim of Exemption (EJ-160) with the levying officer. FormStar's \"Claim of Exemption (bank account or property levy)\" interview makes it. Do it within 15 days after the Notice of Levy was handed to you, or 20 days if it was mailed. Form EJ-155 lists the money that's protected.",
     "if": {
      "ticked": [
       "ej157_applicant_debtor"
@@ -222,6 +235,15 @@
    },
    {
     "text": "Tell the other side about your request by 10 a.m. the court day before the judge looks at it. You can tell them in person, or by phone, fax, voicemail, overnight mail, or email if the case allows email. Then fill in and sign the notice declaration (EJ-158)."
+   },
+   {
+    "text": "You gave no phone number. The court may call, or let people take part by phone or video, so plan to go to the court in person when it considers your application. Check your mail every day until the court decides.",
+    "if": {
+     "answer": {
+      "ej157_has_lawyer": "No",
+      "ej157_phone": ""
+     }
+    }
    },
    {
     "text": "Give the other side copies of all your papers as soon as you can, before the court date. Write how you did it on EJ-158."
@@ -233,7 +255,12 @@
     "text": "Before the judge considers it, file EJ-157, EJ-158, and EJ-159 with the clerk at the court that issued the judgment. Attach copies of the Writ of Execution (EJ-130) and each Notice of Levy (EJ-150). Keep any extra pages (MC-025) behind the form they go with. Bring extra copies for the clerk to stamp."
    },
    {
-    "text": "Pay the filing fee when you file, unless you are asking for a fee waiver."
+    "text": "Pay the filing fee when you file. The clerk can tell you how much it is.",
+    "if": {
+     "answer": {
+      "ej157_fee_waiver": "No"
+     }
+    }
    },
    {
     "text": "File your fee waiver request (FW-001) with your other forms. Also give the clerk its order (FW-003). Its top is filled in, and the judge fills in the rest.",
@@ -241,6 +268,14 @@
      "anyForms": [
       "FW-001"
      ]
+    }
+   },
+   {
+    "text": "You asked for an order without a hearing (item 6b). The judge may still set a hearing on shortened time. If so, the order (EJ-159) gives its date and the day to serve the papers by.",
+    "if": {
+     "answer": {
+      "ej157_hearing": "I ask for an order without a hearing, to prevent an immediate loss"
+     }
     }
    },
    {

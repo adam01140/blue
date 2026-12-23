@@ -825,8 +825,8 @@
       "sectionName": "Your Request",
       "questions": [
         {
-          "questionId": 3,
-          "text": "Did you go to the trial?",
+          "questionId": 25,
+          "text": "What do you want the court to do about the judgment?",
           "type": "dropdown",
           "logic": {
             "enabled": true,
@@ -834,6 +834,163 @@
               {
                 "prevQuestion": "1",
                 "prevAnswer": "I am asking the court to correct or cancel a small claims judgment"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "Fix a clerical mistake in the judgment, or cancel it because the court applied the wrong law",
+                "type": "checkbox",
+                "nodeId": "correct_purpose_fix",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Have the case decided again because I disagree with the decision",
+                "type": "checkbox",
+                "nodeId": "correct_purpose_appeal",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Cancel the judgment because I missed the trial",
+                "type": "checkbox",
+                "nodeId": "correct_purpose_vacate",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Pay the judgment in installments",
+                "type": "checkbox",
+                "nodeId": "correct_purpose_payments",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Fix a name before the hearing",
+                "type": "checkbox",
+                "nodeId": "correct_purpose_name",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Something else",
+                "type": "checkbox",
+                "nodeId": "correct_purpose_other",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "25",
+                "prevAnswer": "Have the case decided again because I disagree with the decision",
+                "message": "This request is not an appeal, and it doesn't give you more time to appeal (form SC-108). To have the case decided again, you appeal (form SC-140; Code of Civil Procedure section 116.710). File it within 30 days after the Notice of Entry of Judgment was mailed or handed to you. You can appeal only the decision on a claim against you, not on your own claim. FormStar makes it in its \"Notice of Appeal (Small Claims)\" interview. If you want to fix a mistake in the judgment, or cancel it because the court applied the wrong law, go back and choose the first answer."
+              },
+              {
+                "prevQuestion": "25",
+                "prevAnswer": "Cancel the judgment because I missed the trial",
+                "message": "If you missed the trial, you ask to cancel the judgment with a different request (form SC-135; Code of Civil Procedure section 116.720). File it within 30 days after the Notice of Entry of Judgment was mailed to you. FormStar makes it in its \"Motion to Vacate Judgment (Small Claims)\" interview. If you want to fix a mistake in the judgment, or cancel it because the court applied the wrong law, go back and choose the first answer."
+              },
+              {
+                "prevQuestion": "25",
+                "prevAnswer": "Pay the judgment in installments",
+                "message": "To ask to pay a small claims judgment over time, there is a separate request made just for that (form SC-220; Code of Civil Procedure section 116.620). FormStar makes it in its \"Request to Make Payments (Small Claims)\" interview. If you want to fix a mistake in the judgment, or cancel it because the court applied the wrong law, go back and choose the first answer."
+              },
+              {
+                "prevQuestion": "25",
+                "prevAnswer": "Fix a name before the hearing",
+                "message": "This request is for a judgment the court already made (form SC-108; Code of Civil Procedure section 116.725). To fix a party's name before the hearing, there is a separate request made just for that (form SC-114; Code of Civil Procedure section 116.560). FormStar makes it in its \"Request to Amend Party Name Before Hearing (Small Claims)\" interview."
+              },
+              {
+                "prevQuestion": "25",
+                "prevAnswer": "Something else",
+                "message": "This request only fixes a clerical mistake in a judgment, or cancels it because the court applied the wrong law (form SC-108; Code of Civil Procedure section 116.725). To ask the court for a different order in a small claims case, use a Request for Court Order (form SC-105; California Rules of Court, rule 3.2107). FormStar makes it in its \"Request for Court Order and Answer (Small Claims)\" interview. Your county's free small claims advisor can help you choose."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Some requests in a small claims case have their own form, which FormStar also makes. This one only fixes a clerical mistake in the judgment, like a wrong amount or a misspelled name, or cancels the judgment because the court applied the wrong law. Your county's free small claims advisor can help you choose."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "Fix a clerical mistake in the judgment, or cancel it because the court applied the wrong law",
+            "Have the case decided again because I disagree with the decision",
+            "Cancel the judgment because I missed the trial",
+            "Pay the judgment in installments",
+            "Fix a name before the hearing",
+            "Something else"
+          ],
+          "labels": [],
+          "nameId": "correct_purpose",
+          "placeholder": ""
+        },
+        {
+          "questionId": 3,
+          "text": "Did you go to the trial?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "25",
+                "prevAnswer": "Fix a clerical mistake in the judgment, or cancel it because the court applied the wrong law"
               }
             ]
           },
@@ -982,7 +1139,7 @@
               {
                 "prevQuestion": "24",
                 "prevAnswer": "No, more than 30 days ago",
-                "message": "A Request to Correct or Cancel Judgment must be filed no later than 30 days after the clerk mailed the Notice of Entry of Judgment (form SC-108). That time has passed. Ask your county's free small claims advisor what you can still do."
+                "message": "A Request to Correct or Cancel Judgment must be filed no later than 30 days after the clerk mailed the Notice of Entry of Judgment (form SC-108; Code of Civil Procedure section 116.725). That time has passed. If the mistake is a party's name, you can still ask the judge to fix it for a good reason (Code of Civil Procedure section 116.630). Ask your county's free small claims advisor which form your court uses for that, or what else you can still do."
               }
             ]
           },
@@ -1041,8 +1198,8 @@
           "placeholder": ""
         },
         {
-          "questionId": 4,
-          "text": "Are you a plaintiff or a defendant in this case?",
+          "questionId": 26,
+          "text": "Are you asking for a business or other organization, not for yourself?",
           "type": "dropdown",
           "logic": {
             "enabled": true,
@@ -1054,6 +1211,221 @@
               {
                 "prevQuestion": "24",
                 "prevAnswer": "No, more than 30 days ago"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "No, for myself",
+                "type": "checkbox",
+                "nodeId": "correct_requester_business_no",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Yes, for a business or organization",
+                "type": "checkbox",
+                "nodeId": "correct_requester_business_yes",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "For example a company, a partnership or a nonprofit that is a plaintiff or defendant in the case. If you are, give the business's name as the case shows it when you're asked for your name."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "No, for myself",
+            "Yes, for a business or organization"
+          ],
+          "labels": [],
+          "nameId": "correct_requester_business",
+          "placeholder": ""
+        },
+        {
+          "questionId": 27,
+          "text": "Who will sign this request for the business? Give their name and job title.",
+          "type": "text",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "26",
+                "prevAnswer": "No, for myself"
+              },
+              {
+                "prevQuestion": "26",
+                "prevAnswer": "Yes, for a business or organization"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Only an owner, partner, officer, director or regular employee may act for a business in small claims (Code of Civil Procedure section 116.540). For example: Karen J. Liu, Office Manager. The form prints this where it asks for the signer's name."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "correct_requester_signer",
+          "placeholder": "",
+          "askedOnlyWhen": {
+            "filled": "correct_requester_business_yes",
+            "why": "Asked only for a business: its request is signed by a person who may act for it (CCP 116.540(b)-(c)), whose name and title print on the signature line."
+          }
+        },
+        {
+          "questionId": 4,
+          "text": "Are you a plaintiff or a defendant in this case?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "27",
+                "prevAnswer": "Any Text"
+              },
+              {
+                "prevQuestion": "26",
+                "prevAnswer": "No, for myself"
+              },
+              {
+                "prevQuestion": "26",
+                "prevAnswer": "Yes, for a business or organization"
               }
             ]
           },
@@ -1249,7 +1621,7 @@
           "allFieldsInOrder": [
             {
               "type": "label",
-              "label": "Your full name",
+              "label": "Your full name, or the business's name",
               "nodeId": "correct_requester_name",
               "order": 1,
               "prefill": ""
@@ -1651,7 +2023,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "Give the facts, and the law you say should have been applied."
+            "text": "Give the facts, and the law you say should have been applied. This is only for a mistake about the law. If you disagree with what the judge believed about the facts or the evidence, that is for an appeal (form SC-140), not this request."
           },
           "infoBox": {
             "enabled": false,
@@ -2000,7 +2372,7 @@
           "allFieldsInOrder": [
             {
               "type": "label",
-              "label": "Your full name",
+              "label": "Your full name, or the business's name",
               "nodeId": "correct_answerer_name",
               "order": 1,
               "prefill": ""
@@ -2029,8 +2401,8 @@
           "nodeId": "correct_answerer"
         },
         {
-          "questionId": 5,
-          "text": "Are you a plaintiff or a defendant in this case?",
+          "questionId": 28,
+          "text": "Are you answering for a business or other organization, not for yourself?",
           "type": "dropdown",
           "logic": {
             "enabled": true,
@@ -2038,6 +2410,221 @@
               {
                 "prevQuestion": "1",
                 "prevAnswer": "I am answering a Request to Correct or Cancel Judgment that someone else filed"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "No, for myself",
+                "type": "checkbox",
+                "nodeId": "correct_answerer_business_no",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Yes, for a business or organization",
+                "type": "checkbox",
+                "nodeId": "correct_answerer_business_yes",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "For example a company, a partnership or a nonprofit that is a plaintiff or defendant in the case. If you are, the name you gave is the business's name, as the case shows it."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "No, for myself",
+            "Yes, for a business or organization"
+          ],
+          "labels": [],
+          "nameId": "correct_answerer_business",
+          "placeholder": ""
+        },
+        {
+          "questionId": 29,
+          "text": "Who will sign this answer for the business? Give their name and job title.",
+          "type": "text",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "28",
+                "prevAnswer": "No, for myself"
+              },
+              {
+                "prevQuestion": "28",
+                "prevAnswer": "Yes, for a business or organization"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Only an owner, partner, officer, director or regular employee may act for a business in small claims (Code of Civil Procedure section 116.540). For example: Karen J. Liu, Office Manager. The form prints this where it asks for the signer's name."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "correct_answerer_signer",
+          "placeholder": "",
+          "askedOnlyWhen": {
+            "filled": "correct_answerer_business_yes",
+            "why": "Asked only for a business: its answer is signed by a person who may act for it (CCP 116.540(b)-(c)), whose name and title print on the signature line."
+          }
+        },
+        {
+          "questionId": 5,
+          "text": "Are you a plaintiff or a defendant in this case?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "29",
+                "prevAnswer": "Any Text"
+              },
+              {
+                "prevQuestion": "28",
+                "prevAnswer": "No, for myself"
+              },
+              {
+                "prevQuestion": "28",
+                "prevAnswer": "Yes, for a business or organization"
               }
             ]
           },
@@ -2872,7 +3459,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 4,
-  "questionCounter": 25,
+  "questionCounter": 30,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Request to Correct or Cancel Judgment (Small Claims)",
@@ -3087,13 +3674,28 @@
       }
     },
     {
+      "nameId": "correct_requester_signed_as",
+      "_why": "Helper for item 5's printed name: for a business, the person who signs for it with their title (CCP 116.540(b)-(c)); otherwise the person asking, from item 1.",
+      "joinWhenTicked": {
+        "when": "correct_requester_business_yes",
+        "fields": [
+          "correct_requester_signer"
+        ],
+        "otherwise": [
+          "correct_requester_name"
+        ],
+        "separator": ""
+      }
+    },
+    {
       "nameId": "correct_signer_name",
-      "_why": "Item 5: the name of the person asking, from item 1.",
+      "_why": "Item 5: the name of the person who signs the Request (for a business, its owner, officer or employee with their title), only on a Request.",
       "joinWhenTicked": {
         "when": "correct_role_request",
         "fields": [
-          "correct_requester_name"
-        ]
+          "correct_requester_signed_as"
+        ],
+        "separator": ""
       }
     },
     {
@@ -3131,13 +3733,28 @@
       }
     },
     {
+      "nameId": "correct_answerer_signed_as",
+      "_why": "Helper for item 9's printed name: for a business, the person who signs for it with their title (CCP 116.540(b)-(c)); otherwise the person answering, from item 6.",
+      "joinWhenTicked": {
+        "when": "correct_answerer_business_yes",
+        "fields": [
+          "correct_answerer_signer"
+        ],
+        "otherwise": [
+          "correct_answerer_name"
+        ],
+        "separator": ""
+      }
+    },
+    {
       "nameId": "correct_answer_signer_name",
-      "_why": "Item 9: the name of the person answering, from item 6.",
+      "_why": "Item 9: the name of the person who signs the Answer (for a business, its owner, officer or employee with their title), only on an Answer.",
       "joinWhenTicked": {
         "when": "correct_role_answer",
         "fields": [
-          "correct_answerer_name"
-        ]
+          "correct_answerer_signed_as"
+        ],
+        "separator": ""
       }
     }
   ],
@@ -3174,10 +3791,15 @@
             "court_zip_code": "90210",
             "case_number": "case_number Maria Elena Ro[end]",
             "case_name": "case_name Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Av[end]",
+            "correct_purpose": "Fix a clerical mistake in the judgment, or cancel it because the court applied the wrong law",
+            "correct_purpose_dropdown": "Fix a clerical mistake in the judgment, or cancel it because the court applied the wrong law",
             "correct_trial": "I went to the trial",
             "correct_trial_dropdown": "I went to the trial",
             "correct_in_time": "Yes, 30 days ago or less",
             "correct_in_time_dropdown": "Yes, 30 days ago or less",
+            "correct_requester_business": "Yes, for a business or organization",
+            "correct_requester_business_dropdown": "Yes, for a business or organization",
+            "correct_requester_signer": "correct_requester_signer",
             "correct_requester_side": "A plaintiff",
             "correct_requester_side_dropdown": "A plaintiff",
             "correct_requester_name": "correct_requester_name Maria Elena Rod[end]",
@@ -3220,13 +3842,16 @@
             "court_state_zip": "CA 90210",
             "court_street_address": "court_street, court_city, CA 90210",
             "case_short_title": "case_name Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Av[end]",
-            "correct_signer_name": "correct_requester_name Maria Elena Rod[end]",
+            "correct_requester_signed_as": "correct_requester_signer",
+            "correct_signer_name": "correct_requester_signer",
             "user_county": "Los Angeles County",
             "correct_role_request": true,
             "correct_trial_went": true,
             "correct_requester_plaintiff": true,
             "correct_ask_correct": true,
             "correct_in_time_yes": true,
+            "correct_purpose_fix": true,
+            "correct_requester_business_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -3242,8 +3867,11 @@
             "question-container-21",
             "question-container-22",
             "question-container-23",
+            "question-container-25",
             "question-container-3",
             "question-container-24",
+            "question-container-26",
+            "question-container-27",
             "question-container-4",
             "question-container-6",
             "question-container-10",
@@ -3253,7 +3881,7 @@
             "question-container-19"
           ],
           "markers": true,
-          "logic": "8047:znye5n"
+          "logic": "9658:18ua83u"
         },
         "minimum": {
           "values": {
@@ -3271,10 +3899,14 @@
             "court_zip_code": "90210",
             "case_number": "case_number",
             "case_name": "case_name",
+            "correct_purpose": "Fix a clerical mistake in the judgment, or cancel it because the court applied the wrong law",
+            "correct_purpose_dropdown": "Fix a clerical mistake in the judgment, or cancel it because the court applied the wrong law",
             "correct_trial": "I went to the trial",
             "correct_trial_dropdown": "I went to the trial",
             "correct_in_time": "Yes, 30 days ago or less",
             "correct_in_time_dropdown": "Yes, 30 days ago or less",
+            "correct_requester_business": "No, for myself",
+            "correct_requester_business_dropdown": "No, for myself",
             "correct_requester_side": "A plaintiff",
             "correct_requester_side_dropdown": "A plaintiff",
             "correct_requester_name": "correct_requester_name",
@@ -3290,6 +3922,7 @@
             "court_state_zip": "CA 90210",
             "court_street_address": "court_street, court_city, CA 90210",
             "case_short_title": "case_name",
+            "correct_requester_signed_as": "correct_requester_name",
             "correct_signer_name": "correct_requester_name",
             "user_county": "Los Angeles County",
             "correct_role_request": true,
@@ -3297,6 +3930,8 @@
             "correct_requester_plaintiff": true,
             "correct_ask_cancel": true,
             "correct_in_time_yes": true,
+            "correct_purpose_fix": true,
+            "correct_requester_business_no": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -3312,8 +3947,10 @@
             "question-container-21",
             "question-container-22",
             "question-container-23",
+            "question-container-25",
             "question-container-3",
             "question-container-24",
+            "question-container-26",
             "question-container-4",
             "question-container-6",
             "question-container-10",
@@ -3321,9 +3958,9 @@
             "question-container-17"
           ],
           "markers": true,
-          "logic": "8047:znye5n"
+          "logic": "9658:18ua83u"
         },
-        "bakedAt": "2026-12-11T01:49:48.378Z"
+        "bakedAt": "2026-12-22T06:04:14.454Z"
       },
       "section": {
         "maximum": {
@@ -3342,10 +3979,15 @@
             "court_zip_code": "90210",
             "case_number": "case_number Maria Elena Ro[end]",
             "case_name": "case_name Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Av[end]",
+            "correct_purpose": "Fix a clerical mistake in the judgment, or cancel it because the court applied the wrong law",
+            "correct_purpose_dropdown": "Fix a clerical mistake in the judgment, or cancel it because the court applied the wrong law",
             "correct_trial": "I went to the trial",
             "correct_trial_dropdown": "I went to the trial",
             "correct_in_time": "Yes, 30 days ago or less",
             "correct_in_time_dropdown": "Yes, 30 days ago or less",
+            "correct_requester_business": "Yes, for a business or organization",
+            "correct_requester_business_dropdown": "Yes, for a business or organization",
+            "correct_requester_signer": "correct_requester_signer",
             "correct_requester_side": "A plaintiff",
             "correct_requester_side_dropdown": "A plaintiff",
             "correct_requester_name": "correct_requester_name Maria Elena Rod[end]",
@@ -3388,13 +4030,16 @@
             "court_state_zip": "CA 90210",
             "court_street_address": "court_street, court_city, CA 90210",
             "case_short_title": "case_name Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Av[end]",
-            "correct_signer_name": "correct_requester_name Maria Elena Rod[end]",
+            "correct_requester_signed_as": "correct_requester_signer",
+            "correct_signer_name": "correct_requester_signer",
             "user_county": "Los Angeles County",
             "correct_role_request": true,
             "correct_trial_went": true,
             "correct_requester_plaintiff": true,
             "correct_ask_correct": true,
             "correct_in_time_yes": true,
+            "correct_purpose_fix": true,
+            "correct_requester_business_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -3410,8 +4055,11 @@
             "question-container-21",
             "question-container-22",
             "question-container-23",
+            "question-container-25",
             "question-container-3",
             "question-container-24",
+            "question-container-26",
+            "question-container-27",
             "question-container-4",
             "question-container-6",
             "question-container-10",
@@ -3421,7 +4069,7 @@
             "question-container-19"
           ],
           "markers": true,
-          "logic": "8044:1mc1q16"
+          "logic": "9655:1s85s5l"
         },
         "minimum": {
           "values": {
@@ -3439,10 +4087,14 @@
             "court_zip_code": "90210",
             "case_number": "case_number",
             "case_name": "case_name",
+            "correct_purpose": "Fix a clerical mistake in the judgment, or cancel it because the court applied the wrong law",
+            "correct_purpose_dropdown": "Fix a clerical mistake in the judgment, or cancel it because the court applied the wrong law",
             "correct_trial": "I went to the trial",
             "correct_trial_dropdown": "I went to the trial",
             "correct_in_time": "Yes, 30 days ago or less",
             "correct_in_time_dropdown": "Yes, 30 days ago or less",
+            "correct_requester_business": "No, for myself",
+            "correct_requester_business_dropdown": "No, for myself",
             "correct_requester_side": "A plaintiff",
             "correct_requester_side_dropdown": "A plaintiff",
             "correct_requester_name": "correct_requester_name",
@@ -3458,6 +4110,7 @@
             "court_state_zip": "CA 90210",
             "court_street_address": "court_street, court_city, CA 90210",
             "case_short_title": "case_name",
+            "correct_requester_signed_as": "correct_requester_name",
             "correct_signer_name": "correct_requester_name",
             "user_county": "Los Angeles County",
             "correct_role_request": true,
@@ -3465,6 +4118,8 @@
             "correct_requester_plaintiff": true,
             "correct_ask_cancel": true,
             "correct_in_time_yes": true,
+            "correct_purpose_fix": true,
+            "correct_requester_business_no": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -3480,8 +4135,10 @@
             "question-container-21",
             "question-container-22",
             "question-container-23",
+            "question-container-25",
             "question-container-3",
             "question-container-24",
+            "question-container-26",
             "question-container-4",
             "question-container-6",
             "question-container-10",
@@ -3489,11 +4146,11 @@
             "question-container-17"
           ],
           "markers": true,
-          "logic": "8044:1mc1q16"
+          "logic": "9655:1s85s5l"
         },
-        "bakedAt": "2026-12-11T01:50:02.533Z"
+        "bakedAt": "2026-12-22T06:04:30.188Z"
       }
     },
-    "bakedAt": "2026-12-11T01:50:02.533Z"
+    "bakedAt": "2026-12-22T06:04:30.188Z"
   }
 }

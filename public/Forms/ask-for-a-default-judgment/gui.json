@@ -521,9 +521,9 @@
           "placeholder": ""
         },
         {
-          "questionId": 4,
-          "text": "On what date was the complaint filed?",
-          "type": "date",
+          "questionId": 138,
+          "text": "Has any defendant filed for bankruptcy?",
+          "type": "dropdown",
           "logic": {
             "enabled": true,
             "conditions": [
@@ -534,6 +534,126 @@
               {
                 "prevQuestion": "3",
                 "prevAnswer": "No"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "No",
+                "type": "checkbox",
+                "nodeId": "cvd_bankruptcy_no",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Yes",
+                "type": "checkbox",
+                "nodeId": "cvd_bankruptcy_yes",
+                "textboxText": ""
+              },
+              {
+                "trigger": "I don't know",
+                "type": "checkbox",
+                "nodeId": "cvd_bankruptcy_unknown",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "138",
+                "prevAnswer": "Yes",
+                "message": "When someone files for bankruptcy, the automatic stay starts (11 U.S.C. section 362). While it lasts, no one may go on with a lawsuit to collect a debt from them, and asking for their default or a judgment is part of that lawsuit. A discharge at the end of the bankruptcy can wipe out the debt for good. Ask the bankruptcy court that has the case, or a lawyer, whether you may go on. If only one of several defendants filed, ask whether you can go on against the others."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Bankruptcy is a case in federal court that can stop collection and wipe out debts. Answer Yes if a defendant's bankruptcy case is still open, or ended with their debts wiped out (a discharge). The federal courts' records at pacer.uscourts.gov show bankruptcy cases."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "No",
+            "Yes",
+            "I don't know"
+          ],
+          "labels": [],
+          "nameId": "cvd_bankruptcy",
+          "placeholder": ""
+        },
+        {
+          "questionId": 4,
+          "text": "On what date was the complaint filed?",
+          "type": "date",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "138",
+                "prevAnswer": "No"
+              },
+              {
+                "prevQuestion": "138",
+                "prevAnswer": "I don't know"
               }
             ]
           },
@@ -12191,7 +12311,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "For example: paragraph 9 of the agreement, Exhibit A, or the statute that provides for them."
+            "text": "For example: paragraph 9 of the agreement, Exhibit A, or the statute that provides for them. Your words finish a sentence in the declaration, after \"allowed by\", so leave off the final period."
           },
           "infoBox": {
             "enabled": false,
@@ -13422,7 +13542,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 11,
-  "questionCounter": 138,
+  "questionCounter": 139,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Ask for a Default Judgment",
@@ -14674,6 +14794,246 @@
           "cvd_df_3_in",
           "cvd_df_4_in"
         ]
+      }
+    },
+    {
+      "nameId": "cvd_in_last_1",
+      "_why": "JUD-100 item 8 and the sworn declarations name the defendants in default in a sentence; the list made for items 1c and 1d (\"A; B\") printed \"defendant A; B must pay\" with two of them (coordinator, Dec 15, 2026). Defendant 1 is the last one in default.",
+      "tickWhen": {
+        "all": [
+          "cvd_df_1_in"
+        ],
+        "none": [
+          "cvd_df_2_in",
+          "cvd_df_3_in",
+          "cvd_df_4_in"
+        ]
+      }
+    },
+    {
+      "nameId": "cvd_in_last_2",
+      "_why": "JUD-100 item 8 and the sworn declarations name the defendants in default in a sentence; the list made for items 1c and 1d (\"A; B\") printed \"defendant A; B must pay\" with two of them (coordinator, Dec 15, 2026). Defendant 2 is the last one in default.",
+      "tickWhen": {
+        "all": [
+          "cvd_df_2_in"
+        ],
+        "none": [
+          "cvd_df_3_in",
+          "cvd_df_4_in"
+        ]
+      }
+    },
+    {
+      "nameId": "cvd_in_last_3",
+      "_why": "JUD-100 item 8 and the sworn declarations name the defendants in default in a sentence; the list made for items 1c and 1d (\"A; B\") printed \"defendant A; B must pay\" with two of them (coordinator, Dec 15, 2026). Defendant 3 is the last one in default.",
+      "tickWhen": {
+        "all": [
+          "cvd_df_3_in"
+        ],
+        "none": [
+          "cvd_df_4_in"
+        ]
+      }
+    },
+    {
+      "nameId": "cvd_in_last_4",
+      "_why": "JUD-100 item 8 and the sworn declarations name the defendants in default in a sentence; the list made for items 1c and 1d (\"A; B\") printed \"defendant A; B must pay\" with two of them (coordinator, Dec 15, 2026). Defendant 4 is the last one in default.",
+      "tickWhen": {
+        "all": [
+          "cvd_df_4_in"
+        ]
+      }
+    },
+    {
+      "nameId": "cvd_in_more_1",
+      "_why": "JUD-100 item 8 and the sworn declarations name the defendants in default in a sentence; the list made for items 1c and 1d (\"A; B\") printed \"defendant A; B must pay\" with two of them (coordinator, Dec 15, 2026). Defendant 1 is in default and another one after them is too.",
+      "tickWhen": {
+        "all": [
+          "cvd_df_1_in"
+        ],
+        "none": [
+          "cvd_in_last_1"
+        ]
+      }
+    },
+    {
+      "nameId": "cvd_in_more_2",
+      "_why": "JUD-100 item 8 and the sworn declarations name the defendants in default in a sentence; the list made for items 1c and 1d (\"A; B\") printed \"defendant A; B must pay\" with two of them (coordinator, Dec 15, 2026). Defendant 2 is in default and another one after them is too.",
+      "tickWhen": {
+        "all": [
+          "cvd_df_2_in"
+        ],
+        "none": [
+          "cvd_in_last_2"
+        ]
+      }
+    },
+    {
+      "nameId": "cvd_in_more_3",
+      "_why": "JUD-100 item 8 and the sworn declarations name the defendants in default in a sentence; the list made for items 1c and 1d (\"A; B\") printed \"defendant A; B must pay\" with two of them (coordinator, Dec 15, 2026). Defendant 3 is in default and another one after them is too.",
+      "tickWhen": {
+        "all": [
+          "cvd_df_3_in"
+        ],
+        "none": [
+          "cvd_in_last_3"
+        ]
+      }
+    },
+    {
+      "nameId": "cvd_in_more_1_name",
+      "joinWhenTicked": {
+        "when": "cvd_in_more_1",
+        "fields": [
+          "cvd_df_1_name"
+        ],
+        "separator": ""
+      }
+    },
+    {
+      "nameId": "cvd_in_more_2_name",
+      "joinWhenTicked": {
+        "when": "cvd_in_more_2",
+        "fields": [
+          "cvd_df_2_name"
+        ],
+        "separator": ""
+      }
+    },
+    {
+      "nameId": "cvd_in_more_3_name",
+      "joinWhenTicked": {
+        "when": "cvd_in_more_3",
+        "fields": [
+          "cvd_df_3_name"
+        ],
+        "separator": ""
+      }
+    },
+    {
+      "nameId": "cvd_in_last_1_name",
+      "joinWhenTicked": {
+        "when": "cvd_in_last_1",
+        "fields": [
+          "cvd_df_1_name"
+        ],
+        "separator": ""
+      }
+    },
+    {
+      "nameId": "cvd_in_last_2_name",
+      "joinWhenTicked": {
+        "when": "cvd_in_last_2",
+        "fields": [
+          "cvd_df_2_name"
+        ],
+        "separator": ""
+      }
+    },
+    {
+      "nameId": "cvd_in_last_3_name",
+      "joinWhenTicked": {
+        "when": "cvd_in_last_3",
+        "fields": [
+          "cvd_df_3_name"
+        ],
+        "separator": ""
+      }
+    },
+    {
+      "nameId": "cvd_in_last_4_name",
+      "joinWhenTicked": {
+        "when": "cvd_in_last_4",
+        "fields": [
+          "cvd_df_4_name"
+        ],
+        "separator": ""
+      }
+    },
+    {
+      "nameId": "cvd_in_last_name",
+      "joinWhenTicked": {
+        "when": "cvd_any_in",
+        "fields": [
+          "cvd_in_last_1_name",
+          "cvd_in_last_2_name",
+          "cvd_in_last_3_name",
+          "cvd_in_last_4_name"
+        ],
+        "separator": ""
+      }
+    },
+    {
+      "nameId": "cvd_in_head",
+      "joinWhenTicked": {
+        "when": "cvd_any_in",
+        "fields": [
+          "cvd_in_more_1_name",
+          "cvd_in_more_2_name",
+          "cvd_in_more_3_name"
+        ],
+        "separator": ", "
+      }
+    },
+    {
+      "nameId": "cvd_in_names_and",
+      "_why": "JUD-100 item 8 and the sworn declarations name the defendants in default in a sentence; the list made for items 1c and 1d (\"A; B\") printed \"defendant A; B must pay\" with two of them (coordinator, Dec 15, 2026). \"A\", \"A and B\", \"A, B and C\".",
+      "joinWhenTicked": {
+        "when": "cvd_any_in",
+        "fields": [
+          "cvd_in_head",
+          "cvd_in_last_name"
+        ],
+        "separator": " and "
+      }
+    },
+    {
+      "nameId": "cvd_in_many",
+      "_why": "JUD-100 item 8 and the sworn declarations name the defendants in default in a sentence; the list made for items 1c and 1d (\"A; B\") printed \"defendant A; B must pay\" with two of them (coordinator, Dec 15, 2026). Two or more defendants are in default.",
+      "tickWhen": {
+        "all": [],
+        "any": [
+          "cvd_in_more_1",
+          "cvd_in_more_2",
+          "cvd_in_more_3"
+        ]
+      }
+    },
+    {
+      "nameId": "cvd_in_one",
+      "tickWhen": {
+        "all": [
+          "cvd_any_in"
+        ],
+        "none": [
+          "cvd_in_many"
+        ]
+      }
+    },
+    {
+      "nameId": "cvd_in_df_word",
+      "wordsWhenTicked": [
+        {
+          "when": "cvd_in_one",
+          "words": "defendant"
+        },
+        {
+          "when": "cvd_in_many",
+          "words": "defendants"
+        }
+      ],
+      "separator": ", "
+    },
+    {
+      "nameId": "cvd_in_defendants",
+      "_why": "JUD-100 item 8 and the sworn declarations name the defendants in default in a sentence; the list made for items 1c and 1d (\"A; B\") printed \"defendant A; B must pay\" with two of them (coordinator, Dec 15, 2026). \"defendant A\" or \"defendants A and B\".",
+      "joinWhenTicked": {
+        "when": "cvd_any_in",
+        "fields": [
+          "cvd_in_df_word",
+          "cvd_in_names_and"
+        ],
+        "separator": " "
       }
     },
     {
@@ -17857,7 +18217,7 @@
       "wordsWhenTicked": [
         {
           "when": "cvd_fee_order",
-          "words": "Under Government Code section 68637(b), defendant"
+          "words": "Under Government Code section 68637(b),"
         }
       ],
       "separator": ", "
@@ -17884,11 +18244,12 @@
     },
     {
       "nameId": "cvd_jud_8_text",
+      "_why": "JUD-100 item 8: \"Under Government Code section 68637(b), defendants A and B must pay to the court ...\" (it printed \"defendant A; B\").",
       "joinWhenTicked": {
         "when": "cvd_fee_order",
         "fields": [
           "cvd_jud_8_text_w54",
-          "cvd_in_names",
+          "cvd_in_defendants",
           "cvd_jud_8_text_w55",
           "cvd_fee_waived_for",
           "cvd_jud_8_text_w56"
@@ -18044,13 +18405,14 @@
     },
     {
       "nameId": "cvd_dp1",
+      "_why": "The declaration's first sentence names the defendants in default as a sentence does (\"against A and B\").",
       "joinWhenTicked": {
         "when": "cvd_how_decl",
         "fields": [
           "cvd_dp1_w58",
           "cvd_decl_name_role",
           "cvd_dp1_w59",
-          "cvd_in_names",
+          "cvd_in_names_and",
           "cvd_dp1_w60"
         ],
         "separator": " "
@@ -18089,12 +18451,13 @@
     },
     {
       "nameId": "cvd_dp_cr_a",
+      "_why": "CIV-100 item 2a's own words, \"Credits acknowledged\": the judgment may be against two or more defendants, and \"The defendant has been credited\" spoke of one (as CIV-105 v9, Dec 15, 2026).",
       "joinFields": {
         "fields": [
           "cvd_cr_a"
         ],
         "separator": " ",
-        "prefix": "The defendant has been credited $"
+        "prefix": "Credits acknowledged: $"
       }
     },
     {
@@ -18227,10 +18590,11 @@
     },
     {
       "nameId": "cvd_dp_fees_t_w64",
+      "_why": "The declaration's attorney-fee line: \"Attorney fees: $X, allowed by\" and then what allows them (rule 3.1800(a)(9)); it printed \"Attorney fees: $2,100. paragraph 9 of the agreement\" before (as CIV-105 v9, Dec 15, 2026).",
       "wordsWhenTicked": [
         {
           "when": "cvd_fees",
-          "words": "."
+          "words": ", allowed by"
         }
       ],
       "separator": ", "
@@ -18258,12 +18622,24 @@
       }
     },
     {
+      "nameId": "cvd_dp_fees_end",
+      "_why": "The final period of the attorney-fee sentence (the filer's words leave it off).",
+      "wordsWhenTicked": [
+        {
+          "when": "cvd_fees",
+          "words": "."
+        }
+      ],
+      "separator": ", "
+    },
+    {
       "nameId": "cvd_dp_fees_on",
-      "_why": "Rule 3.1800(a)(9): \"A request for attorney fees if allowed by statute or by the agreement of the parties.\"",
+      "_why": "Rule 3.1800(a)(9): \"A request for attorney fees if allowed by statute or by the agreement of the parties.\" One sentence: the amount, what allows it, and a final period.",
       "joinWhenTicked": {
         "when": "cvd_how_decl",
         "fields": [
-          "cvd_dp_fees"
+          "cvd_dp_fees",
+          "cvd_dp_fees_end"
         ],
         "separator": ""
       }
@@ -18541,12 +18917,13 @@
     },
     {
       "nameId": "cvd_sep_1a",
+      "_why": "The application for a separate judgment (CCP 579) names the defendants in default as a sentence does.",
       "joinFields": {
         "fields": [
-          "cvd_in_names"
+          "cvd_in_defendants"
         ],
         "separator": " ",
-        "prefix": "Plaintiff applies under Code of Civil Procedure section 579 for a separate judgment against defendant "
+        "prefix": "Plaintiff applies under Code of Civil Procedure section 579 for a separate judgment against "
       }
     },
     {
@@ -22709,7 +23086,7 @@
       "wordsWhenTicked": [
         {
           "when": "cvd_fee_order",
-          "words": "Under Government Code section 68637(b), defendant"
+          "words": "Under Government Code section 68637(b),"
         }
       ],
       "separator": ", "
@@ -22736,11 +23113,12 @@
     },
     {
       "nameId": "cvd_jud_8_text",
+      "_why": "JUD-100 item 8: \"Under Government Code section 68637(b), defendants A and B must pay to the court ...\" (it printed \"defendant A; B\").",
       "joinWhenTicked": {
         "when": "cvd_fee_order",
         "fields": [
           "cvd_jud_8_text_w54",
-          "cvd_in_names",
+          "cvd_in_defendants",
           "cvd_jud_8_text_w55",
           "cvd_fee_waived_for",
           "cvd_jud_8_text_w56"
@@ -22896,13 +23274,14 @@
     },
     {
       "nameId": "cvd_dp1",
+      "_why": "The declaration's first sentence names the defendants in default as a sentence does (\"against A and B\").",
       "joinWhenTicked": {
         "when": "cvd_how_decl",
         "fields": [
           "cvd_dp1_w58",
           "cvd_decl_name_role",
           "cvd_dp1_w59",
-          "cvd_in_names",
+          "cvd_in_names_and",
           "cvd_dp1_w60"
         ],
         "separator": " "
@@ -22941,12 +23320,13 @@
     },
     {
       "nameId": "cvd_dp_cr_a",
+      "_why": "CIV-100 item 2a's own words, \"Credits acknowledged\": the judgment may be against two or more defendants, and \"The defendant has been credited\" spoke of one (as CIV-105 v9, Dec 15, 2026).",
       "joinFields": {
         "fields": [
           "cvd_cr_a"
         ],
         "separator": " ",
-        "prefix": "The defendant has been credited $"
+        "prefix": "Credits acknowledged: $"
       }
     },
     {
@@ -23079,10 +23459,11 @@
     },
     {
       "nameId": "cvd_dp_fees_t_w64",
+      "_why": "The declaration's attorney-fee line: \"Attorney fees: $X, allowed by\" and then what allows them (rule 3.1800(a)(9)); it printed \"Attorney fees: $2,100. paragraph 9 of the agreement\" before (as CIV-105 v9, Dec 15, 2026).",
       "wordsWhenTicked": [
         {
           "when": "cvd_fees",
-          "words": "."
+          "words": ", allowed by"
         }
       ],
       "separator": ", "
@@ -23111,11 +23492,12 @@
     },
     {
       "nameId": "cvd_dp_fees_on",
-      "_why": "Rule 3.1800(a)(9): \"A request for attorney fees if allowed by statute or by the agreement of the parties.\"",
+      "_why": "Rule 3.1800(a)(9): \"A request for attorney fees if allowed by statute or by the agreement of the parties.\" One sentence: the amount, what allows it, and a final period.",
       "joinWhenTicked": {
         "when": "cvd_how_decl",
         "fields": [
-          "cvd_dp_fees"
+          "cvd_dp_fees",
+          "cvd_dp_fees_end"
         ],
         "separator": ""
       }
@@ -23393,12 +23775,13 @@
     },
     {
       "nameId": "cvd_sep_1a",
+      "_why": "The application for a separate judgment (CCP 579) names the defendants in default as a sentence does.",
       "joinFields": {
         "fields": [
-          "cvd_in_names"
+          "cvd_in_defendants"
         ],
         "separator": " ",
-        "prefix": "Plaintiff applies under Code of Civil Procedure section 579 for a separate judgment against defendant "
+        "prefix": "Plaintiff applies under Code of Civil Procedure section 579 for a separate judgment against "
       }
     },
     {
@@ -27334,7 +27717,7 @@
       "wordsWhenTicked": [
         {
           "when": "cvd_fee_order",
-          "words": "Under Government Code section 68637(b), defendant"
+          "words": "Under Government Code section 68637(b),"
         }
       ],
       "separator": ", "
@@ -27361,11 +27744,12 @@
     },
     {
       "nameId": "cvd_jud_8_text",
+      "_why": "JUD-100 item 8: \"Under Government Code section 68637(b), defendants A and B must pay to the court ...\" (it printed \"defendant A; B\").",
       "joinWhenTicked": {
         "when": "cvd_fee_order",
         "fields": [
           "cvd_jud_8_text_w54",
-          "cvd_in_names",
+          "cvd_in_defendants",
           "cvd_jud_8_text_w55",
           "cvd_fee_waived_for",
           "cvd_jud_8_text_w56"
@@ -27521,13 +27905,14 @@
     },
     {
       "nameId": "cvd_dp1",
+      "_why": "The declaration's first sentence names the defendants in default as a sentence does (\"against A and B\").",
       "joinWhenTicked": {
         "when": "cvd_how_decl",
         "fields": [
           "cvd_dp1_w58",
           "cvd_decl_name_role",
           "cvd_dp1_w59",
-          "cvd_in_names",
+          "cvd_in_names_and",
           "cvd_dp1_w60"
         ],
         "separator": " "
@@ -27566,12 +27951,13 @@
     },
     {
       "nameId": "cvd_dp_cr_a",
+      "_why": "CIV-100 item 2a's own words, \"Credits acknowledged\": the judgment may be against two or more defendants, and \"The defendant has been credited\" spoke of one (as CIV-105 v9, Dec 15, 2026).",
       "joinFields": {
         "fields": [
           "cvd_cr_a"
         ],
         "separator": " ",
-        "prefix": "The defendant has been credited $"
+        "prefix": "Credits acknowledged: $"
       }
     },
     {
@@ -27704,10 +28090,11 @@
     },
     {
       "nameId": "cvd_dp_fees_t_w64",
+      "_why": "The declaration's attorney-fee line: \"Attorney fees: $X, allowed by\" and then what allows them (rule 3.1800(a)(9)); it printed \"Attorney fees: $2,100. paragraph 9 of the agreement\" before (as CIV-105 v9, Dec 15, 2026).",
       "wordsWhenTicked": [
         {
           "when": "cvd_fees",
-          "words": "."
+          "words": ", allowed by"
         }
       ],
       "separator": ", "
@@ -27736,11 +28123,12 @@
     },
     {
       "nameId": "cvd_dp_fees_on",
-      "_why": "Rule 3.1800(a)(9): \"A request for attorney fees if allowed by statute or by the agreement of the parties.\"",
+      "_why": "Rule 3.1800(a)(9): \"A request for attorney fees if allowed by statute or by the agreement of the parties.\" One sentence: the amount, what allows it, and a final period.",
       "joinWhenTicked": {
         "when": "cvd_how_decl",
         "fields": [
-          "cvd_dp_fees"
+          "cvd_dp_fees",
+          "cvd_dp_fees_end"
         ],
         "separator": ""
       }
@@ -28018,12 +28406,13 @@
     },
     {
       "nameId": "cvd_sep_1a",
+      "_why": "The application for a separate judgment (CCP 579) names the defendants in default as a sentence does.",
       "joinFields": {
         "fields": [
-          "cvd_in_names"
+          "cvd_in_defendants"
         ],
         "separator": " ",
-        "prefix": "Plaintiff applies under Code of Civil Procedure section 579 for a separate judgment against defendant "
+        "prefix": "Plaintiff applies under Code of Civil Procedure section 579 for a separate judgment against "
       }
     },
     {
@@ -31959,7 +32348,7 @@
       "wordsWhenTicked": [
         {
           "when": "cvd_fee_order",
-          "words": "Under Government Code section 68637(b), defendant"
+          "words": "Under Government Code section 68637(b),"
         }
       ],
       "separator": ", "
@@ -31986,11 +32375,12 @@
     },
     {
       "nameId": "cvd_jud_8_text",
+      "_why": "JUD-100 item 8: \"Under Government Code section 68637(b), defendants A and B must pay to the court ...\" (it printed \"defendant A; B\").",
       "joinWhenTicked": {
         "when": "cvd_fee_order",
         "fields": [
           "cvd_jud_8_text_w54",
-          "cvd_in_names",
+          "cvd_in_defendants",
           "cvd_jud_8_text_w55",
           "cvd_fee_waived_for",
           "cvd_jud_8_text_w56"
@@ -32146,13 +32536,14 @@
     },
     {
       "nameId": "cvd_dp1",
+      "_why": "The declaration's first sentence names the defendants in default as a sentence does (\"against A and B\").",
       "joinWhenTicked": {
         "when": "cvd_how_decl",
         "fields": [
           "cvd_dp1_w58",
           "cvd_decl_name_role",
           "cvd_dp1_w59",
-          "cvd_in_names",
+          "cvd_in_names_and",
           "cvd_dp1_w60"
         ],
         "separator": " "
@@ -32191,12 +32582,13 @@
     },
     {
       "nameId": "cvd_dp_cr_a",
+      "_why": "CIV-100 item 2a's own words, \"Credits acknowledged\": the judgment may be against two or more defendants, and \"The defendant has been credited\" spoke of one (as CIV-105 v9, Dec 15, 2026).",
       "joinFields": {
         "fields": [
           "cvd_cr_a"
         ],
         "separator": " ",
-        "prefix": "The defendant has been credited $"
+        "prefix": "Credits acknowledged: $"
       }
     },
     {
@@ -32329,10 +32721,11 @@
     },
     {
       "nameId": "cvd_dp_fees_t_w64",
+      "_why": "The declaration's attorney-fee line: \"Attorney fees: $X, allowed by\" and then what allows them (rule 3.1800(a)(9)); it printed \"Attorney fees: $2,100. paragraph 9 of the agreement\" before (as CIV-105 v9, Dec 15, 2026).",
       "wordsWhenTicked": [
         {
           "when": "cvd_fees",
-          "words": "."
+          "words": ", allowed by"
         }
       ],
       "separator": ", "
@@ -32361,11 +32754,12 @@
     },
     {
       "nameId": "cvd_dp_fees_on",
-      "_why": "Rule 3.1800(a)(9): \"A request for attorney fees if allowed by statute or by the agreement of the parties.\"",
+      "_why": "Rule 3.1800(a)(9): \"A request for attorney fees if allowed by statute or by the agreement of the parties.\" One sentence: the amount, what allows it, and a final period.",
       "joinWhenTicked": {
         "when": "cvd_how_decl",
         "fields": [
-          "cvd_dp_fees"
+          "cvd_dp_fees",
+          "cvd_dp_fees_end"
         ],
         "separator": ""
       }
@@ -32643,12 +33037,13 @@
     },
     {
       "nameId": "cvd_sep_1a",
+      "_why": "The application for a separate judgment (CCP 579) names the defendants in default as a sentence does.",
       "joinFields": {
         "fields": [
-          "cvd_in_names"
+          "cvd_in_defendants"
         ],
         "separator": " ",
-        "prefix": "Plaintiff applies under Code of Civil Procedure section 579 for a separate judgment against defendant "
+        "prefix": "Plaintiff applies under Code of Civil Procedure section 579 for a separate judgment against "
       }
     },
     {
@@ -36584,7 +36979,7 @@
       "wordsWhenTicked": [
         {
           "when": "cvd_fee_order",
-          "words": "Under Government Code section 68637(b), defendant"
+          "words": "Under Government Code section 68637(b),"
         }
       ],
       "separator": ", "
@@ -36611,11 +37006,12 @@
     },
     {
       "nameId": "cvd_jud_8_text",
+      "_why": "JUD-100 item 8: \"Under Government Code section 68637(b), defendants A and B must pay to the court ...\" (it printed \"defendant A; B\").",
       "joinWhenTicked": {
         "when": "cvd_fee_order",
         "fields": [
           "cvd_jud_8_text_w54",
-          "cvd_in_names",
+          "cvd_in_defendants",
           "cvd_jud_8_text_w55",
           "cvd_fee_waived_for",
           "cvd_jud_8_text_w56"
@@ -36771,13 +37167,14 @@
     },
     {
       "nameId": "cvd_dp1",
+      "_why": "The declaration's first sentence names the defendants in default as a sentence does (\"against A and B\").",
       "joinWhenTicked": {
         "when": "cvd_how_decl",
         "fields": [
           "cvd_dp1_w58",
           "cvd_decl_name_role",
           "cvd_dp1_w59",
-          "cvd_in_names",
+          "cvd_in_names_and",
           "cvd_dp1_w60"
         ],
         "separator": " "
@@ -36816,12 +37213,13 @@
     },
     {
       "nameId": "cvd_dp_cr_a",
+      "_why": "CIV-100 item 2a's own words, \"Credits acknowledged\": the judgment may be against two or more defendants, and \"The defendant has been credited\" spoke of one (as CIV-105 v9, Dec 15, 2026).",
       "joinFields": {
         "fields": [
           "cvd_cr_a"
         ],
         "separator": " ",
-        "prefix": "The defendant has been credited $"
+        "prefix": "Credits acknowledged: $"
       }
     },
     {
@@ -36954,10 +37352,11 @@
     },
     {
       "nameId": "cvd_dp_fees_t_w64",
+      "_why": "The declaration's attorney-fee line: \"Attorney fees: $X, allowed by\" and then what allows them (rule 3.1800(a)(9)); it printed \"Attorney fees: $2,100. paragraph 9 of the agreement\" before (as CIV-105 v9, Dec 15, 2026).",
       "wordsWhenTicked": [
         {
           "when": "cvd_fees",
-          "words": "."
+          "words": ", allowed by"
         }
       ],
       "separator": ", "
@@ -36986,11 +37385,12 @@
     },
     {
       "nameId": "cvd_dp_fees_on",
-      "_why": "Rule 3.1800(a)(9): \"A request for attorney fees if allowed by statute or by the agreement of the parties.\"",
+      "_why": "Rule 3.1800(a)(9): \"A request for attorney fees if allowed by statute or by the agreement of the parties.\" One sentence: the amount, what allows it, and a final period.",
       "joinWhenTicked": {
         "when": "cvd_how_decl",
         "fields": [
-          "cvd_dp_fees"
+          "cvd_dp_fees",
+          "cvd_dp_fees_end"
         ],
         "separator": ""
       }
@@ -37268,12 +37668,13 @@
     },
     {
       "nameId": "cvd_sep_1a",
+      "_why": "The application for a separate judgment (CCP 579) names the defendants in default as a sentence does.",
       "joinFields": {
         "fields": [
-          "cvd_in_names"
+          "cvd_in_defendants"
         ],
         "separator": " ",
-        "prefix": "Plaintiff applies under Code of Civil Procedure section 579 for a separate judgment against defendant "
+        "prefix": "Plaintiff applies under Code of Civil Procedure section 579 for a separate judgment against "
       }
     },
     {
@@ -37881,6 +38282,8 @@
             "cvd_case_kind_dropdown": "A lawsuit for money owed, a broken contract or damage to property",
             "cvd_debt_buyer": "No",
             "cvd_debt_buyer_dropdown": "No",
+            "cvd_bankruptcy": "I don't know",
+            "cvd_bankruptcy_dropdown": "I don't know",
             "cvd_filed_date": "2024-06-15",
             "cvd_street": "cvd_street Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Ange[end]",
             "cvd_city": "cvd_city Maria Elena Rodriguez-Vasq[end]",
@@ -38133,6 +38536,20 @@
             "cvd_df_names": "cvd_df_1_name, cvd_df_2_name, cvd_df_3_name, cvd_df_4_name",
             "cvd_in_names": "cvd_df_1_name; cvd_df_2_name; cvd_df_3_name; cvd_df_4_name",
             "cvd_any_in": true,
+            "cvd_in_last_4": true,
+            "cvd_in_more_1": true,
+            "cvd_in_more_2": true,
+            "cvd_in_more_3": true,
+            "cvd_in_more_1_name": "cvd_df_1_name",
+            "cvd_in_more_2_name": "cvd_df_2_name",
+            "cvd_in_more_3_name": "cvd_df_3_name",
+            "cvd_in_last_4_name": "cvd_df_4_name",
+            "cvd_in_last_name": "cvd_df_4_name",
+            "cvd_in_head": "cvd_df_1_name, cvd_df_2_name, cvd_df_3_name",
+            "cvd_in_names_and": "cvd_df_1_name, cvd_df_2_name, cvd_df_3_name and cvd_df_4_name",
+            "cvd_in_many": true,
+            "cvd_in_df_word": "defendants",
+            "cvd_in_defendants": "defendants cvd_df_1_name, cvd_df_2_name, cvd_df_3_name and cvd_df_4_name",
             "cvd_cap_name": "cvd_lawyer_name",
             "cvd_att_who": "cvd_pl_1_name, et al.",
             "cvd_attorney_for": "cvd_pl_1_name, et al.",
@@ -38288,16 +38705,16 @@
             "cvd_dp1_w58": "I am",
             "cvd_dp1_w59": "I have personal knowledge of the facts in this declaration and, if called as a witness, could and would testify to them. I make this declaration under Code of Civil Procedure section 585(d) in support of the request for a court judgment against",
             "cvd_dp1_w60": "in the Request for Entry of Default (form CIV-100) filed with it.",
-            "cvd_dp1": "I am cvd_declarant_name, cvd_declarant_role. I have personal knowledge of the facts in this declaration and, if called as a witness, could and would testify to them. I make this declaration under Code of Civil Procedure section 585(d) in support of the request for a court judgment against cvd_df_1_name; cvd_df_2_name; cvd_df_3_name; cvd_df_4_name in the Request for Entry of Default (form CIV-100) filed with it.",
+            "cvd_dp1": "I am cvd_declarant_name, cvd_declarant_role. I have personal knowledge of the facts in this declaration and, if called as a witness, could and would testify to them. I make this declaration under Code of Civil Procedure section 585(d) in support of the request for a court judgment against cvd_df_1_name, cvd_df_2_name, cvd_df_3_name and cvd_df_4_name in the Request for Entry of Default (form CIV-100) filed with it.",
             "cvd_dp_amt_t": "The complaint demanded $100",
             "cvd_dp_amt_w61": ".",
             "cvd_dp_amt": "The complaint demanded $100.",
-            "cvd_dp_cr_a": "The defendant has been credited $100",
+            "cvd_dp_cr_a": "Credits acknowledged: $100",
             "cvd_dp_cr_b": "and the balance owed is $0",
-            "cvd_dp_cr_t": "The defendant has been credited $100, and the balance owed is $0",
+            "cvd_dp_cr_t": "Credits acknowledged: $100, and the balance owed is $0",
             "cvd_dp_cr_w62": ".",
-            "cvd_dp_cr": "The defendant has been credited $100, and the balance owed is $0.",
-            "cvd_dp_amount": "The complaint demanded $100. The defendant has been credited $100, and the balance owed is $0.",
+            "cvd_dp_cr": "Credits acknowledged: $100, and the balance owed is $0.",
+            "cvd_dp_amount": "The complaint demanded $100. Credits acknowledged: $100, and the balance owed is $0.",
             "cvd_int_amt_t": "Prejudgment interest: $100",
             "cvd_int_rate_t": "at 100",
             "cvd_int_rate_words_w63": "percent per year.",
@@ -38305,17 +38722,18 @@
             "cvd_dp_int": "Prejudgment interest: $100 at 100 percent per year. cvd_interest_how",
             "cvd_dp_int_on": "Prejudgment interest: $100 at 100 percent per year. cvd_interest_how",
             "cvd_dp_fees_a": "Attorney fees: $100",
-            "cvd_dp_fees_t_w64": ".",
-            "cvd_dp_fees_t": "Attorney fees: $100.",
-            "cvd_dp_fees": "Attorney fees: $100. cvd_fees_basis",
-            "cvd_dp_fees_on": "Attorney fees: $100. cvd_fees_basis",
+            "cvd_dp_fees_t_w64": ", allowed by",
+            "cvd_dp_fees_t": "Attorney fees: $100, allowed by",
+            "cvd_dp_fees": "Attorney fees: $100, allowed by cvd_fees_basis",
+            "cvd_dp_fees_end": ".",
+            "cvd_dp_fees_on": "Attorney fees: $100, allowed by cvd_fees_basis.",
             "cvd_dp_costs_t": "Costs: $400",
             "cvd_dp_costs_w65": ", as stated in the memorandum of costs (CIV-100 item 7).",
             "cvd_dp_costs": "Costs: $400, as stated in the memorandum of costs (CIV-100 item 7).",
             "cvd_dp_costs_on": "Costs: $400, as stated in the memorandum of costs (CIV-100 item 7).",
             "cvd_dp_exh_w66": "Exhibits attached to this declaration:",
             "cvd_dp_exh": "Exhibits attached to this declaration: cvd_exhibits",
-            "cvd_decl_text": "I am cvd_declarant_name, cvd_declarant_role. I have personal knowledge of the facts in this declaration and, if called as a witness, could and would testify to them. I make this declaration under Code of Civil Procedure section 585(d) in support of the request for a court judgment against cvd_df_1_name; cvd_df_2_name; cvd_df_3_name; cvd_df_4_name in the Request for Entry of Default (form CIV-100) filed with it.\n\ncvd_facts\n\nThe complaint demanded $100. The defendant has been credited $100, and the balance owed is $0.\n\nPrejudgment interest: $100 at 100 percent per year. cvd_interest_how\n\nAttorney fees: $100. cvd_fees_basis\n\nCosts: $400, as stated in the memorandum of costs (CIV-100 item 7).\n\nExhibits attached to this declaration: cvd_exhibits",
+            "cvd_decl_text": "I am cvd_declarant_name, cvd_declarant_role. I have personal knowledge of the facts in this declaration and, if called as a witness, could and would testify to them. I make this declaration under Code of Civil Procedure section 585(d) in support of the request for a court judgment against cvd_df_1_name, cvd_df_2_name, cvd_df_3_name and cvd_df_4_name in the Request for Entry of Default (form CIV-100) filed with it.\n\ncvd_facts\n\nThe complaint demanded $100. Credits acknowledged: $100, and the balance owed is $0.\n\nPrejudgment interest: $100 at 100 percent per year. cvd_interest_how\n\nAttorney fees: $100, allowed by cvd_fees_basis.\n\nCosts: $400, as stated in the memorandum of costs (CIV-100 item 7).\n\nExhibits attached to this declaration: cvd_exhibits",
             "cvd_decl_oth": true,
             "cvd_decl_oth_text": "cvd_declarant_title",
             "cvd_sum_1a": "Plaintiff: cvd_pl_1_name, cvd_pl_2_name, cvd_pl_3_name",
@@ -38325,11 +38743,11 @@
             "cvd_sum_3": "The nature of plaintiff's claim: cvd_summary",
             "cvd_summary_text": "Plaintiff: cvd_pl_1_name, cvd_pl_2_name, cvd_pl_3_name\n\nDefendant against whom judgment is requested: cvd_df_1_name; cvd_df_2_name; cvd_df_3_name; cvd_df_4_name\n\nThe nature of plaintiff's claim: cvd_summary",
             "cvd_interest_text": "Prejudgment interest: $100 at 100 percent per year.\n\ncvd_interest_how",
-            "cvd_sep_1a": "Plaintiff applies under Code of Civil Procedure section 579 for a separate judgment against defendant cvd_df_1_name; cvd_df_2_name; cvd_df_3_name; cvd_df_4_name",
+            "cvd_sep_1a": "Plaintiff applies under Code of Civil Procedure section 579 for a separate judgment against defendants cvd_df_1_name, cvd_df_2_name, cvd_df_3_name and cvd_df_4_name",
             "cvd_sep_1_w67": ", in default, with the action to proceed against the other parties (Cal. Rules of Court, rule 3.1800(a)(7)).",
-            "cvd_sep_1": "Plaintiff applies under Code of Civil Procedure section 579 for a separate judgment against defendant cvd_df_1_name; cvd_df_2_name; cvd_df_3_name; cvd_df_4_name, in default, with the action to proceed against the other parties (Cal. Rules of Court, rule 3.1800(a)(7)).",
+            "cvd_sep_1": "Plaintiff applies under Code of Civil Procedure section 579 for a separate judgment against defendants cvd_df_1_name, cvd_df_2_name, cvd_df_3_name and cvd_df_4_name, in default, with the action to proceed against the other parties (Cal. Rules of Court, rule 3.1800(a)(7)).",
             "cvd_sep_2": "Grounds: cvd_separate_why",
-            "cvd_separate_text": "Plaintiff applies under Code of Civil Procedure section 579 for a separate judgment against defendant cvd_df_1_name; cvd_df_2_name; cvd_df_3_name; cvd_df_4_name, in default, with the action to proceed against the other parties (Cal. Rules of Court, rule 3.1800(a)(7)).\n\nGrounds: cvd_separate_why",
+            "cvd_separate_text": "Plaintiff applies under Code of Civil Procedure section 579 for a separate judgment against defendants cvd_df_1_name, cvd_df_2_name, cvd_df_3_name and cvd_df_4_name, in default, with the action to proceed against the other parties (Cal. Rules of Court, rule 3.1800(a)(7)).\n\nGrounds: cvd_separate_why",
             "cvd_dis_with": true,
             "cvd_dis_on": true,
             "cvd_dis_text": "Complaint, as to these parties only: cvd_dismiss_whom",
@@ -38345,9 +38763,6 @@
             "cvd_filed_ymd": "20240615",
             "cvd_filed_yy": "2024",
             "cvd_filed_day": "739358",
-            "cvd_today_ymd": "20261215",
-            "cvd_today_yy": "2026",
-            "cvd_today_day": "740271",
             "cvd_df_1_served_ymd": "20240615",
             "cvd_df_1_served_yy": "2024",
             "cvd_df_1_served_day": "739358",
@@ -38414,6 +38829,7 @@
             "cvd_df_2_served_how_substituted": true,
             "cvd_df_3_served_how_substituted": true,
             "cvd_df_4_served_how_substituted": true,
+            "cvd_bankruptcy_unknown": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -38428,6 +38844,7 @@
             "question-container-2",
             "question-container-129",
             "question-container-3",
+            "question-container-138",
             "question-container-4",
             "question-container-5",
             "question-container-6",
@@ -38533,7 +38950,7 @@
             "question-container-107"
           ],
           "markers": true,
-          "logic": "29146:1u8ks3y"
+          "logic": "29357:1aqjc5y"
         },
         "minimum": {
           "values": {
@@ -38549,6 +38966,8 @@
             "cvd_case_kind_dropdown": "A lawsuit for money owed, a broken contract or damage to property",
             "cvd_debt_buyer": "No",
             "cvd_debt_buyer_dropdown": "No",
+            "cvd_bankruptcy": "No",
+            "cvd_bankruptcy_dropdown": "No",
             "cvd_filed_date": "2024-06-15",
             "cvd_street": "cvd_street",
             "cvd_city": "cvd_city",
@@ -38604,6 +39023,13 @@
             "cvd_df_names": "cvd_df_1_name",
             "cvd_in_names": "cvd_df_1_name",
             "cvd_any_in": true,
+            "cvd_in_last_1": true,
+            "cvd_in_last_1_name": "cvd_df_1_name",
+            "cvd_in_last_name": "cvd_df_1_name",
+            "cvd_in_names_and": "cvd_df_1_name",
+            "cvd_in_one": true,
+            "cvd_in_df_word": "defendant",
+            "cvd_in_defendants": "defendant cvd_df_1_name",
             "cvd_cap_name": "cvd_pl_1_name",
             "cvd_att_who": "cvd_pl_1_name",
             "cvd_state_code": "IL",
@@ -38645,9 +39071,6 @@
             "cvd_filed_ymd": "20240615",
             "cvd_filed_yy": "2024",
             "cvd_filed_day": "739358",
-            "cvd_today_ymd": "20261215",
-            "cvd_today_yy": "2026",
-            "cvd_today_day": "740271",
             "cvd_df_1_served_ymd": "20240615",
             "cvd_df_1_served_yy": "2024",
             "cvd_df_1_served_day": "739358",
@@ -38667,6 +39090,7 @@
             "cvd_entity_no": true,
             "cvd_case_kind_money": true,
             "cvd_df_1_served_how_substituted": true,
+            "cvd_bankruptcy_no": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -38681,6 +39105,7 @@
             "question-container-2",
             "question-container-129",
             "question-container-3",
+            "question-container-138",
             "question-container-4",
             "question-container-5",
             "question-container-6",
@@ -38703,9 +39128,9 @@
             "question-container-67"
           ],
           "markers": true,
-          "logic": "29146:1u8ks3y"
+          "logic": "29357:1aqjc5y"
         },
-        "bakedAt": "2026-12-15T16:05:01.581Z"
+        "bakedAt": "2026-12-22T22:25:58.134Z"
       },
       "section": {
         "maximum": {
@@ -38722,6 +39147,8 @@
             "cvd_case_kind_dropdown": "A lawsuit for money owed, a broken contract or damage to property",
             "cvd_debt_buyer": "No",
             "cvd_debt_buyer_dropdown": "No",
+            "cvd_bankruptcy": "I don't know",
+            "cvd_bankruptcy_dropdown": "I don't know",
             "cvd_filed_date": "2024-06-15",
             "cvd_street": "cvd_street Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Ange[end]",
             "cvd_city": "cvd_city Maria Elena Rodriguez-Vasq[end]",
@@ -38974,6 +39401,20 @@
             "cvd_df_names": "cvd_df_1_name, cvd_df_2_name, cvd_df_3_name, cvd_df_4_name",
             "cvd_in_names": "cvd_df_1_name; cvd_df_2_name; cvd_df_3_name; cvd_df_4_name",
             "cvd_any_in": true,
+            "cvd_in_last_4": true,
+            "cvd_in_more_1": true,
+            "cvd_in_more_2": true,
+            "cvd_in_more_3": true,
+            "cvd_in_more_1_name": "cvd_df_1_name",
+            "cvd_in_more_2_name": "cvd_df_2_name",
+            "cvd_in_more_3_name": "cvd_df_3_name",
+            "cvd_in_last_4_name": "cvd_df_4_name",
+            "cvd_in_last_name": "cvd_df_4_name",
+            "cvd_in_head": "cvd_df_1_name, cvd_df_2_name, cvd_df_3_name",
+            "cvd_in_names_and": "cvd_df_1_name, cvd_df_2_name, cvd_df_3_name and cvd_df_4_name",
+            "cvd_in_many": true,
+            "cvd_in_df_word": "defendants",
+            "cvd_in_defendants": "defendants cvd_df_1_name, cvd_df_2_name, cvd_df_3_name and cvd_df_4_name",
             "cvd_cap_name": "cvd_lawyer_name",
             "cvd_att_who": "cvd_pl_1_name, et al.",
             "cvd_attorney_for": "cvd_pl_1_name, et al.",
@@ -39129,16 +39570,16 @@
             "cvd_dp1_w58": "I am",
             "cvd_dp1_w59": "I have personal knowledge of the facts in this declaration and, if called as a witness, could and would testify to them. I make this declaration under Code of Civil Procedure section 585(d) in support of the request for a court judgment against",
             "cvd_dp1_w60": "in the Request for Entry of Default (form CIV-100) filed with it.",
-            "cvd_dp1": "I am cvd_declarant_name, cvd_declarant_role. I have personal knowledge of the facts in this declaration and, if called as a witness, could and would testify to them. I make this declaration under Code of Civil Procedure section 585(d) in support of the request for a court judgment against cvd_df_1_name; cvd_df_2_name; cvd_df_3_name; cvd_df_4_name in the Request for Entry of Default (form CIV-100) filed with it.",
+            "cvd_dp1": "I am cvd_declarant_name, cvd_declarant_role. I have personal knowledge of the facts in this declaration and, if called as a witness, could and would testify to them. I make this declaration under Code of Civil Procedure section 585(d) in support of the request for a court judgment against cvd_df_1_name, cvd_df_2_name, cvd_df_3_name and cvd_df_4_name in the Request for Entry of Default (form CIV-100) filed with it.",
             "cvd_dp_amt_t": "The complaint demanded $100",
             "cvd_dp_amt_w61": ".",
             "cvd_dp_amt": "The complaint demanded $100.",
-            "cvd_dp_cr_a": "The defendant has been credited $100",
+            "cvd_dp_cr_a": "Credits acknowledged: $100",
             "cvd_dp_cr_b": "and the balance owed is $0",
-            "cvd_dp_cr_t": "The defendant has been credited $100, and the balance owed is $0",
+            "cvd_dp_cr_t": "Credits acknowledged: $100, and the balance owed is $0",
             "cvd_dp_cr_w62": ".",
-            "cvd_dp_cr": "The defendant has been credited $100, and the balance owed is $0.",
-            "cvd_dp_amount": "The complaint demanded $100. The defendant has been credited $100, and the balance owed is $0.",
+            "cvd_dp_cr": "Credits acknowledged: $100, and the balance owed is $0.",
+            "cvd_dp_amount": "The complaint demanded $100. Credits acknowledged: $100, and the balance owed is $0.",
             "cvd_int_amt_t": "Prejudgment interest: $100",
             "cvd_int_rate_t": "at 100",
             "cvd_int_rate_words_w63": "percent per year.",
@@ -39146,17 +39587,18 @@
             "cvd_dp_int": "Prejudgment interest: $100 at 100 percent per year. cvd_interest_how",
             "cvd_dp_int_on": "Prejudgment interest: $100 at 100 percent per year. cvd_interest_how",
             "cvd_dp_fees_a": "Attorney fees: $100",
-            "cvd_dp_fees_t_w64": ".",
-            "cvd_dp_fees_t": "Attorney fees: $100.",
-            "cvd_dp_fees": "Attorney fees: $100. cvd_fees_basis",
-            "cvd_dp_fees_on": "Attorney fees: $100. cvd_fees_basis",
+            "cvd_dp_fees_t_w64": ", allowed by",
+            "cvd_dp_fees_t": "Attorney fees: $100, allowed by",
+            "cvd_dp_fees": "Attorney fees: $100, allowed by cvd_fees_basis",
+            "cvd_dp_fees_end": ".",
+            "cvd_dp_fees_on": "Attorney fees: $100, allowed by cvd_fees_basis.",
             "cvd_dp_costs_t": "Costs: $400",
             "cvd_dp_costs_w65": ", as stated in the memorandum of costs (CIV-100 item 7).",
             "cvd_dp_costs": "Costs: $400, as stated in the memorandum of costs (CIV-100 item 7).",
             "cvd_dp_costs_on": "Costs: $400, as stated in the memorandum of costs (CIV-100 item 7).",
             "cvd_dp_exh_w66": "Exhibits attached to this declaration:",
             "cvd_dp_exh": "Exhibits attached to this declaration: cvd_exhibits",
-            "cvd_decl_text": "I am cvd_declarant_name, cvd_declarant_role. I have personal knowledge of the facts in this declaration and, if called as a witness, could and would testify to them. I make this declaration under Code of Civil Procedure section 585(d) in support of the request for a court judgment against cvd_df_1_name; cvd_df_2_name; cvd_df_3_name; cvd_df_4_name in the Request for Entry of Default (form CIV-100) filed with it.\n\ncvd_facts\n\nThe complaint demanded $100. The defendant has been credited $100, and the balance owed is $0.\n\nPrejudgment interest: $100 at 100 percent per year. cvd_interest_how\n\nAttorney fees: $100. cvd_fees_basis\n\nCosts: $400, as stated in the memorandum of costs (CIV-100 item 7).\n\nExhibits attached to this declaration: cvd_exhibits",
+            "cvd_decl_text": "I am cvd_declarant_name, cvd_declarant_role. I have personal knowledge of the facts in this declaration and, if called as a witness, could and would testify to them. I make this declaration under Code of Civil Procedure section 585(d) in support of the request for a court judgment against cvd_df_1_name, cvd_df_2_name, cvd_df_3_name and cvd_df_4_name in the Request for Entry of Default (form CIV-100) filed with it.\n\ncvd_facts\n\nThe complaint demanded $100. Credits acknowledged: $100, and the balance owed is $0.\n\nPrejudgment interest: $100 at 100 percent per year. cvd_interest_how\n\nAttorney fees: $100, allowed by cvd_fees_basis.\n\nCosts: $400, as stated in the memorandum of costs (CIV-100 item 7).\n\nExhibits attached to this declaration: cvd_exhibits",
             "cvd_decl_oth": true,
             "cvd_decl_oth_text": "cvd_declarant_title",
             "cvd_sum_1a": "Plaintiff: cvd_pl_1_name, cvd_pl_2_name, cvd_pl_3_name",
@@ -39166,11 +39608,11 @@
             "cvd_sum_3": "The nature of plaintiff's claim: cvd_summary",
             "cvd_summary_text": "Plaintiff: cvd_pl_1_name, cvd_pl_2_name, cvd_pl_3_name\n\nDefendant against whom judgment is requested: cvd_df_1_name; cvd_df_2_name; cvd_df_3_name; cvd_df_4_name\n\nThe nature of plaintiff's claim: cvd_summary",
             "cvd_interest_text": "Prejudgment interest: $100 at 100 percent per year.\n\ncvd_interest_how",
-            "cvd_sep_1a": "Plaintiff applies under Code of Civil Procedure section 579 for a separate judgment against defendant cvd_df_1_name; cvd_df_2_name; cvd_df_3_name; cvd_df_4_name",
+            "cvd_sep_1a": "Plaintiff applies under Code of Civil Procedure section 579 for a separate judgment against defendants cvd_df_1_name, cvd_df_2_name, cvd_df_3_name and cvd_df_4_name",
             "cvd_sep_1_w67": ", in default, with the action to proceed against the other parties (Cal. Rules of Court, rule 3.1800(a)(7)).",
-            "cvd_sep_1": "Plaintiff applies under Code of Civil Procedure section 579 for a separate judgment against defendant cvd_df_1_name; cvd_df_2_name; cvd_df_3_name; cvd_df_4_name, in default, with the action to proceed against the other parties (Cal. Rules of Court, rule 3.1800(a)(7)).",
+            "cvd_sep_1": "Plaintiff applies under Code of Civil Procedure section 579 for a separate judgment against defendants cvd_df_1_name, cvd_df_2_name, cvd_df_3_name and cvd_df_4_name, in default, with the action to proceed against the other parties (Cal. Rules of Court, rule 3.1800(a)(7)).",
             "cvd_sep_2": "Grounds: cvd_separate_why",
-            "cvd_separate_text": "Plaintiff applies under Code of Civil Procedure section 579 for a separate judgment against defendant cvd_df_1_name; cvd_df_2_name; cvd_df_3_name; cvd_df_4_name, in default, with the action to proceed against the other parties (Cal. Rules of Court, rule 3.1800(a)(7)).\n\nGrounds: cvd_separate_why",
+            "cvd_separate_text": "Plaintiff applies under Code of Civil Procedure section 579 for a separate judgment against defendants cvd_df_1_name, cvd_df_2_name, cvd_df_3_name and cvd_df_4_name, in default, with the action to proceed against the other parties (Cal. Rules of Court, rule 3.1800(a)(7)).\n\nGrounds: cvd_separate_why",
             "cvd_dis_with": true,
             "cvd_dis_on": true,
             "cvd_dis_text": "Complaint, as to these parties only: cvd_dismiss_whom",
@@ -39186,9 +39628,6 @@
             "cvd_filed_ymd": "20240615",
             "cvd_filed_yy": "2024",
             "cvd_filed_day": "739358",
-            "cvd_today_ymd": "20261215",
-            "cvd_today_yy": "2026",
-            "cvd_today_day": "740271",
             "cvd_df_1_served_ymd": "20240615",
             "cvd_df_1_served_yy": "2024",
             "cvd_df_1_served_day": "739358",
@@ -39255,6 +39694,7 @@
             "cvd_df_2_served_how_substituted": true,
             "cvd_df_3_served_how_substituted": true,
             "cvd_df_4_served_how_substituted": true,
+            "cvd_bankruptcy_unknown": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -39269,6 +39709,7 @@
             "question-container-2",
             "question-container-129",
             "question-container-3",
+            "question-container-138",
             "question-container-4",
             "question-container-5",
             "question-container-6",
@@ -39374,7 +39815,7 @@
             "question-container-107"
           ],
           "markers": true,
-          "logic": "29145:1tbsn7n"
+          "logic": "29356:1n3cw97"
         },
         "minimum": {
           "values": {
@@ -39390,6 +39831,8 @@
             "cvd_case_kind_dropdown": "A lawsuit for money owed, a broken contract or damage to property",
             "cvd_debt_buyer": "No",
             "cvd_debt_buyer_dropdown": "No",
+            "cvd_bankruptcy": "No",
+            "cvd_bankruptcy_dropdown": "No",
             "cvd_filed_date": "2024-06-15",
             "cvd_street": "cvd_street",
             "cvd_city": "cvd_city",
@@ -39445,6 +39888,13 @@
             "cvd_df_names": "cvd_df_1_name",
             "cvd_in_names": "cvd_df_1_name",
             "cvd_any_in": true,
+            "cvd_in_last_1": true,
+            "cvd_in_last_1_name": "cvd_df_1_name",
+            "cvd_in_last_name": "cvd_df_1_name",
+            "cvd_in_names_and": "cvd_df_1_name",
+            "cvd_in_one": true,
+            "cvd_in_df_word": "defendant",
+            "cvd_in_defendants": "defendant cvd_df_1_name",
             "cvd_cap_name": "cvd_pl_1_name",
             "cvd_att_who": "cvd_pl_1_name",
             "cvd_state_code": "IL",
@@ -39486,9 +39936,6 @@
             "cvd_filed_ymd": "20240615",
             "cvd_filed_yy": "2024",
             "cvd_filed_day": "739358",
-            "cvd_today_ymd": "20261215",
-            "cvd_today_yy": "2026",
-            "cvd_today_day": "740271",
             "cvd_df_1_served_ymd": "20240615",
             "cvd_df_1_served_yy": "2024",
             "cvd_df_1_served_day": "739358",
@@ -39508,6 +39955,7 @@
             "cvd_entity_no": true,
             "cvd_case_kind_money": true,
             "cvd_df_1_served_how_substituted": true,
+            "cvd_bankruptcy_no": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -39522,6 +39970,7 @@
             "question-container-2",
             "question-container-129",
             "question-container-3",
+            "question-container-138",
             "question-container-4",
             "question-container-5",
             "question-container-6",
@@ -39544,11 +39993,11 @@
             "question-container-67"
           ],
           "markers": true,
-          "logic": "29145:1tbsn7n"
+          "logic": "29356:1n3cw97"
         },
-        "bakedAt": "2026-12-15T16:05:15.915Z"
+        "bakedAt": "2026-12-22T22:26:12.386Z"
       }
     },
-    "bakedAt": "2026-12-15T16:05:15.916Z"
+    "bakedAt": "2026-12-22T22:26:12.386Z"
   }
 }

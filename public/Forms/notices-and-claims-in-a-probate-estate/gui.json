@@ -5,12 +5,145 @@
       "sectionName": "Court and case",
       "questions": [
         {
-          "questionId": 1,
-          "text": "Which county is the superior court that handles the estate?",
+          "questionId": 69,
+          "text": "Which of these describes you?",
           "type": "dropdown",
           "logic": {
             "enabled": false,
             "conditions": []
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "The court appointed me executor or administrator, and I have my Letters",
+                "type": "checkbox",
+                "nodeId": "prun_role_pr",
+                "textboxText": ""
+              },
+              {
+                "trigger": "The court hasn't appointed me yet, or my Letters haven't been issued",
+                "type": "checkbox",
+                "nodeId": "prun_role_waiting",
+                "textboxText": ""
+              },
+              {
+                "trigger": "I'm owed money by the person who died",
+                "type": "checkbox",
+                "nodeId": "prun_role_creditor",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Someone else is the executor or administrator",
+                "type": "checkbox",
+                "nodeId": "prun_role_other",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "69",
+                "prevAnswer": "The court hasn't appointed me yet, or my Letters haven't been issued",
+                "message": "Only the executor or administrator the court appointed can give these notices and decide on claims (Probate Code sections 9050, 9250 and 10580). The appointment starts when the clerk issues the Letters. Until then, no one may act for the estate (Probate Code section 8400). If no one has asked the court to open the estate yet, FormStar's \"Open a probate estate\" interview makes the petition. Come back once you have your Letters."
+              },
+              {
+                "prevQuestion": "69",
+                "prevAnswer": "I'm owed money by the person who died",
+                "message": "This interview is for the executor or administrator. A creditor, someone the person who died owed money, files a claim with the probate court and mails or delivers a copy to the executor or administrator (Probate Code section 9150). The deadline is the later of 4 months after Letters were first issued and 60 days after a notice was mailed or delivered to you (Probate Code section 9100). A letter to the court is not enough. Your court's self-help center can help."
+              },
+              {
+                "prevQuestion": "69",
+                "prevAnswer": "Someone else is the executor or administrator",
+                "message": "The executor or administrator the court appointed gives these notices and decides on claims (Probate Code sections 9050, 9250 and 10580). Ask them to do it. If you got a notice of proposed action and object to it, sign the objection on page 2 of the notice, or send your own written objection, so it reaches them before the date in item 3 (Probate Code section 10587). Your court's self-help center can help."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "The executor or administrator the court appointed gives these notices and decides on claims, once the court has issued their Letters. Letters are the court paper that lets them act for the estate."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "The court appointed me executor or administrator, and I have my Letters",
+            "The court hasn't appointed me yet, or my Letters haven't been issued",
+            "I'm owed money by the person who died",
+            "Someone else is the executor or administrator"
+          ],
+          "labels": [],
+          "nameId": "prun_role",
+          "placeholder": ""
+        },
+        {
+          "questionId": 1,
+          "text": "Which county is the superior court that handles the estate?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "69",
+                "prevAnswer": "The court appointed me executor or administrator, and I have my Letters"
+              }
+            ]
           },
           "jump": {
             "enabled": false,
@@ -1495,8 +1628,8 @@
             "text": ""
           },
           "subtitle": {
-            "enabled": false,
-            "text": ""
+            "enabled": true,
+            "text": "Leave it blank if you have no phone. With a lawyer, the lawyer's number goes on the forms instead."
           },
           "infoBox": {
             "enabled": false,
@@ -1542,7 +1675,8 @@
             "height": 0
           },
           "nameId": "prun_pr_phone",
-          "placeholder": ""
+          "placeholder": "",
+          "required": false
         },
         {
           "questionId": 8,
@@ -1552,7 +1686,7 @@
             "enabled": true,
             "conditions": [
               {
-                "prevQuestion": "7",
+                "prevQuestion": "5",
                 "prevAnswer": "Any Text"
               }
             ]
@@ -1649,7 +1783,7 @@
             "enabled": true,
             "conditions": [
               {
-                "prevQuestion": "7",
+                "prevQuestion": "5",
                 "prevAnswer": "Any Text"
               }
             ]
@@ -2500,8 +2634,8 @@
       "sectionName": "Proof of mailing to creditors",
       "questions": [
         {
-          "questionId": 16,
-          "text": "Has someone already mailed the notice, and do you want to fill in their proof of mailing now?",
+          "questionId": 70,
+          "text": "How will the notice reach the creditors?",
           "type": "dropdown",
           "logic": {
             "enabled": true,
@@ -2509,6 +2643,110 @@
               {
                 "prevQuestion": "15",
                 "prevAnswer": "Any Text"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "By mail",
+                "type": "checkbox",
+                "nodeId": "prun157_deliver_how_mail",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Handed to each creditor in person",
+                "type": "checkbox",
+                "nodeId": "prun157_deliver_how_person",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Each known creditor gets the notice by mail or in person, with a blank Creditor's Claim (form DE-172). The notice's own page 2 proves a mailing. A notice handed over in person is proved on a Proof of Personal Service (form POS-020)."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "By mail",
+            "Handed to each creditor in person"
+          ],
+          "labels": [],
+          "nameId": "prun157_deliver_how",
+          "placeholder": "",
+          "_why": "Probate Code section 9050: notice to creditors is given \"by mail or personal delivery\"; DE-157 item 3b says \"mailed or delivered\". DE-157 page 2 is a proof of service by mail only, so a personal delivery needs POS-020 (owner's rule: every paper the process asks for is built and filled; scenario rollout, December 21, 2026)."
+        },
+        {
+          "questionId": 16,
+          "text": "Has someone already mailed the notice, and do you want to fill in their proof of mailing now?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "70",
+                "prevAnswer": "By mail"
               }
             ]
           },
@@ -3083,7 +3321,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "Page 2 lists eight; the rest of the list is attached to the notice. A blank Creditor's Claim (form DE-172), printed with your forms, goes with each notice."
+            "text": "Up to 40. The proof of mailing lists eight; the rest go on a page FormStar adds. A blank Creditor's Claim (form DE-172), printed with your forms, goes with each notice."
           },
           "infoBox": {
             "enabled": false,
@@ -3208,7 +3446,7 @@
               {
                 "prevQuestion": "28",
                 "prevAnswer": "The court didn't give me authority under the Act",
-                "message": "A notice of proposed action can be used only by a personal representative the court gave authority under the Independent Administration of Estates Act (DE-165 item 2). Your Order for Probate and your Letters say whether you have it. Without it, the action needs the court's approval."
+                "message": "A notice of proposed action can be used only by an executor or administrator the court gave authority under the Independent Administration of Estates Act (Probate Code sections 10400 and 10580; DE-165 item 2). Your Order for Probate and your Letters say whether you have it. Without it, ask the court to approve the action, for example a sale, before you take it. Your court's self-help center can help."
               }
             ]
           },
@@ -3323,7 +3561,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "Item 3. The people who get the notice have until then to object; it is at least 15 days after the notice is mailed or delivered (Probate Code section 10586)."
+            "text": "Item 3. The people who get the notice have until then to object: at least 15 days after it goes out to them (Probate Code section 10586)."
           },
           "infoBox": {
             "enabled": false,
@@ -3468,8 +3706,8 @@
           "placeholder": ""
         },
         {
-          "questionId": 31,
-          "text": "Is the action a sale or exchange of real property, or the grant of an option to buy it?",
+          "questionId": 75,
+          "text": "How will the notice reach the people who must get it?",
           "type": "dropdown",
           "logic": {
             "enabled": true,
@@ -3477,6 +3715,114 @@
               {
                 "prevQuestion": "30",
                 "prevAnswer": "Any Text"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "By mail",
+                "type": "checkbox",
+                "nodeId": "prun165_deliver_how_mail",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Handed to each of them in person",
+                "type": "checkbox",
+                "nodeId": "prun165_deliver_how_person",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Each person whose interest the action affects gets it, and anyone who asked for special notice, at least 15 days before the date in item 3. A notice that is mailed is proved on a Proof of Service by First-Class Mail (form POS-030). One handed over in person is proved on a Proof of Personal Service (form POS-020)."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "By mail",
+            "Handed to each of them in person"
+          ],
+          "labels": [],
+          "nameId": "prun165_deliver_how",
+          "placeholder": "",
+          "_why": "Probate Code sections 10581 and 10586: the notice of proposed action is mailed or personally delivered. DE-165 has no proof of service of its own, and the original is filed with proof that it was given (owner's rule: every paper the process asks for is built and filled; scenario rollout, December 22, 2026)."
+        },
+        {
+          "questionId": 31,
+          "text": "Is the action a sale or exchange of real property, or the grant of an option to buy it?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "75",
+                "prevAnswer": "By mail"
+              },
+              {
+                "prevQuestion": "75",
+                "prevAnswer": "Handed to each of them in person"
               }
             ]
           },
@@ -4553,16 +4899,12 @@
           "placeholder": ""
         },
         {
-          "questionId": 48,
-          "text": "For how much is the claim rejected?",
+          "questionId": 49,
+          "text": "How much of the claim do you allow?",
           "type": "currency",
           "logic": {
             "enabled": true,
             "conditions": [
-              {
-                "prevQuestion": "47",
-                "prevAnswer": "Rejecting all of it"
-              },
               {
                 "prevQuestion": "47",
                 "prevAnswer": "Allowing part and rejecting part"
@@ -4604,107 +4946,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "Item 9."
-          },
-          "infoBox": {
-            "enabled": false,
-            "text": ""
-          },
-          "pdfPreview": {
-            "enabled": false,
-            "trigger": "",
-            "title": "",
-            "file": "",
-            "priceId": "",
-            "attachment": "Preview Only",
-            "filename": ""
-          },
-          "latexPreview": {
-            "enabled": false,
-            "trigger": "",
-            "title": "",
-            "filename": "",
-            "content": "",
-            "priceId": "",
-            "attachment": "Preview Only"
-          },
-          "status": {
-            "enabled": false,
-            "trigger": "",
-            "title": ""
-          },
-          "hardAlert": {
-            "enabled": false,
-            "trigger": "",
-            "title": ""
-          },
-          "options": [],
-          "labels": [],
-          "linking": {
-            "enabled": false,
-            "targetId": ""
-          },
-          "image": {
-            "url": "",
-            "width": 0,
-            "height": 0
-          },
-          "nameId": "prun174_rejected_amount",
-          "placeholder": ""
-        },
-        {
-          "questionId": 49,
-          "text": "For how much is the claim allowed?",
-          "type": "currency",
-          "logic": {
-            "enabled": true,
-            "conditions": [
-              {
-                "prevQuestion": "48",
-                "prevAnswer": "Any Text"
-              },
-              {
-                "prevQuestion": "47",
-                "prevAnswer": "Allowing all of it"
-              }
-            ]
-          },
-          "jump": {
-            "enabled": false,
-            "conditions": []
-          },
-          "conditionalPDF": {
-            "enabled": false,
-            "pdfName": "",
-            "answer": "Yes"
-          },
-          "hiddenLogic": {
-            "enabled": false,
-            "configs": []
-          },
-          "pdfLogic": {
-            "enabled": false,
-            "conditions": [],
-            "pdfs": []
-          },
-          "alertLogic": {
-            "enabled": false,
-            "message": "",
-            "conditions": []
-          },
-          "checklistLogic": {
-            "enabled": false,
-            "conditions": []
-          },
-          "conditionalAlert": {
-            "enabled": false,
-            "prevQuestion": "",
-            "prevAnswer": "",
-            "text": ""
-          },
-          "subtitle": {
-            "enabled": true,
-            "text": "Item 8."
+            "text": "Item 8. The rest of the claim is rejected (item 9); the form works out how much."
           },
           "infoBox": {
             "enabled": false,
@@ -4762,6 +5004,14 @@
               {
                 "prevQuestion": "49",
                 "prevAnswer": "Any Text"
+              },
+              {
+                "prevQuestion": "47",
+                "prevAnswer": "Allowing all of it"
+              },
+              {
+                "prevQuestion": "47",
+                "prevAnswer": "Rejecting all of it"
               }
             ]
           },
@@ -6051,6 +6301,1389 @@
           "placeholder": ""
         }
       ]
+    },
+    {
+      "sectionId": 8,
+      "sectionName": "Handing the notice over",
+      "questions": [
+        {
+          "questionId": 71,
+          "text": "Will the notice be handed to one creditor, or to more than one?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "jump": {
+            "enabled": true,
+            "conditions": [
+              {
+                "option": "More than one creditor",
+                "to": "end"
+              }
+            ]
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "More than one creditor"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "One creditor",
+                "type": "checkbox",
+                "nodeId": "prun020_count_one",
+                "textboxText": ""
+              },
+              {
+                "trigger": "More than one creditor",
+                "type": "checkbox",
+                "nodeId": "prun020_count_more",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "The proof of personal service (form POS-020) names one person. When there are more, they are listed on its attachment (form POS-020(P))."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "One creditor",
+            "More than one creditor"
+          ],
+          "labels": [],
+          "nameId": "prun020_count",
+          "placeholder": ""
+        },
+        {
+          "questionId": 72,
+          "text": "What is the name of the creditor who will be handed the notice?",
+          "type": "text",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "71",
+                "prevAnswer": "One creditor"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "A person, or a business. POS-020 item 3a."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "prun020_one_name",
+          "placeholder": ""
+        },
+        {
+          "questionId": 73,
+          "text": "At what address will they be handed it?",
+          "type": "text",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "72",
+                "prevAnswer": "Any Text"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": true,
+            "conditions": [
+              {
+                "option": "Any Text",
+                "to": "end"
+              }
+            ]
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Any Text"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Number, street, city and ZIP code. POS-020 item 3b."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "prun020_one_address",
+          "placeholder": ""
+        }
+      ]
+    },
+    {
+      "sectionId": 9,
+      "sectionName": "Creditors handed the notice",
+      "questions": [
+        {
+          "questionId": 74,
+          "text": "How many creditors will be handed the notice in person?",
+          "type": "numberedDropdown",
+          "logic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "jump": {
+            "enabled": true,
+            "conditions": [
+              {
+                "option": "2",
+                "to": "end"
+              },
+              {
+                "option": "3",
+                "to": "end"
+              },
+              {
+                "option": "4",
+                "to": "end"
+              },
+              {
+                "option": "5",
+                "to": "end"
+              },
+              {
+                "option": "6",
+                "to": "end"
+              },
+              {
+                "option": "7",
+                "to": "end"
+              },
+              {
+                "option": "8",
+                "to": "end"
+              },
+              {
+                "option": "9",
+                "to": "end"
+              },
+              {
+                "option": "10",
+                "to": "end"
+              },
+              {
+                "option": "11",
+                "to": "end"
+              },
+              {
+                "option": "12",
+                "to": "end"
+              },
+              {
+                "option": "13",
+                "to": "end"
+              }
+            ]
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Each one is listed on the attachment to the proof of personal service (form POS-020(P)), which holds 13. The person who hands it over writes in the date and time for each."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "min": "2",
+          "max": "13",
+          "nodeId": "prun020p_served",
+          "entryTitle": "Creditor",
+          "allFieldsInOrder": [
+            {
+              "type": "bigParagraph",
+              "label": "Name",
+              "nodeId": "prun020p_served_{n}_name",
+              "order": 1,
+              "prefill": ""
+            },
+            {
+              "type": "bigParagraph",
+              "label": "Address (number, street, city, state and ZIP code)",
+              "nodeId": "prun020p_served_{n}_address",
+              "order": 2,
+              "prefill": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sectionId": 10,
+      "sectionName": "Mailing the notice",
+      "questions": [
+        {
+          "questionId": 76,
+          "text": "Will the notice be mailed to one person, or to more than one?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "jump": {
+            "enabled": true,
+            "conditions": [
+              {
+                "option": "More than one person",
+                "to": "end"
+              }
+            ]
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "More than one person"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "One person",
+                "type": "checkbox",
+                "nodeId": "prun030_count_one",
+                "textboxText": ""
+              },
+              {
+                "trigger": "More than one person",
+                "type": "checkbox",
+                "nodeId": "prun030_count_more",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Each person whose interest the action affects gets it, and anyone who asked for special notice (Probate Code section 10581). The proof of service by mail (form POS-030) names one person; when there are more, they are listed on its attachment (form POS-030(P))."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "One person",
+            "More than one person"
+          ],
+          "labels": [],
+          "nameId": "prun030_count",
+          "placeholder": ""
+        },
+        {
+          "questionId": 77,
+          "text": "What is the name of the person the notice will be mailed to?",
+          "type": "text",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "76",
+                "prevAnswer": "One person"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "POS-030 item 5a."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "prun030_one_name",
+          "placeholder": ""
+        },
+        {
+          "questionId": 78,
+          "text": "What is that person's mailing address?",
+          "type": "bigParagraph",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "77",
+                "prevAnswer": "Any Text"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": true,
+            "conditions": [
+              {
+                "option": "Any Text",
+                "to": "end"
+              }
+            ]
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Any Text"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Number, street, city, state and ZIP code, as on the envelope. POS-030 item 5b."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "prun030_one_address",
+          "placeholder": ""
+        }
+      ]
+    },
+    {
+      "sectionId": 11,
+      "sectionName": "People mailed the notice",
+      "questions": [
+        {
+          "questionId": 79,
+          "text": "How many people will the notice be mailed to?",
+          "type": "numberedDropdown",
+          "logic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "jump": {
+            "enabled": true,
+            "conditions": [
+              {
+                "option": "2",
+                "to": "end"
+              },
+              {
+                "option": "3",
+                "to": "end"
+              },
+              {
+                "option": "4",
+                "to": "end"
+              },
+              {
+                "option": "5",
+                "to": "end"
+              },
+              {
+                "option": "6",
+                "to": "end"
+              },
+              {
+                "option": "7",
+                "to": "end"
+              },
+              {
+                "option": "8",
+                "to": "end"
+              },
+              {
+                "option": "9",
+                "to": "end"
+              },
+              {
+                "option": "10",
+                "to": "end"
+              },
+              {
+                "option": "11",
+                "to": "end"
+              },
+              {
+                "option": "12",
+                "to": "end"
+              },
+              {
+                "option": "13",
+                "to": "end"
+              }
+            ]
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Each one is listed on the attachment to the proof of service by mail (form POS-030(P)), which holds 13."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "min": "2",
+          "max": "13",
+          "nodeId": "prun030p_served",
+          "entryTitle": "Person",
+          "allFieldsInOrder": [
+            {
+              "type": "bigParagraph",
+              "label": "Name",
+              "nodeId": "prun030p_served_{n}_name",
+              "order": 1,
+              "prefill": ""
+            },
+            {
+              "type": "bigParagraph",
+              "label": "Address (number, street, city, state and ZIP code)",
+              "nodeId": "prun030p_served_{n}_address",
+              "order": 2,
+              "prefill": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "sectionId": 12,
+      "sectionName": "Handing the notice over",
+      "questions": [
+        {
+          "questionId": 80,
+          "text": "Will the notice be handed to one person, or to more than one?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "jump": {
+            "enabled": true,
+            "conditions": [
+              {
+                "option": "More than one person",
+                "to": "end"
+              }
+            ]
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "More than one person"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "One person",
+                "type": "checkbox",
+                "nodeId": "prun165pos020_count_one",
+                "textboxText": ""
+              },
+              {
+                "trigger": "More than one person",
+                "type": "checkbox",
+                "nodeId": "prun165pos020_count_more",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Each person whose interest the action affects gets it, and anyone who asked for special notice (Probate Code section 10581). The proof of personal service (form POS-020) names one person; when there are more, they are listed on its attachment (form POS-020(P))."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "One person",
+            "More than one person"
+          ],
+          "labels": [],
+          "nameId": "prun165pos020_count",
+          "placeholder": ""
+        },
+        {
+          "questionId": 81,
+          "text": "What is the name of the person who will be handed the notice?",
+          "type": "text",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "80",
+                "prevAnswer": "One person"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "POS-020 item 3a."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "prun165pos020_one_name",
+          "placeholder": ""
+        },
+        {
+          "questionId": 82,
+          "text": "At what address will they be handed it?",
+          "type": "text",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "81",
+                "prevAnswer": "Any Text"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": true,
+            "conditions": [
+              {
+                "option": "Any Text",
+                "to": "end"
+              }
+            ]
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Any Text"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Number, street, city and ZIP code. POS-020 item 3b."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "prun165pos020_one_address",
+          "placeholder": ""
+        }
+      ]
+    },
+    {
+      "sectionId": 13,
+      "sectionName": "People handed the notice",
+      "questions": [
+        {
+          "questionId": 83,
+          "text": "How many people will be handed the notice in person?",
+          "type": "numberedDropdown",
+          "logic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "jump": {
+            "enabled": true,
+            "conditions": [
+              {
+                "option": "2",
+                "to": "end"
+              },
+              {
+                "option": "3",
+                "to": "end"
+              },
+              {
+                "option": "4",
+                "to": "end"
+              },
+              {
+                "option": "5",
+                "to": "end"
+              },
+              {
+                "option": "6",
+                "to": "end"
+              },
+              {
+                "option": "7",
+                "to": "end"
+              },
+              {
+                "option": "8",
+                "to": "end"
+              },
+              {
+                "option": "9",
+                "to": "end"
+              },
+              {
+                "option": "10",
+                "to": "end"
+              },
+              {
+                "option": "11",
+                "to": "end"
+              },
+              {
+                "option": "12",
+                "to": "end"
+              },
+              {
+                "option": "13",
+                "to": "end"
+              }
+            ]
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Each one is listed on the attachment to the proof of personal service (form POS-020(P)), which holds 13. The person who hands it over writes in the date and time for each."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "min": "2",
+          "max": "13",
+          "nodeId": "prun165pos020p_served",
+          "entryTitle": "Person",
+          "allFieldsInOrder": [
+            {
+              "type": "bigParagraph",
+              "label": "Name",
+              "nodeId": "prun165pos020p_served_{n}_name",
+              "order": 1,
+              "prefill": ""
+            },
+            {
+              "type": "bigParagraph",
+              "label": "Address (number, street, city, state and ZIP code)",
+              "nodeId": "prun165pos020p_served_{n}_address",
+              "order": 2,
+              "prefill": ""
+            }
+          ]
+        }
+      ]
     }
   ],
   "groups": [
@@ -6084,11 +7717,53 @@
         "The claim",
         "Claim proof of service"
       ]
+    },
+    {
+      "groupId": 5,
+      "name": "POS-020",
+      "sections": [
+        "Handing the notice over"
+      ]
+    },
+    {
+      "groupId": 6,
+      "name": "POS-020(P)",
+      "sections": [
+        "Creditors handed the notice"
+      ]
+    },
+    {
+      "groupId": 7,
+      "name": "POS-030",
+      "sections": [
+        "Mailing the notice"
+      ]
+    },
+    {
+      "groupId": 8,
+      "name": "POS-030(P)",
+      "sections": [
+        "People mailed the notice"
+      ]
+    },
+    {
+      "groupId": 9,
+      "name": "POS-020 (2)",
+      "sections": [
+        "Handing the notice over"
+      ]
+    },
+    {
+      "groupId": 10,
+      "name": "POS-020(P) (2)",
+      "sections": [
+        "People handed the notice"
+      ]
     }
   ],
   "hiddenFields": [],
-  "sectionCounter": 8,
-  "questionCounter": 69,
+  "sectionCounter": 14,
+  "questionCounter": 84,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Notices and Claims in a Probate Estate",
@@ -6129,7 +7804,7 @@
       "id": "alertRule0",
       "alertNodeId": "229",
       "mode": "all",
-      "message": "With limited authority, you can't sell or exchange real property, or give an option to buy it, with a notice of proposed action (DE-165 item 2b; Probate Code section 10403). That needs the court's approval.",
+      "message": "With limited authority, you can't sell or exchange real property, give an option to buy it, or borrow money against it with a notice of proposed action (Probate Code section 10403; DE-165 item 2b). The court has to approve it at a hearing instead. Your court's self-help center can help.",
       "conditions": [
         {
           "questionId": "28",
@@ -6262,7 +7937,7 @@
     "prun172_106": 86,
     "prun172_107": 90,
     "prun165_action_date": 31,
-    "prun_caption_block": 339,
+    "prun_caption_block": 315,
     "prun_caption_phone": 22,
     "prun_attorney_for": 46,
     "prun165_action": 1138,
@@ -6344,8 +8019,260 @@
       "prun174_noticeheader1": 5,
       "prun174_server_address": 3,
       "prun174_mail_address": 2,
-      "prun174_hand_address": 2
-    }
+      "prun174_hand_address": 2,
+      "prun020_documents": 5,
+      "prun020_server_info": 5,
+      "prun020p_served_1_name": 2,
+      "prun020p_served_1_address": 2,
+      "prun020p_served_2_name": 2,
+      "prun020p_served_2_address": 2,
+      "prun020p_served_3_name": 2,
+      "prun020p_served_3_address": 2,
+      "prun020p_served_4_name": 2,
+      "prun020p_served_4_address": 2,
+      "prun020p_served_5_name": 2,
+      "prun020p_served_5_address": 2,
+      "prun020p_served_6_name": 2,
+      "prun020p_served_6_address": 2,
+      "prun020p_served_7_name": 2,
+      "prun020p_served_7_address": 2,
+      "prun020p_served_8_name": 2,
+      "prun020p_served_8_address": 2,
+      "prun020p_served_9_name": 2,
+      "prun020p_served_9_address": 2,
+      "prun020p_served_10_name": 2,
+      "prun020p_served_10_address": 2,
+      "prun020p_served_11_name": 2,
+      "prun020p_served_11_address": 2,
+      "prun020p_served_12_name": 2,
+      "prun020p_served_12_address": 2,
+      "prun020p_served_13_name": 2,
+      "prun020p_served_13_address": 2,
+      "prun020p_row_14_unused": 2,
+      "prun030_server_address": 2,
+      "prun030_documents": 2,
+      "prun030_one_address": 4,
+      "case_short_title": 2,
+      "prun030p_served_1_name": 2,
+      "prun030p_served_1_address": 2,
+      "prun030p_served_2_name": 2,
+      "prun030p_served_2_address": 2,
+      "prun030p_served_3_name": 2,
+      "prun030p_served_3_address": 2,
+      "prun030p_served_4_name": 2,
+      "prun030p_served_4_address": 2,
+      "prun030p_served_5_name": 2,
+      "prun030p_served_5_address": 2,
+      "prun030p_served_6_name": 2,
+      "prun030p_served_6_address": 2,
+      "prun030p_served_7_name": 2,
+      "prun030p_served_7_address": 2,
+      "prun030p_served_8_name": 2,
+      "prun030p_served_8_address": 2,
+      "prun030p_served_9_name": 2,
+      "prun030p_served_9_address": 2,
+      "prun030p_served_10_name": 2,
+      "prun030p_served_10_address": 2,
+      "prun030p_served_11_name": 2,
+      "prun030p_served_11_address": 2,
+      "prun030p_served_12_name": 2,
+      "prun030p_served_12_address": 2,
+      "prun030p_served_13_name": 2,
+      "prun030p_served_13_address": 2,
+      "prun165pos020_documents": 5,
+      "prun165pos020_server_info": 5,
+      "prun165pos020p_served_1_name": 2,
+      "prun165pos020p_served_1_address": 2,
+      "prun165pos020p_served_2_name": 2,
+      "prun165pos020p_served_2_address": 2,
+      "prun165pos020p_served_3_name": 2,
+      "prun165pos020p_served_3_address": 2,
+      "prun165pos020p_served_4_name": 2,
+      "prun165pos020p_served_4_address": 2,
+      "prun165pos020p_served_5_name": 2,
+      "prun165pos020p_served_5_address": 2,
+      "prun165pos020p_served_6_name": 2,
+      "prun165pos020p_served_6_address": 2,
+      "prun165pos020p_served_7_name": 2,
+      "prun165pos020p_served_7_address": 2,
+      "prun165pos020p_served_8_name": 2,
+      "prun165pos020p_served_8_address": 2,
+      "prun165pos020p_served_9_name": 2,
+      "prun165pos020p_served_9_address": 2,
+      "prun165pos020p_served_10_name": 2,
+      "prun165pos020p_served_10_address": 2,
+      "prun165pos020p_served_11_name": 2,
+      "prun165pos020p_served_11_address": 2,
+      "prun165pos020p_served_12_name": 2,
+      "prun165pos020p_served_12_address": 2,
+      "prun165pos020p_served_13_name": 2,
+      "prun165pos020p_served_13_address": 2,
+      "prun165pos020p_row_14_unused": 2
+    },
+    "prun020_party_1": 62,
+    "prun020_party_2": 62,
+    "prun020_documents": 598,
+    "prun020_one_name": 107,
+    "prun020_one_address": 105,
+    "prun020_date": 108,
+    "prun020_time": 108,
+    "prun020_server_info": 595,
+    "prun020_sign_date": 24,
+    "prun020_sign_name": 53,
+    "prun020p_page_one": 4,
+    "case_short_title": 64,
+    "prun020p_served_1_name": 36,
+    "prun020p_served_1_address": 72,
+    "prun020p_row_1_date": 24,
+    "prun020p_row_1_time": 24,
+    "prun020p_served_2_name": 36,
+    "prun020p_served_2_address": 72,
+    "prun020p_row_2_date": 24,
+    "prun020p_row_2_time": 24,
+    "prun020p_served_3_name": 36,
+    "prun020p_served_3_address": 72,
+    "prun020p_row_3_date": 24,
+    "prun020p_row_3_time": 24,
+    "prun020p_served_4_name": 36,
+    "prun020p_served_4_address": 72,
+    "prun020p_row_4_date": 24,
+    "prun020p_row_4_time": 24,
+    "prun020p_served_5_name": 36,
+    "prun020p_served_5_address": 72,
+    "prun020p_row_5_date": 24,
+    "prun020p_row_5_time": 24,
+    "prun020p_served_6_name": 36,
+    "prun020p_served_6_address": 72,
+    "prun020p_row_6_date": 24,
+    "prun020p_row_6_time": 24,
+    "prun020p_served_7_name": 36,
+    "prun020p_served_7_address": 72,
+    "prun020p_row_7_date": 24,
+    "prun020p_row_7_time": 24,
+    "prun020p_served_8_name": 36,
+    "prun020p_served_8_address": 72,
+    "prun020p_row_8_date": 24,
+    "prun020p_row_8_time": 24,
+    "prun020p_served_9_name": 36,
+    "prun020p_served_9_address": 72,
+    "prun020p_row_9_date": 24,
+    "prun020p_row_9_time": 24,
+    "prun020p_served_10_name": 36,
+    "prun020p_served_10_address": 72,
+    "prun020p_row_10_date": 24,
+    "prun020p_row_10_time": 24,
+    "prun020p_served_11_name": 36,
+    "prun020p_served_11_address": 72,
+    "prun020p_row_11_date": 24,
+    "prun020p_row_11_time": 24,
+    "prun020p_served_12_name": 36,
+    "prun020p_served_12_address": 72,
+    "prun020p_row_12_date": 24,
+    "prun020p_row_12_time": 24,
+    "prun020p_served_13_name": 36,
+    "prun020p_served_13_address": 72,
+    "prun020p_row_13_date": 24,
+    "prun020p_row_13_time": 24,
+    "prun020p_row_14_unused": 24,
+    "prun030_party_2": 62,
+    "prun030_server_address": 248,
+    "prun030_mailed_date": 23,
+    "prun030_mailed_from": 56,
+    "prun030_documents": 248,
+    "prun030_one_name": 92,
+    "prun030_one_address": 476,
+    "prun030_sign_date": 24,
+    "prun030_sign_name": 53,
+    "prun030p_page_one": 4,
+    "prun030p_served_1_name": 64,
+    "prun030p_served_1_address": 105,
+    "prun030p_served_2_name": 64,
+    "prun030p_served_2_address": 105,
+    "prun030p_served_3_name": 64,
+    "prun030p_served_3_address": 105,
+    "prun030p_served_4_name": 64,
+    "prun030p_served_4_address": 105,
+    "prun030p_served_5_name": 64,
+    "prun030p_served_5_address": 105,
+    "prun030p_served_6_name": 64,
+    "prun030p_served_6_address": 105,
+    "prun030p_served_7_name": 64,
+    "prun030p_served_7_address": 105,
+    "prun030p_served_8_name": 64,
+    "prun030p_served_8_address": 105,
+    "prun030p_served_9_name": 64,
+    "prun030p_served_9_address": 105,
+    "prun030p_served_10_name": 64,
+    "prun030p_served_10_address": 105,
+    "prun030p_served_11_name": 64,
+    "prun030p_served_11_address": 105,
+    "prun030p_served_12_name": 64,
+    "prun030p_served_12_address": 105,
+    "prun030p_served_13_name": 64,
+    "prun030p_served_13_address": 105,
+    "prun165pos020_party_2": 62,
+    "prun165pos020_documents": 598,
+    "prun165pos020_one_name": 107,
+    "prun165pos020_one_address": 105,
+    "prun165pos020_date": 108,
+    "prun165pos020_time": 108,
+    "prun165pos020_server_info": 595,
+    "prun165pos020_sign_date": 24,
+    "prun165pos020_sign_name": 53,
+    "prun165pos020p_page_one": 4,
+    "prun165pos020p_served_1_name": 36,
+    "prun165pos020p_served_1_address": 72,
+    "prun165pos020p_row_1_date": 24,
+    "prun165pos020p_row_1_time": 24,
+    "prun165pos020p_served_2_name": 36,
+    "prun165pos020p_served_2_address": 72,
+    "prun165pos020p_row_2_date": 24,
+    "prun165pos020p_row_2_time": 24,
+    "prun165pos020p_served_3_name": 36,
+    "prun165pos020p_served_3_address": 72,
+    "prun165pos020p_row_3_date": 24,
+    "prun165pos020p_row_3_time": 24,
+    "prun165pos020p_served_4_name": 36,
+    "prun165pos020p_served_4_address": 72,
+    "prun165pos020p_row_4_date": 24,
+    "prun165pos020p_row_4_time": 24,
+    "prun165pos020p_served_5_name": 36,
+    "prun165pos020p_served_5_address": 72,
+    "prun165pos020p_row_5_date": 24,
+    "prun165pos020p_row_5_time": 24,
+    "prun165pos020p_served_6_name": 36,
+    "prun165pos020p_served_6_address": 72,
+    "prun165pos020p_row_6_date": 24,
+    "prun165pos020p_row_6_time": 24,
+    "prun165pos020p_served_7_name": 36,
+    "prun165pos020p_served_7_address": 72,
+    "prun165pos020p_row_7_date": 24,
+    "prun165pos020p_row_7_time": 24,
+    "prun165pos020p_served_8_name": 36,
+    "prun165pos020p_served_8_address": 72,
+    "prun165pos020p_row_8_date": 24,
+    "prun165pos020p_row_8_time": 24,
+    "prun165pos020p_served_9_name": 36,
+    "prun165pos020p_served_9_address": 72,
+    "prun165pos020p_row_9_date": 24,
+    "prun165pos020p_row_9_time": 24,
+    "prun165pos020p_served_10_name": 36,
+    "prun165pos020p_served_10_address": 72,
+    "prun165pos020p_row_10_date": 24,
+    "prun165pos020p_row_10_time": 24,
+    "prun165pos020p_served_11_name": 36,
+    "prun165pos020p_served_11_address": 72,
+    "prun165pos020p_row_11_date": 24,
+    "prun165pos020p_row_11_time": 24,
+    "prun165pos020p_served_12_name": 36,
+    "prun165pos020p_served_12_address": 72,
+    "prun165pos020p_row_12_date": 24,
+    "prun165pos020p_row_12_time": 24,
+    "prun165pos020p_served_13_name": 36,
+    "prun165pos020p_served_13_address": 72,
+    "prun165pos020p_row_13_date": 24,
+    "prun165pos020p_row_13_time": 24,
+    "prun165pos020p_row_14_unused": 24
   },
   "projectId": "p_prun_probate_notices",
   "projectForms": [
@@ -6395,6 +8322,78 @@
       "pdfFile": "prun174.pdf",
       "pdfName": "DE-174 Allowance or Rejection of Creditor's Claim",
       "pdfPages": 2,
+      "attachedTo": "",
+      "asksNothing": false
+    },
+    {
+      "name": "POS-020",
+      "index": 4,
+      "firstSection": 8,
+      "lastSection": 8,
+      "alwaysIncluded": false,
+      "pdfFile": "prun020.pdf",
+      "pdfName": "POS-020 Proof of Personal Service-Civil (for the notice handed to creditors; the server fills in their part)",
+      "pdfPages": 2,
+      "attachedTo": "",
+      "asksNothing": false
+    },
+    {
+      "name": "POS-020(P)",
+      "index": 5,
+      "firstSection": 9,
+      "lastSection": 9,
+      "alwaysIncluded": false,
+      "pdfFile": "prun020p.pdf",
+      "pdfName": "POS-020(P) Attachment to Proof of Personal Service-Civil (Persons Served)",
+      "pdfPages": 1,
+      "attachedTo": "",
+      "asksNothing": false
+    },
+    {
+      "name": "POS-030",
+      "index": 6,
+      "firstSection": 10,
+      "lastSection": 10,
+      "alwaysIncluded": false,
+      "pdfFile": "prun030.pdf",
+      "pdfName": "POS-030 Proof of Service by First-Class Mail-Civil (for the notice of proposed action; the server fills in their part)",
+      "pdfPages": 2,
+      "attachedTo": "",
+      "asksNothing": false
+    },
+    {
+      "name": "POS-030(P)",
+      "index": 7,
+      "firstSection": 11,
+      "lastSection": 11,
+      "alwaysIncluded": false,
+      "pdfFile": "prun030p.pdf",
+      "pdfName": "POS-030(P) Attachment to Proof of Service by First-Class Mail-Civil (Persons Served)",
+      "pdfPages": 1,
+      "attachedTo": "",
+      "asksNothing": false
+    },
+    {
+      "name": "POS-020 (2)",
+      "index": 8,
+      "firstSection": 12,
+      "lastSection": 12,
+      "alwaysIncluded": false,
+      "pdfFile": "prun165pos020.pdf",
+      "pdfName": "POS-020 Proof of Personal Service-Civil (for the notice of proposed action; the server fills in their part)",
+      "pdfPages": 2,
+      "attachedTo": "",
+      "asksNothing": false
+    },
+    {
+      "name": "POS-020(P) (2)",
+      "index": 9,
+      "firstSection": 13,
+      "lastSection": 13,
+      "alwaysIncluded": false,
+      "pdfFile": "prun165pos020p.pdf",
+      "pdfName": "POS-020(P) Attachment to Proof of Personal Service-Civil (Persons Served), for the notice of proposed action",
+      "pdfPages": 1,
       "attachedTo": "",
       "asksNothing": false
     }
@@ -6510,6 +8509,29 @@
           "prun157_proof_now_yes"
         ]
       }
+    },
+    {
+      "nameId": "prun157_proof_deposit_date",
+      "joinWhenTicked": {
+        "when": "prun157_proof_now_yes",
+        "fields": [
+          "prun157_mail_date"
+        ],
+        "separator": " "
+      },
+      "_why": "Scenario rollout, December 21, 2026: the proof of mailing's date of deposit (DE-157 page 2, item 4a), only when the proof is filled in now; otherwise the mailer writes it."
+    },
+    {
+      "nameId": "prun157_mailed_before_letters_check",
+      "_why": "Scenario rollout, December 21, 2026: only the personal representative gives notice to creditors, once Letters are issued (Probate Code sections 8400 and 9050); a mailing date before the Letters' date is a mistake in one of the two dates.",
+      "formula": {
+        "expr": "digits(prun157_mail_date) < digits(prun157_letters_date)",
+        "when": "prun157_mail_date"
+      },
+      "holdWhere": [
+        "prun157_mail_date"
+      ],
+      "holdNext": "The notice is mailed after your Letters are issued: only the executor or administrator gives it, once appointed (Probate Code sections 8400 and 9050). The mailing date you gave is before the date of your Letters. Fix whichever date is wrong."
     },
     {
       "nameId": "prun_court_city_zip",
@@ -6808,6 +8830,21 @@
       }
     },
     {
+      "nameId": "prun165_fifteen_days_check",
+      "_why": "Scenario rollout, December 21, 2026: DE-165 item 3's date must be at least 15 days after the notice is mailed or delivered (Probate Code section 10586); the notice is mailed today at the earliest, so a date less than 15 days from today holds Next. fillDate gives a recorded fill a date 2 months on.",
+      "formula": {
+        "expr": "(365 * (digits(prun165_action_date, 1, 4) - (digits(prun165_action_date, 5, 2) <= 2)) + floor((digits(prun165_action_date, 1, 4) - (digits(prun165_action_date, 5, 2) <= 2)) / 4) - floor((digits(prun165_action_date, 1, 4) - (digits(prun165_action_date, 5, 2) <= 2)) / 100) + floor((digits(prun165_action_date, 1, 4) - (digits(prun165_action_date, 5, 2) <= 2)) / 400) + floor((153 * (digits(prun165_action_date, 5, 2) + if(digits(prun165_action_date, 5, 2) <= 2, 9, -3)) + 2) / 5) + digits(prun165_action_date, 7, 2)) - (365 * (digits(current_date, 5, 4) - (digits(current_date, 1, 2) <= 2)) + floor((digits(current_date, 5, 4) - (digits(current_date, 1, 2) <= 2)) / 4) - floor((digits(current_date, 5, 4) - (digits(current_date, 1, 2) <= 2)) / 100) + floor((digits(current_date, 5, 4) - (digits(current_date, 1, 2) <= 2)) / 400) + floor((153 * (digits(current_date, 1, 2) + if(digits(current_date, 1, 2) <= 2, 9, -3)) + 2) / 5) + digits(current_date, 3, 2)) < 15",
+        "when": "prun165_action_date"
+      },
+      "holdWhere": [
+        "prun165_action_date"
+      ],
+      "fillDate": {
+        "months": 2
+      },
+      "holdNext": "The people who get this notice have at least 15 days to object, counted from the day it goes out to them (Probate Code section 10586). The date you gave is less than 15 days from today. Choose a date at least 15 days after the day the notice goes out."
+    },
+    {
       "nameId": "case_short_title",
       "joinFields": {
         "fields": [
@@ -7088,22 +9125,18 @@
     },
     {
       "nameId": "prun174_allowed_amount_print",
-      "joinWhenTicked": {
-        "when": "prun174_allowed",
-        "fields": [
-          "prun174_allowed_amount"
-        ],
-        "separator": " "
+      "_why": "Scenario rollout, December 21, 2026: item 8: the whole claim when all of it is allowed, the part allowed otherwise (Probate Code section 9250(a), allowance in whole or in part). Never asked twice.",
+      "formula": {
+        "expr": "if(prun174_decision_allow, prun174_claim_total, prun174_allowed_amount)",
+        "when": "prun174_allowed"
       }
     },
     {
       "nameId": "prun174_rejected_amount_print",
-      "joinWhenTicked": {
-        "when": "prun174_rejected",
-        "fields": [
-          "prun174_rejected_amount"
-        ],
-        "separator": " "
+      "_why": "Scenario rollout, December 21, 2026: item 9: the whole claim when all of it is rejected, the rest after the part allowed otherwise, so items 8 and 9 always add up to item 7.",
+      "formula": {
+        "expr": "if(prun174_decision_reject, prun174_claim_total, prun174_claim_total - prun174_allowed_amount)",
+        "when": "prun174_rejected"
       }
     },
     {
@@ -7261,6 +9294,115 @@
           "prun_pr_names"
         ]
       }
+    },
+    {
+      "nameId": "prun174_part_check",
+      "_why": "Scenario rollout, December 21, 2026: a claim allowed in part and rejected in part (Probate Code section 9250(a)) allows more than nothing and less than the whole.",
+      "formula": {
+        "expr": "prun174_decision_part && (prun174_allowed_amount <= 0 || prun174_allowed_amount >= prun174_claim_total)",
+        "when": "prun174_allowed_amount"
+      },
+      "holdWhere": [
+        "prun174_allowed_amount"
+      ],
+      "holdNext": "When you allow part of a claim and reject the rest, the part you allow is more than $0 and less than the whole claim (Probate Code section 9250). Change the amount, or change your answer to allow all of it or reject all of it."
+    },
+    {
+      "nameId": "prun020_party_1",
+      "_why": "The caption's first line: the estate (the notice is in the estate's case).",
+      "joinFields": {
+        "fields": [
+          "prun_decedent_name"
+        ],
+        "prefix": "Estate of "
+      }
+    },
+    {
+      "nameId": "prun020_documents",
+      "_why": "POS-020 item 2: the papers handed over (Probate Code section 9050).",
+      "wordsWhenTicked": [
+        {
+          "when": "prun157_deliver_how_person",
+          "words": "Notice of Administration to Creditors (form DE-157) and a blank Creditor's Claim (form DE-172)"
+        }
+      ]
+    },
+    {
+      "nameId": "prun020_more",
+      "_why": "POS-020 item 3: the persons are listed on POS-020(P) when more than one creditor is served in person.",
+      "tickWhen": {
+        "all": [
+          "prun020_count_more"
+        ]
+      }
+    },
+    {
+      "nameId": "prun020p_page_one",
+      "_why": "POS-020(P) footer: \"Page 1 of 1\" (one page holds the 13 rows the interview allows).",
+      "wordsWhenTicked": [
+        {
+          "when": "prun020_count_more",
+          "words": "1"
+        }
+      ]
+    },
+    {
+      "nameId": "prun030_documents",
+      "_why": "POS-030 item 3: the paper mailed (Probate Code section 10586).",
+      "wordsWhenTicked": [
+        {
+          "when": "prun165_deliver_how_mail",
+          "words": "Notice of Proposed Action (form DE-165), with its Objection-Consent page"
+        }
+      ]
+    },
+    {
+      "nameId": "prun030_more",
+      "_why": "POS-030 item 5: the persons are listed on POS-030(P) when the notice is mailed to more than one.",
+      "tickWhen": {
+        "all": [
+          "prun030_count_more"
+        ]
+      }
+    },
+    {
+      "nameId": "prun030p_page_one",
+      "_why": "POS-030(P) footer: \"Page 1 of 1\" (one page holds the 13 rows the interview allows).",
+      "wordsWhenTicked": [
+        {
+          "when": "prun030_count_more",
+          "words": "1"
+        }
+      ]
+    },
+    {
+      "nameId": "prun165pos020_documents",
+      "_why": "POS-020 item 2: the paper handed over (Probate Code sections 10581 and 10586).",
+      "wordsWhenTicked": [
+        {
+          "when": "prun165_deliver_how_person",
+          "words": "Notice of Proposed Action (form DE-165), with its Objection-Consent page"
+        }
+      ]
+    },
+    {
+      "nameId": "prun165pos020_more",
+      "_why": "POS-020 item 3: the persons are listed on POS-020(P) when more than one is served.",
+      "tickWhen": {
+        "all": [
+          "prun165pos020_count_more"
+        ]
+      }
+    },
+    {
+      "nameId": "prun165pos020p_page_one",
+      "_why": "POS-020(P) footer: \"Page 1 of 1\".",
+      "wordsWhenTicked": [
+        {
+          "when": "prun165pos020_count_more",
+          "words": "1"
+        }
+      ]
     }
   ],
   "formActivations": [
@@ -7287,6 +9429,60 @@
       "unconditional": false,
       "optionNameId": "prun_paper_claim",
       "optionLabel": "An allowance or rejection of a creditor's claim (form DE-174)"
+    },
+    {
+      "targetForm": "POS-020",
+      "unconditional": false,
+      "optionNameId": "prun157_deliver_how_person",
+      "optionLabel": "Handed to each creditor in person",
+      "fromForm": "DE-157",
+      "questionId": "70",
+      "questionNameId": "prun157_deliver_how"
+    },
+    {
+      "targetForm": "POS-030",
+      "unconditional": false,
+      "optionNameId": "prun165_deliver_how_mail",
+      "optionLabel": "By mail",
+      "fromForm": "DE-165",
+      "questionId": "75",
+      "questionNameId": "prun165_deliver_how"
+    },
+    {
+      "targetForm": "POS-020 (2)",
+      "unconditional": false,
+      "optionNameId": "prun165_deliver_how_person",
+      "optionLabel": "Handed to each of them in person",
+      "fromForm": "DE-165",
+      "questionId": "75",
+      "questionNameId": "prun165_deliver_how"
+    },
+    {
+      "targetForm": "POS-020(P)",
+      "unconditional": false,
+      "optionNameId": "prun020_count_more",
+      "optionLabel": "More than one creditor",
+      "fromForm": "POS-020",
+      "questionId": "71",
+      "questionNameId": "prun020_count"
+    },
+    {
+      "targetForm": "POS-030(P)",
+      "unconditional": false,
+      "optionNameId": "prun030_count_more",
+      "optionLabel": "More than one person",
+      "fromForm": "POS-030",
+      "questionId": "76",
+      "questionNameId": "prun030_count"
+    },
+    {
+      "targetForm": "POS-020(P) (2)",
+      "unconditional": false,
+      "optionNameId": "prun165pos020_count_more",
+      "optionLabel": "More than one person",
+      "fromForm": "POS-020 (2)",
+      "questionId": "80",
+      "questionNameId": "prun165pos020_count"
     }
   ],
   "packetMirrors": [
@@ -7423,6 +9619,8 @@
       "question": {
         "maximum": {
           "values": {
+            "prun_role": "The court appointed me executor or administrator, and I have my Letters",
+            "prun_role_dropdown": "The court appointed me executor or administrator, and I have my Letters",
             "prun_court_county": "Yuba",
             "prun_court_county_yuba": true,
             "prun_court_county_dropdown": "Yuba",
@@ -7469,6 +9667,8 @@
             "prun_paper_dropdown": "A notice of administration to creditors (form DE-157)",
             "prun157_letters_date": "2024-06-15",
             "prun157_mail_date": "2024-06-15",
+            "prun157_deliver_how": "By mail",
+            "prun157_deliver_how_dropdown": "By mail",
             "prun157_proof_now": "Yes",
             "prun157_proof_now_dropdown": "Yes",
             "prun157_server_name": "prun157_server_name Maria Elena Rodriguez[end]",
@@ -7568,6 +9768,7 @@
             "prun_pr_address": "prun_pr_street, prun_pr_city, WY 90210",
             "prun_pr_phone_print": "(555) 555-5555",
             "prun157_claim_enclosed": true,
+            "prun157_proof_deposit_date": "06-15-2024",
             "prun_lawyer_city_state": "prun_lawyer_city, WY",
             "prun_lawyer_city_line": "prun_lawyer_city, WY 90210",
             "prun_caption_name": "prun_lawyer_name",
@@ -7593,6 +9794,7 @@
             "prun_caption_line_3": "prun_lawyer_street",
             "prun_caption_line_4": "prun_lawyer_city, WY 90210",
             "prun174_sign_name": "prun_pr_1_name and prun_pr_2_name",
+            "prun020_party_1": "Estate of prun_decedent_name Maria Elena Rodriguez[end]",
             "user_county": "Los Angeles County",
             "prun_court_city_zip": "prun_court_city M[end] 90210",
             "prun_two_prs_yes": true,
@@ -7600,6 +9802,8 @@
             "prun_paper_creditors": true,
             "prun157_proof_now_yes": true,
             "prun157_collection": true,
+            "prun_role_pr": true,
+            "prun157_deliver_how_mail": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -7610,6 +9814,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-69",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -7625,6 +9830,7 @@
             "question-container-13",
             "question-container-14",
             "question-container-15",
+            "question-container-70",
             "question-container-16",
             "question-container-17",
             "question-container-18",
@@ -7632,13 +9838,21 @@
             "question-container-20",
             "question-container-21",
             "question-container-28",
-            "question-container-40"
+            "question-container-40",
+            "question-container-71",
+            "question-container-74",
+            "question-container-76",
+            "question-container-79",
+            "question-container-80",
+            "question-container-83"
           ],
           "markers": true,
-          "logic": "16137:1uzvubc"
+          "logic": "18665:ikn8h"
         },
         "minimum": {
           "values": {
+            "prun_role": "The court appointed me executor or administrator, and I have my Letters",
+            "prun_role_dropdown": "The court appointed me executor or administrator, and I have my Letters",
             "prun_court_county": "Del Norte",
             "prun_court_county_del_norte": true,
             "prun_court_county_dropdown": "Del Norte",
@@ -7671,6 +9885,8 @@
             "prun_paper_dropdown": "A notice of administration to creditors (form DE-157)",
             "prun157_letters_date": "2024-06-15",
             "prun157_mail_date": "2024-06-15",
+            "prun157_deliver_how": "By mail",
+            "prun157_deliver_how_dropdown": "By mail",
             "prun157_proof_now": "No, not yet",
             "prun157_proof_now_dropdown": "No, not yet",
             "__projectId": "p_prun_probate_notices",
@@ -7698,12 +9914,15 @@
             "prun_caption_line_2": "prun_pr_street",
             "prun_caption_line_3": "prun_pr_city, IL 90210",
             "prun174_sign_name": "prun_pr_1_name",
+            "prun020_party_1": "Estate of prun_decedent_name",
             "user_county": "Los Angeles County",
             "prun_court_city_zip": "prun_court_city 90210",
             "prun_two_prs_no": true,
             "prun_has_lawyer_no": true,
             "prun_paper_creditors": true,
             "prun157_proof_now_no": true,
+            "prun_role_pr": true,
+            "prun157_deliver_how_mail": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -7714,6 +9933,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-69",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -7727,18 +9947,27 @@
             "question-container-13",
             "question-container-14",
             "question-container-15",
+            "question-container-70",
             "question-container-16",
             "question-container-28",
-            "question-container-40"
+            "question-container-40",
+            "question-container-71",
+            "question-container-74",
+            "question-container-76",
+            "question-container-79",
+            "question-container-80",
+            "question-container-83"
           ],
           "markers": true,
-          "logic": "16137:1uzvubc"
+          "logic": "18665:ikn8h"
         },
-        "bakedAt": "2026-12-11T00:57:46.635Z"
+        "bakedAt": "2026-12-22T09:46:06.548Z"
       },
       "section": {
         "maximum": {
           "values": {
+            "prun_role": "The court appointed me executor or administrator, and I have my Letters",
+            "prun_role_dropdown": "The court appointed me executor or administrator, and I have my Letters",
             "prun_court_county": "Yuba",
             "prun_court_county_yuba": true,
             "prun_court_county_dropdown": "Yuba",
@@ -7785,6 +10014,8 @@
             "prun_paper_dropdown": "A notice of administration to creditors (form DE-157)",
             "prun157_letters_date": "2024-06-15",
             "prun157_mail_date": "2024-06-15",
+            "prun157_deliver_how": "By mail",
+            "prun157_deliver_how_dropdown": "By mail",
             "prun157_proof_now": "Yes",
             "prun157_proof_now_dropdown": "Yes",
             "prun157_server_name": "prun157_server_name Maria Elena Rodriguez[end]",
@@ -7884,6 +10115,7 @@
             "prun_pr_address": "prun_pr_street, prun_pr_city, WY 90210",
             "prun_pr_phone_print": "(555) 555-5555",
             "prun157_claim_enclosed": true,
+            "prun157_proof_deposit_date": "06-15-2024",
             "prun_lawyer_city_state": "prun_lawyer_city, WY",
             "prun_lawyer_city_line": "prun_lawyer_city, WY 90210",
             "prun_caption_name": "prun_lawyer_name",
@@ -7909,6 +10141,7 @@
             "prun_caption_line_3": "prun_lawyer_street",
             "prun_caption_line_4": "prun_lawyer_city, WY 90210",
             "prun174_sign_name": "prun_pr_1_name and prun_pr_2_name",
+            "prun020_party_1": "Estate of prun_decedent_name Maria Elena Rodriguez[end]",
             "user_county": "Los Angeles County",
             "prun_court_city_zip": "prun_court_city M[end] 90210",
             "prun_two_prs_yes": true,
@@ -7916,6 +10149,8 @@
             "prun_paper_creditors": true,
             "prun157_proof_now_yes": true,
             "prun157_collection": true,
+            "prun_role_pr": true,
+            "prun157_deliver_how_mail": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -7926,6 +10161,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-69",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -7941,6 +10177,7 @@
             "question-container-13",
             "question-container-14",
             "question-container-15",
+            "question-container-70",
             "question-container-16",
             "question-container-17",
             "question-container-18",
@@ -7950,6 +10187,7 @@
             "question-container-28",
             "question-container-29",
             "question-container-30",
+            "question-container-75",
             "question-container-31",
             "question-container-40",
             "question-container-41",
@@ -7958,13 +10196,21 @@
             "question-container-44",
             "question-container-45",
             "question-container-46",
-            "question-container-47"
+            "question-container-47",
+            "question-container-71",
+            "question-container-74",
+            "question-container-76",
+            "question-container-79",
+            "question-container-80",
+            "question-container-83"
           ],
           "markers": true,
-          "logic": "16119:o21dgy"
+          "logic": "18654:1wzgio8"
         },
         "minimum": {
           "values": {
+            "prun_role": "The court appointed me executor or administrator, and I have my Letters",
+            "prun_role_dropdown": "The court appointed me executor or administrator, and I have my Letters",
             "prun_court_county": "Del Norte",
             "prun_court_county_del_norte": true,
             "prun_court_county_dropdown": "Del Norte",
@@ -7997,6 +10243,8 @@
             "prun_paper_dropdown": "A notice of administration to creditors (form DE-157)",
             "prun157_letters_date": "2024-06-15",
             "prun157_mail_date": "2024-06-15",
+            "prun157_deliver_how": "By mail",
+            "prun157_deliver_how_dropdown": "By mail",
             "prun157_proof_now": "No, not yet",
             "prun157_proof_now_dropdown": "No, not yet",
             "__projectId": "p_prun_probate_notices",
@@ -8024,12 +10272,15 @@
             "prun_caption_line_2": "prun_pr_street",
             "prun_caption_line_3": "prun_pr_city, IL 90210",
             "prun174_sign_name": "prun_pr_1_name",
+            "prun020_party_1": "Estate of prun_decedent_name",
             "user_county": "Los Angeles County",
             "prun_court_city_zip": "prun_court_city 90210",
             "prun_two_prs_no": true,
             "prun_has_lawyer_no": true,
             "prun_paper_creditors": true,
             "prun157_proof_now_no": true,
+            "prun_role_pr": true,
+            "prun157_deliver_how_mail": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -8040,6 +10291,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-69",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -8053,10 +10305,12 @@
             "question-container-13",
             "question-container-14",
             "question-container-15",
+            "question-container-70",
             "question-container-16",
             "question-container-28",
             "question-container-29",
             "question-container-30",
+            "question-container-75",
             "question-container-31",
             "question-container-40",
             "question-container-41",
@@ -8065,14 +10319,20 @@
             "question-container-44",
             "question-container-45",
             "question-container-46",
-            "question-container-47"
+            "question-container-47",
+            "question-container-71",
+            "question-container-74",
+            "question-container-76",
+            "question-container-79",
+            "question-container-80",
+            "question-container-83"
           ],
           "markers": true,
-          "logic": "16119:o21dgy"
+          "logic": "18654:1wzgio8"
         },
-        "bakedAt": "2026-12-11T00:58:04.419Z"
+        "bakedAt": "2026-12-22T09:46:24.300Z"
       }
     },
-    "bakedAt": "2026-12-11T00:58:04.419Z"
+    "bakedAt": "2026-12-22T09:46:24.300Z"
   }
 }

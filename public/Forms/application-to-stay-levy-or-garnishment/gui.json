@@ -1400,7 +1400,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "Your phone number goes at the top of the form. Email and fax are optional."
+            "text": "Your phone number goes at the top of the form. Leave it blank if you have no phone. Email and fax are optional."
           },
           "infoBox": {
             "enabled": false,
@@ -1451,7 +1451,8 @@
               "label": "Phone number",
               "nodeId": "wg017_phone",
               "order": 1,
-              "prefill": ""
+              "prefill": "",
+              "required": "optional"
             },
             {
               "type": "email",
@@ -2664,13 +2665,18 @@
             ]
           },
           "jump": {
-            "enabled": false,
-            "conditions": []
+            "enabled": true,
+            "conditions": [
+              {
+                "option": "Any Text",
+                "to": "end"
+              }
+            ]
           },
           "conditionalPDF": {
             "enabled": false,
             "pdfName": "",
-            "answer": "Yes"
+            "answer": "Any Text"
           },
           "hiddenLogic": {
             "enabled": false,
@@ -2698,7 +2704,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "Item 4b(2). It is in item 2 of the Notice of Hearing on Claim of Exemption."
+            "text": "Item 4b(2). It is in item 2 of the Notice of Hearing on Claim of Exemption. This pause is only for a hearing set more than 30 days after that notice was filed."
           },
           "infoBox": {
             "enabled": false,
@@ -2744,124 +2750,6 @@
             "height": 0
           },
           "nameId": "wg017_hearing_date",
-          "placeholder": ""
-        },
-        {
-          "questionId": 22,
-          "text": "Is the hearing more than 30 days after the date the notice was filed?",
-          "type": "dropdown",
-          "logic": {
-            "enabled": true,
-            "conditions": [
-              {
-                "prevQuestion": "21",
-                "prevAnswer": "Any Text"
-              }
-            ]
-          },
-          "jump": {
-            "enabled": true,
-            "conditions": [
-              {
-                "option": "The hearing is 30 days or fewer after the filing date",
-                "to": "end"
-              },
-              {
-                "option": "The hearing is more than 30 days after the filing date",
-                "to": "end"
-              }
-            ]
-          },
-          "conditionalPDF": {
-            "enabled": false,
-            "pdfName": "",
-            "answer": "The hearing is more than 30 days after the filing date"
-          },
-          "hiddenLogic": {
-            "enabled": true,
-            "configs": [
-              {
-                "trigger": "The hearing is 30 days or fewer after the filing date",
-                "type": "checkbox",
-                "nodeId": "wg017_gap_short",
-                "textboxText": ""
-              },
-              {
-                "trigger": "The hearing is more than 30 days after the filing date",
-                "type": "checkbox",
-                "nodeId": "wg017_gap_long",
-                "textboxText": ""
-              }
-            ]
-          },
-          "pdfLogic": {
-            "enabled": false,
-            "conditions": [],
-            "pdfs": []
-          },
-          "alertLogic": {
-            "enabled": true,
-            "message": "",
-            "conditions": [
-              {
-                "prevQuestion": "22",
-                "prevAnswer": "The hearing is 30 days or fewer after the filing date",
-                "message": "A pause until after the hearing is only for a hearing set more than 30 days after the notice was filed (Code of Civil Procedure sections 703.570(a) and 706.105(e)). The notice is the Notice of Hearing on Claim of Exemption. If the creditor didn't check your address and file the declaration that says so, go back and choose a pause until they do. If not, go to your hearing: the judge decides your claim there. Your court's self-help center can help."
-              }
-            ]
-          },
-          "checklistLogic": {
-            "enabled": false,
-            "conditions": []
-          },
-          "conditionalAlert": {
-            "enabled": false,
-            "prevQuestion": "",
-            "prevAnswer": "",
-            "text": ""
-          },
-          "subtitle": {
-            "enabled": true,
-            "text": "Item 4b states that the hearing is scheduled to take place more than 30 days after the Notice of Hearing on Claim of Exemption was filed."
-          },
-          "infoBox": {
-            "enabled": false,
-            "text": ""
-          },
-          "pdfPreview": {
-            "enabled": false,
-            "trigger": "",
-            "title": "",
-            "file": "",
-            "priceId": "",
-            "attachment": "Preview Only",
-            "filename": ""
-          },
-          "latexPreview": {
-            "enabled": false,
-            "trigger": "",
-            "title": "",
-            "filename": "",
-            "content": "",
-            "priceId": "",
-            "attachment": "Preview Only"
-          },
-          "status": {
-            "enabled": false,
-            "trigger": "",
-            "title": ""
-          },
-          "hardAlert": {
-            "enabled": false,
-            "trigger": "",
-            "title": ""
-          },
-          "options": [
-            "The hearing is 30 days or fewer after the filing date",
-            "The hearing is more than 30 days after the filing date"
-          ],
-          "labels": [],
-          "nameId": "wg017_gap",
           "placeholder": ""
         }
       ]
@@ -3190,79 +3078,10 @@
       }
     },
     {
-      "nameId": "wg017_today_ymd",
-      "_why": "Scenario rollout, December 15, 2026. WG-017 item 4b asks for a stay until after the claim of exemption hearing, only when that hearing is set more than 30 days after the Notice of Hearing on Claim of Exemption (WG-010/EJ-175) was filed (Code Civ. Proc. 703.570(a), 706.105(e); WG-010's notice to the judgment debtor: \"you can ask the court to stay the levy or garnishment until the hearing occurs\"; WG-018 item 2b(2): stayed until the conclusion of the hearing). Today as one number, YYYYMMDD (current_date is MM-DD-YYYY).",
-      "formula": {
-        "expr": "digits(current_date, 5, 4) * 10000 + digits(current_date, 1, 2) * 100 + digits(current_date, 3, 2)",
-        "decimals": 0,
-        "plain": true
-      }
-    },
-    {
-      "nameId": "wg017_hearing_ymd",
-      "_why": "Scenario rollout, December 15, 2026. WG-017 item 4b asks for a stay until after the claim of exemption hearing, only when that hearing is set more than 30 days after the Notice of Hearing on Claim of Exemption (WG-010/EJ-175) was filed (Code Civ. Proc. 703.570(a), 706.105(e); WG-010's notice to the judgment debtor: \"you can ask the court to stay the levy or garnishment until the hearing occurs\"; WG-018 item 2b(2): stayed until the conclusion of the hearing). The hearing date as one number, YYYYMMDD.",
-      "formula": {
-        "expr": "digits(wg017_hearing_date)",
-        "when": "wg017_hearing_date",
-        "decimals": 0,
-        "plain": true
-      }
-    },
-    {
-      "nameId": "wg017_hearing_yy",
-      "_why": "Scenario rollout, December 15, 2026. WG-017 item 4b asks for a stay until after the claim of exemption hearing, only when that hearing is set more than 30 days after the Notice of Hearing on Claim of Exemption (WG-010/EJ-175) was filed (Code Civ. Proc. 703.570(a), 706.105(e); WG-010's notice to the judgment debtor: \"you can ask the court to stay the levy or garnishment until the hearing occurs\"; WG-018 item 2b(2): stayed until the conclusion of the hearing). Its year, counted from March so a leap day falls at the end (the days-from-civil count).",
-      "formula": {
-        "expr": "floor(wg017_hearing_ymd / 10000) - if((floor(wg017_hearing_ymd / 100) - 100 * floor(wg017_hearing_ymd / 10000)) <= 2, 1, 0)",
-        "when": "wg017_hearing_date",
-        "decimals": 0,
-        "plain": true
-      }
-    },
-    {
-      "nameId": "wg017_hearing_day",
-      "_why": "Scenario rollout, December 15, 2026. WG-017 item 4b asks for a stay until after the claim of exemption hearing, only when that hearing is set more than 30 days after the Notice of Hearing on Claim of Exemption (WG-010/EJ-175) was filed (Code Civ. Proc. 703.570(a), 706.105(e); WG-010's notice to the judgment debtor: \"you can ask the court to stay the levy or garnishment until the hearing occurs\"; WG-018 item 2b(2): stayed until the conclusion of the hearing). The hearing date as a count of days, so two dates subtract to the days between them.",
-      "formula": {
-        "expr": "365 * wg017_hearing_yy + floor(wg017_hearing_yy / 4) - floor(wg017_hearing_yy / 100) + floor(wg017_hearing_yy / 400) + floor((153 * ((floor(wg017_hearing_ymd / 100) - 100 * floor(wg017_hearing_ymd / 10000)) + if((floor(wg017_hearing_ymd / 100) - 100 * floor(wg017_hearing_ymd / 10000)) <= 2, 9, -3)) + 2) / 5) + wg017_hearing_ymd - 100 * floor(wg017_hearing_ymd / 100)",
-        "when": "wg017_hearing_date",
-        "decimals": 0,
-        "plain": true
-      }
-    },
-    {
-      "nameId": "wg017_filed_ymd",
-      "_why": "Scenario rollout, December 15, 2026. WG-017 item 4b asks for a stay until after the claim of exemption hearing, only when that hearing is set more than 30 days after the Notice of Hearing on Claim of Exemption (WG-010/EJ-175) was filed (Code Civ. Proc. 703.570(a), 706.105(e); WG-010's notice to the judgment debtor: \"you can ask the court to stay the levy or garnishment until the hearing occurs\"; WG-018 item 2b(2): stayed until the conclusion of the hearing). The date the Notice of Hearing was filed as one number, YYYYMMDD.",
-      "formula": {
-        "expr": "digits(wg017_notice_filed_date)",
-        "when": "wg017_notice_filed_date",
-        "decimals": 0,
-        "plain": true
-      }
-    },
-    {
-      "nameId": "wg017_filed_yy",
-      "_why": "Scenario rollout, December 15, 2026. WG-017 item 4b asks for a stay until after the claim of exemption hearing, only when that hearing is set more than 30 days after the Notice of Hearing on Claim of Exemption (WG-010/EJ-175) was filed (Code Civ. Proc. 703.570(a), 706.105(e); WG-010's notice to the judgment debtor: \"you can ask the court to stay the levy or garnishment until the hearing occurs\"; WG-018 item 2b(2): stayed until the conclusion of the hearing). Its year, counted from March.",
-      "formula": {
-        "expr": "floor(wg017_filed_ymd / 10000) - if((floor(wg017_filed_ymd / 100) - 100 * floor(wg017_filed_ymd / 10000)) <= 2, 1, 0)",
-        "when": "wg017_notice_filed_date",
-        "decimals": 0,
-        "plain": true
-      }
-    },
-    {
-      "nameId": "wg017_filed_day",
-      "_why": "Scenario rollout, December 15, 2026. WG-017 item 4b asks for a stay until after the claim of exemption hearing, only when that hearing is set more than 30 days after the Notice of Hearing on Claim of Exemption (WG-010/EJ-175) was filed (Code Civ. Proc. 703.570(a), 706.105(e); WG-010's notice to the judgment debtor: \"you can ask the court to stay the levy or garnishment until the hearing occurs\"; WG-018 item 2b(2): stayed until the conclusion of the hearing). The filing date as a count of days.",
-      "formula": {
-        "expr": "365 * wg017_filed_yy + floor(wg017_filed_yy / 4) - floor(wg017_filed_yy / 100) + floor(wg017_filed_yy / 400) + floor((153 * ((floor(wg017_filed_ymd / 100) - 100 * floor(wg017_filed_ymd / 10000)) + if((floor(wg017_filed_ymd / 100) - 100 * floor(wg017_filed_ymd / 10000)) <= 2, 9, -3)) + 2) / 5) + wg017_filed_ymd - 100 * floor(wg017_filed_ymd / 100)",
-        "when": "wg017_notice_filed_date",
-        "decimals": 0,
-        "plain": true
-      }
-    },
-    {
       "nameId": "wg017_hearing_passed_check",
-      "_why": "Scenario rollout, December 15, 2026. WG-017 item 4b asks for a stay until after the claim of exemption hearing, only when that hearing is set more than 30 days after the Notice of Hearing on Claim of Exemption (WG-010/EJ-175) was filed (Code Civ. Proc. 703.570(a), 706.105(e); WG-010's notice to the judgment debtor: \"you can ask the court to stay the levy or garnishment until the hearing occurs\"; WG-018 item 2b(2): stayed until the conclusion of the hearing). A hearing date before today leaves nothing for the stay to pause: Next is held on the hearing date's page, with why and what to do. fillDate puts a filled path's hearing 45 days ahead, so the fill buttons and recorded paths pass on any day.",
+      "_why": "Scenario rollout, December 15, 2026. WG-017 item 4b asks for a stay until after the claim of exemption hearing, only when that hearing is set more than 30 days after the Notice of Hearing on Claim of Exemption (WG-010/EJ-175) was filed (Code Civ. Proc. 703.570(a), 706.105(e); WG-010's notice to the judgment debtor: \"you can ask the court to stay the levy or garnishment until the hearing occurs\"; WG-018 item 2b(2): stayed until the conclusion of the hearing). A hearing date before today leaves nothing for the stay to pause: Next is held on the hearing date's page, with why and what to do. fillDate puts a filled path's hearing 45 days ahead, so the fill buttons and recorded paths pass on any day. The formula reads the date boxes and today itself: a check that read boxes other rules work out read them as they were before the last edit (the page works rules out after the checks on Next, and a date set without a keystroke never settles), and held Denise's hearing 38 days away as passed (scenario rollout, v5).",
       "formula": {
-        "expr": "wg017_hearing_ymd < wg017_today_ymd",
+        "expr": "digits(wg017_hearing_date) < (digits(current_date, 5, 4) * 10000 + digits(current_date, 1, 2) * 100 + digits(current_date, 3, 2))",
         "when": "wg017_hearing_date"
       },
       "holdWhere": [
@@ -3275,9 +3094,9 @@
     },
     {
       "nameId": "wg017_hearing_gap_check",
-      "_why": "Scenario rollout, December 15, 2026. WG-017 item 4b asks for a stay until after the claim of exemption hearing, only when that hearing is set more than 30 days after the Notice of Hearing on Claim of Exemption (WG-010/EJ-175) was filed (Code Civ. Proc. 703.570(a), 706.105(e); WG-010's notice to the judgment debtor: \"you can ask the court to stay the levy or garnishment until the hearing occurs\"; WG-018 item 2b(2): stayed until the conclusion of the hearing). The page works the days out from the two dates the filer gives, so item 4b never swears to a gap the dates do not show: 30 days or fewer from filing to hearing holds Next on the hearing date's page, with why and what to do. Same fillDate as the passed check (the filed date keeps the fixed sample, far in the past).",
+      "_why": "Scenario rollout, December 15, 2026. WG-017 item 4b asks for a stay until after the claim of exemption hearing, only when that hearing is set more than 30 days after the Notice of Hearing on Claim of Exemption (WG-010/EJ-175) was filed (Code Civ. Proc. 703.570(a), 706.105(e); WG-010's notice to the judgment debtor: \"you can ask the court to stay the levy or garnishment until the hearing occurs\"; WG-018 item 2b(2): stayed until the conclusion of the hearing). The page works the days out from the two dates the filer gives, so item 4b never swears to a gap the dates do not show: 30 days or fewer from filing to hearing holds Next on the hearing date's page, with why and what to do. Same fillDate as the passed check (the filed date keeps the fixed sample, far in the past). The formula reads the date boxes and today itself: a check that read boxes other rules work out read them as they were before the last edit (the page works rules out after the checks on Next, and a date set without a keystroke never settles), and held Denise's hearing 38 days away as passed (scenario rollout, v5).",
       "formula": {
-        "expr": "wg017_hearing_day - wg017_filed_day <= 30",
+        "expr": "!blank(wg017_notice_filed_date) && (365 * (floor(digits(wg017_hearing_date) / 10000) - if((floor(digits(wg017_hearing_date) / 100) - 100 * floor(digits(wg017_hearing_date) / 10000)) <= 2, 1, 0)) + floor((floor(digits(wg017_hearing_date) / 10000) - if((floor(digits(wg017_hearing_date) / 100) - 100 * floor(digits(wg017_hearing_date) / 10000)) <= 2, 1, 0)) / 4) - floor((floor(digits(wg017_hearing_date) / 10000) - if((floor(digits(wg017_hearing_date) / 100) - 100 * floor(digits(wg017_hearing_date) / 10000)) <= 2, 1, 0)) / 100) + floor((floor(digits(wg017_hearing_date) / 10000) - if((floor(digits(wg017_hearing_date) / 100) - 100 * floor(digits(wg017_hearing_date) / 10000)) <= 2, 1, 0)) / 400) + floor((153 * ((floor(digits(wg017_hearing_date) / 100) - 100 * floor(digits(wg017_hearing_date) / 10000)) + if((floor(digits(wg017_hearing_date) / 100) - 100 * floor(digits(wg017_hearing_date) / 10000)) <= 2, 9, -3)) + 2) / 5) + (digits(wg017_hearing_date) - 100 * floor(digits(wg017_hearing_date) / 100))) - (365 * (floor(digits(wg017_notice_filed_date) / 10000) - if((floor(digits(wg017_notice_filed_date) / 100) - 100 * floor(digits(wg017_notice_filed_date) / 10000)) <= 2, 1, 0)) + floor((floor(digits(wg017_notice_filed_date) / 10000) - if((floor(digits(wg017_notice_filed_date) / 100) - 100 * floor(digits(wg017_notice_filed_date) / 10000)) <= 2, 1, 0)) / 4) - floor((floor(digits(wg017_notice_filed_date) / 10000) - if((floor(digits(wg017_notice_filed_date) / 100) - 100 * floor(digits(wg017_notice_filed_date) / 10000)) <= 2, 1, 0)) / 100) + floor((floor(digits(wg017_notice_filed_date) / 10000) - if((floor(digits(wg017_notice_filed_date) / 100) - 100 * floor(digits(wg017_notice_filed_date) / 10000)) <= 2, 1, 0)) / 400) + floor((153 * ((floor(digits(wg017_notice_filed_date) / 100) - 100 * floor(digits(wg017_notice_filed_date) / 10000)) + if((floor(digits(wg017_notice_filed_date) / 100) - 100 * floor(digits(wg017_notice_filed_date) / 10000)) <= 2, 9, -3)) + 2) / 5) + (digits(wg017_notice_filed_date) - 100 * floor(digits(wg017_notice_filed_date) / 100))) <= 30",
         "when": "wg017_hearing_date"
       },
       "holdWhere": [
@@ -3726,11 +3545,10 @@
             "wg017_more_papers": "wg017_more_papers",
             "wg017_debt": "The judgment is for a personal debt",
             "wg017_debt_dropdown": "The judgment is for a personal debt",
-            "wg017_ask": "Until after the hearing on your claim of exemption",
-            "wg017_ask_dropdown": "Until after the hearing on your claim of exemption",
-            "wg017_notice_filed_date": "2024-06-15",
-            "wg017_gap": "The hearing is more than 30 days after the filing date",
-            "wg017_gap_dropdown": "The hearing is more than 30 days after the filing date",
+            "wg017_ask": "Until the judgment creditor files a Declaration of Address Verification",
+            "wg017_ask_dropdown": "Until the judgment creditor files a Declaration of Address Verification",
+            "wg017_missed_they_did_not_give_the_levying_officer_a_completed_declaration_of_address_verification_form_wg_015_ej_135": true,
+            "wg017_missed_they_did_not_file_the_completed_declaration_with_the_court_within_10_business_days_of_giving_a_copy_to_the_levying_officer": true,
             "application_to_stay_levy_or_garnishment_default_checkbox": true,
             "__projectId": "p_wg017_stay_levy_or_garnishment",
             "wg017_caption_street": "wg017_lawyer_street",
@@ -3747,10 +3565,6 @@
             "wg017_officer_cityline": "wg017_officer_city, WY 90210",
             "wg017_levying_officer": "wg017_officer_name\nwg017_officer_street\nwg017_officer_city, WY 90210",
             "wg017_signature_name": "wg017_lawyer_name",
-            "wg017_today_ymd": "20261215",
-            "wg017_filed_ymd": "20240615",
-            "wg017_filed_yy": "2024",
-            "wg017_filed_day": "739358",
             "wg017_levy_line": "Notice of Levy (form EJ-150) issued on 06-15-2024 to wg017_levy_holder",
             "wg017_ewo_line": "Earnings Withholding Order (form WG-002) issued on 06-15-2024 to wg017_ewo_employer",
             "wg017_levy_part": "Notice of Levy (form EJ-150) issued on 06-15-2024 to wg017_levy_holder",
@@ -3768,9 +3582,10 @@
             "wg017_received_levy": true,
             "wg017_received_ewo": true,
             "wg017_received_more": true,
+            "wg017_missed_give": true,
+            "wg017_missed_file": true,
             "wg017_debt_personal": true,
-            "wg017_ask_hearing": true,
-            "wg017_gap_long": true,
+            "wg017_ask_verification": true,
             "wg017_situation_started": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
@@ -3799,12 +3614,10 @@
             "question-container-16",
             "question-container-17",
             "question-container-18",
-            "question-container-20",
-            "question-container-21",
-            "question-container-22"
+            "question-container-19"
           ],
           "markers": true,
-          "logic": "5016:u8slkm"
+          "logic": "4769:vs0bbx"
         },
         "minimum": {
           "values": {
@@ -3850,8 +3663,6 @@
             "wg017_ask": "Until after the hearing on your claim of exemption",
             "wg017_ask_dropdown": "Until after the hearing on your claim of exemption",
             "wg017_notice_filed_date": "2024-06-15",
-            "wg017_gap": "The hearing is more than 30 days after the filing date",
-            "wg017_gap_dropdown": "The hearing is more than 30 days after the filing date",
             "__projectId": "p_wg017_stay_levy_or_garnishment",
             "wg017_caption_street": "wg017_filer_street",
             "wg017_caption_city": "wg017_filer_city",
@@ -3866,10 +3677,6 @@
             "wg017_officer_cityline": "wg017_officer_city, IL 90210",
             "wg017_levying_officer": "wg017_officer_name\nwg017_officer_street\nwg017_officer_city, IL 90210",
             "wg017_signature_name": "wg017_debtor_name",
-            "wg017_today_ymd": "20261215",
-            "wg017_filed_ymd": "20240615",
-            "wg017_filed_yy": "2024",
-            "wg017_filed_day": "739358",
             "wg017_more_part": "the other papers listed in Attachment 2 to the application",
             "wg018_stay_described": "the other papers listed in Attachment 2 to the application",
             "user_county": "Los Angeles County",
@@ -3880,7 +3687,6 @@
             "wg017_received_more": true,
             "wg017_debt_personal": true,
             "wg017_ask_hearing": true,
-            "wg017_gap_long": true,
             "wg017_situation_started": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
@@ -3908,13 +3714,12 @@
             "question-container-17",
             "question-container-18",
             "question-container-20",
-            "question-container-21",
-            "question-container-22"
+            "question-container-21"
           ],
           "markers": true,
-          "logic": "5016:u8slkm"
+          "logic": "4769:vs0bbx"
         },
-        "bakedAt": "2026-12-15T18:15:39.057Z"
+        "bakedAt": "2026-12-16T06:11:55.744Z"
       },
       "section": {
         "maximum": {
@@ -3970,11 +3775,10 @@
             "wg017_more_papers": "wg017_more_papers",
             "wg017_debt": "The judgment is for a personal debt",
             "wg017_debt_dropdown": "The judgment is for a personal debt",
-            "wg017_ask": "Until after the hearing on your claim of exemption",
-            "wg017_ask_dropdown": "Until after the hearing on your claim of exemption",
-            "wg017_notice_filed_date": "2024-06-15",
-            "wg017_gap": "The hearing is more than 30 days after the filing date",
-            "wg017_gap_dropdown": "The hearing is more than 30 days after the filing date",
+            "wg017_ask": "Until the judgment creditor files a Declaration of Address Verification",
+            "wg017_ask_dropdown": "Until the judgment creditor files a Declaration of Address Verification",
+            "wg017_missed_they_did_not_give_the_levying_officer_a_completed_declaration_of_address_verification_form_wg_015_ej_135": true,
+            "wg017_missed_they_did_not_file_the_completed_declaration_with_the_court_within_10_business_days_of_giving_a_copy_to_the_levying_officer": true,
             "application_to_stay_levy_or_garnishment_default_checkbox": true,
             "__projectId": "p_wg017_stay_levy_or_garnishment",
             "wg017_caption_street": "wg017_lawyer_street",
@@ -3991,10 +3795,6 @@
             "wg017_officer_cityline": "wg017_officer_city, WY 90210",
             "wg017_levying_officer": "wg017_officer_name\nwg017_officer_street\nwg017_officer_city, WY 90210",
             "wg017_signature_name": "wg017_lawyer_name",
-            "wg017_today_ymd": "20261215",
-            "wg017_filed_ymd": "20240615",
-            "wg017_filed_yy": "2024",
-            "wg017_filed_day": "739358",
             "wg017_levy_line": "Notice of Levy (form EJ-150) issued on 06-15-2024 to wg017_levy_holder",
             "wg017_ewo_line": "Earnings Withholding Order (form WG-002) issued on 06-15-2024 to wg017_ewo_employer",
             "wg017_levy_part": "Notice of Levy (form EJ-150) issued on 06-15-2024 to wg017_levy_holder",
@@ -4012,9 +3812,10 @@
             "wg017_received_levy": true,
             "wg017_received_ewo": true,
             "wg017_received_more": true,
+            "wg017_missed_give": true,
+            "wg017_missed_file": true,
             "wg017_debt_personal": true,
-            "wg017_ask_hearing": true,
-            "wg017_gap_long": true,
+            "wg017_ask_verification": true,
             "wg017_situation_started": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
@@ -4043,12 +3844,10 @@
             "question-container-16",
             "question-container-17",
             "question-container-18",
-            "question-container-20",
-            "question-container-21",
-            "question-container-22"
+            "question-container-19"
           ],
           "markers": true,
-          "logic": "5016:u8slkm"
+          "logic": "4769:vs0bbx"
         },
         "minimum": {
           "values": {
@@ -4094,8 +3893,6 @@
             "wg017_ask": "Until after the hearing on your claim of exemption",
             "wg017_ask_dropdown": "Until after the hearing on your claim of exemption",
             "wg017_notice_filed_date": "2024-06-15",
-            "wg017_gap": "The hearing is more than 30 days after the filing date",
-            "wg017_gap_dropdown": "The hearing is more than 30 days after the filing date",
             "__projectId": "p_wg017_stay_levy_or_garnishment",
             "wg017_caption_street": "wg017_filer_street",
             "wg017_caption_city": "wg017_filer_city",
@@ -4110,10 +3907,6 @@
             "wg017_officer_cityline": "wg017_officer_city, IL 90210",
             "wg017_levying_officer": "wg017_officer_name\nwg017_officer_street\nwg017_officer_city, IL 90210",
             "wg017_signature_name": "wg017_debtor_name",
-            "wg017_today_ymd": "20261215",
-            "wg017_filed_ymd": "20240615",
-            "wg017_filed_yy": "2024",
-            "wg017_filed_day": "739358",
             "wg017_more_part": "the other papers listed in Attachment 2 to the application",
             "wg018_stay_described": "the other papers listed in Attachment 2 to the application",
             "user_county": "Los Angeles County",
@@ -4124,7 +3917,6 @@
             "wg017_received_more": true,
             "wg017_debt_personal": true,
             "wg017_ask_hearing": true,
-            "wg017_gap_long": true,
             "wg017_situation_started": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
@@ -4152,15 +3944,14 @@
             "question-container-17",
             "question-container-18",
             "question-container-20",
-            "question-container-21",
-            "question-container-22"
+            "question-container-21"
           ],
           "markers": true,
-          "logic": "5016:u8slkm"
+          "logic": "4769:vs0bbx"
         },
-        "bakedAt": "2026-12-15T18:15:39.057Z"
+        "bakedAt": "2026-12-16T06:11:55.744Z"
       }
     },
-    "bakedAt": "2026-12-15T18:15:39.058Z"
+    "bakedAt": "2026-12-16T06:11:55.745Z"
   }
 }

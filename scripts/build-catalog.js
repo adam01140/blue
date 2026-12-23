@@ -26,6 +26,8 @@
  *
  *   node scripts/build-catalog.js
  *   node scripts/build-catalog.js --skip-forms   the same, but the sync leaves the interviews (public/Forms/) as they are
+ *   node scripts/build-catalog.js --full         the sync goes through every page, not only the changed ones
+ *   node scripts/build-catalog.js --forms <folder>[,<folder>]   those interviews' pages were just replaced: synced
  *
  * To add a form: add it to its category in catalog.json (status "soon" until it's ready). To make it
  * startable: publish the interview to public/Forms/<FORM>/, add Firestore forms/<id> (admin console),
@@ -34,6 +36,13 @@
 const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
+// One build at a time, and none beside a publish's catalog write or put-back: the website's publish lock (December 15,
+// 2026, two-lane analysis B9). Inside publish-interview.js's hold (FORMSTAR_PUBLISH_LOCK_PID) it doesn't wait.
+// Every file is written whole (B7): data/checklists.json, packets.json and search.json were written in place, and the
+// finish screen of every interview (js/my-documents.js) and the content check read them meanwhile.
+const LOCK = require('./publish-lock');
+if (require.main === module) { try { LOCK.takeSync(LOCK.DEFAULT, { say: (m) => console.log(m) }); } catch (e) { console.error(e.message); process.exit(1); } }
+const writeWhole = LOCK.writeAtomic;
 
 const PUBLIC = path.join(__dirname, '..', 'public');
 const catalog = JSON.parse(fs.readFileSync(path.join(PUBLIC, 'data', 'catalog.json'), 'utf8'));
@@ -79,7 +88,7 @@ function edit(rel, fn) {
   const file = path.join(PUBLIC, rel);
   const before = fs.readFileSync(file, 'utf8');
   const after = fn(before);
-  if (after !== before) { fs.writeFileSync(file + '.' + process.pid + '.tmp', after); fs.renameSync(file + '.' + process.pid + '.tmp', file); console.log(`updated: ${rel}`); }
+  if (after !== before) { writeWhole(file, after); console.log(`updated: ${rel}`); }
 }
 
 /* ---- The Forms menu -------------------------------------------------------------------------- */
@@ -196,8 +205,12 @@ function packetOf(form) {
     if (!key || seen.has(key) || !f.pdfFile || !fs.existsSync(path.join(dir, f.pdfFile))) return;
     seen.add(key);
     const full = String(f.pdfName || f.name);
-    const code = full.split(' ')[0];
-    forms.push({ code, title: full.slice(code.length).replace(COPY_NOTE, '').trim(), file: `/Forms/${folder}/${f.pdfFile}`, pages: f.pdfPages || null });
+    // The form number is the name's first word, less the punctuation that only joins it to the words after it: SC-136's
+    // served blanks are one file, "SC-133, EJ-155, EJ-156 and EJ-140-INFO (blank copies to serve)", whose code was
+    // "SC-133," here and in tools/tests/scenario-lib.js readPdf (December 15, 2026; tools/tests/scenario-form-code.test.js).
+    const first = full.split(' ')[0];
+    const code = first.replace(/[,;:.]+$/, '');
+    forms.push({ code, title: full.slice(first.length).replace(COPY_NOTE, '').trim(), file: `/Forms/${folder}/${f.pdfFile}`, pages: f.pdfPages || null });
   });
   // A one-form interview names no packet forms: its PDFs are the forms.
   if (!forms.length) (site.pdfs || []).forEach((pdf) => {
@@ -235,7 +248,7 @@ const packetKey = (form) => (form.chooser ? form.id : folderOf(form));
 {
   const file = path.join(PUBLIC, 'data', 'packets.json');
   const text = JSON.stringify(packets, null, 1) + '\n';
-  if (!fs.existsSync(file) || fs.readFileSync(file, 'utf8') !== text) { fs.writeFileSync(file, text); console.log(`updated: data/packets.json (${Object.keys(packets).length} packets)`); }
+  if (!fs.existsSync(file) || fs.readFileSync(file, 'utf8') !== text) { writeWhole(file, text); console.log(`updated: data/packets.json (${Object.keys(packets).length} packets)`); }
 }
 const PACKET_SCRIPT = '<script src="/js/packet-details.js" defer></script>';
 
@@ -460,7 +473,7 @@ for (const cat of cats) {
   const html = categoryPage(cat);
   const synced = () => { delete require.cache[require.resolve('./sync-layout.js')]; return require('./sync-layout.js').applyLayout(html, path.join('Pages', cat.page)); };
   const before = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
-  if (before !== synced()) { fs.writeFileSync(file + '.' + process.pid + '.tmp', html); fs.renameSync(file + '.' + process.pid + '.tmp', file); console.log(`built: Pages/${cat.page}`); }
+  if (before !== synced()) { writeWhole(file, html); console.log(`built: Pages/${cat.page}`); }
 }
 
 /* ---- Cards that ask first: one page of plain questions per chooser --------------------------- */
@@ -587,7 +600,7 @@ Object.entries(choosers).filter(([k]) => !k.startsWith('_')).forEach(([id, ch]) 
   const file = path.join(PUBLIC, rel);
   const synced = () => { delete require.cache[require.resolve('./sync-layout.js')]; return require('./sync-layout.js').applyLayout(html, rel); };
   const before = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
-  if (before !== synced()) { fs.writeFileSync(file + '.' + process.pid + '.tmp', html); fs.renameSync(file + '.' + process.pid + '.tmp', file); console.log(`built: ${rel}`); }
+  if (before !== synced()) { writeWhole(file, html); console.log(`built: ${rel}`); }
 });
 
 /* ---- Intro pages: what a packet does and how the process goes, before its questions --------- */
@@ -926,7 +939,7 @@ cats.forEach((cat) => shown(cat).filter((f) => f.status === 'live' && f.url && g
   const file = path.join(PUBLIC, rel);
   const synced = () => { delete require.cache[require.resolve('./sync-layout.js')]; return require('./sync-layout.js').applyLayout(html, rel); };
   const before = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
-  if (before !== synced()) { fs.writeFileSync(file + '.' + process.pid + '.tmp', html); fs.renameSync(file + '.' + process.pid + '.tmp', file); console.log(`built: ${rel}`); }
+  if (before !== synced()) { writeWhole(file, html); console.log(`built: ${rel}`); }
   Object.entries(g.checklists || {}).forEach(([folder, steps]) => {
     const f = (card.chooser ? membersOf(card) : [card]).find((m) => folderOf(m) === folder) || card;
     // The packet's form numbers, to tell which a person's finished packet has (a step's "if": anyForms).
@@ -935,15 +948,18 @@ cats.forEach((cat) => shown(cat).filter((f) => f.status === 'live' && f.url && g
     // and who to ask for help (the footer of "Your Filing Checklist.pdf", js/my-documents.js).
     const finish = rules.finishFor(DESTINATIONS, g, folder, steps);
     const referral = rules.referralFor(DESTINATIONS, g, finish);
+    // A finish line that follows the answers (guide "destinationWhen", December 15, 2026): js/my-documents.js shows the
+    // first whose "if" holds instead of the one sync-layout.js writes into the page (MC-031's witness).
+    const when = rules.variantsFor(DESTINATIONS, g, folder);
     checklistIndex[folder] = { card: card.id, code: f.code, title: f.title, codes, steps,
-      finish: { kind: finish.kind, line: finish.line, court: finish.court }, referral: { kind: referral.kind, text: referral.text } };
+      finish: Object.assign({ kind: finish.kind, line: finish.line, court: finish.court }, when.length ? { when } : {}), referral: { kind: referral.kind, text: referral.text } };
   });
 }));
 {
   const rel = path.join('data', 'checklists.json');
   const text = JSON.stringify(checklistIndex, null, 1) + '\n';
   const file = path.join(PUBLIC, rel);
-  if (!fs.existsSync(file) || fs.readFileSync(file, 'utf8') !== text) { fs.writeFileSync(file, text); console.log('built: ' + rel); }
+  if (!fs.existsSync(file) || fs.readFileSync(file, 'utf8') !== text) { writeWhole(file, text); console.log('built: ' + rel); }
 }
 
 /* ---- The menu's form search (js/site.js): every live form, by its name and number ------------------------ */
@@ -959,7 +975,7 @@ cats.forEach((cat) => shown(cat).filter((f) => f.status === 'live' && f.url && g
   const rel = path.join('data', 'search.json');
   const text = JSON.stringify(entries) + '\n';
   const file = path.join(PUBLIC, rel);
-  if (!fs.existsSync(file) || fs.readFileSync(file, 'utf8') !== text) { fs.writeFileSync(file, text); console.log('built: ' + rel); }
+  if (!fs.existsSync(file) || fs.readFileSync(file, 'utf8') !== text) { writeWhole(file, text); console.log('built: ' + rel); }
 }
 
 /* ---- Forms page: category filters and coming-soon forms ------------------------------------- */
@@ -977,4 +993,13 @@ edit('Pages/forms.html', (t) => replaceBlock(replaceBlock(replaceBlock(t, 'filte
 
 /* ---- Then copy the header and footer into every page ---------------------------------------- */
 // --skip-forms: every page but the interviews (public/Forms/), for a build while interviews are being republished.
-execFileSync(process.execPath, [path.join(__dirname, 'sync-layout.js')].concat(process.argv.includes('--skip-forms') ? ['--skip-forms'] : []), { stdio: 'inherit' });
+// --changed (December 15, 2026): only the pages whose layout inputs or file changed since the last sync (sync-layout.js
+// keeps a record), not all 474 pages and 609 MB of interviews every publish (61 s). --forms <folder>: an interview
+// whose pages were just replaced (publish-interview.js) or put back (the pipeline) is done whatever the record says.
+// --full: every page, as before.
+{
+  const arg = (n) => { const i = process.argv.indexOf(n); return i >= 0 ? process.argv[i + 1] : null; };
+  const syncArgs = process.argv.includes('--skip-forms') ? ['--skip-forms'] : process.argv.includes('--full') ? [] : ['--changed'];
+  if (arg('--forms')) syncArgs.push('--forms', arg('--forms'));
+  execFileSync(process.execPath, [path.join(__dirname, 'sync-layout.js')].concat(syncArgs), { stdio: 'inherit', env: LOCK.childEnv() });
+}

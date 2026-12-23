@@ -37,10 +37,16 @@ const OFFICIAL = /^https:\/\/([a-z0-9-]+\.)*(courts\.ca\.gov|ca\.gov|[a-z-]*cour
       if (x.if) (x.if.anyForms || []).forEach((c) => { if (!codes.has(c)) bad(at + ': "if" names ' + c + ', not in its packet'); });
       if (x.if) {
         Object.keys(x.if).filter((k) => !['anyForms', 'ticked', 'answer', 'answerNot', 'answerAny'].includes(k)).forEach((k) => bad(at + ': "if" has ' + k + ' (only anyForms, ticked, answer, answerNot and answerAny)'));
-        // "ticked": an answer box (hidden-logic node) the interview's own page ticks; its GUI JSON names it.
+        // "ticked": an answer box (hidden-logic node) the interview's own page ticks; its GUI JSON names it. Or a box the
+        // page works out from other answers (a computedFields rule: the page writes it with an id, so my-documents.js
+        // answerOf reads it like any other). December 22, 2026: move-a-restraining-order-hearing's roc_not_restrained
+        // became a worked-out box (tickWhen the filer is the protected party or asks for them), the blank DV-120 still
+        // came with it, and this check, reading hidden-logic nodes only, said the interview never ticks it.
         const gui = path.join(PUBLIC, 'Forms', folder, 'gui.json');
         const guiText = fs.existsSync(gui) ? fs.readFileSync(gui, 'utf8') : '';
-        (x.if.ticked || []).forEach((t) => { if (!guiText.includes('"nodeId": "' + t + '"') && !guiText.includes('"nodeId":"' + t + '"')) bad(at + ': "if" ticked ' + t + ', which the interview never ticks'); });
+        let computed = new Set();
+        try { computed = new Set((JSON.parse(guiText || '{}').computedFields || []).map((r) => r && r.nameId).filter(Boolean)); } catch (e) { /* unreadable GUI JSON: only the node test below */ }
+        (x.if.ticked || []).forEach((t) => { if (!guiText.includes('"nodeId": "' + t + '"') && !guiText.includes('"nodeId":"' + t + '"') && !computed.has(t)) bad(at + ': "if" ticked ' + t + ', which the interview never ticks'); });
       }
     }
   }

@@ -2503,13 +2503,14 @@ document.addEventListener("DOMContentLoaded", function() {
                 return;
               }
 
-              // If validation fails, still try to navigate directly
+              // A page whose own check fails keeps the filer on it (December 22, 2026). This went on to the
+              // next page anyway, under the "Please Complete All Questions" message it had just shown, so a Next
+              // left ready with a box empty let the person past the box. They stay, the page off the history, with
+              // the first question Next waits on in front of them (tools/tests/section-next.test.js).
               if (!validationResult) {
-
-                if (typeof navigateSection === 'function') {
-
-                  navigateSection(targetSectionNumber);
-                }
+                if (pushed && sectionStack[sectionStack.length - 1] === fromSectionNumber) sectionStack.pop();
+                stayOnUnanswered();
+                return;
               }
             } else if (typeof navigateSection === 'function') {
 
@@ -2671,6 +2672,16 @@ document.addEventListener("DOMContentLoaded", function() {
           }
 
           activateIndex(visibleIndices[nextPos]);
+        }
+        // The first question showing that Next waits on becomes the one in front of the filer (one question at a
+        // time: the only one drawn), and Next is worked out again (December 22, 2026; goToNextSection).
+        function stayOnUnanswered() {
+          const visible = getVisibleIndices();
+          let first;
+          for (let v = 0; v < visible.length; v++) {
+            if (!isQuestionAnswered(questionItems[visible[v]])) { first = visible[v]; break; }
+          }
+          refreshNav(first);
         }
         function refreshNav(targetIdx) {
 
@@ -3213,7 +3224,7 @@ var questionNameIds = {"1":"court_name","2":"court_address","3":"case_number","4
 window.__FORM_LOGIC__ = {"1":{"type":"dropdown","nameId":"court_name","logic":[],"alwaysVisibleStacked":false,"options":["Alameda","Alpine","Amador","Butte","Calaveras","Colusa","Contra Costa","Del Norte","El Dorado","Fresno","Glenn","Humboldt","Imperial","Inyo","Kern","Kings","Lake","Lassen","Los Angeles","Madera","Marin","Mariposa","Mendocino","Merced","Modoc","Mono","Monterey","Napa","Nevada","Orange","Placer","Plumas","Riverside","Sacramento","San Benito","San Bernardino","San Diego","San Francisco","San Joaquin","San Luis Obispo","San Mateo","Santa Barbara","Santa Clara","Santa Cruz","Shasta","Sierra","Siskiyou","Solano","Sonoma","Stanislaus","Sutter","Tehama","Trinity","Tulare","Tuolumne","Ventura","Yolo","Yuba"]},"2":{"type":"multipleTextboxes","nameId":"court_address","logic":[{"q":"1","a":"Alameda","t":"dropdown"},{"q":"1","a":"Alpine","t":"dropdown"},{"q":"1","a":"Amador","t":"dropdown"},{"q":"1","a":"Butte","t":"dropdown"},{"q":"1","a":"Calaveras","t":"dropdown"},{"q":"1","a":"Colusa","t":"dropdown"},{"q":"1","a":"Contra Costa","t":"dropdown"},{"q":"1","a":"Del Norte","t":"dropdown"},{"q":"1","a":"El Dorado","t":"dropdown"},{"q":"1","a":"Fresno","t":"dropdown"},{"q":"1","a":"Glenn","t":"dropdown"},{"q":"1","a":"Humboldt","t":"dropdown"},{"q":"1","a":"Imperial","t":"dropdown"},{"q":"1","a":"Inyo","t":"dropdown"},{"q":"1","a":"Kern","t":"dropdown"},{"q":"1","a":"Kings","t":"dropdown"},{"q":"1","a":"Lake","t":"dropdown"},{"q":"1","a":"Lassen","t":"dropdown"},{"q":"1","a":"Los Angeles","t":"dropdown"},{"q":"1","a":"Madera","t":"dropdown"},{"q":"1","a":"Marin","t":"dropdown"},{"q":"1","a":"Mariposa","t":"dropdown"},{"q":"1","a":"Mendocino","t":"dropdown"},{"q":"1","a":"Merced","t":"dropdown"},{"q":"1","a":"Modoc","t":"dropdown"},{"q":"1","a":"Mono","t":"dropdown"},{"q":"1","a":"Monterey","t":"dropdown"},{"q":"1","a":"Napa","t":"dropdown"},{"q":"1","a":"Nevada","t":"dropdown"},{"q":"1","a":"Orange","t":"dropdown"},{"q":"1","a":"Placer","t":"dropdown"},{"q":"1","a":"Plumas","t":"dropdown"},{"q":"1","a":"Riverside","t":"dropdown"},{"q":"1","a":"Sacramento","t":"dropdown"},{"q":"1","a":"San Benito","t":"dropdown"},{"q":"1","a":"San Bernardino","t":"dropdown"},{"q":"1","a":"San Diego","t":"dropdown"},{"q":"1","a":"San Francisco","t":"dropdown"},{"q":"1","a":"San Joaquin","t":"dropdown"},{"q":"1","a":"San Luis Obispo","t":"dropdown"},{"q":"1","a":"San Mateo","t":"dropdown"},{"q":"1","a":"Santa Barbara","t":"dropdown"},{"q":"1","a":"Santa Clara","t":"dropdown"},{"q":"1","a":"Santa Cruz","t":"dropdown"},{"q":"1","a":"Shasta","t":"dropdown"},{"q":"1","a":"Sierra","t":"dropdown"},{"q":"1","a":"Siskiyou","t":"dropdown"},{"q":"1","a":"Solano","t":"dropdown"},{"q":"1","a":"Sonoma","t":"dropdown"},{"q":"1","a":"Stanislaus","t":"dropdown"},{"q":"1","a":"Sutter","t":"dropdown"},{"q":"1","a":"Tehama","t":"dropdown"},{"q":"1","a":"Trinity","t":"dropdown"},{"q":"1","a":"Tulare","t":"dropdown"},{"q":"1","a":"Tuolumne","t":"dropdown"},{"q":"1","a":"Ventura","t":"dropdown"},{"q":"1","a":"Yolo","t":"dropdown"},{"q":"1","a":"Yuba","t":"dropdown"}],"alwaysVisibleStacked":true,"options":[]},"3":{"type":"text","nameId":"case_number","logic":[{"q":"1","a":"Alameda","t":"dropdown"},{"q":"1","a":"Alpine","t":"dropdown"},{"q":"1","a":"Amador","t":"dropdown"},{"q":"1","a":"Butte","t":"dropdown"},{"q":"1","a":"Calaveras","t":"dropdown"},{"q":"1","a":"Colusa","t":"dropdown"},{"q":"1","a":"Contra Costa","t":"dropdown"},{"q":"1","a":"Del Norte","t":"dropdown"},{"q":"1","a":"El Dorado","t":"dropdown"},{"q":"1","a":"Fresno","t":"dropdown"},{"q":"1","a":"Glenn","t":"dropdown"},{"q":"1","a":"Humboldt","t":"dropdown"},{"q":"1","a":"Imperial","t":"dropdown"},{"q":"1","a":"Inyo","t":"dropdown"},{"q":"1","a":"Kern","t":"dropdown"},{"q":"1","a":"Kings","t":"dropdown"},{"q":"1","a":"Lake","t":"dropdown"},{"q":"1","a":"Lassen","t":"dropdown"},{"q":"1","a":"Los Angeles","t":"dropdown"},{"q":"1","a":"Madera","t":"dropdown"},{"q":"1","a":"Marin","t":"dropdown"},{"q":"1","a":"Mariposa","t":"dropdown"},{"q":"1","a":"Mendocino","t":"dropdown"},{"q":"1","a":"Merced","t":"dropdown"},{"q":"1","a":"Modoc","t":"dropdown"},{"q":"1","a":"Mono","t":"dropdown"},{"q":"1","a":"Monterey","t":"dropdown"},{"q":"1","a":"Napa","t":"dropdown"},{"q":"1","a":"Nevada","t":"dropdown"},{"q":"1","a":"Orange","t":"dropdown"},{"q":"1","a":"Placer","t":"dropdown"},{"q":"1","a":"Plumas","t":"dropdown"},{"q":"1","a":"Riverside","t":"dropdown"},{"q":"1","a":"Sacramento","t":"dropdown"},{"q":"1","a":"San Benito","t":"dropdown"},{"q":"1","a":"San Bernardino","t":"dropdown"},{"q":"1","a":"San Diego","t":"dropdown"},{"q":"1","a":"San Francisco","t":"dropdown"},{"q":"1","a":"San Joaquin","t":"dropdown"},{"q":"1","a":"San Luis Obispo","t":"dropdown"},{"q":"1","a":"San Mateo","t":"dropdown"},{"q":"1","a":"Santa Barbara","t":"dropdown"},{"q":"1","a":"Santa Clara","t":"dropdown"},{"q":"1","a":"Santa Cruz","t":"dropdown"},{"q":"1","a":"Shasta","t":"dropdown"},{"q":"1","a":"Sierra","t":"dropdown"},{"q":"1","a":"Siskiyou","t":"dropdown"},{"q":"1","a":"Solano","t":"dropdown"},{"q":"1","a":"Sonoma","t":"dropdown"},{"q":"1","a":"Stanislaus","t":"dropdown"},{"q":"1","a":"Sutter","t":"dropdown"},{"q":"1","a":"Tehama","t":"dropdown"},{"q":"1","a":"Trinity","t":"dropdown"},{"q":"1","a":"Tulare","t":"dropdown"},{"q":"1","a":"Tuolumne","t":"dropdown"},{"q":"1","a":"Ventura","t":"dropdown"},{"q":"1","a":"Yolo","t":"dropdown"},{"q":"1","a":"Yuba","t":"dropdown"}],"alwaysVisibleStacked":true,"options":[]},"4":{"type":"text","nameId":"abstract_plaintiff","logic":[{"q":"3","a":"Any Text","t":"text"}],"alwaysVisibleStacked":true,"options":[]},"5":{"type":"text","nameId":"abstract_defendant","logic":[{"q":"4","a":"Any Text","t":"text"}],"alwaysVisibleStacked":true,"options":[]},"6":{"type":"text","nameId":"abstract_filer_name","logic":[{"q":"33","a":"Any Text","t":"date"},{"q":"32","a":"No","t":"dropdown"},{"q":"32","a":"I don't know","t":"dropdown"}],"alwaysVisibleStacked":false,"options":[]},"7":{"type":"dropdown","nameId":"abstract_lawyer","logic":[{"q":"6","a":"Any Text","t":"text"}],"alwaysVisibleStacked":false,"options":["Yes","No"]},"8":{"type":"multipleTextboxes","nameId":"abstract_lawyer_info","logic":[{"q":"7","a":"Yes","t":"dropdown"}],"alwaysVisibleStacked":false,"options":[]},"9":{"type":"multipleTextboxes","nameId":"abstract_lawyer_address","logic":[{"q":"7","a":"Yes","t":"dropdown"}],"alwaysVisibleStacked":false,"options":[]},"10":{"type":"multipleTextboxes","nameId":"abstract_lawyer_contact","logic":[{"q":"7","a":"Yes","t":"dropdown"}],"alwaysVisibleStacked":false,"options":[]},"11":{"type":"dropdown","nameId":"abstract_applicant","logic":[{"q":"7","a":"Yes","t":"dropdown"},{"q":"7","a":"No","t":"dropdown"}],"alwaysVisibleStacked":false,"options":["The judgment creditor","An assignee of record"]},"12":{"type":"multipleTextboxes","nameId":"abstract_filer_address","logic":[{"q":"11","a":"The judgment creditor","t":"dropdown"},{"q":"11","a":"An assignee of record","t":"dropdown"}],"alwaysVisibleStacked":false,"options":[]},"13":{"type":"multipleTextboxes","nameId":"abstract_filer_contact","logic":[{"q":"11","a":"The judgment creditor","t":"dropdown"},{"q":"11","a":"An assignee of record","t":"dropdown"}],"alwaysVisibleStacked":false,"options":[]},"14":{"type":"numberedDropdown","nameId":"abstract_debtor","logic":[{"q":"11","a":"The judgment creditor","t":"dropdown"},{"q":"11","a":"An assignee of record","t":"dropdown"}],"alwaysVisibleStacked":false,"options":["1","2","3","4","5","6","7","8","9","10","11","12"]},"15":{"type":"dropdown","nameId":"abstract_other_creditors","logic":[{"q":"11","a":"The judgment creditor","t":"dropdown"},{"q":"11","a":"An assignee of record","t":"dropdown"}],"alwaysVisibleStacked":false,"options":["Yes","No"]},"16":{"type":"numberedDropdown","nameId":"abstract_creditor","logic":[{"q":"15","a":"Yes","t":"dropdown"}],"alwaysVisibleStacked":false,"options":["1","2","3","4","5","6","7","8","9","10"]},"17":{"type":"currency","nameId":"abstract_judgment_amount","logic":[{"q":"15","a":"Yes","t":"dropdown"},{"q":"15","a":"No","t":"dropdown"}],"alwaysVisibleStacked":false,"options":[]},"18":{"type":"date","nameId":"abstract_judgment_date","logic":[{"q":"17","a":"Any Text","t":"currency"}],"alwaysVisibleStacked":false,"options":[]},"19":{"type":"dropdown","nameId":"abstract_renewed","logic":[{"q":"18","a":"Any Text","t":"date"}],"alwaysVisibleStacked":false,"options":["Yes","No"]},"20":{"type":"date","nameId":"abstract_renewal_date","logic":[{"q":"19","a":"Yes","t":"dropdown"}],"alwaysVisibleStacked":false,"options":[]},"21":{"type":"dropdown","nameId":"abstract_installment","logic":[{"q":"20","a":"Any Text","t":"date"},{"q":"19","a":"No","t":"dropdown"}],"alwaysVisibleStacked":false,"options":["Yes","No"]},"22":{"type":"dropdown","nameId":"abstract_stay","logic":[{"q":"31","a":"No","t":"dropdown"},{"q":"31","a":"Yes","t":"dropdown"}],"alwaysVisibleStacked":false,"options":["No","Yes"]},"23":{"type":"date","nameId":"abstract_stay_until","logic":[{"q":"22","a":"Yes","t":"dropdown"}],"alwaysVisibleStacked":false,"options":[]},"24":{"type":"dropdown","nameId":"abstract_lien","logic":[{"q":"22","a":"No","t":"dropdown"},{"q":"23","a":"Any Text","t":"date"}],"alwaysVisibleStacked":false,"options":["Yes","No"]},"25":{"type":"dropdown","nameId":"abstract_lien_kind","logic":[{"q":"24","a":"Yes","t":"dropdown"}],"alwaysVisibleStacked":false,"options":["An execution lien","An attachment lien"]},"26":{"type":"currency","nameId":"abstract_lien_amount","logic":[{"q":"25","a":"An execution lien","t":"dropdown"},{"q":"25","a":"An attachment lien","t":"dropdown"}],"alwaysVisibleStacked":false,"options":[]},"27":{"type":"multipleTextboxes","nameId":"abstract_lien_holder","logic":[{"q":"26","a":"Any Text","t":"currency"}],"alwaysVisibleStacked":false,"options":[]},"28":{"type":"dropdown","nameId":"abstract_amended","logic":[{"q":"26","a":"Any Text","t":"currency"},{"q":"24","a":"No","t":"dropdown"}],"alwaysVisibleStacked":false,"options":["Yes","No"]},"29":{"type":"multipleTextboxes","nameId":"abstract_original","logic":[{"q":"28","a":"Yes","t":"dropdown"}],"alwaysVisibleStacked":false,"options":[]},"30":{"type":"dropdown","nameId":"abstract_judgment_kind","logic":[{"q":"5","a":"Any Text","t":"text"}],"alwaysVisibleStacked":true,"options":["A small claims judgment that orders someone to pay me money","Another kind of judgment that orders someone to pay me money (not support)","It orders me to pay money to someone else","It orders child, spousal or family support","It orders something other than money, like returning property"]},"31":{"type":"dropdown","nameId":"abstract_appeal_waiting","logic":[{"q":"21","a":"Yes","t":"dropdown"},{"q":"21","a":"No","t":"dropdown"}],"alwaysVisibleStacked":false,"options":["No","Yes"]},"32":{"type":"dropdown","nameId":"abstract_bankruptcy","logic":[{"q":"30","a":"A small claims judgment that orders someone to pay me money","t":"dropdown"},{"q":"30","a":"Another kind of judgment that orders someone to pay me money (not support)","t":"dropdown"}],"alwaysVisibleStacked":false,"options":["No","I don't know","Yes"]},"33":{"type":"date","nameId":"abstract_notice_date","logic":[{"q":"32","a":"No","t":"dropdown"},{"q":"32","a":"I don't know","t":"dropdown"}],"alwaysVisibleStacked":false,"options":[]}};
 window.__FW_ASKED_ONLY_WHEN__ = {"33":"abstract_kind_small_claims"};
 window.fwAskedOnlyWhenOpen = function (qid) { var held = window.__FW_ASKED_ONLY_WHEN_HELD__; if (held && Object.prototype.hasOwnProperty.call(held, String(qid))) return !!held[String(qid)]; var box = (window.__FW_ASKED_ONLY_WHEN__ || {})[String(qid)]; if (!box) return true; var el = document.getElementById(box); if (!el) return false; if (el.type === 'checkbox' || el.type === 'radio') return !!el.checked; return String(el.value || '').trim() !== ''; };
-window.__BAKED_FILLS__ = {"maximum":{"values":{"court_name":"Yuba","court_name_yuba":true,"court_name_dropdown":"Yuba","court_street_address":"court_street_address Maria Elena Ro[end]","court_city":"court_city Mar[end]","court_state":"California","court_state_california":true,"court_state_hidden":"California","court_state_short":"CA","court_zip":"90210","court_mailing_address":"court_mailing_address Maria Elena R[end]","court_branch":"court_branch Maria Elena Rodriguez-Vas[end]","case_number":"case_number Maria Elena Rodriguez-Va[end]","abstract_plaintiff":"abstract_plaintiff Maria Elena Rodriguez-Vasquez 1847 No[end]","abstract_defendant":"abstract_defendant Maria Elena Rodriguez-Vasquez 1847 No[end]","abstract_judgment_kind":"Another kind of judgment that orders someone to pay me money (not support)","abstract_judgment_kind_dropdown":"Another kind of judgment that orders someone to pay me money (not support)","abstract_bankruptcy":"I don't know","abstract_bankruptcy_dropdown":"I don't know","abstract_filer_name":"abstract_filer_name","abstract_lawyer":"Yes","abstract_lawyer_dropdown":"Yes","abstract_lawyer_name":"abstract_lawyer_name","abstract_lawyer_bar":"abstract_lawyer_bar","abstract_lawyer_firm":"abstract_lawyer_firm","abstract_lawyer_street":"abstract_lawyer_street","abstract_lawyer_city":"abstract_lawyer_city","abstract_lawyer_state":"Wyoming","abstract_lawyer_state_wyoming":true,"abstract_lawyer_state_hidden":"Wyoming","abstract_lawyer_state_short":"WY","abstract_lawyer_zip":"90210","abstract_lawyer_phone":"(555) 555-5555","abstract_lawyer_fax":"(555) 555-5555","abstract_lawyer_email":"test@example.com","abstract_applicant":"An assignee of record","abstract_applicant_dropdown":"An assignee of record","abstract_filer_street":"abstract_filer_street","abstract_filer_city":"abstract_filer_city","abstract_filer_state":"Wyoming","abstract_filer_state_wyoming":true,"abstract_filer_state_hidden":"Wyoming","abstract_filer_state_short":"WY","abstract_filer_zip":"90210","abstract_filer_phone":"(555) 555-5555","abstract_filer_email":"test@example.com","abstract_debtor":"12","abstract_debtor_12":true,"abstract_debtor_1_name":"abstract_debtor_1_name","abstract_debtor_1_address":"abstract_debtor_1_address","abstract_debtor_1_dl_last4":"abstract_debtor_1_dl_last4","abstract_debtor_1_dl_state":"Test Value","abstract_debtor_1_ssn":"123-45-6789","abstract_debtor_1_served_at":"abstract_debtor_1_served_at","abstract_debtor_2_name":"abstract_debtor_2_name","abstract_debtor_2_address":"abstract_debtor_2_address","abstract_debtor_2_dl_last4":"abstract_debtor_2_dl_last4","abstract_debtor_2_dl_state":"Test Value","abstract_debtor_2_ssn":"123-45-6789","abstract_debtor_2_served_at":"abstract_debtor_2_served_at","abstract_debtor_3_name":"abstract_debtor_3_name","abstract_debtor_3_address":"abstract_debtor_3_address","abstract_debtor_3_dl_last4":"abstract_debtor_3_dl_last4","abstract_debtor_3_dl_state":"Test Value","abstract_debtor_3_ssn":"123-45-6789","abstract_debtor_3_served_at":"abstract_debtor_3_served_at","abstract_debtor_4_name":"abstract_debtor_4_name","abstract_debtor_4_address":"abstract_debtor_4_address","abstract_debtor_4_dl_last4":"abstract_debtor_4_dl_last4","abstract_debtor_4_dl_state":"Test Value","abstract_debtor_4_ssn":"123-45-6789","abstract_debtor_4_served_at":"abstract_debtor_4_served_at","abstract_debtor_5_name":"abstract_debtor_5_name","abstract_debtor_5_address":"abstract_debtor_5_address","abstract_debtor_5_dl_last4":"abstract_debtor_5_dl_last4","abstract_debtor_5_dl_state":"Test Value","abstract_debtor_5_ssn":"123-45-6789","abstract_debtor_5_served_at":"abstract_debtor_5_served_at","abstract_debtor_6_name":"abstract_debtor_6_name","abstract_debtor_6_address":"abstract_debtor_6_address","abstract_debtor_6_dl_last4":"abstract_debtor_6_dl_last4","abstract_debtor_6_dl_state":"Test Value","abstract_debtor_6_ssn":"123-45-6789","abstract_debtor_6_served_at":"abstract_debtor_6_served_at","abstract_debtor_7_name":"abstract_debtor_7_name","abstract_debtor_7_address":"abstract_debtor_7_address","abstract_debtor_7_dl_last4":"abstract_debtor_7_dl_last4","abstract_debtor_7_dl_state":"Test Value","abstract_debtor_7_ssn":"123-45-6789","abstract_debtor_7_served_at":"abstract_debtor_7_served_at","abstract_debtor_8_name":"abstract_debtor_8_name","abstract_debtor_8_address":"abstract_debtor_8_address","abstract_debtor_8_dl_last4":"abstract_debtor_8_dl_last4","abstract_debtor_8_dl_state":"Test Value","abstract_debtor_8_ssn":"123-45-6789","abstract_debtor_8_served_at":"abstract_debtor_8_served_at","abstract_debtor_9_name":"abstract_debtor_9_name","abstract_debtor_9_address":"abstract_debtor_9_address","abstract_debtor_9_dl_last4":"abstract_debtor_9_dl_last4","abstract_debtor_9_dl_state":"Test Value","abstract_debtor_9_ssn":"123-45-6789","abstract_debtor_9_served_at":"abstract_debtor_9_served_at","abstract_debtor_10_name":"abstract_debtor_10_name","abstract_debtor_10_address":"abstract_debtor_10_address","abstract_debtor_10_dl_last4":"abstract_debtor_10_dl_last4","abstract_debtor_10_dl_state":"Test Value","abstract_debtor_10_ssn":"123-45-6789","abstract_debtor_10_served_at":"abstract_debtor_10_served_at","abstract_debtor_11_name":"abstract_debtor_11_name","abstract_debtor_11_address":"abstract_debtor_11_address","abstract_debtor_11_dl_last4":"abstract_debtor_11_dl_last4","abstract_debtor_11_dl_state":"Test Value","abstract_debtor_11_ssn":"123-45-6789","abstract_debtor_11_served_at":"abstract_debtor_11_served_at","abstract_debtor_12_name":"abstract_debtor_12_name","abstract_debtor_12_address":"abstract_debtor_12_address","abstract_debtor_12_dl_last4":"abstract_debtor_12_dl_last4","abstract_debtor_12_dl_state":"Test Value","abstract_debtor_12_ssn":"123-45-6789","abstract_debtor_12_served_at":"abstract_debtor_12_served_at","abstract_other_creditors":"Yes","abstract_other_creditors_dropdown":"Yes","abstract_creditor":"10","abstract_creditor_10":true,"abstract_creditor_1_name":"abstract_creditor_1_name","abstract_creditor_1_address":"abstract_creditor_1_address","abstract_creditor_2_name":"abstract_creditor_2_name","abstract_creditor_2_address":"abstract_creditor_2_address","abstract_creditor_3_name":"abstract_creditor_3_name","abstract_creditor_3_address":"abstract_creditor_3_address","abstract_creditor_4_name":"abstract_creditor_4_name","abstract_creditor_4_address":"abstract_creditor_4_address","abstract_creditor_5_name":"abstract_creditor_5_name","abstract_creditor_5_address":"abstract_creditor_5_address","abstract_creditor_6_name":"abstract_creditor_6_name","abstract_creditor_6_address":"abstract_creditor_6_address","abstract_creditor_7_name":"abstract_creditor_7_name","abstract_creditor_7_address":"abstract_creditor_7_address","abstract_creditor_8_name":"abstract_creditor_8_name","abstract_creditor_8_address":"abstract_creditor_8_address","abstract_creditor_9_name":"abstract_creditor_9_name","abstract_creditor_9_address":"abstract_creditor_9_address","abstract_creditor_10_name":"abstract_creditor_10_name","abstract_creditor_10_address":"abstract_creditor_10_address","abstract_judgment_amount":"$100","abstract_judgment_date":"2024-06-15","abstract_renewed":"Yes","abstract_renewed_dropdown":"Yes","abstract_renewal_date":"2024-06-15","abstract_installment":"Yes","abstract_installment_dropdown":"Yes","abstract_appeal_waiting":"Yes","abstract_appeal_waiting_dropdown":"Yes","abstract_stay":"Yes","abstract_stay_dropdown":"Yes","abstract_stay_until":"2024-06-15","abstract_lien":"Yes","abstract_lien_dropdown":"Yes","abstract_lien_kind":"An attachment lien","abstract_lien_kind_dropdown":"An attachment lien","abstract_lien_amount":"$100","abstract_lien_holder_name":"abstract_lien_holder_name","abstract_lien_holder_address":"abstract_lien_holder_address","abstract_amended":"Yes","abstract_amended_dropdown":"Yes","abstract_original_county":"abstract_original_county Maria Elena Rodriguez-Vas[end]","abstract_original_date":"2024-06-15","abstract_original_instrument":"abstract_original_instrument Mariax[end]","abstract_of_judgment_civil_and_small_claims__default_checkbox":true,"abstract_debtors_attachment":true,"abstract_creditors_attachment":true,"__projectId":"p_ej001_abstract_of_judgment","abstract_filer_cityline_cs":"abstract_filer_city, WY","abstract_filer_cityline":"abstract_filer_city, WY 90210","abstract_lawyer_cityline_cs":"abstract_lawyer_city, WY","abstract_lawyer_cityline":"abstract_lawyer_city, WY 90210","abstract_lawyer_barline":"State Bar No. abstract_lawyer_bar","abstract_line_1":"abstract_lawyer_name","abstract_line_2":"State Bar No. abstract_lawyer_bar","abstract_line_3":"abstract_lawyer_firm","abstract_line_4":"abstract_lawyer_street","abstract_line_5":"abstract_lawyer_city, WY 90210","abstract_header_phone":"(555) 555-5555","abstract_header_fax":"(555) 555-5555","abstract_header_email":"test@example.com","abstract_signer_name":"abstract_lawyer_name","abstract_attorney_for":true,"case_short_title":"abstract_plaintiff Maria Elena Rodriguez-Vasquez 1847 No[end] v. abstract_defendant Maria Elena Rodriguez-Vasquez 1847 No[end]","abstract_creditor_box":"abstract_filer_name, abstract_filer_street, abstract_filer_city, WY 90210","abstract_debtor_1_box":"abstract_debtor_1_name, abstract_debtor_1_address","abstract_debtor_1_dl":"abstract_debtor_1_dl_last4 Test Value","abstract_debtor_1_served_box":"abstract_debtor_1_name, abstract_debtor_1_served_at","abstract_debtor_2_box":"abstract_debtor_2_name, abstract_debtor_2_address","abstract_debtor_2_dl":"abstract_debtor_2_dl_last4 Test Value","abstract_debtor_2_served_box":"abstract_debtor_2_served_at","abstract_debtor_3_box":"abstract_debtor_3_name, abstract_debtor_3_address","abstract_debtor_3_dl":"abstract_debtor_3_dl_last4 Test Value","abstract_debtor_3_served_box":"abstract_debtor_3_served_at","abstract_debtor_4_box":"abstract_debtor_4_name, abstract_debtor_4_address","abstract_debtor_4_dl":"abstract_debtor_4_dl_last4 Test Value","abstract_debtor_4_served_box":"abstract_debtor_4_served_at","abstract_debtor_5_box":"abstract_debtor_5_name, abstract_debtor_5_address","abstract_debtor_5_dl":"abstract_debtor_5_dl_last4 Test Value","abstract_debtor_5_served_box":"abstract_debtor_5_served_at","abstract_more_debtors_page2":true,"abstract_more_creditors_page2":true,"abstract_lien_holder_box":"abstract_lien_holder_name, abstract_lien_holder_address","abstract_original_recorded":true,"abstract_judgment_ymd":"20240615","abstract_judgment_yy":"2024","abstract_judgment_day":"739358","abstract_today_ymd":"20261215","abstract_today_yy":"2026","abstract_today_day":"740271","abstract_item13_creditor":"abstract_creditor_1_name, abstract_creditor_1_address","abstract_item14_creditor":"abstract_creditor_2_name, abstract_creditor_2_address","abstract_debtor_6_unknown_word":"Unknown","abstract_debtor_6_dl_print":"abstract_debtor_6_dl_last4 Test Value","abstract_debtor_6_ssn_print":"123-45-6789","abstract_debtor_7_unknown_word":"Unknown","abstract_debtor_7_dl_print":"abstract_debtor_7_dl_last4 Test Value","abstract_debtor_7_ssn_print":"123-45-6789","abstract_debtor_8_unknown_word":"Unknown","abstract_debtor_8_dl_print":"abstract_debtor_8_dl_last4 Test Value","abstract_debtor_8_ssn_print":"123-45-6789","abstract_debtor_9_unknown_word":"Unknown","abstract_debtor_9_dl_print":"abstract_debtor_9_dl_last4 Test Value","abstract_debtor_9_ssn_print":"123-45-6789","abstract_debtor_10_unknown_word":"Unknown","abstract_debtor_10_dl_print":"abstract_debtor_10_dl_last4 Test Value","abstract_debtor_10_ssn_print":"123-45-6789","abstract_debtor_11_unknown_word":"Unknown","abstract_debtor_11_dl_print":"abstract_debtor_11_dl_last4 Test Value","abstract_debtor_11_ssn_print":"123-45-6789","abstract_debtor_12_unknown_word":"Unknown","abstract_debtor_12_dl_print":"abstract_debtor_12_dl_last4 Test Value","abstract_debtor_12_ssn_print":"123-45-6789","user_county":"Los Angeles County","court_county":"Los Angeles County","abstract_lawyer_county":"Los Angeles County","abstract_filer_county":"Los Angeles County","court_city_zip":"court_city Mar[end] 90210","abstract_lawyer_yes":true,"abstract_applicant_assignee":true,"abstract_other_creditors_yes":true,"abstract_renewed_yes":true,"abstract_installment_yes":true,"abstract_stay_ordered":true,"abstract_lien_yes":true,"abstract_lien_kind_attachment":true,"abstract_amended_yes":true,"abstract_kind_civil":true,"abstract_appeal_waiting_yes":true,"abstract_bankruptcy_unknown":true,"user_firstname":"user_firstname","user_lastname":"user_lastname","user_email":"test@example.com","user_phone":"(555) 555-5555","user_street":"user_street","user_city":"user_city","user_state":"Test Value","user_zip":"90210"},"shown":["question-container-1","question-container-2","question-container-3","question-container-4","question-container-5","question-container-30","question-container-32","question-container-6","question-container-7","question-container-8","question-container-9","question-container-10","question-container-11","question-container-12","question-container-13","question-container-14","question-container-15","question-container-16","question-container-17","question-container-18","question-container-19","question-container-20","question-container-21","question-container-31","question-container-22","question-container-23","question-container-24","question-container-25","question-container-26","question-container-27","question-container-28","question-container-29"],"markers":true,"logic":"11328:1x43pp1"},"minimum":{"values":{"court_name":"Del Norte","court_name_del_norte":true,"court_name_dropdown":"Del Norte","court_street_address":"court_street_address","court_city":"court_city","court_state":"California","court_state_california":true,"court_state_hidden":"California","court_state_short":"CA","court_zip":"90210","court_mailing_address":"court_mailing_address","court_branch":"court_branch","case_number":"case_number","abstract_plaintiff":"abstract_plaintiff","abstract_defendant":"abstract_defendant","abstract_judgment_kind":"Another kind of judgment that orders someone to pay me money (not support)","abstract_judgment_kind_dropdown":"Another kind of judgment that orders someone to pay me money (not support)","abstract_bankruptcy":"No","abstract_bankruptcy_dropdown":"No","abstract_filer_name":"abstract_filer_name","abstract_lawyer":"No","abstract_lawyer_dropdown":"No","abstract_applicant":"An assignee of record","abstract_applicant_dropdown":"An assignee of record","abstract_filer_street":"abstract_filer_street","abstract_filer_city":"abstract_filer_city","abstract_filer_state":"Illinois","abstract_filer_state_illinois":true,"abstract_filer_state_hidden":"Illinois","abstract_filer_state_short":"IL","abstract_filer_zip":"90210","abstract_filer_phone":"(555) 555-5555","abstract_filer_email":"test@example.com","abstract_debtor":"1","abstract_debtor_1":true,"abstract_debtor_1_name":"abstract_debtor_1_name","abstract_debtor_1_address":"abstract_debtor_1_address","abstract_debtor_1_dl_last4":"abstract_debtor_1_dl_last4","abstract_debtor_1_dl_state":"Test Value","abstract_debtor_1_ssn":"123-45-6789","abstract_debtor_1_served_at":"abstract_debtor_1_served_at","abstract_other_creditors":"No","abstract_other_creditors_dropdown":"No","abstract_judgment_amount":"$100","abstract_judgment_date":"2024-06-15","abstract_renewed":"No","abstract_renewed_dropdown":"No","abstract_installment":"No","abstract_installment_dropdown":"No","abstract_appeal_waiting":"No","abstract_appeal_waiting_dropdown":"No","abstract_stay":"No","abstract_stay_dropdown":"No","abstract_lien":"No","abstract_lien_dropdown":"No","abstract_amended":"No","abstract_amended_dropdown":"No","__projectId":"p_ej001_abstract_of_judgment","abstract_filer_cityline_cs":"abstract_filer_city, IL","abstract_filer_cityline":"abstract_filer_city, IL 90210","abstract_line_1":"abstract_filer_name","abstract_line_2":"abstract_filer_street","abstract_line_3":"abstract_filer_city, IL 90210","abstract_header_phone":"(555) 555-5555","abstract_header_email":"test@example.com","abstract_signer_name":"abstract_filer_name","case_short_title":"abstract_plaintiff v. abstract_defendant","abstract_creditor_box":"abstract_filer_name, abstract_filer_street, abstract_filer_city, IL 90210","abstract_debtor_1_box":"abstract_debtor_1_name, abstract_debtor_1_address","abstract_debtor_1_dl":"abstract_debtor_1_dl_last4 Test Value","abstract_debtor_1_served_box":"abstract_debtor_1_name, abstract_debtor_1_served_at","abstract_judgment_ymd":"20240615","abstract_judgment_yy":"2024","abstract_judgment_day":"739358","abstract_today_ymd":"20261215","abstract_today_yy":"2026","abstract_today_day":"740271","user_county":"Los Angeles County","court_county":"Los Angeles County","abstract_filer_county":"Los Angeles County","court_city_zip":"court_city 90210","abstract_lawyer_no":true,"abstract_applicant_assignee":true,"abstract_other_creditors_no":true,"abstract_renewed_no":true,"abstract_installment_no":true,"abstract_stay_not_ordered":true,"abstract_lien_no":true,"abstract_amended_no":true,"abstract_kind_civil":true,"abstract_appeal_waiting_no":true,"abstract_bankruptcy_no":true,"user_firstname":"user_firstname","user_lastname":"user_lastname","user_email":"test@example.com","user_phone":"(555) 555-5555","user_street":"user_street","user_city":"user_city","user_state":"Test Value","user_zip":"90210"},"shown":["question-container-1","question-container-2","question-container-3","question-container-4","question-container-5","question-container-30","question-container-32","question-container-6","question-container-7","question-container-11","question-container-12","question-container-13","question-container-14","question-container-15","question-container-17","question-container-18","question-container-19","question-container-21","question-container-31","question-container-22","question-container-24","question-container-28"],"markers":true,"logic":"11328:1x43pp1"},"bakedAt":"2026-12-15T18:43:25.871Z"};
+window.__BAKED_FILLS__ = {"maximum":{"values":{"court_name":"Yuba","court_name_yuba":true,"court_name_dropdown":"Yuba","court_street_address":"court_street_address Maria Elena Ro[end]","court_city":"court_city Mar[end]","court_state":"California","court_state_california":true,"court_state_hidden":"California","court_state_short":"CA","court_zip":"90210","court_mailing_address":"court_mailing_address Maria Elena R[end]","court_branch":"court_branch Maria Elena Rodriguez-Vas[end]","case_number":"case_number Maria Elena Rodriguez-Va[end]","abstract_plaintiff":"abstract_plaintiff Maria Elena Rodriguez-Vasquez 1847 No[end]","abstract_defendant":"abstract_defendant Maria Elena Rodriguez-Vasquez 1847 No[end]","abstract_judgment_kind":"Another kind of judgment that orders someone to pay me money (not support)","abstract_judgment_kind_dropdown":"Another kind of judgment that orders someone to pay me money (not support)","abstract_bankruptcy":"I don't know","abstract_bankruptcy_dropdown":"I don't know","abstract_filer_name":"abstract_filer_name","abstract_lawyer":"Yes","abstract_lawyer_dropdown":"Yes","abstract_lawyer_name":"abstract_lawyer_name","abstract_lawyer_bar":"abstract_lawyer_bar","abstract_lawyer_firm":"abstract_lawyer_firm","abstract_lawyer_street":"abstract_lawyer_street","abstract_lawyer_city":"abstract_lawyer_city","abstract_lawyer_state":"Wyoming","abstract_lawyer_state_wyoming":true,"abstract_lawyer_state_hidden":"Wyoming","abstract_lawyer_state_short":"WY","abstract_lawyer_zip":"90210","abstract_lawyer_phone":"(555) 555-5555","abstract_lawyer_fax":"(555) 555-5555","abstract_lawyer_email":"test@example.com","abstract_applicant":"An assignee of record","abstract_applicant_dropdown":"An assignee of record","abstract_filer_street":"abstract_filer_street","abstract_filer_city":"abstract_filer_city","abstract_filer_state":"Wyoming","abstract_filer_state_wyoming":true,"abstract_filer_state_hidden":"Wyoming","abstract_filer_state_short":"WY","abstract_filer_zip":"90210","abstract_filer_phone":"(555) 555-5555","abstract_filer_email":"test@example.com","abstract_debtor":"12","abstract_debtor_12":true,"abstract_debtor_1_name":"abstract_debtor_1_name","abstract_debtor_1_address":"abstract_debtor_1_address","abstract_debtor_1_dl_last4":"abstract_debtor_1_dl_last4","abstract_debtor_1_dl_state":"Test Value","abstract_debtor_1_ssn":"123-45-6789","abstract_debtor_1_served_at":"abstract_debtor_1_served_at","abstract_debtor_2_name":"abstract_debtor_2_name","abstract_debtor_2_address":"abstract_debtor_2_address","abstract_debtor_2_dl_last4":"abstract_debtor_2_dl_last4","abstract_debtor_2_dl_state":"Test Value","abstract_debtor_2_ssn":"123-45-6789","abstract_debtor_2_served_at":"abstract_debtor_2_served_at","abstract_debtor_3_name":"abstract_debtor_3_name","abstract_debtor_3_address":"abstract_debtor_3_address","abstract_debtor_3_dl_last4":"abstract_debtor_3_dl_last4","abstract_debtor_3_dl_state":"Test Value","abstract_debtor_3_ssn":"123-45-6789","abstract_debtor_3_served_at":"abstract_debtor_3_served_at","abstract_debtor_4_name":"abstract_debtor_4_name","abstract_debtor_4_address":"abstract_debtor_4_address","abstract_debtor_4_dl_last4":"abstract_debtor_4_dl_last4","abstract_debtor_4_dl_state":"Test Value","abstract_debtor_4_ssn":"123-45-6789","abstract_debtor_4_served_at":"abstract_debtor_4_served_at","abstract_debtor_5_name":"abstract_debtor_5_name","abstract_debtor_5_address":"abstract_debtor_5_address","abstract_debtor_5_dl_last4":"abstract_debtor_5_dl_last4","abstract_debtor_5_dl_state":"Test Value","abstract_debtor_5_ssn":"123-45-6789","abstract_debtor_5_served_at":"abstract_debtor_5_served_at","abstract_debtor_6_name":"abstract_debtor_6_name","abstract_debtor_6_address":"abstract_debtor_6_address","abstract_debtor_6_dl_last4":"abstract_debtor_6_dl_last4","abstract_debtor_6_dl_state":"Test Value","abstract_debtor_6_ssn":"123-45-6789","abstract_debtor_6_served_at":"abstract_debtor_6_served_at","abstract_debtor_7_name":"abstract_debtor_7_name","abstract_debtor_7_address":"abstract_debtor_7_address","abstract_debtor_7_dl_last4":"abstract_debtor_7_dl_last4","abstract_debtor_7_dl_state":"Test Value","abstract_debtor_7_ssn":"123-45-6789","abstract_debtor_7_served_at":"abstract_debtor_7_served_at","abstract_debtor_8_name":"abstract_debtor_8_name","abstract_debtor_8_address":"abstract_debtor_8_address","abstract_debtor_8_dl_last4":"abstract_debtor_8_dl_last4","abstract_debtor_8_dl_state":"Test Value","abstract_debtor_8_ssn":"123-45-6789","abstract_debtor_8_served_at":"abstract_debtor_8_served_at","abstract_debtor_9_name":"abstract_debtor_9_name","abstract_debtor_9_address":"abstract_debtor_9_address","abstract_debtor_9_dl_last4":"abstract_debtor_9_dl_last4","abstract_debtor_9_dl_state":"Test Value","abstract_debtor_9_ssn":"123-45-6789","abstract_debtor_9_served_at":"abstract_debtor_9_served_at","abstract_debtor_10_name":"abstract_debtor_10_name","abstract_debtor_10_address":"abstract_debtor_10_address","abstract_debtor_10_dl_last4":"abstract_debtor_10_dl_last4","abstract_debtor_10_dl_state":"Test Value","abstract_debtor_10_ssn":"123-45-6789","abstract_debtor_10_served_at":"abstract_debtor_10_served_at","abstract_debtor_11_name":"abstract_debtor_11_name","abstract_debtor_11_address":"abstract_debtor_11_address","abstract_debtor_11_dl_last4":"abstract_debtor_11_dl_last4","abstract_debtor_11_dl_state":"Test Value","abstract_debtor_11_ssn":"123-45-6789","abstract_debtor_11_served_at":"abstract_debtor_11_served_at","abstract_debtor_12_name":"abstract_debtor_12_name","abstract_debtor_12_address":"abstract_debtor_12_address","abstract_debtor_12_dl_last4":"abstract_debtor_12_dl_last4","abstract_debtor_12_dl_state":"Test Value","abstract_debtor_12_ssn":"123-45-6789","abstract_debtor_12_served_at":"abstract_debtor_12_served_at","abstract_other_creditors":"Yes","abstract_other_creditors_dropdown":"Yes","abstract_creditor":"10","abstract_creditor_10":true,"abstract_creditor_1_name":"abstract_creditor_1_name","abstract_creditor_1_address":"abstract_creditor_1_address","abstract_creditor_2_name":"abstract_creditor_2_name","abstract_creditor_2_address":"abstract_creditor_2_address","abstract_creditor_3_name":"abstract_creditor_3_name","abstract_creditor_3_address":"abstract_creditor_3_address","abstract_creditor_4_name":"abstract_creditor_4_name","abstract_creditor_4_address":"abstract_creditor_4_address","abstract_creditor_5_name":"abstract_creditor_5_name","abstract_creditor_5_address":"abstract_creditor_5_address","abstract_creditor_6_name":"abstract_creditor_6_name","abstract_creditor_6_address":"abstract_creditor_6_address","abstract_creditor_7_name":"abstract_creditor_7_name","abstract_creditor_7_address":"abstract_creditor_7_address","abstract_creditor_8_name":"abstract_creditor_8_name","abstract_creditor_8_address":"abstract_creditor_8_address","abstract_creditor_9_name":"abstract_creditor_9_name","abstract_creditor_9_address":"abstract_creditor_9_address","abstract_creditor_10_name":"abstract_creditor_10_name","abstract_creditor_10_address":"abstract_creditor_10_address","abstract_judgment_amount":"$100","abstract_judgment_date":"2024-06-15","abstract_renewed":"Yes","abstract_renewed_dropdown":"Yes","abstract_renewal_date":"2024-06-15","abstract_installment":"Yes","abstract_installment_dropdown":"Yes","abstract_appeal_waiting":"Yes","abstract_appeal_waiting_dropdown":"Yes","abstract_stay":"Yes","abstract_stay_dropdown":"Yes","abstract_stay_until":"2024-06-15","abstract_lien":"Yes","abstract_lien_dropdown":"Yes","abstract_lien_kind":"An attachment lien","abstract_lien_kind_dropdown":"An attachment lien","abstract_lien_amount":"$100","abstract_lien_holder_name":"abstract_lien_holder_name","abstract_lien_holder_address":"abstract_lien_holder_address","abstract_amended":"Yes","abstract_amended_dropdown":"Yes","abstract_original_county":"abstract_original_county Maria Elena Rodriguez-Vas[end]","abstract_original_date":"2024-06-15","abstract_original_instrument":"abstract_original_instrument Mariax[end]","abstract_of_judgment_civil_and_small_claims__default_checkbox":true,"abstract_debtors_attachment":true,"abstract_creditors_attachment":true,"__projectId":"p_ej001_abstract_of_judgment","abstract_filer_cityline_cs":"abstract_filer_city, WY","abstract_filer_cityline":"abstract_filer_city, WY 90210","abstract_lawyer_cityline_cs":"abstract_lawyer_city, WY","abstract_lawyer_cityline":"abstract_lawyer_city, WY 90210","abstract_lawyer_barline":"State Bar No. abstract_lawyer_bar","abstract_line_1":"abstract_lawyer_name","abstract_line_2":"State Bar No. abstract_lawyer_bar","abstract_line_3":"abstract_lawyer_firm","abstract_line_4":"abstract_lawyer_street","abstract_line_5":"abstract_lawyer_city, WY 90210","abstract_header_phone":"(555) 555-5555","abstract_header_fax":"(555) 555-5555","abstract_header_email":"test@example.com","abstract_signer_name":"abstract_lawyer_name","abstract_attorney_for":true,"case_short_title":"abstract_plaintiff Maria Elena Rodriguez-Vasquez 1847 No[end] v. abstract_defendant Maria Elena Rodriguez-Vasquez 1847 No[end]","abstract_creditor_box":"abstract_filer_name, abstract_filer_street, abstract_filer_city, WY 90210","abstract_debtor_1_box":"abstract_debtor_1_name, abstract_debtor_1_address","abstract_debtor_1_dl":"abstract_debtor_1_dl_last4 Test Value","abstract_debtor_1_served_box":"abstract_debtor_1_name, abstract_debtor_1_served_at","abstract_debtor_2_box":"abstract_debtor_2_name, abstract_debtor_2_address","abstract_debtor_2_dl":"abstract_debtor_2_dl_last4 Test Value","abstract_debtor_2_served_box":"abstract_debtor_2_served_at","abstract_debtor_3_box":"abstract_debtor_3_name, abstract_debtor_3_address","abstract_debtor_3_dl":"abstract_debtor_3_dl_last4 Test Value","abstract_debtor_3_served_box":"abstract_debtor_3_served_at","abstract_debtor_4_box":"abstract_debtor_4_name, abstract_debtor_4_address","abstract_debtor_4_dl":"abstract_debtor_4_dl_last4 Test Value","abstract_debtor_4_served_box":"abstract_debtor_4_served_at","abstract_debtor_5_box":"abstract_debtor_5_name, abstract_debtor_5_address","abstract_debtor_5_dl":"abstract_debtor_5_dl_last4 Test Value","abstract_debtor_5_served_box":"abstract_debtor_5_served_at","abstract_more_debtors_page2":true,"abstract_more_creditors_page2":true,"abstract_lien_holder_box":"abstract_lien_holder_name, abstract_lien_holder_address","abstract_original_recorded":true,"abstract_judgment_ymd":"20240615","abstract_judgment_yy":"2024","abstract_judgment_day":"739358","abstract_item13_creditor":"abstract_creditor_1_name, abstract_creditor_1_address","abstract_item14_creditor":"abstract_creditor_2_name, abstract_creditor_2_address","abstract_debtor_6_unknown_word":"Unknown","abstract_debtor_6_dl_print":"abstract_debtor_6_dl_last4 Test Value","abstract_debtor_6_ssn_print":"123-45-6789","abstract_debtor_7_unknown_word":"Unknown","abstract_debtor_7_dl_print":"abstract_debtor_7_dl_last4 Test Value","abstract_debtor_7_ssn_print":"123-45-6789","abstract_debtor_8_unknown_word":"Unknown","abstract_debtor_8_dl_print":"abstract_debtor_8_dl_last4 Test Value","abstract_debtor_8_ssn_print":"123-45-6789","abstract_debtor_9_unknown_word":"Unknown","abstract_debtor_9_dl_print":"abstract_debtor_9_dl_last4 Test Value","abstract_debtor_9_ssn_print":"123-45-6789","abstract_debtor_10_unknown_word":"Unknown","abstract_debtor_10_dl_print":"abstract_debtor_10_dl_last4 Test Value","abstract_debtor_10_ssn_print":"123-45-6789","abstract_debtor_11_unknown_word":"Unknown","abstract_debtor_11_dl_print":"abstract_debtor_11_dl_last4 Test Value","abstract_debtor_11_ssn_print":"123-45-6789","abstract_debtor_12_unknown_word":"Unknown","abstract_debtor_12_dl_print":"abstract_debtor_12_dl_last4 Test Value","abstract_debtor_12_ssn_print":"123-45-6789","user_county":"Los Angeles County","court_county":"Los Angeles County","abstract_lawyer_county":"Los Angeles County","abstract_filer_county":"Los Angeles County","court_city_zip":"court_city Mar[end] 90210","abstract_lawyer_yes":true,"abstract_applicant_assignee":true,"abstract_other_creditors_yes":true,"abstract_renewed_yes":true,"abstract_installment_yes":true,"abstract_stay_ordered":true,"abstract_lien_yes":true,"abstract_lien_kind_attachment":true,"abstract_amended_yes":true,"abstract_kind_civil":true,"abstract_appeal_waiting_yes":true,"abstract_bankruptcy_unknown":true,"user_firstname":"user_firstname","user_lastname":"user_lastname","user_email":"test@example.com","user_phone":"(555) 555-5555","user_street":"user_street","user_city":"user_city","user_state":"Test Value","user_zip":"90210"},"shown":["question-container-1","question-container-2","question-container-3","question-container-4","question-container-5","question-container-30","question-container-32","question-container-6","question-container-7","question-container-8","question-container-9","question-container-10","question-container-11","question-container-12","question-container-13","question-container-14","question-container-15","question-container-16","question-container-17","question-container-18","question-container-19","question-container-20","question-container-21","question-container-31","question-container-22","question-container-23","question-container-24","question-container-25","question-container-26","question-container-27","question-container-28","question-container-29"],"markers":true,"logic":"11328:1x43pp1"},"minimum":{"values":{"court_name":"Del Norte","court_name_del_norte":true,"court_name_dropdown":"Del Norte","court_street_address":"court_street_address","court_city":"court_city","court_state":"California","court_state_california":true,"court_state_hidden":"California","court_state_short":"CA","court_zip":"90210","court_mailing_address":"court_mailing_address","court_branch":"court_branch","case_number":"case_number","abstract_plaintiff":"abstract_plaintiff","abstract_defendant":"abstract_defendant","abstract_judgment_kind":"Another kind of judgment that orders someone to pay me money (not support)","abstract_judgment_kind_dropdown":"Another kind of judgment that orders someone to pay me money (not support)","abstract_bankruptcy":"No","abstract_bankruptcy_dropdown":"No","abstract_filer_name":"abstract_filer_name","abstract_lawyer":"No","abstract_lawyer_dropdown":"No","abstract_applicant":"An assignee of record","abstract_applicant_dropdown":"An assignee of record","abstract_filer_street":"abstract_filer_street","abstract_filer_city":"abstract_filer_city","abstract_filer_state":"Illinois","abstract_filer_state_illinois":true,"abstract_filer_state_hidden":"Illinois","abstract_filer_state_short":"IL","abstract_filer_zip":"90210","abstract_filer_phone":"(555) 555-5555","abstract_filer_email":"test@example.com","abstract_debtor":"1","abstract_debtor_1":true,"abstract_debtor_1_name":"abstract_debtor_1_name","abstract_debtor_1_address":"abstract_debtor_1_address","abstract_debtor_1_dl_last4":"abstract_debtor_1_dl_last4","abstract_debtor_1_dl_state":"Test Value","abstract_debtor_1_ssn":"123-45-6789","abstract_debtor_1_served_at":"abstract_debtor_1_served_at","abstract_other_creditors":"No","abstract_other_creditors_dropdown":"No","abstract_judgment_amount":"$100","abstract_judgment_date":"2024-06-15","abstract_renewed":"No","abstract_renewed_dropdown":"No","abstract_installment":"No","abstract_installment_dropdown":"No","abstract_appeal_waiting":"No","abstract_appeal_waiting_dropdown":"No","abstract_stay":"No","abstract_stay_dropdown":"No","abstract_lien":"No","abstract_lien_dropdown":"No","abstract_amended":"No","abstract_amended_dropdown":"No","__projectId":"p_ej001_abstract_of_judgment","abstract_filer_cityline_cs":"abstract_filer_city, IL","abstract_filer_cityline":"abstract_filer_city, IL 90210","abstract_line_1":"abstract_filer_name","abstract_line_2":"abstract_filer_street","abstract_line_3":"abstract_filer_city, IL 90210","abstract_header_phone":"(555) 555-5555","abstract_header_email":"test@example.com","abstract_signer_name":"abstract_filer_name","case_short_title":"abstract_plaintiff v. abstract_defendant","abstract_creditor_box":"abstract_filer_name, abstract_filer_street, abstract_filer_city, IL 90210","abstract_debtor_1_box":"abstract_debtor_1_name, abstract_debtor_1_address","abstract_debtor_1_dl":"abstract_debtor_1_dl_last4 Test Value","abstract_debtor_1_served_box":"abstract_debtor_1_name, abstract_debtor_1_served_at","abstract_judgment_ymd":"20240615","abstract_judgment_yy":"2024","abstract_judgment_day":"739358","user_county":"Los Angeles County","court_county":"Los Angeles County","abstract_filer_county":"Los Angeles County","court_city_zip":"court_city 90210","abstract_lawyer_no":true,"abstract_applicant_assignee":true,"abstract_other_creditors_no":true,"abstract_renewed_no":true,"abstract_installment_no":true,"abstract_stay_not_ordered":true,"abstract_lien_no":true,"abstract_amended_no":true,"abstract_kind_civil":true,"abstract_appeal_waiting_no":true,"abstract_bankruptcy_no":true,"user_firstname":"user_firstname","user_lastname":"user_lastname","user_email":"test@example.com","user_phone":"(555) 555-5555","user_street":"user_street","user_city":"user_city","user_state":"Test Value","user_zip":"90210"},"shown":["question-container-1","question-container-2","question-container-3","question-container-4","question-container-5","question-container-30","question-container-32","question-container-6","question-container-7","question-container-11","question-container-12","question-container-13","question-container-14","question-container-15","question-container-17","question-container-18","question-container-19","question-container-21","question-container-31","question-container-22","question-container-24","question-container-28"],"markers":true,"logic":"11328:1x43pp1"},"bakedAt":"2026-12-22T22:04:00.899Z"};
 var linkedCheckboxes = [];
 var inverseCheckboxes = [];
 var checkboxRequiredMap = {};
@@ -14479,6 +14490,82 @@ function computedMoneyText(nameId, n, centsTyped){
     if (rest || centsTyped) out += "." + (rest < 10 ? "0" : "") + rest;
     return (n < 0 && cents ? "-" : "") + out;
 }
+/**
+ * The pages of an uploaded paper, for the page counts (pagesOfFormsAttachedTo; December 15, 2026). An image is one
+ * page. A PDF is its page objects ("/Type /Page"), read in its plain objects and inside its compressed object streams
+ * (ObjStm), where most PDFs made since 2010 keep them; one that can't be read counts 1, the least a paper is. Worked
+ * out once per file, in the background: until then this says null, and the counts are worked out again when it knows.
+ */
+var fwUploadPagesKnown = (typeof WeakMap === 'function') ? new WeakMap() : null;
+function fwUploadPages(file){
+    if (!file) return 0;
+    var type = String(file.type || '').toLowerCase();
+    var name = String(file.name || '').toLowerCase();
+    var image = type.indexOf('image/') === 0 || ['.jpg', '.jpeg', '.png', '.gif', '.heic', '.webp', '.tif', '.tiff'].some(function(ext){
+        return name.slice(-ext.length) === ext;
+    });
+    if (image) return 1;
+    if (!fwUploadPagesKnown || typeof file.arrayBuffer !== 'function') return 1;
+    var known = fwUploadPagesKnown.get(file);
+    if (typeof known === 'number') return known;
+    if (known === undefined){
+        fwUploadPagesKnown.set(file, 'counting');
+        fwCountPdfPages(file).then(function(n){ fwUploadPagesKnown.set(file, n > 0 ? n : 1); },
+            function(){ fwUploadPagesKnown.set(file, 1); }).then(function(){
+            if (typeof applyComputedFields === 'function') { try { applyComputedFields(); } catch (e) { /* ignore */ } }
+        });
+    }
+    return null;
+}
+function fwLatin1(bytes){
+    var out = '';
+    for (var i = 0; i < bytes.length; i += 8192) out += String.fromCharCode.apply(null, bytes.subarray(i, i + 8192));
+    return out;
+}
+// How many page objects a PDF's text holds: "/Type", any spaces, "/Page", and not a longer name (/Pages, /PageLabel).
+function fwPageObjects(text){
+    var n = 0, at = 0;
+    var space = function(c){ return c === 32 || c === 10 || c === 13 || c === 9 || c === 12 || c === 0; };
+    var nameChar = function(c){ return (c >= 48 && c <= 57) || (c >= 65 && c <= 90) || (c >= 97 && c <= 122); };
+    while (true){
+        var k = text.indexOf('/Type', at);
+        if (k === -1) break;
+        var j = k + 5;
+        while (j < text.length && space(text.charCodeAt(j))) j++;
+        if (text.substr(j, 5) === '/Page' && !nameChar(text.charCodeAt(j + 5))) n++;
+        at = k + 5;
+    }
+    return n;
+}
+async function fwInflate(bytes){
+    var stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate'));
+    return new Uint8Array(await new Response(stream).arrayBuffer());
+}
+async function fwCountPdfPages(file){
+    var bytes = new Uint8Array(await file.arrayBuffer());
+    var text = fwLatin1(bytes);
+    var pages = fwPageObjects(text);
+    if (typeof DecompressionStream !== 'function') return pages;
+    var at = 0;
+    while (true){
+        var k = text.indexOf('/ObjStm', at);
+        if (k === -1) break;
+        var s = text.indexOf('stream', k);
+        if (s === -1) break;
+        var start = s + 6;
+        if (text.charCodeAt(start) === 13) start++;
+        if (text.charCodeAt(start) === 10) start++;
+        var end = text.indexOf('endstream', start);
+        if (end === -1) break;
+        at = end + 9;
+        var stop = end;
+        while (stop > start && (text.charCodeAt(stop - 1) === 10 || text.charCodeAt(stop - 1) === 13)) stop--;
+        if (text.slice(Math.max(0, k - 400), s).indexOf('/FlateDecode') === -1) continue;
+        try { pages += fwPageObjects(fwLatin1(await fwInflate(bytes.subarray(start, stop)))); } catch (e) { /* not one we can read */ }
+    }
+    return pages;
+}
+
 function writeComputedField(nameId, value, multiline){
     var el = document.getElementById(nameId);
     if (!el){
@@ -15771,6 +15858,19 @@ function fwFormulaText(rule){
 /** Next held while a "holdNext" formula holds for a box on the page being left. */
 function fwFormulaHolds(leaving){
     var rules = (typeof computedFields !== "undefined" && computedFields) ? computedFields : [];
+    // The boxes a hold reads that the page works out (a date as YYYYMMDD, a day count, a total) are worked out first
+    // (December 15, 2026). Next asks the holds before handleNext works them out, and a person's edit works them out only
+    // a moment later (fwSettleAfterPersonEdit, 120 ms): Next pressed sooner read them as they were - missing on a first
+    // page, so 0 - and held a filer it shouldn't (CIV-100's "filed less than 30 days ago" for a case filed last year;
+    // SC-136 v4 held filers on page 1) or let one through it should have held. Only on a page with such a hold: a few
+    // milliseconds on the biggest. tests/hold-reads-worked-out.test.js.
+    var hasHold = false;
+    for (var h = 0; h < rules.length && !hasHold; h++) hasHold = !!(rules[h] && rules[h].formula && rules[h].holdNext);
+    if (!hasHold) return false;
+    try {
+        if (typeof fwRefreshDerivedFields === "function") fwRefreshDerivedFields();
+        else if (typeof applyComputedFields === "function") applyComputedFields();
+    } catch (e) { /* the holds below read what there is */ }
     for (var i = 0; i < rules.length; i++){
         var rule = rules[i];
         if (!rule || !rule.formula || !rule.holdNext) continue;
@@ -16119,6 +16219,33 @@ function applyComputedFields(){
                 }
                 if (up === target) total += continuationSheets(att);
             });
+            // And the papers the filer uploads for a form in that stack (December 15, 2026). An upload question says
+            // which forms its paper is attached to ("attachedTo"): GC-310(S)'s nomination by a parent is GC-310
+            // Attachment 3c(1), asked on a GC-314 page, and GC-310 item 14 said 3 pages where the filer attached 4.
+            // Counted while its question is shown, in a form that is on: an image as 1 page, a PDF as its pages
+            // (fwUploadPages, worked out once per file; 1 until it is).
+            var uploadsSeen = {};
+            (Array.isArray(window.fileUploadQuestions) ? window.fileUploadQuestions : []).forEach(function(uq){
+                var tied = Array.isArray(uq && uq.attachedTo) ? uq.attachedTo : [];
+                if (!tied.length || uploadsSeen[uq.questionId]) return;
+                uploadsSeen[uq.questionId] = true;
+                var leads = tied.some(function(name){
+                    var u = String(name || ''), n = 0;
+                    while (u && u !== target && byName[u] && n < 8){ u = byName[u].attachedTo || ''; n++; }
+                    return u === target;
+                });
+                if (!leads) return;
+                var ubox = document.getElementById('question-container-' + uq.questionId);
+                if (ubox && ubox.classList.contains('hidden')) return;
+                var usec = ubox ? ubox.closest('.section[id^="section"]') : null;
+                var uform = (usec && typeof formOwningSection === 'function') ? formOwningSection(parseInt(String(usec.id).replace('section', ''), 10)) : null;
+                if (uform && !isFormActivated(uform)) return;
+                var ufiles = window.uploadedFiles ? window.uploadedFiles[uq.questionId] : null;
+                (Array.isArray(ufiles) ? ufiles : (ufiles ? [ufiles] : [])).forEach(function(file){
+                    var p = (typeof fwUploadPages === 'function') ? fwUploadPages(file) : 1;
+                    total += (p === null || p === undefined) ? 1 : p;
+                });
+            });
             // A count of the whole pleading - PLD-C-010 item 1, "This pleading,
             // including attachments and exhibits, consists of the following
             // number of pages" - adds the form's own pages ("includeOwnPages");
@@ -16161,6 +16288,9 @@ function applyComputedFields(){
             try { updateLinkedFields(); applyComputedFields(); } finally { applyComputedFields.relinking = false; }
         }
     }
+    // A question asked only while a worked-out box holds something closes as soon as that box empties, and opens as
+    // soon as it fills (December 21, 2026; fwRecheckAskedOnlyWhenGates).
+    if (!applyComputedFields.relinking && typeof fwRecheckAskedOnlyWhenGates === "function") fwRecheckAskedOnlyWhenGates();
 }
 
 /**
@@ -16570,6 +16700,16 @@ function navigateSection(sectionNumber, isBackNavigation = false){
     resetHiddenQuestionsToDefaults(sectionNumber);
     }
     updateProgressBar();
+    // Next answers for the page as it is shown now (December 22, 2026). Each page's Next is worked out by its
+    // own controller (questionNavControllers), which counts a box on a page that is not on screen as nothing
+    // to wait on, and only its own Next and Back worked it out again on arrival. So a page shown any other way
+    // kept the Next it had while out of sight: answers kept in this browser that came back on the Request for
+    // Interpreter's third-witness page, its court date not yet typed, showed Next ready, and a press went on
+    // past the date. Worked out again here, after the reset above, whichever way the page was reached
+    // (tools/tests/section-next.test.js, "kept answers"; js/interview.js does the same on pages built before).
+    if (target && window.questionNavControllers && typeof window.questionNavControllers[target.id] === 'function') {
+        try { window.questionNavControllers[target.id](); } catch (e) { /* a page whose controller is not set up yet */ }
+    }
     if (previousSectionNumber !== sectionNumber && target) {
         // Moving between sections lands on the question, not the page top:
         // scrolling to the very top put the logo and the steps on screen and
@@ -16582,6 +16722,10 @@ function navigateSection(sectionNumber, isBackNavigation = false){
         scrollFormToTop();
     }
 }
+
+// Pages built since December 22, 2026 work Next out again on every arrival (above) and keep the filer on a page
+// whose check fails (goToNextSection): js/interview.js does both for pages built before, and not for these.
+navigateSection.fwNextAnswersPage = true;
 
 /*------------------------------------------------------------------
  *  scrollToFirstQuestion(section)
@@ -22122,15 +22266,74 @@ function fwSyncDateFields() {
  * After a reload DV-100's pages 6 to 9 and DV-105's pages 13 to 17 stayed shut
  * with every answer still in them. Returns the number of passes it took.
  */
+/**
+ * The boxes a question asked only while a box holds something (askedOnlyWhen) waits on, where that box is one the page
+ * works out: a Form settings rule's box (a box ticked when another is, a formula), a linked copy or a hidden box
+ * (December 21, 2026). The open-or-shut test read such a box before the page worked it out again, and nothing looked
+ * again once it had: DE-160 v6 waited on a box ticked for a guardian or a conservator, and a filer who changed from
+ * conservator to executor kept the appointment date question open, and posted its date (the nav gate's "gates flipped
+ * back"). Its helper gated on an answer's own box instead. tools/tests/asked-only-when-worked-out.test.js.
+ */
+function fwAskedOnlyWhenWorkedOut() {
+  var rules = window.__FW_ASKED_ONLY_WHEN__ || {};
+  var qids = Object.keys(rules);
+  if (!qids.length) return [];
+  var named = {};
+  try {
+    var list = (typeof computedFields !== 'undefined' && computedFields) ? computedFields : (window.computedFields || []);
+    list.forEach(function (r) { if (r && r.nameId) named[r.nameId] = true; });
+  } catch (e) { /* no rules */ }
+  var out = [];
+  qids.forEach(function (qid) {
+    var id = String(rules[qid] || '');
+    var el = id ? document.getElementById(id) : null;
+    var made = named[id] || (el && (el.getAttribute('data-computed') === '1' || (el.closest && el.closest('#hidden_pdf_fields'))));
+    if (made && out.indexOf(id) === -1) out.push(id);
+  });
+  return out;
+}
+/** Whether each of those boxes holds something now, as one string (fwAskedOnlyWhenOpen reads them the same way). */
+function fwAskedOnlyWhenSignature() {
+  var rules = window.__FW_ASKED_ONLY_WHEN__ || {};
+  return Object.keys(rules).sort().map(function (qid) {
+    var el = document.getElementById(String(rules[qid] || ''));
+    if (!el) return '-';
+    if (el.type === 'checkbox' || el.type === 'radio') return el.checked ? '1' : '0';
+    return String(el.value || '').trim() !== '' ? '1' : '0';
+  }).join('');
+}
+/**
+ * After the boxes made from answers are worked out (applyComputedFields): when one that a question asked only while it
+ * holds something waits on has changed, every question is looked at again. Not while a settle is running (it works
+ * the boxes out and looks again itself), nor while a fill or a restore writes a whole path (it holds those questions
+ * open or shut as the path says).
+ */
+function fwRecheckAskedOnlyWhenGates() {
+  if (window.__fwSettling || window.__fwGateRecheck || window.__MAX_FILL_IN_PROGRESS__ || window.__FW_ASKED_ONLY_WHEN_HELD__) return;
+  if (!fwAskedOnlyWhenWorkedOut().length) return;
+  var sig = fwAskedOnlyWhenSignature();
+  if (sig === window.__fwAskedOnlyWhenSig) return;
+  window.__fwAskedOnlyWhenSig = sig;
+  if (typeof fwRestoringOrFilling === 'function' && fwRestoringOrFilling()) return;
+  window.__fwGateRecheck = true;
+  try { if (typeof fwSettleVisibility === 'function') fwSettleVisibility(); } finally { window.__fwGateRecheck = false; }
+}
 function fwSettleVisibility(maxPasses) {
   var updaters = window.__fwVisibilityUpdaters || [];
   if (!updaters.length) return 0;
+  // A question that waits on a box the page works out reads it as the answers make it now: the boxes are worked out
+  // before each look, and a box that changes is part of what must stop moving (fwAskedOnlyWhenWorkedOut).
+  var workedOut = window.__FW_ASKED_ONLY_WHEN_HELD__ ? [] : fwAskedOnlyWhenWorkedOut();
+  var refresh = function () {
+    if (!workedOut.length || typeof fwRefreshDerivedFields !== 'function') return;
+    try { fwRefreshDerivedFields(); } catch (e) { /* the look below reads what there is */ }
+  };
   var state = function () {
     var s = '';
     document.querySelectorAll('.question-container').forEach(function (q) {
       s += q.classList.contains('hidden') ? '0' : '1';
     });
-    return s;
+    return workedOut.length ? s + '|' + fwAskedOnlyWhenSignature() : s;
   };
   var before = state();
   var passes = 0;
@@ -22138,6 +22341,7 @@ function fwSettleVisibility(maxPasses) {
   try {
     while (passes < (maxPasses || 8)) {
       passes++;
+      refresh();
       for (var i = 0; i < updaters.length; i++) {
         try { updaters[i](); } catch (e) { /* one question's logic should not stop the rest */ }
       }
@@ -23768,7 +23972,13 @@ function solverVisible(qid, model, answers, cache, stack) {
   if (cache[qid] !== undefined) return cache[qid];
   const q = model[qid];
   if (!q) return true;                       // not one of ours: never hidden
-  if (q.alwaysVisibleStacked || !q.logic.length) { cache[qid] = true; return true; }
+  if (q.alwaysVisibleStacked || !q.logic.length) {
+    // With no conditions of its own, a question asked only while a box holds something is open exactly while it does
+    // (December 21, 2026; the emitted updateVisibility makes the same test).
+    const open = !(typeof fwAskedOnlyWhenOpen === 'function' && !fwAskedOnlyWhenOpen(String(qid)));
+    cache[qid] = open;
+    return open;
+  }
   // A question cannot be its own reason for being shown. Conditions run
   // backwards through the interview so this should not arise, but a cycle here
   // would be an unbounded recursion rather than a wrong answer.
@@ -24881,6 +25091,36 @@ function fillSolvedPhoneSplits() {
 }
 
 /**
+ * Would choosing this box or answer stop the filer? Asked of the controls the
+ * solved plan doesn't own (fillSolvedRemainder): a question's own alert on the
+ * answer (alertLogics), or a stop about several answers (alertRules) on its
+ * question, read off the page as it stands with the control chosen (put back
+ * after). December 15, 2026: I-912's "which forms" checklist has a one-box stop
+ * ("A form that isn't on this list"); the plan left the box out, and the sweep
+ * below ticked it anyway, so the maximum path stopped on page 1.
+ */
+function fwControlSetsOffStop(el, choose) {
+  const container = el && el.closest ? el.closest('.question-container') : null;
+  const qid = container && container.id ? container.id.replace('question-container-', '') : '';
+  if (!qid) return false;
+  if (typeof solverAlertLogicHits === 'function' && solverAlertLogicHits(qid, el.value)) return true;
+  const rules = (typeof solverStopRules === 'function') ? solverStopRules() : [];
+  const mine = rules.filter(function (rule) {
+    return rule && rule.message && (rule.conditions || []).some(function (c) { return String(c.questionId) === qid; });
+  });
+  if (!mine.length || typeof alertConditionHolds !== 'function') return false;
+  const undo = choose();
+  try {
+    return mine.some(function (rule) {
+      const conds = rule.conditions || [];
+      if (!conds.every(function (c) { return !!document.getElementById('question-container-' + c.questionId); })) return false;
+      const held = conds.map(alertConditionHolds);
+      return rule.mode === 'any' ? held.some(Boolean) : held.every(Boolean);
+    });
+  } finally { undo(); }
+}
+
+/**
  * Answer what the model does not describe: the fields inside a combined or
  * repeating block.
  *
@@ -24908,7 +25148,12 @@ function fillSolvedRemainder(plan) {
   document.querySelectorAll('select').forEach(function (sel) {
     if (!eligible(sel) || owned.has(sel)) return;
     const opts = getSelectOptions(sel).filter(function (o) {
-      return !wouldOptionJumpToEnd(sel, o.value) && !wouldTriggerHardAlertOnSelect(sel, o.value);
+      return !wouldOptionJumpToEnd(sel, o.value) && !wouldTriggerHardAlertOnSelect(sel, o.value)
+        && !fwControlSetsOffStop({ closest: function (q) { return sel.closest(q); }, value: o.value }, function () {
+          const was = sel.value;
+          sel.value = o.value;
+          return function () { sel.value = was; };
+        });
     });
     if (!opts.length) return;
     let pick = null;
@@ -24934,6 +25179,12 @@ function fillSolvedRemainder(plan) {
       if (owned.has(group[i])) { radioGroupDone[r.name] = true; return; }
     }
     if (wouldOptionJumpToEnd(r, r.value)) return;
+    // A choice that stops the filer: the next one in the group is tried.
+    if (!r.checked && fwControlSetsOffStop(r, function () {
+      const was = Array.prototype.filter.call(group, function (g) { return g.checked; });
+      r.checked = true;
+      return function () { r.checked = false; was.forEach(function (g) { g.checked = true; }); };
+    })) return;
     radioGroupDone[r.name] = true;
     // A draft may have left a different option in this group chosen. What the
     // fill did not choose comes off.
@@ -24949,10 +25200,13 @@ function fillSolvedRemainder(plan) {
 
   if (!minimum) {
     document.querySelectorAll('input[type="checkbox"]').forEach(function (cb) {
-      if (!eligible(cb) || cb.checked) return;
+      // A box the plan decided stays as the plan has it: the plan leaves out a box that sets off a stop
+      // (solverRulesFire, solverOptionsFor), and this sweep ticked it back (I-912, December 15, 2026).
+      if (!eligible(cb) || cb.checked || owned.has(cb)) return;
       const container = cb.closest('.question-container');
       if (container && container.querySelector('input[type="radio"]')) return;  // mark only one
       if (wouldOptionJumpToEnd(cb, cb.value) || wouldTriggerHardAlertOnSelect(cb, cb.value)) return;
+      if (fwControlSetsOffStop(cb, function () { cb.checked = true; return function () { cb.checked = false; }; })) return;
       cb.checked = true;
       triggerFieldChange(cb);
     });
@@ -26476,11 +26730,42 @@ function fwDateDerivedIds(alsoFillDates) {
   var memoKey = alsoFillDates ? '__fwUnrecordedIds' : '__fwDateDerivedIds';
   var memo = window[memoKey];
   if (memo && memo.n === size) return memo.ids;
+  // A formula names its boxes inside one string, its "expr" (December 22, 2026): "digits(current_date, 5, 4) * 10000
+  // + ..." was taken whole as one id, so EJ-001's today as YYYYMMDD (abstract_today_ymd) and the day count worked out
+  // from it were recorded, and a recording baked on the day of the publish disagreed with the page every later day:
+  // the fill repaired six times and still differed (tests/baked-fill-settle.test.js, ten collection interviews).
+  // The boxes are read as the page's formula parser reads them (fwFormulaTokens, fwFormulaParse): a word that starts
+  // with a letter or "_", not a function (a word followed by "(": digits, floor, if) and not the table a table() call
+  // names. Numbers, operators and words in other strings (a hold's message) are no box.
+  var exprIds = function (src) {
+    // No regex and no backslash here: generate.js writes this function inside formHTML's template string, where a
+    // backslash is lost (December 22, 2026: "/^s*(/" broke every page built for an hour). The words as fwFormulaTokens
+    // cuts them: a number is digits and dots, a word starts with a letter or "_".
+    var s = String(src), toks = [], ids = [], i = 0;
+    var digit = function (c) { return c >= '0' && c <= '9'; };
+    var word = function (c) { return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || c === '_' || digit(c); };
+    while (i < s.length) {
+      var c = s.charAt(i), j = i + 1;
+      if (digit(c) || (c === '.' && digit(s.charAt(i + 1)))) { while (j < s.length && (digit(s.charAt(j)) || s.charAt(j) === '.')) j++; toks.push({ t: 'num' }); }
+      else if (word(c)) { while (j < s.length && word(s.charAt(j))) j++; toks.push({ t: 'id', v: s.slice(i, j) }); }
+      else if (c.trim() !== '') toks.push({ t: 'op', v: c });
+      i = j;
+    }
+    toks.forEach(function (tok, k) {
+      if (tok.t !== 'id') return;
+      var next = toks[k + 1], open = toks[k - 1], call = toks[k - 2];
+      if (next && next.t === 'op' && next.v === '(') return;
+      if (open && open.t === 'op' && open.v === '(' && call && call.t === 'id' && call.v === 'table') return;
+      ids.push(tok.v);
+    });
+    return ids;
+  };
   var sourcesOf = function (rule) {
     var out = [];
     (function walk(v, key) {
       if (key === 'nameId' || key === '_why') return;
-      if (typeof v === 'string') out.push(v);
+      if (typeof v === 'string' && key === 'expr') exprIds(v).forEach(function (id) { out.push(id); });
+      else if (typeof v === 'string') out.push(v);
       else if (Array.isArray(v)) v.forEach(function (x) { walk(x); });
       else if (v && typeof v === 'object') Object.keys(v).forEach(function (k) { walk(v[k], k); });
     })(rule);
@@ -27217,6 +27502,8 @@ async function handleFileUpload(questionId, input) {
 
 // Display all uploaded files for a question
 function displayUploadedFiles(questionId) {
+  // An upload added, taken off or put back changes the pages a form has attached (pagesOfFormsAttachedTo).
+  if (typeof applyComputedFields === 'function') { try { applyComputedFields(); } catch (e) { /* ignore */ } }
   const previewBody = document.getElementById('fileUploadPreviewBody' + questionId);
   if (!previewBody) return;
 

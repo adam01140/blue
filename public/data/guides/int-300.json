@@ -192,19 +192,75 @@
   "checklists": {
     "request-for-interpreter-civil": [
       {
-        "text": "Check your request (INT-300): your case number, court date and language."
+        "text": "Check each request (INT-300): the case number, the language, and any court date."
       },
       {
-        "text": "Sign and date it."
+        "text": "Sign and date each form.",
+        "if": {
+          "answer": {
+            "int300s_has_lawyer": [
+              "No"
+            ]
+          }
+        }
       },
       {
-        "text": "Need an interpreter for a witness? Each witness needs their own copy of the form, filled in for them."
+        "text": "You or your lawyer signs and dates each form. The signature line is for the party or the lawyer.",
+        "if": {
+          "answer": {
+            "int300s_has_lawyer": [
+              "Yes"
+            ]
+          }
+        }
       },
       {
-        "text": "Make a copy for yourself."
+        "text": "Your witness's request is in item 4 of your form, with the court date if you gave one.",
+        "if": {
+          "answer": {
+            "int300s_witness_needs_interpreter": [
+              "Yes"
+            ],
+            "int300s_witness_2_needed": [
+              "No"
+            ]
+          }
+        }
       },
       {
-        "text": "Find out how far ahead your court needs the request. Check your court's website, or ask the clerk."
+        "text": "There is a separate form for each witness who needs an interpreter, as the form asks. Keep them together and file them all at once.",
+        "if": {
+          "answer": {
+            "int300s_witness_2_needed": [
+              "Yes"
+            ]
+          }
+        }
+      },
+      {
+        "text": "A witness has no court date yet, so item 4a says no date is set. When the court sets one, tell the clerk or the interpreter office.",
+        "if": {
+          "answerAny": {
+            "int300s_w1_date_known": [
+              "No"
+            ],
+            "int300s_w2_date_known": [
+              "No"
+            ],
+            "int300s_w3_date_known": [
+              "No"
+            ],
+            "int300s_w4_date_known": [
+              "No"
+            ]
+          }
+        }
+      },
+      {
+        "text": "Make a copy of each form for yourself."
+      },
+      {
+        "text": "Ask early. Find out how far ahead your court needs the request: check your court's website, or ask the clerk."
       },
       {
         "text": "File (turn in) the form with the court clerk as soon as you can. Some courts want it sent to their interpreter office instead, or take it by email or online. The clerk can tell you."
@@ -213,7 +269,7 @@
         "text": "Call or email the court's interpreter coordinator or language access office. Make sure they got your request and approved it."
       },
       {
-        "text": "The court will tell you if your request was granted. Sometimes a court can't provide an interpreter in every case."
+        "text": "The court will tell you if your request was granted. Court interpreters are free. If a court can't provide one in every civil case, the law says which cases come first, like domestic violence restraining orders and evictions (Evidence Code section 756)."
       },
       {
         "text": "Bring your copy of the request to your court date."

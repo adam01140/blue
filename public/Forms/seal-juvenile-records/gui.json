@@ -5,12 +5,145 @@
       "sectionName": "Where You Are Filing",
       "questions": [
         {
-          "questionId": 1,
-          "text": "In which county are you submitting this form?",
+          "questionId": 29,
+          "text": "Which of these is true for you?",
           "type": "dropdown",
           "logic": {
             "enabled": false,
             "conditions": []
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "My juvenile records haven't been sealed, and I want the court to seal them",
+                "type": "checkbox",
+                "nodeId": "jv595_situation_seal",
+                "textboxText": ""
+              },
+              {
+                "trigger": "The court already sealed my records when my case or probation ended",
+                "type": "checkbox",
+                "nodeId": "jv595_situation_already_sealed",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Probation said I didn't finish my diversion program, and I want the court to review that",
+                "type": "checkbox",
+                "nodeId": "jv595_situation_diversion",
+                "textboxText": ""
+              },
+              {
+                "trigger": "I want to seal an adult arrest, or clear a conviction from adult criminal court",
+                "type": "checkbox",
+                "nodeId": "jv595_situation_adult",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "29",
+                "prevAnswer": "The court already sealed my records when my case or probation ended",
+                "message": "You don't need to ask again. When you finish probation, or your case is dismissed, the court must seal those records itself and send you its order (Welfare and Institutions Code section 786; form JV-595-INFO, page 1). Keep that order in a safe place. If you aren't sure it covered everything, or you have records in another county or from a contact that never went to court, pick the first answer here. Your probation officer, your lawyer or the juvenile court clerk can tell you what was sealed."
+              },
+              {
+                "prevQuestion": "29",
+                "prevAnswer": "Probation said I didn't finish my diversion program, and I want the court to review that",
+                "message": "That is a different request. When probation decides you didn't finish a diversion program, you can ask the juvenile court to review that decision (Welfare and Institutions Code section 786.5(d)(2); California Rules of Court, rule 5.850). You give it to probation within 60 days of the date probation sent its notice. FormStar's interview to review a denial of sealing after diversion makes that petition (form JV-598). If you also have other juvenile records to seal, come back and pick the first answer here."
+              },
+              {
+                "prevQuestion": "29",
+                "prevAnswer": "I want to seal an adult arrest, or clear a conviction from adult criminal court",
+                "message": "This request seals only juvenile records: what happened in juvenile court, or contact with the police or probation, before you turned 18 (Welfare and Institutions Code section 781; form JV-595). Adult records have their own requests, even for a case in adult criminal court when you were under 18. To seal an adult arrest that didn't lead to a conviction, FormStar's \"Seal an arrest record\" interview makes the request (Penal Code section 851.91). To clear an adult conviction, FormStar's \"Petition for Dismissal\" interview makes it (Penal Code section 1203.4). If you also have juvenile records, pick the first answer here."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "This request asks the juvenile court to seal records of what happened when you were under 18: a juvenile court case, or contact with the police or probation that never went to court."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "My juvenile records haven't been sealed, and I want the court to seal them",
+            "The court already sealed my records when my case or probation ended",
+            "Probation said I didn't finish my diversion program, and I want the court to review that",
+            "I want to seal an adult arrest, or clear a conviction from adult criminal court"
+          ],
+          "labels": [],
+          "nameId": "jv595_situation",
+          "placeholder": ""
+        },
+        {
+          "questionId": 1,
+          "text": "In which county are you submitting this form?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "29",
+                "prevAnswer": "My juvenile records haven't been sealed, and I want the court to seal them"
+              }
+            ]
           },
           "jump": {
             "enabled": false,
@@ -920,7 +1053,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "Item 1e."
+            "text": "Optional. Item 1e. Leave it blank if you have no phone. Probation and the court can reach you by mail."
           },
           "infoBox": {
             "enabled": false,
@@ -966,7 +1099,8 @@
             "height": 0
           },
           "nameId": "jv595_phone",
-          "placeholder": ""
+          "placeholder": "",
+          "required": false
         },
         {
           "questionId": 27,
@@ -976,7 +1110,7 @@
             "enabled": true,
             "conditions": [
               {
-                "prevQuestion": "6",
+                "prevQuestion": "3",
                 "prevAnswer": "Any Text"
               }
             ]
@@ -1019,7 +1153,7 @@
               {
                 "prevQuestion": "27",
                 "prevAnswer": "No",
-                "message": "You can ask once you turn 18, or once 5 years have passed since your case was closed (form JV-595-INFO). If your probation ended well, the court may already have sealed your records. Ask your probation officer, your lawyer or the juvenile court clerk."
+                "message": "You can ask once you turn 18, or once 5 years have passed since your juvenile case ended (Welfare and Institutions Code section 781(a)(1)(A); form JV-595-INFO). If you never went to court, the 5 years count from when the police cited you or took you into custody. If your probation ended well, the court may already have sealed your records (section 786): ask your probation officer, your lawyer or the juvenile court clerk."
               }
             ]
           },
@@ -1278,7 +1412,7 @@
       "questions": [
         {
           "questionId": 28,
-          "text": "Is either of these true for you?",
+          "text": "Is any of these true for you?",
           "type": "dropdown",
           "logic": {
             "enabled": true,
@@ -1302,13 +1436,13 @@
             "enabled": true,
             "configs": [
               {
-                "trigger": "No, neither is true",
+                "trigger": "No, none of these is true",
                 "type": "checkbox",
                 "nodeId": "jv595_disq_none",
                 "textboxText": ""
               },
               {
-                "trigger": "As an adult, I was convicted of a crime of moral turpitude, like a sex or serious drug crime, murder or another violent crime, or forgery, welfare fraud or another crime of dishonesty",
+                "trigger": "As an adult, I was convicted of a felony, or of a misdemeanor involving moral turpitude (like a sex, serious drug, violent or dishonesty crime), and it has not been dismissed, vacated, pardoned or reduced to a misdemeanor",
                 "type": "checkbox",
                 "nodeId": "jv595_disq_adult",
                 "textboxText": ""
@@ -1317,6 +1451,12 @@
                 "trigger": "When I was 14 or older, the court found I committed a sex offense listed in section 707(b), and I must register under Penal Code section 290.008",
                 "type": "checkbox",
                 "nodeId": "jv595_disq_707b",
+                "textboxText": ""
+              },
+              {
+                "trigger": "When I was 14 or older, the court found I committed an offense listed in section 707(b), and I'm still on probation for it, or I was sent to the Division of Juvenile Justice or the Youth Authority and I'm not yet 21",
+                "type": "checkbox",
+                "nodeId": "jv595_disqualified_707b_not_yet",
                 "textboxText": ""
               }
             ]
@@ -1332,13 +1472,18 @@
             "conditions": [
               {
                 "prevQuestion": "28",
-                "prevAnswer": "As an adult, I was convicted of a crime of moral turpitude, like a sex or serious drug crime, murder or another violent crime, or forgery, welfare fraud or another crime of dishonesty",
-                "message": "You don't qualify to have your juvenile records sealed if you were convicted as an adult of a crime involving moral turpitude, like a sex or serious drug crime, murder or another violent crime, or forgery, welfare fraud or another crime of dishonesty (form JV-595-INFO). If you're not sure, ask a lawyer."
+                "prevAnswer": "As an adult, I was convicted of a felony, or of a misdemeanor involving moral turpitude (like a sex, serious drug, violent or dishonesty crime), and it has not been dismissed, vacated, pardoned or reduced to a misdemeanor",
+                "message": "The court can't seal your juvenile records if, after your juvenile case ended, you were convicted as an adult of a felony, or of a misdemeanor involving moral turpitude, like a sex, serious drug, violent or dishonesty crime (Welfare and Institutions Code section 781(a)(1)(A); form JV-595-INFO). If every one of those convictions is later dismissed, vacated, pardoned or reduced to a misdemeanor, you can ask (section 781(a)(1)(G)): FormStar's \"Petition for Dismissal\" interview asks to dismiss an adult conviction (Penal Code section 1203.4). If you're not sure, ask a lawyer or your court's self-help center, for free."
               },
               {
                 "prevQuestion": "28",
                 "prevAnswer": "When I was 14 or older, the court found I committed a sex offense listed in section 707(b), and I must register under Penal Code section 290.008",
-                "message": "You don't qualify to have your records sealed if, when you were 14 or older, the court found you committed a sex offense listed in Welfare and Institutions Code section 707(b) for which you must register under Penal Code section 290.008 (form JV-595-INFO). If you're not sure, ask a lawyer."
+                "message": "The court can't seal a record of a sex offense listed in Welfare and Institutions Code section 707(b), committed when you were 14 or older, for which you must register under Penal Code section 290.008 (Welfare and Institutions Code section 781(a)(1)(F); form JV-595-INFO). If you have other juvenile records, a lawyer can tell you whether those can be sealed. Your court's self-help center can help as well, for free."
+              },
+              {
+                "prevQuestion": "28",
+                "prevAnswer": "When I was 14 or older, the court found I committed an offense listed in section 707(b), and I'm still on probation for it, or I was sent to the Division of Juvenile Justice or the Youth Authority and I'm not yet 21",
+                "message": "Not yet. For an offense listed in Welfare and Institutions Code section 707(b), like robbery, that you committed when you were 14 or older, you can ask only once you have finished probation for it. If you were sent to the Division of Juvenile Justice (or the California Youth Authority), you must also be 21 (section 781(a)(1)(D)). If the court dismissed that offense or reduced it to a misdemeanor, this limit doesn't apply: pick the first answer (section 781(a)(1)(E)). Once you can ask, come back. If the record is sealed, it isn't destroyed (section 781(d))."
               }
             ]
           },
@@ -1354,7 +1499,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "If one is, you don't qualify to have your records sealed (form JV-595-INFO)."
+            "text": "If one is, the court can't seal your records, or can't yet (Welfare and Institutions Code section 781; form JV-595-INFO). If you aren't sure, a lawyer or your court's self-help center can help, for free."
           },
           "infoBox": {
             "enabled": false,
@@ -1389,9 +1534,10 @@
             "title": ""
           },
           "options": [
-            "No, neither is true",
-            "As an adult, I was convicted of a crime of moral turpitude, like a sex or serious drug crime, murder or another violent crime, or forgery, welfare fraud or another crime of dishonesty",
-            "When I was 14 or older, the court found I committed a sex offense listed in section 707(b), and I must register under Penal Code section 290.008"
+            "No, none of these is true",
+            "As an adult, I was convicted of a felony, or of a misdemeanor involving moral turpitude (like a sex, serious drug, violent or dishonesty crime), and it has not been dismissed, vacated, pardoned or reduced to a misdemeanor",
+            "When I was 14 or older, the court found I committed a sex offense listed in section 707(b), and I must register under Penal Code section 290.008",
+            "When I was 14 or older, the court found I committed an offense listed in section 707(b), and I'm still on probation for it, or I was sent to the Division of Juvenile Justice or the Youth Authority and I'm not yet 21"
           ],
           "labels": [],
           "nameId": "jv595_disqualified",
@@ -1406,15 +1552,7 @@
             "conditions": [
               {
                 "prevQuestion": "28",
-                "prevAnswer": "No, neither is true"
-              },
-              {
-                "prevQuestion": "28",
-                "prevAnswer": "As an adult, I was convicted of a crime of moral turpitude, like a sex or serious drug crime, murder or another violent crime, or forgery, welfare fraud or another crime of dishonesty"
-              },
-              {
-                "prevQuestion": "28",
-                "prevAnswer": "When I was 14 or older, the court found I committed a sex offense listed in section 707(b), and I must register under Penal Code section 290.008"
+                "prevAnswer": "No, none of these is true"
               }
             ]
           },
@@ -3378,7 +3516,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 5,
-  "questionCounter": 29,
+  "questionCounter": 30,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Seal Juvenile Records",
@@ -3416,7 +3554,26 @@
       "join": " "
     }
   ],
-  "alertRules": [],
+  "alertRules": [
+    {
+      "id": "alertRule0",
+      "alertNodeId": "337",
+      "mode": "all",
+      "message": "You said you had no juvenile court case and no contact with law enforcement or probation. Then there is nothing for this request to seal: the court seals records of a juvenile case, or of a time the police cited you or took you into custody (Welfare and Institutions Code section 781(a)(1)(A); form JV-595, items 2 and 3). If you aren't sure what is on your record, you can ask the California Department of Justice for your record (form JV-595-INFO, page 2). Answer Yes to one of these two questions to go on.",
+      "conditions": [
+        {
+          "questionId": "9",
+          "op": "is",
+          "value": "No"
+        },
+        {
+          "questionId": "13",
+          "op": "is",
+          "value": "No"
+        }
+      ]
+    }
+  ],
   "linkedCheckboxes": [],
   "inverseCheckboxes": [],
   "fieldCapacity": {
@@ -3725,6 +3882,8 @@
       "question": {
         "maximum": {
           "values": {
+            "jv595_situation": "My juvenile records haven't been sealed, and I want the court to seal them",
+            "jv595_situation_dropdown": "My juvenile records haven't been sealed, and I want the court to seal them",
             "jv595_court_county": "Yuba",
             "jv595_court_county_yuba": true,
             "jv595_court_county_dropdown": "Yuba",
@@ -3749,8 +3908,8 @@
             "jv595_old_enough_dropdown": "Yes",
             "jv595_birth_date": "2024-06-15",
             "jv595_email": "test@example.com",
-            "jv595_disqualified": "No, neither is true",
-            "jv595_disqualified_dropdown": "No, neither is true",
+            "jv595_disqualified": "No, none of these is true",
+            "jv595_disqualified_dropdown": "No, none of these is true",
             "jv595_court_case": "Yes",
             "jv595_court_case_dropdown": "Yes",
             "jv595_case_numbers": "jv595_case_numbers Maria[cont] Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring forx[end]",
@@ -3809,6 +3968,7 @@
             "jv595_contact_other": true,
             "jv595_old_enough_yes": true,
             "jv595_disq_none": true,
+            "jv595_situation_seal": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -3819,6 +3979,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-29",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -3849,10 +4010,12 @@
             "question-container-26"
           ],
           "markers": true,
-          "logic": "8294:gd4xmj"
+          "logic": "8698:106rzwn"
         },
         "minimum": {
           "values": {
+            "jv595_situation": "My juvenile records haven't been sealed, and I want the court to seal them",
+            "jv595_situation_dropdown": "My juvenile records haven't been sealed, and I want the court to seal them",
             "jv595_court_county": "Del Norte",
             "jv595_court_county_del_norte": true,
             "jv595_court_county_dropdown": "Del Norte",
@@ -3877,23 +4040,28 @@
             "jv595_old_enough_dropdown": "Yes",
             "jv595_birth_date": "2024-06-15",
             "jv595_email": "test@example.com",
-            "jv595_disqualified": "No, neither is true",
-            "jv595_disqualified_dropdown": "No, neither is true",
+            "jv595_disqualified": "No, none of these is true",
+            "jv595_disqualified_dropdown": "No, none of these is true",
             "jv595_court_case": "No",
             "jv595_court_case_dropdown": "No",
-            "jv595_contact_only": "No",
-            "jv595_contact_only_dropdown": "No",
+            "jv595_contact_only": "Yes",
+            "jv595_contact_only_dropdown": "Yes",
+            "jv595_contact_dates": "2024-06-15",
+            "jv595_contact_agencies": "Test Value",
             "__projectId": "p_jv595_seal_juvenile",
             "jv595_court_state_zip": "CA 90210",
             "jv595_court_street_address": "jv595_court_street, jv595_court_city, CA 90210",
+            "jv595_contact_dates_given": true,
+            "jv595_contact_agencies_given": true,
             "case_short_title": "jv595_name",
             "user_county": "Los Angeles County",
             "jv595_court_name_and_street_address": "Del Norte, jv595_court_street, jv595_court_city, CA 90210",
             "jv595_city_state_zip": "jv595_city IL 90210",
             "jv595_court_case_no": true,
-            "jv595_contact_only_no": true,
+            "jv595_contact_only_yes": true,
             "jv595_old_enough_yes": true,
             "jv595_disq_none": true,
+            "jv595_situation_seal": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -3904,6 +4072,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-29",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -3916,16 +4085,20 @@
             "question-container-28",
             "question-container-9",
             "question-container-13",
+            "question-container-14",
+            "question-container-15",
             "question-container-16"
           ],
           "markers": true,
-          "logic": "8294:gd4xmj"
+          "logic": "8698:106rzwn"
         },
-        "bakedAt": "2026-12-10T21:44:18.219Z"
+        "bakedAt": "2026-12-22T03:24:10.145Z"
       },
       "section": {
         "maximum": {
           "values": {
+            "jv595_situation": "My juvenile records haven't been sealed, and I want the court to seal them",
+            "jv595_situation_dropdown": "My juvenile records haven't been sealed, and I want the court to seal them",
             "jv595_court_county": "Yuba",
             "jv595_court_county_yuba": true,
             "jv595_court_county_dropdown": "Yuba",
@@ -3950,8 +4123,8 @@
             "jv595_old_enough_dropdown": "Yes",
             "jv595_birth_date": "2024-06-15",
             "jv595_email": "test@example.com",
-            "jv595_disqualified": "No, neither is true",
-            "jv595_disqualified_dropdown": "No, neither is true",
+            "jv595_disqualified": "No, none of these is true",
+            "jv595_disqualified_dropdown": "No, none of these is true",
             "jv595_court_case": "Yes",
             "jv595_court_case_dropdown": "Yes",
             "jv595_case_numbers": "jv595_case_numbers Maria[cont] Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring forx[end]",
@@ -4010,6 +4183,7 @@
             "jv595_contact_other": true,
             "jv595_old_enough_yes": true,
             "jv595_disq_none": true,
+            "jv595_situation_seal": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -4020,6 +4194,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-29",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -4050,10 +4225,12 @@
             "question-container-26"
           ],
           "markers": true,
-          "logic": "8288:1lx7jw9"
+          "logic": "8698:106rzwn"
         },
         "minimum": {
           "values": {
+            "jv595_situation": "My juvenile records haven't been sealed, and I want the court to seal them",
+            "jv595_situation_dropdown": "My juvenile records haven't been sealed, and I want the court to seal them",
             "jv595_court_county": "Del Norte",
             "jv595_court_county_del_norte": true,
             "jv595_court_county_dropdown": "Del Norte",
@@ -4078,23 +4255,28 @@
             "jv595_old_enough_dropdown": "Yes",
             "jv595_birth_date": "2024-06-15",
             "jv595_email": "test@example.com",
-            "jv595_disqualified": "No, neither is true",
-            "jv595_disqualified_dropdown": "No, neither is true",
+            "jv595_disqualified": "No, none of these is true",
+            "jv595_disqualified_dropdown": "No, none of these is true",
             "jv595_court_case": "No",
             "jv595_court_case_dropdown": "No",
-            "jv595_contact_only": "No",
-            "jv595_contact_only_dropdown": "No",
+            "jv595_contact_only": "Yes",
+            "jv595_contact_only_dropdown": "Yes",
+            "jv595_contact_dates": "2024-06-15",
+            "jv595_contact_agencies": "Test Value",
             "__projectId": "p_jv595_seal_juvenile",
             "jv595_court_state_zip": "CA 90210",
             "jv595_court_street_address": "jv595_court_street, jv595_court_city, CA 90210",
+            "jv595_contact_dates_given": true,
+            "jv595_contact_agencies_given": true,
             "case_short_title": "jv595_name",
             "user_county": "Los Angeles County",
             "jv595_court_name_and_street_address": "Del Norte, jv595_court_street, jv595_court_city, CA 90210",
             "jv595_city_state_zip": "jv595_city IL 90210",
             "jv595_court_case_no": true,
-            "jv595_contact_only_no": true,
+            "jv595_contact_only_yes": true,
             "jv595_old_enough_yes": true,
             "jv595_disq_none": true,
+            "jv595_situation_seal": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -4105,6 +4287,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-29",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -4117,14 +4300,16 @@
             "question-container-28",
             "question-container-9",
             "question-container-13",
+            "question-container-14",
+            "question-container-15",
             "question-container-16"
           ],
           "markers": true,
-          "logic": "8288:1lx7jw9"
+          "logic": "8698:106rzwn"
         },
-        "bakedAt": "2026-12-10T21:44:32.270Z"
+        "bakedAt": "2026-12-22T03:24:10.145Z"
       }
     },
-    "bakedAt": "2026-12-10T21:44:32.270Z"
+    "bakedAt": "2026-12-22T03:24:10.156Z"
   }
 }

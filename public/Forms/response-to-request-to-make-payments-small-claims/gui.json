@@ -5,12 +5,338 @@
       "sectionName": "The Case",
       "questions": [
         {
-          "questionId": 1,
-          "text": "Which county is the court in?",
+          "questionId": 20,
+          "text": "Who is filling out this form?",
           "type": "dropdown",
           "logic": {
             "enabled": false,
             "conditions": []
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "The person or business the money is owed to, or someone signing for it",
+                "type": "checkbox",
+                "nodeId": "payresp_who_creditor",
+                "textboxText": ""
+              },
+              {
+                "trigger": "The person or business the court ordered to pay (the judgment debtor)",
+                "type": "checkbox",
+                "nodeId": "payresp_who_debtor",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "20",
+                "prevAnswer": "The person or business the court ordered to pay (the judgment debtor)",
+                "message": "This form is for the person or business the money is owed to (the judgment creditor), to answer a Request to Make Payments. If you owe the judgment, you ask to pay over time with a Request to Make Payments (form SC-220; Code of Civil Procedure section 116.620). FormStar's interview for a request to make payments makes it."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "This form is for the person or business the court ordered to be paid (the judgment creditor), to answer a Request to Make Payments."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "The person or business the money is owed to, or someone signing for it",
+            "The person or business the court ordered to pay (the judgment debtor)"
+          ],
+          "labels": [],
+          "nameId": "payresp_who",
+          "placeholder": ""
+        },
+        {
+          "questionId": 21,
+          "text": "Where does the Request to Make Payments stand?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "20",
+                "prevAnswer": "The person or business the money is owed to, or someone signing for it"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "The court mailed me a Request, and hasn't decided it yet",
+                "type": "checkbox",
+                "nodeId": "payresp_request_status_waiting",
+                "textboxText": ""
+              },
+              {
+                "trigger": "The court already made an order on the Request",
+                "type": "checkbox",
+                "nodeId": "payresp_request_status_decided",
+                "textboxText": ""
+              },
+              {
+                "trigger": "No one has asked the court to let them make payments",
+                "type": "checkbox",
+                "nodeId": "payresp_request_status_none",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "21",
+                "prevAnswer": "The court already made an order on the Request",
+                "message": "The court has already decided the Request, so this response comes too late to change it: a response is filed within 10 days after the clerk mails the Request, before the court makes its order (California Rules of Court, rule 3.2107). If something important has changed, either side can ask the court to change the payment order for good cause (Code of Civil Procedure section 116.620(b)). If a payment is missed, you can ask the court to end the payment plan, and the whole unpaid amount becomes due. Your court's small claims advisor can help with either."
+              },
+              {
+                "prevQuestion": "21",
+                "prevAnswer": "No one has asked the court to let them make payments",
+                "message": "This form answers a Request to Make Payments that the court mailed you (form SC-220; California Rules of Court, rule 3.2107). If no one has asked the court to let them pay over time, there is nothing to answer. You can agree on payments with the judgment debtor yourselves, in writing. Your court's small claims advisor can help."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "The Request is form SC-220. The court mails it to you with a Clerk's Certificate of Mailing."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "The court mailed me a Request, and hasn't decided it yet",
+            "The court already made an order on the Request",
+            "No one has asked the court to let them make payments"
+          ],
+          "labels": [],
+          "nameId": "payresp_request_status",
+          "placeholder": ""
+        },
+        {
+          "questionId": 22,
+          "text": "On what date did the clerk mail you the Request to Make Payments?",
+          "type": "date",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "21",
+                "prevAnswer": "The court mailed me a Request, and hasn't decided it yet"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "It's on the Clerk's Certificate of Mailing. You have 10 days from that date to file this response (California Rules of Court, rule 3.2107)."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "payresp_mailed_date",
+          "placeholder": ""
+        },
+        {
+          "questionId": 1,
+          "text": "Which county is the court in?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "22",
+                "prevAnswer": "Any Text"
+              }
+            ]
           },
           "jump": {
             "enabled": false,
@@ -1014,8 +1340,8 @@
             "text": ""
           },
           "subtitle": {
-            "enabled": false,
-            "text": ""
+            "enabled": true,
+            "text": "Optional. Leave it blank if you have no phone."
           },
           "infoBox": {
             "enabled": false,
@@ -1061,7 +1387,8 @@
             "height": 0
           },
           "nameId": "payresp_phone",
-          "placeholder": ""
+          "placeholder": "",
+          "required": false
         },
         {
           "questionId": 8,
@@ -1071,7 +1398,7 @@
             "enabled": true,
             "conditions": [
               {
-                "prevQuestion": "7",
+                "prevQuestion": "5",
                 "prevAnswer": "Any Text"
               }
             ]
@@ -2440,7 +2767,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 4,
-  "questionCounter": 20,
+  "questionCounter": 23,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Response to Request to Make Payments (Small Claims)",
@@ -2672,6 +2999,87 @@
           "payresp_mailing_zip"
         ]
       }
+    },
+    {
+      "nameId": "payresp_dc_mailed_ymd",
+      "_why": "Scenario rollout, December 21, 2026 (queue #96, sc221): a judgment creditor has 10 calendar days from the day the clerk sent the Request to Make Payments to file a response before the court makes an order (Cal. Rules of Court, rule 3.2107; form SC-220, page 2). The date as one number, YYYYMMDD.",
+      "formula": {
+        "expr": "digits(payresp_mailed_date)",
+        "when": "payresp_mailed_date"
+      }
+    },
+    {
+      "nameId": "payresp_dc_mailed_yy",
+      "_why": "Scenario rollout, December 21, 2026 (queue #96, sc221): a judgment creditor has 10 calendar days from the day the clerk sent the Request to Make Payments to file a response before the court makes an order (Cal. Rules of Court, rule 3.2107; form SC-220, page 2). Its year, counted from March.",
+      "formula": {
+        "expr": "floor(payresp_dc_mailed_ymd / 10000) - if((floor(payresp_dc_mailed_ymd / 100) - 100 * floor(payresp_dc_mailed_ymd / 10000)) <= 2, 1, 0)",
+        "when": "payresp_mailed_date",
+        "decimals": 0,
+        "plain": true
+      }
+    },
+    {
+      "nameId": "payresp_dc_mailed_n",
+      "_why": "Scenario rollout, December 21, 2026 (queue #96, sc221): a judgment creditor has 10 calendar days from the day the clerk sent the Request to Make Payments to file a response before the court makes an order (Cal. Rules of Court, rule 3.2107; form SC-220, page 2). The date as a count of days.",
+      "formula": {
+        "expr": "365 * payresp_dc_mailed_yy + floor(payresp_dc_mailed_yy / 4) - floor(payresp_dc_mailed_yy / 100) + floor(payresp_dc_mailed_yy / 400) + floor((153 * ((floor(payresp_dc_mailed_ymd / 100) - 100 * floor(payresp_dc_mailed_ymd / 10000)) + if((floor(payresp_dc_mailed_ymd / 100) - 100 * floor(payresp_dc_mailed_ymd / 10000)) <= 2, 9, -3)) + 2) / 5) + payresp_dc_mailed_ymd - 100 * floor(payresp_dc_mailed_ymd / 100)",
+        "when": "payresp_mailed_date",
+        "decimals": 0,
+        "plain": true
+      }
+    },
+    {
+      "nameId": "payresp_dc_today_ymd",
+      "_why": "Scenario rollout, December 21, 2026 (queue #96, sc221): a judgment creditor has 10 calendar days from the day the clerk sent the Request to Make Payments to file a response before the court makes an order (Cal. Rules of Court, rule 3.2107; form SC-220, page 2). Today as one number, YYYYMMDD.",
+      "formula": {
+        "expr": "digits(current_date, 5, 4) * 10000 + digits(current_date, 1, 2) * 100 + digits(current_date, 3, 2)",
+        "decimals": 0,
+        "plain": true
+      }
+    },
+    {
+      "nameId": "payresp_dc_today_yy",
+      "_why": "Scenario rollout, December 21, 2026 (queue #96, sc221): a judgment creditor has 10 calendar days from the day the clerk sent the Request to Make Payments to file a response before the court makes an order (Cal. Rules of Court, rule 3.2107; form SC-220, page 2). Its year, counted from March.",
+      "formula": {
+        "expr": "floor(payresp_dc_today_ymd / 10000) - if((floor(payresp_dc_today_ymd / 100) - 100 * floor(payresp_dc_today_ymd / 10000)) <= 2, 1, 0)",
+        "decimals": 0,
+        "plain": true
+      }
+    },
+    {
+      "nameId": "payresp_dc_today_n",
+      "_why": "Scenario rollout, December 21, 2026 (queue #96, sc221): a judgment creditor has 10 calendar days from the day the clerk sent the Request to Make Payments to file a response before the court makes an order (Cal. Rules of Court, rule 3.2107; form SC-220, page 2). Today as a count of days.",
+      "formula": {
+        "expr": "365 * payresp_dc_today_yy + floor(payresp_dc_today_yy / 4) - floor(payresp_dc_today_yy / 100) + floor(payresp_dc_today_yy / 400) + floor((153 * ((floor(payresp_dc_today_ymd / 100) - 100 * floor(payresp_dc_today_ymd / 10000)) + if((floor(payresp_dc_today_ymd / 100) - 100 * floor(payresp_dc_today_ymd / 10000)) <= 2, 9, -3)) + 2) / 5) + payresp_dc_today_ymd - 100 * floor(payresp_dc_today_ymd / 100)",
+        "decimals": 0,
+        "plain": true
+      }
+    },
+    {
+      "nameId": "payresp_dc_mailed_future_check",
+      "_why": "Scenario rollout, December 21, 2026 (queue #96, sc221): a judgment creditor has 10 calendar days from the day the clerk sent the Request to Make Payments to file a response before the court makes an order (Cal. Rules of Court, rule 3.2107; form SC-220, page 2). A mailing date still to come can't be right.",
+      "formula": {
+        "expr": "payresp_dc_mailed_n > payresp_dc_today_n",
+        "when": "payresp_mailed_date"
+      },
+      "holdWhere": [
+        "payresp_mailed_date"
+      ],
+      "fillDate": {
+        "days": -3
+      },
+      "holdNext": "That date hasn't come yet. Give the date on the Clerk's Certificate of Mailing on the Request to Make Payments."
+    },
+    {
+      "nameId": "payresp_late_flag",
+      "_why": "Scenario rollout, December 21, 2026 (queue #96, sc221): a judgment creditor has 10 calendar days from the day the clerk sent the Request to Make Payments to file a response before the court makes an order (Cal. Rules of Court, rule 3.2107; form SC-220, page 2). 1 when more than 10 days have passed since the clerk mailed the Request, blank otherwise; the checklist reads it.",
+      "formula": {
+        "expr": "payresp_dc_today_n - payresp_dc_mailed_n > 10",
+        "when": "payresp_mailed_date",
+        "decimals": 0,
+        "plain": true,
+        "blankWhenZero": true
+      }
     }
   ],
   "formActivations": [],
@@ -2693,6 +3101,10 @@
       "question": {
         "maximum": {
           "values": {
+            "payresp_who": "The person or business the money is owed to, or someone signing for it",
+            "payresp_who_dropdown": "The person or business the money is owed to, or someone signing for it",
+            "payresp_request_status": "The court mailed me a Request, and hasn't decided it yet",
+            "payresp_request_status_dropdown": "The court mailed me a Request, and hasn't decided it yet",
             "court_name": "Yuba",
             "court_name_yuba": true,
             "court_name_dropdown": "Yuba",
@@ -2756,6 +3168,8 @@
             "payresp_plan_other_schedule": true,
             "payresp_plan_other_terms": true,
             "payresp_plan_interest": true,
+            "payresp_who_creditor": true,
+            "payresp_request_status_waiting": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -2766,6 +3180,9 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-20",
+            "question-container-21",
+            "question-container-22",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -2786,10 +3203,14 @@
             "question-container-19"
           ],
           "markers": true,
-          "logic": "6437:1q47ewj"
+          "logic": "7286:w75ivu"
         },
         "minimum": {
           "values": {
+            "payresp_who": "The person or business the money is owed to, or someone signing for it",
+            "payresp_who_dropdown": "The person or business the money is owed to, or someone signing for it",
+            "payresp_request_status": "The court mailed me a Request, and hasn't decided it yet",
+            "payresp_request_status_dropdown": "The court mailed me a Request, and hasn't decided it yet",
             "court_name": "Del Norte",
             "court_name_del_norte": true,
             "court_name_dropdown": "Del Norte",
@@ -2832,6 +3253,8 @@
             "court_name_and_street_address": "Del Norte, court_street, court_city, CA 90210",
             "payresp_is_business_no": true,
             "payresp_answer_disagree": true,
+            "payresp_who_creditor": true,
+            "payresp_request_status_waiting": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -2842,6 +3265,9 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-20",
+            "question-container-21",
+            "question-container-22",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -2855,13 +3281,17 @@
             "question-container-13"
           ],
           "markers": true,
-          "logic": "6437:1q47ewj"
+          "logic": "7286:w75ivu"
         },
-        "bakedAt": "2026-12-11T03:13:47.130Z"
+        "bakedAt": "2026-12-22T23:43:47.024Z"
       },
       "section": {
         "maximum": {
           "values": {
+            "payresp_who": "The person or business the money is owed to, or someone signing for it",
+            "payresp_who_dropdown": "The person or business the money is owed to, or someone signing for it",
+            "payresp_request_status": "The court mailed me a Request, and hasn't decided it yet",
+            "payresp_request_status_dropdown": "The court mailed me a Request, and hasn't decided it yet",
             "court_name": "Yuba",
             "court_name_yuba": true,
             "court_name_dropdown": "Yuba",
@@ -2925,6 +3355,8 @@
             "payresp_plan_other_schedule": true,
             "payresp_plan_other_terms": true,
             "payresp_plan_interest": true,
+            "payresp_who_creditor": true,
+            "payresp_request_status_waiting": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -2935,6 +3367,9 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-20",
+            "question-container-21",
+            "question-container-22",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -2955,10 +3390,14 @@
             "question-container-19"
           ],
           "markers": true,
-          "logic": "6428:tpl168"
+          "logic": "7286:w75ivu"
         },
         "minimum": {
           "values": {
+            "payresp_who": "The person or business the money is owed to, or someone signing for it",
+            "payresp_who_dropdown": "The person or business the money is owed to, or someone signing for it",
+            "payresp_request_status": "The court mailed me a Request, and hasn't decided it yet",
+            "payresp_request_status_dropdown": "The court mailed me a Request, and hasn't decided it yet",
             "court_name": "Del Norte",
             "court_name_del_norte": true,
             "court_name_dropdown": "Del Norte",
@@ -3001,6 +3440,8 @@
             "court_name_and_street_address": "Del Norte, court_street, court_city, CA 90210",
             "payresp_is_business_no": true,
             "payresp_answer_disagree": true,
+            "payresp_who_creditor": true,
+            "payresp_request_status_waiting": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -3011,6 +3452,9 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-20",
+            "question-container-21",
+            "question-container-22",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -3024,11 +3468,11 @@
             "question-container-13"
           ],
           "markers": true,
-          "logic": "6428:tpl168"
+          "logic": "7286:w75ivu"
         },
-        "bakedAt": "2026-12-11T03:14:01.272Z"
+        "bakedAt": "2026-12-22T23:43:47.024Z"
       }
     },
-    "bakedAt": "2026-12-11T03:14:01.272Z"
+    "bakedAt": "2026-12-22T23:43:47.025Z"
   }
 }

@@ -5,12 +5,121 @@
       "sectionName": "The Court and Case",
       "questions": [
         {
+          "questionId": 18,
+          "text": "What do you need at court?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "Help because of a disability, like a sign language interpreter, a listening device, real-time captioning, an accessible courtroom or breaks",
+                "type": "checkbox",
+                "nodeId": "mc410s_need_disability",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Only an interpreter for a spoken language, like Spanish or Vietnamese",
+                "type": "checkbox",
+                "nodeId": "mc410s_need_spoken_language",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "18",
+                "prevAnswer": "Only an interpreter for a spoken language, like Spanish or Vietnamese",
+                "message": "This request is for help because of a disability (California Rules of Court, rule 1.100). An interpreter for a spoken language, like Spanish or Vietnamese, is asked for another way. In a civil case, you ask with a Request for Interpreter (form INT-300; Evidence Code section 756), and FormStar's \"Request for Interpreter\" fills it in. In a criminal, traffic or juvenile case, tell your lawyer or the clerk's office. If you also need help because of a disability, choose that answer instead."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "This request is for help because of a disability or a health condition. A sign language interpreter is this kind of help."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "Help because of a disability, like a sign language interpreter, a listening device, real-time captioning, an accessible courtroom or breaks",
+            "Only an interpreter for a spoken language, like Spanish or Vietnamese"
+          ],
+          "labels": [],
+          "nameId": "mc410s_need_kind",
+          "placeholder": ""
+        },
+        {
           "questionId": 1,
           "text": "Which court is this request for?",
           "type": "text",
           "logic": {
-            "enabled": false,
-            "conditions": []
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "18",
+                "prevAnswer": "Help because of a disability, like a sign language interpreter, a listening device, real-time captioning, an accessible courtroom or breaks"
+              }
+            ]
           },
           "jump": {
             "enabled": false,
@@ -548,8 +657,8 @@
             "text": ""
           },
           "subtitle": {
-            "enabled": false,
-            "text": ""
+            "enabled": true,
+            "text": "The name of the person who needs the accommodation. If you're filling this out for someone else, give their name and answer the questions for them."
           },
           "infoBox": {
             "enabled": false,
@@ -1166,7 +1275,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "The dates and times, and the courthouse or courtroom. The form asks you to make this request at least 5 court days before you need it."
+            "text": "The dates and times, and the courthouse or courtroom. If you need it at every hearing in your case, say so. Ask at least 5 court days before you need it. If your date is sooner, ask anyway: the court can still help."
           },
           "infoBox": {
             "enabled": false,
@@ -1681,7 +1790,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "For example, a court employee or a caregiver. This part of the form is optional."
+            "text": "For example, a court employee, a caregiver or a relative, or you, if you're filling this out for someone else. This part of the form is optional."
           },
           "infoBox": {
             "enabled": false,
@@ -1880,7 +1989,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 5,
-  "questionCounter": 18,
+  "questionCounter": 19,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Disability Accommodation Request",
@@ -2051,6 +2160,8 @@
       "question": {
         "maximum": {
           "values": {
+            "mc410s_need_kind": "Help because of a disability, like a sign language interpreter, a listening device, real-time captioning, an accessible courtroom or breaks",
+            "mc410s_need_kind_dropdown": "Help because of a disability, like a sign language interpreter, a listening device, real-time captioning, an accessible courtroom or breaks",
             "mc410s_court_name": "mc410s_court_name Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los An[end]",
             "mc410s_court_street_address": "mc410s_court_street_address Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Ave[end]",
             "mc410s_has_case_number": "Yes",
@@ -2092,6 +2203,7 @@
             "mc410s_role_other": true,
             "mc410s_more_info_yes": true,
             "mc410s_helper_provided_yes": true,
+            "mc410s_need_disability": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -2102,6 +2214,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-18",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -2121,10 +2234,12 @@
             "question-container-17"
           ],
           "markers": true,
-          "logic": "2881:1g5jjni"
+          "logic": "3371:13tejf"
         },
         "minimum": {
           "values": {
+            "mc410s_need_kind": "Help because of a disability, like a sign language interpreter, a listening device, real-time captioning, an accessible courtroom or breaks",
+            "mc410s_need_kind_dropdown": "Help because of a disability, like a sign language interpreter, a listening device, real-time captioning, an accessible courtroom or breaks",
             "mc410s_court_name": "mc410s_court_name",
             "mc410s_court_street_address": "mc410s_court_street_address",
             "mc410s_has_case_number": "No",
@@ -2159,6 +2274,7 @@
             "mc410s_role_other": true,
             "mc410s_more_info_no": true,
             "mc410s_helper_provided_no": true,
+            "mc410s_need_disability": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -2169,6 +2285,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-18",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -2185,13 +2302,15 @@
             "question-container-16"
           ],
           "markers": true,
-          "logic": "2881:1g5jjni"
+          "logic": "3371:13tejf"
         },
-        "bakedAt": "2026-12-10T23:13:36.369Z"
+        "bakedAt": "2026-12-16T10:04:50.479Z"
       },
       "section": {
         "maximum": {
           "values": {
+            "mc410s_need_kind": "Help because of a disability, like a sign language interpreter, a listening device, real-time captioning, an accessible courtroom or breaks",
+            "mc410s_need_kind_dropdown": "Help because of a disability, like a sign language interpreter, a listening device, real-time captioning, an accessible courtroom or breaks",
             "mc410s_court_name": "mc410s_court_name Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los An[end]",
             "mc410s_court_street_address": "mc410s_court_street_address Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Ave[end]",
             "mc410s_has_case_number": "Yes",
@@ -2233,6 +2352,7 @@
             "mc410s_role_other": true,
             "mc410s_more_info_yes": true,
             "mc410s_helper_provided_yes": true,
+            "mc410s_need_disability": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -2243,6 +2363,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-18",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -2262,10 +2383,12 @@
             "question-container-17"
           ],
           "markers": true,
-          "logic": "2879:3gq71k"
+          "logic": "3371:13tejf"
         },
         "minimum": {
           "values": {
+            "mc410s_need_kind": "Help because of a disability, like a sign language interpreter, a listening device, real-time captioning, an accessible courtroom or breaks",
+            "mc410s_need_kind_dropdown": "Help because of a disability, like a sign language interpreter, a listening device, real-time captioning, an accessible courtroom or breaks",
             "mc410s_court_name": "mc410s_court_name",
             "mc410s_court_street_address": "mc410s_court_street_address",
             "mc410s_has_case_number": "No",
@@ -2300,6 +2423,7 @@
             "mc410s_role_other": true,
             "mc410s_more_info_no": true,
             "mc410s_helper_provided_no": true,
+            "mc410s_need_disability": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -2310,6 +2434,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-18",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -2326,11 +2451,11 @@
             "question-container-16"
           ],
           "markers": true,
-          "logic": "2879:3gq71k"
+          "logic": "3371:13tejf"
         },
-        "bakedAt": "2026-12-10T23:13:50.426Z"
+        "bakedAt": "2026-12-16T10:04:50.479Z"
       }
     },
-    "bakedAt": "2026-12-10T23:13:50.426Z"
+    "bakedAt": "2026-12-16T10:04:50.481Z"
   }
 }

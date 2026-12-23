@@ -31,31 +31,14 @@ if (!fs.existsSync(path.join(SRC, 'live-site.json'))) {
   process.exit(1);
 }
 // Several forms can be finished at once (one agent per form), and each publish rewrites the
-// catalog and every page: one at a time, behind a lock folder, or one publish's catalog change can
-// overwrite another's. The lock names its holder and is taken over only once that process is gone:
-// "older than five minutes" took it from publishes still running, since on a busy Mac rebuilding the
-// pages alone takes more than seven (November 22, 2026). A lock naming nobody (made by hand, or by
-// an older copy of this script) is left for 30 minutes.
-const LOCK = path.join(__dirname, '..', '.publish.lock');
-const HOLDER = path.join(LOCK, 'pid');
-function abandoned() {
-  let pid = 0;
-  try { pid = parseInt(fs.readFileSync(HOLDER, 'utf8'), 10) || 0; } catch (e) { /* names nobody */ }
-  if (!pid) return Date.now() - fs.statSync(LOCK).mtimeMs > 30 * 60 * 1000;
-  try { process.kill(pid, 0); return false; } catch (e) { return e.code === 'ESRCH'; } // signal 0 only asks whether it runs
-}
-for (const started = Date.now(); ;) {
-  try { fs.mkdirSync(LOCK); fs.writeFileSync(HOLDER, String(process.pid)); break; } catch (e) {
-    if (e.code !== 'EEXIST') throw e;
-    try { if (abandoned()) { fs.rmSync(LOCK, { recursive: true, force: true }); continue; } } catch (e2) { continue; }
-    if (Date.now() - started > 45 * 60 * 1000) { console.error(`Another publish has held ${LOCK} for 45 minutes.`); process.exit(1); }
-    Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 250);
-  }
-}
-// Only this publish's own lock is released.
-process.on('exit', () => {
-  try { if (fs.readFileSync(HOLDER, 'utf8') === String(process.pid)) fs.rmSync(LOCK, { recursive: true, force: true }); } catch (e) { /* gone already */ }
-});
+// catalog and every page: one at a time, behind the website's publish lock (scripts/publish-lock.js), or one
+// publish's catalog change can overwrite another's. The lock names its holder and is taken over only once that
+// process is gone: "older than five minutes" took it from publishes still running, since on a busy Mac rebuilding the
+// pages alone takes more than seven (November 22, 2026). Since December 15, 2026 the pipeline's put-back and every
+// build-catalog.js / sync-layout.js run take the same lock (two-lane analysis, B8 and B9); build-catalog.js below runs
+// inside this hold (FORMSTAR_PUBLISH_LOCK_PID).
+const LOCK = require('./publish-lock');
+try { LOCK.takeSync(LOCK.DEFAULT); } catch (e) { console.error(e.message); process.exit(1); }
 const catalog = JSON.parse(fs.readFileSync(CATALOG, 'utf8'));
 const entry = catalog.categories.flatMap((c) => c.forms.map((f) => ({ f, c }))).find((x) => x.f.id === formId);
 if (!entry) {
@@ -73,7 +56,9 @@ entry.f.publishedFrom = { liveSite: name, stamp: manifest.stamp || null, builtAt
 // Written beside it and then renamed over it: a disk that fills mid-write leaves the old catalog
 // whole instead of a cut-off file every page is built from.
 // One space and no newline at the end, as the file is kept: two spaces made every publish a 2,357-line diff.
-fs.writeFileSync(CATALOG + '.tmp', JSON.stringify(catalog, null, 1));
-fs.renameSync(CATALOG + '.tmp', CATALOG);
+// Under this process's own temporary name (the pipeline's put-back used "catalog.json.tmp" too, December 15, 2026).
+LOCK.writeAtomic(CATALOG, JSON.stringify(catalog, null, 1));
 console.log(`Copied ${name} (${fs.readdirSync(DEST).length} files) and set ${formId} live at ${entry.f.url}`);
-execFileSync(process.execPath, [path.join(__dirname, 'build-catalog.js')], { stdio: 'inherit' });
+// --forms: this interview's pages were just replaced, so the layout sync does them whatever its record says
+// (sync-layout.js --changed).
+execFileSync(process.execPath, [path.join(__dirname, 'build-catalog.js'), '--forms', name], { stdio: 'inherit', env: LOCK.childEnv() });

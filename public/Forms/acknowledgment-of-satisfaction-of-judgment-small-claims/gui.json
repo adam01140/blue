@@ -1428,8 +1428,8 @@
           "required": false
         },
         {
-          "questionId": 9,
-          "text": "Are you the judgment creditor, or an assignee of record?",
+          "questionId": 16,
+          "text": "Are you filing this for a business or other organization, not for yourself?",
           "type": "dropdown",
           "logic": {
             "enabled": true,
@@ -1437,6 +1437,221 @@
               {
                 "prevQuestion": "6",
                 "prevAnswer": "Any Text"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "No, for myself",
+                "type": "checkbox",
+                "nodeId": "paid_business_no",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Yes, for a business or organization",
+                "type": "checkbox",
+                "nodeId": "paid_business_yes",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "For example a company that the judgment says is owed the money, or one the judgment was assigned to."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "No, for myself",
+            "Yes, for a business or organization"
+          ],
+          "labels": [],
+          "nameId": "paid_business",
+          "placeholder": ""
+        },
+        {
+          "questionId": 17,
+          "text": "Who will sign this form for the business? Give their name and job title.",
+          "type": "text",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "16",
+                "prevAnswer": "No, for myself"
+              },
+              {
+                "prevQuestion": "16",
+                "prevAnswer": "Yes, for a business or organization"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Only an owner, partner, officer, director or regular employee may act for a business in small claims (Code of Civil Procedure section 116.540). For example: Karen J. Liu, Office Manager. The form prints this where it asks for the signer's name."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "paid_signer",
+          "placeholder": "",
+          "askedOnlyWhen": {
+            "filled": "paid_business_yes",
+            "why": "Asked only for a business: its acknowledgment is signed by a person who may act for it (CCP 116.540(b)-(c)), whose name and title print under the signature."
+          }
+        },
+        {
+          "questionId": 9,
+          "text": "Are you the judgment creditor, or an assignee of record?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "17",
+                "prevAnswer": "Any Text"
+              },
+              {
+                "prevQuestion": "16",
+                "prevAnswer": "No, for myself"
+              },
+              {
+                "prevQuestion": "16",
+                "prevAnswer": "Yes, for a business or organization"
               }
             ]
           },
@@ -2016,7 +2231,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 4,
-  "questionCounter": 16,
+  "questionCounter": 18,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Acknowledgment of Satisfaction of Judgment (Small Claims)",
@@ -2040,14 +2255,6 @@
       "linkedFieldId": "paid_signature_date",
       "fields": [
         "current_date"
-      ],
-      "join": " "
-    },
-    {
-      "id": "linkedField2",
-      "linkedFieldId": "paid_signature_name",
-      "fields": [
-        "paid_filer_name"
       ],
       "join": " "
     }
@@ -2184,6 +2391,20 @@
           "words": "More judgment debtors are listed on the attached form MC-025 (SC-290, Item 3b)."
         }
       ]
+    },
+    {
+      "nameId": "paid_signature_name",
+      "_why": "The printed name under the oath: for a business, its owner, officer or employee who signs, with their title (CCP 116.540(b)-(c)); otherwise the judgment creditor or assignee filing.",
+      "joinWhenTicked": {
+        "when": "paid_business_yes",
+        "fields": [
+          "paid_signer"
+        ],
+        "otherwise": [
+          "paid_filer_name"
+        ],
+        "separator": ""
+      }
     }
   ],
   "formActivations": [],
@@ -2232,6 +2453,9 @@
             "paid_filer_state_short": "WY",
             "paid_filer_zip": "90210",
             "paid_filer_phone": "(555) 555-5555",
+            "paid_business": "Yes, for a business or organization",
+            "paid_business_dropdown": "Yes, for a business or organization",
+            "paid_signer": "paid_signer",
             "paid_role": "An assignee of record (the judgment was assigned to me, and the assignment was filed with the court)",
             "paid_role_dropdown": "An assignee of record (the judgment was assigned to me, and the assignment was filed with the court)",
             "paid_owed_to": "Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los An[end]",
@@ -2410,15 +2634,16 @@
             "paid_filer_city_state": "paid_filer_city, WY",
             "paid_filer_mailing_line_2": "paid_filer_city, WY 90210",
             "paid_debtors_continued": "More judgment debtors are listed on the attached form MC-025 (SC-290, Item 3b).",
+            "paid_signature_name": "paid_signer",
             "user_county": "Los Angeles County",
             "paid_filer_county": "Los Angeles County",
             "court_name_and_street_address": "Yuba, court_street, court_city, CA 90210",
-            "paid_signature_name": "paid_filer_name Maria Elena Rodriguez-Vasquez[end]",
             "paid_situation_full": true,
             "paid_role_assignee": true,
             "paid_some_debtors": true,
             "paid_case_kind_small_claims": true,
             "paid_side_owed": true,
+            "paid_business_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -2439,6 +2664,8 @@
             "question-container-6",
             "question-container-7",
             "question-container-8",
+            "question-container-16",
+            "question-container-17",
             "question-container-9",
             "question-container-10",
             "question-container-11",
@@ -2446,7 +2673,7 @@
             "question-container-13"
           ],
           "markers": true,
-          "logic": "6156:19knpbc"
+          "logic": "6675:jqi00w"
         },
         "minimum": {
           "values": {
@@ -2477,6 +2704,8 @@
             "paid_filer_state_short": "IL",
             "paid_filer_zip": "90210",
             "paid_filer_phone": "(555) 555-5555",
+            "paid_business": "No, for myself",
+            "paid_business_dropdown": "No, for myself",
             "paid_role": "An assignee of record (the judgment was assigned to me, and the assignment was filed with the court)",
             "paid_role_dropdown": "An assignee of record (the judgment was assigned to me, and the assignment was filed with the court)",
             "paid_owed_to": "paid_owed_to",
@@ -2490,15 +2719,16 @@
             "paid_filer_mailing_line_1": "paid_filer_street",
             "paid_filer_city_state": "paid_filer_city, IL",
             "paid_filer_mailing_line_2": "paid_filer_city, IL 90210",
+            "paid_signature_name": "paid_filer_name",
             "user_county": "Los Angeles County",
             "paid_filer_county": "Los Angeles County",
             "court_name_and_street_address": "Del Norte, court_street, court_city, CA 90210",
-            "paid_signature_name": "paid_filer_name",
             "paid_situation_full": true,
             "paid_role_assignee": true,
             "paid_all_debtors": true,
             "paid_case_kind_small_claims": true,
             "paid_side_owed": true,
+            "paid_business_no": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -2519,15 +2749,16 @@
             "question-container-6",
             "question-container-7",
             "question-container-8",
+            "question-container-16",
             "question-container-9",
             "question-container-10",
             "question-container-11",
             "question-container-12"
           ],
           "markers": true,
-          "logic": "6156:19knpbc"
+          "logic": "6675:jqi00w"
         },
-        "bakedAt": "2026-12-15T15:53:00.207Z"
+        "bakedAt": "2026-12-22T07:00:20.362Z"
       },
       "section": {
         "maximum": {
@@ -2559,6 +2790,9 @@
             "paid_filer_state_short": "WY",
             "paid_filer_zip": "90210",
             "paid_filer_phone": "(555) 555-5555",
+            "paid_business": "Yes, for a business or organization",
+            "paid_business_dropdown": "Yes, for a business or organization",
+            "paid_signer": "paid_signer",
             "paid_role": "An assignee of record (the judgment was assigned to me, and the assignment was filed with the court)",
             "paid_role_dropdown": "An assignee of record (the judgment was assigned to me, and the assignment was filed with the court)",
             "paid_owed_to": "Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los An[end]",
@@ -2737,15 +2971,16 @@
             "paid_filer_city_state": "paid_filer_city, WY",
             "paid_filer_mailing_line_2": "paid_filer_city, WY 90210",
             "paid_debtors_continued": "More judgment debtors are listed on the attached form MC-025 (SC-290, Item 3b).",
+            "paid_signature_name": "paid_signer",
             "user_county": "Los Angeles County",
             "paid_filer_county": "Los Angeles County",
             "court_name_and_street_address": "Yuba, court_street, court_city, CA 90210",
-            "paid_signature_name": "paid_filer_name Maria Elena Rodriguez-Vasquez[end]",
             "paid_situation_full": true,
             "paid_role_assignee": true,
             "paid_some_debtors": true,
             "paid_case_kind_small_claims": true,
             "paid_side_owed": true,
+            "paid_business_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -2766,6 +3001,8 @@
             "question-container-6",
             "question-container-7",
             "question-container-8",
+            "question-container-16",
+            "question-container-17",
             "question-container-9",
             "question-container-10",
             "question-container-11",
@@ -2773,7 +3010,7 @@
             "question-container-13"
           ],
           "markers": true,
-          "logic": "6156:19knpbc"
+          "logic": "6675:jqi00w"
         },
         "minimum": {
           "values": {
@@ -2804,6 +3041,8 @@
             "paid_filer_state_short": "IL",
             "paid_filer_zip": "90210",
             "paid_filer_phone": "(555) 555-5555",
+            "paid_business": "No, for myself",
+            "paid_business_dropdown": "No, for myself",
             "paid_role": "An assignee of record (the judgment was assigned to me, and the assignment was filed with the court)",
             "paid_role_dropdown": "An assignee of record (the judgment was assigned to me, and the assignment was filed with the court)",
             "paid_owed_to": "paid_owed_to",
@@ -2817,15 +3056,16 @@
             "paid_filer_mailing_line_1": "paid_filer_street",
             "paid_filer_city_state": "paid_filer_city, IL",
             "paid_filer_mailing_line_2": "paid_filer_city, IL 90210",
+            "paid_signature_name": "paid_filer_name",
             "user_county": "Los Angeles County",
             "paid_filer_county": "Los Angeles County",
             "court_name_and_street_address": "Del Norte, court_street, court_city, CA 90210",
-            "paid_signature_name": "paid_filer_name",
             "paid_situation_full": true,
             "paid_role_assignee": true,
             "paid_all_debtors": true,
             "paid_case_kind_small_claims": true,
             "paid_side_owed": true,
+            "paid_business_no": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -2846,17 +3086,18 @@
             "question-container-6",
             "question-container-7",
             "question-container-8",
+            "question-container-16",
             "question-container-9",
             "question-container-10",
             "question-container-11",
             "question-container-12"
           ],
           "markers": true,
-          "logic": "6156:19knpbc"
+          "logic": "6675:jqi00w"
         },
-        "bakedAt": "2026-12-15T15:53:00.207Z"
+        "bakedAt": "2026-12-22T07:00:20.362Z"
       }
     },
-    "bakedAt": "2026-12-15T15:53:00.209Z"
+    "bakedAt": "2026-12-22T07:00:20.363Z"
   }
 }

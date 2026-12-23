@@ -440,6 +440,122 @@
           "placeholder": ""
         },
         {
+          "questionId": 30,
+          "text": "Has the judgment debtor filed for bankruptcy?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "28",
+                "prevAnswer": "No, this is the first time"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "No",
+                "type": "checkbox",
+                "nodeId": "cdexam_bankruptcy_no",
+                "textboxText": ""
+              },
+              {
+                "trigger": "I don't know",
+                "type": "checkbox",
+                "nodeId": "cdexam_bankruptcy_unknown",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Yes",
+                "type": "checkbox",
+                "nodeId": "cdexam_bankruptcy_yes",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "30",
+                "prevAnswer": "Yes",
+                "message": "A person or business that files for bankruptcy is protected by the automatic stay (11 U.S.C. section 362). While it lasts, no one may take steps to collect from them, and asking the court to order them to pay or to come to court about their money and property is one of those steps. A discharge at the end of the case can wipe out the debt for good. Ask the bankruptcy court that has the case, or a lawyer, whether you may go on. If only one of several debtors filed, ask whether you can go on against the others."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Bankruptcy is a case in federal court that can stop collection and wipe out debts. Answer Yes if the judgment debtor's bankruptcy case is still open, or ended with the debts wiped out (a discharge)."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "No",
+            "I don't know",
+            "Yes"
+          ],
+          "labels": [],
+          "nameId": "cdexam_bankruptcy",
+          "placeholder": ""
+        },
+        {
           "questionId": 29,
           "text": "On what date was the Notice of Entry of Judgment mailed or handed to the judgment debtor?",
           "type": "date",
@@ -447,8 +563,12 @@
             "enabled": true,
             "conditions": [
               {
-                "prevQuestion": "28",
-                "prevAnswer": "No, this is the first time"
+                "prevQuestion": "30",
+                "prevAnswer": "No"
+              },
+              {
+                "prevQuestion": "30",
+                "prevAnswer": "I don't know"
               }
             ]
           },
@@ -2636,7 +2756,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 6,
-  "questionCounter": 30,
+  "questionCounter": 31,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Application for Financial Statement or Examination - Consumer Debt (Small Claims)",
@@ -3180,93 +3300,10 @@
       }
     },
     {
-      "nameId": "cdexam_today_ymd",
-      "_why": "Scenario rollout, December 15, 2026 (SC-136). The date as one number, YYYYMMDD (current_date is MM-DD-YYYY).",
-      "formula": {
-        "expr": "digits(current_date, 5, 4) * 10000 + digits(current_date, 1, 2) * 100 + digits(current_date, 3, 2)",
-        "decimals": 0,
-        "plain": true
-      }
-    },
-    {
-      "nameId": "cdexam_today_yy",
-      "_why": "Scenario rollout, December 15, 2026 (SC-136). Its year, counted from March so a leap day falls at the end (the days-from-civil count).",
-      "formula": {
-        "expr": "floor(cdexam_today_ymd / 10000) - if((floor(cdexam_today_ymd / 100) - 100 * floor(cdexam_today_ymd / 10000)) <= 2, 1, 0)",
-        "decimals": 0,
-        "plain": true
-      }
-    },
-    {
-      "nameId": "cdexam_today_day",
-      "_why": "Scenario rollout, December 15, 2026 (SC-136). The date as a count of days, so two dates subtract to the days between them.",
-      "formula": {
-        "expr": "365 * cdexam_today_yy + floor(cdexam_today_yy / 4) - floor(cdexam_today_yy / 100) + floor(cdexam_today_yy / 400) + floor((153 * ((floor(cdexam_today_ymd / 100) - 100 * floor(cdexam_today_ymd / 10000)) + if((floor(cdexam_today_ymd / 100) - 100 * floor(cdexam_today_ymd / 10000)) <= 2, 9, -3)) + 2) / 5) + cdexam_today_ymd - 100 * floor(cdexam_today_ymd / 100)",
-        "decimals": 0,
-        "plain": true
-      }
-    },
-    {
-      "nameId": "cdexam_noej_ymd",
-      "_why": "Scenario rollout, December 15, 2026 (SC-136). SC-136 item 5d declares that more than 30 days have passed since the Notice of Entry of Judgment was mailed or handed to the judgment debtor; until then the debtor may pay, appeal or move to vacate, and enforcement is suspended (Code Civ. Proc. 116.810; SC-200-INFO: 'You cannot take legal steps to collect the judgment during this time'). The date as one number, YYYYMMDD.",
-      "formula": {
-        "expr": "digits(cdexam_noej_date)",
-        "when": "cdexam_noej_date"
-      }
-    },
-    {
-      "nameId": "cdexam_noej_yy",
-      "_why": "Scenario rollout, December 15, 2026 (SC-136). SC-136 item 5d declares that more than 30 days have passed since the Notice of Entry of Judgment was mailed or handed to the judgment debtor; until then the debtor may pay, appeal or move to vacate, and enforcement is suspended (Code Civ. Proc. 116.810; SC-200-INFO: 'You cannot take legal steps to collect the judgment during this time'). Its year, counted from March so a leap day falls at the end (the days-from-civil count).",
-      "formula": {
-        "expr": "floor(cdexam_noej_ymd / 10000) - if((floor(cdexam_noej_ymd / 100) - 100 * floor(cdexam_noej_ymd / 10000)) <= 2, 1, 0)",
-        "decimals": 0,
-        "plain": true,
-        "when": "cdexam_noej_date"
-      }
-    },
-    {
-      "nameId": "cdexam_noej_day",
-      "_why": "Scenario rollout, December 15, 2026 (SC-136). SC-136 item 5d declares that more than 30 days have passed since the Notice of Entry of Judgment was mailed or handed to the judgment debtor; until then the debtor may pay, appeal or move to vacate, and enforcement is suspended (Code Civ. Proc. 116.810; SC-200-INFO: 'You cannot take legal steps to collect the judgment during this time'). The date as a count of days, so two dates subtract to the days between them.",
-      "formula": {
-        "expr": "365 * cdexam_noej_yy + floor(cdexam_noej_yy / 4) - floor(cdexam_noej_yy / 100) + floor(cdexam_noej_yy / 400) + floor((153 * ((floor(cdexam_noej_ymd / 100) - 100 * floor(cdexam_noej_ymd / 10000)) + if((floor(cdexam_noej_ymd / 100) - 100 * floor(cdexam_noej_ymd / 10000)) <= 2, 9, -3)) + 2) / 5) + cdexam_noej_ymd - 100 * floor(cdexam_noej_ymd / 100)",
-        "decimals": 0,
-        "plain": true,
-        "when": "cdexam_noej_date"
-      }
-    },
-    {
-      "nameId": "cdexam_hearing_ymd",
-      "_why": "Scenario rollout, December 15, 2026 (SC-136). SC-136 must be served at least 30 days before the examination (page 1; instructions item 3; EJ-140-INFO item 6). The date as one number, YYYYMMDD.",
-      "formula": {
-        "expr": "digits(cdexam_hearing_date)",
-        "when": "cdexam_hearing_date"
-      }
-    },
-    {
-      "nameId": "cdexam_hearing_yy",
-      "_why": "Scenario rollout, December 15, 2026 (SC-136). SC-136 must be served at least 30 days before the examination (page 1; instructions item 3; EJ-140-INFO item 6). Its year, counted from March so a leap day falls at the end (the days-from-civil count).",
-      "formula": {
-        "expr": "floor(cdexam_hearing_ymd / 10000) - if((floor(cdexam_hearing_ymd / 100) - 100 * floor(cdexam_hearing_ymd / 10000)) <= 2, 1, 0)",
-        "decimals": 0,
-        "plain": true,
-        "when": "cdexam_hearing_date"
-      }
-    },
-    {
-      "nameId": "cdexam_hearing_day",
-      "_why": "Scenario rollout, December 15, 2026 (SC-136). SC-136 must be served at least 30 days before the examination (page 1; instructions item 3; EJ-140-INFO item 6). The date as a count of days, so two dates subtract to the days between them.",
-      "formula": {
-        "expr": "365 * cdexam_hearing_yy + floor(cdexam_hearing_yy / 4) - floor(cdexam_hearing_yy / 100) + floor(cdexam_hearing_yy / 400) + floor((153 * ((floor(cdexam_hearing_ymd / 100) - 100 * floor(cdexam_hearing_ymd / 10000)) + if((floor(cdexam_hearing_ymd / 100) - 100 * floor(cdexam_hearing_ymd / 10000)) <= 2, 9, -3)) + 2) / 5) + cdexam_hearing_ymd - 100 * floor(cdexam_hearing_ymd / 100)",
-        "decimals": 0,
-        "plain": true,
-        "when": "cdexam_hearing_date"
-      }
-    },
-    {
       "nameId": "cdexam_noej_wait_check",
-      "_why": "Scenario rollout, December 15, 2026 (SC-136). SC-136 item 5d declares that more than 30 days have passed since the Notice of Entry of Judgment was mailed or handed to the judgment debtor; until then the debtor may pay, appeal or move to vacate, and enforcement is suspended (Code Civ. Proc. 116.810; SC-200-INFO: 'You cannot take legal steps to collect the judgment during this time'). Held while 30 days or fewer have passed from the date of the notice to today (or the date is still to come), on the date's page, with why and what to do. fillDate dates a filled path 3 months back, so the fill buttons and recorded paths pass on any day.",
+      "_why": "Scenario rollout, December 15, 2026 (SC-136). SC-136 item 5d declares that more than 30 days have passed since the Notice of Entry of Judgment was mailed or handed to the judgment debtor; until then the debtor may pay, appeal or move to vacate, and enforcement is suspended (Code Civ. Proc. 116.810; SC-200-INFO: 'You cannot take legal steps to collect the judgment during this time'). Held while 30 days or fewer have passed from the date of the notice to today (or the date is still to come), on the date's page, with why and what to do. fillDate dates a filled path 3 months back, so the fill buttons and recorded paths pass on any day. Worked out inline from the date box and current_date (v6): the page checks Next before it works out its other computed boxes (checkAlertRules runs before handleNext's applyComputedFields), so on the first page the day-count boxes didn't exist yet, read as 0, and v4 held every filer (scenario run, December 15, 2026).",
       "formula": {
-        "expr": "cdexam_today_day - cdexam_noej_day <= 30",
+        "expr": "(365 * (digits(current_date, 5, 4) - if(digits(current_date, 1, 2) <= 2, 1, 0)) + floor((digits(current_date, 5, 4) - if(digits(current_date, 1, 2) <= 2, 1, 0)) / 4) - floor((digits(current_date, 5, 4) - if(digits(current_date, 1, 2) <= 2, 1, 0)) / 100) + floor((digits(current_date, 5, 4) - if(digits(current_date, 1, 2) <= 2, 1, 0)) / 400) + floor((153 * (digits(current_date, 1, 2) + if(digits(current_date, 1, 2) <= 2, 9, -3)) + 2) / 5) + digits(current_date, 3, 2)) - (365 * (digits(cdexam_noej_date, 1, 4) - if(digits(cdexam_noej_date, 5, 2) <= 2, 1, 0)) + floor((digits(cdexam_noej_date, 1, 4) - if(digits(cdexam_noej_date, 5, 2) <= 2, 1, 0)) / 4) - floor((digits(cdexam_noej_date, 1, 4) - if(digits(cdexam_noej_date, 5, 2) <= 2, 1, 0)) / 100) + floor((digits(cdexam_noej_date, 1, 4) - if(digits(cdexam_noej_date, 5, 2) <= 2, 1, 0)) / 400) + floor((153 * (digits(cdexam_noej_date, 5, 2) + if(digits(cdexam_noej_date, 5, 2) <= 2, 9, -3)) + 2) / 5) + digits(cdexam_noej_date, 7, 2)) <= 30",
         "when": "cdexam_noej_date"
       },
       "holdWhere": [
@@ -3279,9 +3316,9 @@
     },
     {
       "nameId": "cdexam_noej_2025_check",
-      "_why": "Scenario rollout, December 15, 2026 (SC-136). SC-136 is for a small claims judgment entered on or after January 1, 2025 (instructions item 1; Code Civ. Proc. 708.111; EJ-140-INFO General information). The notice is mailed after the judgment is entered, so a notice dated before 2025 is for an older judgment, which uses SC-134. fillDate dates a filled path 3 months back.",
+      "_why": "Scenario rollout, December 15, 2026 (SC-136). SC-136 is for a small claims judgment entered on or after January 1, 2025 (instructions item 1; Code Civ. Proc. 708.111; EJ-140-INFO General information). The notice is mailed after the judgment is entered, so a notice dated before 2025 is for an older judgment, which uses SC-134. fillDate dates a filled path 3 months back. Worked out inline from the date box and current_date (v6): the page checks Next before it works out its other computed boxes (checkAlertRules runs before handleNext's applyComputedFields), so on the first page the day-count boxes didn't exist yet, read as 0, and v4 held every filer (scenario run, December 15, 2026).",
       "formula": {
-        "expr": "cdexam_noej_ymd < 20250101",
+        "expr": "digits(cdexam_noej_date) < 20250101",
         "when": "cdexam_noej_date"
       },
       "holdWhere": [
@@ -3294,9 +3331,9 @@
     },
     {
       "nameId": "cdexam_hearing_soon_check",
-      "_why": "Scenario rollout, December 15, 2026 (SC-136). SC-136 page 1: 'This order must be served no less than 30 days before the date set for the examination'; instructions item 3 and EJ-140-INFO item 6: the order can be enforced only when it is personally served at least 30 calendar days before the hearing. A hearing date fewer than 30 days from today (or past) holds Next on the hearing page. fillDate dates a filled path 2 months ahead.",
+      "_why": "Scenario rollout, December 15, 2026 (SC-136). SC-136 page 1: 'This order must be served no less than 30 days before the date set for the examination'; instructions item 3 and EJ-140-INFO item 6: the order can be enforced only when it is personally served at least 30 calendar days before the hearing. A hearing date fewer than 30 days from today (or past) holds Next on the hearing page. fillDate dates a filled path 2 months ahead. Worked out inline from the date box and current_date (v6): the page checks Next before it works out its other computed boxes (checkAlertRules runs before handleNext's applyComputedFields), so on the first page the day-count boxes didn't exist yet, read as 0, and v4 held every filer (scenario run, December 15, 2026).",
       "formula": {
-        "expr": "cdexam_hearing_day - cdexam_today_day < 30",
+        "expr": "(365 * (digits(cdexam_hearing_date, 1, 4) - if(digits(cdexam_hearing_date, 5, 2) <= 2, 1, 0)) + floor((digits(cdexam_hearing_date, 1, 4) - if(digits(cdexam_hearing_date, 5, 2) <= 2, 1, 0)) / 4) - floor((digits(cdexam_hearing_date, 1, 4) - if(digits(cdexam_hearing_date, 5, 2) <= 2, 1, 0)) / 100) + floor((digits(cdexam_hearing_date, 1, 4) - if(digits(cdexam_hearing_date, 5, 2) <= 2, 1, 0)) / 400) + floor((153 * (digits(cdexam_hearing_date, 5, 2) + if(digits(cdexam_hearing_date, 5, 2) <= 2, 9, -3)) + 2) / 5) + digits(cdexam_hearing_date, 7, 2)) - (365 * (digits(current_date, 5, 4) - if(digits(current_date, 1, 2) <= 2, 1, 0)) + floor((digits(current_date, 5, 4) - if(digits(current_date, 1, 2) <= 2, 1, 0)) / 4) - floor((digits(current_date, 5, 4) - if(digits(current_date, 1, 2) <= 2, 1, 0)) / 100) + floor((digits(current_date, 5, 4) - if(digits(current_date, 1, 2) <= 2, 1, 0)) / 400) + floor((153 * (digits(current_date, 1, 2) + if(digits(current_date, 1, 2) <= 2, 9, -3)) + 2) / 5) + digits(current_date, 3, 2)) < 30",
         "when": "cdexam_hearing_date"
       },
       "holdWhere": [
@@ -3539,6 +3576,8 @@
             "cdexam_notice_says_dropdown": "Yes, the notice says so",
             "cdexam_examined_before": "No, this is the first time",
             "cdexam_examined_before_dropdown": "No, this is the first time",
+            "cdexam_bankruptcy": "I don't know",
+            "cdexam_bankruptcy_dropdown": "I don't know",
             "cdexam_statements": "Yes, every one of them is true",
             "cdexam_statements_dropdown": "Yes, every one of them is true",
             "court_name": "Yuba",
@@ -3604,9 +3643,6 @@
             "cdexam_defendant_etal": "et al.",
             "cdexam_caption_plaintiff": "cdexam_plaintiff_name, et al.",
             "cdexam_caption_defendant": "cdexam_defendant_name, et al.",
-            "cdexam_today_ymd": "20261215",
-            "cdexam_today_yy": "2026",
-            "cdexam_today_day": "740271",
             "user_county": "Los Angeles County",
             "court_county": "Los Angeles County",
             "cdexam_plaintiff_county": "Los Angeles County",
@@ -3619,6 +3655,7 @@
             "cdexam_filer_role_creditor": true,
             "cdexam_case_kind_small_claims": true,
             "cdexam_examined_before_no": true,
+            "cdexam_bankruptcy_unknown": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -3633,6 +3670,7 @@
             "question-container-27",
             "question-container-1",
             "question-container-28",
+            "question-container-30",
             "question-container-29",
             "question-container-2",
             "question-container-3",
@@ -3651,7 +3689,7 @@
             "question-container-16"
           ],
           "markers": true,
-          "logic": "6416:zvvda1"
+          "logic": "6627:acx39n"
         },
         "minimum": {
           "values": {
@@ -3663,6 +3701,8 @@
             "cdexam_notice_says_dropdown": "Yes, the notice says so",
             "cdexam_examined_before": "No, this is the first time",
             "cdexam_examined_before_dropdown": "No, this is the first time",
+            "cdexam_bankruptcy": "No",
+            "cdexam_bankruptcy_dropdown": "No",
             "cdexam_statements": "Yes, every one of them is true",
             "cdexam_statements_dropdown": "Yes, every one of them is true",
             "court_name": "Del Norte",
@@ -3721,9 +3761,6 @@
             "case_short_title": "cdexam_plaintiff_name v. cdexam_defendant_name",
             "cdexam_caption_plaintiff": "cdexam_plaintiff_name",
             "cdexam_caption_defendant": "cdexam_defendant_name",
-            "cdexam_today_ymd": "20261215",
-            "cdexam_today_yy": "2026",
-            "cdexam_today_day": "740271",
             "user_county": "Los Angeles County",
             "court_county": "Los Angeles County",
             "cdexam_plaintiff_county": "Los Angeles County",
@@ -3736,6 +3773,7 @@
             "cdexam_filer_role_creditor": true,
             "cdexam_case_kind_small_claims": true,
             "cdexam_examined_before_no": true,
+            "cdexam_bankruptcy_no": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -3750,6 +3788,7 @@
             "question-container-27",
             "question-container-1",
             "question-container-28",
+            "question-container-30",
             "question-container-29",
             "question-container-2",
             "question-container-3",
@@ -3765,9 +3804,9 @@
             "question-container-15"
           ],
           "markers": true,
-          "logic": "6416:zvvda1"
+          "logic": "6627:acx39n"
         },
-        "bakedAt": "2026-12-15T17:50:42.626Z"
+        "bakedAt": "2026-12-15T21:34:10.018Z"
       },
       "section": {
         "maximum": {
@@ -3780,6 +3819,8 @@
             "cdexam_notice_says_dropdown": "Yes, the notice says so",
             "cdexam_examined_before": "No, this is the first time",
             "cdexam_examined_before_dropdown": "No, this is the first time",
+            "cdexam_bankruptcy": "I don't know",
+            "cdexam_bankruptcy_dropdown": "I don't know",
             "cdexam_statements": "Yes, every one of them is true",
             "cdexam_statements_dropdown": "Yes, every one of them is true",
             "court_name": "Yuba",
@@ -3845,9 +3886,6 @@
             "cdexam_defendant_etal": "et al.",
             "cdexam_caption_plaintiff": "cdexam_plaintiff_name, et al.",
             "cdexam_caption_defendant": "cdexam_defendant_name, et al.",
-            "cdexam_today_ymd": "20261215",
-            "cdexam_today_yy": "2026",
-            "cdexam_today_day": "740271",
             "user_county": "Los Angeles County",
             "court_county": "Los Angeles County",
             "cdexam_plaintiff_county": "Los Angeles County",
@@ -3860,6 +3898,7 @@
             "cdexam_filer_role_creditor": true,
             "cdexam_case_kind_small_claims": true,
             "cdexam_examined_before_no": true,
+            "cdexam_bankruptcy_unknown": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -3874,6 +3913,7 @@
             "question-container-27",
             "question-container-1",
             "question-container-28",
+            "question-container-30",
             "question-container-29",
             "question-container-2",
             "question-container-3",
@@ -3892,7 +3932,7 @@
             "question-container-16"
           ],
           "markers": true,
-          "logic": "6416:zvvda1"
+          "logic": "6627:acx39n"
         },
         "minimum": {
           "values": {
@@ -3904,6 +3944,8 @@
             "cdexam_notice_says_dropdown": "Yes, the notice says so",
             "cdexam_examined_before": "No, this is the first time",
             "cdexam_examined_before_dropdown": "No, this is the first time",
+            "cdexam_bankruptcy": "No",
+            "cdexam_bankruptcy_dropdown": "No",
             "cdexam_statements": "Yes, every one of them is true",
             "cdexam_statements_dropdown": "Yes, every one of them is true",
             "court_name": "Del Norte",
@@ -3962,9 +4004,6 @@
             "case_short_title": "cdexam_plaintiff_name v. cdexam_defendant_name",
             "cdexam_caption_plaintiff": "cdexam_plaintiff_name",
             "cdexam_caption_defendant": "cdexam_defendant_name",
-            "cdexam_today_ymd": "20261215",
-            "cdexam_today_yy": "2026",
-            "cdexam_today_day": "740271",
             "user_county": "Los Angeles County",
             "court_county": "Los Angeles County",
             "cdexam_plaintiff_county": "Los Angeles County",
@@ -3977,6 +4016,7 @@
             "cdexam_filer_role_creditor": true,
             "cdexam_case_kind_small_claims": true,
             "cdexam_examined_before_no": true,
+            "cdexam_bankruptcy_no": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -3991,6 +4031,7 @@
             "question-container-27",
             "question-container-1",
             "question-container-28",
+            "question-container-30",
             "question-container-29",
             "question-container-2",
             "question-container-3",
@@ -4006,11 +4047,11 @@
             "question-container-15"
           ],
           "markers": true,
-          "logic": "6416:zvvda1"
+          "logic": "6627:acx39n"
         },
-        "bakedAt": "2026-12-15T17:50:42.626Z"
+        "bakedAt": "2026-12-15T21:34:10.018Z"
       }
     },
-    "bakedAt": "2026-12-15T17:50:42.633Z"
+    "bakedAt": "2026-12-15T21:34:10.020Z"
   }
 }

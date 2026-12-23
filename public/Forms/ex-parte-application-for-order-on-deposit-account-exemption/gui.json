@@ -5,12 +5,242 @@
       "sectionName": "Your Case",
       "questions": [
         {
+          "questionId": 114,
+          "text": "What was levied on, or is being taken, to pay the judgment?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "Money in the judgment debtor's bank or credit union accounts",
+                "type": "checkbox",
+                "nodeId": "ej157_levy_kind_accounts",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Part of the judgment debtor's pay, which the employer takes from each paycheck",
+                "type": "checkbox",
+                "nodeId": "ej157_levy_kind_wages",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Other property, like a car or tools",
+                "type": "checkbox",
+                "nodeId": "ej157_levy_kind_other",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "114",
+                "prevAnswer": "Part of the judgment debtor's pay, which the employer takes from each paycheck",
+                "message": "This application is only about money in bank or credit union accounts (Code of Civil Procedure section 704.220). A wage garnishment, where the employer takes part of each paycheck, has its own rules (section 706.105): the judgment debtor asks to keep pay with a claim of exemption made to the levying officer. FormStar's \"Claim of Exemption (wage garnishment)\" interview makes it."
+              },
+              {
+                "prevQuestion": "114",
+                "prevAnswer": "Other property, like a car or tools",
+                "message": "This application is only about money in bank or credit union accounts (Code of Civil Procedure section 704.220). To keep other property, like a car or tools, the judgment debtor makes a claim of exemption to the levying officer (section 703.520). FormStar's \"Claim of Exemption (bank account or property levy)\" interview makes it."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "This application is only about money in bank or credit union accounts. The Notice of Levy (form EJ-150) says what was levied."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "Money in the judgment debtor's bank or credit union accounts",
+            "Part of the judgment debtor's pay, which the employer takes from each paycheck",
+            "Other property, like a car or tools"
+          ],
+          "labels": [],
+          "nameId": "ej157_levy_kind",
+          "placeholder": ""
+        },
+        {
+          "questionId": 115,
+          "text": "Does the judgment debtor have more than one deposit account?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "114",
+                "prevAnswer": "Money in the judgment debtor's bank or credit union accounts"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "Yes, more than one",
+                "type": "checkbox",
+                "nodeId": "ej157_account_count_many",
+                "textboxText": ""
+              },
+              {
+                "trigger": "No, only one",
+                "type": "checkbox",
+                "nodeId": "ej157_account_count_one",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "115",
+                "prevAnswer": "No, only one",
+                "message": "With only one account, the bank protects the amount the law sets in that account on its own, with no court order (Code of Civil Procedure section 704.220(a)). This application is only for a judgment debtor with more than one account (section 704.220(e); form EJ-157-INFO, item 2), and the court denies it otherwise (form EJ-159, item 3c). To keep more than that amount, the judgment debtor makes a claim of exemption to the levying officer. FormStar's \"Claim of Exemption (bank account or property levy)\" interview makes it."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "A deposit account is a checking, savings or other account at a bank or credit union. Count every account in the judgment debtor's name, alone or with someone else, at every bank or credit union."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "Yes, more than one",
+            "No, only one"
+          ],
+          "labels": [],
+          "nameId": "ej157_account_count",
+          "placeholder": ""
+        },
+        {
           "questionId": 1,
           "text": "Which court is the case in?",
           "type": "multipleTextboxes",
           "logic": {
-            "enabled": false,
-            "conditions": []
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "115",
+                "prevAnswer": "Yes, more than one"
+              }
+            ]
           },
           "jump": {
             "enabled": false,
@@ -180,8 +410,13 @@
           "text": "What is the court case number?",
           "type": "text",
           "logic": {
-            "enabled": false,
-            "conditions": []
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "115",
+                "prevAnswer": "Yes, more than one"
+              }
+            ]
           },
           "jump": {
             "enabled": false,
@@ -1250,7 +1485,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "Your phone number goes at the top of the form. Email and fax are optional."
+            "text": "Your phone number goes at the top of the form. Email and fax are optional. Leave the phone number blank if you have no phone."
           },
           "infoBox": {
             "enabled": false,
@@ -1301,7 +1536,8 @@
               "label": "Phone number",
               "nodeId": "ej157_phone",
               "order": 1,
-              "prefill": ""
+              "prefill": "",
+              "required": "optional"
             },
             {
               "type": "email",
@@ -1386,6 +1622,12 @@
                 "type": "checkbox",
                 "nodeId": "ej157_applicant_i_am_the_assignee_of_record",
                 "textboxText": ""
+              },
+              {
+                "trigger": "Someone else, like a person who shares an account with the judgment debtor but doesn't owe the judgment",
+                "type": "checkbox",
+                "nodeId": "ej157_applicant_someone_else",
+                "textboxText": ""
               }
             ]
           },
@@ -1395,9 +1637,15 @@
             "pdfs": []
           },
           "alertLogic": {
-            "enabled": false,
+            "enabled": true,
             "message": "",
-            "conditions": []
+            "conditions": [
+              {
+                "prevQuestion": "11",
+                "prevAnswer": "Someone else, like a person who shares an account with the judgment debtor but doesn't owe the judgment",
+                "message": "Only the judgment debtor or the judgment creditor can ask for this order (Code of Civil Procedure section 704.220(e); form EJ-157, item 1). If money of yours was taken in a levy for someone else's debt, you can ask the levying officer to give it back with a third-party claim (Code of Civil Procedure section 720.110). FormStar doesn't prepare it. The levying officer or your court's self-help center can tell you how."
+              }
+            ]
           },
           "checklistLogic": {
             "enabled": false,
@@ -1448,7 +1696,8 @@
           "options": [
             "I am the judgment debtor",
             "I am the original judgment creditor",
-            "I am the assignee of record"
+            "I am the assignee of record",
+            "Someone else, like a person who shares an account with the judgment debtor but doesn't owe the judgment"
           ],
           "labels": [],
           "nameId": "ej157_applicant",
@@ -10724,7 +10973,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 13,
-  "questionCounter": 114,
+  "questionCounter": 116,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Ex Parte Application for Order on Deposit Account Exemption",
@@ -11602,6 +11851,230 @@
         ],
         "separator": " "
       }
+    },
+    {
+      "nameId": "ej157_dc_court_ymd",
+      "_why": "Scenario rollout, December 15, 2026 (queue #65, ej157): an ex parte application is considered on a date the court sets; the other side is told by 10 a.m. the court day before, absent exceptional circumstances (Cal. Rules of Court, rule 3.1203(a)), and the papers are filed and served before the court considers it (form EJ-157-INFO, Rev. January 1, 2026, items 4 and 5). The date as one number, YYYYMMDD.",
+      "formula": {
+        "expr": "digits(ej158_court_date)",
+        "when": "ej158_court_date"
+      }
+    },
+    {
+      "nameId": "ej157_dc_court_yy",
+      "_why": "Scenario rollout, December 15, 2026 (queue #65, ej157): an ex parte application is considered on a date the court sets; the other side is told by 10 a.m. the court day before, absent exceptional circumstances (Cal. Rules of Court, rule 3.1203(a)), and the papers are filed and served before the court considers it (form EJ-157-INFO, Rev. January 1, 2026, items 4 and 5). Its year, counted from March (the days-from-civil count).",
+      "formula": {
+        "expr": "floor(ej157_dc_court_ymd / 10000) - if((floor(ej157_dc_court_ymd / 100) - 100 * floor(ej157_dc_court_ymd / 10000)) <= 2, 1, 0)",
+        "when": "ej158_court_date",
+        "decimals": 0,
+        "plain": true
+      }
+    },
+    {
+      "nameId": "ej157_dc_court_n",
+      "_why": "Scenario rollout, December 15, 2026 (queue #65, ej157): an ex parte application is considered on a date the court sets; the other side is told by 10 a.m. the court day before, absent exceptional circumstances (Cal. Rules of Court, rule 3.1203(a)), and the papers are filed and served before the court considers it (form EJ-157-INFO, Rev. January 1, 2026, items 4 and 5). The date as a count of days, so two dates subtract to the days between them.",
+      "formula": {
+        "expr": "365 * ej157_dc_court_yy + floor(ej157_dc_court_yy / 4) - floor(ej157_dc_court_yy / 100) + floor(ej157_dc_court_yy / 400) + floor((153 * ((floor(ej157_dc_court_ymd / 100) - 100 * floor(ej157_dc_court_ymd / 10000)) + if((floor(ej157_dc_court_ymd / 100) - 100 * floor(ej157_dc_court_ymd / 10000)) <= 2, 9, -3)) + 2) / 5) + ej157_dc_court_ymd - 100 * floor(ej157_dc_court_ymd / 100)",
+        "when": "ej158_court_date",
+        "decimals": 0,
+        "plain": true
+      }
+    },
+    {
+      "nameId": "ej157_dc_notice_ymd",
+      "_why": "Scenario rollout, December 15, 2026 (queue #65, ej157): an ex parte application is considered on a date the court sets; the other side is told by 10 a.m. the court day before, absent exceptional circumstances (Cal. Rules of Court, rule 3.1203(a)), and the papers are filed and served before the court considers it (form EJ-157-INFO, Rev. January 1, 2026, items 4 and 5). The date as one number, YYYYMMDD.",
+      "formula": {
+        "expr": "digits(ej158_notice_date)",
+        "when": "ej158_notice_date"
+      }
+    },
+    {
+      "nameId": "ej157_dc_notice_yy",
+      "_why": "Scenario rollout, December 15, 2026 (queue #65, ej157): an ex parte application is considered on a date the court sets; the other side is told by 10 a.m. the court day before, absent exceptional circumstances (Cal. Rules of Court, rule 3.1203(a)), and the papers are filed and served before the court considers it (form EJ-157-INFO, Rev. January 1, 2026, items 4 and 5). Its year, counted from March (the days-from-civil count).",
+      "formula": {
+        "expr": "floor(ej157_dc_notice_ymd / 10000) - if((floor(ej157_dc_notice_ymd / 100) - 100 * floor(ej157_dc_notice_ymd / 10000)) <= 2, 1, 0)",
+        "when": "ej158_notice_date",
+        "decimals": 0,
+        "plain": true
+      }
+    },
+    {
+      "nameId": "ej157_dc_notice_n",
+      "_why": "Scenario rollout, December 15, 2026 (queue #65, ej157): an ex parte application is considered on a date the court sets; the other side is told by 10 a.m. the court day before, absent exceptional circumstances (Cal. Rules of Court, rule 3.1203(a)), and the papers are filed and served before the court considers it (form EJ-157-INFO, Rev. January 1, 2026, items 4 and 5). The date as a count of days, so two dates subtract to the days between them.",
+      "formula": {
+        "expr": "365 * ej157_dc_notice_yy + floor(ej157_dc_notice_yy / 4) - floor(ej157_dc_notice_yy / 100) + floor(ej157_dc_notice_yy / 400) + floor((153 * ((floor(ej157_dc_notice_ymd / 100) - 100 * floor(ej157_dc_notice_ymd / 10000)) + if((floor(ej157_dc_notice_ymd / 100) - 100 * floor(ej157_dc_notice_ymd / 10000)) <= 2, 9, -3)) + 2) / 5) + ej157_dc_notice_ymd - 100 * floor(ej157_dc_notice_ymd / 100)",
+        "when": "ej158_notice_date",
+        "decimals": 0,
+        "plain": true
+      }
+    },
+    {
+      "nameId": "ej157_dc_served_ymd",
+      "_why": "Scenario rollout, December 15, 2026 (queue #65, ej157): an ex parte application is considered on a date the court sets; the other side is told by 10 a.m. the court day before, absent exceptional circumstances (Cal. Rules of Court, rule 3.1203(a)), and the papers are filed and served before the court considers it (form EJ-157-INFO, Rev. January 1, 2026, items 4 and 5). The date as one number, YYYYMMDD.",
+      "formula": {
+        "expr": "digits(ej158_served_date)",
+        "when": "ej158_served_date"
+      }
+    },
+    {
+      "nameId": "ej157_dc_served_yy",
+      "_why": "Scenario rollout, December 15, 2026 (queue #65, ej157): an ex parte application is considered on a date the court sets; the other side is told by 10 a.m. the court day before, absent exceptional circumstances (Cal. Rules of Court, rule 3.1203(a)), and the papers are filed and served before the court considers it (form EJ-157-INFO, Rev. January 1, 2026, items 4 and 5). Its year, counted from March (the days-from-civil count).",
+      "formula": {
+        "expr": "floor(ej157_dc_served_ymd / 10000) - if((floor(ej157_dc_served_ymd / 100) - 100 * floor(ej157_dc_served_ymd / 10000)) <= 2, 1, 0)",
+        "when": "ej158_served_date",
+        "decimals": 0,
+        "plain": true
+      }
+    },
+    {
+      "nameId": "ej157_dc_served_n",
+      "_why": "Scenario rollout, December 15, 2026 (queue #65, ej157): an ex parte application is considered on a date the court sets; the other side is told by 10 a.m. the court day before, absent exceptional circumstances (Cal. Rules of Court, rule 3.1203(a)), and the papers are filed and served before the court considers it (form EJ-157-INFO, Rev. January 1, 2026, items 4 and 5). The date as a count of days, so two dates subtract to the days between them.",
+      "formula": {
+        "expr": "365 * ej157_dc_served_yy + floor(ej157_dc_served_yy / 4) - floor(ej157_dc_served_yy / 100) + floor(ej157_dc_served_yy / 400) + floor((153 * ((floor(ej157_dc_served_ymd / 100) - 100 * floor(ej157_dc_served_ymd / 10000)) + if((floor(ej157_dc_served_ymd / 100) - 100 * floor(ej157_dc_served_ymd / 10000)) <= 2, 9, -3)) + 2) / 5) + ej157_dc_served_ymd - 100 * floor(ej157_dc_served_ymd / 100)",
+        "when": "ej158_served_date",
+        "decimals": 0,
+        "plain": true
+      }
+    },
+    {
+      "nameId": "ej157_dc_writ_ymd",
+      "_why": "Scenario rollout, December 15, 2026 (queue #65, ej157): an ex parte application is considered on a date the court sets; the other side is told by 10 a.m. the court day before, absent exceptional circumstances (Cal. Rules of Court, rule 3.1203(a)), and the papers are filed and served before the court considers it (form EJ-157-INFO, Rev. January 1, 2026, items 4 and 5). The date as one number, YYYYMMDD.",
+      "formula": {
+        "expr": "digits(ej157_writ_date)",
+        "when": "ej157_writ_date"
+      }
+    },
+    {
+      "nameId": "ej157_dc_writ_yy",
+      "_why": "Scenario rollout, December 15, 2026 (queue #65, ej157): an ex parte application is considered on a date the court sets; the other side is told by 10 a.m. the court day before, absent exceptional circumstances (Cal. Rules of Court, rule 3.1203(a)), and the papers are filed and served before the court considers it (form EJ-157-INFO, Rev. January 1, 2026, items 4 and 5). Its year, counted from March (the days-from-civil count).",
+      "formula": {
+        "expr": "floor(ej157_dc_writ_ymd / 10000) - if((floor(ej157_dc_writ_ymd / 100) - 100 * floor(ej157_dc_writ_ymd / 10000)) <= 2, 1, 0)",
+        "when": "ej157_writ_date",
+        "decimals": 0,
+        "plain": true
+      }
+    },
+    {
+      "nameId": "ej157_dc_writ_n",
+      "_why": "Scenario rollout, December 15, 2026 (queue #65, ej157): an ex parte application is considered on a date the court sets; the other side is told by 10 a.m. the court day before, absent exceptional circumstances (Cal. Rules of Court, rule 3.1203(a)), and the papers are filed and served before the court considers it (form EJ-157-INFO, Rev. January 1, 2026, items 4 and 5). The date as a count of days, so two dates subtract to the days between them.",
+      "formula": {
+        "expr": "365 * ej157_dc_writ_yy + floor(ej157_dc_writ_yy / 4) - floor(ej157_dc_writ_yy / 100) + floor(ej157_dc_writ_yy / 400) + floor((153 * ((floor(ej157_dc_writ_ymd / 100) - 100 * floor(ej157_dc_writ_ymd / 10000)) + if((floor(ej157_dc_writ_ymd / 100) - 100 * floor(ej157_dc_writ_ymd / 10000)) <= 2, 9, -3)) + 2) / 5) + ej157_dc_writ_ymd - 100 * floor(ej157_dc_writ_ymd / 100)",
+        "when": "ej157_writ_date",
+        "decimals": 0,
+        "plain": true
+      }
+    },
+    {
+      "nameId": "ej157_dc_today_ymd",
+      "_why": "Scenario rollout, December 15, 2026 (queue #65, ej157): an ex parte application is considered on a date the court sets; the other side is told by 10 a.m. the court day before, absent exceptional circumstances (Cal. Rules of Court, rule 3.1203(a)), and the papers are filed and served before the court considers it (form EJ-157-INFO, Rev. January 1, 2026, items 4 and 5). Today as one number, YYYYMMDD (current_date is MM-DD-YYYY).",
+      "formula": {
+        "expr": "digits(current_date, 5, 4) * 10000 + digits(current_date, 1, 2) * 100 + digits(current_date, 3, 2)",
+        "decimals": 0,
+        "plain": true
+      }
+    },
+    {
+      "nameId": "ej157_dc_today_yy",
+      "_why": "Scenario rollout, December 15, 2026 (queue #65, ej157): an ex parte application is considered on a date the court sets; the other side is told by 10 a.m. the court day before, absent exceptional circumstances (Cal. Rules of Court, rule 3.1203(a)), and the papers are filed and served before the court considers it (form EJ-157-INFO, Rev. January 1, 2026, items 4 and 5). Its year, counted from March.",
+      "formula": {
+        "expr": "floor(ej157_dc_today_ymd / 10000) - if((floor(ej157_dc_today_ymd / 100) - 100 * floor(ej157_dc_today_ymd / 10000)) <= 2, 1, 0)",
+        "decimals": 0,
+        "plain": true
+      }
+    },
+    {
+      "nameId": "ej157_dc_today_n",
+      "_why": "Scenario rollout, December 15, 2026 (queue #65, ej157): an ex parte application is considered on a date the court sets; the other side is told by 10 a.m. the court day before, absent exceptional circumstances (Cal. Rules of Court, rule 3.1203(a)), and the papers are filed and served before the court considers it (form EJ-157-INFO, Rev. January 1, 2026, items 4 and 5). Today as a count of days.",
+      "formula": {
+        "expr": "365 * ej157_dc_today_yy + floor(ej157_dc_today_yy / 4) - floor(ej157_dc_today_yy / 100) + floor(ej157_dc_today_yy / 400) + floor((153 * ((floor(ej157_dc_today_ymd / 100) - 100 * floor(ej157_dc_today_ymd / 10000)) + if((floor(ej157_dc_today_ymd / 100) - 100 * floor(ej157_dc_today_ymd / 10000)) <= 2, 9, -3)) + 2) / 5) + ej157_dc_today_ymd - 100 * floor(ej157_dc_today_ymd / 100)",
+        "decimals": 0,
+        "plain": true
+      }
+    },
+    {
+      "nameId": "ej157_dc_court_past_check",
+      "_why": "Scenario rollout, December 15, 2026 (queue #65, ej157): an ex parte application is considered on a date the court sets; the other side is told by 10 a.m. the court day before, absent exceptional circumstances (Cal. Rules of Court, rule 3.1203(a)), and the papers are filed and served before the court considers it (form EJ-157-INFO, Rev. January 1, 2026, items 4 and 5). A date for the court to consider the application that has already passed holds Next, with how to get a new one.",
+      "formula": {
+        "expr": "ej157_dc_court_n < ej157_dc_today_n",
+        "when": "ej158_court_date"
+      },
+      "holdWhere": [
+        "ej158_court_date"
+      ],
+      "fillDate": {
+        "days": 7
+      },
+      "holdNext": "That date has already passed. The court considers this application on a date it sets, and you file your papers and tell the other side before then (California Rules of Court, rule 3.1203; form EJ-157-INFO, items 4 and 5). Ask the clerk at the court that issued the judgment when it hears ex parte applications, and give that new date here."
+    },
+    {
+      "nameId": "ej157_dc_notice_after_check",
+      "_why": "Scenario rollout, December 15, 2026 (queue #65, ej157): an ex parte application is considered on a date the court sets; the other side is told by 10 a.m. the court day before, absent exceptional circumstances (Cal. Rules of Court, rule 3.1203(a)), and the papers are filed and served before the court considers it (form EJ-157-INFO, Rev. January 1, 2026, items 4 and 5). Notice given after the date the court considers the application can't be notice of it.",
+      "formula": {
+        "expr": "!blank(ej158_court_date) && ej157_dc_notice_n > ej157_dc_court_n",
+        "when": "ej158_notice_date"
+      },
+      "holdWhere": [
+        "ej158_notice_date"
+      ],
+      "fillDate": {
+        "days": 6
+      },
+      "holdNext": "The other side is told before the court considers the application: by 10 a.m. the court day before, unless there are exceptional circumstances (California Rules of Court, rule 3.1203(a)). The notice date you gave comes after the date the court considers it. Fix the date that is wrong."
+    },
+    {
+      "nameId": "ej157_dc_notice_same_day_check",
+      "_why": "Scenario rollout, December 15, 2026 (queue #65, ej157): an ex parte application is considered on a date the court sets; the other side is told by 10 a.m. the court day before, absent exceptional circumstances (Cal. Rules of Court, rule 3.1203(a)), and the papers are filed and served before the court considers it (form EJ-157-INFO, Rev. January 1, 2026, items 4 and 5). 'By 10 a.m. the court day before' with notice given on the court's own date contradicts itself (EJ-158 item 3a(3)).",
+      "formula": {
+        "expr": "ej158_by_10 == 1 && !blank(ej158_court_date) && ej157_dc_notice_n == ej157_dc_court_n",
+        "when": "ej158_notice_date"
+      },
+      "holdWhere": [
+        "ej158_notice_date",
+        "ej158_timing"
+      ],
+      "fillDate": {
+        "days": 6
+      },
+      "holdNext": "You chose notice by 10 a.m. the court day before, but the notice date is the same day the court considers the application. If you gave notice that day, choose the other answer and explain the exceptional circumstances (California Rules of Court, rule 3.1203(a); form EJ-158, item 3a(3))."
+    },
+    {
+      "nameId": "ej157_dc_served_after_check",
+      "_why": "Scenario rollout, December 15, 2026 (queue #65, ej157): an ex parte application is considered on a date the court sets; the other side is told by 10 a.m. the court day before, absent exceptional circumstances (Cal. Rules of Court, rule 3.1203(a)), and the papers are filed and served before the court considers it (form EJ-157-INFO, Rev. January 1, 2026, items 4 and 5). Copies served after the date the court considers the application aren't served before the court appearance (EJ-157-INFO item 4).",
+      "formula": {
+        "expr": "!blank(ej158_court_date) && ej157_dc_served_n > ej157_dc_court_n",
+        "when": "ej158_served_date"
+      },
+      "holdWhere": [
+        "ej158_served_date"
+      ],
+      "fillDate": {
+        "days": 5
+      },
+      "holdNext": "The other side gets copies of your papers before the court considers the application, if at all possible (form EJ-157-INFO, item 4). The date you gave comes after the date the court considers it. Fix the date that is wrong."
+    },
+    {
+      "nameId": "ej157_dc_spread_total_check",
+      "_why": "Scenario rollout, December 15, 2026 (queue #65, ej157): an ex parte application is considered on a date the court sets; the other side is told by 10 a.m. the court day before, absent exceptional circumstances (Cal. Rules of Court, rule 3.1203(a)), and the papers are filed and served before the court considers it (form EJ-157-INFO, Rev. January 1, 2026, items 4 and 5). Item 5b: the amounts spread across accounts can't add up to more than the exemption on form EJ-156 ($2,325 from July 1, 2026; Code Civ. Proc. sec. 704.220(a), adjusted each July 1: change this amount with the subtitles and the guide).",
+      "formula": {
+        "expr": "ej157_spread_1_amount + ej157_spread_2_amount + ej157_spread_3_amount + ej157_spread_4_amount + ej157_spread_5_amount + ej157_spread_6_amount + ej157_spread_7_amount + ej157_spread_8_amount > 2325",
+        "when": "ej157_spread_1_amount"
+      },
+      "holdNext": "The amounts you spread across the accounts add up to more than the protected amount, $2,325 from July 1, 2026 (Code of Civil Procedure section 704.220(a); form EJ-156). The total can't be more than that (form EJ-157, item 5b). Lower one or more amounts."
+    },
+    {
+      "nameId": "ej157_dc_writ_future_check",
+      "_why": "Scenario rollout, December 15, 2026 (queue #65, ej157): an ex parte application is considered on a date the court sets; the other side is told by 10 a.m. the court day before, absent exceptional circumstances (Cal. Rules of Court, rule 3.1203(a)), and the papers are filed and served before the court considers it (form EJ-157-INFO, Rev. January 1, 2026, items 4 and 5). The writ is issued before any levy on it; a date still to come can't be its date of issue (EJ-157 item 3).",
+      "formula": {
+        "expr": "ej157_dc_writ_n > ej157_dc_today_n",
+        "when": "ej157_writ_date"
+      },
+      "holdWhere": [
+        "ej157_writ_date"
+      ],
+      "fillDate": {
+        "days": -30
+      },
+      "holdNext": "That date hasn't come yet. Give the date the Writ of Execution was issued. It's on the writ (form EJ-130) and on the Notice of Levy."
     },
     {
       "nameId": "ej157_applicant_name",
@@ -13008,6 +13481,10 @@
       "question": {
         "maximum": {
           "values": {
+            "ej157_levy_kind": "Money in the judgment debtor's bank or credit union accounts",
+            "ej157_levy_kind_dropdown": "Money in the judgment debtor's bank or credit union accounts",
+            "ej157_account_count": "Yes, more than one",
+            "ej157_account_count_dropdown": "Yes, more than one",
             "ej157_court_address": "ej157_court_street Maria Elena Rodriguez-Vasquez 1847 N[end], ej157_court_city Maria E[end], 90210",
             "ej157_court_county_name": "ej157_court_county_name Mariax[end]",
             "ej157_court_branch": "ej157_court_branch Maria Elena Rodriguez-Vasquez 1847 N[end]",
@@ -13083,7 +13560,6 @@
             "ej157_spread_8_amount": "$100",
             "ej157_judgment_kind": "The judgment is for another kind of debt",
             "ej157_judgment_kind_dropdown": "The judgment is for another kind of debt",
-            "ej157_writ_date": "2024-06-15",
             "ej157_writ_copy": "Yes",
             "ej157_writ_copy_dropdown": "Yes",
             "ej157_levy": "12",
@@ -13119,7 +13595,6 @@
             "ej157_urgent_facts": "Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and wou[cont] Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring forx[end]",
             "ej157_fee_waiver": "Yes",
             "ej157_fee_waiver_dropdown": "Yes",
-            "ej158_court_date": "2024-06-15",
             "ej158_court_time": "~t_time[end]",
             "ej158_court_dept": "~ourt_dept[end]",
             "ej158_declarant": "Your lawyer",
@@ -13135,7 +13610,6 @@
             "ej158_told_the_judgment_creditor_s_lawyer": true,
             "ej158_told_someone_else": true,
             "ej158_told_other_name": "ej158_told_other_name Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Lo[end]",
-            "ej158_notice_date": "2024-06-15",
             "ej158_notice_time": "~e_time",
             "ej158_notice_ampm": "p.m.",
             "ej158_notice_ampm_p_m": true,
@@ -13165,7 +13639,6 @@
             "ej158_served_to_the_judgment_creditor_s_lawyer": true,
             "ej158_served_to_someone_else": true,
             "ej158_served_other_name": "ej158_served_other_name Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Losx[end]",
-            "ej158_served_date": "2024-06-15",
             "ej158_served_time": "~d_time",
             "ej158_served_ampm": "p.m.",
             "ej158_served_ampm_p_m": true,
@@ -13593,6 +14066,8 @@
             "fw001_reason_not_enough_income": true,
             "fw001_request_payments": true,
             "fw001_other_facts_yes": true,
+            "ej157_levy_kind_accounts": true,
+            "ej157_account_count_many": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -13603,6 +14078,8 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-114",
+            "question-container-115",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -13683,10 +14160,14 @@
             "question-container-108"
           ],
           "markers": true,
-          "logic": "19426:e0uxmh"
+          "logic": "20159:205v1t"
         },
         "minimum": {
           "values": {
+            "ej157_levy_kind": "Money in the judgment debtor's bank or credit union accounts",
+            "ej157_levy_kind_dropdown": "Money in the judgment debtor's bank or credit union accounts",
+            "ej157_account_count": "Yes, more than one",
+            "ej157_account_count_dropdown": "Yes, more than one",
             "ej157_court_address": "ej157_court_street, ej157_court_city, 90210",
             "ej157_court_county_name": "ej157_court_county_name",
             "ej157_court_branch": "ej157_court_branch",
@@ -13731,7 +14212,6 @@
             "ej157_one_bank": "ej157_one_bank",
             "ej157_judgment_kind": "The judgment is for another kind of debt",
             "ej157_judgment_kind_dropdown": "The judgment is for another kind of debt",
-            "ej157_writ_date": "2024-06-15",
             "ej157_writ_copy": "No",
             "ej157_writ_copy_dropdown": "No",
             "ej157_writ_why_not": "ej157_writ_why_not",
@@ -13747,7 +14227,6 @@
             "ej157_urgent_facts": "ej157_urgent_facts",
             "ej157_fee_waiver": "No",
             "ej157_fee_waiver_dropdown": "No",
-            "ej158_court_date": "2024-06-15",
             "ej158_court_time": "ej158_court_time",
             "ej158_court_dept": "ej158_court_dept",
             "ej158_place": "Another address",
@@ -13832,6 +14311,8 @@
             "ej158_waiver": true,
             "ej158_served_no": true,
             "ej158_not_served_why_for_the_reasons_i_gave_for_not_giving_notice": true,
+            "ej157_levy_kind_accounts": true,
+            "ej157_account_count_many": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -13842,6 +14323,8 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-114",
+            "question-container-115",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -13878,13 +14361,17 @@
             "question-container-86"
           ],
           "markers": true,
-          "logic": "19426:e0uxmh"
+          "logic": "20159:205v1t"
         },
-        "bakedAt": "2026-12-10T01:26:54.963Z"
+        "bakedAt": "2026-12-22T22:16:58.336Z"
       },
       "section": {
         "maximum": {
           "values": {
+            "ej157_levy_kind": "Money in the judgment debtor's bank or credit union accounts",
+            "ej157_levy_kind_dropdown": "Money in the judgment debtor's bank or credit union accounts",
+            "ej157_account_count": "Yes, more than one",
+            "ej157_account_count_dropdown": "Yes, more than one",
             "ej157_court_address": "ej157_court_street Maria Elena Rodriguez-Vasquez 1847 N[end], ej157_court_city Maria E[end], 90210",
             "ej157_court_county_name": "ej157_court_county_name Mariax[end]",
             "ej157_court_branch": "ej157_court_branch Maria Elena Rodriguez-Vasquez 1847 N[end]",
@@ -13960,7 +14447,6 @@
             "ej157_spread_8_amount": "$100",
             "ej157_judgment_kind": "The judgment is for another kind of debt",
             "ej157_judgment_kind_dropdown": "The judgment is for another kind of debt",
-            "ej157_writ_date": "2024-06-15",
             "ej157_writ_copy": "Yes",
             "ej157_writ_copy_dropdown": "Yes",
             "ej157_levy": "12",
@@ -13996,7 +14482,6 @@
             "ej157_urgent_facts": "Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and wou[cont] Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring forx[end]",
             "ej157_fee_waiver": "Yes",
             "ej157_fee_waiver_dropdown": "Yes",
-            "ej158_court_date": "2024-06-15",
             "ej158_court_time": "~t_time[end]",
             "ej158_court_dept": "~ourt_dept[end]",
             "ej158_declarant": "Your lawyer",
@@ -14012,7 +14497,6 @@
             "ej158_told_the_judgment_creditor_s_lawyer": true,
             "ej158_told_someone_else": true,
             "ej158_told_other_name": "ej158_told_other_name Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Lo[end]",
-            "ej158_notice_date": "2024-06-15",
             "ej158_notice_time": "~e_time",
             "ej158_notice_ampm": "p.m.",
             "ej158_notice_ampm_p_m": true,
@@ -14042,7 +14526,6 @@
             "ej158_served_to_the_judgment_creditor_s_lawyer": true,
             "ej158_served_to_someone_else": true,
             "ej158_served_other_name": "ej158_served_other_name Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Losx[end]",
-            "ej158_served_date": "2024-06-15",
             "ej158_served_time": "~d_time",
             "ej158_served_ampm": "p.m.",
             "ej158_served_ampm_p_m": true,
@@ -14470,6 +14953,8 @@
             "fw001_reason_not_enough_income": true,
             "fw001_request_payments": true,
             "fw001_other_facts_yes": true,
+            "ej157_levy_kind_accounts": true,
+            "ej157_account_count_many": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -14480,6 +14965,8 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-114",
+            "question-container-115",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -14560,10 +15047,14 @@
             "question-container-108"
           ],
           "markers": true,
-          "logic": "19419:w2o8ss"
+          "logic": "20159:205v1t"
         },
         "minimum": {
           "values": {
+            "ej157_levy_kind": "Money in the judgment debtor's bank or credit union accounts",
+            "ej157_levy_kind_dropdown": "Money in the judgment debtor's bank or credit union accounts",
+            "ej157_account_count": "Yes, more than one",
+            "ej157_account_count_dropdown": "Yes, more than one",
             "ej157_court_address": "ej157_court_street, ej157_court_city, 90210",
             "ej157_court_county_name": "ej157_court_county_name",
             "ej157_court_branch": "ej157_court_branch",
@@ -14608,7 +15099,6 @@
             "ej157_one_bank": "ej157_one_bank",
             "ej157_judgment_kind": "The judgment is for another kind of debt",
             "ej157_judgment_kind_dropdown": "The judgment is for another kind of debt",
-            "ej157_writ_date": "2024-06-15",
             "ej157_writ_copy": "No",
             "ej157_writ_copy_dropdown": "No",
             "ej157_writ_why_not": "ej157_writ_why_not",
@@ -14624,7 +15114,6 @@
             "ej157_urgent_facts": "ej157_urgent_facts",
             "ej157_fee_waiver": "No",
             "ej157_fee_waiver_dropdown": "No",
-            "ej158_court_date": "2024-06-15",
             "ej158_court_time": "ej158_court_time",
             "ej158_court_dept": "ej158_court_dept",
             "ej158_place": "Another address",
@@ -14709,6 +15198,8 @@
             "ej158_waiver": true,
             "ej158_served_no": true,
             "ej158_not_served_why_for_the_reasons_i_gave_for_not_giving_notice": true,
+            "ej157_levy_kind_accounts": true,
+            "ej157_account_count_many": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -14719,6 +15210,8 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-114",
+            "question-container-115",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -14755,11 +15248,11 @@
             "question-container-86"
           ],
           "markers": true,
-          "logic": "19419:w2o8ss"
+          "logic": "20159:205v1t"
         },
-        "bakedAt": "2026-12-10T01:27:11.742Z"
+        "bakedAt": "2026-12-22T22:16:58.336Z"
       }
     },
-    "bakedAt": "2026-12-10T01:27:11.742Z"
+    "bakedAt": "2026-12-22T22:16:58.338Z"
   }
 }

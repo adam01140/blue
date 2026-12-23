@@ -99,6 +99,20 @@ function pageOptions(folder, name) {
   return pageQuestions[folder][name] || null;
 }
 
+// Whether the interview can draw a page for more space (an overflow link in its published gui.json: a long answer, or
+// a caption's other parties). That page downloads as an MC-025 sheet and js/my-documents.js packetHas counts it as
+// MC-025, so a step may wait on it ("if": { "anyForms": ["MC-025"] }) though MC-025 isn't one of the blank forms
+// packets.json lists. SC-136's step for its extra-parties page was refused until December 15, 2026
+// (website/tests/check-guides-overflow.test.js).
+const morePages = {};
+function makesMoreSpacePages(folder) {
+  if (!(folder in morePages)) {
+    try { morePages[folder] = (JSON.parse(fs.readFileSync(path.join(PUBLIC, 'Forms', folder, 'gui.json'), 'utf8')).overflowLinks || []).length > 0; }
+    catch (e) { morePages[folder] = false; }
+  }
+  return morePages[folder];
+}
+
 let allWords = 0, allSentences = 0;
 Object.entries(guides).forEach(([id, g]) => {
   const card = cards.find((c) => c.id === id);
@@ -196,6 +210,7 @@ Object.entries(guides).forEach(([id, g]) => {
     const stepProblem = stepCountProblem(steps);
     if (stepProblem) bad(id, f + ' has ' + stepProblem);
     const codes = new Set(((packets[f] || {}).forms || []).flatMap((x) => String(x.code).split('/')).concat(((packets[f] || {}).forms || []).map((x) => x.code)));
+    if (codes.size && makesMoreSpacePages(f)) codes.add('MC-025');
     steps.forEach((s, k) => {
       plain(id, f + '[' + k + ']', s.text);
       sentences(s.text || '').forEach((x) => { allWords += words(x); allSentences++; });
@@ -229,6 +244,32 @@ Object.entries(guides).forEach(([id, g]) => {
   // court" on every interview, the living trust's and the USCIS forms' too: independent review, December 1, 2026).
   if (g.destination && typeof g.destination === 'object') Object.keys(g.destination).forEach((f) => { if (!want.includes(f)) bad(id, '"destination" names ' + f + ', which isn\'t behind this card'); });
   want.forEach((f) => rules.problemsFor(destinations, g, f, (g.checklists || {})[f] || []).forEach((p) => bad(id, p)));
+  // A finish line that follows the answers ("destinationWhen", December 15, 2026): its folders are behind this card, and
+  // its "if" reads the page as a checklist step's does (js/my-documents.js drawFinishLine uses the same test).
+  if (g.destinationWhen !== undefined) {
+    if (!g.destinationWhen || typeof g.destinationWhen !== 'object' || Array.isArray(g.destinationWhen)) bad(id, '"destinationWhen" must be { "<folder>": [ { "if", "kind" } ] }');
+    else Object.keys(g.destinationWhen).forEach((f) => {
+      if (!want.includes(f)) { bad(id, '"destinationWhen" names ' + f + ', which isn\'t behind this card'); return; }
+      const codes = new Set(((packets[f] || {}).forms || []).flatMap((x) => String(x.code).split('/')));
+      if (codes.size && makesMoreSpacePages(f)) codes.add('MC-025');
+      [].concat(g.destinationWhen[f] || []).forEach((v, k) => {
+        const at = f + ' destinationWhen[' + k + ']';
+        const c = (v && v.if) || {};
+        Object.keys(c).filter((key) => !['anyForms', 'ticked', 'answer', 'answerNot', 'answerAny'].includes(key)).forEach((key) => bad(id, at + ' "if" has ' + key + ', which js/my-documents.js doesn\'t read'));
+        ['answer', 'answerNot', 'answerAny'].forEach((kind) => Object.keys(c[kind] || {}).forEach((n) => {
+          if (!pageHas(f, n)) { bad(id, at + ' "if" ' + kind + ' names ' + n + ', which its interview\'s page doesn\'t have'); return; }
+          const opts = pageOptions(f, n);
+          [].concat(c[kind][n]).forEach((w) => {
+            w = String(w);
+            const ok = !opts || (w.slice(-1) === '*' ? opts.some((o) => o.indexOf(w.slice(0, -1)) === 0) : opts.includes(w));
+            if (!ok) bad(id, at + ' "if" ' + kind + ' ' + n + ' = "' + w + '" is none of its answers');
+          });
+        }));
+        (c.ticked || []).forEach((n) => { if (!pageHas(f, n)) bad(id, at + ' "if" ticked names ' + n + ', which its interview\'s page doesn\'t have'); });
+        (c.anyForms || []).forEach((x) => { if (codes.size && !codes.has(x)) bad(id, at + ' names ' + x + ', which isn\'t in its packet'); });
+      });
+    });
+  }
 });
 // No step sends the filer to the clerk or a website for a form that is in their packet or that a live FormStar
 // interview makes (December 9, 2026; the December 2 finding that the checklists sent people to courts.ca.gov or the

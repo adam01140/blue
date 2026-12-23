@@ -47,6 +47,18 @@
                 "type": "checkbox",
                 "nodeId": "tr205_kind_other",
                 "textboxText": ""
+              },
+              {
+                "trigger": "An alcohol or drug violation, like an open container in a car",
+                "type": "checkbox",
+                "nodeId": "tr205_kind_alcohol",
+                "textboxText": ""
+              },
+              {
+                "trigger": "A 'fix-it' ticket I want dismissed by showing I fixed the problem",
+                "type": "checkbox",
+                "nodeId": "tr205_kind_fixit",
+                "textboxText": ""
               }
             ]
           },
@@ -73,6 +85,16 @@
                 "prevQuestion": "19",
                 "prevAnswer": "A ticket that isn't about driving or parking, like a park, noise or transit fare rule",
                 "message": "A trial by written declaration is only for infractions under the Vehicle Code or a local traffic rule made under it (form TR-200). Ask the court's clerk how to contest this ticket."
+              },
+              {
+                "prevQuestion": "19",
+                "prevAnswer": "An alcohol or drug violation, like an open container in a car",
+                "message": "A trial by written declaration isn't allowed for the Vehicle Code's alcohol and drug violations, like an open container in a car (Vehicle Code section 40902). The court hears these in person. Go to court on the date on your ticket. There you can plead not guilty and ask for a trial. The court's self-help center can help for free."
+              },
+              {
+                "prevQuestion": "19",
+                "prevAnswer": "A 'fix-it' ticket I want dismissed by showing I fixed the problem",
+                "message": "You don't need a trial to clear a fix-it ticket. Fix the problem by the due date. Then have the proof of correction on your ticket signed, often by a police officer, show it to the court, and pay the $25 fee (California Courts Self-Help Guide). If you believe you didn't break the law, you can still contest the ticket: choose 'A traffic infraction, like speeding or running a red light' instead."
               }
             ]
           },
@@ -126,7 +148,9 @@
             "A traffic infraction, like speeding or running a red light",
             "A misdemeanor",
             "A parking ticket",
-            "A ticket that isn't about driving or parking, like a park, noise or transit fare rule"
+            "A ticket that isn't about driving or parking, like a park, noise or transit fare rule",
+            "An alcohol or drug violation, like an open container in a car",
+            "A 'fix-it' ticket I want dismissed by showing I fixed the problem"
           ],
           "labels": [],
           "nameId": "tr205_ticket_kind",
@@ -348,6 +372,107 @@
           "labels": [],
           "nameId": "tr205_due_date_ok",
           "placeholder": ""
+        },
+        {
+          "questionId": 21,
+          "text": "What is the due date?",
+          "type": "date",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "20",
+                "prevAnswer": "Yes"
+              },
+              {
+                "prevQuestion": "20",
+                "prevAnswer": "No, the due date has passed"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "It's on your ticket or the court's notice: the date you must appear in court, or a later due date the court gave you. Leave it blank if you can't find it."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "tr205_due_date",
+          "placeholder": "",
+          "required": false
         },
         {
           "questionId": 18,
@@ -2249,7 +2374,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 4,
-  "questionCounter": 21,
+  "questionCounter": 22,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Request for Trial by Written Declaration",
@@ -2384,6 +2509,21 @@
         ],
         "prefix": "People v. "
       }
+    },
+    {
+      "nameId": "tr205_due_passed_check",
+      "_why": "Scenario rollout, December 16, 2026: the request and the bail must reach the clerk by the due date, the appearance date on the Notice to Appear or the extended due date (Cal. Rules of Court, rule 4.210(b)(1), (3), (4)); form TR-200 item 2: 'If the clerk receives the form after the due date, you will not be eligible for trial by written declaration.' A due date before today (current_date MM-DD-YYYY against the date box YYYY-MM-DD) holds Next on the date's page. fillDate dates a filled path a month ahead, so the fill buttons and recorded paths pass on any day.",
+      "formula": {
+        "expr": "digits(tr205_due_date) * 1 < digits(current_date, 5, 4) * 10000 + digits(current_date, 1, 2) * 100 + digits(current_date, 3, 2)",
+        "when": "tr205_due_date"
+      },
+      "fillDate": {
+        "months": 1
+      },
+      "holdWhere": [
+        "tr205_due_date"
+      ],
+      "holdNext": "That date has passed. The court must get this request and the full bail by the due date (California Rules of Court, rule 4.210; form TR-200, item 2). After it, you can't have a trial by written declaration, and you may owe more fines and fees. Contact the court's traffic clerk right away to ask what you can still do. If the date is wrong, fix it to go on."
     }
   ],
   "formActivations": [],
@@ -2470,6 +2610,7 @@
             "question-container-19",
             "question-container-1",
             "question-container-20",
+            "question-container-21",
             "question-container-18",
             "question-container-3",
             "question-container-4",
@@ -2486,7 +2627,7 @@
             "question-container-16"
           ],
           "markers": true,
-          "logic": "6917:s3oq6v"
+          "logic": "7244:1s14q5g"
         },
         "minimum": {
           "values": {
@@ -2539,6 +2680,7 @@
             "question-container-19",
             "question-container-1",
             "question-container-20",
+            "question-container-21",
             "question-container-18",
             "question-container-3",
             "question-container-4",
@@ -2550,9 +2692,9 @@
             "question-container-16"
           ],
           "markers": true,
-          "logic": "6917:s3oq6v"
+          "logic": "7244:1s14q5g"
         },
-        "bakedAt": "2026-12-11T03:27:27.600Z"
+        "bakedAt": "2026-12-16T08:41:35.066Z"
       },
       "section": {
         "maximum": {
@@ -2622,6 +2764,7 @@
             "question-container-19",
             "question-container-1",
             "question-container-20",
+            "question-container-21",
             "question-container-18",
             "question-container-3",
             "question-container-4",
@@ -2638,7 +2781,7 @@
             "question-container-16"
           ],
           "markers": true,
-          "logic": "6910:104yw6i"
+          "logic": "7244:1s14q5g"
         },
         "minimum": {
           "values": {
@@ -2691,6 +2834,7 @@
             "question-container-19",
             "question-container-1",
             "question-container-20",
+            "question-container-21",
             "question-container-18",
             "question-container-3",
             "question-container-4",
@@ -2702,11 +2846,11 @@
             "question-container-16"
           ],
           "markers": true,
-          "logic": "6910:104yw6i"
+          "logic": "7244:1s14q5g"
         },
-        "bakedAt": "2026-12-11T03:27:41.691Z"
+        "bakedAt": "2026-12-16T08:41:35.066Z"
       }
     },
-    "bakedAt": "2026-12-11T03:27:41.691Z"
+    "bakedAt": "2026-12-16T08:41:35.068Z"
   }
 }

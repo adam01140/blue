@@ -5,12 +5,133 @@
       "sectionName": "The Case",
       "questions": [
         {
+          "questionId": 17,
+          "text": "What is this declaration for?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "To give the court facts that go with a request, a response or a hearing",
+                "type": "checkbox",
+                "nodeId": "mc030s_purpose_facts",
+                "textboxText": ""
+              },
+              {
+                "trigger": "To ask the court to order something",
+                "type": "checkbox",
+                "nodeId": "mc030s_purpose_order",
+                "textboxText": ""
+              },
+              {
+                "trigger": "To answer a Request for Order (form FL-300) the other side filed in a family case",
+                "type": "checkbox",
+                "nodeId": "mc030s_purpose_fl300_answer",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "17",
+                "prevAnswer": "To ask the court to order something",
+                "message": "A declaration tells the court facts, but it can't ask for an order on its own. To ask for an order, you file a request or motion that says what you want and gives notice of the hearing, and you put your declaration with it (California Rules of Court, rule 3.1112). In a family case, the request is a Request for Order (form FL-300; rule 5.92), and FormStar's \"Request for Order: custody, visitation or support\" fills it in. If you're filing a request and want to add facts, choose the first answer. Your court's self-help center can help."
+              },
+              {
+                "prevQuestion": "17",
+                "prevAnswer": "To answer a Request for Order (form FL-300) the other side filed in a family case",
+                "message": "In a family case, the answer to a Request for Order goes on a Responsive Declaration to Request for Order (form FL-320; California Rules of Court, rule 5.92). FormStar's \"Response to a Request for Order\" fills it in. Statements from you or your witnesses can go with it: a witness making a statement chooses the first answer here."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "A declaration is a written statement of facts that you sign under penalty of perjury. It tells the court facts. It doesn't ask the court for anything on its own."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "To give the court facts that go with a request, a response or a hearing",
+            "To ask the court to order something",
+            "To answer a Request for Order (form FL-300) the other side filed in a family case"
+          ],
+          "labels": [],
+          "nameId": "mc030s_purpose",
+          "placeholder": ""
+        },
+        {
           "questionId": 1,
           "text": "Which court is the case in?",
           "type": "multipleTextboxes",
           "logic": {
-            "enabled": false,
-            "conditions": []
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "17",
+                "prevAnswer": "To give the court facts that go with a request, a response or a hearing"
+              }
+            ]
           },
           "jump": {
             "enabled": false,
@@ -180,8 +301,13 @@
           "text": "Who is the plaintiff or petitioner?",
           "type": "text",
           "logic": {
-            "enabled": false,
-            "conditions": []
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "17",
+                "prevAnswer": "To give the court facts that go with a request, a response or a hearing"
+              }
+            ]
           },
           "jump": {
             "enabled": false,
@@ -1320,7 +1446,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "They go at the top of the form under your name. Fax and email are optional."
+            "text": "They go at the top of the form under your name. Leave the phone number blank if you have no phone. Fax and email are optional."
           },
           "infoBox": {
             "enabled": false,
@@ -1399,7 +1525,8 @@
               "label": "Phone number",
               "nodeId": "mc030s_me_phone",
               "order": 5,
-              "prefill": ""
+              "prefill": "",
+              "required": "optional"
             },
             {
               "type": "phone",
@@ -1508,7 +1635,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "Their name, address and phone number go at the top of the form. Fax and email are optional."
+            "text": "Their name and address go at the top of the form. Leave the phone number blank if they have no phone. Fax and email are optional."
           },
           "infoBox": {
             "enabled": false,
@@ -1594,7 +1721,8 @@
               "label": "Phone number",
               "nodeId": "mc030s_fil_phone",
               "order": 6,
-              "prefill": ""
+              "prefill": "",
+              "required": "optional"
             },
             {
               "type": "phone",
@@ -2361,7 +2489,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 4,
-  "questionCounter": 17,
+  "questionCounter": 18,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Declaration",
@@ -3225,6 +3353,8 @@
       "question": {
         "maximum": {
           "values": {
+            "mc030s_purpose": "To give the court facts that go with a request, a response or a hearing",
+            "mc030s_purpose_dropdown": "To give the court facts that go with a request, a response or a hearing",
             "mc030s_court_address": "mc030s_court_street Maria Elena Rodriguez[end], mc030s_court_city[end]",
             "mc030s_court_county_name": "~30s_court_county_name[end]",
             "mc030s_court_branch": "mc030s_court_branch Maria Elena Rodriguez[end]",
@@ -3323,6 +3453,7 @@
             "mc030s_role_lawyer": true,
             "mc030s_side_other": true,
             "mc030s_files_lawyer": true,
+            "mc030s_purpose_facts": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -3333,6 +3464,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-17",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -3346,10 +3478,12 @@
             "question-container-16"
           ],
           "markers": true,
-          "logic": "3212:2ewng0"
+          "logic": "3717:168tuft"
         },
         "minimum": {
           "values": {
+            "mc030s_purpose": "To give the court facts that go with a request, a response or a hearing",
+            "mc030s_purpose_dropdown": "To give the court facts that go with a request, a response or a hearing",
             "mc030s_court_address": "mc030s_court_street, mc030s_court_city",
             "mc030s_court_county_name": "mc030s_court_county_name",
             "mc030s_court_branch": "mc030s_court_branch",
@@ -3402,6 +3536,7 @@
             "mc030s_sig_name": "mc030s_name",
             "mc030s_role_other": true,
             "mc030s_files_me": true,
+            "mc030s_purpose_facts": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -3412,6 +3547,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-17",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -3424,13 +3560,15 @@
             "question-container-12"
           ],
           "markers": true,
-          "logic": "3212:2ewng0"
+          "logic": "3717:168tuft"
         },
-        "bakedAt": "2026-12-10T22:23:13.052Z"
+        "bakedAt": "2026-12-22T00:20:53.003Z"
       },
       "section": {
         "maximum": {
           "values": {
+            "mc030s_purpose": "To give the court facts that go with a request, a response or a hearing",
+            "mc030s_purpose_dropdown": "To give the court facts that go with a request, a response or a hearing",
             "mc030s_court_address": "mc030s_court_street Maria Elena Rodriguez[end], mc030s_court_city[end]",
             "mc030s_court_county_name": "~30s_court_county_name[end]",
             "mc030s_court_branch": "mc030s_court_branch Maria Elena Rodriguez[end]",
@@ -3529,6 +3667,7 @@
             "mc030s_role_lawyer": true,
             "mc030s_side_other": true,
             "mc030s_files_lawyer": true,
+            "mc030s_purpose_facts": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -3539,6 +3678,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-17",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -3552,10 +3692,12 @@
             "question-container-16"
           ],
           "markers": true,
-          "logic": "3208:113lwys"
+          "logic": "3717:168tuft"
         },
         "minimum": {
           "values": {
+            "mc030s_purpose": "To give the court facts that go with a request, a response or a hearing",
+            "mc030s_purpose_dropdown": "To give the court facts that go with a request, a response or a hearing",
             "mc030s_court_address": "mc030s_court_street, mc030s_court_city",
             "mc030s_court_county_name": "mc030s_court_county_name",
             "mc030s_court_branch": "mc030s_court_branch",
@@ -3608,6 +3750,7 @@
             "mc030s_sig_name": "mc030s_name",
             "mc030s_role_other": true,
             "mc030s_files_me": true,
+            "mc030s_purpose_facts": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -3618,6 +3761,7 @@
             "user_zip": "90210"
           },
           "shown": [
+            "question-container-17",
             "question-container-1",
             "question-container-2",
             "question-container-3",
@@ -3630,11 +3774,11 @@
             "question-container-12"
           ],
           "markers": true,
-          "logic": "3208:113lwys"
+          "logic": "3717:168tuft"
         },
-        "bakedAt": "2026-12-10T22:23:27.155Z"
+        "bakedAt": "2026-12-22T00:20:53.003Z"
       }
     },
-    "bakedAt": "2026-12-10T22:23:27.155Z"
+    "bakedAt": "2026-12-22T00:20:53.011Z"
   }
 }

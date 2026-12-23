@@ -245,6 +245,35 @@
         }
       },
       {
+        "text": "Adult child: before you file, have each adult child who agreed sign and date their NC-311 (item 3a). Without it, the court can't order a new birth certificate for an adult child who is living and able to sign.",
+        "if": {
+          "answerAny": {
+            "nc300_k1_consent": [
+              "My child will sign it"
+            ],
+            "nc300_k2_consent": [
+              "My child will sign it"
+            ],
+            "nc300_k3_consent": [
+              "My child will sign it"
+            ],
+            "nc300_k4_consent": [
+              "My child will sign it"
+            ]
+          }
+        }
+      },
+      {
+        "text": "Before you file, have your spouse sign and date NC-312 (item 3a). With that signature, the court can order the new marriage certificate without your spouse being served.",
+        "if": {
+          "answer": {
+            "nc300_mar_spouse_signs": [
+              "My spouse will sign it"
+            ]
+          }
+        }
+      },
+      {
         "text": "Ask if your court has local forms. Adults (NC-300) need the original and 1 copy of each form. For a minor (NC-500) or a name-only petition (NC-200), make 2 copies."
       },
       {
@@ -260,7 +289,7 @@
         }
       },
       {
-        "text": "New marriage certificate, and your spouse didn't sign NC-312? Within 4 weeks of the court's order, have your spouse served. Another adult gives them the Order to Show Cause (NC-325) and the petition. File the proof (NC-321).",
+        "text": "New marriage certificate, and your spouse didn't sign NC-312? Within 4 weeks of the court's order, have your spouse served with the Order to Show Cause (NC-325) and the petition by another adult, not you. In California, it must be handed to them. Outside California, it may be mailed first-class, return receipt requested. File the proof (NC-321).",
         "if": {
           "anyForms": [
             "NC-325",
@@ -274,7 +303,25 @@
           "anyForms": [
             "NC-520",
             "NC-521"
-          ]
+          ],
+          "answer": {
+            "nc500_parents": [
+              "The child has a living parent who is not signing this petition"
+            ]
+          }
+        }
+      },
+      {
+        "text": "Guardian, and the child's parents have died or can't be found? Within 4 weeks of the order, have each living grandparent served with the Order to Show Cause (NC-520) and the petition. In California, it must be handed to them. Outside California, it may be mailed first-class, return receipt requested. File a proof for each one (NC-521).",
+        "if": {
+          "anyForms": [
+            "NC-521"
+          ],
+          "answer": {
+            "nc500_gp": [
+              "Yes"
+            ]
+          }
         }
       },
       {
@@ -302,6 +349,26 @@
       },
       {
         "text": "For a new California birth certificate, send a certified copy to the California Department of Public Health, Vital Records, and pay its fee. Use copies to update your other IDs."
+      },
+      {
+        "text": "For a new confidential marriage certificate, send a certified copy of the order, with an application and the fee, to the county clerk of the county that issued your marriage license.",
+        "if": {
+          "answer": {
+            "nc300_mar_conf": [
+              "It is confidential"
+            ]
+          }
+        }
+      },
+      {
+        "text": "For a new marriage certificate, send a certified copy of the order, with an application and the fee, to the California Department of Public Health, Vital Records.",
+        "if": {
+          "answer": {
+            "nc300_mar_conf": [
+              "It is not confidential"
+            ]
+          }
+        }
       }
     ]
   }

@@ -32,6 +32,14 @@
           "card": "ro-respond-ask"
         },
         {
+          "text": "The judge already decided, and you want the order changed or ended",
+          "card": "ro-change-ask"
+        },
+        {
+          "text": "Your case is about a gun violence, workplace violence or school violence order: ask your court's self-help center",
+          "card": null
+        },
+        {
           "text": "You need to move a small claims trial",
           "card": "sc-150"
         }
@@ -70,7 +78,7 @@
       },
       {
         "name": "Serving forms, as your answers need",
-        "text": "A request for sheriff service (SER-001), and a proof of service: DV-200, CH-200 or EA-200 if handed over, DV-250 or POS-040 if mailed."
+        "text": "A request for sheriff service (SER-001), and the server's proof of service: for papers handed over, DV-200, CH-200, EA-200 or FL-330; for papers mailed, DV-250 or POS-040."
       },
       {
         "name": "Extra pages (MC-025), if you need them",
@@ -211,6 +219,24 @@
         "text": "Read your request and sign it. The forms you sign are dated today. If you sign on a later day, cross out the date and write the day you sign. On the order form for the judge, fill in only the parts marked for you. The judge fills in the rest."
       },
       {
+        "text": "You sign the request as the child's guardian ad litem. Your name is printed under the signature line.",
+        "if": {
+          "answer": {
+            "roc_situation": "I'm the guardian ad litem for a child under 12 who is a party in the case"
+          }
+        }
+      },
+      {
+        "text": "Attach a copy of your temporary restraining order (DV-110, CH-110 or EA-110) to your request, if you have one.",
+        "if": {
+          "ticked": [
+            "dv115_trq_yes",
+            "ch115_trq_yes",
+            "ea115_trq_yes"
+          ]
+        }
+      },
+      {
         "text": "Attach the extra-space page (MC-025) behind the page it continues.",
         "if": {
           "anyForms": [
@@ -228,16 +254,36 @@
         "text": "If the judge signed it, file (turn in) both forms with the clerk. The clerk can make up to 3 stamped copies. Keep at least one to bring to court."
       },
       {
-        "text": "Serve the other side as the signed order says. Serve means an adult 18 or older who is not you gives or mails them the papers."
+        "text": "Serve the restrained person as the signed order says. Serve means an adult 18 or older who is not you hands them the papers, or mails them if the order allows it.",
+        "if": {
+          "answerNot": {
+            "roc_role": "The restrained party (the person the order is against)"
+          }
+        }
       },
       {
-        "text": "If you are the person asking for protection, the other person must get the request, the signed order and your original papers.",
+        "text": "If the order says so, the restrained person must also get your original papers again, with the request and the signed order.",
         "if": {
           "anyForms": [
             "DV-115",
             "CH-115",
-            "EA-115"
-          ]
+            "EA-115",
+            "DV-715",
+            "CH-715",
+            "EA-715",
+            "DV-315"
+          ],
+          "answerNot": {
+            "roc_role": "The restrained party (the person the order is against)"
+          }
+        }
+      },
+      {
+        "text": "The signed order says whether the protected person must be handed the papers, can get them by mail, or doesn't need them. An adult 18 or older who is not you serves them.",
+        "if": {
+          "answer": {
+            "roc_role": "The restrained party (the person the order is against)"
+          }
         }
       },
       {
@@ -249,20 +295,49 @@
         }
       },
       {
-        "text": "If the papers were handed over, the server fills out the Proof of Personal Service in your packet (DV-200, CH-200 or EA-200). Make 2 copies.",
+        "text": "If the restrained person was handed the papers, the server fills out the Proof of Personal Service in your packet (DV-200). Make 2 copies.",
         "if": {
           "anyForms": [
-            "DV-200",
-            "CH-200",
+            "DV-200"
+          ]
+        }
+      },
+      {
+        "text": "If the restrained person was handed the papers, the server fills out the Proof of Personal Service in your packet (CH-200). Make 2 copies.",
+        "if": {
+          "anyForms": [
+            "CH-200"
+          ]
+        }
+      },
+      {
+        "text": "If the restrained person was handed the papers, the server fills out the Proof of Personal Service in your packet (EA-200). Make 2 copies.",
+        "if": {
+          "anyForms": [
             "EA-200"
           ]
         }
       },
       {
-        "text": "If the papers were mailed, the server fills out the proof of service by mail in your packet. That's DV-250, or POS-040 for civil harassment and elder abuse. Make 2 copies.",
+        "text": "If the protected person was handed the papers, the server fills out the Proof of Personal Service in your packet (FL-330). Make 2 copies.",
         "if": {
           "anyForms": [
-            "DV-250",
+            "FL-330"
+          ]
+        }
+      },
+      {
+        "text": "If the papers were mailed, the server fills out the Proof of Service by Mail in your packet (DV-250). Make 2 copies.",
+        "if": {
+          "anyForms": [
+            "DV-250"
+          ]
+        }
+      },
+      {
+        "text": "If the papers were mailed, the server fills out the Proof of Service by Mail in your packet (POS-040). Make 2 copies.",
+        "if": {
+          "anyForms": [
             "POS-040"
           ]
         }
@@ -271,7 +346,49 @@
         "text": "File the signed proof of service with the clerk before your new court date."
       },
       {
-        "text": "Go to your new court date. Bring at least 2 copies of your papers and the filed proof of service. If you asked for protection and don't go, your temporary order ends."
+        "text": "Go to your new court date. Bring at least 2 copies of your papers and the filed proof of service. If you asked for protection and don't go, your temporary order ends.",
+        "if": {
+          "anyForms": [
+            "DV-115",
+            "CH-115",
+            "EA-115"
+          ],
+          "answerNot": {
+            "roc_role": "The restrained party (the person the order is against)"
+          }
+        }
+      },
+      {
+        "text": "Go to your new court date. Bring at least 2 copies of your papers and the filed proof of service. If you don't go, the judge may not renew your order, and it can end.",
+        "if": {
+          "anyForms": [
+            "DV-715",
+            "CH-715",
+            "EA-715"
+          ],
+          "answerNot": {
+            "roc_role": "The restrained party (the person the order is against)"
+          }
+        }
+      },
+      {
+        "text": "Go to your new court date. Bring at least 2 copies of your papers and the filed proof of service. If you don't go, the judge can decide the request to change the order without you.",
+        "if": {
+          "anyForms": [
+            "DV-315"
+          ],
+          "answerNot": {
+            "roc_role": "The restrained party (the person the order is against)"
+          }
+        }
+      },
+      {
+        "text": "Go to your new court date. Bring at least 2 copies of your papers. If you don't go, the judge can still make orders against you that last up to 5 years.",
+        "if": {
+          "answer": {
+            "roc_role": "The restrained party (the person the order is against)"
+          }
+        }
       }
     ]
   }

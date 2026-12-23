@@ -64,27 +64,76 @@ function referralFor(data, guide, finish) {
   return { kind, text: data.referral[kind].text, html: data.referral[kind].html };
 }
 
-/** Each problem with one interview's kinds against its checklist (the guide's steps, every "if" included). */
+/**
+ * The finish lines that follow the answers (December 15, 2026): a guide's "destinationWhen": { "<folder>": [ { "if":
+ * { ...as a checklist step's "if" }, "kind": "<kind>" }, ... ] }. The finish screen shows the first kind whose "if"
+ * holds for the person's answers, else the interview's own "destination" (js/my-documents.js drawFinishLine). MC-031's
+ * witness was told "print, sign and file them with the court" while her checklist said "You don't file it yourself."
+ */
+function variantsOf(guide, folder) {
+  const w = guide && guide.destinationWhen;
+  return (w && Array.isArray(w[folder])) ? w[folder].filter((v) => v && v.if && v.kind) : [];
+}
+function variantsFor(data, guide, folder) {
+  return variantsOf(guide, folder).filter((v) => data.finish[v.kind])
+    .map((v) => ({ if: v.if, kind: v.kind, line: data.finish[v.kind].line, court: !!data.finish[v.kind].court }));
+}
+const sameIf = (a, b) => JSON.stringify(a || null) === JSON.stringify(b || null);
+
+/**
+ * What one finish kind says against the checklist steps one person gets (their texts): each of its evidence matches a
+ * step, no step contradicts it, and a court kind's steps send the papers nowhere else. "who" names whose checklist it is
+ * in the message. Read by problemsFor (each interview's steps) and tools/tests/content-lint.test.js (each saved
+ * scenario's own steps).
+ */
+function kindProblems(data, kind, texts, who) {
+  const out = [];
+  const k = data.finish[kind];
+  if (!k) return [who + ': destination "' + kind + '" isn\'t in data/destinations.json'];
+  k.evidence.forEach((r) => { if (!texts.some((t) => re(r).test(t))) out.push(who + ': destination "' + kind + '" says "' + k.line + '", but no checklist step matches /' + r + '/'); });
+  k.contradicts.forEach((r) => texts.forEach((t, i) => { const m = t.match(re(r)); if (m) out.push(who + ': destination "' + kind + '" contradicts step ' + (i + 1) + ' ("' + (m[0].trim() || t.slice(0, 70) + '…') + '")'); }));
+  // Papers filed with a court: no step may send them somewhere else instead (another kind's destination step).
+  if (k.court) Object.entries(data.finish).filter(([, o]) => !o.court).forEach(([other, o]) => texts.forEach((t, i) => {
+    const m = t.match(re(o.evidence[0]));
+    if (m) out.push(who + ': destination "' + kind + '" files with a court, but step ' + (i + 1) + ' sends the papers elsewhere ("' + (m[0].trim() || t.slice(0, 70) + '…') + '", destination "' + other + '")');
+  }));
+  return out;
+}
+
+/**
+ * Each problem with one interview's kinds against its checklist (the guide's steps, every "if" included). A step whose
+ * "if" is a variant's own (destinationWhen) is read with that variant's kind, together with the steps everyone gets;
+ * the rest are read with the interview's own kind.
+ */
 function problemsFor(data, guide, folder, steps) {
   const out = [];
   const kind = destinationOf(guide, folder);
-  const texts = (steps || []).map((s) => s.text || '');
+  const variants = variantsOf(guide, folder);
+  const list = steps || [];
+  const forVariant = (s) => s && s.if && variants.some((v) => sameIf(v.if, s.if));
+  const texts = list.filter((s) => !forVariant(s)).map((s) => s.text || '');
   if (!kind) out.push('no "destination" for ' + folder + ' (one of: ' + Object.keys(data.finish).join(', ') + ')');
   else if (!data.finish[kind]) out.push(folder + ': destination "' + kind + '" isn\'t in data/destinations.json');
   else {
     const k = data.finish[kind];
-    k.evidence.forEach((r) => { if (!texts.some((t) => re(r).test(t))) out.push(folder + ': destination "' + kind + '" says "' + k.line + '", but no checklist step matches /' + r + '/'); });
-    k.contradicts.forEach((r) => texts.forEach((t, i) => { const m = t.match(re(r)); if (m) out.push(folder + ': destination "' + kind + '" contradicts step ' + (i + 1) + ' ("' + (m[0].trim() || t.slice(0, 70) + '…') + '")'); }));
-    // Papers filed with a court: no step may send them somewhere else instead (another kind's destination step).
-    if (k.court) Object.entries(data.finish).filter(([, o]) => !o.court).forEach(([other, o]) => texts.forEach((t, i) => {
-      const m = t.match(re(o.evidence[0]));
-      if (m) out.push(folder + ': destination "' + kind + '" files with a court, but step ' + (i + 1) + ' sends the papers elsewhere ("' + (m[0].trim() || t.slice(0, 70) + '…') + '", destination "' + other + '")');
-    }));
+    kindProblems(data, kind, texts, folder).forEach((p) => out.push(p));
     const ref = guide.referral;
     if (!ref) out.push('no "referral" (one of: ' + Object.keys(data.referral).join(', ') + ')');
     else if (!data.referral[ref]) out.push('referral "' + ref + '" isn\'t in data/destinations.json');
     else if (!(k.referrals || []).includes(ref)) out.push(folder + ': referral "' + ref + '" doesn\'t fit destination "' + kind + '" (fits: ' + (k.referrals || []).join(', ') + ')');
   }
+  const w = guide && guide.destinationWhen;
+  if (w && w[folder] !== undefined && !Array.isArray(w[folder])) out.push(folder + ': "destinationWhen" must be a list of { "if", "kind" }');
+  variants.forEach((v, i) => {
+    const at = folder + ' destinationWhen[' + i + ']';
+    if (!data.finish[v.kind]) { out.push(at + ': destination "' + v.kind + '" isn\'t in data/destinations.json'); return; }
+    if (v.kind === kind) out.push(at + ': "' + v.kind + '" is the interview\'s own destination already');
+    const mine = list.filter((s) => !s.if || sameIf(s.if, v.if)).map((s) => s.text || '');
+    kindProblems(data, v.kind, mine, at).forEach((p) => out.push(p));
+    const ref = guide.referral;
+    if (ref && data.referral[ref] && !(data.finish[v.kind].referrals || []).includes(ref)) out.push(at + ': referral "' + ref + '" doesn\'t fit destination "' + v.kind + '"');
+  });
+  ((w && Array.isArray(w[folder])) ? w[folder] : []).forEach((v, i) => { if (!v || !v.if || !v.kind) out.push(folder + ' destinationWhen[' + i + '] needs an "if" and a "kind"'); });
   return out;
 }
 
@@ -114,4 +163,4 @@ const NOT_COURT = /\bnothing (is|gets) filed with (a|the|any) court\b|\b(do not|
 const saysFileWithCourt = (t) => FILE_WITH_COURT.test(String(t)) && !/\bnot the court\b/i.test(String(t));
 const saysNotCourt = (t) => NOT_COURT.test(String(t));
 
-module.exports = { load, folderOf, destinationOf, finishFor, referralFor, problemsFor, vocabularyProblems, finishWidth, FINISH_MAX, FINISH_COLUMN, saysFileWithCourt, saysNotCourt, NEUTRAL };
+module.exports = { load, folderOf, destinationOf, finishFor, referralFor, problemsFor, variantsFor, variantsOf, kindProblems, vocabularyProblems, finishWidth, FINISH_MAX, FINISH_COLUMN, saysFileWithCourt, saysNotCourt, NEUTRAL };

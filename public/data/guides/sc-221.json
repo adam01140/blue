@@ -181,13 +181,71 @@
   "checklists": {
     "response-to-request-to-make-payments-small-claims": [
       {
-        "text": "Check your deadline: file within 10 days after the clerk mailed you the request. The date is on the Clerk's Certificate of Mailing."
+        "text": "File within 10 days after the clerk mailed you the request. The date is on the Clerk's Certificate of Mailing (California Rules of Court, rule 3.2107).",
+        "if": {
+          "answerNot": {
+            "payresp_late_flag": "1"
+          },
+          "answer": {
+            "payresp_request_status": "The court mailed me a Request, and hasn't decided it yet"
+          }
+        }
       },
       {
-        "text": "Read your response. If you ask for interest, attach a page that shows how you figured it."
+        "text": "More than 10 days have passed since the clerk mailed you the request. File your response today, and call the small claims clerk: if the court already decided the request, this response can't change it (California Rules of Court, rule 3.2107).",
+        "if": {
+          "ticked": [
+            "payresp_late_flag"
+          ]
+        }
       },
       {
-        "text": "Sign and date the response (SC-221)."
+        "text": "You agree to the payment plan in the request (item 3). You don't have to file anything to agree, but filing tells the court so (form SC-220, page 2).",
+        "if": {
+          "answer": {
+            "payresp_answer": "I agree to accept the payment plan in the Request"
+          }
+        }
+      },
+      {
+        "text": "You ask for a different payment plan (item 4). The judge decides, and may set a hearing.",
+        "if": {
+          "answer": {
+            "payresp_answer": "I agree to accept a different payment plan"
+          }
+        }
+      },
+      {
+        "text": "You don't agree to payments (item 5). Be ready to explain why at a hearing, if the judge sets one.",
+        "if": {
+          "answer": {
+            "payresp_answer": "I do not agree to accept payments"
+          }
+        }
+      },
+      {
+        "text": "You ask for interest (item 4c). The page that shows how you worked it out (MC-025, \"SC-221, Item 4c\") is in your packet. Keep it right behind the response.",
+        "if": {
+          "answer": {
+            "payresp_plan_interest_kind": "Yes, the total includes interest on the unpaid balance of the judgment"
+          }
+        }
+      },
+      {
+        "text": "Sign and date the response (SC-221).",
+        "if": {
+          "answer": {
+            "payresp_is_business": "No"
+          }
+        }
+      },
+      {
+        "text": "{{payresp_signer_name}} signs and dates the response (SC-221) for the business.",
+        "if": {
+          "answer": {
+            "payresp_is_business": "Yes"
+          }
+        }
       },
       {
         "text": "Keep the extra-space page (MC-025) right behind the response.",

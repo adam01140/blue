@@ -23,9 +23,26 @@
  * Run after changing a partial or adding an interview:   node scripts/sync-layout.js
  * Check without writing:           node scripts/sync-layout.js --check
  * Every page but the interviews:   node scripts/sync-layout.js --skip-forms
+ * Only what changed since the last sync (build-catalog.js, so every publish):   node scripts/sync-layout.js --changed
+ *   [--forms <folder>[,<folder>]]   those interviews' pages too, whatever the record says
+ *
+ * --changed (December 15, 2026). Each publish's catalog build read all 474 pages (609 MB of interviews) to change the
+ * one interview just copied in: 61 s of every publish, under the website's publish lock. A record of the last sync
+ * (FS_LAYOUT_RECORD, default in the temp folder; losing it costs one full sync) keeps, for each page, its size and
+ * modified time after the sync and a key of everything its layout is made from: the partials, this file and
+ * destination-rules.js for every page, and for an interview also its catalog entry (code, title, includes, category)
+ * and its finish line (data/checklists.json). A page is read again only when its file or its key changed, so a page
+ * copied in, put back or edited by hand is always done. A run without --changed does every page and writes the record.
+ *
+ * One sync at a time: the website's publish lock (scripts/publish-lock.js; inside build-catalog.js's hold it doesn't
+ * wait). Each page is written whole under this process's own temporary name, and a page that goes away while the
+ * sync walks (an interview's folder being put back) is skipped, not a crash (two-lane analysis B8).
  */
 const fs = require('fs');
 const path = require('path');
+const os = require('os');
+const crypto = require('crypto');
+const LOCK = require('./publish-lock');
 
 const PUBLIC = path.join(__dirname, '..', 'public');
 const PARTS = ['head', 'header', 'footer', 'scripts'];
@@ -66,7 +83,10 @@ const skipForms = process.argv.includes('--skip-forms');
 const partial = Object.fromEntries(PARTS.map((name) => [name, fs.readFileSync(path.join(PUBLIC, 'partials', `${name}.html`), 'utf8').trimEnd()]));
 
 function pages(dir) {
-  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((d) => {
+  let entries;
+  // A folder being put back or replaced while the walk lists it is skipped (its pages are done next time).
+  try { entries = fs.readdirSync(dir, { withFileTypes: true }); } catch (e) { if (e.code === 'ENOENT') return []; throw e; }
+  return entries.flatMap((d) => {
     if (SKIP.has(d.name) || d.name.startsWith('.')) return [];
     const p = path.join(dir, d.name);
     if (d.isDirectory()) return pages(p);
@@ -161,24 +181,66 @@ function applyLayout(before, rel) {
   }
   return after;
 }
-module.exports = { applyLayout };
+/**
+ * Everything a page's layout is made from, as one key (--changed): the partials, this file and destination-rules.js
+ * for every page; for an interview also what its page head, finish line and Quick exit come from.
+ */
+const GLOBAL_KEY = crypto.createHash('sha1')
+  .update(JSON.stringify([partial, INTERVIEW, fs.readFileSync(__filename, 'utf8'), fs.readFileSync(path.join(__dirname, 'destination-rules.js'), 'utf8')]))
+  .digest('hex');
+function layoutKey(rel) {
+  if (rel.split(path.sep)[0] !== 'Forms') return GLOBAL_KEY;
+  const folder = rel.split(path.sep)[1];
+  const known = FORM_OF_FOLDER.get(folder);
+  const own = known ? [known.form.code, known.form.title, known.form.includes || null, known.cat.page || null, known.cat.name || null] : null;
+  return crypto.createHash('sha1').update(GLOBAL_KEY + JSON.stringify([folder, own, SAFETY_FOLDERS.has(folder), finishOf(folder)])).digest('hex');
+}
+
+module.exports = { applyLayout, layoutKey };
 if (require.main !== module) return;
+
+const changedOnly = process.argv.includes('--changed') && !check;
+const formsArg = process.argv.includes('--forms') ? String(process.argv[process.argv.indexOf('--forms') + 1] || '') : '';
+const forced = new Set(formsArg.split(',').filter(Boolean));
+if (!check) { try { LOCK.takeSync(LOCK.DEFAULT, { say: (m) => console.log(m) }); } catch (e) { console.error(e.message); process.exit(1); } }
+const RECORD = process.env.FS_LAYOUT_RECORD || path.join(os.tmpdir(), 'formstar-layout-sync-' + crypto.createHash('sha1').update(PUBLIC).digest('hex').slice(0, 12) + '.json');
+let record = { pages: {} };
+try { record = JSON.parse(fs.readFileSync(RECORD, 'utf8')); if (!record || !record.pages) record = { pages: {} }; } catch (e) { /* none yet: every page */ }
+const delayMs = Number(process.env.FS_SYNC_PAGE_DELAY_MS || 0);   // tests only: a slow walk
 
 let changed = 0;
 let stale = 0;
+let read = 0;
+let gone = 0;
+const seen = {};
 for (const file of pages(PUBLIC)) {
   const rel = path.relative(PUBLIC, file);
-  if (skipForms && rel.split(path.sep)[0] === 'Forms') continue;
-  const before = fs.readFileSync(file, 'utf8');
+  if (skipForms && rel.split(path.sep)[0] === 'Forms') { if (record.pages[rel]) seen[rel] = record.pages[rel]; continue; }
+  if (delayMs) Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, delayMs);
+  const key = layoutKey(rel);
+  let st;
+  try { st = fs.statSync(file); } catch (e) { if (e.code === 'ENOENT') { gone++; continue; } throw e; }
+  const was = record.pages[rel];
+  const folder = rel.split(path.sep)[0] === 'Forms' ? rel.split(path.sep)[1] : null;
+  if (changedOnly && was && was.k === key && was.s === st.size && was.m === st.mtimeMs && !(folder && forced.has(folder))) { seen[rel] = was; continue; }
+  let before;
+  try { before = fs.readFileSync(file, 'utf8'); } catch (e) { if (e.code === 'ENOENT') { gone++; continue; } throw e; }
+  read++;
   const after = applyLayout(before, rel);
   if (after !== before) {
     if (check) { stale++; console.log(`out of date: ${rel}`); }
-    else { fs.writeFileSync(file + '.tmp', after); fs.renameSync(file + '.tmp', file); changed++; console.log(`updated: ${rel}`); }
+    else {
+      try { LOCK.writeAtomic(file, after); } catch (e) { if (e.code === 'ENOENT') { gone++; continue; } throw e; }
+      changed++; console.log(`updated: ${rel}`);
+    }
   }
+  if (!check) { try { const s2 = fs.statSync(file); seen[rel] = { s: s2.size, m: s2.mtimeMs, k: key }; } catch (e) { /* gone meanwhile */ } }
 }
 if (check) {
   console.log(stale ? `${stale} page(s) need: node scripts/sync-layout.js` : 'Every page has the current layout.');
   process.exitCode = stale ? 1 : 0;
 } else {
-  console.log(changed ? `${changed} page(s) updated.` : 'Every page already had the current layout.');
+  try { LOCK.writeAtomic(RECORD, JSON.stringify({ at: new Date().toISOString(), public: PUBLIC, pages: seen })); } catch (e) { console.log('(the sync record could not be written: ' + e.message + '; the next sync reads every page)'); }
+  console.log((changed ? `${changed} page(s) updated.` : 'Every page already had the current layout.')
+    + (changedOnly ? ` (${read} read, the rest unchanged since the last sync)` : '') + (gone ? ` ${gone} page(s) went away while syncing (put back or replaced meanwhile).` : ''));
 }
