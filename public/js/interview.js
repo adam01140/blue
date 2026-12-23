@@ -1208,7 +1208,14 @@
   // The disabled button lets the press through (css: pointer-events: none) to the bar around it;
   // here that press points out each unanswered question, as pressing Next does in the generator's
   // own check, and goes to the first.
+  // Heard before the button's own listener (capture), so it reads Next as it was when pressed. Heard
+  // after, it read the Next of the question the press had just moved on to, not yet answered and so
+  // disabled, and marked that question "This field is required." before the person had seen it: on
+  // every question-at-a-time step whose Next stayed under the pointer (the Request for Interpreter's
+  // county, December 23, 2026). A press that reaches the button itself found it ready: a disabled one
+  // lets presses through to the bar. Tested by tools/tests/section-next.test.js ("a ready Next").
   document.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('.question-next')) return;
     var nav = e.target.closest && e.target.closest('.question-nav');
     if (!nav) return;
     var next = nav.querySelector('.question-next');
@@ -1228,7 +1235,7 @@
       (missing.querySelector('.fs-box-missing') || missing).scrollIntoView({ behavior: 'smooth', block: 'center' });
       if (field) setTimeout(function () { field.focus({ preventScroll: true }); }, 350);
     }
-  });
+  }, true);
 
   /* ---- A dropdown nobody has answered shows its prompt ------------------------------- */
   // A dropdown inside a several-box answer (Gender in "Who do you want protection from?") was
