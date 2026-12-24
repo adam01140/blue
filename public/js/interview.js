@@ -614,6 +614,42 @@
     document.head.appendChild(s);
   })();
 
+  /* ---- A county whose court names no courthouse for these cases ------------------------------- */
+  // Where a county's court says nowhere which courthouse takes a kind of case (Riverside's names none for gun
+  // violence restraining orders: its pages and its Where to File order list only eSubmit, checked December 23,
+  // 2026), the lookup offers every courthouse of the county. Its note then said "more than one courthouse that
+  // could take this case", which reads as if the court had said so. The list it is given marks the case: no
+  // courthouse on it carries one of the lookup's kinds (generate.js fwCourthousesFor, courthousesFromSite above).
+  // Then the note says so, and points to the courthouse on the filer's papers. Runs after the page's own
+  // county listener, on every change (the site list's refill sends one too). Tested by
+  // tools/tests/courthouse-pages.test.js ("names no courthouse").
+  (function courtNamesNone() {
+    var lookups = (typeof courtLookups !== 'undefined' && Array.isArray(courtLookups)) ? courtLookups : [];
+    if (!lookups.length) return;
+    function table() { return (typeof fwCourthouses !== 'undefined' && fwCourthouses && typeof fwCourthouses === 'object') ? fwCourthouses : {}; }
+    function namesNone(county) {
+      var list = ((table()[county] || {}).courthouses) || [];
+      return list.length > 1 && list.every(function (h) { return !(h.types || []).length; });
+    }
+    function mark(cfg) {
+      var sel = cfg && document.getElementById(cfg.county);
+      var first = cfg && document.getElementById(cfg.street);
+      var host = first && first.closest('.question-container');
+      var note = host && host.querySelector('.fw-courthouse__note');
+      var county = String((sel || {}).value || '').trim();
+      if (!note) return;
+      if (!county || !namesNone(county)) { note.removeAttribute('data-names-none'); return; }
+      note.textContent = county + ' County’s court doesn’t say which of its courthouses takes this kind of case. Choose the courthouse named on your court papers. If you have none yet, ask the court clerk. The address fills in below.';
+      note.setAttribute('data-names-none', '1');
+    }
+    lookups.forEach(function (cfg) {
+      var sel = cfg && document.getElementById(cfg.county);
+      if (sel) sel.addEventListener('change', function () { setTimeout(function () { mark(cfg); }, 0); });
+    });
+    setTimeout(function () { lookups.forEach(mark); }, 0);
+    window.__fwCourtNamesNone = namesNone;
+  })();
+
   /* ---- A document the filer adds: a PDF, or photos of its pages ------------------------------- */
   // The generator's upload takes PDFs only, and most people have a photo of the paper on their phone.
   // Photos picked together become one PDF, a page each, letter size, before the page sees them; the
@@ -1135,6 +1171,22 @@
       }
       return false;
     };
+  }
+
+  /* ---- Test numbers in the developers' sample fill ------------------------------------- */
+  // The developer fill buttons (fill the longest path, "Max path") type a sample value into every box. Pages built
+  // before December 23, 2026 typed 123-45-6789 into an SSN box and 12-3456789 (a prefix the IRS assigns, Andover)
+  // into an EIN box; FormStar types test numbers only. generate.js getSampleFillValue now gives 123-00-6789 (00 as the
+  // 4th and 5th digits: the only SSNs the IRS takes for testing, Publication 1436) and 07-1234567 (a prefix the IRS
+  // never assigns); here the pages built before it give the same. Tested by tools/tests/taxpayer-numbers.test.js.
+  if (typeof window.getSampleFillValue === 'function' && !window.getSampleFillValue.fwTestNumbers) {
+    var pageSample = window.getSampleFillValue;
+    var testSample = function (el) {
+      var v = pageSample.apply(this, arguments);
+      return v === '123-45-6789' ? '123-00-6789' : v === '12-3456789' ? '07-1234567' : v;
+    };
+    testSample.fwTestNumbers = true;
+    window.getSampleFillValue = testSample;
   }
 
   /* ---- Next answers for the page in front of the filer -------------------------------- */

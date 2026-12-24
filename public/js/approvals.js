@@ -171,9 +171,67 @@
         + (held.length ? ' ' + held.join(' and ') + (held.length > 1 ? ' count' : ' counts') + ' once it does.' : '');
       else if (waiting && waiting.key !== me.key) msg.textContent = 'Waiting for ' + waiting.name + '.';
     }
-    if (act) { var row = el('div', 'fs-approval-pop__act'); row.appendChild(act); box.appendChild(row); }
+    // Beside Approve or Revoke Approval: the approver's own notes on this interview (owner's request, December 23,
+    // 2026; js/approval-notes.js, website/approval-notes.js).
+    var row = el('div', 'fs-approval-pop__act');
+    if (act) row.appendChild(act);
+    row.appendChild(notesButton(entry));
+    box.appendChild(row);
     box.appendChild(msg);
     return act;
+  }
+
+  /* ---- Notes: each approver's own, per interview ---------------------------------------------- */
+  var notesHas = {};   // folder -> true when the approver has written something
+  function titleOf(entry) {
+    if (entry.title) return entry.code + ' · ' + entry.title;
+    var card = cards.find(function (c) { return foldersOf(c).indexOf(entry.folder) >= 0; });
+    var h = card && card.querySelector('h3');
+    return entry.code + (h ? ' · ' + h.textContent.trim() : '');
+  }
+  function notesWords(folder) { return notesHas[folder] ? 'View Notes' : 'Add Notes'; }
+  function notesButton(entry) {
+    var b = el('button', 'fs-btn fs-btn--secondary fs-btn--sm fs-approval-pop__notes', notesWords(entry.folder));
+    b.type = 'button';
+    b.setAttribute('data-folder', entry.folder);
+    b.setAttribute('aria-haspopup', 'dialog');
+    b.addEventListener('click', function (e) { e.stopPropagation(); openNotes(entry, b); });
+    if (notesHas[entry.folder] === undefined) {
+      notesHas[entry.folder] = false;
+      user.getIdToken().then(function (token) {
+        return fetch('/api/approval-notes/' + encodeURIComponent(entry.folder), { headers: { Authorization: 'Bearer ' + token } });
+      }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+        if (!d) return;
+        notesHas[entry.folder] = !!d.words;
+        document.querySelectorAll('.fs-approval-pop__notes[data-folder="' + entry.folder + '"]').forEach(function (x) { x.textContent = notesWords(entry.folder); });
+      }).catch(function () {});
+    }
+    return b;
+  }
+  var notesScript = null;
+  function openNotes(entry, b) {
+    if (!notesScript) {
+      notesScript = new Promise(function (resolve, reject) {
+        if (window.FormStarNotes) return resolve();
+        var sc = document.createElement('script');
+        sc.src = '/js/approval-notes.js';
+        sc.onload = resolve;
+        sc.onerror = function () { notesScript = null; reject(new Error('The notes didn’t load. Try again.')); };
+        document.head.appendChild(sc);
+      });
+    }
+    notesScript.then(function () {
+      window.FormStarNotes.open({
+        folder: entry.folder,
+        title: titleOf(entry),
+        getToken: function () { return user.getIdToken(); },
+        returnFocus: b,
+        onChange: function (has) {
+          notesHas[entry.folder] = has;
+          document.querySelectorAll('.fs-approval-pop__notes[data-folder="' + entry.folder + '"]').forEach(function (x) { x.textContent = notesWords(entry.folder); });
+        }
+      });
+    }).catch(function (e) { alert(e.message); });
   }
   // What an interview behind a card that asks first is, under its row (its "i"): its name, what it's
   // for, its forms, and a link that opens it.
@@ -270,6 +328,12 @@
     close.addEventListener('click', closeChain);
     pop.appendChild(close);
     card.appendChild(pop);
+    // Wide enough for each step on one line (owner's request, December 23, 2026: css .fs-approval-pop is as wide as
+    // its rows), and kept on the screen: it opens leftward from the card's corner, so a wide one beside the page's
+    // left edge moves right.
+    var pad = 12;
+    var r = pop.getBoundingClientRect();
+    if (r.left < pad) pop.style.right = (-(pad - r.left)) + 'px';
     (focus || close).focus();
   }
   async function change(folder, action, btn, msg) {
@@ -293,8 +357,9 @@
       btn.disabled = false;
     }
   }
-  document.addEventListener('click', function (e) { if (pop && !pop.contains(e.target)) closeChain(); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeChain(); });
+  // A press in the notes (a dialog of its own, outside the popup) leaves the popup as it is.
+  document.addEventListener('click', function (e) { if (pop && !pop.contains(e.target) && !(e.target.closest && e.target.closest('.fs-notes'))) closeChain(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !(window.FormStarNotes && window.FormStarNotes.isOpen())) closeChain(); });
 
   /* ---- The Approvals panel and its filters ----------------------------------------------- */
   var panel = null;

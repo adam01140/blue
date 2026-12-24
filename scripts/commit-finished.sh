@@ -18,6 +18,9 @@ MSG=${1:?a commit message file}
 ROOT=$(git -C "$(dirname "$0")" rev-parse --show-toplevel)
 cd "$ROOT"
 [ "$(git branch --show-current)" = "website-makeover" ] || { echo "not on website-makeover" >&2; exit 1; }
+# The approval notes (December 23, 2026): written on www.form-star.com, they come into notes/approval-notes now, so this
+# commit keeps them; written here, they go to Firestore (website/scripts/notes-sync.js; it never stops the commit).
+node website/scripts/notes-sync.js both --quiet --soft
 git add -A
 # Forms mid-publish: live stamp differs from the test record's.
 SKIP=$(python3 - <<'PY'

@@ -1309,6 +1309,8 @@ function fsConfirmPassword(message) {
         const user = auth.currentUser;
         if (!modal || !user || !user.email) { reject(new Error('no password check here')); return; }
         document.getElementById('reauth-message').textContent = message;
+        const who = document.getElementById('reauth-username');   // for the password manager (Pages/forms.html)
+        if (who) who.value = user.email;
         input.value = '';
         err.style.display = 'none';
         modal.style.display = 'block';

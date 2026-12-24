@@ -291,6 +291,10 @@ app.get('/healthz', async (req, res) => {
 const { createApprovals } = require('./approvals');
 const approvals = createApprovals({ db, verifyIdToken: (token) => admin.auth().verifyIdToken(token), publicDir: path.join(__dirname, 'public') });
 app.use(approvals);
+// Each approver's own notes on an interview, beside its approval chain (approval-notes.js): on this Mac in the
+// repository's notes/approval-notes, on www.form-star.com in Firestore; website/scripts/notes-sync.js joins them.
+const { createApprovalNotes } = require('./approval-notes');
+app.use(createApprovalNotes({ db, who: approvals.who }));
 // The debug log (debug-log.js): pages in a browser an approver switched it on in send what happens on
 // them, queued in Firestore for scripts/debug-log-pull.js to write to a log file on the Mac.
 const { createDebugLog } = require('./debug-log');

@@ -150,8 +150,17 @@
   }
   function norm(t) { return String(t || '').toLowerCase().replace(/[‘’']/g, '').replace(/\s+/g, ' '); }
   function compact(t) { return norm(t).replace(/[^a-z0-9]/g, ''); }
+  // The words typed, without punctuation at either end ("divorce?" is "divorce"; "fl-100" stays whole).
+  function wordsOf(q) { return norm(q).split(/[\s,]+/).map(function (w) { return w.replace(/^[^a-z0-9]+|[^a-z0-9]+$/g, ''); }).filter(Boolean); }
+  // One rule for every form search on the site: this menu's and the catalog's own on My Forms
+  // (Pages/forms.html), so "fl100", "FL 100" and "fl-100" all find FL-100 in both (December 23, 2026).
+  // hay: norm() of the text to search; codes: compact() of the form numbers.
+  window.FormStarSearch = {
+    norm: norm, compact: compact, words: wordsOf,
+    has: function (hay, codes, w) { return hay.indexOf(w) >= 0 || (!!compact(w) && codes.indexOf(compact(w)) >= 0); }
+  };
   function findForms(list, q) {
-    var words = norm(q).split(/[\s,]+/).filter(Boolean);
+    var words = wordsOf(q);
     if (!words.length) return [];
     var cq = compact(q);
     return list.map(function (f) {

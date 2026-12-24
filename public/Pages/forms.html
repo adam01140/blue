@@ -312,8 +312,10 @@
                         <h2>Search</h2>
                         <div class="fs-search fs-mb-0">
                             <svg aria-hidden="true"><use href="#i-search"/></svg>
-                            <label class="fs-visually-hidden" for="available-forms-search">Search forms by name or number</label>
-                            <input class="fs-input" type="search" id="available-forms-search" placeholder="Search forms" autocomplete="off">
+                            <label class="fs-visually-hidden" for="available-forms-search">Search forms by title or form number</label>
+                            <!-- Not a name or email box: kept from browser and password-manager autofill, which once could leave
+                                 text in it that emptied the list (December 23, 2026; tools/tests/catalog-search.test.js). -->
+                            <input class="fs-input" type="search" id="available-forms-search" name="form-catalog-search" placeholder="Search forms" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" data-lpignore="true" data-1p-ignore="true" data-bwignore="true" data-form-type="other" aria-controls="live-forms-list">
                         </div>
                         <input type="hidden" id="available-forms-zip" value="">
                     </div>
@@ -1328,8 +1330,11 @@
         <div class="modal-content">
             <h2 id="reauth-title">Enter your password</h2>
             <p id="reauth-message">Enter your password to continue.</p>
+            <!-- The account's email for the password manager, so it pairs the saved password with this and never
+                 takes another box on the page for the username (forms.js fills it in; December 23, 2026). -->
+            <input type="email" id="reauth-username" name="username" autocomplete="username" hidden tabindex="-1" aria-hidden="true">
             <label class="fs-label" for="reauth-password">Password</label>
-            <input class="fs-input" type="password" id="reauth-password" autocomplete="current-password">
+            <input class="fs-input" type="password" id="reauth-password" name="password" autocomplete="current-password">
             <div id="reauth-error" class="fs-modal-error" role="alert"></div>
             <div class="fs-modal-actions">
                 <button type="button" id="reauth-cancel" class="fs-btn fs-btn--secondary">Cancel</button>
@@ -1448,22 +1453,112 @@
     })();
     (function () {
         // Kinds-of-forms filter and search, over the cards build-catalog.js wrote into the page.
+        // December 23, 2026 (owner, on www.form-star.com): "Available now" showed only "No forms here
+        // match", with nothing saying why. Only text in this box empties the list (every kind has forms),
+        // and the old search wanted the typed text word for word: "fl100", "dv 100" or "divorce papers" found
+        // nothing. So: the header search's rule (every word, form numbers with or without the dash: site.js
+        // FormStarSearch), the interviews behind a card that asks first searched too, and when no form has
+        // every word, the forms with some of them, said so. An empty list says what was searched, in which
+        // kind, with "Show all forms" to undo both; the box is kept from browser and password-manager
+        // autofill (its label no longer says "name"), and text the browser puts back (Back, a restored tab)
+        // is applied. Tested by tools/tests/catalog-search.test.js.
         var buttons = document.querySelectorAll('[data-filter]');
         var search = document.getElementById('available-forms-search');
         var current = '';
+        var S = window.FormStarSearch || {
+            norm: function (t) { return String(t || '').toLowerCase().replace(/\s+/g, ' '); },
+            compact: function (t) { return String(t || '').toLowerCase().replace(/[^a-z0-9]/g, ''); },
+            words: function (q) { return String(q || '').toLowerCase().split(/[\s,]+/).filter(Boolean); },
+            has: function (hay, codes, w) { return hay.indexOf(w) >= 0; }
+        };
+        // Words too common to tell forms apart: left out when a search falls back to some of its words.
+        var COMMON = ' a an and the for to of in on at by my me i im is it its be do does how what which who can with from or not no form forms paper papers paperwork document documents court courts file filing filed need needs want get help california ca ';
+        function kindName(k) {
+            var b = document.querySelector('[data-filter="' + k + '"]');
+            if (!b) return '';
+            // The button's own words, not its dot or its count ("Divorce and family", not "Divorce and family14").
+            return Array.prototype.filter.call(b.childNodes, function (n) { return n.nodeType === 3; }).map(function (n) { return n.textContent; }).join('').trim() || b.textContent.trim();
+        }
+        // What a card is searched by: its own text, the interviews behind it (a card that asks first) and its kind.
+        function index(li) {
+            if (li._fsHay) return;
+            var extra = [], codes = [li.querySelector('.fs-form-card__code') ? li.querySelector('.fs-form-card__code').textContent : ''];
+            try { (JSON.parse(li.getAttribute('data-forms') || '[]') || []).forEach(function (f) { extra.push(f.code, f.title, f.about, f.includes); codes.push(f.code); }); } catch (e) {}
+            li._fsHay = S.norm(li.textContent + ' ' + extra.join(' ') + ' ' + kindName(li.getAttribute('data-category')));
+            li._fsCodes = S.compact(codes.join(' ') + ' ' + (li.textContent.match(/\b[A-Z]{1,6}[- ]?\d{1,4}[A-Z(]*/g) || []).join(' '));
+        }
+        function matches(li, words, every) {
+            index(li);
+            var hit = function (w) { return S.has(li._fsHay, li._fsCodes, w); };
+            return every ? words.every(hit) : words.some(hit);
+        }
+        function q() { return (search.value || '').trim(); }
+        function clearAll() {
+            search.value = '';
+            current = '';
+            buttons.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-filter') === '' ? 'true' : 'false'); });
+            apply();
+            search.focus();
+        }
+        function message(group) {
+            var box = group.querySelector('.fs-filter-empty');
+            if (!box) {
+                box = document.createElement('div');
+                box.className = 'fs-empty fs-filter-empty';
+                box.setAttribute('role', 'status');
+                var p = document.createElement('p');
+                p.className = 'fs-filter-empty__text';
+                var b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'fs-btn fs-btn--secondary fs-btn--sm fs-filter-empty__all';
+                b.textContent = 'Show all forms';
+                b.addEventListener('click', clearAll);
+                box.appendChild(p);
+                box.appendChild(b);
+                group.appendChild(box);
+            }
+            return box;
+        }
+        function note(group) {
+            var n = group.querySelector('.fs-filter-note');
+            if (!n) {
+                n = document.createElement('p');
+                n.className = 'fs-filter-note';
+                n.setAttribute('role', 'status');
+                var list = group.querySelector('.fs-form-grid');
+                group.insertBefore(n, list);
+            }
+            return n;
+        }
         function apply() {
-            var q = (search.value || '').trim().toLowerCase();
+            var text = q();
+            var words = S.words(text);
+            var key = words.filter(function (w) { return w.length > 1 && COMMON.indexOf(' ' + w + ' ') < 0; });
+            var kind = current ? kindName(current) : '';
             [['live-forms-list', 'available-group'], ['soon-forms-list', 'soon-group']].forEach(function (pair) {
-                var shown = 0;
-                document.querySelectorAll('#' + pair[0] + ' > li.fs-form-card').forEach(function (li) {
-                    var on = (!current || li.getAttribute('data-category') === current) && (!q || li.textContent.toLowerCase().indexOf(q) !== -1);
-                    li.hidden = !on; if (on) shown++;
-                });
+                var cards = Array.prototype.slice.call(document.querySelectorAll('#' + pair[0] + ' > li.fs-form-card'));
+                var inKind = cards.filter(function (li) { return !current || li.getAttribute('data-category') === current; });
+                // Every word that tells forms apart ("divorce papers" is "divorce": the divorce card never says
+                // "papers"); every word when all are common ("court forms").
+                var on = words.length ? inKind.filter(function (li) { return matches(li, key.length ? key : words, true); }) : inKind;
+                var some = false;
+                if (words.length && !on.length && key.length) { on = inKind.filter(function (li) { return matches(li, key, false); }); some = on.length > 0; }
+                cards.forEach(function (li) { li.hidden = on.indexOf(li) < 0; });
                 var group = document.getElementById(pair[1]);
-                var empty = group.querySelector('.fs-filter-empty');
-                if (!empty) { empty = document.createElement('p'); empty.className = 'fs-empty fs-filter-empty'; empty.textContent = 'No forms here match. Try another kind of form or a different search.'; group.appendChild(empty); }
-                var real = document.querySelectorAll('#' + pair[0] + ' > li.fs-form-card').length;
-                empty.hidden = shown > 0 || real === 0;
+                if (!group) return;
+                var n = note(group);
+                n.hidden = !some;
+                if (some) n.textContent = 'No form matches every word of “' + text + '”. These match some of it.';
+                var box = message(group);
+                // A group with no forms at all (Coming soon, some days) needs no message.
+                box.hidden = on.length > 0 || cards.length === 0;
+                if (!box.hidden) {
+                    box.querySelector('.fs-filter-empty__text').textContent = words.length
+                        ? 'No forms match “' + text + '”' + (kind ? ' in ' + kind : '') + '. Check the spelling, try the form’s number (like FL-100), or show all forms.'
+                        : 'No forms in ' + (kind || 'this list') + ' yet.';
+                    // Coming soon: no button of its own while Available now has one, or forms showing.
+                    box.querySelector('.fs-filter-empty__all').hidden = pair[1] === 'soon-group';
+                }
             });
         }
         buttons.forEach(function (btn) {
@@ -1474,6 +1569,14 @@
             });
         });
         search.addEventListener('input', apply);
+        // Coming soon with nothing in it reads as broken (as the menu's empty column did, November 20, 2026):
+        // css/formstar.css hides it; this is the net for a browser without :has().
+        var soon = document.getElementById('soon-group');
+        if (soon && !soon.querySelector('li')) soon.hidden = true;
+        // Text a browser put back into the box (Back to this page, a restored tab) filters as typed text does.
+        if (q()) apply();
+        window.addEventListener('pageshow', function () { if (q() || current) apply(); });
+        window.FormStarCatalogFilter = { apply: apply, clear: clearAll };
     })();
     </script>
 </body>
