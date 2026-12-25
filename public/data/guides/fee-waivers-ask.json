@@ -75,7 +75,7 @@
       "yes": [
         "You get public benefits, like Medi-Cal, CalFresh, SSI, CalWORKs, IHSS or WIC",
         "Your household earns less than the court's limit, or you can't pay for basic needs and court fees too",
-        "You already have a fee waiver and need more costs covered, like jury fees or a court-appointed expert",
+        "You need more costs covered, like jury fees or a court-appointed expert",
         "You're in a guardianship or conservatorship case, and the child or adult it's about can't afford the fees"
       ],
       "no": [
@@ -157,7 +157,7 @@
       },
       {
         "title": "If the court says no",
-        "text": "Act within 10 days. As the order says, pay the fee, file a new complete request, or ask for a hearing (FW-006). At a hearing, bring proof of your money."
+        "text": "Act within 10 days, or the court won't process the papers you filed with it. Pay the fee, file a new request, or ask for a hearing (FW-006)."
       },
       {
         "title": "Tell the court about changes",
@@ -218,7 +218,7 @@
             "type": "list",
             "items": [
               "You get public benefits, like Medi-Cal, CalFresh, SSI, SSP, CalWORKs, IHSS, WIC, CAPI, General Assistance or unemployment.",
-              "Your household's monthly income before taxes is under the court's limit. On the 2026 form, that's $2,660 for one person and $5,500 for four.",
+              "Your household's monthly income before taxes is under the court's limit. On the 2026 form, that's $2,660 for one person and $5,500 for four. VA disability compensation for a service-connected disability doesn't count.",
               "You can't pay for your household's basic needs and the court fees too. The court may waive all or some fees, or let you pay over time."
             ]
           }
@@ -237,13 +237,13 @@
               "Filing your papers",
               "Making and certifying copies",
               "The sheriff's fee to give notice",
-              "A hearing by phone",
+              "A hearing by phone (by phone or video, from January 1, 2027)",
               "A court reporter at your hearing, if the court isn't recording it (ask with form FW-020)"
             ]
           },
           {
             "type": "p",
-            "text": "Some costs need a second request (FW-002): for example jury fees, court-appointed experts, or an interpreter for a witness."
+            "text": "Some costs need a second request (FW-002, or FW-002-GC in a guardianship or conservatorship): for example jury fees, court-appointed experts, or an interpreter for a witness. FormStar fills in both."
           }
         ]
       },
@@ -252,7 +252,7 @@
         "blocks": [
           {
             "type": "p",
-            "text": "Read the order right away. It says why, and what you can do. You usually have 10 days to act."
+            "text": "Read the order right away. It says why, and what you can do. You usually have 10 days to act. If you miss that deadline, the court won't process the papers you filed with your request."
           },
           {
             "type": "list",
@@ -269,6 +269,19 @@
           {
             "type": "p",
             "text": "Your court's free self-help center can explain your choices."
+          }
+        ]
+      },
+      {
+        "q": "Does VA disability pay count as income?",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Not toward the income limit. Since January 1, 2026, VA disability compensation for a service-connected disability doesn't count (Government Code section 68632(b)(3)). Other VA payments, like a VA pension, still count."
+          },
+          {
+            "type": "p",
+            "text": "You still list it with your income, as the form asks. FormStar leaves it out of the limit and adds a page (MC-025) that tells the court."
           }
         ]
       },
@@ -379,10 +392,18 @@
         }
       },
       {
-        "text": "Attach the extra-space page (MC-025) right behind the fee waiver request.",
+        "text": "Attach each extra-space page (MC-025) right behind the fee waiver request. Its heading names the item it continues.",
         "if": {
           "anyForms": [
             "MC-025"
+          ]
+        }
+      },
+      {
+        "text": "Your extra page (MC-025) for item 5b tells the court that the law doesn't count your VA disability compensation toward the income limit (Government Code section 68632(b)(3)). Keep your VA benefit letter in case the court asks for proof.",
+        "if": {
+          "ticked": [
+            "fw001_va_disability_note"
           ]
         }
       },
@@ -408,7 +429,7 @@
         }
       },
       {
-        "text": "Make 1 copy of your fee waiver request. You don't need to copy the order form. Give the original and the copy to the court clerk, with your other court papers or by themselves."
+        "text": "Make 1 copy of your fee waiver request. You don't need to copy the order form. Give the original and the copy to the court clerk, with your other court papers or by themselves. If you were sued, asking for a fee waiver doesn't give you more time to respond. Turn it in with your response, by your deadline."
       },
       {
         "text": "Filing by mail? Send a stamped envelope with your address on it, so the court can mail your copy back. Some courts take e-filing. Check your court's website."
@@ -425,7 +446,7 @@
         "text": "The court has 5 court days (weekdays it is open) to decide. If it doesn't decide by then, your request is approved. If the court says yes, you don't pay the fees checked on the order. Keep a copy with your case papers."
       },
       {
-        "text": "If the court says no, act within 10 days. As the order says, pay the fees, file a new complete request, or ask for a hearing (FW-006). At a hearing, bring the proof the order lists. The judge then decides on form FW-008.",
+        "text": "If the court says no, act within 10 days, or the court won't process the papers you turned in with this request. As the order says, pay the fees, file a new complete request, or ask for a hearing (FW-006). At a hearing, bring the proof the order lists. The judge then decides on form FW-008.",
         "if": {
           "anyForms": [
             "FW-003"
@@ -542,10 +563,18 @@
         }
       },
       {
-        "text": "Attach the extra-space page (MC-025) behind the form it goes with.",
+        "text": "Attach each extra-space page (MC-025) behind the form it goes with. Its heading names that form and item.",
         "if": {
           "anyForms": [
             "MC-025"
+          ]
+        }
+      },
+      {
+        "text": "Your fee waiver request (FW-001) has an extra page (MC-025) for item 5b. It tells the court that the law doesn't count your VA disability compensation toward the income limit (Government Code section 68632(b)(3)). Put it right behind the FW-001. Keep your VA benefit letter in case the court asks for proof.",
+        "if": {
+          "ticked": [
+            "fw002_fw001_va_disability_note"
           ]
         }
       },
@@ -573,7 +602,7 @@
         "text": "The clerk will tell you how long the court takes to decide on the other costs in your FW-002. If the court says yes, it checks them on the order (FW-003, item 4a(2)), and you don't pay them."
       },
       {
-        "text": "If the court says no, act within 10 days. As the order says, pay the fees, file a new complete request, or ask for a hearing (FW-006). At a hearing, bring the proof the order lists. The judge then decides on form FW-008."
+        "text": "If the court says no, act within 10 days, or the court won't process the papers you turned in with this request. As the order says, pay the fees, file a new complete request, or ask for a hearing (FW-006). At a hearing, bring the proof the order lists. The judge then decides on form FW-008."
       },
       {
         "text": "If your money situation gets better during the case, tell the court within 5 days. Use form FW-010."
@@ -662,7 +691,7 @@
         }
       },
       {
-        "text": "Attach the extra-space page (MC-025) right behind the request.",
+        "text": "Attach each extra-space page (MC-025) right behind the request. Its heading names the item it continues.",
         "if": {
           "anyForms": [
             "MC-025"
@@ -675,6 +704,14 @@
               "Yes"
             ]
           }
+        }
+      },
+      {
+        "text": "Your packet has an extra page (MC-025) for item 8b. It tells the court that the law doesn't count the VA disability compensation toward the income limit (Government Code section 68632(b)(3)). Put it right behind the request. Keep the VA benefit letter in case the court asks for proof.",
+        "if": {
+          "ticked": [
+            "fw001gc_va_disability_note"
+          ]
         }
       },
       {
@@ -722,6 +759,9 @@
         "text": "Filing by mail? Send a stamped envelope with your address on it, so the court can mail your copy back. Some courts take e-filing."
       },
       {
+        "text": "Need the court to also waive jury fees, an interpreter for a witness, a peace officer's fees or a court-appointed expert? That takes one more form, Request to Waive Additional Court Fees (Ward or Conservatee), FW-002-GC. FormStar fills it in too. On the fee waiver card, choose a child or adult in a guardianship or conservatorship, then the costs for a jury, experts or witnesses."
+      },
+      {
         "text": "Asking to skip appeal fees? If you are appealing, turn in this request with your notice of appeal, at the trial court. If the other side appealed, turn it in when your first fee is due. If you picked Both, bring 2 signed copies, since the court may ask for them.",
         "if": {
           "ticked": [
@@ -733,7 +773,7 @@
         "text": "The court has 5 court days (weekdays it is open) to decide. If it doesn't decide by then, your request is approved. If the court says yes, you don't pay the fees checked on the order, like the filing fee and the court investigator's fee. Ask the clerk when to check back."
       },
       {
-        "text": "If the court says no, act within 10 days. As the order says, pay the fees, file a new complete request, or ask for a hearing (FW-006-GC). To ask for one, also fill in the top of FW-007-GC. At a hearing, bring the proof the order lists. The judge then decides on form FW-008-GC. Unpaid fees can keep the case from going forward. You may pay them yourself and later ask to be paid back from the child's or adult's estate, if there is one.",
+        "text": "If the court says no, act within 10 days, or the court won't process the papers you turned in with this request. As the order says, pay the fees, file a new complete request, or ask for a hearing (FW-006-GC). To ask for one, also fill in the top of FW-007-GC. At a hearing, bring the proof the order lists. The judge then decides on form FW-008-GC. Unpaid fees can keep the case from going forward. You may pay them yourself and later ask to be paid back from the child's or adult's estate, if there is one.",
         "if": {
           "anyForms": [
             "FW-003-GC"
@@ -750,6 +790,168 @@
       },
       {
         "text": "If the child's or adult's money situation gets better, tell the court within 5 days on form FW-010-GC. The fee waiver ends 60 days after the case is over. The court may later order the waived fees paid from the child's or adult's money or property. Keep a copy of every form and order."
+      }
+    ],
+    "request-to-waive-additional-court-fees-ward-or-conservatee": [
+      {
+        "text": "Read every page of the request to waive additional fees (FW-002-GC). Make sure it lists each cost you want waived. The court looks at the child's or adult's money, not yours."
+      },
+      {
+        "text": "A case with more than one ward needs a request for each ward. Go through these questions again for each child.",
+        "if": {
+          "answer": {
+            "fw002gc_case_type": [
+              "A ward (guardianship)"
+            ]
+          }
+        }
+      },
+      {
+        "text": "Sign and date it. You sign under penalty of perjury, which means you swear it is true.",
+        "if": {
+          "answerNot": {
+            "fw002gc_has_lawyer": [
+              "Yes"
+            ]
+          }
+        }
+      },
+      {
+        "text": "Sign and date it. You sign under penalty of perjury, which means you swear it is true. Is your lawyer helping for free, like legal aid, because of the child's or adult's low income? If not, the court may ask you to explain at a hearing.",
+        "if": {
+          "answer": {
+            "fw002gc_has_lawyer": [
+              "Yes"
+            ]
+          },
+          "answerNot": {
+            "fw002gc_lawyer_advancing_fees": [
+              "Yes"
+            ]
+          }
+        }
+      },
+      {
+        "text": "Sign and date it. You sign under penalty of perjury, which means you swear it is true. Your lawyer agreed to pay some of the fees for now, so your lawyer must also sign item 2a. Is your lawyer helping for free, like legal aid, because of the child's or adult's low income? If not, the court may ask you to explain at a hearing.",
+        "if": {
+          "answer": {
+            "fw002gc_has_lawyer": [
+              "Yes"
+            ],
+            "fw002gc_lawyer_advancing_fees": [
+              "Yes"
+            ]
+          }
+        }
+      },
+      {
+        "text": "Your packet also has a fee waiver request for the child or adult (FW-001-GC), because there is no fee waiver yet. Sign it too. File both forms together.",
+        "if": {
+          "answer": {
+            "fw002gc_has_order": [
+              "No"
+            ]
+          }
+        }
+      },
+      {
+        "text": "The child's or adult's money situation got better since the last fee waiver request. So your packet also has a new request (FW-001-GC), as item 6 of your FW-002-GC says. Sign it too and put it right behind your FW-002-GC.",
+        "if": {
+          "answer": {
+            "fw002gc_has_order": [
+              "Yes"
+            ],
+            "fw002gc_finances_improved": [
+              "Yes"
+            ]
+          }
+        }
+      },
+      {
+        "text": "Your lawyer must also sign item 2b of the fee waiver request (FW-001-GC).",
+        "if": {
+          "anyForms": [
+            "FW-001-GC"
+          ],
+          "answer": {
+            "fw002gc_has_lawyer": [
+              "Yes"
+            ],
+            "fw002gc_lawyer_advancing_fees": [
+              "Yes"
+            ]
+          }
+        }
+      },
+      {
+        "text": "Put the copy of the earlier fee waiver request right behind the new request (FW-001-GC). Its item 7 says it is attached.",
+        "if": {
+          "anyForms": [
+            "FW-001-GC"
+          ],
+          "answer": {
+            "fw002gc_fw001gc_previous_request": [
+              "Yes"
+            ],
+            "fw002gc_fw001gc_previous_request_attached": [
+              "Yes"
+            ]
+          }
+        }
+      },
+      {
+        "text": "Your packet has an extra page (MC-025) for item 8b of the FW-001-GC. It tells the court that the law doesn't count the VA disability compensation toward the income limit (Government Code section 68632(b)(3)). Keep the VA benefit letter in case the court asks for proof.",
+        "if": {
+          "ticked": [
+            "fw002gc_fw001gc_va_disability_note"
+          ]
+        }
+      },
+      {
+        "text": "Put each extra page (MC-025) right behind the form it goes with. The top of each page names that form and item.",
+        "if": {
+          "anyForms": [
+            "MC-025"
+          ]
+        }
+      },
+      {
+        "text": "Your packet has the court's order (FW-003-GC) with items 1 and 3 filled in. Turn it in with your request. The court fills in its decision."
+      },
+      {
+        "text": "Make 1 copy of each form you signed. You don't need to copy the order form. The original goes to the court and the copy is yours."
+      },
+      {
+        "text": "Give the originals and copies to the clerk of the court that has the case, with other papers or by themselves. Do it as soon as you know these costs are needed, before they are due."
+      },
+      {
+        "text": "Filing by mail? Send a stamped envelope with your address on it, so the court can mail your copy back. Some courts take e-filing. Check your court's website."
+      },
+      {
+        "text": "The court has 5 court days (weekdays it is open) to decide on the fee waiver request (FW-001-GC). If it doesn't decide by then, that request is approved. Ask the clerk when to check back.",
+        "if": {
+          "anyForms": [
+            "FW-001-GC"
+          ]
+        }
+      },
+      {
+        "text": "The clerk will tell you how long the court takes to decide on the other costs in your FW-002-GC. If the court says yes, it checks them on the order (FW-003-GC, item 6a(2)), and they don't have to be paid."
+      },
+      {
+        "text": "If the court says no, act within 10 days, or the court won't process the papers you turned in with this request. As the order says, pay the fees, file a new complete request, or ask for a hearing (FW-006-GC). To ask for one, also fill in the top of FW-007-GC. At a hearing, bring the proof the order lists. The judge then decides on form FW-008-GC. Unpaid fees can keep the case from going forward. You may pay them yourself. Once there is a guardian or conservator, you may ask to be paid back from the child's or adult's estate, if there is one."
+      },
+      {
+        "text": "The court may ask you questions about the child's or adult's money. It may later order the waived fees paid back from their estate. It may also ask you to collect from people who must support them."
+      },
+      {
+        "text": "If the child's or adult's money situation gets better during the case, tell the court within 5 days. Use form FW-010-GC."
+      },
+      {
+        "text": "If you win a case for the child or adult, the court may order the other side to pay the waived fees. If you settle it for $10,000 or more, the waived fees are paid to the court out of the settlement."
+      },
+      {
+        "text": "Keep a copy of every form and order with the case papers. The fee waiver ends 60 days after the case is over."
       }
     ]
   }

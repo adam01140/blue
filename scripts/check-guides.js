@@ -21,6 +21,8 @@
  *     (scripts/destination-rules.js).
  *
  *   - No step sends the filer to the clerk or a website for a form in their packet or made by a FormStar interview.
+ *   - No change to a checklist takes out a line a saved scenario expects (tools/scenarios/<folder>/, expect.checklist.has)
+ *     that the committed guide had.
  *
  *   node scripts/check-guides.js                 the published guides
  *   node scripts/check-guides.js --dir <folder>  guides somewhere else (before they're copied in)
@@ -293,6 +295,40 @@ Object.entries(guides).forEach(([id, g]) => {
             if (own.has(c)) bad(id, folder + '[' + k + '] sends the filer for ' + c + ', which is in their packet: "' + sn.slice(0, 90) + '"');
             else if (madeBy[c]) bad(id, folder + '[' + k + '] sends the filer for ' + c + ', which FormStar makes (' + madeBy[c][0] + '): "' + sn.slice(0, 90) + '"');
           });
+        });
+      });
+    });
+  });
+}
+// A checklist line a saved scenario expects ("expect.checklist.has", tools/scenarios/<folder>/) that the committed guide
+// has and this one no longer does: the wording changed under the scenario, which then fails only in the publish's
+// Chrome run (December 25, 2026: FW-001's "Attach the extra-space page (MC-025)" became "Attach each extra-space
+// page", and the MC-025 publish failed on 2-danielle half an hour in). Lines worked out from answers (names,
+// counties) were never in the guide's words, so they are left alone. Only for the published guides, in git.
+// GUIDES_BEFORE_DIR / GUIDES_SCENARIOS_DIR: the guides to compare with and the scenarios, for tests/guide-scenario-lines.test.js.
+if (dirArg < 0) {
+  const REPO = path.join(__dirname, '..', '..');
+  const SCN = process.env.GUIDES_SCENARIOS_DIR || path.join(REPO, 'tools', 'scenarios');
+  const BEFORE = process.env.GUIDES_BEFORE_DIR || '';
+  const { execFileSync } = require('child_process');
+  const texts = (g, folder) => ((g && g.checklists && g.checklists[folder]) || []).map((st) => String((st && st.text) || ''));
+  Object.keys(guides).forEach((id) => {
+    let old = null;
+    try {
+      old = JSON.parse(BEFORE ? fs.readFileSync(path.join(BEFORE, id + '.json'), 'utf8')
+        : execFileSync('git', ['-C', REPO, 'show', 'HEAD:website/public/data/guides/' + id + '.json'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 1 << 26 }));
+    } catch (e) { return; }
+    Object.keys(guides[id].checklists || {}).forEach((folder) => {
+      const was = texts(old, folder), now = texts(guides[id], folder);
+      const dir = path.join(SCN, folder);
+      if (!was.length || !fs.existsSync(dir)) return;
+      fs.readdirSync(dir).filter((n) => n.endsWith('.json')).forEach((n) => {
+        let sc; try { sc = JSON.parse(fs.readFileSync(path.join(dir, n), 'utf8')); } catch (e) { return; }
+        (((sc.expect || {}).checklist || {}).has || []).forEach((line) => {
+          if (typeof line !== 'string' || !line) return;
+          if (was.some((t) => t.includes(line)) && !now.some((t) => t.includes(line))) {
+            bad(id, folder + ': tools/scenarios/' + folder + '/' + n + ' expects the checklist line "' + line.slice(0, 90) + '", which this change took out; update the scenario to the new words');
+          }
         });
       });
     });

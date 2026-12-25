@@ -2945,7 +2945,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "Count people in your home who depend on you in whole or in part, or on whom you depend in whole or in part. Enter 0 if none. If someone has no income, enter 0 as their income."
+            "text": "Count people in your home who depend on you in whole or in part, or on whom you depend in whole or in part. Enter 0 if none. If someone has no income, enter 0 as their income. The form has short boxes: a name of up to 19 letters and spaces, and a relationship of up to 11. If a name doesn't fit, use a middle initial (Miguel A. Delgado). Use a short word for the relationship, like Grandchild, Stepchild or In-law."
           },
           "infoBox": {
             "enabled": false,
@@ -3031,6 +3031,107 @@
           ]
         },
         {
+          "questionId": 39,
+          "text": "How much of the income you listed is VA disability compensation for a service-connected disability?",
+          "type": "money",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "19",
+                "prevAnswer": "Yes"
+              },
+              {
+                "prevQuestion": "19",
+                "prevAnswer": "No"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "This is the monthly payment from the U.S. Department of Veterans Affairs (VA) for a disability caused or made worse by military service. Count yours and that of the people who live with you. The law doesn't count it toward the income limit in the next question (Government Code section 68632(b)(3)). Keep it in the income you listed anyway. Leave it empty if none."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "fw001_va_disability_amount",
+          "placeholder": "",
+          "required": false
+        },
+        {
           "questionId": 22,
           "text": "Which of these is true for you?",
           "type": "dropdown",
@@ -3100,7 +3201,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "Your household is you plus the people you listed above, if any. Its income is your income plus theirs, before taxes. The monthly limits are: 1 person $2,660.00; 2 people $3,606.67; 3 people $4,553.33; 4 people $5,500.00; 5 people $6,446.67; 6 people $7,393.33; add $946.67 for each person over 6."
+            "text": "Your household is you plus the people you listed above, if any. Its income is your income plus theirs, before taxes. The monthly limits are: 1 person $2,660.00; 2 people $3,606.67; 3 people $4,553.33; 4 people $5,500.00; 5 people $6,446.67; 6 people $7,393.33; add $946.67 for each person over 6. Don't count VA disability compensation for a service-connected disability (Government Code section 68632(b)(3))."
           },
           "infoBox": {
             "enabled": false,
@@ -4749,7 +4850,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 7,
-  "questionCounter": 39,
+  "questionCounter": 40,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Request to Waive Court Fees",
@@ -4960,6 +5061,19 @@
         "form": "FW-001",
         "attachmentNumber": "FW-001, page 2"
       }
+    },
+    {
+      "nameId": "fw001_va_disability_note",
+      "noBox": true,
+      "_why": "FW-001 has no line for the VA compensation item 5b must not count, so the whole note is an MC-025 page. Gov. Code 68632(b)(3), added by SB 54 (Stats. 2025, ch. 646; in effect since January 1, 2026): \"Monthly income for purposes of paragraph (1) shall not include veterans disability service-connected compensation.\" Paragraph (1) is the 200%-of-poverty test whose table is FW-001 item 5b. The Rev. March 1, 2026 form still lists \"veterans payments\" in its income items and has no line for it, so the filer lists it there, the limit check leaves it out, and this page tells the court (fee waiver audit, December 23, 2026, finding 1; Adam's approval notes).",
+      "page": {
+        "name": "FW001_Item_5b",
+        "heading": "FW-001, attachment to Item 5b",
+        "item": "5b",
+        "itemTitle": "VA disability compensation not counted",
+        "form": "FW-001",
+        "attachmentNumber": "FW-001, Item 5b"
+      }
     }
   ],
   "computedFields": [
@@ -5123,9 +5237,9 @@
     },
     {
       "nameId": "fw001_5b_limit_check",
-      "_why": "FW-001 item 5b (Rev. March 1, 2026): \"My gross monthly household income (before deductions for taxes) is less than the amount listed below\": family size 1 $2,660.00, 2 $3,606.67, 3 $4,553.33, 4 $5,500.00, 5 $6,446.67, 6 $7,393.33, \"If more than 6 people at home, add $946.67 for each extra person\" (the same table in FW-001-INFO and APP-015/FW-015-INFO, Rev. March 1, 2026). The household is the filer and item 9's people (1 + fw001_household_member); its income is 8b plus 9b (fw001_total_household_income, worked out above). Next is held while 5b is chosen and that income is not less than the limit, so no one swears to 5b over it (scenario rollout, December 12, 2026).",
+      "_why": "FW-001 item 5b (Rev. March 1, 2026): \"My gross monthly household income (before deductions for taxes) is less than the amount listed below\": family size 1 $2,660.00, 2 $3,606.67, 3 $4,553.33, 4 $5,500.00, 5 $6,446.67, 6 $7,393.33, \"If more than 6 people at home, add $946.67 for each extra person\" (the same table in FW-001-INFO and APP-015/FW-015-INFO, Rev. March 1, 2026). The household is the filer and item 9's people (1 + fw001_household_member); its income is 8b plus 9b (fw001_total_household_income, worked out above). Next is held while 5b is chosen and that income is not less than the limit, so no one swears to 5b over it (scenario rollout, December 12, 2026). The income counted leaves out VA disability compensation for a service-connected disability (fw001_va_disability_amount): Gov. Code 68632(b)(3), added by SB 54 (Stats. 2025, ch. 646; in effect since January 1, 2026): \"Monthly income for purposes of paragraph (1) shall not include veterans disability service-connected compensation.\" Paragraph (1) is the 200%-of-poverty test whose table is FW-001 item 5b (FW-001-GC item 8b). The Rev. March 1, 2026 forms still list \"veterans payments\" in the income items and have no line for it, so the filer lists it there, the limit check leaves it out, and an MC-025 page tells the court (fee waiver audit, December 23, 2026).",
       "formula": {
-        "expr": "fw001_reason_income_below_limit && fw001_total_household_income >= if(fw001_household_member + 1 <= 6, table(fw001_5b_limits, fw001_household_member + 1, 0), 7393.33 + (fw001_household_member - 5) * 946.67)",
+        "expr": "fw001_reason_income_below_limit && fw001_total_household_income - fw001_va_disability_amount >= if(fw001_household_member + 1 <= 6, table(fw001_5b_limits, fw001_household_member + 1, 0), 7393.33 + (fw001_household_member - 5) * 946.67)",
         "tables": {
           "fw001_5b_limits": {
             "rows": [
@@ -5165,7 +5279,47 @@
       "holdWhere": [
         "fw001_reason"
       ],
-      "holdNext": "Your household's income is not under the limit for this answer. For a household of your size, the monthly income before taxes must be less than the limit listed above (form FW-001, item 5b). Check how many people you listed and the amounts you entered. If they are right, choose \"I don't have enough income to pay for my household's basic needs and the court fees\" instead."
+      "holdNext": "Your household's income is not under the limit for this answer. For a household of your size, the monthly income before taxes must be less than the limit listed above (form FW-001, item 5b). VA disability compensation for a service-connected disability doesn't count toward it. Check how many people you listed and the amounts you entered. If they are right, choose the answer that says you don't have enough income for your household's basic needs and the court fees instead."
+    },
+    {
+      "nameId": "fw001_va_more_than_income",
+      "_why": "The VA compensation is part of the income listed above, so it can't be more than all of it. Gov. Code 68632(b)(3), added by SB 54 (Stats. 2025, ch. 646; in effect since January 1, 2026): \"Monthly income for purposes of paragraph (1) shall not include veterans disability service-connected compensation.\" Paragraph (1) is the 200%-of-poverty test whose table is FW-001 item 5b (FW-001-GC item 8b). The Rev. March 1, 2026 forms still list \"veterans payments\" in the income items and have no line for it, so the filer lists it there, the limit check leaves it out, and an MC-025 page tells the court (fee waiver audit, December 23, 2026).",
+      "formula": {
+        "expr": "fw001_va_disability_amount > fw001_total_household_income"
+      },
+      "holdWhere": [
+        "fw001_va_disability_amount"
+      ],
+      "holdNext": "The VA disability compensation you entered is more than all the income you listed. List it with the income above first, then enter how much of it is VA disability compensation."
+    },
+    {
+      "nameId": "fw001_va_disability_counted_out",
+      "_why": "The VA compensation left out of the item 5b test, for the MC-025 page that tells the court: only while item 5b is the reason and there is some. Gov. Code 68632(b)(3), added by SB 54 (Stats. 2025, ch. 646; in effect since January 1, 2026): \"Monthly income for purposes of paragraph (1) shall not include veterans disability service-connected compensation.\" Paragraph (1) is the 200%-of-poverty test whose table is FW-001 item 5b (FW-001-GC item 8b). The Rev. March 1, 2026 forms still list \"veterans payments\" in the income items and have no line for it, so the filer lists it there, the limit check leaves it out, and an MC-025 page tells the court (fee waiver audit, December 23, 2026).",
+      "formula": {
+        "expr": "fw001_va_disability_amount",
+        "when": "fw001_reason_income_below_limit",
+        "blankWhenZero": true
+      }
+    },
+    {
+      "nameId": "fw001_va_counted_household_income",
+      "_why": "The household income the item 5b test counts: items 8 and 9 less the VA compensation. Gov. Code 68632(b)(3), added by SB 54 (Stats. 2025, ch. 646; in effect since January 1, 2026): \"Monthly income for purposes of paragraph (1) shall not include veterans disability service-connected compensation.\" Paragraph (1) is the 200%-of-poverty test whose table is FW-001 item 5b (FW-001-GC item 8b). The Rev. March 1, 2026 forms still list \"veterans payments\" in the income items and have no line for it, so the filer lists it there, the limit check leaves it out, and an MC-025 page tells the court (fee waiver audit, December 23, 2026).",
+      "formula": {
+        "expr": "fw001_total_household_income - fw001_va_disability_amount",
+        "when": "fw001_va_disability_counted_out"
+      }
+    },
+    {
+      "nameId": "fw001_va_disability_note",
+      "_why": "The words of the MC-025 page for FW-001 item 5b: the form has no line for the VA compensation it must not count. Gov. Code 68632(b)(3), added by SB 54 (Stats. 2025, ch. 646; in effect since January 1, 2026): \"Monthly income for purposes of paragraph (1) shall not include veterans disability service-connected compensation.\" Paragraph (1) is the 200%-of-poverty test whose table is FW-001 item 5b (FW-001-GC item 8b). The Rev. March 1, 2026 forms still list \"veterans payments\" in the income items and have no line for it, so the filer lists it there, the limit check leaves it out, and an MC-025 page tells the court (fee waiver audit, December 23, 2026).",
+      "joinFields": {
+        "fields": [
+          "fw001_va_disability_counted_out",
+          "fw001_va_counted_household_income"
+        ],
+        "prefix": "Item 5b: Government Code section 68632(b)(3) says veterans disability service-connected compensation is not counted as monthly income for item 5b. It is part of the income in items 8 and 9.\nVA disability compensation each month, not counted: $",
+        "separator": "\nMonthly household income counted for item 5b: $"
+      }
     }
   ],
   "formActivations": [
@@ -5325,6 +5479,7 @@
             "fw001_household_member_12_age": "100",
             "fw001_household_member_12_relationship": "fw001_household_member_12_relationship",
             "fw001_household_member_12_monthly_income": "$100",
+            "fw001_va_disability_amount": "100",
             "fw001_reason": "I don't have enough income to pay for my household's basic needs and the court fees",
             "fw001_reason_dropdown": "I don't have enough income to pay for my household's basic needs and the court fees",
             "fw001_request": "Let me make payments over time",
@@ -5576,6 +5731,7 @@
             "question-container-19",
             "question-container-20",
             "question-container-21",
+            "question-container-39",
             "question-container-22",
             "question-container-23",
             "question-container-24",
@@ -5592,7 +5748,7 @@
             "question-container-35"
           ],
           "markers": true,
-          "logic": "10119:fjj4xm"
+          "logic": "10302:1clouit"
         },
         "minimum": {
           "values": {
@@ -5642,6 +5798,7 @@
             "fw001_household_member_1_age": "100",
             "fw001_household_member_1_relationship": "fw001_household_member_1_relationship",
             "fw001_household_member_1_monthly_income": "$100",
+            "fw001_va_disability_amount": "100",
             "fw001_reason": "I don't have enough income to pay for my household's basic needs and the court fees",
             "fw001_reason_dropdown": "I don't have enough income to pay for my household's basic needs and the court fees",
             "fw001_request": "Let me make payments over time",
@@ -5739,6 +5896,7 @@
             "question-container-19",
             "question-container-20",
             "question-container-21",
+            "question-container-39",
             "question-container-22",
             "question-container-23",
             "question-container-24",
@@ -5754,9 +5912,9 @@
             "question-container-34"
           ],
           "markers": true,
-          "logic": "10119:fjj4xm"
+          "logic": "10302:1clouit"
         },
-        "bakedAt": "2026-12-16T07:46:55.533Z"
+        "bakedAt": "2026-12-25T08:44:55.070Z"
       },
       "section": {
         "maximum": {
@@ -5882,6 +6040,7 @@
             "fw001_household_member_12_age": "100",
             "fw001_household_member_12_relationship": "fw001_household_member_12_relationship",
             "fw001_household_member_12_monthly_income": "$100",
+            "fw001_va_disability_amount": "100",
             "fw001_reason": "I don't have enough income to pay for my household's basic needs and the court fees",
             "fw001_reason_dropdown": "I don't have enough income to pay for my household's basic needs and the court fees",
             "fw001_request": "Let me make payments over time",
@@ -6133,6 +6292,7 @@
             "question-container-19",
             "question-container-20",
             "question-container-21",
+            "question-container-39",
             "question-container-22",
             "question-container-23",
             "question-container-24",
@@ -6149,7 +6309,7 @@
             "question-container-35"
           ],
           "markers": true,
-          "logic": "10117:158lkec"
+          "logic": "10300:18ff11r"
         },
         "minimum": {
           "values": {
@@ -6199,6 +6359,7 @@
             "fw001_household_member_1_age": "100",
             "fw001_household_member_1_relationship": "fw001_household_member_1_relationship",
             "fw001_household_member_1_monthly_income": "$100",
+            "fw001_va_disability_amount": "100",
             "fw001_reason": "I don't have enough income to pay for my household's basic needs and the court fees",
             "fw001_reason_dropdown": "I don't have enough income to pay for my household's basic needs and the court fees",
             "fw001_request": "Let me make payments over time",
@@ -6296,6 +6457,7 @@
             "question-container-19",
             "question-container-20",
             "question-container-21",
+            "question-container-39",
             "question-container-22",
             "question-container-23",
             "question-container-24",
@@ -6311,11 +6473,11 @@
             "question-container-34"
           ],
           "markers": true,
-          "logic": "10117:158lkec"
+          "logic": "10300:18ff11r"
         },
-        "bakedAt": "2026-12-16T07:47:09.839Z"
+        "bakedAt": "2026-12-25T08:45:09.292Z"
       }
     },
-    "bakedAt": "2026-12-16T07:47:09.839Z"
+    "bakedAt": "2026-12-25T08:45:09.292Z"
   }
 }

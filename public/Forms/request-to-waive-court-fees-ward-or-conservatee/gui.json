@@ -11627,7 +11627,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "Count people in their home who depend on them in whole or in part, or on whom they depend in whole or in part. Do not count a guardian or conservator who lives there, unless they are a parent of the ward or the spouse or registered domestic partner of the conservatee. Enter 0 if none. If someone has no income, enter 0 as their income."
+            "text": "Count people in their home who depend on them in whole or in part, or on whom they depend in whole or in part. Do not count a guardian or conservator who lives there, unless they are a parent of the ward or the spouse or registered domestic partner of the conservatee. Enter 0 if none. If someone has no income, enter 0 as their income. The form has short boxes: a name of up to 19 letters and spaces, and a relationship of up to 12. If a name doesn't fit, use a middle initial (Miguel A. Delgado). Use a short word for the relationship, like Grandchild, Stepchild or In-law."
           },
           "infoBox": {
             "enabled": false,
@@ -11713,6 +11713,107 @@
           ]
         },
         {
+          "questionId": 113,
+          "text": "How much of the income you listed is VA disability compensation for a service-connected disability?",
+          "type": "money",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "92",
+                "prevAnswer": "Yes"
+              },
+              {
+                "prevQuestion": "92",
+                "prevAnswer": "No"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "This is the monthly payment from the U.S. Department of Veterans Affairs (VA) for a disability caused or made worse by military service. Count the ward's or conservatee's, and that of the people who live with them. The law doesn't count it toward the income limit in the next question (Government Code section 68632(b)(3)). Keep it in the income you listed anyway. Leave it empty if none."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "fw001gc_va_disability_amount",
+          "placeholder": "",
+          "required": false
+        },
+        {
           "questionId": 96,
           "text": "Which of these is true for the ward's or conservatee's household?",
           "type": "dropdown",
@@ -11782,7 +11883,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "Monthly household income limits before taxes: 1 person $2,660.00; 2 people $3,606.67; 3 people $4,553.33; 4 people $5,500.00; 5 people $6,446.67; 6 people $7,393.33; add $946.67 for each person over 6. Do not count a guardian or conservator who lives in the household, or their income, unless they are a parent of the ward or the spouse or registered domestic partner of the conservatee."
+            "text": "Monthly household income limits before taxes: 1 person $2,660.00; 2 people $3,606.67; 3 people $4,553.33; 4 people $5,500.00; 5 people $6,446.67; 6 people $7,393.33; add $946.67 for each person over 6. Do not count a guardian or conservator who lives in the household, or their income, unless they are a parent of the ward or the spouse or registered domestic partner of the conservatee. Don't count VA disability compensation for a service-connected disability (Government Code section 68632(b)(3))."
           },
           "infoBox": {
             "enabled": false,
@@ -13434,7 +13535,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 10,
-  "questionCounter": 113,
+  "questionCounter": 114,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Request to Waive Court Fees (Ward or Conservatee)",
@@ -13791,6 +13892,19 @@
         "itemTitle": "The Conservatee and Trusts",
         "form": "FW-001-GC",
         "attachmentNumber": "FW-001-GC, Item 13"
+      }
+    },
+    {
+      "nameId": "fw001gc_va_disability_note",
+      "noBox": true,
+      "_why": "FW-001-GC has no line for the VA compensation item 8b must not count, so the whole note is an MC-025 page. Gov. Code 68632(b)(3), added by SB 54 (Stats. 2025, ch. 646; in effect since January 1, 2026): \"Monthly income for purposes of paragraph (1) shall not include veterans disability service-connected compensation.\" Paragraph (1) is the 200%-of-poverty test whose table is FW-001-GC item 8b. The Rev. March 1, 2026 form still lists \"veterans payments\" in its income items and has no line for it, so the filer lists it there, the limit check leaves it out, and this page tells the court (fee waiver audit, December 23, 2026, finding 1; Adam's approval notes).",
+      "page": {
+        "name": "FW001GC_Item_8b",
+        "heading": "FW-001-GC, attachment to Item 8b",
+        "item": "8b",
+        "itemTitle": "VA disability compensation not counted",
+        "form": "FW-001-GC",
+        "attachmentNumber": "FW-001-GC, Item 8b"
       }
     }
   ],
@@ -14586,9 +14700,9 @@
     },
     {
       "nameId": "fw001gc_8b_limit_check",
-      "_why": "FW-001-GC item 8b (Rev. March 1, 2026): \"The gross monthly income of the ward's or conservatee's household (before deductions for taxes) is less than the amount listed below\": family size 1 $2,660.00, 2 $3,606.67, 3 $4,553.33, 4 $5,500.00, 5 $6,446.67, 6 $7,393.33, \"If more than 6 people at home, add $946.67 for each extra person\". The household is the ward or conservatee and item 16's people (1 + fw001gc_household_member; a guardian or conservator is not counted unless a parent of the ward or the conservatee's spouse or partner, as the form's asterisk says and the question's words tell them); its income is 15b plus 16b (fw001gc_total_household_income, worked out above). Next is held while 8b is chosen and that income is not less than the limit, so no one swears to 8b over it, as FW-001's item 5b check does (scenario rollout, December 14, 2026).",
+      "_why": "FW-001-GC item 8b (Rev. March 1, 2026): \"The gross monthly income of the ward's or conservatee's household (before deductions for taxes) is less than the amount listed below\": family size 1 $2,660.00, 2 $3,606.67, 3 $4,553.33, 4 $5,500.00, 5 $6,446.67, 6 $7,393.33, \"If more than 6 people at home, add $946.67 for each extra person\". The household is the ward or conservatee and item 16's people (1 + fw001gc_household_member; a guardian or conservator is not counted unless a parent of the ward or the conservatee's spouse or partner, as the form's asterisk says and the question's words tell them); its income is 15b plus 16b (fw001gc_total_household_income, worked out above). Next is held while 8b is chosen and that income is not less than the limit, so no one swears to 8b over it, as FW-001's item 5b check does (scenario rollout, December 14, 2026). The income counted leaves out VA disability compensation for a service-connected disability (fw001gc_va_disability_amount): Gov. Code 68632(b)(3), added by SB 54 (Stats. 2025, ch. 646; in effect since January 1, 2026): \"Monthly income for purposes of paragraph (1) shall not include veterans disability service-connected compensation.\" Paragraph (1) is the 200%-of-poverty test whose table is FW-001 item 5b (FW-001-GC item 8b). The Rev. March 1, 2026 forms still list \"veterans payments\" in the income items and have no line for it, so the filer lists it there, the limit check leaves it out, and an MC-025 page tells the court (fee waiver audit, December 23, 2026).",
       "formula": {
-        "expr": "fw001gc_reason_income_below_limit && fw001gc_total_household_income >= if(fw001gc_household_member + 1 <= 6, table(fw001gc_8b_limits, fw001gc_household_member + 1, 0), 7393.33 + (fw001gc_household_member - 5) * 946.67)",
+        "expr": "fw001gc_reason_income_below_limit && fw001gc_total_household_income - fw001gc_va_disability_amount >= if(fw001gc_household_member + 1 <= 6, table(fw001gc_8b_limits, fw001gc_household_member + 1, 0), 7393.33 + (fw001gc_household_member - 5) * 946.67)",
         "tables": {
           "fw001gc_8b_limits": {
             "rows": [
@@ -14628,7 +14742,47 @@
       "holdWhere": [
         "fw001gc_reason"
       ],
-      "holdNext": "The household's income is not under the limit for this answer. For a household of its size, the monthly income before taxes must be less than the limit listed above (form FW-001-GC, item 8b). Check how many people you listed and the amounts you entered. If they are right, choose \"It doesn't have enough income to pay for its basic needs and the court fees\" instead."
+      "holdNext": "The household's income is not under the limit for this answer. For a household of its size, the monthly income before taxes must be less than the limit listed above (form FW-001-GC, item 8b). VA disability compensation for a service-connected disability doesn't count toward it. Check how many people you listed and the amounts you entered. If they are right, choose the answer that says it doesn't have enough income for its basic needs and the court fees instead."
+    },
+    {
+      "nameId": "fw001gc_va_more_than_income",
+      "_why": "The VA compensation is part of the income listed above, so it can't be more than all of it. Gov. Code 68632(b)(3), added by SB 54 (Stats. 2025, ch. 646; in effect since January 1, 2026): \"Monthly income for purposes of paragraph (1) shall not include veterans disability service-connected compensation.\" Paragraph (1) is the 200%-of-poverty test whose table is FW-001 item 5b (FW-001-GC item 8b). The Rev. March 1, 2026 forms still list \"veterans payments\" in the income items and have no line for it, so the filer lists it there, the limit check leaves it out, and an MC-025 page tells the court (fee waiver audit, December 23, 2026).",
+      "formula": {
+        "expr": "fw001gc_va_disability_amount > fw001gc_total_household_income"
+      },
+      "holdWhere": [
+        "fw001gc_va_disability_amount"
+      ],
+      "holdNext": "The VA disability compensation you entered is more than all the income you listed. List it with the income above first, then enter how much of it is VA disability compensation."
+    },
+    {
+      "nameId": "fw001gc_va_disability_counted_out",
+      "_why": "The VA compensation left out of the item 8b test, for the MC-025 page that tells the court: only while item 8b is the reason and there is some. Gov. Code 68632(b)(3), added by SB 54 (Stats. 2025, ch. 646; in effect since January 1, 2026): \"Monthly income for purposes of paragraph (1) shall not include veterans disability service-connected compensation.\" Paragraph (1) is the 200%-of-poverty test whose table is FW-001 item 5b (FW-001-GC item 8b). The Rev. March 1, 2026 forms still list \"veterans payments\" in the income items and have no line for it, so the filer lists it there, the limit check leaves it out, and an MC-025 page tells the court (fee waiver audit, December 23, 2026).",
+      "formula": {
+        "expr": "fw001gc_va_disability_amount",
+        "when": "fw001gc_reason_income_below_limit",
+        "blankWhenZero": true
+      }
+    },
+    {
+      "nameId": "fw001gc_va_counted_household_income",
+      "_why": "The household income the item 8b test counts: items 15 and 16 less the VA compensation. Gov. Code 68632(b)(3), added by SB 54 (Stats. 2025, ch. 646; in effect since January 1, 2026): \"Monthly income for purposes of paragraph (1) shall not include veterans disability service-connected compensation.\" Paragraph (1) is the 200%-of-poverty test whose table is FW-001 item 5b (FW-001-GC item 8b). The Rev. March 1, 2026 forms still list \"veterans payments\" in the income items and have no line for it, so the filer lists it there, the limit check leaves it out, and an MC-025 page tells the court (fee waiver audit, December 23, 2026).",
+      "formula": {
+        "expr": "fw001gc_total_household_income - fw001gc_va_disability_amount",
+        "when": "fw001gc_va_disability_counted_out"
+      }
+    },
+    {
+      "nameId": "fw001gc_va_disability_note",
+      "_why": "The words of the MC-025 page for FW-001-GC item 8b: the form has no line for the VA compensation it must not count. Gov. Code 68632(b)(3), added by SB 54 (Stats. 2025, ch. 646; in effect since January 1, 2026): \"Monthly income for purposes of paragraph (1) shall not include veterans disability service-connected compensation.\" Paragraph (1) is the 200%-of-poverty test whose table is FW-001 item 5b (FW-001-GC item 8b). The Rev. March 1, 2026 forms still list \"veterans payments\" in the income items and have no line for it, so the filer lists it there, the limit check leaves it out, and an MC-025 page tells the court (fee waiver audit, December 23, 2026).",
+      "joinFields": {
+        "fields": [
+          "fw001gc_va_disability_counted_out",
+          "fw001gc_va_counted_household_income"
+        ],
+        "prefix": "Item 8b: Government Code section 68632(b)(3) says veterans disability service-connected compensation is not counted as monthly income for item 8b. It is part of the income in items 15 and 16.\nVA disability compensation each month, not counted: $",
+        "separator": "\nMonthly household income counted for item 8b: $"
+      }
     }
   ],
   "formActivations": [
@@ -14937,6 +15091,7 @@
             "fw001gc_household_member_15_age": "100",
             "fw001gc_household_member_15_relationship": "fw001gc_household_member_15_relationship",
             "fw001gc_household_member_15_monthly_income": "$100",
+            "fw001gc_va_disability_amount": "100",
             "fw001gc_reason": "It doesn't have enough income to pay for its basic needs and the court fees",
             "fw001gc_reason_dropdown": "It doesn't have enough income to pay for its basic needs and the court fees",
             "fw001gc_request": "Let the guardian or conservator make payments over time for the ward or conservatee",
@@ -15294,6 +15449,7 @@
             "question-container-92",
             "question-container-93",
             "question-container-95",
+            "question-container-113",
             "question-container-96",
             "question-container-97",
             "question-container-98",
@@ -15310,7 +15466,7 @@
             "question-container-109"
           ],
           "markers": true,
-          "logic": "24955:wxfhge"
+          "logic": "25141:1gd07ku"
         },
         "minimum": {
           "values": {
@@ -15390,6 +15546,7 @@
             "fw001gc_household_member_1_age": "100",
             "fw001gc_household_member_1_relationship": "fw001gc_household_member_1_relationship",
             "fw001gc_household_member_1_monthly_income": "$100",
+            "fw001gc_va_disability_amount": "100",
             "fw001gc_reason": "It doesn't have enough income to pay for its basic needs and the court fees",
             "fw001gc_reason_dropdown": "It doesn't have enough income to pay for its basic needs and the court fees",
             "fw001gc_request": "Let the guardian or conservator make payments over time for the ward or conservatee",
@@ -15513,6 +15670,7 @@
             "question-container-92",
             "question-container-93",
             "question-container-95",
+            "question-container-113",
             "question-container-96",
             "question-container-97",
             "question-container-98",
@@ -15528,9 +15686,9 @@
             "question-container-108"
           ],
           "markers": true,
-          "logic": "24955:wxfhge"
+          "logic": "25141:1gd07ku"
         },
-        "bakedAt": "2026-12-16T10:04:42.513Z"
+        "bakedAt": "2026-12-25T08:36:40.272Z"
       },
       "section": {
         "maximum": {
@@ -15802,6 +15960,7 @@
             "fw001gc_household_member_15_age": "100",
             "fw001gc_household_member_15_relationship": "fw001gc_household_member_15_relationship",
             "fw001gc_household_member_15_monthly_income": "$100",
+            "fw001gc_va_disability_amount": "100",
             "fw001gc_reason": "It doesn't have enough income to pay for its basic needs and the court fees",
             "fw001gc_reason_dropdown": "It doesn't have enough income to pay for its basic needs and the court fees",
             "fw001gc_request": "Let the guardian or conservator make payments over time for the ward or conservatee",
@@ -16159,6 +16318,7 @@
             "question-container-92",
             "question-container-93",
             "question-container-95",
+            "question-container-113",
             "question-container-96",
             "question-container-97",
             "question-container-98",
@@ -16175,7 +16335,7 @@
             "question-container-109"
           ],
           "markers": true,
-          "logic": "24955:wxfhge"
+          "logic": "25141:1gd07ku"
         },
         "minimum": {
           "values": {
@@ -16255,6 +16415,7 @@
             "fw001gc_household_member_1_age": "100",
             "fw001gc_household_member_1_relationship": "fw001gc_household_member_1_relationship",
             "fw001gc_household_member_1_monthly_income": "$100",
+            "fw001gc_va_disability_amount": "100",
             "fw001gc_reason": "It doesn't have enough income to pay for its basic needs and the court fees",
             "fw001gc_reason_dropdown": "It doesn't have enough income to pay for its basic needs and the court fees",
             "fw001gc_request": "Let the guardian or conservator make payments over time for the ward or conservatee",
@@ -16378,6 +16539,7 @@
             "question-container-92",
             "question-container-93",
             "question-container-95",
+            "question-container-113",
             "question-container-96",
             "question-container-97",
             "question-container-98",
@@ -16393,11 +16555,11 @@
             "question-container-108"
           ],
           "markers": true,
-          "logic": "24955:wxfhge"
+          "logic": "25141:1gd07ku"
         },
-        "bakedAt": "2026-12-16T10:04:42.513Z"
+        "bakedAt": "2026-12-25T08:36:40.272Z"
       }
     },
-    "bakedAt": "2026-12-16T10:04:42.515Z"
+    "bakedAt": "2026-12-25T08:36:40.276Z"
   }
 }

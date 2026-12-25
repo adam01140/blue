@@ -12,7 +12,7 @@
 #   website/scripts/commit-finished.sh <message-file>            commit and push to FormStar main
 #   website/scripts/commit-finished.sh <message-file> --deploy   then deploy-form-star.sh --push
 #
-# gitleaks scans what is staged first; a finding stops it with nothing committed. Pushes website-makeover to main only.
+# gitleaks scans what is staged first; a new finding stops it with nothing committed (staged-secrets.js). Pushes website-makeover to main only.
 set -u
 MSG=${1:?a commit message file}
 ROOT=$(git -C "$(dirname "$0")" rev-parse --show-toplevel)
@@ -61,13 +61,13 @@ fi
 N=$(git diff --cached --name-only | wc -l | tr -d ' ')
 echo "staged $N file(s)"
 [ "$N" = "0" ] && { echo "nothing to commit"; exit 0; }
-LOG=$(mktemp)
-if ! gitleaks protect --staged --redact > "$LOG" 2>&1; then
-  tail -8 "$LOG"; rm -f "$LOG"; git reset -q
-  echo "STOP: gitleaks found something; nothing committed" >&2
+# A finding whose value is already in a committed file (the Firebase web key every page carries) isn't new; anything
+# else stops the commit (website/scripts/staged-secrets.js, as deploy-form-star.sh does for the public repository).
+if ! node website/scripts/staged-secrets.js; then
+  git reset -q
+  echo "STOP: gitleaks found something new; nothing committed" >&2
   exit 2
 fi
-tail -1 "$LOG"; rm -f "$LOG"
 git commit -q -F "$MSG" || exit 1
 git push -q origin website-makeover:main || exit 1
 git log -1 --format='committed and pushed %h %s'
