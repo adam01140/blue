@@ -18,8 +18,8 @@
  * neither is lost: the newer comes first, then the other under a line saying where and when it was written.
  * Firestore keeps every version a sync replaced (approvalNotes/<id>/history), and git keeps the repository's.
  *
- * Only the approvers (approvals.js who(): a confirmed FormStar sign-in on the approvers' list) read or write notes,
- * and each only their own. The HTML is cut down to the formatting the editor makes (clean()).
+ * Only the approvers (approvals.js who(): a confirmed FormStar sign-in on the approvers' list) read notes, each
+ * approver's on a form (December 24, 2026: everyone's are shown, read-only but your own), and each writes only their own. The HTML is cut down to the formatting the editor makes (clean()).
  * Tested by website/tests/approval-notes.test.js; the editor by tools/tests/approval-notes-ui.test.js.
  */
 const fs = require('fs');
@@ -174,8 +174,10 @@ function merge(a, b, where) {
   if (!a) return b ? { note: b, from: 'b' } : null;
   if (!b) return { note: a, from: 'a' };
   if (a.updatedAt === b.updatedAt && a.html === b.html) return { note: a, from: 'same' };
-  const since = (n) => n.updatedAt && n.updatedAt !== n.syncedAt;
-  const aNew = since(a), bNew = since(b);
+  // Saved since they last agreed: neither this side's record of the agreed version nor the other side's. A one-way
+  // sync writes the agreed version into one store only, so the other's own syncedAt can be older or empty.
+  const since = (n, other) => n.updatedAt && n.updatedAt !== n.syncedAt && n.updatedAt !== other.syncedAt;
+  const aNew = since(a, b), bNew = since(b, a);
   // Saved on one side only since they last agreed: that side.
   if (aNew && !bNew && (!b.updatedAt || a.syncedAt === b.updatedAt || a.updatedAt > b.updatedAt)) return { note: a, from: 'a' };
   if (bNew && !aNew && (!a.updatedAt || b.syncedAt === a.updatedAt || b.updatedAt > a.updatedAt)) return { note: b, from: 'b' };
@@ -200,15 +202,15 @@ async function sync({ db, dir = DEFAULT_DIR, direction = 'both' }) {
   const done = [];
   for (const [k, { a, b }] of byId) {
     const m = merge(a || null, b || null, { a: 'this Mac', b: 'the website' });
-    if (!m || m.from === 'same') continue;
+    if (!m) continue;   // 'same' goes on: a store that hasn't marked the version they agree on is marked
     const agreed = Object.assign({}, m.note, { syncedAt: m.note.updatedAt });
     const toRepo = direction !== 'push' && (!a || a.html !== agreed.html || a.updatedAt !== agreed.updatedAt || a.syncedAt !== agreed.syncedAt);
     const toFire = direction !== 'pull' && (!b || b.html !== agreed.html || b.updatedAt !== agreed.updatedAt || b.syncedAt !== agreed.syncedAt);
     // A one-way run that would leave the stores apart on a note both changed waits for a run both ways.
     if (m.from === 'both' && direction !== 'both') { done.push(k + ': changed in both places; run notes-sync.js both'); continue; }
     if (toRepo) await repo.put(agreed);
-    if (toFire) await fire.put(agreed, b || null);
-    if (toRepo || toFire) done.push(k + ': ' + (m.from === 'both' ? 'both kept (changed in both places)' : (toRepo ? 'to the repository' : '') + (toRepo && toFire ? ' and ' : '') + (toFire ? 'to Firestore' : '')));
+    if (toFire) await fire.put(agreed, m.from === 'same' ? null : (b || null));   // only marking it: no history
+    if (toRepo || toFire) done.push(k + ': ' + (m.from === 'same' ? 'marked as synced' : m.from === 'both' ? 'both kept (changed in both places)' : (toRepo ? 'to the repository' : '') + (toRepo && toFire ? ' and ' : '') + (toFire ? 'to Firestore' : '')));
   }
   return done;
 }
@@ -231,29 +233,42 @@ function createApprovalNotes({ db, who, dir = DEFAULT_DIR, store = process.env.A
     const folder = String(req.params.folder || '');
     if (!FOLDER.test(folder)) { res.status(400).json({ error: 'No such form.' }); return null; }
     if (!keyOk(w.me.key)) { res.status(403).json({ error: 'Only the form approvers can ' + doing + '.' }); return null; }
-    return { folder, key: w.me.key, name: w.me.name };
+    return { folder, key: w.me.key, name: w.me.name, order: (w.order || []).filter((a) => keyOk(a.key)) };
   }
   const view = (n) => (n ? { html: n.html || '', updatedAt: n.updatedAt || null, updatedBy: n.updatedBy || null, words: textOf(n.html).length > 0 } : { html: '', updatedAt: null, updatedBy: null, words: false });
+
+  // One approver's note on a form, with a newer copy saved on the website brought into the repository first (on the
+  // Mac; no git pull needed).
+  async function read(folder, key) {
+    let note = await main.get(folder, key);
+    if (fire) {
+      try {
+        const other = await fire.get(folder, key);
+        const r = merge(note, other, { a: 'this Mac', b: 'the website' });
+        if (r && r.from !== 'a' && r.from !== 'same') {
+          const agreed = Object.assign({}, r.note, { syncedAt: r.note.updatedAt });
+          await main.put(agreed);
+          if (r.from === 'both') await fire.put(agreed, other);
+          note = agreed;
+        }
+      } catch (e) { /* offline: the repository's copy stands */ }
+    }
+    return note;
+  }
 
   router.get('/api/approval-notes/:folder', async (req, res) => {
     try {
       const m = await mine(req, res, 'read notes');
       if (!m) return;
-      let note = await main.get(m.folder, m.key);
-      // On the Mac: a newer copy saved on the website comes into the repository now (no git pull needed).
-      if (fire) {
-        try {
-          const other = await fire.get(m.folder, m.key);
-          const r = merge(note, other, { a: 'this Mac', b: 'the website' });
-          if (r && r.from !== 'a' && r.from !== 'same') {
-            const agreed = Object.assign({}, r.note, { syncedAt: r.note.updatedAt });
-            await main.put(agreed);
-            if (r.from === 'both') await fire.put(agreed, other);
-            note = agreed;
-          }
-        } catch (e) { /* offline: the repository's copy stands */ }
+      // ?all=1: every approver's note on this form, in the approvers' order (owner's request, December 24, 2026: a
+      // menu of Adam's, Rob's and Rich's notes, each there even when empty; only your own can be edited).
+      if (req.query.all) {
+        const order = m.order.length ? m.order : [{ key: m.key, name: m.name }];
+        const notes = [];
+        for (const a of order) notes.push(Object.assign({ approver: a.key, name: a.name, mine: a.key === m.key }, view(await read(m.folder, a.key))));
+        return res.json({ store: kind, me: m.key, notes });
       }
-      res.json(Object.assign({ store: kind }, view(note)));
+      res.json(Object.assign({ store: kind }, view(await read(m.folder, m.key))));
     } catch (e) { res.status(500).json({ error: 'The notes didn’t load. Try again.' }); }
   });
 

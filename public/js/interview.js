@@ -1312,7 +1312,7 @@
   //     moment the page learns the visitor is a developer (or a check calls showDebugMenu itself);
   //   - the generator's test mode (isTestDeployment) answers no, which turns off the right-click menus, the
   //     double-click fill, "prompt" and the saved "Edit question" words;
-  //   - the test keys below (Ctrl+<, Ctrl+., Ctrl+Shift for the menu) do nothing, and Ctrl+Shift with another
+  //   - the test keys below (Ctrl+<, Ctrl+>, Ctrl+Shift for the menu) do nothing, and Ctrl+Shift with another
   //     key (Ctrl+Shift+Z, redo) goes to the browser instead of opening the menu;
   //   - Download Payload, on the finish screen, is removed for everyone: it posts to /api/test-payload, which only
   //     the tools server has, so on the website it could only fail.
@@ -1411,7 +1411,7 @@
   }
   /* ---- Test files for upload questions, in the test fills ------------------------------- */
   // Owner's request, November 29, 2026: "incorporate test PDFs in the maximum autofill logic". The test
-  // keys, Ctrl+. (the whole interview) and Ctrl+< (the step on screen), also give each upload question
+  // keys, Ctrl+> (the whole interview) and Ctrl+< (the step on screen), also give each upload question
   // they open, that has no file yet, a test PDF: one page saying it is a sample, named as the upload's
   // own title. So Download and Preview carry every attachment the interview can take. Only the keys do:
   // the pipeline's checks call fillMaximumPath themselves and get no file they didn't add.
@@ -1423,7 +1423,7 @@
       [24, 'TEST ATTACHMENT'],
       [14, ascii(title)],
       [11, ''],
-      [11, 'A sample file the FormStar test fill (Ctrl+. or Ctrl+<) added to this upload question,'],
+      [11, 'A sample file the FormStar test fill (Ctrl+> or Ctrl+<) added to this upload question,'],
       [11, 'so the packet can be tested with every attachment it can take.'],
       [11, 'It is not a real document. Never file it.'],
       [11, ''],
@@ -1481,6 +1481,9 @@
   // the menu and blocked the browser's Ctrl+Shift shortcuts, redo among them), and the browser gets the
   // keys. Tested by tools/tests/test-keys.test.js.
   function isFillStepKey(e) { return e.ctrlKey && !e.altKey && !e.metaKey && (e.key === '<' || (e.code === 'Comma' && e.shiftKey)); }
+  // Ctrl+> (Ctrl+Shift+period): the whole interview (fillWhole, below). It was Ctrl+. until December 24, 2026 (owner's
+  // request: named like Ctrl+<, its other half). Caught here with Ctrl+< so the debug menu stays shut.
+  function isFillWholeKey(e) { return e.ctrlKey && !e.altKey && !e.metaKey && (e.key === '>' || (e.code === 'Period' && e.shiftKey)); }
   function isModifier(e) { return e.key === 'Shift' || e.key === 'Control' || e.key === 'Meta'; }
   var menuOnRelease = false;
   window.addEventListener('keydown', function (e) {
@@ -1494,6 +1497,7 @@
       return;
     }
     menuOnRelease = false;
+    if (isFillWholeKey(e)) { e.preventDefault(); e.stopImmediatePropagation(); fillWhole(); return; }
     if (!isFillStepKey(e)) return;
     e.preventDefault();
     e.stopImmediatePropagation();
@@ -1511,14 +1515,14 @@
   }, true);
   window.addEventListener('blur', function () { menuOnRelease = false; });
 
-  /* ---- Ctrl+. fills the whole interview the widest way, for testing ------------------- */
-  // The owner's other test shortcut (not shown anywhere). Ctrl+< answers the step on screen;
-  // Ctrl+. answers every step of the interview at once, the most complicated way it can be
+  /* ---- Ctrl+> fills the whole interview the widest way, for testing ------------------- */
+  // The owner's other test shortcut (not shown anywhere; Ctrl+. until December 24, 2026). Ctrl+< answers the step on screen;
+  // Ctrl+> answers every step of the interview at once, the most complicated way it can be
   // filled - the path recorded for this form and checked on its PDFs (tools/pipeline-max-path.js),
   // the same one the debug menu's "Fill maximum path" puts back. The filer stays on the step they
   // were on, and every step Next leads to is already answered. A developer's only ("Developer tools").
   // The fill itself is also a page function, FormStarTestKeys.fillWhole(), for checks that run signed out
-  // (tools/tests/finish-download.test.js): what Ctrl+. does, test files included.
+  // (tools/tests/finish-download.test.js): what Ctrl+> does, test files included.
   var wholeFillBusy = false;
   function fillWhole() {
     if (wholeFillBusy) return Promise.resolve(null);
@@ -1533,13 +1537,7 @@
       }, function () { toast('Test fill: the whole-interview fill failed'); return null; })
       .then(function (n) { wholeFillBusy = false; return n; });
   }
-  window.FormStarTestKeys = { fillWhole: fillWhole };
-  document.addEventListener('keydown', function (e) {
-    if (!e.ctrlKey || e.altKey || e.metaKey || !(e.code === 'Period' || e.key === '.')) return;
-    if (!isDeveloper()) return;
-    e.preventDefault();
-    fillWhole();
-  });
+  window.FormStarTestKeys = { fillWhole: fillWhole };   // its key, Ctrl+>, is caught with Ctrl+< above
 
   /* ---- The preview list names each form, not its file ------------------------------- */
   // "Preview my forms" listed a one-form interview's PDF by its file name ("fw001"). Pages built

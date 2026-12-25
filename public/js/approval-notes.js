@@ -4,6 +4,9 @@
    highlight, link, clear formatting, undo and redo. It saves as you type (and on Done, Escape or Ctrl/Cmd+S) through
    /api/approval-notes/<folder> (website/approval-notes.js): on this Mac into the repository, on www.form-star.com into
    Firebase, and website/scripts/notes-sync.js brings the two together. Only the approver who wrote them sees them.
+   View Notes (under Approve or Revoke Approval) opens a menu first: every approver's notes on the form, each there
+   even when empty, yours with Edit Notes, the others' with View Notes, which shows them without the bar and can't
+   change them (owner's request, December 24, 2026).
    Loaded by js/approvals.js the first time notes are opened. Tested by tools/tests/approval-notes-ui.test.js. */
 (function () {
   'use strict';
@@ -35,9 +38,9 @@
 
   var box = null;    // the open dialog: { root, doc, ... }
 
-  async function call(method, folder, getToken, body) {
+  async function call(method, folder, getToken, body, query) {
     var token = await getToken();
-    var r = await fetch('/api/approval-notes/' + encodeURIComponent(folder), {
+    var r = await fetch('/api/approval-notes/' + encodeURIComponent(folder) + (query || ''), {
       method: method,
       headers: Object.assign({ Authorization: 'Bearer ' + token }, body ? { 'Content-Type': 'application/json' } : {}),
       body: body ? JSON.stringify(body) : undefined
@@ -59,7 +62,9 @@
 
     var head = el('div', 'fs-notes__head');
     var titles = el('div', 'fs-notes__titles');
-    var h = el('h2', 'fs-notes__title', 'Notes');
+    var ro = !!opts.readOnly;   // someone else's notes: shown, never changed
+    var h = el('h2', 'fs-notes__title', ro ? (opts.ownerName || 'Their') + '’s notes' : 'Your notes');
+    if (ro) root.classList.add('fs-notes--read');
     h.id = 'fs-notes-title';
     titles.appendChild(h);
     titles.appendChild(el('p', 'fs-notes__for', opts.title || opts.folder));
@@ -143,14 +148,14 @@
     group('Undo and redo');
     button('undo', 'Undo (Ctrl+Z)', 'undo');
     button('redo', 'Redo (Ctrl+Shift+Z)', 'redo');
-    panel.appendChild(bar);
+    if (!ro) panel.appendChild(bar);
 
     var doc = el('div', 'fs-notes__doc');
     doc.setAttribute('contenteditable', 'true');
     doc.setAttribute('role', 'textbox');
     doc.setAttribute('aria-multiline', 'true');
     doc.setAttribute('aria-label', 'Your notes');
-    doc.setAttribute('data-placeholder', 'Write your notes here. Only you can see them.');
+    doc.setAttribute('data-placeholder', 'Write your notes here.');
     doc.setAttribute('spellcheck', 'true');
     var page = el('div', 'fs-notes__page');
     page.appendChild(doc);
@@ -159,7 +164,7 @@
     var foot = el('div', 'fs-notes__foot');
     var status = el('p', 'fs-notes__status', 'Loading your notes…');
     status.setAttribute('role', 'status');
-    var where = el('p', 'fs-notes__where', 'Only you can see these notes.');
+    var where = el('p', 'fs-notes__where', '');
     foot.appendChild(status);
     foot.appendChild(where);
     var choice = el('div', 'fs-notes__choice');
@@ -300,6 +305,18 @@
     window.addEventListener('beforeunload', box.unload = function (e) { if (state.dirty || state.saving) { e.preventDefault(); e.returnValue = ''; } });
 
     doc.setAttribute('contenteditable', 'false');
+    if (ro) {
+      var n = opts.note || {};
+      doc.innerHTML = n.html || '';
+      doc.setAttribute('aria-label', (opts.ownerName || 'Their') + '’s notes');
+      doc.setAttribute('aria-readonly', 'true');
+      doc.setAttribute('tabindex', '0');
+      doc.setAttribute('data-placeholder', (opts.ownerName || 'They') + ' hasn’t written any notes on this form yet.');
+      setStatus(n.updatedAt ? 'Last saved ' + when(n.updatedAt) + '.' : 'No notes yet.', 'ok');
+      where.textContent = 'Only ' + (opts.ownerName || 'they') + ' can change these notes.';
+      setTimeout(function () { done.focus(); }, 0);
+      return;
+    }
     call('GET', opts.folder, opts.getToken).then(function (r) {
       if (!box || box.doc !== doc) return;
       doc.innerHTML = r.html || '';
@@ -307,7 +324,7 @@
       state.loaded = true;
       doc.setAttribute('contenteditable', 'true');
       setStatus(r.updatedAt ? 'Last saved ' + when(r.updatedAt) + '.' : 'Nothing written yet.', 'ok');
-      where.textContent = 'Only you can see these notes. ' + (r.store === 'repo'
+      where.textContent = 'The other approvers can read these notes; only you can change them. ' + (r.store === 'repo'
         ? 'On this Mac they’re saved in the FormStar repository; git push sends them to Firebase, and the website’s changes come back here.'
         : 'They’re saved to Firebase; on the Mac, git pull brings them into the repository.');
       try { document.execCommand('defaultParagraphSeparator', false, 'p'); } catch (e) {}
@@ -342,8 +359,89 @@
     b.root.remove();
     document.documentElement.classList.remove('fs-notes-open');
     box = null;
+    if (b.opts.onClose) { b.opts.onClose(); return; }   // back to the menu it came from
     if (b.opts.returnFocus && b.opts.returnFocus.focus) b.opts.returnFocus.focus();
   }
 
-  window.FormStarNotes = { open: open, close: close, isOpen: function () { return !!box; } };
+  /* ---- The menu: every approver's notes on the form ------------------------------------------- */
+  var list = null;   // the open menu: { root, opts }
+  function textOf(html) { var d = document.createElement('div'); d.innerHTML = html || ''; return (d.innerText || d.textContent || '').replace(/\s+/g, ' ').trim(); }
+  function closeMenu(back) {
+    if (!list) return;
+    var m = list;
+    document.removeEventListener('keydown', m.esc, true);
+    m.root.remove();
+    document.documentElement.classList.remove('fs-notes-open');
+    list = null;
+    if (back && m.opts.returnFocus && m.opts.returnFocus.focus) m.opts.returnFocus.focus();
+  }
+  /** opts: { folder, title, getToken, returnFocus } */
+  function menu(opts) {
+    if (list) closeMenu(false);
+    var root = el('div', 'fs-notes fs-notes--menu');
+    root.setAttribute('role', 'dialog');
+    root.setAttribute('aria-modal', 'true');
+    root.setAttribute('aria-labelledby', 'fs-notes-menu-title');
+    var panel = el('div', 'fs-notes__panel fs-notes__panel--menu');
+    root.appendChild(panel);
+    var head = el('div', 'fs-notes__head');
+    var titles = el('div', 'fs-notes__titles');
+    var h = el('h2', 'fs-notes__title', 'Notes');
+    h.id = 'fs-notes-menu-title';
+    titles.appendChild(h);
+    titles.appendChild(el('p', 'fs-notes__for', opts.title || opts.folder));
+    head.appendChild(titles);
+    var shut = el('button', 'fs-btn fs-btn--secondary fs-btn--sm fs-notes__done', 'Close');
+    shut.type = 'button';
+    head.appendChild(shut);
+    panel.appendChild(head);
+    var ul = el('ul', 'fs-notes__people');
+    ul.setAttribute('aria-label', 'Each approver’s notes');
+    var wait = el('p', 'fs-notes__status', 'Loading the notes…');
+    wait.setAttribute('role', 'status');
+    panel.appendChild(ul);
+    panel.appendChild(wait);
+    document.body.appendChild(root);
+    document.documentElement.classList.add('fs-notes-open');
+    list = { root: root, opts: opts };
+    shut.addEventListener('click', function () { closeMenu(true); });
+    root.addEventListener('mousedown', function (e) { if (e.target === root) closeMenu(true); });
+    document.addEventListener('keydown', list.esc = function (e) {
+      if (e.key === 'Escape' && list && list.root === root) { e.preventDefault(); e.stopPropagation(); closeMenu(true); }
+    }, true);
+    setTimeout(function () { shut.focus(); }, 0);
+    call('GET', opts.folder, opts.getToken, null, '?all=1').then(function (r) {
+      if (!list || list.root !== root) return;
+      wait.remove();
+      (r.notes || []).forEach(function (n) {
+        var li = el('li', 'fs-notes__person' + (n.mine ? ' is-mine' : ''));
+        li.setAttribute('data-approver', n.approver);
+        var who = el('div', 'fs-notes__who');
+        who.appendChild(el('p', 'fs-notes__name', n.name + (n.mine ? ' (you)' : '')));
+        who.appendChild(el('p', 'fs-notes__when', n.words ? 'Last saved ' + when(n.updatedAt) : 'No notes yet'));
+        var t = textOf(n.html);
+        if (t) who.appendChild(el('p', 'fs-notes__preview', t.length > 140 ? t.slice(0, 140).replace(/\s+\S*$/, '') + '…' : t));
+        li.appendChild(who);
+        var b = el('button', 'fs-btn fs-btn--sm' + (n.mine ? '' : ' fs-btn--secondary'), n.mine ? 'Edit Notes' : 'View Notes');
+        b.type = 'button';
+        b.setAttribute('aria-label', (n.mine ? 'Edit your notes' : 'View ' + n.name + '’s notes'));
+        b.addEventListener('click', function () {
+          closeMenu(false);
+          var back = function () { menu(opts); };
+          if (n.mine) open({ folder: opts.folder, title: opts.title, getToken: opts.getToken, onClose: back });
+          else open({ folder: opts.folder, title: opts.title, getToken: opts.getToken, readOnly: true, note: n, ownerName: n.name, onClose: back });
+        });
+        li.appendChild(b);
+        ul.appendChild(li);
+      });
+      var first = ul.querySelector('.is-mine button') || ul.querySelector('button');
+      if (first) first.focus();
+    }).catch(function (e) {
+      if (!list || list.root !== root) return;
+      wait.textContent = 'The notes didn’t load: ' + e.message;
+      wait.setAttribute('data-kind', 'error');
+    });
+  }
+
+  window.FormStarNotes = { open: open, menu: menu, close: close, isOpen: function () { return !!box || !!list; } };
 })();

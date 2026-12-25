@@ -104,6 +104,39 @@
     });
   });
 
+  /* ---- Back, before every row of crumbs ------------------------------------------------ */
+  // Owner's request, December 24, 2026: the interviews had "Back" before their crumbs (Home / Forms / Court fee
+  // waivers / FW-001); the start pages (DV-100's), the category pages and the rest had the crumbs alone. Every row of
+  // crumbs now has it, here for every page at once (pages are written by build-catalog.js, sync-layout.js and by hand).
+  // It goes to the crumb above this page, or back to the page you came from when that is a page of this site, as the
+  // interview's does (js/interview.js leave()). Tested by tools/tests/back-button.test.js.
+  function cameFromHere() {
+    var ref = null;
+    try { ref = document.referrer ? new URL(document.referrer) : null; } catch (err) { ref = null; }
+    return !!ref && ref.origin === location.origin && ref.pathname !== location.pathname && window.history.length >= 2;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('ol.fs-crumbs'), function (ol) {
+    var parent = ol.parentElement;
+    if (!parent || parent.querySelector(':scope > .fs-interview-back, :scope > .fs-back')) return;
+    var links = ol.querySelectorAll('a[href]');
+    var up = links[links.length - 1];
+    if (!up) return;
+    var nav = document.createElement('div');
+    nav.className = 'fs-crumbs-nav';
+    var back = document.createElement('a');
+    back.className = 'fs-back';
+    back.href = up.getAttribute('href');
+    back.innerHTML = '<svg aria-hidden="true"><use href="#i-arrow"/></svg>Back';
+    back.addEventListener('click', function (e) {
+      if (!cameFromHere()) return;
+      e.preventDefault();
+      window.history.back();
+    });
+    parent.insertBefore(nav, ol);
+    nav.appendChild(back);
+    nav.appendChild(ol);
+  });
+
   /* ---- Current page in the menu ------------------------------------------------------- */
   var page = body.getAttribute('data-page');
   if (page) $$('[data-nav="' + page + '"]').forEach(function (a) { a.setAttribute('aria-current', 'page'); });

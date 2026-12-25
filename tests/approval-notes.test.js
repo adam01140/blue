@@ -48,7 +48,7 @@ const who = async (req) => {
   if (!m) return { status: 401 };
   if (m[1] === 'rob-unconfirmed') return { status: 403, verify: true };
   if (!people[m[1]]) return { status: 403 };
-  return { me: people[m[1]] };
+  return { me: people[m[1]], order: [{ key: 'adam', name: 'Adam' }, { key: 'rob', name: 'Rob' }, { key: 'rich', name: 'Rich' }] };
 };
 let clock = Date.parse('2026-12-23T18:00:00Z');
 const now = () => new Date(clock += 60000);
@@ -95,7 +95,20 @@ async function serve(opts) {
     check('no script, event attribute, javascript: link, image or style the bar doesn\'t make', !/script|onerror|onclick|javascript:|<img|position/i.test(h) && /<a>bad<\/a>/.test(h), h);
     check('cleaning closes what it opened and escapes stray text', clean('<b>x<i>y</b> 1 < 2 & <p>z') === '<b>x<i>y</i></b> 1 &lt; 2 &amp; <p>z</p>', clean('<b>x<i>y</b> 1 < 2 & <p>z'));
     const robs = await mac.call('rob', 'fee-waiver');
-    check('each approver sees only their own notes', robs.status === 200 && robs.body.html === '', JSON.stringify(robs.body));
+    check('an approver\'s own note is theirs alone (Rob has written none here)', robs.status === 200 && robs.body.html === '', JSON.stringify(robs.body));
+    // Every approver's note on the form (December 24, 2026): in order, each there even when empty, only one's own marked.
+    await mac.call('rob', 'fee-waiver', { html: '<p>Rob checked page 2</p>', base: null });
+    const all = await mac.call('rob', 'fee-waiver?all=1');
+    const row = (k) => ((all.body.notes || []).find((n) => n.approver === k) || {});
+    check('?all=1: Adam\'s, Rob\'s and Rich\'s notes, in order, Rich\'s empty, only the asker\'s marked as theirs',
+      all.status === 200 && JSON.stringify((all.body.notes || []).map((n) => n.name)) === '["Adam","Rob","Rich"]' && all.body.me === 'rob'
+      && /Bold/.test(row('adam').html) && row('adam').mine === false && row('rob').html === '<p>Rob checked page 2</p>' && row('rob').mine === true
+      && row('rich').html === '' && row('rich').words === false && row('rich').mine === false, JSON.stringify(all.body).slice(0, 400));
+    const nosy = await mac.call('rob', 'fee-waiver?all=1');
+    check('?all=1 is for approvers only', (await mac.call('eve', 'fee-waiver?all=1')).status === 403 && (await mac.call(null, 'fee-waiver?all=1')).status === 401 && nosy.status === 200, '');
+    const adamFile = JSON.parse(fs.readFileSync(path.join(dir, 'fee-waiver', 'adam.json'), 'utf8'));
+    await mac.call('rob', 'fee-waiver', { html: '<p>overwrite</p>', base: null });
+    check('a save writes only the saver\'s own note (Rob\'s save leaves Adam\'s as it was)', JSON.parse(fs.readFileSync(path.join(dir, 'fee-waiver', 'adam.json'), 'utf8')).html === adamFile.html, 'Adam\'s changed');
     const again = await mac.call('adam', 'fee-waiver');
     check('read back as saved, with when and who', again.body.html === h && again.body.updatedAt === saved.body.updatedAt && again.body.updatedBy === 'Adam' && again.body.words === true, JSON.stringify(again.body));
     const stale = await mac.call('adam', 'fee-waiver', { html: '<p>from an old tab</p>', base: '2026-01-01T00:00:00.000Z' });
@@ -148,6 +161,25 @@ async function serve(opts) {
     check('Firestore keeps the version a sync replaced (history)', !!hist && Object.values(db.store[hist]).some((v) => v.html === '<p>Website edit</p>'), JSON.stringify(Object.keys(db.store)));
     const nothing = await sync({ db, dir, direction: 'both' });
     check('a second sync changes nothing', nothing.length === 0, JSON.stringify(nothing));
+    // A one-way sync records the agreed version on one side only (push doesn't write the repository, pull doesn't
+    // write Firestore). An edit made later on the other side alone is still that side's alone: the old copy is not
+    // pasted under it as "Also written on..." (found Dec 23, 2026, writing the fee waiver audit's notes).
+    put('custody', 'adam', { html: '<p>From the Mac</p>', updatedAt: '2026-12-23T21:00:00.000Z', syncedAt: null });
+    await sync({ db, dir, direction: 'push' });
+    db.store.approvalNotes['custody__adam'] = Object.assign({}, db.store.approvalNotes['custody__adam'], { html: '<p>Adam on the website</p>', updatedAt: '2026-12-23T21:30:00.000Z' });
+    const webEdit = await sync({ db, dir, direction: 'pull' });
+    check('pushed, then edited only on the website: a pull takes that edit alone', read('custody', 'adam').html === '<p>Adam on the website</p>' && webEdit.some((l) => /custody\/adam: to the repository/.test(l)), JSON.stringify({ webEdit, html: read('custody', 'adam').html }));
+    db.store.approvalNotes['probate__adam'] = { folder: 'probate', approver: 'adam', html: '<p>From the website</p>', updatedAt: '2026-12-23T22:00:00.000Z', updatedBy: 'Adam', syncedAt: null };
+    await sync({ db, dir, direction: 'pull' });
+    put('probate', 'adam', Object.assign({}, read('probate', 'adam'), { html: '<p>Mac edit</p>', updatedAt: '2026-12-23T22:30:00.000Z' }));
+    const macEdit = await sync({ db, dir, direction: 'push' });
+    check('pulled, then edited only on the Mac: a push takes that edit alone', db.store.approvalNotes['probate__adam'].html === '<p>Mac edit</p>' && macEdit.some((l) => /probate\/adam: to Firestore/.test(l)), JSON.stringify({ macEdit, html: db.store.approvalNotes['probate__adam'].html }));
+    put('custody', 'adam', Object.assign({}, read('custody', 'adam'), { syncedAt: null }));   // the same words, never marked agreed
+    db.store.approvalNotes['custody__adam'] = Object.assign({}, read('custody', 'adam'));
+    const marked = await sync({ db, dir, direction: 'both' });
+    check('the same note in both places, not marked agreed: a sync both ways marks it, and the next changes nothing',
+      read('custody', 'adam').syncedAt === read('custody', 'adam').updatedAt && db.store.approvalNotes['custody__adam'].syncedAt === read('custody', 'adam').updatedAt
+      && marked.some((l) => /custody\/adam: marked as synced/.test(l)) && (await sync({ db, dir, direction: 'both' })).length === 0, JSON.stringify(marked));
     check('merge: a note only one side has is that side\'s', merge(null, { html: 'x', updatedAt: 't' }, { a: 'a', b: 'b' }).from === 'b' && merge({ html: 'y', updatedAt: 't' }, null, { a: 'a', b: 'b' }).from === 'a', 'wrong');
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
   console.log(failed ? failed + ' failed' : 'all passed');

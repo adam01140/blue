@@ -146,7 +146,7 @@
       li.appendChild(el('span', 'fs-approval-pop__what', s.auto ? testWords(s)
         : s.approved ? 'Approved ' + when(s.at)
         : s.held ? 'Approved, on hold'
-        : s.earlierVersion ? 'Approved an earlier version (' + when(s.at) + ')' : 'Not yet'));
+        : s.earlierVersion ? 'Approved (Earlier version, ' + when(s.at) + ')' : 'Not yet'));   // owner's wording, December 24, 2026
       ol.appendChild(li);
     });
     box.appendChild(ol);
@@ -171,8 +171,8 @@
         + (held.length ? ' ' + held.join(' and ') + (held.length > 1 ? ' count' : ' counts') + ' once it does.' : '');
       else if (waiting && waiting.key !== me.key) msg.textContent = 'Waiting for ' + waiting.name + '.';
     }
-    // Beside Approve or Revoke Approval: the approver's own notes on this interview (owner's request, December 23,
-    // 2026; js/approval-notes.js, website/approval-notes.js).
+    // Under Approve or Revoke Approval: View Notes, every approver's notes on this interview, your own to edit
+    // (owner's requests, December 23 and 24, 2026; js/approval-notes.js, website/approval-notes.js).
     var row = el('div', 'fs-approval-pop__act');
     if (act) row.appendChild(act);
     row.appendChild(notesButton(entry));
@@ -181,31 +181,19 @@
     return act;
   }
 
-  /* ---- Notes: each approver's own, per interview ---------------------------------------------- */
-  var notesHas = {};   // folder -> true when the approver has written something
+  /* ---- Notes: every approver's, per interview; each edits their own --------------------------- */
   function titleOf(entry) {
     if (entry.title) return entry.code + ' · ' + entry.title;
     var card = cards.find(function (c) { return foldersOf(c).indexOf(entry.folder) >= 0; });
     var h = card && card.querySelector('h3');
     return entry.code + (h ? ' · ' + h.textContent.trim() : '');
   }
-  function notesWords(folder) { return notesHas[folder] ? 'View Notes' : 'Add Notes'; }
   function notesButton(entry) {
-    var b = el('button', 'fs-btn fs-btn--secondary fs-btn--sm fs-approval-pop__notes', notesWords(entry.folder));
+    var b = el('button', 'fs-btn fs-btn--secondary fs-btn--sm fs-approval-pop__notes', 'View Notes');
     b.type = 'button';
     b.setAttribute('data-folder', entry.folder);
     b.setAttribute('aria-haspopup', 'dialog');
     b.addEventListener('click', function (e) { e.stopPropagation(); openNotes(entry, b); });
-    if (notesHas[entry.folder] === undefined) {
-      notesHas[entry.folder] = false;
-      user.getIdToken().then(function (token) {
-        return fetch('/api/approval-notes/' + encodeURIComponent(entry.folder), { headers: { Authorization: 'Bearer ' + token } });
-      }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
-        if (!d) return;
-        notesHas[entry.folder] = !!d.words;
-        document.querySelectorAll('.fs-approval-pop__notes[data-folder="' + entry.folder + '"]').forEach(function (x) { x.textContent = notesWords(entry.folder); });
-      }).catch(function () {});
-    }
     return b;
   }
   var notesScript = null;
@@ -221,15 +209,11 @@
       });
     }
     notesScript.then(function () {
-      window.FormStarNotes.open({
+      window.FormStarNotes.menu({
         folder: entry.folder,
         title: titleOf(entry),
         getToken: function () { return user.getIdToken(); },
-        returnFocus: b,
-        onChange: function (has) {
-          notesHas[entry.folder] = has;
-          document.querySelectorAll('.fs-approval-pop__notes[data-folder="' + entry.folder + '"]').forEach(function (x) { x.textContent = notesWords(entry.folder); });
-        }
+        returnFocus: b
       });
     }).catch(function (e) { alert(e.message); });
   }
