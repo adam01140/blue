@@ -351,11 +351,22 @@
     var active = form.querySelector('.section.active');
     return !pageBack() && (!active || active === form.querySelector('.section'));
   }
+  // Where the arrow at 0% leaves to, opened straight: the page the head's Back goes to, named by its crumb ("Back to
+  // Court fee waivers"). The head link itself says only "Back" since December 24, 2026, and the old words dropped the
+  // name: "Back to " with nothing after it, read out by screen readers on www.form-star.com (found December 25).
+  function leaveName() {
+    var own = (headBack.textContent || '').replace(/^\s*Back( to)?\s*/i, '').trim();
+    if (own) return 'Back to ' + own;
+    var to = headBack.getAttribute('href');
+    var crumb = to && Array.prototype.find.call(document.querySelectorAll('.fs-crumbs a[href]'), function (a) { return a.getAttribute('href') === to; });
+    var name = crumb && (crumb.textContent || '').trim();
+    return name ? 'Back to ' + name : 'Back';
+  }
   function drawBack() {
     var finish = finishShowing();
     var out = !finish && atStart() && !!headBack;
     var can = finish ? typeof window.backFromThankYou === 'function' : (out || !!pageBack());
-    var label = out ? (cameFromHere() ? 'Back to the page you came from' : 'Back to ' + (headBack.textContent || '').replace(/^\s*Back( to)?\s*/i, '').trim() || 'Back')
+    var label = out ? (cameFromHere() ? 'Back to the page you came from' : leaveName())
       : 'Back to the previous step';
     if (backEl.disabled === !can && backEl.getAttribute('aria-label') === label) return;
     backEl.disabled = !can;
