@@ -9,6 +9,11 @@
  * to try again in a minute. Any other answer (a filled PDF, a 400, a 500 from the fill itself) goes back at
  * once. Nothing the person typed is logged.
  *
+ * A try the engine takes and never answers is given up after ANSWER_WITHIN_MS (2 minutes; one form's fill takes
+ * seconds) and tried once more; then the person gets 504 and the same "try again in a minute" (December 30, 2026:
+ * on www.form-star.com a live EJ-130 fill, 4-grace, waited 15 minutes for a download that never came, and passed
+ * in 78 s when run again; with no limit the person would have waited for ever).
+ *
  *   forwardFill(req, res, new URL(TOOLS_URL))            in server.js
  *   forwardFill(req, res, target, { waits, maxBody })    tests (website/tests/fill-proxy.test.js)
  */
@@ -17,12 +22,14 @@ const https = require('https');
 
 const RETRY_STATUS = new Set([502, 503, 504]);
 const WAITS = [1000, 3000];
+const ANSWER_WITHIN_MS = 120000;
 const MAX_BODY = 25 * 1024 * 1024;
 const UNAVAILABLE = 'The form filler is not available right now. Please try again in a minute.';
 
 function forwardFill(req, res, target, opts = {}) {
   const waits = opts.waits || WAITS;
   const maxBody = opts.maxBody || MAX_BODY;
+  const answerWithin = opts.answerWithinMs || ANSWER_WITHIN_MS;
   const client = target.protocol === 'https:' ? https : http;
   const chunks = [];
   let size = 0;
@@ -46,17 +53,23 @@ function forwardFill(req, res, target, opts = {}) {
       if (k < waits.length) { setTimeout(() => attempt(k + 1, body), waits[k]); return true; }
       return false;
     };
+    let silent = false;
     const up = client.request({
       protocol: target.protocol, hostname: target.hostname, port: target.port,
       method: 'POST', path: req.originalUrl || req.url, headers,
     }, (out) => {
+      clearTimeout(waiting);
       if (RETRY_STATUS.has(out.statusCode) && k < waits.length) { out.resume(); again('answered ' + out.statusCode); return; }
       res.writeHead(out.statusCode, out.headers);
       out.pipe(res);
     });
+    // No answer in time: this try is given up, and tried once more (only once: a slow engine isn't asked a third time).
+    const waiting = setTimeout(() => { silent = true; up.destroy(new Error('no answer in ' + Math.round(answerWithin / 1000) + ' s')); }, answerWithin);
     up.on('error', (err) => {
+      clearTimeout(waiting);
       if (res.headersSent) return res.destroy();
-      if (!again('unavailable: ' + err.message)) fail(502, UNAVAILABLE);
+      if (silent && k >= 1) { console.warn('[edit_pdf] fill service ' + err.message + '; giving up'); return fail(504, UNAVAILABLE); }
+      if (!again('unavailable: ' + err.message)) fail(silent ? 504 : 502, UNAVAILABLE);
     });
     up.end(body);
   };
@@ -71,4 +84,4 @@ function forwardFill(req, res, target, opts = {}) {
   req.on('error', () => { gone = true; });
 }
 
-module.exports = { forwardFill, UNAVAILABLE };
+module.exports = { forwardFill, UNAVAILABLE, ANSWER_WITHIN_MS };

@@ -180,6 +180,15 @@ async function serve(opts) {
     check('the same note in both places, not marked agreed: a sync both ways marks it, and the next changes nothing',
       read('custody', 'adam').syncedAt === read('custody', 'adam').updatedAt && db.store.approvalNotes['custody__adam'].syncedAt === read('custody', 'adam').updatedAt
       && marked.some((l) => /custody\/adam: marked as synced/.test(l)) && (await sync({ db, dir, direction: 'both' })).length === 0, JSON.stringify(marked));
+    // December 30, 2026: a script wrote a status block into a repository note and set syncedAt to its own save time. Both
+    // sides then claimed an agreement the other didn't know, and the sync pasted the whole note twice. The later save wins.
+    put('marked', 'adam', { html: '<p>Agreed</p>', updatedAt: '2026-12-30T21:00:00.000Z', syncedAt: '2026-12-30T21:00:00.000Z' });
+    db.store.approvalNotes['marked__adam'] = Object.assign({}, read('marked', 'adam'));
+    put('marked', 'adam', Object.assign({}, read('marked', 'adam'), { html: '<h2>Status</h2><p>Agreed</p>', updatedAt: '2026-12-31T04:00:00.000Z', syncedAt: '2026-12-31T04:00:00.000Z' }));
+    const scripted = await sync({ db, dir, direction: 'both' });
+    check('saved by a script that marked it synced at its own save time: the later save alone, nothing pasted twice',
+      read('marked', 'adam').html === '<h2>Status</h2><p>Agreed</p>' && db.store.approvalNotes['marked__adam'].html === '<h2>Status</h2><p>Agreed</p>'
+      && scripted.some((l) => /marked\/adam: to Firestore/.test(l)) && (await sync({ db, dir, direction: 'both' })).length === 0, JSON.stringify({ scripted, html: db.store.approvalNotes['marked__adam'].html }));
     check('merge: a note only one side has is that side\'s', merge(null, { html: 'x', updatedAt: 't' }, { a: 'a', b: 'b' }).from === 'b' && merge({ html: 'y', updatedAt: 't' }, null, { a: 'a', b: 'b' }).from === 'a', 'wrong');
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
   console.log(failed ? failed + ' failed' : 'all passed');

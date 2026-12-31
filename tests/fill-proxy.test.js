@@ -8,7 +8,9 @@
  *   - 503 every time: 3 tries, then 503; nothing there at all: 3 tries, then 502 "try again in a minute";
  *   - a 500 or a 400 from the fill itself: passed back at once, not tried again;
  *   - the browser's cookies never reach the engine; the engine is asked under its own host name;
- *   - answers over the size limit: 413, the engine never asked.
+ *   - answers over the size limit: 413, the engine never asked;
+ *   - a try the engine never answers: given up after the time limit and tried once more; never answered twice: 504
+ *     "try again in a minute" (December 30, 2026: a live fill waited 15 minutes for nothing).
  *
  *   node tests/fill-proxy.test.js
  */
@@ -31,6 +33,7 @@ const listen = (srv) => new Promise((r) => srv.listen(0, '127.0.0.1', () => r(sr
       seen.push({ body: crypto.createHash('sha256').update(body).digest('hex'), cookie: req.headers.cookie || null, host: req.headers.host, url: req.url });
       const how = plan[seen.length - 1] ?? 200;
       if (how === 'drop') return req.socket.destroy();
+      if (how === 'hang') return;   // takes the request and never answers
       if (how === 200) { res.writeHead(200, { 'content-type': 'application/pdf' }); return res.end(Buffer.concat([Buffer.from('%PDF-filled:'), body])); }
       res.writeHead(how, { 'content-type': 'text/plain' }); res.end('engine said ' + how);
     });
@@ -80,7 +83,18 @@ const listen = (srv) => new Promise((r) => srv.listen(0, '127.0.0.1', () => r(sr
   r = await send(smallPort, Buffer.alloc(1000, 'a'));
   check('answers over the size limit: 413, the engine never asked', r.status === 413 && seen.length === 0, { status: r.status, tries: seen.length });
 
-  for (const s of [engine, relay, toDead, small]) s.close();
+  const quick = relayTo(target, { answerWithinMs: 150 }); const quickPort = await listen(quick);
+  plan = ['hang', 200]; seen = [];
+  r = await send(quickPort);
+  check('a try never answered: given up after the time limit, and the next try\'s PDF comes back', r.status === 200 && seen.length === 2 && r.body.equals(Buffer.concat([Buffer.from('%PDF-filled:'), answers])), { status: r.status, tries: seen.length });
+  plan = ['hang', 'hang', 'hang', 'hang']; seen = [];
+  const t1 = Date.now();
+  r = await send(quickPort);
+  check('never answered twice: 504 "try again in a minute" after 2 tries, not a third', r.status === 504 && r.body.toString() === UNAVAILABLE && seen.length === 2 && Date.now() - t1 < 5000, { status: r.status, body: r.body.toString(), tries: seen.length, ms: Date.now() - t1 });
+  const { ANSWER_WITHIN_MS } = require('../fill-proxy');
+  check('the live time limit is 2 minutes a try (one form\'s fill takes seconds)', ANSWER_WITHIN_MS === 120000, ANSWER_WITHIN_MS);
+
+  for (const s of [engine, relay, toDead, small, quick]) s.close();
   console.log(failed ? failed + ' failed' : 'all passed');
   process.exit(failed ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(1); });

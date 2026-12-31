@@ -181,6 +181,13 @@ function merge(a, b, where) {
   // Saved on one side only since they last agreed: that side.
   if (aNew && !bNew && (!b.updatedAt || a.syncedAt === b.updatedAt || a.updatedAt > b.updatedAt)) return { note: a, from: 'a' };
   if (bNew && !aNew && (!a.updatedAt || b.syncedAt === a.updatedAt || b.updatedAt > a.updatedAt)) return { note: b, from: 'b' };
+  // Each side says it agreed at its own save time, a time the other side doesn't know: a script saved the note and marked
+  // it synced at that time (December 30, 2026: the small claims and DV status blocks, written into 19 repository notes
+  // with syncedAt = updatedAt, came out with the whole note pasted twice under "Also written on the website"). Neither
+  // was saved since its own agreement (a save on either side leaves syncedAt behind), so the later save is the newer one.
+  if (!aNew && !bNew && a.updatedAt && b.updatedAt && a.updatedAt === a.syncedAt && b.updatedAt === b.syncedAt && a.updatedAt !== b.updatedAt) {
+    return a.updatedAt > b.updatedAt ? { note: a, from: 'a' } : { note: b, from: 'b' };
+  }
   // Both saved since: the newer first, then the other, under a line saying where it was written.
   const [first, second, secondWhere] = (a.updatedAt || '') >= (b.updatedAt || '') ? [a, b, where.b] : [b, a, where.a];
   if (textOf(first.html) === textOf(second.html)) return { note: first, from: first === a ? 'a' : 'b' };
