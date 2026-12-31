@@ -530,6 +530,115 @@
       "sectionName": "About You",
       "questions": [
         {
+          "questionId": 296,
+          "text": "Is everyone suing in this claim 18 or older?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "2",
+                "prevAnswer": "Any Text"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "Yes",
+                "type": "checkbox",
+                "nodeId": "pclaim_all_adults_yes",
+                "textboxText": ""
+              },
+              {
+                "trigger": "No, someone suing is under 18",
+                "type": "checkbox",
+                "nodeId": "pclaim_all_adults_no",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "296",
+                "prevAnswer": "No, someone suing is under 18",
+                "message": "You must be at least 18 to file a small claims case, unless you are emancipated (Code of Civil Procedure section 116.410). If you are under 18, tell the small claims clerk. A parent, a relative or an adult friend can ask the court to appoint them as your guardian ad litem. That person acts for you in the case (form SC-100-INFO). If you answered by mistake, change your answer to Yes."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Count yourself and anyone suing with you. If you are suing only for a business, answer Yes. Answer Yes also for someone under 18 who is emancipated."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "Yes",
+            "No, someone suing is under 18"
+          ],
+          "labels": [],
+          "nameId": "pclaim_all_adults",
+          "placeholder": ""
+        },
+        {
           "questionId": 3,
           "text": "What is your full name, or your business's name?",
           "type": "text",
@@ -537,8 +646,8 @@
             "enabled": true,
             "conditions": [
               {
-                "prevQuestion": "2",
-                "prevAnswer": "Any Text"
+                "prevQuestion": "296",
+                "prevAnswer": "Yes"
               }
             ]
           },
@@ -4315,8 +4424,8 @@
       "sectionName": "Your Claim",
       "questions": [
         {
-          "questionId": 275,
-          "text": "Is the amount you are asking for within the small claims limit?",
+          "questionId": 297,
+          "text": "Did this claim start with you, or did someone sign it over or sell it to you?",
           "type": "dropdown",
           "logic": {
             "enabled": true,
@@ -4328,6 +4437,115 @@
               {
                 "prevQuestion": "30",
                 "prevAnswer": "No"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "It started with me (or my business)",
+                "type": "checkbox",
+                "nodeId": "pclaim_claim_origin_own",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Someone signed it over or sold it to me",
+                "type": "checkbox",
+                "nodeId": "pclaim_claim_origin_assigned",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "297",
+                "prevAnswer": "Someone signed it over or sold it to me",
+                "message": "Only the person or business a claim started with can sue on it in small claims court (Code of Civil Procedure section 116.420; form SC-100-INFO). If it was signed over or sold to you, you can't file it here. The person it started with can sue in small claims, or you can sue in the court's civil division. There are two narrow exceptions, so ask your county's free small claims advisor. If you answered by mistake, change your answer."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "For example, money someone owed your sister that she signed over to you, or a debt bought from a company. If you are suing for a business, answer for the business."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "It started with me (or my business)",
+            "Someone signed it over or sold it to me"
+          ],
+          "labels": [],
+          "nameId": "pclaim_claim_origin",
+          "placeholder": ""
+        },
+        {
+          "questionId": 275,
+          "text": "Is the amount you are asking for within the small claims limit?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "297",
+                "prevAnswer": "It started with me (or my business)"
               }
             ]
           },
@@ -31955,7 +32173,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 27,
-  "questionCounter": 296,
+  "questionCounter": 298,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Plaintiff's Claim and ORDER to Go to Small Claims Court",
@@ -33275,6 +33493,30 @@
       }
     },
     {
+      "nameId": "pclaim_amount_limit_check",
+      "_why": "Small claims audit, December 30, 2026, finding 1 (P4 Sofia Reyes): the limit stop read only the answer to the limit question, never the amount. Sofia answered 'a person, $12,500 or less', typed $13,200 and got a finished claim. Code of Civil Procedure 116.221 ($12,500 for a natural person) and 116.220(a) ($6,250 for anyone else).",
+      "formula": {
+        "expr": "(pclaim_within_limit_person || pclaim_within_limit_group) && pclaim_claim_amount > if(pclaim_within_limit_group, 6250, 12500) + 0.004",
+        "when": "pclaim_claim_amount"
+      },
+      "holdWhere": [
+        "pclaim_claim_amount"
+      ],
+      "holdNext": "Small claims court can award up to $12,500 to a person, or $6,250 to a company, partnership, agency or other group (Code of Civil Procedure sections 116.220 and 116.221). You can lower the amount to the limit, but then you give up the rest for good. Or go back to the question about the small claims limit, and answer that it's more than that, to see your other choices."
+    },
+    {
+      "nameId": "pclaim_amount_2500_check",
+      "_why": "Small claims audit, December 30, 2026, finding 1: item 10 is ticked from the amount, but the third-claim stop read only the $2,500 answer, so an amount over $2,500 with 'No, it's $2,500 or less' swore item 10 without the question (Code of Civil Procedure 116.231). The other way round (Yes, then $2,500 or less) asks a question that doesn't apply and swears nothing: item 10 prints No from the amount.",
+      "formula": {
+        "expr": "pclaim_big_claims_no && pclaim_claim_amount > 2500.004",
+        "when": "pclaim_big_claims"
+      },
+      "holdWhere": [
+        "pclaim_big_claims"
+      ],
+      "holdNext": "Your amount is more than $2,500, but you answered that your claim is $2,500 or less. Change one so they match. Over $2,500, the claim's item 10 says you haven't filed more than two small claims for over $2,500 in California this year (Code of Civil Procedure section 116.231)."
+    },
+    {
       "nameId": "pclaim_extra_parties_copy_1_off",
       "_why": "Helper: copy 1 is off while neither of the answers that bring it in is Yes.",
       "tickWhen": {
@@ -34268,6 +34510,8 @@
             "court_state_hidden": "California",
             "court_state_short": "CA",
             "court_zip_code": "90210",
+            "pclaim_all_adults": "Yes",
+            "pclaim_all_adults_dropdown": "Yes",
             "pclaim_plaintiff_1_name": "pclaim_plaintiff_1_name Maria Elena Rodriguez-Va[end]",
             "pclaim_plaintiff_1_phone": "(555) 555-5555",
             "pclaim_plaintiff_1_email": "test@example.com",
@@ -34357,6 +34601,8 @@
             "pclaim_defendant_military": "Yes",
             "pclaim_defendant_military_dropdown": "Yes",
             "pclaim_military_defendant_names": "~y_defendant_names[end]",
+            "pclaim_claim_origin": "It started with me (or my business)",
+            "pclaim_claim_origin_dropdown": "It started with me (or my business)",
             "pclaim_within_limit": "Yes. I'm suing as a person, and it's $12,500 or less",
             "pclaim_within_limit_dropdown": "Yes. I'm suing as a person, and it's $12,500 or less",
             "pclaim_claim_amount": "100",
@@ -35054,6 +35300,8 @@
             "pclaim_within_limit_person": true,
             "pclaim_big_claims_ok": true,
             "pclaim_plaintiff_10_business_yes": true,
+            "pclaim_all_adults_yes": true,
+            "pclaim_claim_origin_own": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -35066,6 +35314,7 @@
           "shown": [
             "question-container-1",
             "question-container-2",
+            "question-container-296",
             "question-container-3",
             "question-container-4",
             "question-container-5",
@@ -35096,6 +35345,7 @@
             "question-container-29",
             "question-container-30",
             "question-container-31",
+            "question-container-297",
             "question-container-275",
             "question-container-32",
             "question-container-276",
@@ -35331,7 +35581,7 @@
             "question-container-273"
           ],
           "markers": true,
-          "logic": "61118:1b0zhes"
+          "logic": "61556:159lwdg"
         },
         "minimum": {
           "values": {
@@ -35345,6 +35595,8 @@
             "court_state_hidden": "California",
             "court_state_short": "CA",
             "court_zip_code": "90210",
+            "pclaim_all_adults": "Yes",
+            "pclaim_all_adults_dropdown": "Yes",
             "pclaim_plaintiff_1_name": "pclaim_plaintiff_1_name",
             "pclaim_plaintiff_1_phone": "(555) 555-5555",
             "pclaim_plaintiff_1_email": "test@example.com",
@@ -35380,6 +35632,8 @@
             "pclaim_more_defendants_dropdown": "No",
             "pclaim_defendant_military": "No",
             "pclaim_defendant_military_dropdown": "No",
+            "pclaim_claim_origin": "It started with me (or my business)",
+            "pclaim_claim_origin_dropdown": "It started with me (or my business)",
             "pclaim_within_limit": "Yes. I'm suing for a company, partnership, agency or other group, and it's $6,250 or less",
             "pclaim_within_limit_dropdown": "Yes. I'm suing for a company, partnership, agency or other group, and it's $6,250 or less",
             "pclaim_claim_amount": "100",
@@ -35463,6 +35717,8 @@
             "pclaim_served_in_ca_car": true,
             "pclaim_within_limit_group": true,
             "pclaim_big_claims_no": true,
+            "pclaim_all_adults_yes": true,
+            "pclaim_claim_origin_own": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -35475,6 +35731,7 @@
           "shown": [
             "question-container-1",
             "question-container-2",
+            "question-container-296",
             "question-container-3",
             "question-container-4",
             "question-container-5",
@@ -35490,6 +35747,7 @@
             "question-container-26",
             "question-container-29",
             "question-container-30",
+            "question-container-297",
             "question-container-275",
             "question-container-32",
             "question-container-276",
@@ -35517,9 +35775,9 @@
             "question-container-256"
           ],
           "markers": true,
-          "logic": "61118:1b0zhes"
+          "logic": "61556:159lwdg"
         },
-        "bakedAt": "2026-12-22T08:46:26.358Z"
+        "bakedAt": "2026-12-31T01:59:40.432Z"
       },
       "section": {
         "maximum": {
@@ -35534,6 +35792,8 @@
             "court_state_hidden": "California",
             "court_state_short": "CA",
             "court_zip_code": "90210",
+            "pclaim_all_adults": "Yes",
+            "pclaim_all_adults_dropdown": "Yes",
             "pclaim_plaintiff_1_name": "pclaim_plaintiff_1_name Maria Elena Rodriguez-Va[end]",
             "pclaim_plaintiff_1_phone": "(555) 555-5555",
             "pclaim_plaintiff_1_email": "test@example.com",
@@ -35623,6 +35883,8 @@
             "pclaim_defendant_military": "Yes",
             "pclaim_defendant_military_dropdown": "Yes",
             "pclaim_military_defendant_names": "~y_defendant_names[end]",
+            "pclaim_claim_origin": "It started with me (or my business)",
+            "pclaim_claim_origin_dropdown": "It started with me (or my business)",
             "pclaim_within_limit": "Yes. I'm suing as a person, and it's $12,500 or less",
             "pclaim_within_limit_dropdown": "Yes. I'm suing as a person, and it's $12,500 or less",
             "pclaim_claim_amount": "100",
@@ -36320,6 +36582,8 @@
             "pclaim_within_limit_person": true,
             "pclaim_big_claims_ok": true,
             "pclaim_plaintiff_10_business_yes": true,
+            "pclaim_all_adults_yes": true,
+            "pclaim_claim_origin_own": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -36332,6 +36596,7 @@
           "shown": [
             "question-container-1",
             "question-container-2",
+            "question-container-296",
             "question-container-3",
             "question-container-4",
             "question-container-5",
@@ -36362,6 +36627,7 @@
             "question-container-29",
             "question-container-30",
             "question-container-31",
+            "question-container-297",
             "question-container-275",
             "question-container-32",
             "question-container-276",
@@ -36597,7 +36863,7 @@
             "question-container-273"
           ],
           "markers": true,
-          "logic": "61089:1mpsun9"
+          "logic": "61532:1sy2i64"
         },
         "minimum": {
           "values": {
@@ -36611,6 +36877,8 @@
             "court_state_hidden": "California",
             "court_state_short": "CA",
             "court_zip_code": "90210",
+            "pclaim_all_adults": "Yes",
+            "pclaim_all_adults_dropdown": "Yes",
             "pclaim_plaintiff_1_name": "pclaim_plaintiff_1_name",
             "pclaim_plaintiff_1_phone": "(555) 555-5555",
             "pclaim_plaintiff_1_email": "test@example.com",
@@ -36646,6 +36914,8 @@
             "pclaim_more_defendants_dropdown": "No",
             "pclaim_defendant_military": "No",
             "pclaim_defendant_military_dropdown": "No",
+            "pclaim_claim_origin": "It started with me (or my business)",
+            "pclaim_claim_origin_dropdown": "It started with me (or my business)",
             "pclaim_within_limit": "Yes. I'm suing for a company, partnership, agency or other group, and it's $6,250 or less",
             "pclaim_within_limit_dropdown": "Yes. I'm suing for a company, partnership, agency or other group, and it's $6,250 or less",
             "pclaim_claim_amount": "100",
@@ -36729,6 +36999,8 @@
             "pclaim_served_in_ca_car": true,
             "pclaim_within_limit_group": true,
             "pclaim_big_claims_no": true,
+            "pclaim_all_adults_yes": true,
+            "pclaim_claim_origin_own": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -36741,6 +37013,7 @@
           "shown": [
             "question-container-1",
             "question-container-2",
+            "question-container-296",
             "question-container-3",
             "question-container-4",
             "question-container-5",
@@ -36756,6 +37029,7 @@
             "question-container-26",
             "question-container-29",
             "question-container-30",
+            "question-container-297",
             "question-container-275",
             "question-container-32",
             "question-container-276",
@@ -36805,11 +37079,11 @@
             "question-container-258"
           ],
           "markers": true,
-          "logic": "61089:1mpsun9"
+          "logic": "61532:1sy2i64"
         },
-        "bakedAt": "2026-12-22T08:46:45.324Z"
+        "bakedAt": "2026-12-31T01:59:58.481Z"
       }
     },
-    "bakedAt": "2026-12-22T08:46:45.324Z"
+    "bakedAt": "2026-12-31T01:59:58.481Z"
   }
 }

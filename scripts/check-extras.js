@@ -14,7 +14,8 @@ const PUBLIC = path.join(__dirname, '..', 'public');
 const { pdfText } = require('./pdf-text.js');
 const extras = JSON.parse(fs.readFileSync(path.join(PUBLIC, 'data', 'packet-extras.json'), 'utf8'));
 const packets = JSON.parse(fs.readFileSync(path.join(PUBLIC, 'data', 'packets.json'), 'utf8'));
-const KINDS = ['serve-blank', 'serve-info', 'for-server'];
+// 'to-file': a blank the person fills in and files themselves (SC-109, SC-107; small claims audit, December 30, 2026).
+const KINDS = ['serve-blank', 'serve-info', 'for-server', 'to-file'];
 const OFFICIAL = /^https:\/\/([a-z0-9-]+\.)*(courts\.ca\.gov|ca\.gov|[a-z-]*courts?\.org|uscis\.gov|irs\.gov)(\/|$)/i;
 (async () => {
   let failed = 0, n = 0;

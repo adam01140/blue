@@ -518,7 +518,7 @@
     }
     return extrasList;
   }
-  var EXTRA_SUFFIX = { 'serve-blank': 'blank copy to serve', 'serve-info': 'serve with your papers', 'for-server': 'for the person who serves' };
+  var EXTRA_SUFFIX = { 'serve-blank': 'blank copy to serve', 'serve-info': 'serve with your papers', 'for-server': 'for the person who serves', 'to-file': 'blank to fill in and file' };
   function extraName(x) { return x.code + ' ' + x.title.replace(/[\\/:*?"<>|]+/g, '') + ' - ' + (EXTRA_SUFFIX[x.kind] || 'blank') + '.pdf'; }
   function extraOf(name) {
     return extrasList ? extrasList.then(function (l) { return l.filter(function (x) { return extraName(x) === name; })[0] || null; }) : Promise.resolve(null);

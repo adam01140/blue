@@ -722,6 +722,115 @@
       "sectionName": "About You",
       "questions": [
         {
+          "questionId": 264,
+          "text": "Is everyone filing this claim 18 or older?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "4",
+                "prevAnswer": "Any Text"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "Yes",
+                "type": "checkbox",
+                "nodeId": "dclaim_all_adults_yes",
+                "textboxText": ""
+              },
+              {
+                "trigger": "No, someone filing is under 18",
+                "type": "checkbox",
+                "nodeId": "dclaim_all_adults_no",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "264",
+                "prevAnswer": "No, someone filing is under 18",
+                "message": "You must be at least 18 to file a claim in small claims court, unless you are emancipated (Code of Civil Procedure section 116.410). If you are under 18, tell the small claims clerk. A parent, a relative or an adult friend can ask the court to appoint them as your guardian ad litem. That person acts for you in the case (form SC-100-INFO). If you answered by mistake, change your answer to Yes."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Count yourself and anyone filing with you. If you are filing only for a business, answer Yes. Answer Yes also for someone under 18 who is emancipated."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "Yes",
+            "No, someone filing is under 18"
+          ],
+          "labels": [],
+          "nameId": "dclaim_all_adults",
+          "placeholder": ""
+        },
+        {
           "questionId": 5,
           "text": "What is your full name, or your business's name?",
           "type": "text",
@@ -729,8 +838,8 @@
             "enabled": true,
             "conditions": [
               {
-                "prevQuestion": "4",
-                "prevAnswer": "Any Text"
+                "prevQuestion": "264",
+                "prevAnswer": "Yes"
               }
             ]
           },
@@ -27200,7 +27309,7 @@
   ],
   "hiddenFields": [],
   "sectionCounter": 22,
-  "questionCounter": 264,
+  "questionCounter": 265,
   "hiddenFieldCounter": 1,
   "groupCounter": 1,
   "formName": "Defendant's Claim and ORDER to Go to Small Claims Court",
@@ -28078,7 +28187,8 @@
         "item": "3a",
         "itemTitle": "Why the plaintiff owes the defendant money",
         "form": "SC-120"
-      }
+      },
+      "whole": true
     },
     {
       "nameId": "dclaim_claim_calculation",
@@ -28486,6 +28596,30 @@
         ],
         "separator": ""
       }
+    },
+    {
+      "nameId": "dclaim_amount_limit_check",
+      "_why": "Small claims audit, December 30, 2026, finding 1 (P4 Sofia Reyes): the limit stop read only the answer to the limit question, never the amount. Sofia answered 'a person, $12,500 or less', typed $13,200 and got a finished claim. Code of Civil Procedure 116.221 ($12,500 for a natural person) and 116.220(a) ($6,250 for anyone else).",
+      "formula": {
+        "expr": "(dclaim_within_limit_person || dclaim_within_limit_group) && dclaim_claim_amount > if(dclaim_within_limit_group, 6250, 12500) + 0.004",
+        "when": "dclaim_claim_amount"
+      },
+      "holdWhere": [
+        "dclaim_claim_amount"
+      ],
+      "holdNext": "Small claims court can award up to $12,500 to a person, or $6,250 to a company, partnership, agency or other group (Code of Civil Procedure sections 116.220 and 116.221). You can lower the amount to the limit, but then you give up the rest for good. Or go back to the question about the small claims limit, and answer that it's more than that, to see your other choices, like moving the case to the civil division (section 116.390)."
+    },
+    {
+      "nameId": "dclaim_amount_2500_check",
+      "_why": "Small claims audit, December 30, 2026, finding 1: item 10 is ticked from the amount, but the third-claim stop read only the $2,500 answer, so an amount over $2,500 with 'No, it's $2,500 or less' swore item 10 without the question (Code of Civil Procedure 116.231). The other way round (Yes, then $2,500 or less) asks a question that doesn't apply and swears nothing: item 10 prints No from the amount.",
+      "formula": {
+        "expr": "dclaim_big_claims_no && dclaim_claim_amount > 2500.004",
+        "when": "dclaim_big_claims"
+      },
+      "holdWhere": [
+        "dclaim_big_claims"
+      ],
+      "holdNext": "Your amount is more than $2,500, but you answered that your claim is $2,500 or less. Change one so they match. Over $2,500, the claim's item 10 says you haven't filed more than two small claims for over $2,500 in California this year (Code of Civil Procedure section 116.231)."
     },
     {
       "nameId": "dclaim_extra_parties_copy_1_off",
@@ -29233,6 +29367,8 @@
             "court_zip_code": "90210",
             "case_number": "case_number Maria Elena[end]",
             "dclaim_case_name": "dclaim_case_name Maria Elena Rodriguez-Vasquez 1847 North Willowb[end]",
+            "dclaim_all_adults": "Yes",
+            "dclaim_all_adults_dropdown": "Yes",
             "dclaim_defendant_1_name": "dclaim_defendant_1_name Maria Elena Rodriguez-Vasquez 18[end]",
             "dclaim_defendant_1_phone": "(555) 555-5555",
             "dclaim_defendant_1_street": "dclaim_defendant_1_street Maria Elena Rodriguez-Vasquez[end]",
@@ -29932,6 +30068,7 @@
             "dclaim_big_claims_ok": true,
             "dclaim_plaintiff_is_business_yes": true,
             "dclaim_defendant_8_business_yes": true,
+            "dclaim_all_adults_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -29946,6 +30083,7 @@
             "question-container-2",
             "question-container-3",
             "question-container-4",
+            "question-container-264",
             "question-container-5",
             "question-container-6",
             "question-container-7",
@@ -30171,7 +30309,7 @@
             "question-container-245"
           ],
           "markers": true,
-          "logic": "51235:1pmr0mo"
+          "logic": "51417:1d1cmog"
         },
         "minimum": {
           "values": {
@@ -30187,6 +30325,8 @@
             "court_zip_code": "90210",
             "case_number": "case_number",
             "dclaim_case_name": "dclaim_case_name",
+            "dclaim_all_adults": "Yes",
+            "dclaim_all_adults_dropdown": "Yes",
             "dclaim_defendant_1_name": "dclaim_defendant_1_name",
             "dclaim_defendant_1_phone": "(555) 555-5555",
             "dclaim_defendant_1_street": "dclaim_defendant_1_street",
@@ -30280,6 +30420,7 @@
             "dclaim_within_limit_group": true,
             "dclaim_big_claims_no": true,
             "dclaim_plaintiff_is_business_no": true,
+            "dclaim_all_adults_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -30294,6 +30435,7 @@
             "question-container-2",
             "question-container-3",
             "question-container-4",
+            "question-container-264",
             "question-container-5",
             "question-container-6",
             "question-container-7",
@@ -30329,9 +30471,9 @@
             "question-container-227"
           ],
           "markers": true,
-          "logic": "51235:1pmr0mo"
+          "logic": "51417:1d1cmog"
         },
-        "bakedAt": "2026-12-22T09:20:14.609Z"
+        "bakedAt": "2026-12-31T03:17:57.741Z"
       },
       "section": {
         "maximum": {
@@ -30348,6 +30490,8 @@
             "court_zip_code": "90210",
             "case_number": "case_number Maria Elena[end]",
             "dclaim_case_name": "dclaim_case_name Maria Elena Rodriguez-Vasquez 1847 North Willowb[end]",
+            "dclaim_all_adults": "Yes",
+            "dclaim_all_adults_dropdown": "Yes",
             "dclaim_defendant_1_name": "dclaim_defendant_1_name Maria Elena Rodriguez-Vasquez 18[end]",
             "dclaim_defendant_1_phone": "(555) 555-5555",
             "dclaim_defendant_1_street": "dclaim_defendant_1_street Maria Elena Rodriguez-Vasquez[end]",
@@ -31047,6 +31191,7 @@
             "dclaim_big_claims_ok": true,
             "dclaim_plaintiff_is_business_yes": true,
             "dclaim_defendant_8_business_yes": true,
+            "dclaim_all_adults_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -31061,6 +31206,7 @@
             "question-container-2",
             "question-container-3",
             "question-container-4",
+            "question-container-264",
             "question-container-5",
             "question-container-6",
             "question-container-7",
@@ -31286,7 +31432,7 @@
             "question-container-245"
           ],
           "markers": true,
-          "logic": "51209:pscs2a"
+          "logic": "51395:hmx08u"
         },
         "minimum": {
           "values": {
@@ -31302,6 +31448,8 @@
             "court_zip_code": "90210",
             "case_number": "case_number",
             "dclaim_case_name": "dclaim_case_name",
+            "dclaim_all_adults": "Yes",
+            "dclaim_all_adults_dropdown": "Yes",
             "dclaim_defendant_1_name": "dclaim_defendant_1_name",
             "dclaim_defendant_1_phone": "(555) 555-5555",
             "dclaim_defendant_1_street": "dclaim_defendant_1_street",
@@ -31395,6 +31543,7 @@
             "dclaim_within_limit_group": true,
             "dclaim_big_claims_no": true,
             "dclaim_plaintiff_is_business_no": true,
+            "dclaim_all_adults_yes": true,
             "user_firstname": "user_firstname",
             "user_lastname": "user_lastname",
             "user_email": "test@example.com",
@@ -31409,6 +31558,7 @@
             "question-container-2",
             "question-container-3",
             "question-container-4",
+            "question-container-264",
             "question-container-5",
             "question-container-6",
             "question-container-7",
@@ -31462,11 +31612,11 @@
             "question-container-229"
           ],
           "markers": true,
-          "logic": "51209:pscs2a"
+          "logic": "51395:hmx08u"
         },
-        "bakedAt": "2026-12-22T09:20:32.891Z"
+        "bakedAt": "2026-12-31T03:18:15.692Z"
       }
     },
-    "bakedAt": "2026-12-22T09:20:32.891Z"
+    "bakedAt": "2026-12-31T03:18:15.692Z"
   }
 }

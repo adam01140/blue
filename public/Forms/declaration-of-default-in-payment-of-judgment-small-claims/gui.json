@@ -1,0 +1,4329 @@
+{
+  "sections": [
+    {
+      "sectionId": 1,
+      "sectionName": "The Case",
+      "questions": [
+        {
+          "questionId": 25,
+          "text": "Who is filling out this form?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "The person or business the money is owed to, or someone signing for it",
+                "type": "checkbox",
+                "nodeId": "paydef_who_creditor",
+                "textboxText": ""
+              },
+              {
+                "trigger": "The person or business the court ordered to pay (the judgment debtor)",
+                "type": "checkbox",
+                "nodeId": "paydef_who_debtor",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "25",
+                "prevAnswer": "The person or business the court ordered to pay (the judgment debtor)",
+                "message": "This declaration is for the person or business the money is owed to (the judgment creditor). If you owe the judgment and the creditor filed a Declaration of Default, you have 10 days after the clerk mailed it to answer. FormStar's interview for a response to a declaration of default makes that response (form SC-224)."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "These questions make a Declaration of Default in Payment of Judgment. It is for the judgment creditor: the person or business the court ordered to be paid, or someone the judgment was signed over to."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "The person or business the money is owed to, or someone signing for it",
+            "The person or business the court ordered to pay (the judgment debtor)"
+          ],
+          "labels": [],
+          "nameId": "paydef_who",
+          "placeholder": ""
+        },
+        {
+          "questionId": 26,
+          "text": "Did the court order that the judgment could be paid in payments?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "25",
+                "prevAnswer": "The person or business the money is owed to, or someone signing for it"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "Yes, the court ordered payments",
+                "type": "checkbox",
+                "nodeId": "paydef_plan_status_ordered",
+                "textboxText": ""
+              },
+              {
+                "trigger": "The debtor asked, and the court hasn't decided yet",
+                "type": "checkbox",
+                "nodeId": "paydef_plan_status_pending",
+                "textboxText": ""
+              },
+              {
+                "trigger": "The court never ordered payments",
+                "type": "checkbox",
+                "nodeId": "paydef_plan_status_none",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "26",
+                "prevAnswer": "The debtor asked, and the court hasn't decided yet",
+                "message": "There is no payment order yet, so there are no payments to be in default of. Wait for the court's order on the request. To answer the request first, you have 10 days after the clerk mailed it (California Rules of Court, rule 3.2107). FormStar's interview for a response to a request to make payments makes that response (form SC-221)."
+              },
+              {
+                "prevQuestion": "26",
+                "prevAnswer": "The court never ordered payments",
+                "message": "This declaration is only for a judgment the court allowed to be paid in payments. Without a payment order, a small claims judgment is due right away, unless an appeal or a request to cancel it is filed. If it isn't paid within 30 days, you can take steps to collect it. FormStar's interviews for a Writ of Execution and for an Order to Produce Statement of Assets make those papers."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "The court sets payments in the judgment or in an order on a Request to Make Payments."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "Yes, the court ordered payments",
+            "The debtor asked, and the court hasn't decided yet",
+            "The court never ordered payments"
+          ],
+          "labels": [],
+          "nameId": "paydef_plan_status",
+          "placeholder": ""
+        },
+        {
+          "questionId": 27,
+          "text": "Has the judgment debtor missed a payment, or paid less or later than the court ordered?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "26",
+                "prevAnswer": "Yes, the court ordered payments"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "Yes, a payment was missed, short or late",
+                "type": "checkbox",
+                "nodeId": "paydef_missed_yes",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Every payment was made in full and on time",
+                "type": "checkbox",
+                "nodeId": "paydef_missed_no",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "27",
+                "prevAnswer": "Every payment was made in full and on time",
+                "message": "You can ask the court to make the whole balance due only when a payment wasn't made as the court ordered. As long as each payment is made in full and on time, you can't take other steps to collect the judgment (form SC-223, page 2). Come back if a payment is missed, short or late."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "This declaration asks the court to make the whole unpaid balance due because payments weren't made as ordered."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "Yes, a payment was missed, short or late",
+            "Every payment was made in full and on time"
+          ],
+          "labels": [],
+          "nameId": "paydef_missed",
+          "placeholder": ""
+        },
+        {
+          "questionId": 1,
+          "text": "Which county is the court in?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "27",
+                "prevAnswer": "Yes, a payment was missed, short or late"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "The county of the court that decided the case. It is at the top of the court's papers."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "Alameda",
+            "Alpine",
+            "Amador",
+            "Butte",
+            "Calaveras",
+            "Colusa",
+            "Contra Costa",
+            "Del Norte",
+            "El Dorado",
+            "Fresno",
+            "Glenn",
+            "Humboldt",
+            "Imperial",
+            "Inyo",
+            "Kern",
+            "Kings",
+            "Lake",
+            "Lassen",
+            "Los Angeles",
+            "Madera",
+            "Marin",
+            "Mariposa",
+            "Mendocino",
+            "Merced",
+            "Modoc",
+            "Mono",
+            "Monterey",
+            "Napa",
+            "Nevada",
+            "Orange",
+            "Placer",
+            "Plumas",
+            "Riverside",
+            "Sacramento",
+            "San Benito",
+            "San Bernardino",
+            "San Diego",
+            "San Francisco",
+            "San Joaquin",
+            "San Luis Obispo",
+            "San Mateo",
+            "Santa Barbara",
+            "Santa Clara",
+            "Santa Cruz",
+            "Shasta",
+            "Sierra",
+            "Siskiyou",
+            "Solano",
+            "Sonoma",
+            "Stanislaus",
+            "Sutter",
+            "Tehama",
+            "Trinity",
+            "Tulare",
+            "Tuolumne",
+            "Ventura",
+            "Yolo",
+            "Yuba"
+          ],
+          "labels": [],
+          "nameId": "court_name",
+          "placeholder": ""
+        },
+        {
+          "questionId": 2,
+          "text": "What is the court's street address?",
+          "type": "multipleTextboxes",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Alameda"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Alpine"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Amador"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Butte"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Calaveras"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Colusa"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Contra Costa"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Del Norte"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "El Dorado"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Fresno"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Glenn"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Humboldt"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Imperial"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Inyo"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Kern"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Kings"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Lake"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Lassen"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Los Angeles"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Madera"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Marin"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Mariposa"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Mendocino"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Merced"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Modoc"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Mono"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Monterey"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Napa"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Nevada"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Orange"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Placer"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Plumas"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Riverside"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Sacramento"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "San Benito"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "San Bernardino"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "San Diego"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "San Francisco"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "San Joaquin"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "San Luis Obispo"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "San Mateo"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Santa Barbara"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Santa Clara"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Santa Cruz"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Shasta"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Sierra"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Siskiyou"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Solano"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Sonoma"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Stanislaus"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Sutter"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Tehama"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Trinity"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Tulare"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Tuolumne"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Ventura"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Yolo"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Yuba"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "pdfName": "",
+            "pdfDisplayName": "",
+            "stripePriceId": "",
+            "conditions": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Filled in from the court’s website for the county you chose. Check it against your court papers and change anything that is different."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "allFieldsInOrder": [
+            {
+              "type": "label",
+              "label": "Street address",
+              "nodeId": "court_street",
+              "order": 1,
+              "prefill": ""
+            },
+            {
+              "type": "label",
+              "label": "City",
+              "nodeId": "court_city",
+              "order": 2,
+              "prefill": ""
+            },
+            {
+              "type": "label",
+              "label": "State",
+              "nodeId": "court_state",
+              "order": 3,
+              "prefill": ""
+            },
+            {
+              "type": "label",
+              "label": "ZIP code",
+              "nodeId": "court_zip_code",
+              "order": 4,
+              "prefill": ""
+            }
+          ],
+          "textboxes": [
+            {
+              "label": "",
+              "nameId": "court_street",
+              "placeholder": "court_street"
+            },
+            {
+              "label": "",
+              "nameId": "court_city",
+              "placeholder": "court_city"
+            },
+            {
+              "label": "",
+              "nameId": "court_state",
+              "placeholder": "court_state"
+            },
+            {
+              "label": "",
+              "nameId": "court_zip_code",
+              "placeholder": "court_zip_code"
+            }
+          ],
+          "amounts": [],
+          "nodeId": "court_location"
+        },
+        {
+          "questionId": 3,
+          "text": "What is the case number?",
+          "type": "text",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "2",
+                "prevAnswer": "Any Text"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "It is at the top of the court's papers in the case, such as the order that allowed payments."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "case_number",
+          "placeholder": ""
+        },
+        {
+          "questionId": 4,
+          "text": "What is the case name?",
+          "type": "bigParagraph",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "3",
+                "prevAnswer": "Any Text"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "It is at the top of the court's papers, for example: Ana Ruiz v. Daniel Cole."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "case_name",
+          "placeholder": ""
+        }
+      ]
+    },
+    {
+      "sectionId": 2,
+      "sectionName": "About You",
+      "questions": [
+        {
+          "questionId": 5,
+          "text": "What is your full name?",
+          "type": "text",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "4",
+                "prevAnswer": "Any Text"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "You are the judgment creditor: the person or business the court ordered to be paid, or the person the judgment was signed over to. A business answers with its name."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "paydef_name",
+          "placeholder": ""
+        },
+        {
+          "questionId": 6,
+          "text": "What is your mailing address?",
+          "type": "multipleTextboxes",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "5",
+                "prevAnswer": "Any Text"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "pdfName": "",
+            "pdfDisplayName": "",
+            "stripePriceId": "",
+            "conditions": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": false,
+            "text": ""
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "allFieldsInOrder": [
+            {
+              "type": "label",
+              "label": "Street address or P.O. box",
+              "nodeId": "paydef_mailing_street",
+              "order": 1,
+              "prefill": ""
+            },
+            {
+              "type": "label",
+              "label": "City",
+              "nodeId": "paydef_mailing_city",
+              "order": 2,
+              "prefill": ""
+            },
+            {
+              "type": "label",
+              "label": "State",
+              "nodeId": "paydef_mailing_state",
+              "order": 3,
+              "prefill": ""
+            },
+            {
+              "type": "label",
+              "label": "ZIP code",
+              "nodeId": "paydef_mailing_zip",
+              "order": 4,
+              "prefill": ""
+            }
+          ],
+          "textboxes": [
+            {
+              "label": "",
+              "nameId": "paydef_mailing_street",
+              "placeholder": "street"
+            },
+            {
+              "label": "",
+              "nameId": "paydef_mailing_city",
+              "placeholder": "city"
+            },
+            {
+              "label": "",
+              "nameId": "paydef_mailing_state",
+              "placeholder": "state"
+            },
+            {
+              "label": "",
+              "nameId": "paydef_mailing_zip",
+              "placeholder": "zip"
+            }
+          ],
+          "amounts": [],
+          "nodeId": "paydef_mailing"
+        },
+        {
+          "questionId": 7,
+          "text": "Is the judgment creditor a business or other organization?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "5",
+                "prevAnswer": "Any Text"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "Yes",
+                "type": "checkbox",
+                "nodeId": "paydef_is_business_yes",
+                "textboxText": ""
+              },
+              {
+                "trigger": "No",
+                "type": "checkbox",
+                "nodeId": "paydef_is_business_no",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "A business signs through an owner, officer or employee, whose name and title are printed under the signature."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "labels": [],
+          "nameId": "paydef_is_business",
+          "placeholder": ""
+        },
+        {
+          "questionId": 8,
+          "text": "Who is signing this form for the business?",
+          "type": "multipleTextboxes",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "7",
+                "prevAnswer": "Yes"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "pdfName": "",
+            "pdfDisplayName": "",
+            "stripePriceId": "",
+            "conditions": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "The person who signs under penalty of perjury."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "allFieldsInOrder": [
+            {
+              "type": "label",
+              "label": "Full name",
+              "nodeId": "paydef_signer_name",
+              "order": 1,
+              "prefill": ""
+            },
+            {
+              "type": "label",
+              "label": "Title, for example Owner or Office manager",
+              "nodeId": "paydef_signer_title",
+              "order": 2,
+              "prefill": ""
+            }
+          ],
+          "textboxes": [
+            {
+              "label": "",
+              "nameId": "paydef_signer_name",
+              "placeholder": "name"
+            },
+            {
+              "label": "",
+              "nameId": "paydef_signer_title",
+              "placeholder": "title"
+            }
+          ],
+          "amounts": [],
+          "nodeId": "paydef_signer"
+        },
+        {
+          "questionId": 9,
+          "text": "What is your phone number?",
+          "type": "phone",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "7",
+                "prevAnswer": "Yes"
+              },
+              {
+                "prevQuestion": "7",
+                "prevAnswer": "No"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": false,
+            "text": ""
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "paydef_phone",
+          "placeholder": ""
+        },
+        {
+          "questionId": 10,
+          "text": "What is your email address?",
+          "type": "email",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "9",
+                "prevAnswer": "Any Text"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Optional on this form."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "paydef_email",
+          "placeholder": "",
+          "required": false
+        }
+      ]
+    },
+    {
+      "sectionId": 3,
+      "sectionName": "The Judgment Debtor",
+      "questions": [
+        {
+          "questionId": 11,
+          "text": "What is the name of the judgment debtor who didn't pay as the court ordered?",
+          "type": "text",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "9",
+                "prevAnswer": "Any Text"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "The person or business the court ordered to pay. Each judgment debtor who missed payments gets a declaration of their own."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "paydef_debtor_name",
+          "placeholder": ""
+        },
+        {
+          "questionId": 12,
+          "text": "What is the judgment debtor's mailing address?",
+          "type": "multipleTextboxes",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "11",
+                "prevAnswer": "Any Text"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "pdfName": "",
+            "pdfDisplayName": "",
+            "stripePriceId": "",
+            "conditions": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "The last address you have for them."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "allFieldsInOrder": [
+            {
+              "type": "label",
+              "label": "Street address or P.O. box",
+              "nodeId": "paydef_debtor_mailing_street",
+              "order": 1,
+              "prefill": ""
+            },
+            {
+              "type": "label",
+              "label": "City",
+              "nodeId": "paydef_debtor_mailing_city",
+              "order": 2,
+              "prefill": ""
+            },
+            {
+              "type": "label",
+              "label": "State",
+              "nodeId": "paydef_debtor_mailing_state",
+              "order": 3,
+              "prefill": ""
+            },
+            {
+              "type": "label",
+              "label": "ZIP code",
+              "nodeId": "paydef_debtor_mailing_zip",
+              "order": 4,
+              "prefill": ""
+            }
+          ],
+          "textboxes": [
+            {
+              "label": "",
+              "nameId": "paydef_debtor_mailing_street",
+              "placeholder": "street"
+            },
+            {
+              "label": "",
+              "nameId": "paydef_debtor_mailing_city",
+              "placeholder": "city"
+            },
+            {
+              "label": "",
+              "nameId": "paydef_debtor_mailing_state",
+              "placeholder": "state"
+            },
+            {
+              "label": "",
+              "nameId": "paydef_debtor_mailing_zip",
+              "placeholder": "zip"
+            }
+          ],
+          "amounts": [],
+          "nodeId": "paydef_debtor_mailing"
+        },
+        {
+          "questionId": 13,
+          "text": "What is the judgment debtor's phone number?",
+          "type": "phone",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "11",
+                "prevAnswer": "Any Text"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Leave it blank if you don't know it."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "paydef_debtor_phone",
+          "placeholder": "",
+          "required": false
+        },
+        {
+          "questionId": 14,
+          "text": "What is the judgment debtor's email address?",
+          "type": "email",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "11",
+                "prevAnswer": "Any Text"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Optional on this form. Leave it blank if you don't know it."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "paydef_debtor_email",
+          "placeholder": "",
+          "required": false
+        }
+      ]
+    },
+    {
+      "sectionId": 4,
+      "sectionName": "The Payment Order",
+      "questions": [
+        {
+          "questionId": 15,
+          "text": "On what date did the court enter the judgment?",
+          "type": "date",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "11",
+                "prevAnswer": "Any Text"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "It is on the Notice of Entry of Judgment the court mailed after the trial."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "paydef_judgment_date",
+          "placeholder": ""
+        },
+        {
+          "questionId": 16,
+          "text": "What total amount did the judgment order the debtor to pay?",
+          "type": "money",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "15",
+                "prevAnswer": "Any Text"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "The principal, the interest before the judgment and the costs together, as the judgment shows them."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "paydef_judgment_total",
+          "placeholder": ""
+        },
+        {
+          "questionId": 17,
+          "text": "On what date did the court order that the judgment could be paid in payments?",
+          "type": "date",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "16",
+                "prevAnswer": "Any Text"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "The date of the court's order, such as its order on a Request to Make Payments. It can be the judgment's own date."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "paydef_order_date",
+          "placeholder": ""
+        },
+        {
+          "questionId": 18,
+          "text": "What payment schedule did the court order?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "17",
+                "prevAnswer": "Any Text"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "Payments of a set amount on a regular schedule",
+                "type": "checkbox",
+                "nodeId": "paydef_plan_payments",
+                "textboxText": ""
+              },
+              {
+                "trigger": "Another payment schedule, which I will describe",
+                "type": "checkbox",
+                "nodeId": "paydef_plan_other",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Item 4 of the form. Copy it from the court's order."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "Payments of a set amount on a regular schedule",
+            "Another payment schedule, which I will describe"
+          ],
+          "labels": [],
+          "nameId": "paydef_plan_kind",
+          "placeholder": ""
+        },
+        {
+          "questionId": 19,
+          "text": "What payments did the court order?",
+          "type": "multipleTextboxes",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "18",
+                "prevAnswer": "Payments of a set amount on a regular schedule"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "pdfName": "",
+            "pdfDisplayName": "",
+            "stripePriceId": "",
+            "conditions": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Item 4a of the form: the amount of each payment, when each one is due, and the first and last payment. Copy them from the court's order."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "allFieldsInOrder": [
+            {
+              "type": "amount",
+              "label": "Amount of each payment",
+              "nodeId": "paydef_plan_amount",
+              "order": 1
+            },
+            {
+              "type": "label",
+              "label": "Due on the ___ day, for example 1st or 15th",
+              "nodeId": "paydef_plan_day",
+              "order": 2,
+              "prefill": ""
+            },
+            {
+              "type": "label",
+              "label": "Of each month, week or other period",
+              "nodeId": "paydef_plan_period",
+              "order": 3,
+              "prefill": ""
+            },
+            {
+              "type": "date",
+              "label": "First payment (date)",
+              "nodeId": "paydef_plan_start",
+              "order": 4,
+              "prefill": ""
+            },
+            {
+              "type": "date",
+              "label": "Final payment (date)",
+              "nodeId": "paydef_plan_end",
+              "order": 5,
+              "prefill": ""
+            },
+            {
+              "type": "amount",
+              "label": "Amount of the final payment",
+              "nodeId": "paydef_plan_final_amount",
+              "order": 6
+            }
+          ],
+          "textboxes": [
+            {
+              "label": "",
+              "nameId": "paydef_plan_amount",
+              "placeholder": "paydef_plan_amount"
+            },
+            {
+              "label": "",
+              "nameId": "paydef_plan_day",
+              "placeholder": "paydef_plan_day"
+            },
+            {
+              "label": "",
+              "nameId": "paydef_plan_period",
+              "placeholder": "paydef_plan_period"
+            },
+            {
+              "label": "",
+              "nameId": "paydef_plan_start",
+              "placeholder": "paydef_plan_start"
+            },
+            {
+              "label": "",
+              "nameId": "paydef_plan_end",
+              "placeholder": "paydef_plan_end"
+            },
+            {
+              "label": "",
+              "nameId": "paydef_plan_final_amount",
+              "placeholder": "paydef_plan_final_amount"
+            }
+          ],
+          "amounts": [],
+          "nodeId": "paydef_plan_schedule"
+        },
+        {
+          "questionId": 20,
+          "text": "How did the court's order say the debtor must pay?",
+          "type": "bigParagraph",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "18",
+                "prevAnswer": "Another payment schedule, which I will describe"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Copy the schedule from the court's order, in your own words if you like."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "paydef_plan_other_text",
+          "placeholder": ""
+        }
+      ]
+    },
+    {
+      "sectionId": 5,
+      "sectionName": "Payments and Interest",
+      "questions": [
+        {
+          "questionId": 21,
+          "text": "How many payments has the judgment debtor made on the judgment?",
+          "type": "numberedDropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "18",
+                "prevAnswer": "Payments of a set amount on a regular schedule"
+              },
+              {
+                "prevQuestion": "20",
+                "prevAnswer": "Any Text"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "List every payment made, and no others: you declare that these are all of them. Enter 0 if none."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "min": "0",
+          "max": "8",
+          "nodeId": "paydef_payment",
+          "entryTitle": "Payment",
+          "attachment": {
+            "name": "Item_5",
+            "numbering": "number",
+            "heading": "SC-223, Item 5",
+            "item": "5",
+            "itemTitle": "Payments made on the judgment",
+            "marks": "paydef_item_5_more_space",
+            "most": 60,
+            "fields": [
+              "{n}_date",
+              "{n}_amount"
+            ]
+          },
+          "allFieldsInOrder": [
+            {
+              "type": "date",
+              "label": "Date of the payment",
+              "nodeId": "paydef_payment_{n}_date",
+              "order": 1,
+              "prefill": ""
+            },
+            {
+              "type": "amount",
+              "label": "Amount paid",
+              "nodeId": "paydef_payment_{n}_amount",
+              "order": 2
+            }
+          ]
+        },
+        {
+          "questionId": 22,
+          "text": "Are you asking the court for interest on the judgment?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "18",
+                "prevAnswer": "Payments of a set amount on a regular schedule"
+              },
+              {
+                "prevQuestion": "20",
+                "prevAnswer": "Any Text"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": true,
+            "conditions": [
+              {
+                "option": "No",
+                "to": "end"
+              }
+            ]
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "No"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "Yes",
+                "type": "checkbox",
+                "nodeId": "paydef_interest_ask_yes",
+                "textboxText": ""
+              },
+              {
+                "trigger": "No",
+                "type": "checkbox",
+                "nodeId": "paydef_interest_ask_no",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "When the court allows payments, it often orders no interest as long as every payment is made on time. Once payments are missed, interest may be added to the unpaid balance or to the missed payments."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "labels": [],
+          "nameId": "paydef_interest_ask",
+          "placeholder": ""
+        },
+        {
+          "questionId": 23,
+          "text": "How much interest are you asking for?",
+          "type": "money",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "22",
+                "prevAnswer": "Yes"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Interest can be charged only on the unpaid amount of the judgment, not on unpaid interest. A partial payment pays interest first, then the judgment."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "paydef_interest_amount",
+          "placeholder": ""
+        },
+        {
+          "questionId": 24,
+          "text": "How did you work out the interest?",
+          "type": "bigParagraph",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "23",
+                "prevAnswer": "Any Text"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": true,
+            "conditions": [
+              {
+                "option": "Any Text",
+                "to": "end"
+              }
+            ]
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Any Text"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Show the unpaid amount, the dates and number of days, and the interest for that time. After each payment, work it out again on the smaller balance."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "paydef_interest_calculation",
+          "placeholder": ""
+        }
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "groupId": 1,
+      "name": "SC-223",
+      "sections": [
+        "The Case",
+        "About You",
+        "The Judgment Debtor",
+        "The Payment Order",
+        "Payments and Interest"
+      ]
+    }
+  ],
+  "hiddenFields": [],
+  "sectionCounter": 6,
+  "questionCounter": 28,
+  "hiddenFieldCounter": 1,
+  "groupCounter": 1,
+  "formName": "Declaration of Default in Payment of Judgment (Small Claims)",
+  "defaultPDFName": "SC-223 Declaration of Default in Payment of Judgment",
+  "pdfOutputName": "sc223.pdf",
+  "stripePriceId": "0",
+  "additionalPDFs": [],
+  "checklistItems": [],
+  "linkedFields": [
+    {
+      "id": "linkedField0",
+      "linkedFieldId": "court_name_and_street_address",
+      "fields": [
+        "court_name",
+        "court_street_address"
+      ],
+      "join": ", "
+    },
+    {
+      "id": "linkedField1",
+      "linkedFieldId": "paydef_signature_date",
+      "fields": [
+        "current_date"
+      ],
+      "join": " "
+    }
+  ],
+  "alertRules": [],
+  "linkedCheckboxes": [],
+  "inverseCheckboxes": [],
+  "fieldCapacity": {
+    "court_name_and_street_address": 152,
+    "case_number": 30,
+    "case_name": 62,
+    "paydef_mailing_address": 61,
+    "paydef_name": 51,
+    "paydef_phone": 18,
+    "paydef_email": 21,
+    "paydef_debtor_mailing_address": 61,
+    "paydef_debtor_name": 56,
+    "paydef_debtor_phone": 18,
+    "paydef_debtor_email": 21,
+    "paydef_judgment_date": 12,
+    "paydef_judgment_total": 14,
+    "paydef_plan_day": 13,
+    "paydef_plan_period": 18,
+    "paydef_plan_start": 10,
+    "paydef_plan_end": 10,
+    "paydef_plan_final_amount": 7,
+    "paydef_plan_amount": 8,
+    "paydef_plan_other_text": 91,
+    "paydef_order_date": 12,
+    "paydef_payment_1_date": 11,
+    "paydef_payment_1_amount": 11,
+    "paydef_payment_2_date": 11,
+    "paydef_payment_2_amount": 11,
+    "paydef_payment_3_date": 11,
+    "paydef_payment_3_amount": 11,
+    "paydef_payment_4_date": 11,
+    "paydef_payment_4_amount": 11,
+    "paydef_payment_5_date": 11,
+    "paydef_payment_5_amount": 11,
+    "paydef_payment_6_date": 11,
+    "paydef_payment_6_amount": 11,
+    "paydef_payment_7_date": 11,
+    "paydef_payment_7_amount": 11,
+    "paydef_payment_8_date": 11,
+    "paydef_payment_8_amount": 11,
+    "paydef_total_paid": 10,
+    "paydef_balance_due": 11,
+    "paydef_interest_amount": 11,
+    "paydef_interest_calculation": 194,
+    "paydef_signature_date": 19,
+    "paydef_signature_name": 37,
+    "paydef_local_help": 87,
+    "__wraps": {
+      "court_name_and_street_address": 5,
+      "case_name": 2,
+      "paydef_interest_calculation": 2
+    }
+  },
+  "projectId": "p_sc223_declaration_of_default_in_payment_of_judgment",
+  "projectForms": [
+    {
+      "name": "SC-223",
+      "index": 0,
+      "firstSection": 1,
+      "lastSection": 5,
+      "alwaysIncluded": true,
+      "pdfFile": "sc223.pdf",
+      "pdfName": "SC-223 Declaration of Default in Payment of Judgment",
+      "pdfPages": 2,
+      "attachedTo": ""
+    }
+  ],
+  "overflowLinks": [
+    {
+      "nameId": "paydef_interest_calculation",
+      "_why": "Item 7: 'Check here if there is not enough space below. Explain how you calculated interest on a separate page and write \"SC-223, Item 7\" at the top.' Rule the-packet-uses-mc025-for-more-space: what the box cannot print continues on MC-025, headed that way, and the box is ticked.",
+      "marks": "paydef_item_7_more_space",
+      "page": {
+        "name": "SC223_Item_7",
+        "heading": "SC-223, Item 7",
+        "item": "7",
+        "itemTitle": "How the interest was calculated",
+        "form": "SC-223"
+      }
+    },
+    {
+      "nameId": "paydef_plan_other_text",
+      "_why": "Rule the-packet-uses-mc025-for-more-space: what item 4b's box cannot print continues on MC-025. No box says a sheet is attached, so the link has no marks.",
+      "page": {
+        "name": "SC223_Item_4b",
+        "heading": "SC-223, Item 4b",
+        "item": "4b",
+        "itemTitle": "Other payment schedule",
+        "form": "SC-223"
+      }
+    }
+  ],
+  "computedFields": [
+    {
+      "nameId": "court_state_zip",
+      "_why": "The court’s state and ZIP code, for the lines below.",
+      "joinFields": {
+        "fields": [
+          "court_state_short",
+          "court_zip_code"
+        ],
+        "separator": " "
+      }
+    },
+    {
+      "nameId": "court_street_address",
+      "_why": "The court’s whole address on one line, as the question used to take it.",
+      "joinFields": {
+        "fields": [
+          "court_street",
+          "court_city",
+          "court_state_zip"
+        ],
+        "separator": ", "
+      }
+    },
+    {
+      "nameId": "case_short_title",
+      "_why": "The short title at the top of any MC-025 page continuing this form: the case name.",
+      "joinFields": {
+        "separator": " ",
+        "fields": [
+          "case_name"
+        ]
+      }
+    },
+    {
+      "nameId": "paydef_signer_line",
+      "_why": "Helper: the name and title of whoever signs for a business.",
+      "joinFields": {
+        "separator": ", ",
+        "fields": [
+          "paydef_signer_name",
+          "paydef_signer_title"
+        ]
+      }
+    },
+    {
+      "nameId": "paydef_signature_name",
+      "_why": "The printed name under the signature: for a business the name and title of the person signing for it, otherwise the filer's own name.",
+      "joinWhenTicked": {
+        "when": "paydef_is_business_yes",
+        "separator": " ",
+        "fields": [
+          "paydef_signer_line"
+        ],
+        "otherwise": [
+          "paydef_name"
+        ]
+      }
+    },
+    {
+      "nameId": "paydef_mailing_city_state",
+      "_why": "Helper: city and state for Item 1's mailing address",
+      "joinFields": {
+        "separator": ", ",
+        "fields": [
+          "paydef_mailing_city",
+          "paydef_mailing_state_short"
+        ]
+      }
+    },
+    {
+      "nameId": "paydef_mailing_city_state_zip",
+      "_why": "Helper: city, state and ZIP code for Item 1's mailing address",
+      "joinFields": {
+        "separator": " ",
+        "fields": [
+          "paydef_mailing_city_state",
+          "paydef_mailing_zip"
+        ]
+      }
+    },
+    {
+      "nameId": "paydef_mailing_address",
+      "_why": "Item 1's mailing address on one line.",
+      "joinFields": {
+        "separator": ", ",
+        "fields": [
+          "paydef_mailing_street",
+          "paydef_mailing_city_state_zip"
+        ]
+      }
+    },
+    {
+      "nameId": "paydef_debtor_mailing_city_state",
+      "_why": "Helper: city and state for Item 2's mailing address for the judgment debtor",
+      "joinFields": {
+        "separator": ", ",
+        "fields": [
+          "paydef_debtor_mailing_city",
+          "paydef_debtor_mailing_state_short"
+        ]
+      }
+    },
+    {
+      "nameId": "paydef_debtor_mailing_city_state_zip",
+      "_why": "Helper: city, state and ZIP code for Item 2's mailing address for the judgment debtor",
+      "joinFields": {
+        "separator": " ",
+        "fields": [
+          "paydef_debtor_mailing_city_state",
+          "paydef_debtor_mailing_zip"
+        ]
+      }
+    },
+    {
+      "nameId": "paydef_debtor_mailing_address",
+      "_why": "Item 2's mailing address for the judgment debtor on one line.",
+      "joinFields": {
+        "separator": ", ",
+        "fields": [
+          "paydef_debtor_mailing_street",
+          "paydef_debtor_mailing_city_state_zip"
+        ]
+      }
+    },
+    {
+      "nameId": "paydef_total_paid",
+      "_why": "Item 6's total of the payments made: every amount in item 5, those on MC-025 too.",
+      "formula": {
+        "expr": "paydef_payment_1_amount + paydef_payment_2_amount + paydef_payment_3_amount + paydef_payment_4_amount + paydef_payment_5_amount + paydef_payment_6_amount + paydef_payment_7_amount + paydef_payment_8_amount + paydef_payment_9_amount + paydef_payment_10_amount + paydef_payment_11_amount + paydef_payment_12_amount + paydef_payment_13_amount + paydef_payment_14_amount + paydef_payment_15_amount + paydef_payment_16_amount + paydef_payment_17_amount + paydef_payment_18_amount + paydef_payment_19_amount + paydef_payment_20_amount + paydef_payment_21_amount + paydef_payment_22_amount + paydef_payment_23_amount + paydef_payment_24_amount + paydef_payment_25_amount + paydef_payment_26_amount + paydef_payment_27_amount + paydef_payment_28_amount + paydef_payment_29_amount + paydef_payment_30_amount + paydef_payment_31_amount + paydef_payment_32_amount + paydef_payment_33_amount + paydef_payment_34_amount + paydef_payment_35_amount + paydef_payment_36_amount + paydef_payment_37_amount + paydef_payment_38_amount + paydef_payment_39_amount + paydef_payment_40_amount + paydef_payment_41_amount + paydef_payment_42_amount + paydef_payment_43_amount + paydef_payment_44_amount + paydef_payment_45_amount + paydef_payment_46_amount + paydef_payment_47_amount + paydef_payment_48_amount + paydef_payment_49_amount + paydef_payment_50_amount + paydef_payment_51_amount + paydef_payment_52_amount + paydef_payment_53_amount + paydef_payment_54_amount + paydef_payment_55_amount + paydef_payment_56_amount + paydef_payment_57_amount + paydef_payment_58_amount + paydef_payment_59_amount + paydef_payment_60_amount",
+        "when": "paydef_judgment_total",
+        "decimals": 2
+      }
+    },
+    {
+      "nameId": "paydef_balance_due",
+      "_why": "Item 6's balance due without interest after the judgment: the judgment's total (item 3 of the Declaration) less the payments made, never below zero.",
+      "formula": {
+        "expr": "max(0, paydef_judgment_total - (paydef_payment_1_amount + paydef_payment_2_amount + paydef_payment_3_amount + paydef_payment_4_amount + paydef_payment_5_amount + paydef_payment_6_amount + paydef_payment_7_amount + paydef_payment_8_amount + paydef_payment_9_amount + paydef_payment_10_amount + paydef_payment_11_amount + paydef_payment_12_amount + paydef_payment_13_amount + paydef_payment_14_amount + paydef_payment_15_amount + paydef_payment_16_amount + paydef_payment_17_amount + paydef_payment_18_amount + paydef_payment_19_amount + paydef_payment_20_amount + paydef_payment_21_amount + paydef_payment_22_amount + paydef_payment_23_amount + paydef_payment_24_amount + paydef_payment_25_amount + paydef_payment_26_amount + paydef_payment_27_amount + paydef_payment_28_amount + paydef_payment_29_amount + paydef_payment_30_amount + paydef_payment_31_amount + paydef_payment_32_amount + paydef_payment_33_amount + paydef_payment_34_amount + paydef_payment_35_amount + paydef_payment_36_amount + paydef_payment_37_amount + paydef_payment_38_amount + paydef_payment_39_amount + paydef_payment_40_amount + paydef_payment_41_amount + paydef_payment_42_amount + paydef_payment_43_amount + paydef_payment_44_amount + paydef_payment_45_amount + paydef_payment_46_amount + paydef_payment_47_amount + paydef_payment_48_amount + paydef_payment_49_amount + paydef_payment_50_amount + paydef_payment_51_amount + paydef_payment_52_amount + paydef_payment_53_amount + paydef_payment_54_amount + paydef_payment_55_amount + paydef_payment_56_amount + paydef_payment_57_amount + paydef_payment_58_amount + paydef_payment_59_amount + paydef_payment_60_amount))",
+        "when": "paydef_judgment_total",
+        "decimals": 2
+      }
+    },
+    {
+      "nameId": "paydef_paid_off_flag",
+      "_why": "1 when the payments listed add up to the whole judgment or more, blank otherwise; the checklist reads it (a judgment paid in full is not in default).",
+      "formula": {
+        "expr": "(paydef_payment_1_amount + paydef_payment_2_amount + paydef_payment_3_amount + paydef_payment_4_amount + paydef_payment_5_amount + paydef_payment_6_amount + paydef_payment_7_amount + paydef_payment_8_amount + paydef_payment_9_amount + paydef_payment_10_amount + paydef_payment_11_amount + paydef_payment_12_amount + paydef_payment_13_amount + paydef_payment_14_amount + paydef_payment_15_amount + paydef_payment_16_amount + paydef_payment_17_amount + paydef_payment_18_amount + paydef_payment_19_amount + paydef_payment_20_amount + paydef_payment_21_amount + paydef_payment_22_amount + paydef_payment_23_amount + paydef_payment_24_amount + paydef_payment_25_amount + paydef_payment_26_amount + paydef_payment_27_amount + paydef_payment_28_amount + paydef_payment_29_amount + paydef_payment_30_amount + paydef_payment_31_amount + paydef_payment_32_amount + paydef_payment_33_amount + paydef_payment_34_amount + paydef_payment_35_amount + paydef_payment_36_amount + paydef_payment_37_amount + paydef_payment_38_amount + paydef_payment_39_amount + paydef_payment_40_amount + paydef_payment_41_amount + paydef_payment_42_amount + paydef_payment_43_amount + paydef_payment_44_amount + paydef_payment_45_amount + paydef_payment_46_amount + paydef_payment_47_amount + paydef_payment_48_amount + paydef_payment_49_amount + paydef_payment_50_amount + paydef_payment_51_amount + paydef_payment_52_amount + paydef_payment_53_amount + paydef_payment_54_amount + paydef_payment_55_amount + paydef_payment_56_amount + paydef_payment_57_amount + paydef_payment_58_amount + paydef_payment_59_amount + paydef_payment_60_amount) >= paydef_judgment_total",
+        "when": "paydef_judgment_total",
+        "decimals": 0,
+        "plain": true,
+        "blankWhenZero": true
+      }
+    }
+  ],
+  "formActivations": [],
+  "packetMirrors": [],
+  "courtLookups": [
+    {
+      "county": "court_name",
+      "types": [
+        "smallClaims"
+      ],
+      "street": "court_street",
+      "city": "court_city",
+      "state": "court_state",
+      "zip": "court_zip_code"
+    }
+  ],
+  "fillPaths": {
+    "byMode": {
+      "question": {
+        "maximum": {
+          "values": {
+            "paydef_who": "The person or business the money is owed to, or someone signing for it",
+            "paydef_who_dropdown": "The person or business the money is owed to, or someone signing for it",
+            "paydef_plan_status": "Yes, the court ordered payments",
+            "paydef_plan_status_dropdown": "Yes, the court ordered payments",
+            "paydef_missed": "Yes, a payment was missed, short or late",
+            "paydef_missed_dropdown": "Yes, a payment was missed, short or late",
+            "court_name": "Yuba",
+            "court_name_yuba": true,
+            "court_name_dropdown": "Yuba",
+            "court_street": "court_street",
+            "court_city": "court_city",
+            "court_state": "California",
+            "court_state_california": true,
+            "court_state_hidden": "California",
+            "court_state_short": "CA",
+            "court_zip_code": "90210",
+            "case_number": "case_number Maria Elena R[end]",
+            "case_name": "Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Aven[end]",
+            "paydef_name": "paydef_name Maria Elena Rodriguez-Vasquez 1847[end]",
+            "paydef_mailing_address": "paydef_mailing_street, paydef_mailing_city, WY 90210",
+            "paydef_mailing_street": "paydef_mailing_street",
+            "paydef_mailing_city": "paydef_mailing_city",
+            "paydef_mailing_state": "Wyoming",
+            "paydef_mailing_state_wyoming": true,
+            "paydef_mailing_state_hidden": "Wyoming",
+            "paydef_mailing_state_short": "WY",
+            "paydef_mailing_zip": "90210",
+            "paydef_is_business": "Yes",
+            "paydef_is_business_dropdown": "Yes",
+            "paydef_signer_name": "paydef_signer_name",
+            "paydef_signer_title": "paydef_signer_title",
+            "paydef_phone": "(555) 555-5555",
+            "paydef_email": "test@example.com",
+            "paydef_debtor_name": "paydef_debtor_name Maria Elena Rodriguez-Vasquez 18[end]",
+            "paydef_debtor_mailing_address": "paydef_debtor_mailing_street, paydef_debtor_mailing_city, WY 90210",
+            "paydef_debtor_mailing_street": "paydef_debtor_mailing_street",
+            "paydef_debtor_mailing_city": "paydef_debtor_mailing_city",
+            "paydef_debtor_mailing_state": "Wyoming",
+            "paydef_debtor_mailing_state_wyoming": true,
+            "paydef_debtor_mailing_state_hidden": "Wyoming",
+            "paydef_debtor_mailing_state_short": "WY",
+            "paydef_debtor_mailing_zip": "90210",
+            "paydef_debtor_phone": "(555) 555-5555",
+            "paydef_debtor_email": "test@example.com",
+            "paydef_judgment_date": "2024-06-15",
+            "paydef_judgment_total": "100",
+            "paydef_order_date": "2024-06-15",
+            "paydef_plan_kind": "Payments of a set amount on a regular schedule",
+            "paydef_plan_kind_dropdown": "Payments of a set amount on a regular schedule",
+            "paydef_plan_amount": "100",
+            "paydef_plan_day": "~lan_day[end]",
+            "paydef_plan_period": "~_plan_period[end]",
+            "paydef_plan_start": "2024-06-15",
+            "paydef_plan_end": "2024-06-15",
+            "paydef_plan_final_amount": "100",
+            "paydef_payment": "60",
+            "paydef_payment_60": true,
+            "paydef_payment_1_date": "2024-06-15",
+            "paydef_payment_1_amount": "$100",
+            "paydef_payment_2_date": "2024-06-15",
+            "paydef_payment_2_amount": "$100",
+            "paydef_payment_3_date": "2024-06-15",
+            "paydef_payment_3_amount": "$100",
+            "paydef_payment_4_date": "2024-06-15",
+            "paydef_payment_4_amount": "$100",
+            "paydef_payment_5_date": "2024-06-15",
+            "paydef_payment_5_amount": "$100",
+            "paydef_payment_6_date": "2024-06-15",
+            "paydef_payment_6_amount": "$100",
+            "paydef_payment_7_date": "2024-06-15",
+            "paydef_payment_7_amount": "$100",
+            "paydef_payment_8_date": "2024-06-15",
+            "paydef_payment_8_amount": "$100",
+            "paydef_payment_9_date": "2024-06-15",
+            "paydef_payment_9_amount": "$100",
+            "paydef_payment_10_date": "2024-06-15",
+            "paydef_payment_10_amount": "$100",
+            "paydef_payment_11_date": "2024-06-15",
+            "paydef_payment_11_amount": "$100",
+            "paydef_payment_12_date": "2024-06-15",
+            "paydef_payment_12_amount": "$100",
+            "paydef_payment_13_date": "2024-06-15",
+            "paydef_payment_13_amount": "$100",
+            "paydef_payment_14_date": "2024-06-15",
+            "paydef_payment_14_amount": "$100",
+            "paydef_payment_15_date": "2024-06-15",
+            "paydef_payment_15_amount": "$100",
+            "paydef_payment_16_date": "2024-06-15",
+            "paydef_payment_16_amount": "$100",
+            "paydef_payment_17_date": "2024-06-15",
+            "paydef_payment_17_amount": "$100",
+            "paydef_payment_18_date": "2024-06-15",
+            "paydef_payment_18_amount": "$100",
+            "paydef_payment_19_date": "2024-06-15",
+            "paydef_payment_19_amount": "$100",
+            "paydef_payment_20_date": "2024-06-15",
+            "paydef_payment_20_amount": "$100",
+            "paydef_payment_21_date": "2024-06-15",
+            "paydef_payment_21_amount": "$100",
+            "paydef_payment_22_date": "2024-06-15",
+            "paydef_payment_22_amount": "$100",
+            "paydef_payment_23_date": "2024-06-15",
+            "paydef_payment_23_amount": "$100",
+            "paydef_payment_24_date": "2024-06-15",
+            "paydef_payment_24_amount": "$100",
+            "paydef_payment_25_date": "2024-06-15",
+            "paydef_payment_25_amount": "$100",
+            "paydef_payment_26_date": "2024-06-15",
+            "paydef_payment_26_amount": "$100",
+            "paydef_payment_27_date": "2024-06-15",
+            "paydef_payment_27_amount": "$100",
+            "paydef_payment_28_date": "2024-06-15",
+            "paydef_payment_28_amount": "$100",
+            "paydef_payment_29_date": "2024-06-15",
+            "paydef_payment_29_amount": "$100",
+            "paydef_payment_30_date": "2024-06-15",
+            "paydef_payment_30_amount": "$100",
+            "paydef_payment_31_date": "2024-06-15",
+            "paydef_payment_31_amount": "$100",
+            "paydef_payment_32_date": "2024-06-15",
+            "paydef_payment_32_amount": "$100",
+            "paydef_payment_33_date": "2024-06-15",
+            "paydef_payment_33_amount": "$100",
+            "paydef_payment_34_date": "2024-06-15",
+            "paydef_payment_34_amount": "$100",
+            "paydef_payment_35_date": "2024-06-15",
+            "paydef_payment_35_amount": "$100",
+            "paydef_payment_36_date": "2024-06-15",
+            "paydef_payment_36_amount": "$100",
+            "paydef_payment_37_date": "2024-06-15",
+            "paydef_payment_37_amount": "$100",
+            "paydef_payment_38_date": "2024-06-15",
+            "paydef_payment_38_amount": "$100",
+            "paydef_payment_39_date": "2024-06-15",
+            "paydef_payment_39_amount": "$100",
+            "paydef_payment_40_date": "2024-06-15",
+            "paydef_payment_40_amount": "$100",
+            "paydef_payment_41_date": "2024-06-15",
+            "paydef_payment_41_amount": "$100",
+            "paydef_payment_42_date": "2024-06-15",
+            "paydef_payment_42_amount": "$100",
+            "paydef_payment_43_date": "2024-06-15",
+            "paydef_payment_43_amount": "$100",
+            "paydef_payment_44_date": "2024-06-15",
+            "paydef_payment_44_amount": "$100",
+            "paydef_payment_45_date": "2024-06-15",
+            "paydef_payment_45_amount": "$100",
+            "paydef_payment_46_date": "2024-06-15",
+            "paydef_payment_46_amount": "$100",
+            "paydef_payment_47_date": "2024-06-15",
+            "paydef_payment_47_amount": "$100",
+            "paydef_payment_48_date": "2024-06-15",
+            "paydef_payment_48_amount": "$100",
+            "paydef_payment_49_date": "2024-06-15",
+            "paydef_payment_49_amount": "$100",
+            "paydef_payment_50_date": "2024-06-15",
+            "paydef_payment_50_amount": "$100",
+            "paydef_payment_51_date": "2024-06-15",
+            "paydef_payment_51_amount": "$100",
+            "paydef_payment_52_date": "2024-06-15",
+            "paydef_payment_52_amount": "$100",
+            "paydef_payment_53_date": "2024-06-15",
+            "paydef_payment_53_amount": "$100",
+            "paydef_payment_54_date": "2024-06-15",
+            "paydef_payment_54_amount": "$100",
+            "paydef_payment_55_date": "2024-06-15",
+            "paydef_payment_55_amount": "$100",
+            "paydef_payment_56_date": "2024-06-15",
+            "paydef_payment_56_amount": "$100",
+            "paydef_payment_57_date": "2024-06-15",
+            "paydef_payment_57_amount": "$100",
+            "paydef_payment_58_date": "2024-06-15",
+            "paydef_payment_58_amount": "$100",
+            "paydef_payment_59_date": "2024-06-15",
+            "paydef_payment_59_amount": "$100",
+            "paydef_payment_60_date": "2024-06-15",
+            "paydef_payment_60_amount": "$100",
+            "paydef_interest_ask": "Yes",
+            "paydef_interest_ask_dropdown": "Yes",
+            "paydef_interest_amount": "100",
+            "paydef_interest_calculation": "Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one c[cont] Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring forx[end]",
+            "declaration_of_default_in_payment_of_judgment_small_claims__default_checkbox": true,
+            "paydef_item_7_more_space": true,
+            "paydef_item_5_more_space": true,
+            "__projectId": "p_sc223_declaration_of_default_in_payment_of_judgment",
+            "court_state_zip": "CA 90210",
+            "court_street_address": "court_street, court_city, CA 90210",
+            "case_short_title": "Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Aven[end]",
+            "paydef_signer_line": "paydef_signer_name, paydef_signer_title",
+            "paydef_signature_name": "paydef_signer_name, paydef_signer_title",
+            "paydef_mailing_city_state": "paydef_mailing_city, WY",
+            "paydef_mailing_city_state_zip": "paydef_mailing_city, WY 90210",
+            "paydef_debtor_mailing_city_state": "paydef_debtor_mailing_city, WY",
+            "paydef_debtor_mailing_city_state_zip": "paydef_debtor_mailing_city, WY 90210",
+            "paydef_total_paid": "6,000",
+            "paydef_balance_due": "0",
+            "paydef_paid_off_flag": "1",
+            "user_county": "Los Angeles County",
+            "paydef_mailing_county": "Los Angeles County",
+            "paydef_debtor_mailing_county": "Los Angeles County",
+            "court_name_and_street_address": "Yuba, court_street, court_city, CA 90210",
+            "paydef_is_business_yes": true,
+            "paydef_plan_payments": true,
+            "paydef_interest_ask_yes": true,
+            "paydef_who_creditor": true,
+            "paydef_plan_status_ordered": true,
+            "paydef_missed_yes": true,
+            "user_firstname": "user_firstname",
+            "user_lastname": "user_lastname",
+            "user_email": "test@example.com",
+            "user_phone": "(555) 555-5555",
+            "user_street": "user_street",
+            "user_city": "user_city",
+            "user_state": "Test Value",
+            "user_zip": "90210"
+          },
+          "shown": [
+            "question-container-25",
+            "question-container-26",
+            "question-container-27",
+            "question-container-1",
+            "question-container-2",
+            "question-container-3",
+            "question-container-4",
+            "question-container-5",
+            "question-container-6",
+            "question-container-7",
+            "question-container-8",
+            "question-container-9",
+            "question-container-10",
+            "question-container-11",
+            "question-container-12",
+            "question-container-13",
+            "question-container-14",
+            "question-container-15",
+            "question-container-16",
+            "question-container-17",
+            "question-container-18",
+            "question-container-19",
+            "question-container-21",
+            "question-container-22",
+            "question-container-23",
+            "question-container-24"
+          ],
+          "markers": true,
+          "logic": "7878:1hg5hed"
+        },
+        "minimum": {
+          "values": {
+            "paydef_who": "The person or business the money is owed to, or someone signing for it",
+            "paydef_who_dropdown": "The person or business the money is owed to, or someone signing for it",
+            "paydef_plan_status": "Yes, the court ordered payments",
+            "paydef_plan_status_dropdown": "Yes, the court ordered payments",
+            "paydef_missed": "Yes, a payment was missed, short or late",
+            "paydef_missed_dropdown": "Yes, a payment was missed, short or late",
+            "court_name": "Del Norte",
+            "court_name_del_norte": true,
+            "court_name_dropdown": "Del Norte",
+            "court_street": "court_street",
+            "court_city": "court_city",
+            "court_state": "California",
+            "court_state_california": true,
+            "court_state_hidden": "California",
+            "court_state_short": "CA",
+            "court_zip_code": "90210",
+            "case_number": "case_number",
+            "case_name": "case_name",
+            "paydef_name": "paydef_name",
+            "paydef_mailing_address": "paydef_mailing_street, paydef_mailing_city, IL 90210",
+            "paydef_mailing_street": "paydef_mailing_street",
+            "paydef_mailing_city": "paydef_mailing_city",
+            "paydef_mailing_state": "Illinois",
+            "paydef_mailing_state_illinois": true,
+            "paydef_mailing_state_hidden": "Illinois",
+            "paydef_mailing_state_short": "IL",
+            "paydef_mailing_zip": "90210",
+            "paydef_is_business": "No",
+            "paydef_is_business_dropdown": "No",
+            "paydef_phone": "(555) 555-5555",
+            "paydef_email": "test@example.com",
+            "paydef_debtor_name": "paydef_debtor_name",
+            "paydef_debtor_mailing_address": "paydef_debtor_mailing_street, paydef_debtor_mailing_city, IL 90210",
+            "paydef_debtor_mailing_street": "paydef_debtor_mailing_street",
+            "paydef_debtor_mailing_city": "paydef_debtor_mailing_city",
+            "paydef_debtor_mailing_state": "Illinois",
+            "paydef_debtor_mailing_state_illinois": true,
+            "paydef_debtor_mailing_state_hidden": "Illinois",
+            "paydef_debtor_mailing_state_short": "IL",
+            "paydef_debtor_mailing_zip": "90210",
+            "paydef_debtor_phone": "(555) 555-5555",
+            "paydef_debtor_email": "test@example.com",
+            "paydef_judgment_date": "2024-06-15",
+            "paydef_judgment_total": "100",
+            "paydef_order_date": "2024-06-15",
+            "paydef_plan_kind": "Another payment schedule, which I will describe",
+            "paydef_plan_kind_dropdown": "Another payment schedule, which I will describe",
+            "paydef_plan_other_text": "paydef_plan_other_text",
+            "paydef_payment": "1",
+            "paydef_payment_1": true,
+            "paydef_payment_1_date": "2024-06-15",
+            "paydef_payment_1_amount": "$100",
+            "paydef_interest_ask": "No",
+            "paydef_interest_ask_dropdown": "No",
+            "__projectId": "p_sc223_declaration_of_default_in_payment_of_judgment",
+            "court_state_zip": "CA 90210",
+            "court_street_address": "court_street, court_city, CA 90210",
+            "case_short_title": "case_name",
+            "paydef_signature_name": "paydef_name",
+            "paydef_mailing_city_state": "paydef_mailing_city, IL",
+            "paydef_mailing_city_state_zip": "paydef_mailing_city, IL 90210",
+            "paydef_debtor_mailing_city_state": "paydef_debtor_mailing_city, IL",
+            "paydef_debtor_mailing_city_state_zip": "paydef_debtor_mailing_city, IL 90210",
+            "paydef_total_paid": "100",
+            "paydef_balance_due": "0",
+            "paydef_paid_off_flag": "1",
+            "user_county": "Los Angeles County",
+            "paydef_mailing_county": "Los Angeles County",
+            "paydef_debtor_mailing_county": "Los Angeles County",
+            "court_name_and_street_address": "Del Norte, court_street, court_city, CA 90210",
+            "paydef_is_business_no": true,
+            "paydef_plan_other": true,
+            "paydef_interest_ask_no": true,
+            "paydef_who_creditor": true,
+            "paydef_plan_status_ordered": true,
+            "paydef_missed_yes": true,
+            "user_firstname": "user_firstname",
+            "user_lastname": "user_lastname",
+            "user_email": "test@example.com",
+            "user_phone": "(555) 555-5555",
+            "user_street": "user_street",
+            "user_city": "user_city",
+            "user_state": "Test Value",
+            "user_zip": "90210"
+          },
+          "shown": [
+            "question-container-25",
+            "question-container-26",
+            "question-container-27",
+            "question-container-1",
+            "question-container-2",
+            "question-container-3",
+            "question-container-4",
+            "question-container-5",
+            "question-container-6",
+            "question-container-7",
+            "question-container-9",
+            "question-container-10",
+            "question-container-11",
+            "question-container-12",
+            "question-container-13",
+            "question-container-14",
+            "question-container-15",
+            "question-container-16",
+            "question-container-17",
+            "question-container-18",
+            "question-container-20",
+            "question-container-21",
+            "question-container-22"
+          ],
+          "markers": true,
+          "logic": "7878:1hg5hed"
+        },
+        "bakedAt": "2026-12-31T02:20:06.425Z"
+      },
+      "section": {
+        "maximum": {
+          "values": {
+            "paydef_who": "The person or business the money is owed to, or someone signing for it",
+            "paydef_who_dropdown": "The person or business the money is owed to, or someone signing for it",
+            "paydef_plan_status": "Yes, the court ordered payments",
+            "paydef_plan_status_dropdown": "Yes, the court ordered payments",
+            "paydef_missed": "Yes, a payment was missed, short or late",
+            "paydef_missed_dropdown": "Yes, a payment was missed, short or late",
+            "court_name": "Yuba",
+            "court_name_yuba": true,
+            "court_name_dropdown": "Yuba",
+            "court_street": "court_street",
+            "court_city": "court_city",
+            "court_state": "California",
+            "court_state_california": true,
+            "court_state_hidden": "California",
+            "court_state_short": "CA",
+            "court_zip_code": "90210",
+            "case_number": "case_number Maria Elena R[end]",
+            "case_name": "Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Aven[end]",
+            "paydef_name": "paydef_name Maria Elena Rodriguez-Vasquez 1847[end]",
+            "paydef_mailing_address": "paydef_mailing_street, paydef_mailing_city, WY 90210",
+            "paydef_mailing_street": "paydef_mailing_street",
+            "paydef_mailing_city": "paydef_mailing_city",
+            "paydef_mailing_state": "Wyoming",
+            "paydef_mailing_state_wyoming": true,
+            "paydef_mailing_state_hidden": "Wyoming",
+            "paydef_mailing_state_short": "WY",
+            "paydef_mailing_zip": "90210",
+            "paydef_is_business": "Yes",
+            "paydef_is_business_dropdown": "Yes",
+            "paydef_signer_name": "paydef_signer_name",
+            "paydef_signer_title": "paydef_signer_title",
+            "paydef_phone": "(555) 555-5555",
+            "paydef_email": "test@example.com",
+            "paydef_debtor_name": "paydef_debtor_name Maria Elena Rodriguez-Vasquez 18[end]",
+            "paydef_debtor_mailing_address": "paydef_debtor_mailing_street, paydef_debtor_mailing_city, WY 90210",
+            "paydef_debtor_mailing_street": "paydef_debtor_mailing_street",
+            "paydef_debtor_mailing_city": "paydef_debtor_mailing_city",
+            "paydef_debtor_mailing_state": "Wyoming",
+            "paydef_debtor_mailing_state_wyoming": true,
+            "paydef_debtor_mailing_state_hidden": "Wyoming",
+            "paydef_debtor_mailing_state_short": "WY",
+            "paydef_debtor_mailing_zip": "90210",
+            "paydef_debtor_phone": "(555) 555-5555",
+            "paydef_debtor_email": "test@example.com",
+            "paydef_judgment_date": "2024-06-15",
+            "paydef_judgment_total": "100",
+            "paydef_order_date": "2024-06-15",
+            "paydef_plan_kind": "Payments of a set amount on a regular schedule",
+            "paydef_plan_kind_dropdown": "Payments of a set amount on a regular schedule",
+            "paydef_plan_amount": "100",
+            "paydef_plan_day": "~lan_day[end]",
+            "paydef_plan_period": "~_plan_period[end]",
+            "paydef_plan_start": "2024-06-15",
+            "paydef_plan_end": "2024-06-15",
+            "paydef_plan_final_amount": "100",
+            "paydef_payment": "60",
+            "paydef_payment_60": true,
+            "paydef_payment_1_date": "2024-06-15",
+            "paydef_payment_1_amount": "$100",
+            "paydef_payment_2_date": "2024-06-15",
+            "paydef_payment_2_amount": "$100",
+            "paydef_payment_3_date": "2024-06-15",
+            "paydef_payment_3_amount": "$100",
+            "paydef_payment_4_date": "2024-06-15",
+            "paydef_payment_4_amount": "$100",
+            "paydef_payment_5_date": "2024-06-15",
+            "paydef_payment_5_amount": "$100",
+            "paydef_payment_6_date": "2024-06-15",
+            "paydef_payment_6_amount": "$100",
+            "paydef_payment_7_date": "2024-06-15",
+            "paydef_payment_7_amount": "$100",
+            "paydef_payment_8_date": "2024-06-15",
+            "paydef_payment_8_amount": "$100",
+            "paydef_payment_9_date": "2024-06-15",
+            "paydef_payment_9_amount": "$100",
+            "paydef_payment_10_date": "2024-06-15",
+            "paydef_payment_10_amount": "$100",
+            "paydef_payment_11_date": "2024-06-15",
+            "paydef_payment_11_amount": "$100",
+            "paydef_payment_12_date": "2024-06-15",
+            "paydef_payment_12_amount": "$100",
+            "paydef_payment_13_date": "2024-06-15",
+            "paydef_payment_13_amount": "$100",
+            "paydef_payment_14_date": "2024-06-15",
+            "paydef_payment_14_amount": "$100",
+            "paydef_payment_15_date": "2024-06-15",
+            "paydef_payment_15_amount": "$100",
+            "paydef_payment_16_date": "2024-06-15",
+            "paydef_payment_16_amount": "$100",
+            "paydef_payment_17_date": "2024-06-15",
+            "paydef_payment_17_amount": "$100",
+            "paydef_payment_18_date": "2024-06-15",
+            "paydef_payment_18_amount": "$100",
+            "paydef_payment_19_date": "2024-06-15",
+            "paydef_payment_19_amount": "$100",
+            "paydef_payment_20_date": "2024-06-15",
+            "paydef_payment_20_amount": "$100",
+            "paydef_payment_21_date": "2024-06-15",
+            "paydef_payment_21_amount": "$100",
+            "paydef_payment_22_date": "2024-06-15",
+            "paydef_payment_22_amount": "$100",
+            "paydef_payment_23_date": "2024-06-15",
+            "paydef_payment_23_amount": "$100",
+            "paydef_payment_24_date": "2024-06-15",
+            "paydef_payment_24_amount": "$100",
+            "paydef_payment_25_date": "2024-06-15",
+            "paydef_payment_25_amount": "$100",
+            "paydef_payment_26_date": "2024-06-15",
+            "paydef_payment_26_amount": "$100",
+            "paydef_payment_27_date": "2024-06-15",
+            "paydef_payment_27_amount": "$100",
+            "paydef_payment_28_date": "2024-06-15",
+            "paydef_payment_28_amount": "$100",
+            "paydef_payment_29_date": "2024-06-15",
+            "paydef_payment_29_amount": "$100",
+            "paydef_payment_30_date": "2024-06-15",
+            "paydef_payment_30_amount": "$100",
+            "paydef_payment_31_date": "2024-06-15",
+            "paydef_payment_31_amount": "$100",
+            "paydef_payment_32_date": "2024-06-15",
+            "paydef_payment_32_amount": "$100",
+            "paydef_payment_33_date": "2024-06-15",
+            "paydef_payment_33_amount": "$100",
+            "paydef_payment_34_date": "2024-06-15",
+            "paydef_payment_34_amount": "$100",
+            "paydef_payment_35_date": "2024-06-15",
+            "paydef_payment_35_amount": "$100",
+            "paydef_payment_36_date": "2024-06-15",
+            "paydef_payment_36_amount": "$100",
+            "paydef_payment_37_date": "2024-06-15",
+            "paydef_payment_37_amount": "$100",
+            "paydef_payment_38_date": "2024-06-15",
+            "paydef_payment_38_amount": "$100",
+            "paydef_payment_39_date": "2024-06-15",
+            "paydef_payment_39_amount": "$100",
+            "paydef_payment_40_date": "2024-06-15",
+            "paydef_payment_40_amount": "$100",
+            "paydef_payment_41_date": "2024-06-15",
+            "paydef_payment_41_amount": "$100",
+            "paydef_payment_42_date": "2024-06-15",
+            "paydef_payment_42_amount": "$100",
+            "paydef_payment_43_date": "2024-06-15",
+            "paydef_payment_43_amount": "$100",
+            "paydef_payment_44_date": "2024-06-15",
+            "paydef_payment_44_amount": "$100",
+            "paydef_payment_45_date": "2024-06-15",
+            "paydef_payment_45_amount": "$100",
+            "paydef_payment_46_date": "2024-06-15",
+            "paydef_payment_46_amount": "$100",
+            "paydef_payment_47_date": "2024-06-15",
+            "paydef_payment_47_amount": "$100",
+            "paydef_payment_48_date": "2024-06-15",
+            "paydef_payment_48_amount": "$100",
+            "paydef_payment_49_date": "2024-06-15",
+            "paydef_payment_49_amount": "$100",
+            "paydef_payment_50_date": "2024-06-15",
+            "paydef_payment_50_amount": "$100",
+            "paydef_payment_51_date": "2024-06-15",
+            "paydef_payment_51_amount": "$100",
+            "paydef_payment_52_date": "2024-06-15",
+            "paydef_payment_52_amount": "$100",
+            "paydef_payment_53_date": "2024-06-15",
+            "paydef_payment_53_amount": "$100",
+            "paydef_payment_54_date": "2024-06-15",
+            "paydef_payment_54_amount": "$100",
+            "paydef_payment_55_date": "2024-06-15",
+            "paydef_payment_55_amount": "$100",
+            "paydef_payment_56_date": "2024-06-15",
+            "paydef_payment_56_amount": "$100",
+            "paydef_payment_57_date": "2024-06-15",
+            "paydef_payment_57_amount": "$100",
+            "paydef_payment_58_date": "2024-06-15",
+            "paydef_payment_58_amount": "$100",
+            "paydef_payment_59_date": "2024-06-15",
+            "paydef_payment_59_amount": "$100",
+            "paydef_payment_60_date": "2024-06-15",
+            "paydef_payment_60_amount": "$100",
+            "paydef_interest_ask": "Yes",
+            "paydef_interest_ask_dropdown": "Yes",
+            "paydef_interest_amount": "100",
+            "paydef_interest_calculation": "Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one c[cont] Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring for the children since March. Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 90210 06-15-2024 He came to my work and would not leave until security asked him to go. She has been the only one caring forx[end]",
+            "declaration_of_default_in_payment_of_judgment_small_claims__default_checkbox": true,
+            "paydef_item_7_more_space": true,
+            "paydef_item_5_more_space": true,
+            "__projectId": "p_sc223_declaration_of_default_in_payment_of_judgment",
+            "court_state_zip": "CA 90210",
+            "court_street_address": "court_street, court_city, CA 90210",
+            "case_short_title": "Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Aven[end]",
+            "paydef_signer_line": "paydef_signer_name, paydef_signer_title",
+            "paydef_signature_name": "paydef_signer_name, paydef_signer_title",
+            "paydef_mailing_city_state": "paydef_mailing_city, WY",
+            "paydef_mailing_city_state_zip": "paydef_mailing_city, WY 90210",
+            "paydef_debtor_mailing_city_state": "paydef_debtor_mailing_city, WY",
+            "paydef_debtor_mailing_city_state_zip": "paydef_debtor_mailing_city, WY 90210",
+            "paydef_total_paid": "6,000",
+            "paydef_balance_due": "0",
+            "paydef_paid_off_flag": "1",
+            "user_county": "Los Angeles County",
+            "paydef_mailing_county": "Los Angeles County",
+            "paydef_debtor_mailing_county": "Los Angeles County",
+            "court_name_and_street_address": "Yuba, court_street, court_city, CA 90210",
+            "paydef_is_business_yes": true,
+            "paydef_plan_payments": true,
+            "paydef_interest_ask_yes": true,
+            "paydef_who_creditor": true,
+            "paydef_plan_status_ordered": true,
+            "paydef_missed_yes": true,
+            "user_firstname": "user_firstname",
+            "user_lastname": "user_lastname",
+            "user_email": "test@example.com",
+            "user_phone": "(555) 555-5555",
+            "user_street": "user_street",
+            "user_city": "user_city",
+            "user_state": "Test Value",
+            "user_zip": "90210"
+          },
+          "shown": [
+            "question-container-25",
+            "question-container-26",
+            "question-container-27",
+            "question-container-1",
+            "question-container-2",
+            "question-container-3",
+            "question-container-4",
+            "question-container-5",
+            "question-container-6",
+            "question-container-7",
+            "question-container-8",
+            "question-container-9",
+            "question-container-10",
+            "question-container-11",
+            "question-container-12",
+            "question-container-13",
+            "question-container-14",
+            "question-container-15",
+            "question-container-16",
+            "question-container-17",
+            "question-container-18",
+            "question-container-19",
+            "question-container-21",
+            "question-container-22",
+            "question-container-23",
+            "question-container-24"
+          ],
+          "markers": true,
+          "logic": "7878:1hg5hed"
+        },
+        "minimum": {
+          "values": {
+            "paydef_who": "The person or business the money is owed to, or someone signing for it",
+            "paydef_who_dropdown": "The person or business the money is owed to, or someone signing for it",
+            "paydef_plan_status": "Yes, the court ordered payments",
+            "paydef_plan_status_dropdown": "Yes, the court ordered payments",
+            "paydef_missed": "Yes, a payment was missed, short or late",
+            "paydef_missed_dropdown": "Yes, a payment was missed, short or late",
+            "court_name": "Del Norte",
+            "court_name_del_norte": true,
+            "court_name_dropdown": "Del Norte",
+            "court_street": "court_street",
+            "court_city": "court_city",
+            "court_state": "California",
+            "court_state_california": true,
+            "court_state_hidden": "California",
+            "court_state_short": "CA",
+            "court_zip_code": "90210",
+            "case_number": "case_number",
+            "case_name": "case_name",
+            "paydef_name": "paydef_name",
+            "paydef_mailing_address": "paydef_mailing_street, paydef_mailing_city, IL 90210",
+            "paydef_mailing_street": "paydef_mailing_street",
+            "paydef_mailing_city": "paydef_mailing_city",
+            "paydef_mailing_state": "Illinois",
+            "paydef_mailing_state_illinois": true,
+            "paydef_mailing_state_hidden": "Illinois",
+            "paydef_mailing_state_short": "IL",
+            "paydef_mailing_zip": "90210",
+            "paydef_is_business": "No",
+            "paydef_is_business_dropdown": "No",
+            "paydef_phone": "(555) 555-5555",
+            "paydef_email": "test@example.com",
+            "paydef_debtor_name": "paydef_debtor_name",
+            "paydef_debtor_mailing_address": "paydef_debtor_mailing_street, paydef_debtor_mailing_city, IL 90210",
+            "paydef_debtor_mailing_street": "paydef_debtor_mailing_street",
+            "paydef_debtor_mailing_city": "paydef_debtor_mailing_city",
+            "paydef_debtor_mailing_state": "Illinois",
+            "paydef_debtor_mailing_state_illinois": true,
+            "paydef_debtor_mailing_state_hidden": "Illinois",
+            "paydef_debtor_mailing_state_short": "IL",
+            "paydef_debtor_mailing_zip": "90210",
+            "paydef_debtor_phone": "(555) 555-5555",
+            "paydef_debtor_email": "test@example.com",
+            "paydef_judgment_date": "2024-06-15",
+            "paydef_judgment_total": "100",
+            "paydef_order_date": "2024-06-15",
+            "paydef_plan_kind": "Another payment schedule, which I will describe",
+            "paydef_plan_kind_dropdown": "Another payment schedule, which I will describe",
+            "paydef_plan_other_text": "paydef_plan_other_text",
+            "paydef_payment": "1",
+            "paydef_payment_1": true,
+            "paydef_payment_1_date": "2024-06-15",
+            "paydef_payment_1_amount": "$100",
+            "paydef_interest_ask": "No",
+            "paydef_interest_ask_dropdown": "No",
+            "__projectId": "p_sc223_declaration_of_default_in_payment_of_judgment",
+            "court_state_zip": "CA 90210",
+            "court_street_address": "court_street, court_city, CA 90210",
+            "case_short_title": "case_name",
+            "paydef_signature_name": "paydef_name",
+            "paydef_mailing_city_state": "paydef_mailing_city, IL",
+            "paydef_mailing_city_state_zip": "paydef_mailing_city, IL 90210",
+            "paydef_debtor_mailing_city_state": "paydef_debtor_mailing_city, IL",
+            "paydef_debtor_mailing_city_state_zip": "paydef_debtor_mailing_city, IL 90210",
+            "paydef_total_paid": "100",
+            "paydef_balance_due": "0",
+            "paydef_paid_off_flag": "1",
+            "user_county": "Los Angeles County",
+            "paydef_mailing_county": "Los Angeles County",
+            "paydef_debtor_mailing_county": "Los Angeles County",
+            "court_name_and_street_address": "Del Norte, court_street, court_city, CA 90210",
+            "paydef_is_business_no": true,
+            "paydef_plan_other": true,
+            "paydef_interest_ask_no": true,
+            "paydef_who_creditor": true,
+            "paydef_plan_status_ordered": true,
+            "paydef_missed_yes": true,
+            "user_firstname": "user_firstname",
+            "user_lastname": "user_lastname",
+            "user_email": "test@example.com",
+            "user_phone": "(555) 555-5555",
+            "user_street": "user_street",
+            "user_city": "user_city",
+            "user_state": "Test Value",
+            "user_zip": "90210"
+          },
+          "shown": [
+            "question-container-25",
+            "question-container-26",
+            "question-container-27",
+            "question-container-1",
+            "question-container-2",
+            "question-container-3",
+            "question-container-4",
+            "question-container-5",
+            "question-container-6",
+            "question-container-7",
+            "question-container-9",
+            "question-container-10",
+            "question-container-11",
+            "question-container-12",
+            "question-container-13",
+            "question-container-14",
+            "question-container-15",
+            "question-container-16",
+            "question-container-17",
+            "question-container-18",
+            "question-container-20",
+            "question-container-21",
+            "question-container-22"
+          ],
+          "markers": true,
+          "logic": "7878:1hg5hed"
+        },
+        "bakedAt": "2026-12-31T02:20:06.425Z"
+      }
+    },
+    "bakedAt": "2026-12-31T02:20:06.425Z"
+  }
+}

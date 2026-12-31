@@ -291,9 +291,10 @@ function extrasText(form, pk) {
   // A blank form is "blank"; an information sheet (DV-120-INFO) goes with it; a proof of service is for the server.
   const say = (xs, tail) => {
     const codes = (kind) => xs.filter((x) => x.kind === kind).map((x) => x.code);
-    const blank = codes('serve-blank'), info = codes('serve-info'), server = codes('for-server');
+    const blank = codes('serve-blank'), info = codes('serve-info'), server = codes('for-server'), file = codes('to-file');
     const serve = [blank.length ? 'blank ' + and(blank) + ' to serve' : '', info.length ? (blank.length ? 'with ' + and(info) : and(info) + ' to serve with your papers') : ''].filter(Boolean);
-    return [serve.length ? serve.join(', ') + (tail && serve.length > 1 ? ',' : '') + tail : '', server.length ? and(server) + ' for the person who serves' + tail : ''].filter(Boolean).join(', ');
+    return [serve.length ? serve.join(', ') + (tail && serve.length > 1 ? ',' : '') + tail : '', server.length ? and(server) + ' for the person who serves' + tail : '',
+      file.length ? 'blank ' + and(file) + ' to fill in and file' + tail : ''].filter(Boolean).join(', ');
   };
   const always = list.filter((x) => !x.if);
   const maybe = list.filter((x) => x.if);
@@ -529,7 +530,9 @@ function chooserPage(id, ch) {
           inner = `<p class="fs-eyebrow">Based on your answers</p>
 <h2 id="ask-${go}-h" tabindex="-1">${esc(a.none.title || 'FormStar doesn’t have this form yet')}</h2>
 <p class="fs-lead">${esc(a.none.text)}</p>
-<div class="fs-ask__nav">${back('Change my answers')}</div>`;
+<div class="fs-ask__nav">${back('Change my answers')}${a.none.form ? start(formById(a.none.form)) : ''}</div>`;
+          // "none.form" (small claims audit, December 30, 2026): a dead end that still has a form for the person, on
+          // another card. "My own claim" can't be appealed, but a wrong amount or the wrong law can be fixed (SC-108).
         }
         results.push(`<section class="fs-ask__step fs-ask__result" data-step="${go}" aria-labelledby="ask-${go}-h" hidden>
 ${inner}

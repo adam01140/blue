@@ -69,6 +69,13 @@ function checkChoosers(choosers, catalog) {
           });
         }
         if (a.none != null && !(a.none && a.none.text)) fail(`${where}: "none" needs "text"`);
+        // A dead end's form is on another card (small claims audit, December 30, 2026: "My own claim" can't be appealed, but
+        // SC-108 can fix a wrong amount or the wrong law): live, but not one of this card's forms.
+        if (a.none && a.none.form) {
+          const f = allForms.find((x) => x.id === a.none.form);
+          if (!f || f.status !== 'live' || !f.url) fail(`${where}: "none" names "${a.none.form}", which isn't a live catalog form`);
+          else if (f.shownIn === card.id) fail(`${where}: "none" names "${a.none.form}", one of this card's own forms: lead to it with "form"`);
+        }
         return undefined;
       });
       return undefined;

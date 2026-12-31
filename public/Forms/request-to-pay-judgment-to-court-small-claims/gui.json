@@ -1,0 +1,3019 @@
+{
+  "sections": [
+    {
+      "sectionId": 1,
+      "sectionName": "The Case",
+      "questions": [
+        {
+          "questionId": 18,
+          "text": "Who is filling out this form?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "The person or business the court ordered to pay (the judgment debtor), or someone signing for it",
+                "type": "checkbox",
+                "nodeId": "paycourt_who_debtor",
+                "textboxText": ""
+              },
+              {
+                "trigger": "The person or business the money is owed to (the judgment creditor)",
+                "type": "checkbox",
+                "nodeId": "paycourt_who_creditor",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "18",
+                "prevAnswer": "The person or business the money is owed to (the judgment creditor)",
+                "message": "This request is for the person or business who owes the judgment (the judgment debtor). If the debtor pays the court, the clerk mails you a notice saying how to claim the money (Code of Civil Procedure section 116.860). Money not claimed within 3 years goes to the court."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "These questions make a Request to Pay Judgment to Court. It is for the judgment debtor: the person or business the court ordered to pay."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "The person or business the court ordered to pay (the judgment debtor), or someone signing for it",
+            "The person or business the money is owed to (the judgment creditor)"
+          ],
+          "labels": [],
+          "nameId": "paycourt_who",
+          "placeholder": ""
+        },
+        {
+          "questionId": 19,
+          "text": "Have you already paid the whole judgment to the judgment creditor?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "18",
+                "prevAnswer": "The person or business the court ordered to pay (the judgment debtor), or someone signing for it"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "Some or all of it is still unpaid",
+                "type": "checkbox",
+                "nodeId": "paycourt_paid_full_no",
+                "textboxText": ""
+              },
+              {
+                "trigger": "I paid all of it to the judgment creditor",
+                "type": "checkbox",
+                "nodeId": "paycourt_paid_full_yes",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": true,
+            "message": "",
+            "conditions": [
+              {
+                "prevQuestion": "19",
+                "prevAnswer": "I paid all of it to the judgment creditor",
+                "message": "This request is for paying a judgment to the court. Once you've paid the judgment creditor in full, they must tell the court right away with an Acknowledgment of Satisfaction of Judgment (SC-290). If they don't within 14 days after you ask in writing, they can owe you damages plus $50. The clerk can also record it as paid from your proof of payment. Add a signed statement that the creditor won't file it or can't be found (Code of Civil Procedure section 116.850). Your court's small claims advisor can help."
+              }
+            ]
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Paying the court is for a judgment that isn't paid yet, or is only partly paid."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "Some or all of it is still unpaid",
+            "I paid all of it to the judgment creditor"
+          ],
+          "labels": [],
+          "nameId": "paycourt_paid_full",
+          "placeholder": ""
+        },
+        {
+          "questionId": 1,
+          "text": "Which county is the court in?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "19",
+                "prevAnswer": "Some or all of it is still unpaid"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "The county of the court that decided the case. It is at the top of the court's papers."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "Alameda",
+            "Alpine",
+            "Amador",
+            "Butte",
+            "Calaveras",
+            "Colusa",
+            "Contra Costa",
+            "Del Norte",
+            "El Dorado",
+            "Fresno",
+            "Glenn",
+            "Humboldt",
+            "Imperial",
+            "Inyo",
+            "Kern",
+            "Kings",
+            "Lake",
+            "Lassen",
+            "Los Angeles",
+            "Madera",
+            "Marin",
+            "Mariposa",
+            "Mendocino",
+            "Merced",
+            "Modoc",
+            "Mono",
+            "Monterey",
+            "Napa",
+            "Nevada",
+            "Orange",
+            "Placer",
+            "Plumas",
+            "Riverside",
+            "Sacramento",
+            "San Benito",
+            "San Bernardino",
+            "San Diego",
+            "San Francisco",
+            "San Joaquin",
+            "San Luis Obispo",
+            "San Mateo",
+            "Santa Barbara",
+            "Santa Clara",
+            "Santa Cruz",
+            "Shasta",
+            "Sierra",
+            "Siskiyou",
+            "Solano",
+            "Sonoma",
+            "Stanislaus",
+            "Sutter",
+            "Tehama",
+            "Trinity",
+            "Tulare",
+            "Tuolumne",
+            "Ventura",
+            "Yolo",
+            "Yuba"
+          ],
+          "labels": [],
+          "nameId": "court_name",
+          "placeholder": ""
+        },
+        {
+          "questionId": 2,
+          "text": "What is the court's street address?",
+          "type": "multipleTextboxes",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Alameda"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Alpine"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Amador"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Butte"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Calaveras"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Colusa"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Contra Costa"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Del Norte"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "El Dorado"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Fresno"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Glenn"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Humboldt"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Imperial"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Inyo"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Kern"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Kings"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Lake"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Lassen"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Los Angeles"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Madera"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Marin"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Mariposa"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Mendocino"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Merced"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Modoc"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Mono"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Monterey"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Napa"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Nevada"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Orange"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Placer"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Plumas"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Riverside"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Sacramento"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "San Benito"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "San Bernardino"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "San Diego"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "San Francisco"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "San Joaquin"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "San Luis Obispo"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "San Mateo"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Santa Barbara"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Santa Clara"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Santa Cruz"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Shasta"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Sierra"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Siskiyou"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Solano"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Sonoma"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Stanislaus"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Sutter"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Tehama"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Trinity"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Tulare"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Tuolumne"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Ventura"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Yolo"
+              },
+              {
+                "prevQuestion": "1",
+                "prevAnswer": "Yuba"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "pdfName": "",
+            "pdfDisplayName": "",
+            "stripePriceId": "",
+            "conditions": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Filled in from the court’s website for the county you chose. Check it against your court papers and change anything that is different."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "allFieldsInOrder": [
+            {
+              "type": "label",
+              "label": "Street address",
+              "nodeId": "court_street",
+              "order": 1,
+              "prefill": ""
+            },
+            {
+              "type": "label",
+              "label": "City",
+              "nodeId": "court_city",
+              "order": 2,
+              "prefill": ""
+            },
+            {
+              "type": "label",
+              "label": "State",
+              "nodeId": "court_state",
+              "order": 3,
+              "prefill": ""
+            },
+            {
+              "type": "label",
+              "label": "ZIP code",
+              "nodeId": "court_zip_code",
+              "order": 4,
+              "prefill": ""
+            }
+          ],
+          "textboxes": [
+            {
+              "label": "",
+              "nameId": "court_street",
+              "placeholder": "court_street"
+            },
+            {
+              "label": "",
+              "nameId": "court_city",
+              "placeholder": "court_city"
+            },
+            {
+              "label": "",
+              "nameId": "court_state",
+              "placeholder": "court_state"
+            },
+            {
+              "label": "",
+              "nameId": "court_zip_code",
+              "placeholder": "court_zip_code"
+            }
+          ],
+          "amounts": [],
+          "nodeId": "court_location"
+        },
+        {
+          "questionId": 3,
+          "text": "What is the small claims case number?",
+          "type": "text",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "2",
+                "prevAnswer": "Any Text"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "It is on the Notice of Entry of Judgment and the court's other papers in the case."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "case_number",
+          "placeholder": ""
+        },
+        {
+          "questionId": 4,
+          "text": "How many plaintiffs are in the case?",
+          "type": "numberedDropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "3",
+                "prevAnswer": "Any Text"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Every plaintiff the case names, as the Notice of Entry of Judgment shows them. You are one of the parties."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "min": "1",
+          "max": "2",
+          "nodeId": "paycourt_plaintiff",
+          "entryTitle": "Plaintiff",
+          "attachment": {
+            "name": "Additional_Plaintiffs",
+            "heading": "SC-145, Additional Plaintiffs",
+            "attachmentNumber": "SC-145, Additional Plaintiffs",
+            "itemTitle": "Additional Plaintiffs",
+            "marks": "paycourt_more_parties",
+            "most": 8,
+            "numbering": "number"
+          },
+          "allFieldsInOrder": [
+            {
+              "type": "label",
+              "label": "Name (person or business)",
+              "nodeId": "paycourt_plaintiff_{n}_name",
+              "order": 1,
+              "prefill": ""
+            },
+            {
+              "type": "label",
+              "label": "Address (street, city, state and ZIP code)",
+              "nodeId": "paycourt_plaintiff_{n}_address",
+              "order": 2,
+              "prefill": ""
+            }
+          ]
+        },
+        {
+          "questionId": 5,
+          "text": "How many defendants are in the case?",
+          "type": "numberedDropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "3",
+                "prevAnswer": "Any Text"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Every defendant the case names, as the Notice of Entry of Judgment shows them. You are one of the parties."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "min": "1",
+          "max": "2",
+          "nodeId": "paycourt_defendant",
+          "entryTitle": "Defendant",
+          "attachment": {
+            "name": "Additional_Defendants",
+            "heading": "SC-145, Additional Defendants",
+            "attachmentNumber": "SC-145, Additional Defendants",
+            "itemTitle": "Additional Defendants",
+            "marks": "paycourt_more_parties",
+            "most": 8,
+            "numbering": "number"
+          },
+          "allFieldsInOrder": [
+            {
+              "type": "label",
+              "label": "Name (person or business)",
+              "nodeId": "paycourt_defendant_{n}_name",
+              "order": 1,
+              "prefill": ""
+            },
+            {
+              "type": "label",
+              "label": "Address (street, city, state and ZIP code)",
+              "nodeId": "paycourt_defendant_{n}_address",
+              "order": 2,
+              "prefill": ""
+            }
+          ]
+        },
+        {
+          "questionId": 6,
+          "text": "On what date did the court enter the judgment?",
+          "type": "date",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "3",
+                "prevAnswer": "Any Text"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "It is on the Notice of Entry of Judgment the court mailed after the trial."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "paycourt_judgment_date",
+          "placeholder": ""
+        }
+      ]
+    },
+    {
+      "sectionId": 2,
+      "sectionName": "About You",
+      "questions": [
+        {
+          "questionId": 7,
+          "text": "What is your full name?",
+          "type": "text",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "6",
+                "prevAnswer": "Any Text"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "You are the judgment debtor: the person or business the court ordered to pay. A business answers with its name."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "paycourt_name",
+          "placeholder": ""
+        },
+        {
+          "questionId": 8,
+          "text": "Is the judgment debtor a business or other organization?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "7",
+                "prevAnswer": "Any Text"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "Yes",
+                "type": "checkbox",
+                "nodeId": "paycourt_is_business_yes",
+                "textboxText": ""
+              },
+              {
+                "trigger": "No",
+                "type": "checkbox",
+                "nodeId": "paycourt_is_business_no",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "A business signs through an owner, officer or employee, whose name and title are printed under the signature."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "labels": [],
+          "nameId": "paycourt_is_business",
+          "placeholder": ""
+        },
+        {
+          "questionId": 9,
+          "text": "Who is signing this form for the business?",
+          "type": "multipleTextboxes",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "8",
+                "prevAnswer": "Yes"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "pdfName": "",
+            "pdfDisplayName": "",
+            "stripePriceId": "",
+            "conditions": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "The person who signs under penalty of perjury."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "allFieldsInOrder": [
+            {
+              "type": "label",
+              "label": "Full name",
+              "nodeId": "paycourt_signer_name",
+              "order": 1,
+              "prefill": ""
+            },
+            {
+              "type": "label",
+              "label": "Title, for example Owner or Office manager",
+              "nodeId": "paycourt_signer_title",
+              "order": 2,
+              "prefill": ""
+            }
+          ],
+          "textboxes": [
+            {
+              "label": "",
+              "nameId": "paycourt_signer_name",
+              "placeholder": "name"
+            },
+            {
+              "label": "",
+              "nameId": "paycourt_signer_title",
+              "placeholder": "title"
+            }
+          ],
+          "amounts": [],
+          "nodeId": "paycourt_signer"
+        }
+      ]
+    },
+    {
+      "sectionId": 3,
+      "sectionName": "The Judgment Creditor",
+      "questions": [
+        {
+          "questionId": 10,
+          "text": "What is the full name of the judgment creditor?",
+          "type": "text",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "8",
+                "prevAnswer": "Yes"
+              },
+              {
+                "prevQuestion": "8",
+                "prevAnswer": "No"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "The person or business the court ordered you to pay."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "paycourt_creditor_name",
+          "placeholder": ""
+        },
+        {
+          "questionId": 11,
+          "text": "What is the judgment creditor's address?",
+          "type": "multipleTextboxes",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "10",
+                "prevAnswer": "Any Text"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "pdfName": "",
+            "pdfDisplayName": "",
+            "stripePriceId": "",
+            "conditions": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Use the last address you know for them. The court mails them a notice there once you have paid."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "allFieldsInOrder": [
+            {
+              "type": "label",
+              "label": "Street address",
+              "nodeId": "paycourt_creditor_mailing_street",
+              "order": 1,
+              "prefill": ""
+            },
+            {
+              "type": "label",
+              "label": "City",
+              "nodeId": "paycourt_creditor_mailing_city",
+              "order": 2,
+              "prefill": ""
+            },
+            {
+              "type": "label",
+              "label": "State",
+              "nodeId": "paycourt_creditor_mailing_state",
+              "order": 3,
+              "prefill": ""
+            },
+            {
+              "type": "label",
+              "label": "ZIP code",
+              "nodeId": "paycourt_creditor_mailing_zip",
+              "order": 4,
+              "prefill": ""
+            }
+          ],
+          "textboxes": [
+            {
+              "label": "",
+              "nameId": "paycourt_creditor_mailing_street",
+              "placeholder": "street"
+            },
+            {
+              "label": "",
+              "nameId": "paycourt_creditor_mailing_city",
+              "placeholder": "city"
+            },
+            {
+              "label": "",
+              "nameId": "paycourt_creditor_mailing_state",
+              "placeholder": "state"
+            },
+            {
+              "label": "",
+              "nameId": "paycourt_creditor_mailing_zip",
+              "placeholder": "zip"
+            }
+          ],
+          "amounts": [],
+          "nodeId": "paycourt_creditor_mailing"
+        }
+      ]
+    },
+    {
+      "sectionId": 4,
+      "sectionName": "What You Have Paid",
+      "questions": [
+        {
+          "questionId": 12,
+          "text": "Have you already paid part of the judgment to the judgment creditor?",
+          "type": "dropdown",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "10",
+                "prevAnswer": "Any Text"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": true,
+            "conditions": [
+              {
+                "option": "No",
+                "to": "end"
+              }
+            ]
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "No"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "Yes",
+                "type": "checkbox",
+                "nodeId": "paycourt_partly_paid_yes",
+                "textboxText": ""
+              },
+              {
+                "trigger": "No",
+                "type": "checkbox",
+                "nodeId": "paycourt_partly_paid_no",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "The court subtracts what you already paid, if you show proof of it."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            "Yes",
+            "No"
+          ],
+          "labels": [],
+          "nameId": "paycourt_partly_paid",
+          "placeholder": ""
+        },
+        {
+          "questionId": 13,
+          "text": "How much have you already paid?",
+          "type": "money",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "12",
+                "prevAnswer": "Yes"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": false,
+            "text": ""
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "nameId": "paycourt_paid_amount",
+          "placeholder": ""
+        },
+        {
+          "questionId": 14,
+          "text": "How did you pay it?",
+          "type": "checkbox",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "13",
+                "prevAnswer": "Any Text"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": true,
+            "conditions": [
+              {
+                "option": "By check or money order",
+                "to": "end"
+              },
+              {
+                "option": "In cash",
+                "to": "end"
+              }
+            ]
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "In cash"
+          },
+          "hiddenLogic": {
+            "enabled": true,
+            "configs": [
+              {
+                "trigger": "By check or money order",
+                "type": "checkbox",
+                "nodeId": "paycourt_paid_by_check",
+                "textboxText": ""
+              },
+              {
+                "trigger": "In cash",
+                "type": "checkbox",
+                "nodeId": "paycourt_paid_by_cash",
+                "textboxText": ""
+              }
+            ]
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "Choose every one that applies. A copy of each canceled check or money order (both sides), or the signed, dated cash receipt, goes with the request."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [
+            {
+              "label": "By check or money order",
+              "nameId": "paycourt_paid_how_by_check_or_money_order",
+              "value": "",
+              "hasAmount": false,
+              "amountName": "",
+              "amountPlaceholder": ""
+            },
+            {
+              "label": "In cash",
+              "nameId": "paycourt_paid_how_in_cash",
+              "value": "",
+              "hasAmount": false,
+              "amountName": "",
+              "amountPlaceholder": ""
+            }
+          ],
+          "labels": [],
+          "required": true,
+          "markOnlyOne": false,
+          "allAreRequired": false,
+          "nodeId": "paycourt_paid_how"
+        },
+        {
+          "questionId": 16,
+          "text": "Add copies of both sides of each canceled check or money order.",
+          "type": "fileUpload",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "14",
+                "prevAnswer": "By check or money order"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "A PDF, or a photo of each page. It goes into your packet with your other forms. You can also print it and put it with them yourself."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "_why": "attachments/convert.js: the document the filer said they can include goes into the packet",
+          "uploadTitle": "Add copies of both sides of each canceled check or money order.",
+          "fileTitle": "Canceled checks or money orders",
+          "required": false
+        },
+        {
+          "questionId": 17,
+          "text": "Add the signed, dated cash receipt.",
+          "type": "fileUpload",
+          "logic": {
+            "enabled": true,
+            "conditions": [
+              {
+                "prevQuestion": "14",
+                "prevAnswer": "In cash"
+              }
+            ]
+          },
+          "jump": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalPDF": {
+            "enabled": false,
+            "pdfName": "",
+            "answer": "Yes"
+          },
+          "hiddenLogic": {
+            "enabled": false,
+            "configs": []
+          },
+          "pdfLogic": {
+            "enabled": false,
+            "conditions": [],
+            "pdfs": []
+          },
+          "alertLogic": {
+            "enabled": false,
+            "message": "",
+            "conditions": []
+          },
+          "checklistLogic": {
+            "enabled": false,
+            "conditions": []
+          },
+          "conditionalAlert": {
+            "enabled": false,
+            "prevQuestion": "",
+            "prevAnswer": "",
+            "text": ""
+          },
+          "subtitle": {
+            "enabled": true,
+            "text": "A PDF, or a photo of each page. It goes into your packet with your other forms. You can also print it and put it with them yourself."
+          },
+          "infoBox": {
+            "enabled": false,
+            "text": ""
+          },
+          "pdfPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "file": "",
+            "priceId": "",
+            "attachment": "Preview Only",
+            "filename": ""
+          },
+          "latexPreview": {
+            "enabled": false,
+            "trigger": "",
+            "title": "",
+            "filename": "",
+            "content": "",
+            "priceId": "",
+            "attachment": "Preview Only"
+          },
+          "status": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "hardAlert": {
+            "enabled": false,
+            "trigger": "",
+            "title": ""
+          },
+          "options": [],
+          "labels": [],
+          "linking": {
+            "enabled": false,
+            "targetId": ""
+          },
+          "image": {
+            "url": "",
+            "width": 0,
+            "height": 0
+          },
+          "_why": "attachments/convert.js: the document the filer said they can include goes into the packet",
+          "uploadTitle": "Add the signed, dated cash receipt.",
+          "fileTitle": "Cash receipt",
+          "required": false
+        }
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "groupId": 1,
+      "name": "SC-145",
+      "sections": [
+        "The Case",
+        "About You",
+        "The Judgment Creditor",
+        "What You Have Paid"
+      ]
+    }
+  ],
+  "hiddenFields": [],
+  "sectionCounter": 5,
+  "questionCounter": 20,
+  "hiddenFieldCounter": 1,
+  "groupCounter": 1,
+  "formName": "Request to Pay Judgment to Court (Small Claims)",
+  "defaultPDFName": "SC-145 Request to Pay Judgment to Court",
+  "pdfOutputName": "sc145.pdf",
+  "stripePriceId": "0",
+  "additionalPDFs": [],
+  "checklistItems": [],
+  "linkedFields": [
+    {
+      "id": "linkedField0",
+      "linkedFieldId": "paycourt_signature_date",
+      "fields": [
+        "current_date"
+      ],
+      "join": " "
+    }
+  ],
+  "alertRules": [],
+  "linkedCheckboxes": [],
+  "inverseCheckboxes": [],
+  "fieldCapacity": {
+    "court_name_and_street_address": 170,
+    "case_number": 35,
+    "paycourt_plaintiff_1_box": 285,
+    "paycourt_plaintiff_2_box": 285,
+    "paycourt_defendant_1_box": 285,
+    "paycourt_defendant_2_box": 285,
+    "paycourt_judgment_date": 20,
+    "paycourt_creditor_name": 103,
+    "paycourt_creditor_address": 185,
+    "paycourt_paid_amount": 28,
+    "paycourt_signature_date": 23,
+    "paycourt_signature_name": 50,
+    "paycourt_clerk_certification": 24,
+    "paycourt_clerk_satisfied_debtor": 25,
+    "paycourt_clerk_satisfied_date": 20,
+    "paycourt_clerk_satisfaction_by": 38,
+    "paycourt_clerk_not_satisfied_reason": 130,
+    "paycourt_plaintiff_names": 66,
+    "paycourt_defendant_names": 66,
+    "paycourt_court_judgment_date": 26,
+    "paycourt_court_as_of_date": 34,
+    "paycourt_court_unpaid_principal": 18,
+    "paycourt_court_costs": 18,
+    "paycourt_court_post_judgment_costs": 18,
+    "paycourt_court_credits": 18,
+    "paycourt_court_interest": 18,
+    "paycourt_court_processing_fee": 18,
+    "paycourt_court_other_what": 65,
+    "paycourt_court_other": 18,
+    "paycourt_court_subtotal": 17,
+    "paycourt_court_daily_interest": 14,
+    "paycourt_court_added_interest": 17,
+    "paycourt_court_total": 17,
+    "paycourt_court_mailed_at": 41,
+    "paycourt_court_mailed_on": 23,
+    "paycourt_court_mailed_by": 38,
+    "paycourt_funds_address": 379,
+    "paycourt_funds_date": 24,
+    "paycourt_funds_name": 50,
+    "__wraps": {
+      "court_name_and_street_address": 3,
+      "paycourt_plaintiff_1_box": 5,
+      "paycourt_plaintiff_2_box": 5,
+      "paycourt_defendant_1_box": 5,
+      "paycourt_defendant_2_box": 5,
+      "paycourt_creditor_address": 2,
+      "paycourt_clerk_not_satisfied_reason": 2,
+      "paycourt_funds_address": 3
+    }
+  },
+  "projectId": "p_sc145_request_to_pay_judgment_to_court",
+  "projectForms": [
+    {
+      "name": "SC-145",
+      "index": 0,
+      "firstSection": 1,
+      "lastSection": 4,
+      "alwaysIncluded": true,
+      "pdfFile": "sc145.pdf",
+      "pdfName": "SC-145 Request to Pay Judgment to Court",
+      "pdfPages": 2,
+      "attachedTo": ""
+    }
+  ],
+  "overflowLinks": [],
+  "computedFields": [
+    {
+      "nameId": "court_state_zip",
+      "_why": "The court’s state and ZIP code, for the lines below.",
+      "joinFields": {
+        "fields": [
+          "court_state_short",
+          "court_zip_code"
+        ],
+        "separator": " "
+      }
+    },
+    {
+      "nameId": "court_street_address",
+      "_why": "The court’s whole address on one line, as the question used to take it.",
+      "joinFields": {
+        "fields": [
+          "court_street",
+          "court_city",
+          "court_state_zip"
+        ],
+        "separator": ", "
+      }
+    },
+    {
+      "nameId": "case_short_title",
+      "_why": "The short title at the top of any MC-025 page continuing this form: the first plaintiff and the first defendant.",
+      "joinFields": {
+        "separator": " v. ",
+        "fields": [
+          "paycourt_plaintiff_1_name",
+          "paycourt_defendant_1_name"
+        ]
+      }
+    },
+    {
+      "nameId": "paycourt_plaintiff_1_box",
+      "_why": "The caption's plaintiff box 1: the name and the address.",
+      "joinFields": {
+        "separator": ", ",
+        "fields": [
+          "paycourt_plaintiff_1_name",
+          "paycourt_plaintiff_1_address"
+        ]
+      }
+    },
+    {
+      "nameId": "paycourt_plaintiff_2_box",
+      "_why": "The caption's plaintiff box 2: the name and the address.",
+      "joinFields": {
+        "separator": ", ",
+        "fields": [
+          "paycourt_plaintiff_2_name",
+          "paycourt_plaintiff_2_address"
+        ]
+      }
+    },
+    {
+      "nameId": "paycourt_plaintiff_names",
+      "_why": "Page 2's header names the first plaintiff.",
+      "joinFields": {
+        "separator": " ",
+        "fields": [
+          "paycourt_plaintiff_1_name"
+        ]
+      }
+    },
+    {
+      "nameId": "paycourt_defendant_1_box",
+      "_why": "The caption's defendant box 1: the name and the address.",
+      "joinFields": {
+        "separator": ", ",
+        "fields": [
+          "paycourt_defendant_1_name",
+          "paycourt_defendant_1_address"
+        ]
+      }
+    },
+    {
+      "nameId": "paycourt_defendant_2_box",
+      "_why": "The caption's defendant box 2: the name and the address.",
+      "joinFields": {
+        "separator": ", ",
+        "fields": [
+          "paycourt_defendant_2_name",
+          "paycourt_defendant_2_address"
+        ]
+      }
+    },
+    {
+      "nameId": "paycourt_defendant_names",
+      "_why": "Page 2's header names the first defendant.",
+      "joinFields": {
+        "separator": " ",
+        "fields": [
+          "paycourt_defendant_1_name"
+        ]
+      }
+    },
+    {
+      "nameId": "paycourt_signer_line",
+      "_why": "Helper: the name and title of whoever signs for a business.",
+      "joinFields": {
+        "separator": ", ",
+        "fields": [
+          "paycourt_signer_name",
+          "paycourt_signer_title"
+        ]
+      }
+    },
+    {
+      "nameId": "paycourt_signature_name",
+      "_why": "The printed name under the signature: for a business the name and title of the person signing for it, otherwise the filer's own name.",
+      "joinWhenTicked": {
+        "when": "paycourt_is_business_yes",
+        "separator": " ",
+        "fields": [
+          "paycourt_signer_line"
+        ],
+        "otherwise": [
+          "paycourt_name"
+        ]
+      }
+    },
+    {
+      "nameId": "paycourt_creditor_mailing_city_state",
+      "_why": "Helper: city and state for Item 3b's address for the judgment creditor",
+      "joinFields": {
+        "separator": ", ",
+        "fields": [
+          "paycourt_creditor_mailing_city",
+          "paycourt_creditor_mailing_state_short"
+        ]
+      }
+    },
+    {
+      "nameId": "paycourt_creditor_mailing_city_state_zip",
+      "_why": "Helper: city, state and ZIP code for Item 3b's address for the judgment creditor",
+      "joinFields": {
+        "separator": " ",
+        "fields": [
+          "paycourt_creditor_mailing_city_state",
+          "paycourt_creditor_mailing_zip"
+        ]
+      }
+    },
+    {
+      "nameId": "paycourt_creditor_address",
+      "_why": "Item 3b's address for the judgment creditor on one line.",
+      "joinFields": {
+        "separator": ", ",
+        "fields": [
+          "paycourt_creditor_mailing_street",
+          "paycourt_creditor_mailing_city_state_zip"
+        ]
+      }
+    },
+    {
+      "nameId": "court_name_and_street_address",
+      "_why": "The caption's 'Name and Address of Court' box: SC-145 prints no 'Superior Court of California, County of' of its own, so the court's whole name comes first, then the address (as SC-134's caption box).",
+      "joinFields": {
+        "prefix": "Superior Court of California, County of ",
+        "separator": ", ",
+        "fields": [
+          "court_name",
+          "court_street_address"
+        ]
+      }
+    }
+  ],
+  "formActivations": [],
+  "packetMirrors": [],
+  "courtLookups": [
+    {
+      "county": "court_name",
+      "types": [
+        "smallClaims"
+      ],
+      "street": "court_street",
+      "city": "court_city",
+      "state": "court_state",
+      "zip": "court_zip_code"
+    }
+  ],
+  "fillPaths": {
+    "byMode": {
+      "question": {
+        "maximum": {
+          "values": {
+            "paycourt_who": "The person or business the court ordered to pay (the judgment debtor), or someone signing for it",
+            "paycourt_who_dropdown": "The person or business the court ordered to pay (the judgment debtor), or someone signing for it",
+            "paycourt_paid_full": "Some or all of it is still unpaid",
+            "paycourt_paid_full_dropdown": "Some or all of it is still unpaid",
+            "court_name": "Yuba",
+            "court_name_yuba": true,
+            "court_name_dropdown": "Yuba",
+            "court_street": "court_street",
+            "court_city": "court_city",
+            "court_state": "California",
+            "court_state_california": true,
+            "court_state_hidden": "California",
+            "court_state_short": "CA",
+            "court_zip_code": "90210",
+            "case_number": "case_number Maria Elena Rodrig[end]",
+            "paycourt_plaintiff": "8",
+            "paycourt_plaintiff_8": true,
+            "paycourt_plaintiff_1_name": "paycourt_plaintiff_1_name",
+            "paycourt_plaintiff_1_address": "paycourt_plaintiff_1_address",
+            "paycourt_plaintiff_2_name": "paycourt_plaintiff_2_name",
+            "paycourt_plaintiff_2_address": "paycourt_plaintiff_2_address",
+            "paycourt_plaintiff_3_name": "paycourt_plaintiff_3_name",
+            "paycourt_plaintiff_3_address": "paycourt_plaintiff_3_address",
+            "paycourt_plaintiff_4_name": "paycourt_plaintiff_4_name",
+            "paycourt_plaintiff_4_address": "paycourt_plaintiff_4_address",
+            "paycourt_plaintiff_5_name": "paycourt_plaintiff_5_name",
+            "paycourt_plaintiff_5_address": "paycourt_plaintiff_5_address",
+            "paycourt_plaintiff_6_name": "paycourt_plaintiff_6_name",
+            "paycourt_plaintiff_6_address": "paycourt_plaintiff_6_address",
+            "paycourt_plaintiff_7_name": "paycourt_plaintiff_7_name",
+            "paycourt_plaintiff_7_address": "paycourt_plaintiff_7_address",
+            "paycourt_plaintiff_8_name": "paycourt_plaintiff_8_name",
+            "paycourt_plaintiff_8_address": "paycourt_plaintiff_8_address",
+            "paycourt_defendant": "8",
+            "paycourt_defendant_8": true,
+            "paycourt_defendant_1_name": "paycourt_defendant_1_name",
+            "paycourt_defendant_1_address": "paycourt_defendant_1_address",
+            "paycourt_defendant_2_name": "paycourt_defendant_2_name",
+            "paycourt_defendant_2_address": "paycourt_defendant_2_address",
+            "paycourt_defendant_3_name": "paycourt_defendant_3_name",
+            "paycourt_defendant_3_address": "paycourt_defendant_3_address",
+            "paycourt_defendant_4_name": "paycourt_defendant_4_name",
+            "paycourt_defendant_4_address": "paycourt_defendant_4_address",
+            "paycourt_defendant_5_name": "paycourt_defendant_5_name",
+            "paycourt_defendant_5_address": "paycourt_defendant_5_address",
+            "paycourt_defendant_6_name": "paycourt_defendant_6_name",
+            "paycourt_defendant_6_address": "paycourt_defendant_6_address",
+            "paycourt_defendant_7_name": "paycourt_defendant_7_name",
+            "paycourt_defendant_7_address": "paycourt_defendant_7_address",
+            "paycourt_defendant_8_name": "paycourt_defendant_8_name",
+            "paycourt_defendant_8_address": "paycourt_defendant_8_address",
+            "paycourt_judgment_date": "2024-06-15",
+            "paycourt_name": "paycourt_name",
+            "paycourt_is_business": "Yes",
+            "paycourt_is_business_dropdown": "Yes",
+            "paycourt_signer_name": "paycourt_signer_name",
+            "paycourt_signer_title": "paycourt_signer_title",
+            "paycourt_creditor_name": "paycourt_creditor_name Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 902[end]",
+            "paycourt_creditor_mailing_address": "paycourt_creditor_mailing_street, paycourt_creditor_mailing_city, WY, 90210",
+            "paycourt_creditor_mailing_street": "paycourt_creditor_mailing_street",
+            "paycourt_creditor_mailing_city": "paycourt_creditor_mailing_city",
+            "paycourt_creditor_mailing_state": "Wyoming",
+            "paycourt_creditor_mailing_state_wyoming": true,
+            "paycourt_creditor_mailing_state_hidden": "Wyoming",
+            "paycourt_creditor_mailing_state_short": "WY",
+            "paycourt_creditor_mailing_zip": "90210",
+            "paycourt_partly_paid": "Yes",
+            "paycourt_partly_paid_dropdown": "Yes",
+            "paycourt_paid_amount": "100",
+            "paycourt_paid_how_by_check_or_money_order": true,
+            "paycourt_paid_how_in_cash": true,
+            "request_to_pay_judgment_to_court_small_claims__default_checkbox": true,
+            "paycourt_more_parties": true,
+            "__projectId": "p_sc145_request_to_pay_judgment_to_court",
+            "court_state_zip": "CA 90210",
+            "court_street_address": "court_street, court_city, CA 90210",
+            "case_short_title": "paycourt_plaintiff_1_name v. paycourt_defendant_1_name",
+            "paycourt_plaintiff_1_box": "paycourt_plaintiff_1_name, paycourt_plaintiff_1_address",
+            "paycourt_plaintiff_2_box": "paycourt_plaintiff_2_name, paycourt_plaintiff_2_address",
+            "paycourt_plaintiff_names": "paycourt_plaintiff_1_name",
+            "paycourt_defendant_1_box": "paycourt_defendant_1_name, paycourt_defendant_1_address",
+            "paycourt_defendant_2_box": "paycourt_defendant_2_name, paycourt_defendant_2_address",
+            "paycourt_defendant_names": "paycourt_defendant_1_name",
+            "paycourt_signer_line": "paycourt_signer_name, paycourt_signer_title",
+            "paycourt_signature_name": "paycourt_signer_name, paycourt_signer_title",
+            "paycourt_creditor_mailing_city_state": "paycourt_creditor_mailing_city, WY",
+            "paycourt_creditor_mailing_city_state_zip": "paycourt_creditor_mailing_city, WY 90210",
+            "paycourt_creditor_address": "paycourt_creditor_mailing_street, paycourt_creditor_mailing_city, WY 90210",
+            "court_name_and_street_address": "Superior Court of California, County of Yuba, court_street, court_city, CA 90210",
+            "user_county": "Los Angeles County",
+            "paycourt_creditor_mailing_county": "Los Angeles County",
+            "paycourt_is_business_yes": true,
+            "paycourt_partly_paid_yes": true,
+            "paycourt_paid_by_check": true,
+            "paycourt_paid_by_cash": true,
+            "paycourt_who_debtor": true,
+            "paycourt_paid_full_no": true,
+            "user_firstname": "user_firstname",
+            "user_lastname": "user_lastname",
+            "user_email": "test@example.com",
+            "user_phone": "(555) 555-5555",
+            "user_street": "user_street",
+            "user_city": "user_city",
+            "user_state": "Test Value",
+            "user_zip": "90210"
+          },
+          "shown": [
+            "question-container-18",
+            "question-container-19",
+            "question-container-1",
+            "question-container-2",
+            "question-container-3",
+            "question-container-4",
+            "question-container-5",
+            "question-container-6",
+            "question-container-7",
+            "question-container-8",
+            "question-container-9",
+            "question-container-10",
+            "question-container-11",
+            "question-container-12",
+            "question-container-13",
+            "question-container-14",
+            "question-container-16",
+            "question-container-17"
+          ],
+          "markers": true,
+          "logic": "5956:1m346x4"
+        },
+        "minimum": {
+          "values": {
+            "paycourt_who": "The person or business the court ordered to pay (the judgment debtor), or someone signing for it",
+            "paycourt_who_dropdown": "The person or business the court ordered to pay (the judgment debtor), or someone signing for it",
+            "paycourt_paid_full": "Some or all of it is still unpaid",
+            "paycourt_paid_full_dropdown": "Some or all of it is still unpaid",
+            "court_name": "Del Norte",
+            "court_name_del_norte": true,
+            "court_name_dropdown": "Del Norte",
+            "court_street": "court_street",
+            "court_city": "court_city",
+            "court_state": "California",
+            "court_state_california": true,
+            "court_state_hidden": "California",
+            "court_state_short": "CA",
+            "court_zip_code": "90210",
+            "case_number": "case_number",
+            "paycourt_plaintiff": "1",
+            "paycourt_plaintiff_1": true,
+            "paycourt_plaintiff_1_name": "paycourt_plaintiff_1_name",
+            "paycourt_plaintiff_1_address": "paycourt_plaintiff_1_address",
+            "paycourt_defendant": "1",
+            "paycourt_defendant_1": true,
+            "paycourt_defendant_1_name": "paycourt_defendant_1_name",
+            "paycourt_defendant_1_address": "paycourt_defendant_1_address",
+            "paycourt_judgment_date": "2024-06-15",
+            "paycourt_name": "paycourt_name",
+            "paycourt_is_business": "No",
+            "paycourt_is_business_dropdown": "No",
+            "paycourt_creditor_name": "paycourt_creditor_name",
+            "paycourt_creditor_mailing_address": "paycourt_creditor_mailing_street, paycourt_creditor_mailing_city, IL, 90210",
+            "paycourt_creditor_mailing_street": "paycourt_creditor_mailing_street",
+            "paycourt_creditor_mailing_city": "paycourt_creditor_mailing_city",
+            "paycourt_creditor_mailing_state": "Illinois",
+            "paycourt_creditor_mailing_state_illinois": true,
+            "paycourt_creditor_mailing_state_hidden": "Illinois",
+            "paycourt_creditor_mailing_state_short": "IL",
+            "paycourt_creditor_mailing_zip": "90210",
+            "paycourt_partly_paid": "No",
+            "paycourt_partly_paid_dropdown": "No",
+            "__projectId": "p_sc145_request_to_pay_judgment_to_court",
+            "court_state_zip": "CA 90210",
+            "court_street_address": "court_street, court_city, CA 90210",
+            "case_short_title": "paycourt_plaintiff_1_name v. paycourt_defendant_1_name",
+            "paycourt_plaintiff_1_box": "paycourt_plaintiff_1_name, paycourt_plaintiff_1_address",
+            "paycourt_plaintiff_names": "paycourt_plaintiff_1_name",
+            "paycourt_defendant_1_box": "paycourt_defendant_1_name, paycourt_defendant_1_address",
+            "paycourt_defendant_names": "paycourt_defendant_1_name",
+            "paycourt_signature_name": "paycourt_name",
+            "paycourt_creditor_mailing_city_state": "paycourt_creditor_mailing_city, IL",
+            "paycourt_creditor_mailing_city_state_zip": "paycourt_creditor_mailing_city, IL 90210",
+            "paycourt_creditor_address": "paycourt_creditor_mailing_street, paycourt_creditor_mailing_city, IL 90210",
+            "court_name_and_street_address": "Superior Court of California, County of Del Norte, court_street, court_city, CA 90210",
+            "user_county": "Los Angeles County",
+            "paycourt_creditor_mailing_county": "Los Angeles County",
+            "paycourt_is_business_no": true,
+            "paycourt_partly_paid_no": true,
+            "paycourt_who_debtor": true,
+            "paycourt_paid_full_no": true,
+            "user_firstname": "user_firstname",
+            "user_lastname": "user_lastname",
+            "user_email": "test@example.com",
+            "user_phone": "(555) 555-5555",
+            "user_street": "user_street",
+            "user_city": "user_city",
+            "user_state": "Test Value",
+            "user_zip": "90210"
+          },
+          "shown": [
+            "question-container-18",
+            "question-container-19",
+            "question-container-1",
+            "question-container-2",
+            "question-container-3",
+            "question-container-4",
+            "question-container-5",
+            "question-container-6",
+            "question-container-7",
+            "question-container-8",
+            "question-container-10",
+            "question-container-11",
+            "question-container-12"
+          ],
+          "markers": true,
+          "logic": "5956:1m346x4"
+        },
+        "bakedAt": "2026-12-31T03:25:29.604Z"
+      },
+      "section": {
+        "maximum": {
+          "values": {
+            "paycourt_who": "The person or business the court ordered to pay (the judgment debtor), or someone signing for it",
+            "paycourt_who_dropdown": "The person or business the court ordered to pay (the judgment debtor), or someone signing for it",
+            "paycourt_paid_full": "Some or all of it is still unpaid",
+            "paycourt_paid_full_dropdown": "Some or all of it is still unpaid",
+            "court_name": "Yuba",
+            "court_name_yuba": true,
+            "court_name_dropdown": "Yuba",
+            "court_street": "court_street",
+            "court_city": "court_city",
+            "court_state": "California",
+            "court_state_california": true,
+            "court_state_hidden": "California",
+            "court_state_short": "CA",
+            "court_zip_code": "90210",
+            "case_number": "case_number Maria Elena Rodrig[end]",
+            "paycourt_plaintiff": "8",
+            "paycourt_plaintiff_8": true,
+            "paycourt_plaintiff_1_name": "paycourt_plaintiff_1_name",
+            "paycourt_plaintiff_1_address": "paycourt_plaintiff_1_address",
+            "paycourt_plaintiff_2_name": "paycourt_plaintiff_2_name",
+            "paycourt_plaintiff_2_address": "paycourt_plaintiff_2_address",
+            "paycourt_plaintiff_3_name": "paycourt_plaintiff_3_name",
+            "paycourt_plaintiff_3_address": "paycourt_plaintiff_3_address",
+            "paycourt_plaintiff_4_name": "paycourt_plaintiff_4_name",
+            "paycourt_plaintiff_4_address": "paycourt_plaintiff_4_address",
+            "paycourt_plaintiff_5_name": "paycourt_plaintiff_5_name",
+            "paycourt_plaintiff_5_address": "paycourt_plaintiff_5_address",
+            "paycourt_plaintiff_6_name": "paycourt_plaintiff_6_name",
+            "paycourt_plaintiff_6_address": "paycourt_plaintiff_6_address",
+            "paycourt_plaintiff_7_name": "paycourt_plaintiff_7_name",
+            "paycourt_plaintiff_7_address": "paycourt_plaintiff_7_address",
+            "paycourt_plaintiff_8_name": "paycourt_plaintiff_8_name",
+            "paycourt_plaintiff_8_address": "paycourt_plaintiff_8_address",
+            "paycourt_defendant": "8",
+            "paycourt_defendant_8": true,
+            "paycourt_defendant_1_name": "paycourt_defendant_1_name",
+            "paycourt_defendant_1_address": "paycourt_defendant_1_address",
+            "paycourt_defendant_2_name": "paycourt_defendant_2_name",
+            "paycourt_defendant_2_address": "paycourt_defendant_2_address",
+            "paycourt_defendant_3_name": "paycourt_defendant_3_name",
+            "paycourt_defendant_3_address": "paycourt_defendant_3_address",
+            "paycourt_defendant_4_name": "paycourt_defendant_4_name",
+            "paycourt_defendant_4_address": "paycourt_defendant_4_address",
+            "paycourt_defendant_5_name": "paycourt_defendant_5_name",
+            "paycourt_defendant_5_address": "paycourt_defendant_5_address",
+            "paycourt_defendant_6_name": "paycourt_defendant_6_name",
+            "paycourt_defendant_6_address": "paycourt_defendant_6_address",
+            "paycourt_defendant_7_name": "paycourt_defendant_7_name",
+            "paycourt_defendant_7_address": "paycourt_defendant_7_address",
+            "paycourt_defendant_8_name": "paycourt_defendant_8_name",
+            "paycourt_defendant_8_address": "paycourt_defendant_8_address",
+            "paycourt_judgment_date": "2024-06-15",
+            "paycourt_name": "paycourt_name",
+            "paycourt_is_business": "Yes",
+            "paycourt_is_business_dropdown": "Yes",
+            "paycourt_signer_name": "paycourt_signer_name",
+            "paycourt_signer_title": "paycourt_signer_title",
+            "paycourt_creditor_name": "paycourt_creditor_name Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angeles 902[end]",
+            "paycourt_creditor_mailing_address": "paycourt_creditor_mailing_street, paycourt_creditor_mailing_city, WY, 90210",
+            "paycourt_creditor_mailing_street": "paycourt_creditor_mailing_street",
+            "paycourt_creditor_mailing_city": "paycourt_creditor_mailing_city",
+            "paycourt_creditor_mailing_state": "Wyoming",
+            "paycourt_creditor_mailing_state_wyoming": true,
+            "paycourt_creditor_mailing_state_hidden": "Wyoming",
+            "paycourt_creditor_mailing_state_short": "WY",
+            "paycourt_creditor_mailing_zip": "90210",
+            "paycourt_partly_paid": "Yes",
+            "paycourt_partly_paid_dropdown": "Yes",
+            "paycourt_paid_amount": "100",
+            "paycourt_paid_how_by_check_or_money_order": true,
+            "paycourt_paid_how_in_cash": true,
+            "request_to_pay_judgment_to_court_small_claims__default_checkbox": true,
+            "paycourt_more_parties": true,
+            "__projectId": "p_sc145_request_to_pay_judgment_to_court",
+            "court_state_zip": "CA 90210",
+            "court_street_address": "court_street, court_city, CA 90210",
+            "case_short_title": "paycourt_plaintiff_1_name v. paycourt_defendant_1_name",
+            "paycourt_plaintiff_1_box": "paycourt_plaintiff_1_name, paycourt_plaintiff_1_address",
+            "paycourt_plaintiff_2_box": "paycourt_plaintiff_2_name, paycourt_plaintiff_2_address",
+            "paycourt_plaintiff_names": "paycourt_plaintiff_1_name",
+            "paycourt_defendant_1_box": "paycourt_defendant_1_name, paycourt_defendant_1_address",
+            "paycourt_defendant_2_box": "paycourt_defendant_2_name, paycourt_defendant_2_address",
+            "paycourt_defendant_names": "paycourt_defendant_1_name",
+            "paycourt_signer_line": "paycourt_signer_name, paycourt_signer_title",
+            "paycourt_signature_name": "paycourt_signer_name, paycourt_signer_title",
+            "paycourt_creditor_mailing_city_state": "paycourt_creditor_mailing_city, WY",
+            "paycourt_creditor_mailing_city_state_zip": "paycourt_creditor_mailing_city, WY 90210",
+            "paycourt_creditor_address": "paycourt_creditor_mailing_street, paycourt_creditor_mailing_city, WY 90210",
+            "court_name_and_street_address": "Superior Court of California, County of Yuba, court_street, court_city, CA 90210",
+            "user_county": "Los Angeles County",
+            "paycourt_creditor_mailing_county": "Los Angeles County",
+            "paycourt_is_business_yes": true,
+            "paycourt_partly_paid_yes": true,
+            "paycourt_paid_by_check": true,
+            "paycourt_paid_by_cash": true,
+            "paycourt_who_debtor": true,
+            "paycourt_paid_full_no": true,
+            "user_firstname": "user_firstname",
+            "user_lastname": "user_lastname",
+            "user_email": "test@example.com",
+            "user_phone": "(555) 555-5555",
+            "user_street": "user_street",
+            "user_city": "user_city",
+            "user_state": "Test Value",
+            "user_zip": "90210"
+          },
+          "shown": [
+            "question-container-18",
+            "question-container-19",
+            "question-container-1",
+            "question-container-2",
+            "question-container-3",
+            "question-container-4",
+            "question-container-5",
+            "question-container-6",
+            "question-container-7",
+            "question-container-8",
+            "question-container-9",
+            "question-container-10",
+            "question-container-11",
+            "question-container-12",
+            "question-container-13",
+            "question-container-14",
+            "question-container-16",
+            "question-container-17"
+          ],
+          "markers": true,
+          "logic": "5956:1m346x4"
+        },
+        "minimum": {
+          "values": {
+            "paycourt_who": "The person or business the court ordered to pay (the judgment debtor), or someone signing for it",
+            "paycourt_who_dropdown": "The person or business the court ordered to pay (the judgment debtor), or someone signing for it",
+            "paycourt_paid_full": "Some or all of it is still unpaid",
+            "paycourt_paid_full_dropdown": "Some or all of it is still unpaid",
+            "court_name": "Del Norte",
+            "court_name_del_norte": true,
+            "court_name_dropdown": "Del Norte",
+            "court_street": "court_street",
+            "court_city": "court_city",
+            "court_state": "California",
+            "court_state_california": true,
+            "court_state_hidden": "California",
+            "court_state_short": "CA",
+            "court_zip_code": "90210",
+            "case_number": "case_number",
+            "paycourt_plaintiff": "1",
+            "paycourt_plaintiff_1": true,
+            "paycourt_plaintiff_1_name": "paycourt_plaintiff_1_name",
+            "paycourt_plaintiff_1_address": "paycourt_plaintiff_1_address",
+            "paycourt_defendant": "1",
+            "paycourt_defendant_1": true,
+            "paycourt_defendant_1_name": "paycourt_defendant_1_name",
+            "paycourt_defendant_1_address": "paycourt_defendant_1_address",
+            "paycourt_judgment_date": "2024-06-15",
+            "paycourt_name": "paycourt_name",
+            "paycourt_is_business": "No",
+            "paycourt_is_business_dropdown": "No",
+            "paycourt_creditor_name": "paycourt_creditor_name",
+            "paycourt_creditor_mailing_address": "paycourt_creditor_mailing_street, paycourt_creditor_mailing_city, IL, 90210",
+            "paycourt_creditor_mailing_street": "paycourt_creditor_mailing_street",
+            "paycourt_creditor_mailing_city": "paycourt_creditor_mailing_city",
+            "paycourt_creditor_mailing_state": "Illinois",
+            "paycourt_creditor_mailing_state_illinois": true,
+            "paycourt_creditor_mailing_state_hidden": "Illinois",
+            "paycourt_creditor_mailing_state_short": "IL",
+            "paycourt_creditor_mailing_zip": "90210",
+            "paycourt_partly_paid": "No",
+            "paycourt_partly_paid_dropdown": "No",
+            "__projectId": "p_sc145_request_to_pay_judgment_to_court",
+            "court_state_zip": "CA 90210",
+            "court_street_address": "court_street, court_city, CA 90210",
+            "case_short_title": "paycourt_plaintiff_1_name v. paycourt_defendant_1_name",
+            "paycourt_plaintiff_1_box": "paycourt_plaintiff_1_name, paycourt_plaintiff_1_address",
+            "paycourt_plaintiff_names": "paycourt_plaintiff_1_name",
+            "paycourt_defendant_1_box": "paycourt_defendant_1_name, paycourt_defendant_1_address",
+            "paycourt_defendant_names": "paycourt_defendant_1_name",
+            "paycourt_signature_name": "paycourt_name",
+            "paycourt_creditor_mailing_city_state": "paycourt_creditor_mailing_city, IL",
+            "paycourt_creditor_mailing_city_state_zip": "paycourt_creditor_mailing_city, IL 90210",
+            "paycourt_creditor_address": "paycourt_creditor_mailing_street, paycourt_creditor_mailing_city, IL 90210",
+            "court_name_and_street_address": "Superior Court of California, County of Del Norte, court_street, court_city, CA 90210",
+            "user_county": "Los Angeles County",
+            "paycourt_creditor_mailing_county": "Los Angeles County",
+            "paycourt_is_business_no": true,
+            "paycourt_partly_paid_no": true,
+            "paycourt_who_debtor": true,
+            "paycourt_paid_full_no": true,
+            "user_firstname": "user_firstname",
+            "user_lastname": "user_lastname",
+            "user_email": "test@example.com",
+            "user_phone": "(555) 555-5555",
+            "user_street": "user_street",
+            "user_city": "user_city",
+            "user_state": "Test Value",
+            "user_zip": "90210"
+          },
+          "shown": [
+            "question-container-18",
+            "question-container-19",
+            "question-container-1",
+            "question-container-2",
+            "question-container-3",
+            "question-container-4",
+            "question-container-5",
+            "question-container-6",
+            "question-container-7",
+            "question-container-8",
+            "question-container-10",
+            "question-container-11",
+            "question-container-12"
+          ],
+          "markers": true,
+          "logic": "5956:1m346x4"
+        },
+        "bakedAt": "2026-12-31T03:25:29.604Z"
+      }
+    },
+    "bakedAt": "2026-12-31T03:25:29.605Z"
+  }
+}

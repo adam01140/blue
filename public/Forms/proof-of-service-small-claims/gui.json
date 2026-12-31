@@ -1042,6 +1042,18 @@
                 "type": "checkbox",
                 "nodeId": "proof_served_at138",
                 "textboxText": ""
+              },
+              {
+                "trigger": "SC-136, Application and Order to Produce Financial Statement or Appear for Examination—Consumer Debt",
+                "type": "checkbox",
+                "nodeId": "proof_served_sc136",
+                "textboxText": ""
+              },
+              {
+                "trigger": "EJ-141, Application and Order to Appear for Examination—Consumer Debt",
+                "type": "checkbox",
+                "nodeId": "proof_served_ej141",
+                "textboxText": ""
               }
             ]
           },
@@ -1103,7 +1115,9 @@
           },
           "options": [
             "SC-134, Application and Order to Produce Statement of Assets and to Appear for Examination",
-            "AT-138/EJ-125, Application and Order for Appearance and Examination"
+            "AT-138/EJ-125, Application and Order for Appearance and Examination",
+            "SC-136, Application and Order to Produce Financial Statement or Appear for Examination—Consumer Debt",
+            "EJ-141, Application and Order to Appear for Examination—Consumer Debt"
           ],
           "labels": [],
           "nameId": "proof_exam_order_form",
@@ -1237,6 +1251,14 @@
               {
                 "prevQuestion": "8",
                 "prevAnswer": "Any Text"
+              },
+              {
+                "prevQuestion": "7",
+                "prevAnswer": "SC-136, Application and Order to Produce Financial Statement or Appear for Examination—Consumer Debt"
+              },
+              {
+                "prevQuestion": "7",
+                "prevAnswer": "EJ-141, Application and Order to Appear for Examination—Consumer Debt"
               }
             ]
           },
@@ -4283,6 +4305,60 @@
           "value": "No"
         }
       ]
+    },
+    {
+      "id": "alertRule3",
+      "alertNodeId": "332",
+      "mode": "all",
+      "message": "An order to appear for an examination must be handed to the person themselves. It can't be left with someone else and mailed (forms SC-104 and SC-136). Serve it again in person, at least 30 days before the hearing.",
+      "conditions": [
+        {
+          "questionId": "7",
+          "op": "is",
+          "value": "SC-136, Application and Order to Produce Financial Statement or Appear for Examination—Consumer Debt"
+        },
+        {
+          "questionId": "13",
+          "op": "is",
+          "value": "I left them with another adult and mailed copies (substituted service)"
+        }
+      ]
+    },
+    {
+      "id": "alertRule4",
+      "alertNodeId": "335",
+      "mode": "all",
+      "message": "For the court to enforce an SC-136 order, a sheriff, marshal or registered process server must hand it to the debtor, at least 30 days before the hearing (form SC-136, page 2, item 3; form EJ-140-INFO). A friend or relative can't serve it. A sheriff or marshal uses its own proof of service, so you won't need this form.",
+      "conditions": [
+        {
+          "questionId": "7",
+          "op": "is",
+          "value": "SC-136, Application and Order to Produce Financial Statement or Appear for Examination—Consumer Debt"
+        },
+        {
+          "questionId": "26",
+          "op": "is",
+          "value": "No"
+        }
+      ]
+    },
+    {
+      "id": "alertRule5",
+      "alertNodeId": "338",
+      "mode": "all",
+      "message": "An order to appear for an examination must be handed to the person themselves. It can't be left with someone else and mailed (forms SC-104 and EJ-140-INFO). Serve it again in person, at least 30 days before the examination.",
+      "conditions": [
+        {
+          "questionId": "7",
+          "op": "is",
+          "value": "EJ-141, Application and Order to Appear for Examination—Consumer Debt"
+        },
+        {
+          "questionId": "13",
+          "op": "is",
+          "value": "I left them with another adult and mailed copies (substituted service)"
+        }
+      ]
     }
   ],
   "linkedCheckboxes": [],
@@ -4371,6 +4447,43 @@
   ],
   "overflowLinks": [],
   "computedFields": [
+    {
+      "nameId": "proof_exam_other_words",
+      "_why": "No PDF field of its own: the order printed in item 3d. Small claims audit, December 30, 2026, finding 2: an SC-136 or EJ-141 order is printed in item 3d (\"Other (specify)\") until the court's January 1, 2027 SC-104 gives all four orders one box in 3c (Judicial Council report 26-132, page 12). 3c is ticked for any examination order (\"This form must be personally served. Check the form that was served\").",
+      "wordsWhenTicked": [
+        {
+          "when": "proof_served_sc136",
+          "words": "SC-136 and the forms served with it"
+        },
+        {
+          "when": "proof_served_ej141",
+          "words": "EJ-141 and the forms served with it"
+        }
+      ]
+    },
+    {
+      "nameId": "proof_served_other_text",
+      "_why": "Item 3d, Other (specify): the SC-136 or EJ-141 order, then the other papers typed. Small claims audit, December 30, 2026, finding 2: an SC-136 or EJ-141 order is printed in item 3d (\"Other (specify)\") until the court's January 1, 2027 SC-104 gives all four orders one box in 3c (Judicial Council report 26-132, page 12). 3c is ticked for any examination order (\"This form must be personally served. Check the form that was served\").",
+      "joinWhenTicked": {
+        "when": "proof_case_number",
+        "fields": [
+          "proof_exam_other_words",
+          "proof_served_other_specify"
+        ],
+        "separator": "; "
+      }
+    },
+    {
+      "nameId": "proof_served_other_box",
+      "_why": "Item 3d's box: \"Other papers\", or an SC-136 or EJ-141 order. Small claims audit, December 30, 2026, finding 2: an SC-136 or EJ-141 order is printed in item 3d (\"Other (specify)\") until the court's January 1, 2027 SC-104 gives all four orders one box in 3c (Judicial Council report 26-132, page 12). 3c is ticked for any examination order (\"This form must be personally served. Check the form that was served\").",
+      "tickWhen": {
+        "any": [
+          "proof_served_other",
+          "proof_served_sc136",
+          "proof_served_ej141"
+        ]
+      }
+    },
     {
       "nameId": "court_state_zip",
       "_why": "The court’s state and ZIP code, for the lines below.",
@@ -4607,8 +4720,8 @@
             "proof_documents_sc_120_defendant_s_claim_and_order_to_go_to_small_claims_court": true,
             "proof_documents_an_order_for_examination_to_appear_in_court_about_assets": true,
             "proof_documents_other_papers": true,
-            "proof_exam_order_form": "AT-138/EJ-125, Application and Order for Appearance and Examination",
-            "proof_exam_order_form_dropdown": "AT-138/EJ-125, Application and Order for Appearance and Examination",
+            "proof_exam_order_form": "EJ-141, Application and Order to Appear for Examination—Consumer Debt",
+            "proof_exam_order_form_dropdown": "EJ-141, Application and Order to Appear for Examination—Consumer Debt",
             "proof_served_other_specify": "Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angele[end]",
             "proof_served_kind": "A business or public entity",
             "proof_served_kind_dropdown": "A business or public entity",
@@ -4646,6 +4759,9 @@
             "proof_server_registration_number": "~egistration_number[end]",
             "proof_of_service_small_claims__default_checkbox": true,
             "__projectId": "p_sc104_proof_of_service",
+            "proof_exam_other_words": "EJ-141 and the forms served with it",
+            "proof_served_other_text": "EJ-141 and the forms served with it; Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angele[end]",
+            "proof_served_other_box": true,
             "court_state_zip": "CA 90210",
             "court_street_address": "court_street, court_city, CA 90210",
             "user_county": "Los Angeles County",
@@ -4658,7 +4774,7 @@
             "proof_served_sc120": true,
             "proof_served_exam_order": true,
             "proof_served_other": true,
-            "proof_served_at138": true,
+            "proof_served_ej141": true,
             "proof_served_kind_business": true,
             "proof_personal_service": true,
             "proof_registered_yes": true,
@@ -4698,7 +4814,7 @@
             "question-container-29"
           ],
           "markers": true,
-          "logic": "11450:1sznjcn"
+          "logic": "11858:1p6o5zz"
         },
         "minimum": {
           "values": {
@@ -4817,9 +4933,9 @@
             "question-container-29"
           ],
           "markers": true,
-          "logic": "11450:1sznjcn"
+          "logic": "11858:1p6o5zz"
         },
-        "bakedAt": "2026-12-16T06:00:27.442Z"
+        "bakedAt": "2026-12-31T02:23:29.471Z"
       },
       "section": {
         "maximum": {
@@ -4843,8 +4959,8 @@
             "proof_documents_sc_120_defendant_s_claim_and_order_to_go_to_small_claims_court": true,
             "proof_documents_an_order_for_examination_to_appear_in_court_about_assets": true,
             "proof_documents_other_papers": true,
-            "proof_exam_order_form": "AT-138/EJ-125, Application and Order for Appearance and Examination",
-            "proof_exam_order_form_dropdown": "AT-138/EJ-125, Application and Order for Appearance and Examination",
+            "proof_exam_order_form": "EJ-141, Application and Order to Appear for Examination—Consumer Debt",
+            "proof_exam_order_form_dropdown": "EJ-141, Application and Order to Appear for Examination—Consumer Debt",
             "proof_served_other_specify": "Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angele[end]",
             "proof_served_kind": "A business or public entity",
             "proof_served_kind_dropdown": "A business or public entity",
@@ -4882,6 +4998,9 @@
             "proof_server_registration_number": "~egistration_number[end]",
             "proof_of_service_small_claims__default_checkbox": true,
             "__projectId": "p_sc104_proof_of_service",
+            "proof_exam_other_words": "EJ-141 and the forms served with it",
+            "proof_served_other_text": "EJ-141 and the forms served with it; Maria Elena Rodriguez-Vasquez 1847 North Willowbrook Avenue Los Angele[end]",
+            "proof_served_other_box": true,
             "court_state_zip": "CA 90210",
             "court_street_address": "court_street, court_city, CA 90210",
             "user_county": "Los Angeles County",
@@ -4894,7 +5013,7 @@
             "proof_served_sc120": true,
             "proof_served_exam_order": true,
             "proof_served_other": true,
-            "proof_served_at138": true,
+            "proof_served_ej141": true,
             "proof_served_kind_business": true,
             "proof_personal_service": true,
             "proof_registered_yes": true,
@@ -4937,7 +5056,7 @@
             "question-container-32"
           ],
           "markers": true,
-          "logic": "11442:kqeh27"
+          "logic": "11850:1iumow7"
         },
         "minimum": {
           "values": {
@@ -5059,11 +5178,11 @@
             "question-container-32"
           ],
           "markers": true,
-          "logic": "11442:kqeh27"
+          "logic": "11850:1iumow7"
         },
-        "bakedAt": "2026-12-16T06:00:46.908Z"
+        "bakedAt": "2026-12-31T02:23:46.890Z"
       }
     },
-    "bakedAt": "2026-12-16T06:00:46.908Z"
+    "bakedAt": "2026-12-31T02:23:46.890Z"
   }
 }
