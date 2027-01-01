@@ -61,7 +61,7 @@
    },
    {
     "name": "Your financial statement",
-    "text": "FL-155, the short one, or FL-150, the full Income and Expense Declaration. If you're self-employed, you must use FL-150."
+    "text": "FL-155, the short one, or FL-150, the full Income and Expense Declaration. FL-155 is only for people whose only income is a benefit based on need, like CalWORKs or SSI."
    },
    {
     "name": "Papers to serve",
@@ -217,7 +217,7 @@
     "text": "Read the motion (FL-390). Check the amounts and dates you are asking for. Sign and date it."
    },
    {
-    "text": "Sign your Financial Statement (Simplified) (FL-155). Staple copies of your latest W-2 and your pay stubs from the last 2 months to it, or of the stubs that came with other money, such as unemployment. If you list costs in item 8, staple proof of them too, such as a rent receipt. You may black out your Social Security number on these copies. Give the other party a copy of your latest federal tax return with the papers you serve, and bring it to the hearing. Don't file the tax return with the court.",
+    "text": "Sign your Financial Statement (Simplified) (FL-155). Staple copies of your benefit award letters to it (item 3b). You may black out your Social Security number and bank account numbers on them. Give the other party a copy of your latest federal tax return with the papers you serve, and bring it to the hearing. Don't file the tax return with the court.",
     "if": {
      "ticked": [
       "fl390_fin_fl155"
@@ -225,7 +225,7 @@
     }
    },
    {
-    "text": "Sign your Income and Expense Declaration (FL-150). Staple to it copies of your latest W-2, your pay stubs for the last 2 months, and proof of any other income. Black out your Social Security number on them. Bring your latest federal tax return to the hearing.",
+    "text": "Sign your Income and Expense Declaration (FL-150). Staple to it copies of your latest W-2, your pay stubs for the last 3 months, and proof of any other income. Black out your Social Security number on them. Bring your latest federal tax return to the hearing.",
     "if": {
      "ticked": [
       "fl390_fin_fl150",
@@ -234,7 +234,32 @@
     }
    },
    {
-    "text": "You are self-employed, so staple to your FL-150 a profit and loss statement for the last 2 years, or the Schedule C from your last federal tax return (FL-150, item 7).",
+    "text": "Your FL-150 lists income the court wants more detail about. Fill out and attach each form it names: FL-150(A) for bonuses or commissions (item 5e). FL-150(C) for disability, unemployment, or workers' compensation (item 5g). FL-150(D) for dividends, interest, trust, or other income (item 5k). Get them at courts.ca.gov/documents/fl150a.pdf, fl150c.pdf and fl150d.pdf.",
+    "if": {
+     "ticked": [
+      "fl390fl150_income_kinds_commissions_or_bonuses",
+      "fl390fl150_income_kinds_disability_payments",
+      "fl390fl150_income_kinds_unemployment_compensation",
+      "fl390fl150_income_kinds_workers_compensation",
+      "fl390fl150_income_kinds_dividends_or_interest",
+      "fl390fl150_income_kinds_trust_income",
+      "fl390fl150_income_kinds_other_investment_income",
+      "fl390fl150_income_kinds_other_income_such_as_military_allowances_or_royalties"
+     ]
+    }
+   },
+   {
+    "text": "You have or had a paid lawyer in this case (FL-150, item 14). Fill out the Lawyer's Fees Attachment (FL-150(F)) and attach it. Your current lawyer signs its item 1d. Get it at courts.ca.gov/documents/fl150f.pdf.",
+    "if": {
+     "answer": {
+      "fl390fl150_attorney_fees_to_report": [
+       "Yes"
+      ]
+     }
+    }
+   },
+   {
+    "text": "You are self-employed. For each business, staple to your FL-150 your Schedule C, a profit and loss statement, or FL-150(B) for each of the last 2 years (item 5f).",
     "if": {
      "ticked": [
       "fl390fl150_income_kinds_income_from_self_employment"
@@ -242,7 +267,7 @@
     }
    },
    {
-    "text": "You have rental income, so staple to your FL-150 a page that shows, for each property, the rent you got and the costs you paid (FL-150, item 6).",
+    "text": "You have rental income. For each property, staple to your FL-150 your Schedule E, a profit and loss statement, or FL-150(B) for each of the last 2 years (item 5f).",
     "if": {
      "ticked": [
       "fl390fl150_income_kinds_rental_property_income"

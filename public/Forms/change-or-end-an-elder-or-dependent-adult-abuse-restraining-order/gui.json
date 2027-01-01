@@ -4023,7 +4023,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "Someone 18 or older, not you, serves the papers. Your papers include the proof of service your server fills out and signs: a Proof of Personal Service (FL-330) if they hand the papers over, or a Proof of Service of Response by Mail (EA-250), the proof EA-610 names for mailed papers, if they mail them. If you don't know yet, you get both."
+            "text": "Someone 18 or older, not you, serves the papers. Your papers include the proof of service your server fills out and signs: a Proof of Personal Service (FL-330) if they hand the papers over, or a Proof of Service by Mail (EA-250), the proof EA-610 names for mailed papers, if they mail them. If you don't know yet, you get both."
           },
           "infoBox": {
             "enabled": false,
@@ -4168,7 +4168,7 @@
           },
           "subtitle": {
             "enabled": true,
-            "text": "EA-610 item 4 says the restrained person may be served by mail. Someone 18 or older - not you - serves the papers. A sheriff or marshal can serve them in person. Whoever serves fills out a proof of service: Proof of Personal Service (form EA-200) when the papers are handed over, or Proof of Service of Response by Mail (form EA-250) when they are mailed. Your papers include the form for the way you choose; if you don't know yet, you get both."
+            "text": "EA-610 item 4 says the restrained person may be served by mail. Someone 18 or older - not you - serves the papers. A sheriff or marshal can serve them in person. Whoever serves fills out a proof of service: Proof of Personal Service (form EA-200) when the papers are handed over, or Proof of Service by Mail (form EA-250) when they are mailed. Your papers include the form for the way you choose; if you don't know yet, you get both."
           },
           "infoBox": {
             "enabled": false,
@@ -15573,8 +15573,8 @@
     "ea600ea200_page2_list6_serverstate_ft": 13,
     "ea600ea200_page2_list6_ch200signaturedate_dt": 33,
     "ea600ea200_page2_list6_servername_ft_1": 40,
-    "ea600ea250_other_text": 151,
-    "ea600ea250_mailed_name": 76,
+    "ea600ea250_other_text": 150,
+    "ea600ea250_mailed_name": 71,
     "ea600ea250_mailed_street": 78,
     "ea600ea250_mailed_city": 53,
     "ea600ea250_mailed_state": 2,
@@ -15688,7 +15688,7 @@
     "ea600fl3302_court_city_zip": 66,
     "ea600fl3302_page1_p1caption_courtinfo_crtbranch": 66,
     "ea600fl3302_page1_p1caption_titlepartyname_party3": 61,
-    "ea600_requester_name": 95,
+    "ea600_requester_name": 61,
     "ea600fl3302_papers_served": 479,
     "ea600fl3302_page1_list4_li1_dateofhearing_dt": 29,
     "ea600fl3302_page1_list4_li2_dateofhearing_dt": 37,
@@ -16888,7 +16888,7 @@
     },
     {
       "nameId": "ea600ea250_other",
-      "_why": "Item 4c: the papers mailed.",
+      "_why": "Item 4d (4c before the January 1, 2027 EA-250): the papers mailed.",
       "tickWhen": {
         "all": [
           "ea600_filer_name"
@@ -16897,16 +16897,12 @@
     },
     {
       "nameId": "ea600ea250_other_text",
-      "_why": "Item 4c names them (EA-610 item 4a), the current order attached, and any MC-025 pages.",
+      "_why": "Item 4d (4c before the January 1, 2027 EA-250) names them (EA-610 item 4a), an EA-730 current order, and any MC-025 pages. An EA-130 current order has its own box since January 1, 2027 (item 4b, ea600ea250_ea130).",
       "separator": ", ",
       "wordsWhenTicked": [
         {
           "when": "ea600_filer_name",
           "words": "EA-600, EA-610, blank EA-620"
-        },
-        {
-          "when": "ea600_order_ea130",
-          "words": "EA-130 (current order)"
         },
         {
           "when": "ea600_order_ea730",
@@ -16941,6 +16937,29 @@
         ],
         "otherwise": [
           "ea600_restrained_name"
+        ]
+      }
+    },
+    {
+      "nameId": "ea600ea250_ea130",
+      "_why": "EA-250 (January 1, 2027) item 4b, Form EA-130: the current order, when it is an EA-130, is attached to the request (EA-600 item 3c) and mailed with it. Before, it was named in item 4c, Other. EA-200 ticks its own 4f the same way (ea600ea200_ea130).",
+      "tickWhen": {
+        "all": [
+          "ea600_order_ea130"
+        ]
+      }
+    },
+    {
+      "nameId": "ea600ea250_person_asking",
+      "_why": "EA-250 (January 1, 2027) item 1, \"Name of Person Asking for Protection\" (before: \"Elder or Dependent Adult Seeking Protection\"): the person who asked for the order (EA-100 item 3) when the restrained person says someone other than the protected person asked (EA-610 item 4b), otherwise the elder or dependent adult.",
+      "joinWhenTicked": {
+        "when": "ea600_requester_different_yes",
+        "separator": "",
+        "fields": [
+          "ea600_requester_name"
+        ],
+        "otherwise": [
+          "ea600_elder_name"
         ]
       }
     },
@@ -20532,6 +20551,7 @@
             "ea600ea250_other": true,
             "ea600ea250_other_text": "EA-600, EA-610, blank EA-620, EA-730 (current order), MC-025",
             "ea600ea250_mailed_name": "ea600_restrained_name_o",
+            "ea600ea250_person_asking": "ea600_protected_name_o",
             "ea600int300_witness_language_other": true,
             "ea600int300_witness_language_name": "Test Value",
             "ea600int300_state_code": "WY",
@@ -20848,6 +20868,7 @@
             "ea600ea250_other": true,
             "ea600ea250_other_text": "EA-600, EA-610, blank EA-620, EA-730 (current order)",
             "ea600ea250_mailed_name": "ea600_restrained_name_o",
+            "ea600ea250_person_asking": "ea600_protected_name_o",
             "ea600int300_state_code": "IL",
             "ea600int300_item1_name": "ea600_filer_name",
             "ea600mc410_city_state_zip": "ea600_city IL 90210",
@@ -20921,7 +20942,7 @@
           "markers": true,
           "logic": "34241:1xy087j"
         },
-        "bakedAt": "2026-12-31T23:34:04.220Z"
+        "bakedAt": "2027-01-01T08:22:49.603Z"
       },
       "section": {
         "maximum": {
@@ -21220,6 +21241,7 @@
             "ea600ea250_other": true,
             "ea600ea250_other_text": "EA-600, EA-610, blank EA-620, EA-730 (current order), MC-025",
             "ea600ea250_mailed_name": "ea600_restrained_name_o",
+            "ea600ea250_person_asking": "ea600_protected_name_o",
             "ea600int300_witness_language_other": true,
             "ea600int300_witness_language_name": "Test Value",
             "ea600int300_state_code": "WY",
@@ -21536,6 +21558,7 @@
             "ea600ea250_other": true,
             "ea600ea250_other_text": "EA-600, EA-610, blank EA-620, EA-730 (current order)",
             "ea600ea250_mailed_name": "ea600_restrained_name_o",
+            "ea600ea250_person_asking": "ea600_protected_name_o",
             "ea600int300_state_code": "IL",
             "ea600int300_item1_name": "ea600_filer_name",
             "ea600mc410_city_state_zip": "ea600_city IL 90210",
@@ -21609,9 +21632,9 @@
           "markers": true,
           "logic": "34241:1xy087j"
         },
-        "bakedAt": "2026-12-31T23:34:04.220Z"
+        "bakedAt": "2027-01-01T08:22:49.603Z"
       }
     },
-    "bakedAt": "2026-12-31T23:34:04.221Z"
+    "bakedAt": "2027-01-01T08:22:49.604Z"
   }
 }

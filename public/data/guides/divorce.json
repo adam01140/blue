@@ -116,7 +116,7 @@
       },
       {
         "title": "Share your finances",
-        "text": "Within 60 days, your server gives your spouse FL-140, FL-142 and FL-150, with 2 years of tax returns and 2 months of pay stubs. Then file FL-141."
+        "text": "Within 60 days, your server gives your spouse FL-140, FL-142 and FL-150, with 2 years of tax returns and 3 months of pay stubs. Then file FL-141."
       },
       {
         "title": "Wait for the Response",
@@ -232,7 +232,7 @@
         "Your date of marriage (or registration) and your date of separation",
         "Names and birth dates of your children under 18, and where they have lived",
         "A list of what you own and owe: bank accounts, cars, home, retirement accounts and debts",
-        "Your tax returns from the last 2 years and pay stubs from the last 2 months"
+        "Your tax returns from the last 2 years and pay stubs from the last 3 months"
       ]
     },
     "sources": [
@@ -331,10 +331,35 @@
         "text": "The server fills out and signs the Proof of Service of Summons (FL-115). If the papers were mailed, the server attaches the signed FL-117. FormStar's 'Proof of service in a family case' fills it in. Make a copy. File the original with the court. Your case can't move forward until it is filed."
       },
       {
-        "text": "Within 60 days after you file, share your financial information with your spouse. Use the Declaration of Disclosure (FL-140), Schedule of Assets and Debts (FL-142), and Income and Expense Declaration (FL-150). Attach your last 2 years of tax returns and last 2 months of pay stubs. Don't file these with the court.",
+        "text": "Within 60 days after you file, share your financial information with your spouse. Use the Declaration of Disclosure (FL-140), Schedule of Assets and Debts (FL-142), and Income and Expense Declaration (FL-150). Attach your last 2 years of tax returns and last 3 months of pay stubs. Don't file these with the court.",
         "if": {
           "answerNot": {
             "fl140_served_already": "Yes"
+          }
+        }
+      },
+      {
+        "text": "Your FL-150 lists income the court wants more detail about. Fill out and attach each form it names: FL-150(A) for bonuses or commissions (item 5e). FL-150(C) for disability, unemployment, or workers' compensation (item 5g). FL-150(D) for dividends, interest, trust, or other income (item 5k). Get them at courts.ca.gov/documents/fl150a.pdf, fl150c.pdf and fl150d.pdf.",
+        "if": {
+          "ticked": [
+            "divfl150_income_kinds_commissions_or_bonuses",
+            "divfl150_income_kinds_disability_payments",
+            "divfl150_income_kinds_unemployment_compensation",
+            "divfl150_income_kinds_workers_compensation",
+            "divfl150_income_kinds_dividends_or_interest",
+            "divfl150_income_kinds_trust_income",
+            "divfl150_income_kinds_other_investment_income",
+            "divfl150_income_kinds_other_income_such_as_military_allowances_or_royalties"
+          ]
+        }
+      },
+      {
+        "text": "You have or had a paid lawyer in this case (FL-150, item 14). Fill out the Lawyer's Fees Attachment (FL-150(F)) and attach it. Your current lawyer signs its item 1d. Get it at courts.ca.gov/documents/fl150f.pdf.",
+        "if": {
+          "answer": {
+            "divfl150_attorney_fees_to_report": [
+              "Yes"
+            ]
           }
         }
       },

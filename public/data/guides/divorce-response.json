@@ -244,7 +244,7 @@
         "The date you were served",
         "Your date of marriage and your date of separation",
         "Names and birth dates of your children under 18, and where they have lived",
-        "Your last 2 years of tax returns, 2 months of pay stubs, and a list of what you own and owe"
+        "Your last 2 years of tax returns, 3 months of pay stubs, and a list of what you own and owe"
       ]
     },
     "sources": [
@@ -309,10 +309,35 @@
         "text": "The server fills out and signs the Proof of Service by Mail (FL-335). File it with the court and keep a stamped copy."
       },
       {
-        "text": "Within 60 days after you file, share your financial information with your spouse: the FL-140, FL-142 and FL-150 in your packet. Attach all tax returns you filed in the last 2 years, and your pay stubs from the last 2 months. Your server mails them. Don't file them with the court.",
+        "text": "Within 60 days after you file, share your financial information with your spouse: the FL-140, FL-142 and FL-150 in your packet. Attach all tax returns you filed in the last 2 years, and your pay stubs from the last 3 months. Your server mails them. Don't file them with the court.",
         "if": {
           "answerNot": {
             "fl120fl140_served_already": "Yes"
+          }
+        }
+      },
+      {
+        "text": "Your FL-150 lists income the court wants more detail about. Fill out and attach each form it names: FL-150(A) for bonuses or commissions (item 5e). FL-150(C) for disability, unemployment, or workers' compensation (item 5g). FL-150(D) for dividends, interest, trust, or other income (item 5k). Get them at courts.ca.gov/documents/fl150a.pdf, fl150c.pdf and fl150d.pdf.",
+        "if": {
+          "ticked": [
+            "fl120fl150_income_kinds_commissions_or_bonuses",
+            "fl120fl150_income_kinds_disability_payments",
+            "fl120fl150_income_kinds_unemployment_compensation",
+            "fl120fl150_income_kinds_workers_compensation",
+            "fl120fl150_income_kinds_dividends_or_interest",
+            "fl120fl150_income_kinds_trust_income",
+            "fl120fl150_income_kinds_other_investment_income",
+            "fl120fl150_income_kinds_other_income_such_as_military_allowances_or_royalties"
+          ]
+        }
+      },
+      {
+        "text": "You have or had a paid lawyer in this case (FL-150, item 14). Fill out the Lawyer's Fees Attachment (FL-150(F)) and attach it. Your current lawyer signs its item 1d. Get it at courts.ca.gov/documents/fl150f.pdf.",
+        "if": {
+          "answer": {
+            "fl120fl150_attorney_fees_to_report": [
+              "Yes"
+            ]
           }
         }
       },
