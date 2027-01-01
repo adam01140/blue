@@ -73,6 +73,35 @@ const checklists = JSON.parse(fs.readFileSync(path.join(PUBLIC, 'data', 'checkli
       }
     }
   }
+  // One step per blank that comes with its own papers (DV audit round 2, December 31, 2026). Move-a-hearing's step said
+  // "Include the blank response form in your packet (DV-120, CH-120, EA-120, DV-720, DV-320, CH-720 or EA-720)", and
+  // the DV packet's said "your money form (FL-150 or FL-155)": each person has one, yet read them all and had to work
+  // out which was theirs. A step may name several blanks only if they can come together: a step that names two blanks
+  // each brought in by other forms ("if" anyForms with no form in common) fails. One step each, with its own "if".
+  const mixed = (folder, text) => {
+    const hits = (extras[folder] || []).filter((x) => !/-INFO$/.test(x.code) && new RegExp('\\b' + x.code.replace(/[()]/g, '\\$&') + '\\b(?!-)').test(text));
+    const apart = [];
+    hits.forEach((a, i) => hits.slice(i + 1).forEach((b) => {
+      const fa = (a.if || {}).anyForms, fb = (b.if || {}).anyForms;
+      if (fa && fb && !fa.some((c) => fb.includes(c))) apart.push(a.code + ' and ' + b.code);
+    }));
+    return apart.length ? [...new Set(hits.map((x) => x.code))] : null;
+  };
+  for (const folder of Object.keys(extras).filter((f) => !f.startsWith('_'))) {
+    for (const s of (checklists[folder] || {}).steps || []) {
+      const codes = mixed(folder, String(s.text || ''));
+      if (codes) bad(folder + ': one step names ' + codes.join(', ') + ', which come with different papers, so each person has only some of them. Give each its own step, with its own "if" (anyForms): "' + String(s.text).slice(0, 90) + '..."');
+    }
+  }
+  // The rule itself: both old steps are refused, and a step naming blanks that come together (DV-120 with its
+  // information sheet; the DV packet's DV-120 with FL-150) is let through.
+  const RULE_CASES = [
+    ['move-a-restraining-order-hearing', 'If the order says so, the restrained person must also get your original papers again, with the request and the signed order. Include the blank response form in your packet (DV-120, CH-120, EA-120, DV-720, DV-320, CH-720 or EA-720), with its information sheet if it has one.', true],
+    ['dv-restraining-order-packet', 'You asked for support. Attach copies of your pay stubs from the last 2 months to your money form (FL-150 or FL-155). You can black out your Social Security number. Also serve a blank copy of the money form. It\'s in your packet.', true],
+    ['move-a-restraining-order-hearing', 'Your packet has a blank Response to Request for Domestic Violence Restraining Order (DV-120) and its information sheet (DV-120-INFO). Serve them with your original papers.', false],
+    ['dv-restraining-order-packet', 'Serve a blank DV-120 and, if you asked for support, a blank FL-150.', false],
+  ];
+  RULE_CASES.forEach(([folder, text, refused]) => { if (!!mixed(folder, text) !== refused) bad('the one-step-per-blank rule ' + (refused ? 'let through' : 'refused') + ' "' + text.slice(0, 70) + '..." (' + folder + ')'); });
   // Each card says them under "Includes" (scripts/build-catalog.js writes it from this list): a card whose
   // packet carries a blank form to serve names it, so nobody finds a form in the download the card never named.
   const catalog = JSON.parse(fs.readFileSync(path.join(PUBLIC, 'data', 'catalog.json'), 'utf8'));
