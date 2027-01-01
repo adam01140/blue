@@ -241,11 +241,13 @@ above every other dialog.
 anything else"): the court's own blank forms and information sheets a packet's papers go out with, such as
 the blank DV-120 and the DV-120-INFO a DV-100 request is served with, or the POS-030 the person who serves fills
 in. They live in one list, `data/packet-extras.json` (by interview folder): code, title, file in
-`/blank-forms/`, kind (`serve-blank`, `serve-info`, `for-server`), the note the person reads, the official page
+`/blank-forms/`, kind (one of `_kinds` at the top of the file: `serve-blank`, `serve-info`, `for-server`, `to-file`, `subpoena`,
+each with its file words and card words), the note the person reads, the official page
 and words that call for it, and an optional `if.anyForms` (served only when the packet made one of those
 forms). From that list: the download adds each after the filled forms, named "<code> <title> - blank copy to
 serve" (or "- serve with your papers", "- for the person who serves"), before Your Filing Checklist.pdf; the
-document list shows them under "Blank forms to serve"; packet details list them; and the card's "Includes"
+document list shows them under "Blank forms" (it said "to serve" until December 31, 2026, when the list gained
+SC-109, which is filed, and SC-107, which goes to a witness; each note says what the form is for); packet details list them; and the card's "Includes"
 ends "plus blank DV-120 to serve, with DV-120-INFO" (`extrasText` in `build-catalog.js`). To add one: download
 the court's PDF into `public/blank-forms/`, add the entry, run `node scripts/build-catalog.js`, then
 `node scripts/check-extras.js` (the kind, note, official source, that the PDF carries its code, the `if` codes,

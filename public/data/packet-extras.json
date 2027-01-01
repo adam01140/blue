@@ -1,5 +1,29 @@
 {
-  "_about": "Blank forms and information sheets a packet's papers must be served with or handed over with, which FormStar does not fill (the court asks for a blank copy). Added to the packet's download, My Forms, the document list, its card and packet details, from public/blank-forms/. Owner's request, December 1, 2026 (\"Fix this and do an audit\"). Each entry: code, title, file, kind (serve-blank | serve-info | for-server), note (what to do with it, shown in the document list), source { url, quote } (the official words that say so), and an optional \"if\": { \"anyForms\": [...] } when only some packets need it. Rules: scripts/check-extras.js.",
+  "_about": "Blank forms and information sheets a packet's papers must be served with or handed over with, which FormStar does not fill (the court asks for a blank copy). Added to the packet's download, My Forms, the document list, its card and packet details, from public/blank-forms/. Owner's request, December 1, 2026 (\"Fix this and do an audit\"). Each entry: code, title, file, kind (one of \"_kinds\": serve-blank, serve-info, for-server, to-file, subpoena), note (what to do with it, shown in the document list), source { url, quote } (the official words that say so), and an optional \"if\": { \"anyForms\": [...] } when only some packets need it. Rules: scripts/check-extras.js.",
+  "_kinds": {
+    "_about": "Each kind of blank: \"file\", the words its file name ends with (\"SC-107 Small Claims Subpoena - blank, if you need a witness or papers.pdf\"); \"card\", how a card's Includes line says it ({codes} is the list of form numbers); \"countsAsForm\", a blank a saved scenario counts among the packet's forms (the proof of service for the server). The one list: js/my-documents.js, scripts/build-catalog.js, scripts/check-extras.js, tools/tests/scenario-lib.js and tools/tests/packet-extras.test.js all read it (small claims audit, December 31, 2026: a new kind was written into five copies, and one was missed).",
+    "serve-blank": {
+      "file": "blank copy to serve",
+      "card": "blank {codes} to serve"
+    },
+    "serve-info": {
+      "file": "serve with your papers",
+      "card": "{codes} to serve with your papers"
+    },
+    "for-server": {
+      "file": "for the person who serves",
+      "card": "{codes} for the person who serves",
+      "countsAsForm": true
+    },
+    "to-file": {
+      "file": "blank to fill in and file",
+      "card": "blank {codes} to fill in and file"
+    },
+    "subpoena": {
+      "file": "blank, if you need a witness or papers",
+      "card": "blank {codes} if you need a witness or papers"
+    }
+  },
   "acknowledgment-of-satisfaction-of-judgment-full-or-partial": [
     {
       "code": "POS-030",
@@ -163,11 +187,11 @@
       "code": "SC-107",
       "title": "Small Claims Subpoena",
       "file": "/blank-forms/sc107.pdf",
-      "kind": "to-file",
-      "note": "If a witness won't come to the trial on their own, or you need someone to bring papers: fill it in and ask the clerk to issue it",
+      "kind": "subpoena",
+      "note": "Only if a witness won't come to the trial on their own, or someone has papers you need: ask the clerk to issue it, then fill it in. Your checklist says how it is served.",
       "source": {
-        "url": "https://www.courts.ca.gov/documents/sc100info.pdf",
-        "quote": "You may ask the witnesses to come to court voluntarily, or you may ask the clerk to issue a subpoena."
+        "url": "https://selfhelp.courts.ca.gov/small-claims/trial/supoenas",
+        "quote": "The clerk will sign and stamp the subpoena (issue the subpoena)."
       }
     }
   ],
@@ -693,11 +717,11 @@
       "code": "SC-107",
       "title": "Small Claims Subpoena",
       "file": "/blank-forms/sc107.pdf",
-      "kind": "to-file",
-      "note": "If a witness won't come to the trial on their own, or you need someone to bring papers: fill it in and ask the clerk to issue it",
+      "kind": "subpoena",
+      "note": "Only if a witness won't come to the trial on their own, or someone has papers you need: ask the clerk to issue it, then fill it in. Your checklist says how it is served.",
       "source": {
-        "url": "https://www.courts.ca.gov/documents/sc100info.pdf",
-        "quote": "You may ask the witnesses to come to court voluntarily, or you may ask the clerk to issue a subpoena."
+        "url": "https://selfhelp.courts.ca.gov/small-claims/trial/supoenas",
+        "quote": "The clerk will sign and stamp the subpoena (issue the subpoena)."
       }
     }
   ],
@@ -844,11 +868,11 @@
       "code": "SC-107",
       "title": "Small Claims Subpoena",
       "file": "/blank-forms/sc107.pdf",
-      "kind": "to-file",
-      "note": "If a witness won't come to the trial on their own, or you need someone to bring papers: fill it in and ask the clerk to issue it",
+      "kind": "subpoena",
+      "note": "Only if you want the debtor or someone else to bring papers to the hearing: ask the clerk to issue it, then fill it in. Your checklist says how it is served.",
       "source": {
-        "url": "https://www.courts.ca.gov/documents/sc100info.pdf",
-        "quote": "You may ask the witnesses to come to court voluntarily, or you may ask the clerk to issue a subpoena."
+        "url": "https://selfhelp.courts.ca.gov/small-claims/trial/supoenas",
+        "quote": "The clerk will sign and stamp the subpoena (issue the subpoena)."
       }
     }
   ],

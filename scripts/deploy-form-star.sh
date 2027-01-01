@@ -10,6 +10,9 @@
 # Dockerfile (Render's own environment settings override them):
 #   PREVIEW_GATE=off  no passcode page (website/server.js answers /auth.js with a no-op)
 #   TOOLS_URL         the PDF fill engine, formstar-dochelper (deploys itself from FormStar main, rootDir tools)
+#   FALLBACK_TOOLS_URL  the engine that takes a fill when formstar-dochelper is down: the public-mode engine on the
+#                     owner's Mac (launchd com.formstar.fill-public, Funnel path /formstar-fill; December 31, 2026:
+#                     Render suspended formstar-dochelper when its workspace's free hours ran out)
 # Everything secret (Firebase, Stripe, OpenAI, email, ADMIN_PASSWORD) is already set on the service under
 # the same names the old site used.
 #
@@ -18,6 +21,7 @@
 set -euo pipefail
 
 TOOLS_URL_DEFAULT="https://formstar-dochelper.onrender.com"
+FALLBACK_TOOLS_URL_DEFAULT="https://platnms-mac-mini.tail7f705f.ts.net/formstar-fill"
 SITE="https://www.form-star.com"
 DEPLOY_REPO="https://github.com/adam01140/blue.git"
 ROOT=$(git -C "$(dirname "$0")" rev-parse --show-toplevel)
@@ -55,13 +59,13 @@ find "$CLONE" -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
 # Exactly the committed website/, at the repository's root.
 git archive "$SHA" website | tar -x --strip-components=1 -C "$CLONE"
 
-python3 - "$CLONE/Dockerfile" "$TOOLS_URL_DEFAULT" <<'PY'
+python3 - "$CLONE/Dockerfile" "$TOOLS_URL_DEFAULT" "$FALLBACK_TOOLS_URL_DEFAULT" <<'PY'
 import re, sys
-path, tools = sys.argv[1], sys.argv[2]
+path, tools, fallback = sys.argv[1], sys.argv[2], sys.argv[3]
 src = open(path).read()
-block = ("\n# www.form-star.com (website/scripts/deploy-form-star.sh): public, and PDFs filled by formstar-dochelper.\n"
-         "# Render's environment settings override these.\n"
-         "ENV PREVIEW_GATE=off TOOLS_URL=" + tools + "\n")
+block = ("\n# www.form-star.com (website/scripts/deploy-form-star.sh): public, and PDFs filled by formstar-dochelper,\n"
+         "# or by the owner's Mac when formstar-dochelper is down. Render's environment settings override these.\n"
+         "ENV PREVIEW_GATE=off TOOLS_URL=" + tools + " FALLBACK_TOOLS_URL=" + fallback + "\n")
 src, n = re.subn(r"^(FROM [^\n]*\n)", lambda m: m.group(1) + block, src, count=1, flags=re.M)
 if n != 1:
     sys.exit("Dockerfile has no FROM line")
@@ -119,6 +123,12 @@ if [ "${SKIP_TOOLS_WAIT:-0}" != 1 ] && [ -n "$TOOLS_SHA" ]; then
 try: print(json.load(sys.stdin).get("formstar") or "unknown")
 except Exception: print("")' || true)
     if [ "$ran" = unknown ]; then echo "  the fill engine doesn't say which commit it runs (RENDER_GIT_COMMIT unset); not waiting."; ready=1; break; fi
+    # Render suspended it (December 31, 2026: the workspace's free hours ran out): the live site sends fills to the
+    # Mac's fallback engine, which runs this checkout's tools/ (newer than any commit), so the site may go ahead.
+    if curl -sS -o /dev/null -D - --max-time 20 "$TOOLS_URL_DEFAULT/version" 2>/dev/null | grep -qi '^x-render-routing: *suspend' \
+      && curl -fsS --max-time 20 "$FALLBACK_TOOLS_URL_DEFAULT/version?t=$(date +%s)" 2>/dev/null | grep -q '"engine":"mac-fallback"'; then
+      echo "  the fill engine on Render is suspended; the Mac's fallback engine ($FALLBACK_TOOLS_URL_DEFAULT) answers, and it runs this checkout's tools/."; ready=1; break
+    fi
     if [ -n "$ran" ] && git -C "$ROOT" cat-file -e "$ran^{commit}" 2>/dev/null && git -C "$ROOT" merge-base --is-ancestor "$TOOLS_SHA" "$ran"; then
       echo "  the fill engine runs FormStar $(git -C "$ROOT" rev-parse --short "$ran")."; ready=1; break
     fi

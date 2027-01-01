@@ -102,7 +102,7 @@ const wrongPasswords = new Map();
 const WRONG_WINDOW_MS = 15 * 60 * 1000;
 // Behind Cloudflare (www.form-star.com), the visitor Cloudflare names: request-origin.js.
 const { clientAddress, siteOrigin } = require('./request-origin');
-const { forwardFill } = require('./fill-proxy');
+const { forwardFill, engineUp } = require('./fill-proxy');
 function recentWrong(req) {
   const now = Date.now();
   const key = clientAddress(req);
@@ -132,6 +132,9 @@ app.use(ADMIN_ONLY, requireAdmin);
 // audits check. Their POST /edit_pdf requests go straight there, before any body parser reads them.
 // TOOLS_URL is that service (tools/dev-server.js); locally it runs on port 8080.
 const TOOLS_URL = new URL(process.env.TOOLS_URL || 'http://127.0.0.1:8080');
+// FALLBACK_TOOLS_URL: a second fill engine that takes the fill when TOOLS_URL is down (fill-proxy.js; December 31, 2026:
+// Render suspended the engine for hours). On www.form-star.com it is the public-mode engine on the owner's Mac.
+const FALLBACK_TOOLS_URL = process.env.FALLBACK_TOOLS_URL ? new URL(process.env.FALLBACK_TOOLS_URL) : null;
 app.post('/edit_pdf', (req, res, next) => {
   // The interview names its folder in a header (public/js/interview.js); the Referer is the fallback,
   // since some browsers and extensions strip it.
@@ -140,7 +143,19 @@ app.post('/edit_pdf', (req, res, next) => {
     : ((req.get('referer') || '').match(/\/Forms\/([A-Za-z0-9_-]+)\//) || [])[1];
   if (!folder || !fs.existsSync(path.join(__dirname, 'public', 'Forms', folder, 'live-site.json'))) return next();
   // Tried again while the fill engine restarts after a deploy (fill-proxy.js).
-  forwardFill(req, res, TOOLS_URL);
+  forwardFill(req, res, TOOLS_URL, { fallback: FALLBACK_TOOLS_URL });
+});
+// Is a fill engine up (TOOLS_URL, or else FALLBACK_TOOLS_URL)? { up: true | false }, for the finish screen when no form could be made (js/my-documents.js):
+// an engine that is down is our problem, not the person's connection. Asked at most every 30 seconds.
+let engineSeen = { at: 0, up: true, asking: null };
+app.get('/api/fill-engine', async (req, res) => {
+  if (Date.now() - engineSeen.at > 30000) {
+    engineSeen.asking = engineSeen.asking || engineUp(TOOLS_URL)
+      .then((up) => up || (FALLBACK_TOOLS_URL ? engineUp(FALLBACK_TOOLS_URL) : false))
+      .then((up) => { engineSeen = { at: Date.now(), up, asking: null }; });
+    await engineSeen.asking;
+  }
+  res.set('Cache-Control', 'no-store').json({ up: engineSeen.up });
 });
 
 // A published interview's flowchart: the tools server's read-only view (/flowchart/<project>, which

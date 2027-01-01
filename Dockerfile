@@ -1,9 +1,9 @@
 # Use Node.js LTS as base image
 FROM node:20-slim
 
-# www.form-star.com (website/scripts/deploy-form-star.sh): public, and PDFs filled by formstar-dochelper.
-# Render's environment settings override these.
-ENV PREVIEW_GATE=off TOOLS_URL=https://formstar-dochelper.onrender.com
+# www.form-star.com (website/scripts/deploy-form-star.sh): public, and PDFs filled by formstar-dochelper,
+# or by the owner's Mac when formstar-dochelper is down. Render's environment settings override these.
+ENV PREVIEW_GATE=off TOOLS_URL=https://formstar-dochelper.onrender.com FALLBACK_TOOLS_URL=https://platnms-mac-mini.tail7f705f.ts.net/formstar-fill
 
 # Install LaTeX and required packages
 # Using texlive-latex-base for basic LaTeX support

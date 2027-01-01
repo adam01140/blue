@@ -502,6 +502,8 @@
     if (!extrasList) {
       extrasList = fetch(ROOT + 'data/packet-extras.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : {}; })
         .then(async function (all) {
+          // Each kind's file-name words come from the file's own list ("_kinds"), the one every reader uses.
+          if (all && all._kinds) Object.keys(all._kinds).forEach(function (k) { if (all._kinds[k] && all._kinds[k].file) EXTRA_SUFFIX[k] = all._kinds[k].file; });
           var mine = all[FOLDER] || [];
           if (!mine.some(function (x) { return x.if; })) return mine;
           var has = await packetHas();
@@ -518,7 +520,10 @@
     }
     return extrasList;
   }
-  var EXTRA_SUFFIX = { 'serve-blank': 'blank copy to serve', 'serve-info': 'serve with your papers', 'for-server': 'for the person who serves', 'to-file': 'blank to fill in and file' };
+  // The words a blank's file name ends with, by kind: data/packet-extras.json "_kinds" (read in extras(), above). Only
+  // filled in from there, so a kind added to the list is named right without a copy here (December 31, 2026: a new kind
+  // was written into five copies of this table; one was missed). A kind the file doesn't name ends in "blank".
+  var EXTRA_SUFFIX = {};
   function extraName(x) { return x.code + ' ' + x.title.replace(/[\\/:*?"<>|]+/g, '') + ' - ' + (EXTRA_SUFFIX[x.kind] || 'blank') + '.pdf'; }
   function extraOf(name) {
     return extrasList ? extrasList.then(function (l) { return l.filter(function (x) { return extraName(x) === name; })[0] || null; }) : Promise.resolve(null);
@@ -769,7 +774,11 @@
         await window.FormStarFiles.save(files, [packetCodeOf(info, named), info.title].filter(Boolean).join(' '));
       } catch (err) {
         console.error('Download my forms failed', err);
-        problem('We couldn’t make your forms just now. Check your connection, then press Download my forms again.');
+        // Our fill engine down (December 31, 2026: suspended for hours on Render) is not the person's connection.
+        var down = false;
+        try { down = (await (await fetch('/api/fill-engine', { cache: 'no-store' })).json()).up === false; } catch (e) { down = false; }
+        problem(down ? 'Our form filler is down right now, so your forms couldn’t be made. Your answers are still on this page: keep it open and press Download my forms again in a few minutes.'
+          : 'We couldn’t make your forms just now. Check your connection, then press Download my forms again.');
       } finally {
         show(b ? b.dataset.label : '');
         if (b) b.disabled = false;

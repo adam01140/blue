@@ -6,8 +6,9 @@
  * both"): the finish screen's Preview my forms (js/my-documents.js), My Forms' Preview all (forms.js
  * fsPreviewDocuments) and a card's Includes links (js/packet-details.js). The list:
  *   - is headed by the packet's form number and name ("FW-001 / Request to Waive Court Fees");
- *   - puts the main forms first, then attachments and added forms ("Goes with FW-001"), then blank forms to
- *     serve (data/packet-extras.json), then other files (uploads, Your Filing Checklist.pdf), whatever order the
+ *   - puts the main forms first, then attachments and added forms ("Goes with FW-001"), then blank forms
+ *     (data/packet-extras.json; headed "Blank forms", not "to serve", since December 31, 2026: SC-109 is filed
+ *     and SC-107 goes to a witness, and each form's note says what it is for), then other files (uploads, Your Filing Checklist.pdf), whatever order the
  *     files were made or saved in (arrange, below: My Forms' Preview all
  *     showed an MC-025 attachment page first, because the packet's main form is made last);
  *   - shows a small picture of each document's first page, and its page count.
@@ -53,18 +54,25 @@
   }
 
   /* ---- Which document goes where ---------------------------------------------------------- */
-  var GROUPS = [['main', 'Main forms'], ['added', 'Attachments and added forms'], ['serve', 'Blank forms to serve'], ['other', 'Other files']];
+  var GROUPS = [['main', 'Main forms'], ['added', 'Attachments and added forms'], ['serve', 'Blank forms'], ['other', 'Other files']];
   var RANK = { main: 0, added: 1, serve: 2, other: 3 };
   var CODE = /^([A-Z]{1,5}-\d{2,4}[A-Z]?(?:\([A-Z0-9-]+\))?)/;
+  // A blank the packet hands over ends with its kind's words (data/packet-extras.json "_kinds"): "blank copy to serve",
+  // "serve with your papers", "for the person who serves", "blank to fill in and file", "blank, if you need a witness or
+  // papers". Every kind but two starts with "blank", so a new one is placed here too. December 31, 2026: "blank to fill
+  // in and file" was missing, and a saved SC-109 or SC-107 was listed under Main forms. tools/tests/packet-extras.test.js
+  // holds every kind's words to this pattern.
+  var BLANK_END = / - (blank\b.*|serve with your papers|for the person who serves)$/i;
   function place(f) {
     var name = String(f.name || '').replace(/\.pdf$/i, '');
     var att = name.match(/^MC-025 Attachment,\s*(.+)$/i);
-    var label = f.label || (att ? att[1] : name.replace(/ - (blank copy to serve|serve with your papers|for the person who serves)$/i, '')) || 'Document';
-    // A blank form to serve (js/my-documents.js names it "<code> <title> - blank copy to serve").
-    var serve = / - (blank copy to serve|serve with your papers|for the person who serves)$/i.test(name);
+    var label = f.label || (att ? att[1] : name.replace(BLANK_END, '')) || 'Document';
+    // A blank form (js/my-documents.js names it "<code> <title> - <its kind's words>").
+    var serve = BLANK_END.test(name);
     var group = RANK[f.group] != null ? f.group : (serve ? 'serve' : att ? 'added' : CODE.test(name) ? 'main' : 'other');
     var goesWith = f.goesWith || (att ? ((att[1].match(CODE) || [])[1] || '') : '');
-    var note = f.note || (serve ? (/info|serve with/i.test(name) ? 'Serve it with your papers' : /person who serves/i.test(name) ? 'For the person who serves' : 'Serve a blank copy with your papers') : '');
+    var note = f.note || (serve ? (/info|serve with/i.test(name) ? 'Serve it with your papers' : /person who serves/i.test(name) ? 'For the person who serves'
+      : /fill in and file/i.test(name) ? 'Fill it in and file it' : /witness or papers/i.test(name) ? 'Only if you need a witness or papers' : 'Serve a blank copy with your papers') : '');
     return { label: label, group: group, goesWith: group === 'added' ? goesWith : '', note: group === 'serve' ? note : '' };
   }
   function arrange(files) {

@@ -11,6 +11,11 @@
  *   - answers over the size limit: 413, the engine never asked;
  *   - a try the engine never answers: given up after the time limit and tried once more; never answered twice: 504
  *     "try again in a minute" (December 30, 2026: a live fill waited 15 minutes for nothing).
+ *   - a fallback engine (FALLBACK_TOOLS_URL, under its own path): it takes the fill at once when the engine answers
+ *     Render's "suspend" 503 or never answers, and after the engine's last try on a gateway status or no connection;
+ *     never for an answer from the fill itself; both down: the 503 (December 31, 2026: Render suspended the engine).
+ *   - engineUp (GET /api/fill-engine): up when the engine answers /version below 500; down on a 503, no answer in
+ *     time, or nothing there (December 31, 2026: Render suspended the engine for hours).
  *
  *   node tests/fill-proxy.test.js
  */
@@ -34,6 +39,7 @@ const listen = (srv) => new Promise((r) => srv.listen(0, '127.0.0.1', () => r(sr
       const how = plan[seen.length - 1] ?? 200;
       if (how === 'drop') return req.socket.destroy();
       if (how === 'hang') return;   // takes the request and never answers
+      if (how === 'suspend') { res.writeHead(503, { 'content-type': 'text/html', 'x-render-routing': 'suspend' }); return res.end('This service has been suspended.'); }
       if (how === 200) { res.writeHead(200, { 'content-type': 'application/pdf' }); return res.end(Buffer.concat([Buffer.from('%PDF-filled:'), body])); }
       res.writeHead(how, { 'content-type': 'text/plain' }); res.end('engine said ' + how);
     });
@@ -94,7 +100,66 @@ const listen = (srv) => new Promise((r) => srv.listen(0, '127.0.0.1', () => r(sr
   const { ANSWER_WITHIN_MS } = require('../fill-proxy');
   check('the live time limit is 2 minutes a try (one form\'s fill takes seconds)', ANSWER_WITHIN_MS === 120000, ANSWER_WITHIN_MS);
 
-  for (const s of [engine, relay, toDead, small, quick]) s.close();
+  // Is the engine up? (GET /api/fill-engine, December 31, 2026: a suspended engine answered 503 for hours, and the
+  // finish screen blamed the person's connection.)
+  const { engineUp } = require('../fill-proxy');
+  plan = [200]; seen = [];
+  check('engineUp: an engine that answers is up, asked GET /version', await engineUp(target) === true && seen.length === 1 && /^\/version\?t=\d+$/.test(seen[0].url), seen);
+  plan = [503]; seen = [];
+  check('engineUp: an engine answering 503 (suspended) is down', await engineUp(target) === false, seen);
+  plan = ['hang']; seen = [];
+  const t2 = Date.now();
+  check('engineUp: an engine that never answers is down, after the time limit', await engineUp(target, { timeoutMs: 300 }) === false && Date.now() - t2 < 3000, Date.now() - t2);
+  const gone = http.createServer(); const gonePort = await listen(gone); await new Promise((r) => gone.close(r));
+  check('engineUp: no engine at all is down', await engineUp(new URL('http://127.0.0.1:' + gonePort)) === false);
+
+  // The fallback engine (December 31, 2026: Render suspended the engine for hours; the fallback is the Mac's public
+  // engine at its own Funnel path): a second stand-in, asked under /formstar-fill.
+  let bplan = [], bseen = [];
+  const backup = http.createServer((req, res) => {
+    const parts = [];
+    req.on('data', (c) => parts.push(c));
+    req.on('end', () => {
+      const body = Buffer.concat(parts);
+      bseen.push({ body: crypto.createHash('sha256').update(body).digest('hex'), cookie: req.headers.cookie || null, host: req.headers.host, url: req.url });
+      const how = bplan[bseen.length - 1] ?? 200;
+      if (how === 200) { res.writeHead(200, { 'content-type': 'application/pdf' }); return res.end(Buffer.concat([Buffer.from('%PDF-backup:'), body])); }
+      res.writeHead(how, { 'content-type': 'text/plain' }); res.end('backup said ' + how);
+    });
+  });
+  const backupUrl = new URL('http://127.0.0.1:' + await listen(backup) + '/formstar-fill');
+  const byBackup = Buffer.concat([Buffer.from('%PDF-backup:'), answers]);
+  const withBackup = relayTo(target, { fallback: backupUrl }); const wbPort = await listen(withBackup);
+  plan = ['suspend']; seen = []; bplan = [200]; bseen = [];
+  r = await send(wbPort);
+  check('fallback: the engine suspended (503, Render "suspend"): the fallback fills it at once, under its own path',
+    r.status === 200 && r.body.equals(byBackup) && seen.length === 1 && bseen.length === 1 && bseen[0].url === '/formstar-fill/edit_pdf?pdf=fw003.pdf' && bseen[0].body === sum,
+    { status: r.status, tries: seen.length, backup: bseen });
+  check('fallback: no cookie reached it; it was asked under its own host name', bseen.every((b) => b.cookie === null && b.host === backupUrl.host), bseen);
+  plan = [503, 503, 503]; seen = []; bplan = [200]; bseen = [];
+  r = await send(wbPort);
+  check('fallback: 503 on every try of the engine: then the fallback\'s PDF', r.status === 200 && r.body.equals(byBackup) && seen.length === 3 && bseen.length === 1, { status: r.status, tries: seen.length, backup: bseen.length });
+  plan = [502, 200]; seen = []; bplan = [200]; bseen = [];
+  r = await send(wbPort);
+  check('fallback: an engine that recovers on its second try fills it itself', r.status === 200 && r.body.equals(Buffer.concat([Buffer.from('%PDF-filled:'), answers])) && bseen.length === 0, { status: r.status, backup: bseen.length });
+  plan = [400]; seen = []; bplan = [200]; bseen = [];
+  r = await send(wbPort);
+  check('fallback: a 400 from the fill itself goes back; the fallback is never asked', r.status === 400 && seen.length === 1 && bseen.length === 0, { status: r.status, backup: bseen.length });
+  plan = [503, 503, 503]; seen = []; bplan = [503, 503, 503]; bseen = [];
+  r = await send(wbPort);
+  check('fallback: both down: 3 tries each, then the 503', r.status === 503 && seen.length === 3 && bseen.length === 3, { status: r.status, tries: seen.length, backup: bseen.length });
+  const deadWithBackup = relayTo(new URL('http://127.0.0.1:' + deadPort), { fallback: backupUrl }); const dwbPort = await listen(deadWithBackup);
+  bplan = [200]; bseen = [];
+  r = await send(dwbPort);
+  check('fallback: no engine at all: the fallback\'s PDF after the engine\'s 3 tries', r.status === 200 && r.body.equals(byBackup) && bseen.length === 1, { status: r.status, backup: bseen.length });
+  const quickWithBackup = relayTo(target, { answerWithinMs: 150, fallback: backupUrl }); const qwbPort = await listen(quickWithBackup);
+  plan = ['hang', 200]; seen = []; bplan = [200]; bseen = [];
+  r = await send(qwbPort);
+  check('fallback: an engine that never answers: the fallback at once, the engine not asked again', r.status === 200 && r.body.equals(byBackup) && seen.length === 1 && bseen.length === 1, { status: r.status, tries: seen.length, backup: bseen.length });
+  bplan = [200]; bseen = [];
+  check('engineUp: an engine under a path is asked under it', await engineUp(backupUrl) === true && /^\/formstar-fill\/version\?t=\d+$/.test((bseen[0] || {}).url || ''), bseen);
+
+  for (const s of [engine, relay, toDead, small, quick, backup, withBackup, deadWithBackup, quickWithBackup]) s.close();
   console.log(failed ? failed + ' failed' : 'all passed');
   process.exit(failed ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(1); });

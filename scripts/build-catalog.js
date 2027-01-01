@@ -289,12 +289,17 @@ function extrasText(form, pk) {
   const blanks = { forms: list.map((x) => ({ code: x.code, title: x.title + ' (blank copy)', file: x.file })) };
   const and = (xs) => xs.length < 2 ? xs.join('') : xs.slice(0, -1).join(', ') + ' and ' + xs[xs.length - 1];
   // A blank form is "blank"; an information sheet (DV-120-INFO) goes with it; a proof of service is for the server.
+  // Each kind but the two served together says its codes the way packet-extras.json "_kinds" card says ("blank {codes}
+  // if you need a witness or papers"), so a new kind needs no line here (December 31, 2026: the SC-107 subpoena kind).
+  // A kind with no card words is left out, and scripts/check-extras.js fails the card that doesn't name its code.
+  const KINDS = EXTRAS._kinds || {};
   const say = (xs, tail) => {
     const codes = (kind) => xs.filter((x) => x.kind === kind).map((x) => x.code);
-    const blank = codes('serve-blank'), info = codes('serve-info'), server = codes('for-server'), file = codes('to-file');
+    const blank = codes('serve-blank'), info = codes('serve-info');
     const serve = [blank.length ? 'blank ' + and(blank) + ' to serve' : '', info.length ? (blank.length ? 'with ' + and(info) : and(info) + ' to serve with your papers') : ''].filter(Boolean);
-    return [serve.length ? serve.join(', ') + (tail && serve.length > 1 ? ',' : '') + tail : '', server.length ? and(server) + ' for the person who serves' + tail : '',
-      file.length ? 'blank ' + and(file) + ' to fill in and file' + tail : ''].filter(Boolean).join(', ');
+    const others = Object.keys(KINDS).filter((k) => !k.startsWith('_') && k !== 'serve-blank' && k !== 'serve-info')
+      .map((k) => { const c = codes(k); return c.length && KINDS[k].card ? KINDS[k].card.replace('{codes}', and(c)) + tail : ''; });
+    return [serve.length ? serve.join(', ') + (tail && serve.length > 1 ? ',' : '') + tail : ''].concat(others).filter(Boolean).join(', ');
   };
   const always = list.filter((x) => !x.if);
   const maybe = list.filter((x) => x.if);
