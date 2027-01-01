@@ -1,4 +1,4 @@
-Request to Waive Court Fees (Ward or Conservatee)
+Request to Waive Court Fees (Guardian or Conservator)
 
 Built by the publish-live-site skill from fw001gc-gui.json.
 Open it through the dev server (npm start, or the flowchart-dev launch config):
@@ -6,8 +6,8 @@ Open it through the dev server (npm start, or the flowchart-dev launch config):
   One section at a time: http://localhost:8080/live-sites/request-to-waive-court-fees-ward-or-conservatee/index.html?mode=section
 
 By project id (the links to hand out - they follow the project, not this folder):
-  One question at a time: http://localhost:8080/form/request-to-waive-court-fees-ward-or-conservatee/question.html?saved=12-30-26_6-59pm
-  One section at a time: http://localhost:8080/form/request-to-waive-court-fees-ward-or-conservatee/section.html?saved=12-30-26_6-59pm
+  One question at a time: http://localhost:8080/form/request-to-waive-court-fees-ward-or-conservatee/question.html?saved=1-1-27_11-50am
+  One section at a time: http://localhost:8080/form/request-to-waive-court-fees-ward-or-conservatee/section.html?saved=1-1-27_11-50am
 
 The PDFs are filled by the dev server's POST /edit_pdf, so opening index.html
 as a file shows the form but cannot produce PDFs. This folder keeps its own
