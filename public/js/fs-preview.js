@@ -61,8 +61,9 @@
   // "serve with your papers", "for the person who serves", "blank to fill in and file", "blank, if you need a witness or
   // papers". Every kind but two starts with "blank", so a new one is placed here too. December 31, 2026: "blank to fill
   // in and file" was missing, and a saved SC-109 or SC-107 was listed under Main forms. tools/tests/packet-extras.test.js
-  // holds every kind's words to this pattern.
-  var BLANK_END = / - (blank\b.*|serve with your papers|for the person who serves)$/i;
+  // holds every kind's words to this pattern. January 1, 2027: "read before you sign" (GC-346-INFO, which each proposed
+  // conservator reads before signing GC-348), checked before "info": it is an information sheet that is not served.
+  var BLANK_END = / - (blank\b.*|serve with your papers|for the person who serves|read before you sign)$/i;
   function place(f) {
     var name = String(f.name || '').replace(/\.pdf$/i, '');
     var att = name.match(/^MC-025 Attachment,\s*(.+)$/i);
@@ -71,7 +72,7 @@
     var serve = BLANK_END.test(name);
     var group = RANK[f.group] != null ? f.group : (serve ? 'serve' : att ? 'added' : CODE.test(name) ? 'main' : 'other');
     var goesWith = f.goesWith || (att ? ((att[1].match(CODE) || [])[1] || '') : '');
-    var note = f.note || (serve ? (/info|serve with/i.test(name) ? 'Serve it with your papers' : /person who serves/i.test(name) ? 'For the person who serves'
+    var note = f.note || (serve ? (/read before you sign/i.test(name) ? 'Read it before you sign' : /info|serve with/i.test(name) ? 'Serve it with your papers' : /person who serves/i.test(name) ? 'For the person who serves'
       : /fill in and file/i.test(name) ? 'Fill it in and file it' : /witness or papers/i.test(name) ? 'Only if you need a witness or papers' : 'Serve a blank copy with your papers') : '');
     return { label: label, group: group, goesWith: group === 'added' ? goesWith : '', note: group === 'serve' ? note : '' };
   }

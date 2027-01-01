@@ -4193,7 +4193,7 @@
     }
    },
    {
-    "text": "A parent chose (nominated) the proposed guardian in writing, such as a will (GC-210, item 4c). Put a copy of that writing behind the petition, and write \"Attachment 4a\" at the top.",
+    "text": "A parent chose (nominated) the proposed guardian in writing, such as a will (GC-210, item 4a). Put a copy of that writing behind the petition, and write \"Attachment 4a\" at the top.",
     "if": {
      "ticked": [
       "gc210_item5_chosen_nominated_by_one_of_the_child_s_parents"
@@ -5738,8 +5738,8 @@
    "FL-335",
    "FL-115",
    "MC-031",
-   "MC-025",
-   "FL-116"
+   "FL-116",
+   "MC-025"
   ],
   "steps": [
    {
@@ -5763,7 +5763,7 @@
     }
    },
    {
-    "text": "Papers left with someone else (substituted service): the server signs the Declaration of Diligence (MC-031) listing every try. File it with the proof. Service counts 10 days after the copies were mailed, so the other side has 40 days from the mailing to file a Response.",
+    "text": "Papers left with someone else (substituted service): the server signs the Declaration of Diligence (FL-116) and the attached MC-031 listing every try. File it with the proof. Service counts 10 days after the copies were mailed, so the other side has 40 days from the mailing to file a Response.",
     "if": {
      "anyForms": [
       "MC-031"
@@ -5771,18 +5771,18 @@
     }
    },
    {
-    "text": "Since January 1, 2027, the server must take a photo of where they left the papers, unless that would put them in danger. They check the photo boxes on page 3 of the FL-115 (item 4d) by hand and staple the photo to it.",
+    "text": "Since January 1, 2027, the server must take a photo of where they left the papers. Put a printed copy with the FL-115, behind page 3.",
     "if": {
-     "anyForms": [
-      "MC-031"
-     ]
+     "answer": {
+      "fl115_sub_photo": "Yes, and the photo goes with this proof"
+     }
     }
    },
    {
-    "text": "The declaration of diligence must also say, for each try, whether the server took a photo there. The server can add this on form FL-116 (Declaration of Diligence for Substituted Service of Summons) and file it too.",
+    "text": "The server also signs the Declaration of Diligence (FL-116). It lists the tries and the photo from each. Put a printed copy of each photo with the FL-116.",
     "if": {
      "anyForms": [
-      "MC-031"
+      "FL-116"
      ]
     }
    },
@@ -5795,18 +5795,10 @@
     }
    },
    {
-    "text": "Since January 1, 2027, the server must take a photo of where they handed over the papers, unless that would put them in danger. They check the photo boxes on page 2 of the FL-115 (item 3b) by hand and staple the photo to it.",
+    "text": "Since January 1, 2027, the server must take a photo of where they handed over the papers. Put a printed copy with the FL-115, behind page 2.",
     "if": {
      "answer": {
-      "fl115_way": "Handed to the respondent in person (personal service)"
-     }
-    }
-   },
-   {
-    "text": "If the server is a registered process server who owns the business, they check \"Owner\" in item 8d(3)(a) by hand.",
-    "if": {
-     "answer": {
-      "fl115_status": "A registered California process server"
+      "fl115_pers_photo": "Yes, and the photo goes with this proof"
      }
     }
    },
@@ -9292,11 +9284,43 @@
     }
    },
    {
-    "text": "An order to come to a debtor's exam must be handed to the person directly, not left with someone else. For an SC-134 order, a sheriff, marshal or registered process server must do it, at least 30 days before the hearing.",
+    "text": "Your SC-134 order must be handed to the debtor in person, with a blank Judgment Debtor's Statement of Assets (SC-133). A sheriff, marshal or registered process server must do it, at least 30 days before the exam hearing. It can't be left with someone else.",
     "if": {
-     "ticked": [
-      "proof_documents_an_order_for_examination_to_appear_in_court_about_assets"
-     ]
+     "answer": {
+      "proof_exam_order_form": "SC-134*"
+     }
+    }
+   },
+   {
+    "text": "Your SC-136 order must be handed to the debtor in person, with the blank forms it lists. A sheriff, marshal or registered process server must do it, at least 30 days before the exam hearing. It can't be left with someone else.",
+    "if": {
+     "answer": {
+      "proof_exam_order_form": "SC-136*"
+     }
+    }
+   },
+   {
+    "text": "Your AT-138/EJ-125 order must be handed to the person being examined. A sheriff, marshal, registered process server, or the person the judge named in item 3 of the order must do it. It can't be left with someone else.",
+    "if": {
+     "answer": {
+      "proof_exam_order_form": "AT-138*"
+     }
+    }
+   },
+   {
+    "text": "Serve the AT-138/EJ-125 order at least 30 days before the exam hearing if the judgment debtor is being examined. If someone else is, 10 days is enough, and the judgment debtor must also get a copy, in person or by mail, at least 10 days before.",
+    "if": {
+     "answer": {
+      "proof_exam_order_form": "AT-138*"
+     }
+    }
+   },
+   {
+    "text": "Your EJ-141 order must be handed to the debtor in person. A sheriff, marshal, registered process server, or the person the judge named in item 3 of the order must do it, at least 30 days before the exam hearing. It can't be left with someone else.",
+    "if": {
+     "answer": {
+      "proof_exam_order_form": "EJ-141*"
+     }
     }
    },
    {
@@ -9306,13 +9330,59 @@
     "text": "Make one copy of the signed form."
    },
    {
-    "text": "File the original and the copy with the small claims clerk. For a Plaintiff's Claim (SC-100), do this at least 5 days before the trial. For a Defendant's Claim (SC-120), do it before the trial."
+    "text": "File the original and the copy with the small claims clerk."
+   },
+   {
+    "text": "For your Plaintiff's Claim (SC-100), file it at least 5 days before the trial.",
+    "if": {
+     "ticked": [
+      "proof_documents_sc_100_plaintiff_s_claim_and_order_to_go_to_small_claims_court"
+     ]
+    }
+   },
+   {
+    "text": "For the Defendant's Claim (SC-120), file it before the trial.",
+    "if": {
+     "ticked": [
+      "proof_documents_sc_120_defendant_s_claim_and_order_to_go_to_small_claims_court"
+     ]
+    }
+   },
+   {
+    "text": "For the exam order, file it before the exam hearing.",
+    "if": {
+     "ticked": [
+      "proof_documents_an_order_for_examination_to_appear_in_court_about_assets"
+     ]
+    }
    },
    {
     "text": "The court keeps the original and stamps your copy. Keep the stamped copy."
    },
    {
-    "text": "Bring the stamped copy with you to the trial."
+    "text": "Bring the stamped copy with you to the trial.",
+    "if": {
+     "ticked": [
+      "proof_documents_sc_100_plaintiff_s_claim_and_order_to_go_to_small_claims_court",
+      "proof_documents_sc_120_defendant_s_claim_and_order_to_go_to_small_claims_court"
+     ]
+    }
+   },
+   {
+    "text": "Bring the stamped copy with you to the exam hearing.",
+    "if": {
+     "ticked": [
+      "proof_documents_an_order_for_examination_to_appear_in_court_about_assets"
+     ]
+    }
+   },
+   {
+    "text": "Bring the stamped copy with you to your court date.",
+    "if": {
+     "ticked": [
+      "proof_documents_other_papers"
+     ]
+    }
    }
   ],
   "finish": {
@@ -11534,10 +11604,10 @@
   ],
   "steps": [
    {
-    "text": "Read your request (TR-205). Check your citation number, case number, and the court's name and address."
+    "text": "Read your request (TR-205). Check your ticket number, case number, the court's name and address, and your own contact details in item 1."
    },
    {
-    "text": "Make sure your statement of facts says what happened and explains how each piece of proof you checked supports your case.",
+    "text": "If you wrote a statement (item 2b), make sure it says what happened and how each piece of proof you checked supports your case.",
     "if": {
      "answer": {
       "tr205_has_evidence": "Yes"
@@ -11545,7 +11615,7 @@
     }
    },
    {
-    "text": "Make sure your statement of facts says what happened. You're sending no evidence, so the judge decides from your statement and the officer's.",
+    "text": "You're sending no evidence, so the judge decides from your statement (item 2b), if you wrote one, and the officer's.",
     "if": {
      "answer": {
       "tr205_has_evidence": "No"
@@ -11553,7 +11623,7 @@
     }
    },
    {
-    "text": "Sign and date the request. You sign under penalty of perjury. By making a written statement, you give up your right to stay silent."
+    "text": "Sign and date item 5. You sign under penalty of perjury. Anything you write on the form can be used against you in court."
    },
    {
     "text": "Keep any extra pages (MC-025) right behind the request.",
@@ -11564,7 +11634,7 @@
     }
    },
    {
-    "text": "Attach your proof, like photos or diagrams. Send copies and keep the originals.",
+    "text": "Attach your proof, like photos or diagrams. Send copies and keep the originals. Black out private numbers, like a Social Security number. On paper, staple it to the request.",
     "if": {
      "answer": {
       "tr205_has_evidence": "Yes"
@@ -11572,7 +11642,7 @@
     }
    },
    {
-    "text": "Item 5a says you're sending {{tr205_evidence_photographs_count}} photographs. Number them on the back and write your citation number on each one.",
+    "text": "Number your photos on the back, and write your ticket number on each one.",
     "if": {
      "answer": {
       "tr205_evidence_photographs": "Yes"
@@ -11598,7 +11668,7 @@
     "text": "Watch your mail for the judge's decision (TR-215)."
    },
    {
-    "text": "If you lose, you may ask for a new trial in court. The court must get your request (TR-220) within 20 days of the date it mailed the decision. This isn't allowed if your court lets people ask for a trial by declaration online through MyCitations."
+    "text": "If you lose, you may ask for a new trial in court. The court mails you a TR-220 with its decision. It must get your request within 20 days after the decision was mailed. This isn't allowed if your court lets people ask for a trial by declaration online through MyCitations."
    }
   ],
   "finish": {
@@ -11629,10 +11699,10 @@
     }
    },
    {
-    "text": "Check the date in item 1. It's the date the clerk mailed you the decision (TR-215)."
+    "text": "The court mailed you a TR-220 with its decision (TR-215). Item 1 on it gives the date the court must get your request by. On the copy made here, the clerk fills in items 1 and 2."
    },
    {
-    "text": "Check that item 3 lists each violation you want a new trial on."
+    "text": "Check item 4: a new trial for all violations, or only for the ones you listed."
    },
    {
     "text": "Keep the extra page (MC-025) that lists more violations right behind the request.",
@@ -11649,7 +11719,7 @@
     "text": "Make a copy for yourself."
    },
    {
-    "text": "File it so the court gets it within 20 days of the date in item 1. Mail it early, or take it to the clerk. Write your citation number on it."
+    "text": "File it so the court gets it within 20 days after the decision was mailed, by the date in item 1 of the court's TR-220. Mail it early, or take it to the clerk. Write your ticket number on it."
    },
    {
     "text": "Watch your mail. The court sets your new trial within 45 days."
@@ -12046,7 +12116,7 @@
     }
    },
    {
-    "text": "A living parent who didn't sign must be served with the NC-120 at least 30 days before the court date. Another adult hands it to them, not you. If the parent lives outside California, it can be mailed first class with a return receipt at least 40 days before. The server fills out the blank proof (NC-121) in your packet. File it at least 5 court days before the hearing.",
+    "text": "A living parent who didn't sign must be served with the NC-120 at least 30 days before the court date. Another adult hands it to them, not you. If the parent lives outside California, it can be mailed first class with a return receipt at least 40 days before. The server fills out the blank proof (NC-121) in your packet. If they hand it over, they attach a photo of the place (item 4). File it at least 5 court days before the hearing.",
     "if": {
      "answer": {
       "nc100_requester": [
@@ -12056,7 +12126,7 @@
     }
    },
    {
-    "text": "Guardian: sign and date each Declaration of Guardian (NC-110G). Have each living parent served in person with the NC-120 at least 30 days before the hearing. If a parent has died or can't be found, serve the child's living grandparents at least 30 days before instead. Another adult serves them and fills out the blank proof (NC-121) in your packet. File it before the hearing.",
+    "text": "Guardian: sign and date each Declaration of Guardian (NC-110G). Have each living parent served in person with the NC-120 at least 30 days before the hearing. If a parent has died or can't be found, serve the child's living grandparents at least 30 days before instead. Another adult serves them and fills out the blank proof (NC-121) in your packet, with a photo of the place (item 4). File it before the hearing.",
     "if": {
      "anyForms": [
       "NC-110G",
@@ -12201,7 +12271,7 @@
     }
    },
    {
-    "text": "New marriage certificate, and your spouse didn't sign NC-312? Within 4 weeks of the court's order, have your spouse served with the Order to Show Cause (NC-325) and the petition by another adult, not you. In California, it must be handed to them. Outside California, it may be mailed first-class, return receipt requested. File the proof (NC-321).",
+    "text": "New marriage certificate, and your spouse didn't sign NC-312? Within 4 weeks of the court's order, have your spouse served with the Order to Show Cause (NC-325) and the petition by another adult, not you. In California, it must be handed to them. Outside California, it may be mailed first-class, return receipt requested. File the proof (NC-321). Whoever hands it over must also take a photo of the place and attach it to the proof (item 4). If a photo would put them at risk, they explain why instead.",
     "if": {
      "anyForms": [
       "NC-325",
@@ -12210,7 +12280,7 @@
     }
    },
    {
-    "text": "Minor, and a living parent didn't sign? Within 4 weeks of the order, have that parent served with the Order to Show Cause (NC-520) and the petition. In California, it must be handed to them. Outside California, it may be mailed first-class, return receipt requested. File the proof (NC-521).",
+    "text": "Minor, and a living parent didn't sign? Within 4 weeks of the order, have that parent served with the Order to Show Cause (NC-520) and the petition. In California, it must be handed to them. Outside California, it may be mailed first-class, return receipt requested. File the proof (NC-521). Whoever hands it over must also take a photo of the place and attach it to the proof (item 4). If a photo would put them at risk, they explain why instead.",
     "if": {
      "anyForms": [
       "NC-520",
@@ -12224,7 +12294,7 @@
     }
    },
    {
-    "text": "Guardian, and the child's parents have died or can't be found? Within 4 weeks of the order, have each living grandparent served with the Order to Show Cause (NC-520) and the petition. In California, it must be handed to them. Outside California, it may be mailed first-class, return receipt requested. File a proof for each one (NC-521).",
+    "text": "Guardian, and the child's parents have died or can't be found? Within 4 weeks of the order, have each living grandparent served with the Order to Show Cause (NC-520) and the petition. In California, it must be handed to them. Outside California, it may be mailed first-class, return receipt requested. File a proof for each one (NC-521). Whoever hands it over must also take a photo of the place and attach it to the proof (item 4). If a photo would put them at risk, they explain why instead.",
     "if": {
      "anyForms": [
       "NC-521"
@@ -12237,7 +12307,7 @@
     }
    },
    {
-    "text": "Name change for a child, and a living parent didn't sign? Within 4 weeks of the order, have that parent served with the Order to Show Cause (NC-225) and the petition. In California, it must be handed to them. Outside California, it may be mailed first-class, return receipt requested. File the proof (NC-221).",
+    "text": "Name change for a child, and a living parent didn't sign? Within 4 weeks of the order, have that parent served with the Order to Show Cause (NC-225) and the petition. In California, it must be handed to them. Outside California, it may be mailed first-class, return receipt requested. File the proof (NC-221). Whoever hands it over must also take a photo of the place and attach it to the proof (item 4). If a photo would put them at risk, they explain why instead.",
     "if": {
      "anyForms": [
       "NC-225",
@@ -14646,11 +14716,12 @@
    "FW-003-GC",
    "GC-325",
    "GC-341",
-   "GC-310(A-PF)"
+   "GC-310(A-PF)",
+   "GC-346-INFO"
   ],
   "steps": [
    {
-    "text": "Read every page. Check names, addresses, and the powers you are asking for. Sign the petition (GC-310) and the confidential supplemental information (GC-312). File GC-312 with the petition, but don't staple them together; GC-312 is kept private. The forms you sign are dated today. If you sign on a later day, cross out the date and write the day you sign. Each person asking to be conservator also fills in and signs their own confidential screening form (GC-314) and the duties form (GC-348). Read the Handbook for Conservators the duties form talks about. If you were nominated in writing (petition item 3c(1)), put a copy of that paper right after the petition, unless you added it here."
+    "text": "Read every page. Check names, addresses, and the powers you are asking for. Sign the petition (GC-310) and the confidential supplemental information (GC-312). File GC-312 with the petition, but don't staple them together; GC-312 is kept private. The forms you sign are dated today. If you sign on a later day, cross out the date and write the day you sign. Each person asking to be conservator also fills in and signs their own confidential screening form (GC-314). They read the duties sheet in your packet (GC-346-INFO) and the Handbook for Conservators, then sign GC-348 to say they got them. The handbook is free at courts.ca.gov/documents/handbook.pdf. If you were nominated in writing (petition item 3c(1)), put a copy of that paper right after the petition, unless you added it here."
    },
    {
     "text": "A professional fiduciary is proposed as conservator. Each one reads, signs and dates their Professional Fiduciary Attachment (GC-310(A-PF)) on page 2. It goes right after the petition, with any proposed fee schedule.",
@@ -14761,17 +14832,18 @@
    "GC-341",
    "GC-325",
    "GC-310(A-PF)",
-   "MC-025"
+   "MC-025",
+   "GC-346-INFO"
   ],
   "steps": [
    {
     "text": "Read every page. Check names, the case number, and why the last conservator stopped serving. Sign the petition (GC-310); if two of you are filing, both sign. The forms you sign are dated today. If you sign on a later day, cross out the date and write the day you sign."
    },
    {
-    "text": "Each person asking to be conservator fills in and signs their own confidential screening form (GC-314) and the duties form (GC-348). They also read the Handbook for Conservators that the duties form talks about."
+    "text": "Each person asking to be conservator fills in and signs their own confidential screening form (GC-314). They read the duties sheet in your packet (GC-346-INFO) and the Handbook for Conservators, then sign GC-348 to say they got them. The handbook is free at courts.ca.gov/documents/handbook.pdf."
    },
    {
-    "text": "You proposed someone who is not filing the petition with you. Before you file, give them the petition to read, and their screening form (GC-314) and duties form (GC-348) to sign. A professional fiduciary also signs their attachment.",
+    "text": "You proposed someone who is not filing the petition with you. Before you file, give them the petition and the duties sheet (GC-346-INFO) to read, and their screening form (GC-314) and GC-348 to sign. A professional fiduciary also signs their attachment.",
     "if": {
      "answer": {
       "gc310s_o1": "Yes"
