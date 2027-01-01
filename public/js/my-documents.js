@@ -265,9 +265,20 @@
     if (cond.answerAny && !Object.keys(cond.answerAny).some(function (n) { var v = answerOf(n); return !!v && answerMatches(cond.answerAny[n], v); })) return false;
     return true;
   }
+  // A date answer reads as a date in words in a step: "December 14, 2026", not the date box's "2026-12-14"
+  // (January 1, 2027: FL-115's new mailing step and the divorce judgment's end date printed year first;
+  // tests/checklist-step-dates.test.js).
+  function stepDate(v) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v);
+    if (!m) return v;
+    var months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    var month = months[Number(m[2]) - 1];
+    var day = Number(m[3]);
+    return month && day >= 1 && day <= 31 ? month + ' ' + day + ', ' + m[1] : v;
+  }
   function stepText(text) {
     var blank = false;
-    var out = String(text).replace(/\{\{([A-Za-z0-9_]+)\}\}/g, function (m, name) { var v = answerOf(name); if (!v) blank = true; return v; });
+    var out = String(text).replace(/\{\{([A-Za-z0-9_]+)\}\}/g, function (m, name) { var v = answerOf(name); if (!v) blank = true; return stepDate(v); });
     return blank ? '' : out;
   }
   // The steps for this packet: a step with "if": { anyForms } only when the packet has one of those forms.

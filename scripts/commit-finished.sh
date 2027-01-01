@@ -58,6 +58,9 @@ if [ -n "${FORMSTAR_COMMIT_HOLD:-}" ]; then
   echo "held back (FORMSTAR_COMMIT_HOLD):"
   for p in ${=FORMSTAR_COMMIT_HOLD}; do git reset -q -- "$p" 2>/dev/null; echo "  $p"; done
 fi
+# A fill template goes out only with the interview pages that fill it (January 1, 2027: the edition swap's new
+# FL-150 reached Render hours before the 12 FL-150 interviews were republished; website/scripts/published-pdfs-only.js).
+node website/scripts/published-pdfs-only.js || { git reset -q; echo "STOP: published-pdfs-only.js failed; nothing committed" >&2; exit 2; }
 N=$(git diff --cached --name-only | wc -l | tr -d ' ')
 echo "staged $N file(s)"
 [ "$N" = "0" ] && { echo "nothing to commit"; exit 0; }
