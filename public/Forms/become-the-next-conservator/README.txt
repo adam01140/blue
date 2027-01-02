@@ -6,8 +6,8 @@ Open it through the dev server (npm start, or the flowchart-dev launch config):
   One section at a time: http://localhost:8080/live-sites/become-the-next-conservator/index.html?mode=section
 
 By project id (the links to hand out - they follow the project, not this folder):
-  One question at a time: http://localhost:8080/form/become-the-next-conservator/question.html?saved=1-1-27_11-53am
-  One section at a time: http://localhost:8080/form/become-the-next-conservator/section.html?saved=1-1-27_11-53am
+  One question at a time: http://localhost:8080/form/become-the-next-conservator/question.html?saved=1-1-27_3-43pm
+  One section at a time: http://localhost:8080/form/become-the-next-conservator/section.html?saved=1-1-27_3-43pm
 
 The PDFs are filled by the dev server's POST /edit_pdf, so opening index.html
 as a file shows the form but cannot produce PDFs. This folder keeps its own
